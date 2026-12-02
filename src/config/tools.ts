@@ -50,6 +50,7 @@ export const toolIds = [
   "bytecode-compare",
   "nft-uri-decoder",
   "calldata-gas",
+  "site-checker",
 ] as const;
 export type ToolId = (typeof toolIds)[number];
 
@@ -89,7 +90,8 @@ export type ToolIconName =
   | "trending-up"
   | "git-compare"
   | "image"
-  | "gauge";
+  | "gauge"
+  | "globe";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -198,6 +200,7 @@ export const tools: readonly ToolDefinition[] = [
   { id: "bytecode-compare", category: "developer", icon: "git-compare", status: "live", milestone: "U5", isNew: true },
   { id: "nft-uri-decoder", category: "developer", icon: "image", status: "live", milestone: "U5", isNew: true },
   { id: "calldata-gas", category: "developer", icon: "gauge", status: "live", milestone: "U5", isNew: true },
+  { id: "site-checker", category: "security", icon: "globe", status: "live", milestone: "U6", isNew: true },
 ];
 
 export function getTool(id: string): ToolDefinition | undefined {

@@ -9,6 +9,7 @@ import { runHeavy } from "@/server/heavy/queue";
 import type { GoPlusPriority } from "@/server/security/goplus-budget";
 import { freshOrSaved } from "@/server/saved/fresh-or-saved";
 import { readSavedOne, saveResults } from "@/server/saved/store";
+import { addressFlags } from "@/server/security/lists";
 import { overviewForChecks } from "./overview";
 
 export interface ChainApprovals {
@@ -99,10 +100,15 @@ export async function cachedApprovals(
   const unavailable: ChainKey[] = [];
   const saved: Partial<Record<ChainKey, string>> = {};
   const refreshing: Partial<Record<ChainKey, string>> = {};
+  // F-054: spenders named on public drainer lists, applied when served so saved reports follow list updates.
+  const spenders = results.flatMap((r) => (r.kind === "failed" ? [] : r.value.approvals.map((a) => a.spender.address)));
+  const flags = spenders.length
+    ? await addressFlags([...new Set(spenders.map((s) => s.toLowerCase()))]).catch(() => null)
+    : null;
   results.forEach((result, i) => {
     const key = targets[i]!.key;
     if (result.kind === "failed") return unavailable.push(key);
-    chains.push(result.value);
+    chains.push(flags ? withDrainerFlags(result.value, flags.flagged) : result.value);
     if (result.kind === "saved") (result.refreshing ? refreshing : saved)[key] = result.savedAt;
   });
   cacheLife(
@@ -124,4 +130,20 @@ export async function cachedApprovals(
 /** Every discovery source answered (recent events need a held token to search: none held is complete). */
 export function isFullCheck(c: ChainApprovals): boolean {
   return c.sources.goplus === "ok" && (c.sources.recentLogs || c.sources.knownSpenders === false);
+}
+
+/** Re-rates a chain's approvals with the drainer lists' verdicts (F-054). Unchanged when no spender is listed. */
+export function withDrainerFlags(
+  chain: ChainApprovals,
+  flagged: Record<string, ("scamsniffer" | "crypy")[]>,
+): ChainApprovals {
+  if (!chain.approvals.some((a) => flagged[a.spender.address.toLowerCase()] || a.spender.drainerList?.length))
+    return chain;
+  const spam = new Set(chain.approvals.filter((a) => a.spamToken).map((a) => a.token.address.toLowerCase()));
+  // A rated approval is still an ApprovalFact: rating again replaces its risk, reason and flags.
+  const facts = chain.approvals.map((a) => ({
+    ...a,
+    spender: { ...a.spender, drainerList: flagged[a.spender.address.toLowerCase()] ?? [] },
+  }));
+  return { ...chain, approvals: rateApprovals(facts, spam) };
 }

@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { AddressTabs } from "@/components/entity/address-tabs";
 import type { ApprovalsStrings } from "@/components/entity/approvals-shared";
 import { ApprovalsView } from "@/components/entity/approvals-view";
+import { DelegationNotices } from "@/components/entity/delegation";
 import { ChainScopeBar } from "@/components/entity/chain-scope";
 import { EntityHeader, EntitySkeleton, Notice } from "@/components/entity/entity-parts";
 import { RecordVisit } from "@/components/recent/recent";
@@ -114,6 +115,9 @@ async function ApprovalsContent({
         approvalsCount={report.summary.total}
       />
       <ChainScopeBar scope={scope} path={`${basePath}/approvals`} safety />
+      <Suspense fallback={null}>
+        <DelegationNotices lookups={result.lookups.filter((l) => scope.scan.includes(l.chain))} locale={locale} />
+      </Suspense>
       <ApprovalsView
         report={report}
         strings={t.raw("entity.approvals.ui") as ApprovalsStrings}

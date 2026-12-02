@@ -1,6 +1,6 @@
 # CRYPY — Progress
 
-Last updated: 2026-11-28
+Last updated: 2026-12-02
 
 ## Milestones
 
@@ -39,7 +39,53 @@ Last updated: 2026-11-28
 | M9 Part 5 Monitoring: health checks, status, admin     | ✅ Built 2026-11-23 (designs approved, boards 51–54); owner sets ADMIN_WALLETS on the server  |
 | Languages wave 1 (6 Beta languages)                    | 🟡 Built 2026-11-23: all text and 12 guides translated; native review pending for each        |
 | Stabilization S0–S6 (owner decision 2026-11-24)        | 🟡 In progress: S0, S1 started; S2 built; S3 started 2026-11-25; features paused until S6     |
+| Wallet-safety batch 1 (checklist "make first" #1–#4)   | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists  |
 | M3–M9                                                  | Planned (see DEVELOPMENT_ROADMAP.md)                                                          |
+
+## Wallet-safety batch 1: checklist "make first" #1–#4 (2026-12-02)
+
+Owner decision 2026-12-02: build the 15 "make first" picks of the feature checklist, safety tools first.
+
+- **Public safety lists (new, shared):** two free lists whose terms allow commercial use, credited wherever they are
+  shown: MetaMask eth-phishing-detect (DBAD licence; ~120,000 phishing domains, its list of real sites and its
+  famous-site list for look-alikes) and ScamSniffer scam-database (GPL-3.0 data, "free for commercial use"; ~364,000
+  phishing domains and ~2,500 scam addresses; the open copy is published 7 days late, which the pages say). The worker
+  checks every hour and downloads once a day into the new `security_lists` table (migration 0009); every process
+  reads it into memory at most hourly. Domains are kept as sorted 64-bit hashes (~4 MB in memory), not strings;
+  entries with a path (one page on a shared host) are left out because CRYPY only ever receives a host name. A
+  process with no stored copy says "no copy yet" and never guesses. `CRYPY_WORKER_SKIP=security-lists` turns the job
+  off. New admin outcome rows: "Website Safety Check" and "Drainer address check".
+- **#1 Signature Safety Checker (X-01):** the Signature Request Decoder renamed and extended (same page,
+  `/tools/signature-decoder`). A verdict on top (danger / warning / check / no danger signs found: never "safe").
+  New request types: transactions (approve, increaseAllowance, setApprovalForAll, transfer, Permit2 approve, coins
+  sent, unknown calls, EIP-7702 authorization lists), EIP-7702 authorizations (chainId 0 = every chain; known smart
+  accounts named; known sweepers flagged), Safe transactions (delegatecall, owner and module changes), and Sign-In
+  with Ethereum messages compared with the site the visitor says they're on. Optional button: the request's addresses
+  (and nothing else) checked against the drainer lists (`GET /api/v1/address-flags`, at most 20 addresses).
+- **#2 Website Safety Check (X-02, new tool `/tools/site-checker`, Security):** the browser keeps only the host name
+  (path, query and fragment never leave the page; the API refuses anything but a bare host). Verdicts: on a blocklist,
+  look-alike of a famous site (MetaMask's rule: one edit away), caution (heuristic: punycode letters, bare IP, free
+  hosting, a wallet/app name on a site that isn't its real one), on MetaMask's list of real sites (not a safety
+  promise), or no list knows it. Shows when each list was downloaded. `GET /api/v1/site-check?host=`.
+- **#3 EIP-7702 delegation check (F-046):** the address lookup now returns the delegate contract. The address page
+  and its Approvals tab show one notice per chain where the wallet delegated: a known smart account (MetaMask
+  EIP7702StatelessDeleGator v1.3.0, Uniswap Calibur v1.0.0 and v1.1.0, each confirmed from the publisher's docs), a
+  known drainer (two sweepers from published security reports, or ScamSniffer's list: "the key is in a thief's
+  hands"), or unknown (studies found most delegations point to sweepers). Also whether the delegate's source is
+  published (Sourcify, 2.5 s wait at most). `src/config/known-delegates.ts` holds the named contracts with sources.
+- **#4 Known bad spender list (F-054):** approvals to a spender on a drainer list are "Malicious (drainer list)" and
+  need attention, with their own reason; GoPlus's reason wins when both flag it; a listed contract CRYPY names as
+  official is "disputed" (never known-good). Applied when the report is served, so saved reports follow list updates.
+- **Not done here:** fuzzy look-alike checks beyond MetaMask's famous-site list; path-level entries of shared hosts;
+  real-time lists (ScamSniffer's live API is paid). More known smart-account delegates (Coinbase, Trust Wallet, OKX,
+  Ambire…) are added once their addresses are confirmed from their own docs.
+- **Translations:** all new and changed texts in es, pt-BR, zh-CN, ru, tr, vi.
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: 715 passed, 76 skipped (30 new). Build passed.
+Browser, full run: 337 passed, 20 skipped, 3 failed: the signature tool's page title was over 60 characters (fixed:
+titles shortened in every language) and two live-data transaction tests (a node answered "receipt not found" for
+a known transaction). After the fix and a rebuild, the SEO, accessibility and transaction tests were run again: 79
+passed, 3 skipped, 0 failed. New `wallet-safety.spec.ts`: 5 tests × 2 screens, all passed.
 
 ## R5: cleanup; infrastructure rebuild finished, feature freeze lifted (2026-11-28)
 

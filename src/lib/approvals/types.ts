@@ -24,6 +24,11 @@ export interface SpenderFacts {
   createdAt: number | null;
   /** The contract name GoPlus reports (a label only, shown as GoPlus's; never used to trust a spender). */
   goplusName: string | null;
+  /**
+   * Public lists that name the spender as a drainer or scam address (F-054): ScamSniffer's list, or CRYPY's own list of
+   * known drainer contracts. Added when the report is served, so a list update applies to saved reports too.
+   */
+  drainerList?: ("scamsniffer" | "crypy")[];
 }
 
 export interface ApprovalFact {

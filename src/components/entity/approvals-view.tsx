@@ -466,7 +466,7 @@ function ApprovalRow({
   const spenderTitle =
     r.kind === "permit2" ? fill(s.viaPermit2!, { permit2: permit2Name, name: spenderKind! }) : spenderKind;
   const riskLabel = {
-    malicious: s.badgeMalicious,
+    malicious: r.reason === "drainerList" ? s.badgeMaliciousList : s.badgeMalicious,
     high: s.badgeHigh,
     check: s.badgeCheck,
     known: s.badgeKnown,
@@ -485,6 +485,10 @@ function ApprovalRow({
   const days = Math.max(0, Math.round(((r.lastChange?.at ?? 0) - (r.spender.createdAt ?? 0)) / 86_400));
   const reasonText: Record<NonNullable<RatedApproval["reason"]>, string> = {
     malicious: fill(s.reasonMalicious!, { symbol: r.token.symbol }),
+    drainerList: fill(s.reasonDrainerList!, {
+      symbol: r.token.symbol,
+      lists: (r.spender.drainerList ?? []).map((l) => (l === "scamsniffer" ? "ScamSniffer" : "CRYPY")).join(", "),
+    }),
     wallet: s.reasonWallet!,
     disputed: fill(s.reasonDisputed!, { name: r.spender.name ?? "" }),
     newContract: fill(s.reasonNewContract!, { days }),
@@ -521,6 +525,9 @@ function ApprovalRow({
             )}
             {r.spender.goplus?.doubt && !r.spender.goplus.malicious && (
               <Badge className="bg-high/14 text-high">{s.badgeGoplusDoubt}</Badge>
+            )}
+            {(r.spender.drainerList?.length ?? 0) > 0 && r.reason !== "drainerList" && (
+              <Badge className="bg-critical/14 text-critical">{s.badgeDrainerList}</Badge>
             )}
             {r.reason === "disputed" && <Badge className="bg-high/14 text-high">{s.badgeDisputed}</Badge>}
             {r.reason === "newContract" && <Badge className="bg-high/14 text-high">{s.badgeNewContract}</Badge>}

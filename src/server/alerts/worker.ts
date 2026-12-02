@@ -19,6 +19,7 @@ import { pruneSaved } from "@/server/saved/store";
 import { pruneTokens } from "@/server/tokens/registry";
 import { PRICE_JOB_MS, runPriceJob } from "@/server/tokens/price-job";
 import { watchVisitorOutcomes } from "@/server/outcomes/watch";
+import { refreshSecurityLists } from "@/server/security/lists";
 
 /**
  * Runs the alerts inside the always-on server process (approved: a background checker about every minute):
@@ -33,6 +34,7 @@ const CHECK_MS = 60_000;
 const DELIVER_MS = 10_000;
 const USAGE_MS = 60_000;
 const HOUSEKEEPING_MS = 60 * 60_000;
+const LISTS_MS = 60 * 60_000;
 const TOKEN_CHECKS_MS = 10 * 60_000;
 
 const startedKey = Symbol.for("crypy.alertsWorker");
@@ -151,6 +153,20 @@ export function startAlertsWorker(): void {
       },
       "health",
       90_000,
+    );
+  // Public phishing and drainer lists (wallet-safety batch 1): checked every hour, downloaded once a day.
+  if (!skip.has("security-lists"))
+    every(
+      LISTS_MS,
+      async () => {
+        const result = await refreshSecurityLists();
+        const changed = Object.entries(result).filter(([, v]) => v.startsWith("updated"));
+        if (changed.length) console.log(`[crypy] security lists: ${changed.map(([k, v]) => `${k} ${v}`).join(", ")}`);
+        const failed = Object.entries(result).filter(([, v]) => v.startsWith("failed"));
+        if (failed.length) throw new Error(failed.map(([k, v]) => `${k} ${v}`).join("; "));
+      },
+      "security-lists",
+      20_000,
     );
   if (!skip.has("bot")) startTelegramBot();
 }

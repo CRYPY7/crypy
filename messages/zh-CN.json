@@ -950,21 +950,21 @@
       "seoDescription": "根据滑点容忍度计算最少收到数量，并计算 Uniswap v2 类池子中一笔兑换的价格影响。只读，在你的浏览器中计算，不会发送任何数据。"
     },
     "signature-decoder": {
-      "name": "签名请求解码器",
-      "shortName": "签名解码器",
-      "question": "我被要求签署的到底是什么？",
-      "description": "粘贴钱包要求你签署的内容，用通俗的话看清它允许做什么：代币 Permit、Permit2、NFT 订单和消息。",
-      "input": "一个签名请求",
-      "cta": "解码",
+      "name": "签名安全检查",
+      "shortName": "签名检查",
+      "question": "签这个安全吗？",
+      "description": "粘贴钱包要求你签名或发送的内容，用通俗的话看清它允许什么：permit、Permit2、全部授权、NFT 订单、Safe 交易、EIP-7702 委托和登录消息。",
+      "input": "签名或交易请求",
+      "cta": "检查",
       "features": [
-        "解释代币 Permit、Permit2 和市场订单",
-        "标出无上限数量、未知支出方和盲签",
-        "在你的浏览器中解码：不会签名或发送任何内容"
+        "清晰的结论：危险、警告、需核对，或未发现危险迹象",
+        "解释 permit、Permit2、全部授权、NFT 订单、Safe 交易和 EIP-7702 委托",
+        "可选：在公开的盗币地址列表中检查这些地址"
       ],
       "howTo": [
-        "复制钱包或网站显示的请求（类型化数据 JSON 或消息）。",
-        "粘贴到输入框中。",
-        "在决定之前，先看清签名会允许什么。"
+        "复制钱包或网站显示的请求（类型化数据、交易或消息）。",
+        "粘贴到输入框；如果是登录消息，再输入你当前所在的网站。",
+        "在决定之前，阅读结论以及签名后会允许什么。"
       ],
       "faq": [
         {
@@ -976,20 +976,24 @@
           "a": "许多钱包会显示签名请求的数据，或允许复制。开发者可以在页面的 eth_signTypedData_v4 或 personal_sign 调用中看到它。原样粘贴即可。"
         },
         {
-          "q": "CRYPY 会签名或发送任何内容吗？",
-          "a": "不会。它只在你的浏览器中读取你粘贴的内容。它无法签名：它无权访问你的钱包。"
+          "q": "CRYPY 会签名或发送任何东西吗？",
+          "a": "不会。它只在你的浏览器里读取你粘贴的内容，也无法签名：它无权访问你的钱包。只有当你点击“在盗币地址列表中检查地址”时，请求里的地址（仅此而已）才会发送到 CRYPY 进行查询。"
         },
         {
           "q": "CRYPY 没有标记的请求就安全吗？",
           "a": "不一定。CRYPY 能识别常见的请求类型并检查已知的危险信号，但无法了解所有应用。如果你不明白某个请求的作用，就不要签名。"
         },
         {
+          "q": "什么是 EIP-7702 授权？",
+          "a": "自以太坊 Pectra 升级起，钱包可以让一个合约以钱包的身份运行。钱包用它提供智能账户功能，但盗贼也在用：委托给“清扫”（sweeper）合约的钱包会失去每一笔转入的币。只在你自己钱包应用的设置里签署这类授权。"
+        },
+        {
           "q": "什么是 EIP-712 哈希？",
           "a": "钱包实际签署的值。有些钱包会显示它，你可以借此确认看到的是同一个请求。"
         }
       ],
-      "seoTitle": "钱包签名请求解码器（EIP-712） | CRYPY",
-      "seoDescription": "粘贴钱包签名请求，查看它允许做什么：代币 Permit、Permit2、NFT 挂单和消息，并标出危险信号。在你的浏览器中解码，不会签名或发送任何内容。"
+      "seoTitle": "签名安全检查：签这个安全吗？（Permit、7702）| CRYPY",
+      "seoDescription": "粘贴钱包的签名或交易请求，看看是否危险：permit、Permit2、全部授权、NFT 订单、EIP-7702 委托、盗币地址。"
     },
     "keccak-hash": {
       "name": "Keccak-256 哈希与函数选择器",
@@ -1512,6 +1516,48 @@
       "seoTitle": "Calldata Gas 计算器（EIP-7623 下限）| CRYPY",
       "seoDescription": "计算交易数据的固有 Gas：零字节与非零字节、合约创建和 Pectra 的 calldata 下限，并按你的 Gas 价格计算费用。",
       "shortName": "Calldata Gas"
+    },
+    "site-checker": {
+      "name": "网站安全检查",
+      "question": "这个加密网站是已知骗局吗？",
+      "description": "在连接钱包之前，用公开的钓鱼网站黑名单检查一个网站或链接，并识别仿冒真实加密网站的名称。",
+      "input": "网站或链接",
+      "cta": "检查网站",
+      "features": [
+        "与 MetaMask 和 ScamSniffer 的钓鱼黑名单比对",
+        "识别相似名称和免费托管上的仿冒页面",
+        "只发送网站名称：链接的其余部分绝不发送"
+      ],
+      "howTo": [
+        "复制你收到的链接，或输入网站名称。",
+        "点击“检查网站”。",
+        "在连接钱包或签署任何内容之前阅读结论。"
+      ],
+      "faq": [
+        {
+          "q": "结果来自哪里？",
+          "a": "来自钱包使用的两份公开黑名单：MetaMask 的 eth-phishing-detect 和 ScamSniffer 的公开诈骗数据库。CRYPY 每天下载一次，还会检查名称是否仿冒知名加密网站。"
+        },
+        {
+          "q": "“没有列表知道这个网站”是否意味着它安全？",
+          "a": "不是。每小时都有新的诈骗网站出现，而 ScamSniffer 的公开列表延迟 7 天发布。没有列表知道的网站可能是新的、小众的，或是刚出现的骗局。对意外收到的链接、空投和“领取”页面要格外小心。"
+        },
+        {
+          "q": "CRYPY 会向服务器发送什么？",
+          "a": "只发送网站名称，例如 app.example.com。路径、查询参数和 # 后面的内容都留在你的浏览器里，且不保存任何内容。"
+        },
+        {
+          "q": "我自己的真实网站被列入了名单，怎么办？",
+          "a": "请联系列表维护者复核：MetaMask 的列表在其 GitHub 页面（eth-phishing-detect），ScamSniffer 的列表通过其网站。CRYPY 原样展示这些列表，无法修改。"
+        },
+        {
+          "q": "真实的网站也会有危险吗？",
+          "a": "会。真实网站可能被黑，虚假广告也可能把你引到仿冒站。每次都要检查地址栏，并阅读钱包要求你签署的内容。"
+        }
+      ],
+      "seoTitle": "加密网站安全检查：钓鱼网站检测 | CRYPY",
+      "seoDescription": "用 MetaMask 和 ScamSniffer 的钓鱼黑名单检查加密网站或链接，并在连接钱包前识别仿冒域名。",
+      "shortName": "网站检查"
     }
   },
   "toolPage": {
@@ -2883,7 +2929,7 @@
         "reasonUnused": "您没有持有 {symbol}，所以目前没有风险。如果不再使用，可以放心撤销。",
         "revoke": "撤销",
         "howTitle": "我们如何检查。",
-        "how": "授权通过 GoPlus 的授权列表和 CRYPY 自己的检查找到（针对您持有的每个代币检查热门应用和 Permit2，以及您最近几小时对这些代币的授权）。显示的每个授权额度随后都在区块链上重新读取。\"当前风险\"是授权额度与您持有量中较小的那个，按链上价格计算。CRYPY 没能找到的授权不会显示，因此此列表可能不完整。",
+        "how": "授权通过 GoPlus 的授权列表和 CRYPY 自己的检查找到（针对您持有的每个代币检查热门应用和 Permit2，以及您最近几小时对这些代币的授权）。显示的每个授权额度随后都在区块链上重新读取。\"当前风险\"是授权额度与您持有量中较小的那个，按链上价格计算。CRYPY 没能找到的授权不会显示，因此此列表可能不完整。 每个授权对象还会与公开的盗币地址列表比对（ScamSniffer 的公开列表，延迟 7 天发布，以及 CRYPY 自己的列表）。",
         "howSafety": "撤销需要少量网络费，并在您自己的钱包中签名。CRYPY 从不索要您的助记词或私钥，未经您点击从不发送任何东西。",
         "goplusDown": "GoPlus 在 {chains} 上没有响应。那里只运行了 CRYPY 自己的检查（针对您持有的代币检查热门应用和 Permit2），因此对其他使用方的授权可能遗漏。请一分钟后重新检查。",
         "chainDown": "暂时无法读取 {chain}。请一分钟后重新检查。",
@@ -2943,12 +2989,15 @@
         "goplusPartial": "GoPlus 在 {chains} 上返回了部分列表，这对活跃钱包很常见。CRYPY 将其与自己的检查结合使用；仍可能遗漏一些授权。",
         "badgeNewContract": "新合约",
         "goplusName": "GoPlus 命名：{name}",
-        "reasonDisputed": "GoPlus 将此地址列为恶意，但 CRYPY 自己的列表将其识别为官方合约 {name}。钓鱼网站有时会通过官方合约发起授权，所以如果您不记得自己授权过，请撤销。",
+        "reasonDisputed": "GoPlus 或一份公开的盗币地址列表将此地址标记为恶意，但 CRYPY 自己的列表将其识别为 {name}，一个官方合约。钓鱼网站有时会通过官方合约索取授权，所以如果你不记得自己批准过，请撤销。",
         "badgeDisputed": "GoPlus：已标记",
         "checkOne": "1 个授权待检查",
         "checkOther": "{count} 个授权待检查",
         "checkBody": "没有授权指向钱包或被标记为恶意的地址，但这些授权指向 CRYPY 无法完全识别的合约。撤销您不认识或不再使用的授权。",
-        "recentSkipped": "暂时无法在 {chains} 上搜索您最近几小时的授权（节点响应慢）。其他检查找到的授权已显示；请一分钟后重新检查。"
+        "recentSkipped": "暂时无法在 {chains} 上搜索您最近几小时的授权（节点响应慢）。其他检查找到的授权已显示；请一分钟后重新检查。",
+        "reasonDrainerList": "一份公开的盗币和诈骗地址列表（{lists}）收录了这个授权对象。它现在和以后都能拿走你的 {symbol}：请撤销。",
+        "badgeDrainerList": "在盗币地址列表中",
+        "badgeMaliciousList": "恶意（盗币地址列表）"
       }
     },
     "activity": {
@@ -3093,6 +3142,25 @@
       "download": "下载 PNG",
       "close": "关闭",
       "local": "在你的浏览器中生成。仅限公开地址：切勿分享助记词或私钥。"
+    },
+    "delegation": {
+      "label": "EIP-7702 委托",
+      "title": {
+        "drainer": "此钱包在 {chain} 上把控制权交给了已知的盗币合约",
+        "wallet": "此钱包在 {chain} 上使用智能账户合约",
+        "unknown": "此钱包在 {chain} 上把控制权交给了未知合约"
+      },
+      "drainer": "通过 EIP-7702，此钱包运行的是一个被公开列表（{lists}）标记为“清扫”合约的代码：币一到账就会被转走。设置这种委托需要钱包的私钥，因此私钥已落入盗贼手中。",
+      "wallet": "通过 EIP-7702，此钱包运行的是 {name} 的代码，这是知名钱包厂商的智能账户合约。如果你在钱包里开启了智能账户功能，这是正常的。这只是关于代码的事实，不是安全承诺。",
+      "unknown": "通过 EIP-7702，此钱包运行的是一个 CRYPY 无法识别的合约的代码。这并不能证明有问题，但研究发现，迄今为止大多数委托指向盗贼使用的“清扫”合约。如果你没有亲自开启智能账户功能，请把这个钱包视为已被盗。",
+      "delegateLabel": "委托合约：",
+      "source": {
+        "verified": "源代码已公开（Sourcify）",
+        "not-found": "源代码未公开",
+        "unknown": "源代码未检查"
+      },
+      "whatNow": "要撤销委托，请使用钱包里切换回标准账户的选项。只有你能在自己的钱包里操作。",
+      "whatNowDrainer": "不要向这个地址转币：币会被转走。把剩余资产转到一个使用新助记词的新钱包，并撤销它的授权。只要盗贼还掌握私钥，撤销委托就没有用。"
     }
   },
   "wallet": {
@@ -4102,8 +4170,8 @@
       }
     },
     "signatureDecoder": {
-      "label": "钱包要求你签名的内容",
-      "placeholder": "粘贴请求：类型化数据（包含 types、domain、message 的 JSON）或消息文本、十六进制。",
+      "label": "钱包要求你签名或发送的内容",
+      "placeholder": "粘贴请求：类型化数据（包含 types、domain、message 的 JSON）、交易（包含 to、data、value 的 JSON）、EIP-7702 授权，或消息文本或十六进制内容。",
       "examples": "示例：",
       "examplePermit": "代币 Permit",
       "examplePermit2": "Permit2",
@@ -4136,7 +4204,26 @@
         "unreadableBytes": "这些字节不是可读文本，你无法知道自己将签署什么。除非你确切知道它是什么，否则不要签名。",
         "plainMessage": "一条普通消息：签名只证明钱包属于你，本身不会转移资金。",
         "signInMessage": "这看起来像登录消息。请确认其中提到的网站就是你当前访问的网站。",
-        "messageMentionsFunds": "文本中提到了授权、转账、领取或空投。消息本身无法转移资金，但骗子会用这些词诱导你接下来签署其他内容。"
+        "messageMentionsFunds": "文本中提到了授权、转账、领取或空投。消息本身无法转移资金，但骗子会用这些词诱导你接下来签署其他内容。",
+        "siweMessage": "这是 {domain} 的登录消息。请确认这就是你当前所在的网站。",
+        "siteMatches": "登录消息写的是 {domain}，与你输入的网站一致。",
+        "siteMismatch": "登录消息是给 {domain} 的，但你在 {site}。一个网站让你登录另一个网站，很可能是钓鱼。不要签名。",
+        "safeDelegatecall": "这笔 Safe 交易使用了 delegatecall：{to} 将以对 Safe 及其中所有资产的完全控制权运行自己的代码。",
+        "safeAdmin": "这笔 Safe 交易会改变谁控制这个 Safe（{action}）。",
+        "safeValue": "Safe 将发送 {value} wei 的原生币。",
+        "authorization": "签名会让 {delegate} 以你的钱包身份运行：它可以在授权覆盖的每条链上转走你的一切，且不会再次询问。",
+        "authorizationAllChains": "它覆盖所有链（chainId 0），而不只是一条。",
+        "authorizationReset": "这会移除你钱包的委托（恢复为标准账户）。",
+        "knownDrainer": "{name} 是已知的盗币合约。",
+        "knownDelegate": "该合约是 {name}，知名钱包厂商的智能账户。只在你自己钱包应用的设置中签署它。",
+        "unknownDelegate": "CRYPY 无法识别这个合约。迄今为止大多数委托指向“清扫”合约。不要签署网站要求的委托。",
+        "txApprove": "授权会让 {spender} 现在和以后都能从你的钱包花费这个代币，且不会再次询问。",
+        "txApproveAll": "授权会让 {spender} 拿走你持有的这个合集的全部 NFT，现在和以后都可以。这是 NFT 被盗最常见的方式。",
+        "txRevoke": "这会移除一项权限：不会交出任何东西。",
+        "txTransfer": "这会把代币发送到 {to}。请逐个字符核对地址。",
+        "txUnknownCall": "CRYPY 无法识别的调用（函数 {selector}）。请用交易数据解码器解码；如果不知道它做什么，就不要发送。",
+        "txValue": "它还会发送 {value} wei 的链上原生币。",
+        "txNoChain": "请求没有指定链：你的钱包将使用当前所在的链。"
       },
       "patterns": {
         "permit": "代币 Permit（ERC-2612）：支出授权",
@@ -4145,7 +4232,8 @@
         "permit2-batch": "Permit2：多个代币的支出授权",
         "permit2-transfer": "Permit2：一次性转账",
         "seaport": "市场订单（Seaport）",
-        "other": "类型化数据（未识别）"
+        "other": "类型化数据（未识别）",
+        "safe-tx": "Safe 多签交易"
       },
       "kindMessage": "消息",
       "kindHash": "原始哈希（盲签）",
@@ -4174,12 +4262,59 @@
       "allFields": "全部字段",
       "hash": "EIP-712 哈希",
       "hashHelp": "钱包实际签署的值。钱包显示该值时，可以与之核对。",
-      "local": "在你的浏览器中解码。不会签名、发送或查询任何内容；地址名称仅来自 CRYPY 自己的列表。",
+      "local": "在你的浏览器中读取。不会签名或发送任何内容，除非你点击盗币地址列表按钮（此时只发送地址）。名称来自 CRYPY 自己的列表。",
       "errors": {
         "empty": "",
         "json": "这不是有效的 JSON。请粘贴完整请求，包括开头和结尾的花括号。",
-        "not-typed-data": "此 JSON 不是 EIP-712 类型化数据：需要包含 types、primaryType 和 message。",
+        "not-typed-data": "这个 JSON 不是 CRYPY 能读取的签名或交易请求：类型化数据需要 types、primaryType 和 message；交易需要一个“to”地址。",
         "too-large": "内容过长，无法解码。"
+      },
+      "exampleApproveAll": "授权全部 NFT",
+      "exampleAuthorization": "EIP-7702 授权",
+      "siteLabel": "你当前所在的网站（可选）",
+      "siteHint": "用于登录消息：CRYPY 会检查消息里写的是否是这个网站。",
+      "verdict": {
+        "danger": {
+          "title": "危险：除非确定，否则不要签",
+          "body": "这个请求符合用于盗空钱包的模式。签名可能会交出你的代币、NFT，或钱包的控制权。"
+        },
+        "warning": {
+          "title": "警告：这会授予一项权限",
+          "body": "签名会让别人获得对你资金的真实权限。只在应用的真实网站上、为你信任的应用签名。"
+        },
+        "check": {
+          "title": "签名前请核对",
+          "body": "没有明显危险，但有需要留意的地方（见下文）。"
+        },
+        "noSigns": {
+          "title": "未发现危险迹象",
+          "body": "CRYPY 在这个请求中没有发现危险内容。这不是安全承诺：如果你不明白自己在签什么，就不要签。"
+        }
+      },
+      "txPatterns": {
+        "approve": "交易：代币授权",
+        "approve-all": "交易：授权某个合集的全部 NFT",
+        "revoke-all": "交易：撤销一项授权",
+        "transfer": "交易：代币转账",
+        "permit2-approve": "交易：Permit2 授权",
+        "send": "交易：发送币",
+        "call": "交易：合约调用（无法识别）"
+      },
+      "kindAuthorization": "EIP-7702 授权：把你钱包的控制权交给一个合约",
+      "to": "发送至",
+      "functionName": "函数",
+      "amount": "数量",
+      "coinValue": "发送的币",
+      "delegate": "委托合约",
+      "allChains": "所有链（chainId 0）",
+      "lists": {
+        "button": "在盗币地址列表中检查地址",
+        "checking": "检查中…",
+        "sends": "可选：在公开的盗币地址列表中查询此请求中的 {count} 个地址。只会发送这些地址。",
+        "clean": "这些地址都不在 CRYPY 检查的盗币地址列表中。",
+        "flagged": "{address} 在盗币地址列表中（{lists}）。不要签名。",
+        "failed": "暂时无法检查列表。请一分钟后再试。",
+        "late": "列表：ScamSniffer 的公开诈骗列表（延迟 7 天发布）和 CRYPY 自己的列表。可能缺少新的盗币地址。"
       }
     },
     "keccakHash": {
@@ -4732,6 +4867,64 @@
         "comma": "小数请用点（2.5）。",
         "too-large": "数值过大。",
         "too-precise": "小数位数过多。"
+      }
+    },
+    "siteChecker": {
+      "label": "网站或链接",
+      "placeholder": "app.example.com 或 https://…",
+      "check": "检查网站",
+      "checking": "检查中…",
+      "examples": "试试：",
+      "willSend": "只检查网站名称：{host}",
+      "verdict": {
+        "blocked": {
+          "title": "在钓鱼黑名单上：不要连接钱包",
+          "body": "一份公开黑名单将此网站标记为骗局。请关闭它，不要签署任何内容；如果已经连接或签名，请检查你的授权。"
+        },
+        "lookalike": {
+          "title": "看起来是真实网站的仿冒品",
+          "body": "这个名称与一个知名加密网站只差一个字母。骗子会注册这样的名称。请自己输入真实网站的地址。"
+        },
+        "caution": {
+          "title": "小心：名称中有警示迹象",
+          "body": "没有黑名单收录此网站，但它的名称带有诈骗页面常见的迹象（见下文）。这不能证明是骗局：请确认这是你想访问的网站。"
+        },
+        "known": {
+          "title": "在 MetaMask 的真实网站列表中",
+          "body": "MetaMask 将此网站列为真实网站。这不是安全承诺：真实网站也可能被黑。请检查地址栏，并阅读钱包要求你签署的内容。"
+        },
+        "unknown": {
+          "title": "没有列表知道这个网站",
+          "body": "它不在 CRYPY 检查的任何黑名单上，也不在 MetaMask 的真实网站列表中。这对新网站、小网站以及新出现的骗局都很常见。对不是你自己找到的链接要小心。"
+        }
+      },
+      "blockedBy": "收录于",
+      "sources": {
+        "metamask": "MetaMask 的 eth-phishing-detect 黑名单（{domain}）",
+        "scamsniffer": "ScamSniffer 诈骗数据库（{domain}）"
+      },
+      "lookalike": "像是：{site}",
+      "signals": {
+        "punycode": "名称使用了其他文字中的相似字母（以“xn--”开头），这是仿冒真实名称的常见手法。",
+        "ip": "链接指向一个裸 IP 地址，而不是网站名称。真实的加密网站不会这样做。",
+        "openHost": "它位于 {host}，任何人都能在几分钟内在这里发布页面。",
+        "brand": "名称包含“{brand}”，但它不是真正的网站 {official}。"
+      },
+      "signalsTitle": "警示迹象（启发式）",
+      "host": "已检查的网站",
+      "listsTitle": "已检查的列表",
+      "listAt": "{list}：{date} 的副本",
+      "listMissing": "{list}：暂无副本（稍后会再试）",
+      "delayNote": "ScamSniffer 的公开列表延迟 7 天发布，因此可能缺少最新的诈骗网站。",
+      "credit": "黑名单：MetaMask eth-phishing-detect 和 ScamSniffer scam-database，按其许可注明出处使用。",
+      "always": "没有任何工具能保证一个网站是安全的。每次都要检查地址栏，绝不要在任何网站上输入你的助记词。",
+      "errors": {
+        "empty": "请输入网站或链接。",
+        "invalid": "这看起来不像网站名称。",
+        "scheme": "只能检查网页链接（http 或 https）。",
+        "too-long": "这个链接太长了。",
+        "rateLimited": "短时间内检查次数过多。请等一分钟再试。",
+        "unavailable": "暂时无法检查。请一分钟后再试。"
       }
     }
   },

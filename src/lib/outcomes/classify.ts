@@ -23,6 +23,8 @@ export type OutcomeTool =
   | "portfolio-safety"
   | "timestamp-block"
   | "token-info"
+  | "site-check"
+  | "address-flags"
   | "account"
   | "pages";
 
@@ -40,6 +42,8 @@ export const OUTCOME_TOOLS: readonly OutcomeTool[] = [
   "portfolio-safety",
   "timestamp-block",
   "token-info",
+  "site-check",
+  "address-flags",
   "account",
   "pages",
 ];
@@ -154,6 +158,8 @@ export function toolForRoute(routePath: string): OutcomeTool | null {
     [/^\/api\/v1\/batch-balances/, "batch-balance"],
     [/^\/api\/v1\/blocks/, "timestamp-block"],
     [/^\/api\/v1\/token-info/, "token-info"],
+    [/^\/api\/v1\/site-check/, "site-check"],
+    [/^\/api\/v1\/address-flags/, "address-flags"],
     [/^\/api\/v1\/(account|auth|watchlist|alerts|portfolio)/, "account"],
   ];
   return rules.find(([pattern]) => pattern.test(p))?.[1] ?? null;
@@ -173,4 +179,9 @@ export function classifyPortfolioSafety(r: {
     ...(r.approvals === null ? ["approvals not checked"] : r.approvals.partial ? ["approvals partial"] : []),
     ...(r.flagged === null ? ["token flags not checked"] : r.flagged.skipped > 0 ? ["token flags partly skipped"] : []),
   ]);
+}
+
+/** Website Safety Check and address flags: partial while a list has no stored copy yet. */
+export function classifyLists(r: { missing: string[] }): Classified {
+  return partialOrFull(r.missing.map((m) => `list not loaded: ${m}`));
 }

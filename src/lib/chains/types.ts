@@ -26,6 +26,8 @@ export interface AddressLookup {
   hasActivity: boolean;
   /** EIP-7702: an account that has delegated its code to a contract. */
   delegated?: boolean;
+  /** EIP-7702: the contract it delegates to (checksummed), when delegated. */
+  delegate?: string;
   token?: TokenInfo;
   /** Native coin balance (ETH, BNB…), read with the lookup. */
   nativeBalance?: Amount;

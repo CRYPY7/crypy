@@ -3,8 +3,17 @@
 import { useId, useState } from "react";
 import { cn } from "@/lib/utils";
 import { type CommonStrings, LinkButton, Panel, ValueRow, fill, inputClass } from "../shared/ui";
-import { type DecodeError, type Decoded, type Party, type Severity, decodeSignatureRequest } from "./decode";
-import { exampleMessage, examplePermit, examplePermit2 } from "./examples";
+import {
+  type DecodeError,
+  type Decoded,
+  type Party,
+  type Severity,
+  type Verdict,
+  addressesIn,
+  decodeSignatureRequest,
+  verdictOf,
+} from "./decode";
+import { exampleApproveAll, exampleAuthorization, exampleMessage, examplePermit, examplePermit2 } from "./examples";
 
 export interface SignatureStrings {
   label: string;
@@ -13,6 +22,28 @@ export interface SignatureStrings {
   examplePermit: string;
   examplePermit2: string;
   exampleMessage: string;
+  exampleApproveAll: string;
+  exampleAuthorization: string;
+  siteLabel: string;
+  siteHint: string;
+  verdict: Record<Verdict, { title: string; body: string }>;
+  txPatterns: Record<string, string>;
+  kindAuthorization: string;
+  to: string;
+  functionName: string;
+  amount: string;
+  coinValue: string;
+  delegate: string;
+  allChains: string;
+  lists: {
+    button: string;
+    checking: string;
+    sends: string;
+    clean: string;
+    flagged: string;
+    failed: string;
+    late: string;
+  };
   never: string;
   results: string;
   findings: string;
@@ -60,7 +91,24 @@ export function SignatureDecoder({
 }) {
   const id = useId();
   const [text, setText] = useState("");
-  const result = text.trim() ? decodeSignatureRequest(text) : null;
+  const [site, setSite] = useState("");
+  const [lists, setLists] = useState<ListState>({ kind: "idle" });
+  const result = text.trim() ? decodeSignatureRequest(text, undefined, siteHost(site)) : null;
+  const addresses = result?.ok ? addressesIn(result.value) : [];
+  const key = addresses.join(",");
+  const listResult = lists.kind !== "idle" && lists.key === key ? lists : ({ kind: "idle" } as const);
+
+  async function checkLists() {
+    setLists({ kind: "loading", key });
+    try {
+      const response = await fetch(`/api/v1/address-flags?addresses=${addresses.join(",")}`);
+      const body = (await response.json()) as
+        { ok: true; data: { flagged: Record<string, string[]>; listAt: string | null } } | { ok: false };
+      setLists(body.ok ? { kind: "done", key, ...body.data } : { kind: "failed", key });
+    } catch {
+      setLists({ kind: "failed", key });
+    }
+  }
   const name = (p: Party | null) => (p ? (p.name ? `${p.name} (${p.address})` : p.address) : "—");
   const date = (seconds: number) =>
     new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(
@@ -96,6 +144,8 @@ export function SignatureDecoder({
             [strings.examplePermit, examplePermit],
             [strings.examplePermit2, examplePermit2],
             [strings.exampleMessage, exampleMessage],
+            [strings.exampleApproveAll, exampleApproveAll],
+            [strings.exampleAuthorization, exampleAuthorization],
           ] as const
         ).map(([label, value]) => (
           <button
@@ -111,9 +161,31 @@ export function SignatureDecoder({
         <LinkButton onClick={() => setText("")}>{common.clear}</LinkButton>
       </div>
 
+      <label htmlFor={`${id}-site`} className="mt-4 mb-1.5 block text-sm font-medium">
+        {strings.siteLabel}
+      </label>
+      <input
+        id={`${id}-site`}
+        type="text"
+        inputMode="url"
+        autoComplete="off"
+        autoCapitalize="none"
+        spellCheck={false}
+        dir="ltr"
+        value={site}
+        placeholder="app.example.com"
+        aria-describedby={`${id}-site-hint`}
+        onChange={(e) => setSite(e.target.value)}
+        className={`${inputClass} technical text-sm`}
+      />
+      <p id={`${id}-site-hint`} className="mt-1.5 text-sm text-muted-foreground">
+        {strings.siteHint}
+      </p>
+
       {result?.ok && (
         <section aria-labelledby={`${id}-results`} aria-live="polite" className="mt-6 border-t border-border pt-5">
-          <h2 id={`${id}-results`} className="font-heading text-lg font-semibold">
+          <VerdictBox verdict={verdictOf(result.value.findings)} strings={strings} />
+          <h2 id={`${id}-results`} className="mt-4 font-heading text-lg font-semibold">
             {headline(result.value, strings)}
           </h2>
           <h3 className="mt-4 text-sm font-semibold">{strings.findings}</h3>
@@ -125,6 +197,27 @@ export function SignatureDecoder({
               </li>
             ))}
           </ul>
+          {addresses.length > 0 && (
+            <div className="mt-4 rounded-xl border border-border p-3 text-sm">
+              {listResult.kind === "done" ? (
+                <ListAnswer result={listResult} strings={strings} />
+              ) : listResult.kind === "failed" ? (
+                <p className="text-critical">{strings.lists.failed}</p>
+              ) : (
+                <p className="text-muted-foreground">{fill(strings.lists.sends, { count: addresses.length })}</p>
+              )}
+              {listResult.kind !== "done" && (
+                <button
+                  type="button"
+                  onClick={() => void checkLists()}
+                  disabled={listResult.kind === "loading"}
+                  className="mt-2 rounded-full border border-border px-3 py-1 text-sm font-medium hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/25 focus-visible:outline-none disabled:opacity-60"
+                >
+                  {listResult.kind === "loading" ? strings.lists.checking : strings.lists.button}
+                </button>
+              )}
+            </div>
+          )}
           <Details value={result.value} strings={strings} common={common} name={name} date={date} />
         </section>
       )}
@@ -133,9 +226,71 @@ export function SignatureDecoder({
   );
 }
 
+type ListState =
+  | { kind: "idle" }
+  | { kind: "loading"; key: string }
+  | { kind: "failed"; key: string }
+  | { kind: "done"; key: string; flagged: Record<string, string[]>; listAt: string | null };
+
+/** The host name of what the visitor typed in "Website you're on" (path and protocol dropped). */
+function siteHost(value: string): string | undefined {
+  const text = value.trim();
+  if (!text) return undefined;
+  try {
+    return new URL(/^[a-z]+:\/\//i.test(text) ? text : `https://${text}`).host.toLowerCase();
+  } catch {
+    return undefined;
+  }
+}
+
+const verdictTone: Record<Verdict, string> = {
+  danger: "border-critical/50 bg-critical/14 text-critical",
+  warning: "border-high/50 bg-high/14 text-high",
+  check: "border-medium/50 bg-medium/14 text-medium",
+  noSigns: "border-border bg-muted text-foreground",
+};
+
+function VerdictBox({ verdict, strings }: { verdict: Verdict; strings: SignatureStrings }) {
+  return (
+    <div
+      role="status"
+      data-testid="signature-verdict"
+      className={cn("rounded-xl border px-4 py-3", verdictTone[verdict])}
+    >
+      <p className="font-semibold">{strings.verdict[verdict].title}</p>
+      <p className="mt-1 text-sm text-foreground">{strings.verdict[verdict].body}</p>
+    </div>
+  );
+}
+
+function ListAnswer({ result, strings }: { result: Extract<ListState, { kind: "done" }>; strings: SignatureStrings }) {
+  const flagged = Object.entries(result.flagged);
+  return (
+    <div data-testid="signature-lists">
+      {flagged.length === 0 ? (
+        <p>{strings.lists.clean}</p>
+      ) : (
+        <ul className="flex flex-col gap-1 text-critical">
+          {flagged.map(([address, sources]) => (
+            <li key={address}>
+              {fill(strings.lists.flagged, {
+                address,
+                lists: sources.map((s) => (s === "scamsniffer" ? "ScamSniffer" : "CRYPY")).join(", "),
+              })}
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-1 text-muted-foreground">{strings.lists.late}</p>
+    </div>
+  );
+}
+
 function headline(value: Decoded, strings: SignatureStrings): string {
   if (value.kind === "message") return strings.kindMessage;
   if (value.kind === "hash") return strings.kindHash;
+  if (value.kind === "authorization") return strings.kindAuthorization;
+  if (value.kind === "transaction") return strings.txPatterns[value.pattern] ?? value.pattern;
   return strings.patterns[value.pattern] ?? value.primaryType;
 }
 
@@ -163,6 +318,40 @@ function Details({
     return (
       <dl className="mt-4">
         <ValueRow label={strings.hash} value={value.hash} common={common} />
+      </dl>
+    );
+  const chainName = (c: { id: number | null; name: string | null }) =>
+    c.name ?? (c.id !== null ? fill(strings.unknownChain, { id: c.id }) : "—");
+  if (value.kind === "authorization")
+    return (
+      <dl className="mt-4">
+        <ValueRow label={strings.delegate} value={name(value.delegate)} common={common} />
+        <ValueRow
+          label={strings.chain}
+          value={value.allChains ? strings.allChains : chainName(value.chain)}
+          technical={false}
+          common={common}
+        />
+      </dl>
+    );
+  if (value.kind === "transaction")
+    return (
+      <dl className="mt-4">
+        <ValueRow label={strings.to} value={name(value.to)} common={common} />
+        <ValueRow label={strings.chain} value={chainName(value.chain)} technical={false} common={common} />
+        {value.functionName && <ValueRow label={strings.functionName} value={value.functionName} common={common} />}
+        {value.spender && <ValueRow label={strings.spender} value={name(value.spender)} common={common} />}
+        {value.amount !== null && (
+          <ValueRow
+            label={strings.amount}
+            value={value.unlimited ? strings.unlimited : `${value.amount} ${strings.rawAmount}`}
+            common={common}
+          />
+        )}
+        {value.value !== "0" && <ValueRow label={strings.coinValue} value={`${value.value} wei`} common={common} />}
+        {value.delegates.map((d) => (
+          <ValueRow key={d.address} label={strings.delegate} value={name(d)} common={common} />
+        ))}
       </dl>
     );
   return (

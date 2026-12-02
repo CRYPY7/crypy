@@ -5,15 +5,15 @@ the 291 tools of the owner's "Web3 Tool Decision Catalog" (2026-11-24), each wit
 CRYPY, what already covers it, priority and the owner's decision. The catalog is the long-term backlog, not
 permission to build everything: only rows marked **Approved for development** are built, one batch at a time.
 
-## Statuses (2026-11-26, after U5 and the JSON Diff removal)
+## Statuses (2026-12-02, after wallet-safety batch 1)
 
 | Status                       | Count | Meaning                                                                                             |
 | ---------------------------- | ----- | --------------------------------------------------------------------------------------------------- |
-| Existing / Verified          | 98    | Live in CRYPY and covered by automated tests                                                        |
-| Existing / Needs improvement | 35    | Partly there (e.g. EVM only, known ABIs only, no standalone tool)                                   |
+| Existing / Verified          | 100   | Live in CRYPY and covered by automated tests                                                        |
+| Existing / Needs improvement | 34    | Partly there (e.g. EVM only, known ABIs only, no standalone tool)                                   |
 | Approved for development     | 0     | U1–U5 all built; the next batch waits for the owner's choice                                        |
 | Planned                      | 32    | Worth doing; not scheduled                                                                          |
-| Deferred                     | 120   | Needs the indexer (M5.5 Stage 2), always-on workers or a new chain family                           |
+| Deferred                     | 119   | Needs the indexer (M5.5 Stage 2), always-on workers or a new chain family                           |
 | Rejected                     | 6     | Tax classification, address risk context, wallet clusters, cross-chain flows, NFT floors, JSON diff |
 
 ## Utilities track (owner decision 2026-11-24)
@@ -41,3 +41,16 @@ Rules for each batch: built directly without design approval first (owner decisi
 Beta languages in one pass before it is deployed (missing ones show in English meanwhile and the check counts them);
 Learn guides only where they really help, English first, translated later; every result is computed in the browser and
 a browser test checks that nothing typed is sent anywhere; exact BigInt maths for on-chain amounts, and estimates say so.
+
+## Owner's feature checklist (2026-12-02)
+
+Every catalog row not yet built (187) plus 42 roadmap items outside the catalog (X-01 … X-42) are rated in the Sheet
+**"CRYPY — Feature priority checklist"** (https://claude.ai/artifact/Vwt7WLAXXdv6ydvZq83QNe): usefulness in
+November 2026, effort, status and the owner's choice (Claude's picks accepted: 15 make first, 156 later, 58 don't
+make). The checklist decides the order; this registry keeps the catalog statuses.
+
+- **Wallet-safety batch 1, built 2026-12-02 (checklist #1–#4):** Signature Safety Checker (X-01, the signature
+  decoder upgraded: verdict, transactions, EIP-7702 authorizations, Safe transactions, sign-in site check, opt-in
+  drainer-list check), Website Safety Check (X-02, new tool `site-checker`), EIP-7702 delegation check on address
+  pages (F-046 → Existing / Verified), known drainer spenders in Approvals (F-054 → Existing / Verified). Lists:
+  MetaMask eth-phishing-detect and ScamSniffer scam-database (see ARCHITECTURE.md §12x).

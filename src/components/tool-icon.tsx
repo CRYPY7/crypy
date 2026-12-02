@@ -17,6 +17,7 @@ import {
   FileCode,
   Gauge,
   GitCompare,
+  Globe,
   Image,
   FileSignature,
   Hash,
@@ -72,6 +73,7 @@ const icons = {
   "git-compare": GitCompare,
   image: Image,
   gauge: Gauge,
+  globe: Globe,
 } satisfies Record<ToolIconName, React.ComponentType<LucideProps>>;
 
 /** Server-rendered tool icon. Decorative: the tool name is always shown as text. */

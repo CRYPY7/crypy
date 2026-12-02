@@ -950,21 +950,21 @@
       "seoDescription": "Bir kayma toleransından asgari alınan miktarı ve Uniswap v2 tarzı bir havuzda bir takasın fiyat etkisini hesaplayın. Salt okunur, tarayıcınızda."
     },
     "signature-decoder": {
-      "name": "İmza isteği çözücü",
-      "shortName": "İmza çözücü",
-      "question": "Benden ne imzalamam isteniyor?",
-      "description": "Cüzdanınızın imzalamanızı istediği şeyi yapıştırın ve neye izin verdiğini sade bir dille görün: token permit'leri, Permit2, NFT emirleri ve mesajlar.",
-      "input": "Bir imza isteği",
-      "cta": "Çöz",
+      "name": "İmza Güvenlik Kontrolü",
+      "shortName": "İmza Kontrolü",
+      "question": "Bunu imzalamak güvenli mi?",
+      "description": "Cüzdanınızın imzalamanızı ya da göndermenizi istediği şeyi yapıştırın ve neye izin verdiğini sade bir dille görün: permit, Permit2, tümünü onaylama, NFT emirleri, Safe işlemleri, EIP-7702 yetkilendirmeleri ve giriş mesajları.",
+      "input": "Bir imza ya da işlem isteği",
+      "cta": "Kontrol et",
       "features": [
-        "Token permit'lerini, Permit2'yi ve pazar yeri emirlerini açıklar",
-        "Sınırsız miktarları, bilinmeyen harcayıcıları ve kör imzaları işaretler",
-        "Tarayıcınızda çözülür: hiçbir şey imzalanmaz veya gönderilmez"
+        "Net bir sonuç: tehlike, uyarı, kontrol edin ya da tehlike işareti yok",
+        "Permit, Permit2, tümünü onaylama, NFT emirleri, Safe işlemleri ve EIP-7702 yetkilendirmelerini açıklar",
+        "Adreslerin herkese açık drainer listelerinde isteğe bağlı kontrolü"
       ],
       "howTo": [
-        "Cüzdanınızın veya sitenin gösterdiği isteği kopyalayın (türlendirilmiş veri JSON'u veya mesaj).",
-        "Kutuya yapıştırın.",
-        "Karar vermeden önce imzalamanın neye izin vereceğini okuyun."
+        "Cüzdanınızın ya da sitenin gösterdiği isteği kopyalayın (tipli veri, işlem ya da mesaj).",
+        "Kutuya yapıştırın; bir giriş mesajıysa bulunduğunuz siteyi de yazın.",
+        "Karar vermeden önce sonucu ve imzanın neye izin vereceğini okuyun."
       ],
       "faq": [
         {
@@ -976,20 +976,24 @@
           "a": "Birçok cüzdan bir imza isteğinin verilerini gösterir veya kopyalamanıza izin verir. Geliştiriciler bunu sayfanın eth_signTypedData_v4 veya personal_sign çağrısında görebilir. Olduğu gibi yapıştırın."
         },
         {
-          "q": "CRYPY bir şey imzalar veya gönderir mi?",
-          "a": "Hayır. Yalnızca yapıştırdığınızı tarayıcınızda okur. İmzalayamaz: cüzdanınıza erişimi yoktur."
+          "q": "CRYPY bir şey imzalar ya da gönderir mi?",
+          "a": "Hayır. Yapıştırdığınız metni tarayıcınızda okur ve imza atamaz: cüzdanınıza erişimi yoktur. Yalnızca “Adresleri drainer listelerinde kontrol et” düğmesine basarsanız isteğin içindeki adresler (başka hiçbir şey değil) sorgulanmak üzere CRYPY'ye gönderilir."
         },
         {
           "q": "CRYPY'nin işaretlemediği bir istek güvenli midir?",
           "a": "Mutlaka değil. CRYPY yaygın istek türlerini tanır ve bilinen tehlike işaretlerini kontrol eder; her uygulamayı bilemez. Bir isteğin ne yaptığını anlamıyorsanız imzalamayın."
         },
         {
+          "q": "EIP-7702 yetkilendirmesi nedir?",
+          "a": "Ethereum'un Pectra güncellemesinden beri bir cüzdan, bir sözleşmenin cüzdan gibi çalışmasına izin verebilir. Cüzdanlar bunu akıllı hesap özellikleri için kullanır, ama hırsızlar da kullanır: bir “sweeper” sözleşmesine yetki vermiş cüzdan, gelen her coin'i kaybeder. Bunu yalnızca kendi cüzdan uygulamanızın ayarlarından imzalayın."
+        },
+        {
           "q": "EIP-712 hash nedir?",
           "a": "Cüzdanınızın gerçekte imzaladığı değer. Bazı cüzdanlar bunu gösterir; böylece aynı isteğe baktığınızı kontrol edebilirsiniz."
         }
       ],
-      "seoTitle": "Cüzdan imza isteği çözücü (EIP-712) | CRYPY",
-      "seoDescription": "Bir cüzdan imza isteğini yapıştırın ve neye izin verdiğini görün: token permit'leri, Permit2, NFT satışları ve mesajlar, tehlike işaretleriyle. Tarayıcınızda."
+      "seoTitle": "İmza Güvenlik Kontrolü: İmzalamak Güvenli mi? | CRYPY",
+      "seoDescription": "Cüzdanınızdaki imza ya da işlem isteğini yapıştırın ve tehlikeli olup olmadığını görün: permit, Permit2, tümünü onaylama, NFT emirleri, EIP-7702, drainer'lar."
     },
     "keccak-hash": {
       "name": "Keccak-256 Hash ve Fonksiyon Seçici",
@@ -1512,6 +1516,48 @@
       "seoTitle": "Calldata Gas Hesaplayıcı (EIP-7623 Tabanı) | CRYPY",
       "seoDescription": "İşlem verisinin içsel gas'ını hesaplayın: sıfır ve sıfır olmayan baytlar, kontrat oluşturma ve Pectra calldata tabanı; gas fiyatınızdaki maliyetle.",
       "shortName": "Calldata Gas"
+    },
+    "site-checker": {
+      "name": "Web Sitesi Güvenlik Kontrolü",
+      "question": "Bu kripto sitesi bilinen bir dolandırıcılık mı?",
+      "description": "Cüzdanınızı bağlamadan önce bir web sitesini ya da bağlantıyı herkese açık kimlik avı engel listelerinde kontrol edin ve gerçek kripto sitelerini taklit eden adları fark edin.",
+      "input": "Bir web sitesi ya da bağlantı",
+      "cta": "Siteyi kontrol et",
+      "features": [
+        "MetaMask'in ve ScamSniffer'ın kimlik avı engel listeleriyle karşılaştırılır",
+        "Benzer adları ve ücretsiz barındırmadaki sahte sayfaları fark eder",
+        "Yalnızca site adı gönderilir: bağlantının geri kalanı asla gönderilmez"
+      ],
+      "howTo": [
+        "Size gönderilen bağlantıyı kopyalayın ya da sitenin adını yazın.",
+        "“Siteyi kontrol et” düğmesine basın.",
+        "Cüzdanınızı bağlamadan ya da bir şey imzalamadan önce sonucu okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Sonuçlar nereden geliyor?",
+          "a": "Cüzdanların kullandığı iki herkese açık engel listesinden: MetaMask'in eth-phishing-detect listesi ve ScamSniffer'ın açık dolandırıcılık veritabanı. CRYPY bunları günde bir kez indirir ve ayrıca adın ünlü kripto sitelerini taklit edip etmediğine bakar."
+        },
+        {
+          "q": "“Bu siteyi hiçbir liste bilmiyor” güvenli olduğu anlamına mı gelir?",
+          "a": "Hayır. Her saat yeni dolandırıcılık siteleri açılıyor ve ScamSniffer'ın açık listesi 7 gün gecikmeyle yayımlanıyor. Hiçbir listenin bilmediği bir site yeni, küçük ya da taze bir dolandırıcılık olabilir. Beklenmedik bağlantılara, airdrop'lara ve “claim” sayfalarına dikkat edin."
+        },
+        {
+          "q": "CRYPY sunucusuna ne gönderir?",
+          "a": "Yalnızca sitenin adını, örneğin app.example.com. Yol, sorgu ve # işaretinden sonraki her şey tarayıcınızda kalır ve hiçbir şey saklanmaz."
+        },
+        {
+          "q": "Gerçek bir sitem listede. Ne yapabilirim?",
+          "a": "Listeyi yönetenlerden inceleme isteyin: MetaMask'in listesi için GitHub sayfası (eth-phishing-detect), ScamSniffer'ınki için web sitesi. CRYPY listeleri olduğu gibi gösterir, değiştiremez."
+        },
+        {
+          "q": "Gerçek bir site yine de tehlikeli olabilir mi?",
+          "a": "Evet. Gerçek siteler hacklenebilir ve sahte reklamlar kopyalara götürebilir. Adres çubuğunu her zaman kontrol edin ve cüzdanınızın imzalamanızı istediği şeyi okuyun."
+        }
+      ],
+      "seoTitle": "Kripto Web Sitesi Güvenlik Kontrolü | CRYPY",
+      "seoDescription": "Bir kripto sitesini ya da bağlantıyı MetaMask ve ScamSniffer kimlik avı listelerinde kontrol edin ve cüzdanınızı bağlamadan önce taklit alan adlarını fark edin.",
+      "shortName": "Site Kontrolü"
     }
   },
   "toolPage": {
@@ -2883,7 +2929,7 @@
         "reasonUnused": "Hiç {symbol} tutmuyorsunuz, bu yüzden bugün risk altında bir şey yok. Artık kullanmıyorsanız gönül rahatlığıyla iptal edebilirsiniz.",
         "revoke": "İptal et",
         "howTitle": "Nasıl kontrol ettik.",
-        "how": "Onaylar GoPlus'ın onay listesi ve CRYPY'nin kendi kontrolleriyle bulundu (tuttuğunuz her token için popüler uygulamalar ve Permit2, ayrıca bu tokenlar için son birkaç saatteki onaylarınız). Gösterilen her izin ardından blokzincirden yeniden okundu. \"Şu an risk altında\", izin ile tuttuğunuz miktarın küçük olanıdır, zincir üstü fiyatlarla. CRYPY'nin bulamadığı bir onay gösterilmez, bu yüzden bu liste eksik olabilir.",
+        "how": "Onaylar GoPlus'ın onay listesi ve CRYPY'nin kendi kontrolleriyle bulundu (tuttuğunuz her token için popüler uygulamalar ve Permit2, ayrıca bu tokenlar için son birkaç saatteki onaylarınız). Gösterilen her izin ardından blokzincirden yeniden okundu. \"Şu an risk altında\", izin ile tuttuğunuz miktarın küçük olanıdır, zincir üstü fiyatlarla. CRYPY'nin bulamadığı bir onay gösterilmez, bu yüzden bu liste eksik olabilir. Her harcayıcı ayrıca herkese açık drainer listeleriyle karşılaştırılır (ScamSniffer'ın 7 gün gecikmeyle yayımlanan açık listesi ve CRYPY'nin kendi listesi).",
         "howSafety": "İptal etmek küçük bir ağ ücreti tutar ve kendi cüzdanınızda imzalanır. CRYPY asla kurtarma ifadenizi veya özel anahtarınızı istemez ve tıklamanız olmadan hiçbir şey göndermez.",
         "goplusDown": "GoPlus {chains} üzerinde yanıt vermedi. Orada yalnızca CRYPY'nin kendi kontrolleri çalıştı (tuttuğunuz tokenlar için popüler uygulamalar ve Permit2), bu yüzden diğer harcayıcılara verilen onaylar eksik olabilir. Bir dakika sonra tekrar kontrol edin.",
         "chainDown": "{chain} şu anda okunamadı. Bir dakika sonra tekrar kontrol edin.",
@@ -2943,12 +2989,15 @@
         "goplusPartial": "GoPlus {chains} üzerinde kısmi bir liste gönderdi; yoğun cüzdanlarda bu yaygındır. CRYPY onu kendi kontrolleriyle birlikte kullandı; bazı onaylar yine de eksik olabilir.",
         "badgeNewContract": "Yeni kontrat",
         "goplusName": "GoPlus'a göre adı: {name}",
-        "reasonDisputed": "GoPlus bu adresi kötü niyetli olarak listeliyor, ancak CRYPY'nin kendi listesi onu resmî bir kontrat olan {name} olarak tanımlıyor. Kimlik avı siteleri bazen onayları resmî kontratlar üzerinden gönderir, bu yüzden kendiniz onayladığınızı hatırlamıyorsanız iptal edin.",
+        "reasonDisputed": "GoPlus ya da herkese açık bir drainer listesi bu adresi kötü amaçlı olarak işaretliyor, ancak CRYPY'nin kendi listesi onu resmî bir sözleşme olan {name} olarak tanımlıyor. Kimlik avı siteleri bazen onayları resmî sözleşmeler üzerinden ister; bu yüzden onayı kendiniz verdiğinizi hatırlamıyorsanız iptal edin.",
         "badgeDisputed": "GoPlus: işaretli",
         "checkOne": "Kontrol edilecek 1 onay",
         "checkOther": "Kontrol edilecek {count} onay",
         "checkBody": "Hiçbiri bir cüzdana veya kötü niyetli olarak işaretlenmiş bir adrese gitmiyor, ancak bunlar CRYPY'nin tam olarak tanımlayamadığı kontratlara gidiyor. Tanımadıklarınızı veya artık kullanmadıklarınızı iptal edin.",
-        "recentSkipped": "Son birkaç saatteki onaylarınız şu anda {chains} üzerinde aranamadı (düğüm yavaştı). Diğer kontrollerle bulunan onaylar gösteriliyor; bir dakika sonra tekrar kontrol edin."
+        "recentSkipped": "Son birkaç saatteki onaylarınız şu anda {chains} üzerinde aranamadı (düğüm yavaştı). Diğer kontrollerle bulunan onaylar gösteriliyor; bir dakika sonra tekrar kontrol edin.",
+        "reasonDrainerList": "Herkese açık bir drainer ve dolandırıcılık adresi listesi ({lists}) bu harcayıcıyı içeriyor. {symbol} varlıklarınızı şimdi ve daha sonra alabilir: iptal edin.",
+        "badgeDrainerList": "Bir drainer listesinde",
+        "badgeMaliciousList": "Kötü amaçlı (drainer listesi)"
       }
     },
     "activity": {
@@ -3093,6 +3142,25 @@
       "download": "PNG indir",
       "close": "Kapat",
       "local": "Tarayıcınızda oluşturuldu. Yalnızca açık adres: kurtarma ifadesini veya özel anahtarı asla paylaşmayın."
+    },
+    "delegation": {
+      "label": "EIP-7702 yetkilendirmesi",
+      "title": {
+        "drainer": "Bu cüzdan {chain} üzerinde kontrolü bilinen bir drainer'a veriyor",
+        "wallet": "Bu cüzdan {chain} üzerinde bir akıllı hesap sözleşmesi kullanıyor",
+        "unknown": "Bu cüzdan {chain} üzerinde kontrolü bilinmeyen bir sözleşmeye veriyor"
+      },
+      "drainer": "EIP-7702 ile bu cüzdan, herkese açık bir listenin ({lists}) “sweeper” olarak tanımladığı bir sözleşmenin kodunu çalıştırıyor: gelen coin'leri hemen başka yere gönderir. Bunu kurmak için cüzdanın özel anahtarı gerekir; yani anahtar bir hırsızın elinde.",
+      "wallet": "EIP-7702 ile bu cüzdan, bilinen bir cüzdan üreticisinin akıllı hesap sözleşmesi olan {name} kodunu çalıştırıyor. Cüzdanınızda akıllı hesap özelliklerini açtıysanız bu normaldir. Bu, kod hakkında bir bilgidir; güvenlik garantisi değildir.",
+      "unknown": "EIP-7702 ile bu cüzdan, CRYPY'nin tanımlayamadığı bir sözleşmenin kodunu çalıştırıyor. Bu bir sorunun kanıtı değil, ancak araştırmalar şimdiye kadarki yetkilendirmelerin çoğunun hırsızların kullandığı “sweeper” sözleşmelerine işaret ettiğini gösterdi. Akıllı hesap özelliklerini kendiniz açmadıysanız cüzdanı ele geçirilmiş sayın.",
+      "delegateLabel": "Yetkili sözleşme:",
+      "source": {
+        "verified": "kaynak kod yayımlanmış (Sourcify)",
+        "not-found": "kaynak kod yayımlanmamış",
+        "unknown": "kaynak kod kontrol edilmedi"
+      },
+      "whatNow": "Yetkilendirmeyi geri almak için cüzdanınızdaki standart hesaba dönme seçeneğini kullanın. Bunu yalnızca siz, kendi cüzdanınızdan yapabilirsiniz.",
+      "whatNowDrainer": "Bu adrese coin göndermeyin: hemen çekilir. Kalan her şeyi yeni bir kurtarma ifadesine sahip yeni bir cüzdana taşıyın ve onaylarını iptal edin. Hırsız anahtarı elinde tuttuğu sürece yetkilendirmeyi geri almak işe yaramaz."
     }
   },
   "wallet": {
@@ -4102,8 +4170,8 @@
       }
     },
     "signatureDecoder": {
-      "label": "Cüzdanın imzalamanızı istediği şey",
-      "placeholder": "İsteği yapıştırın: türlendirilmiş veri (types, domain, message içeren JSON) veya mesaj metni ya da hex.",
+      "label": "Cüzdanın imzalamanızı ya da göndermenizi istediği şey",
+      "placeholder": "İsteği yapıştırın: tipli veri (types, domain, message içeren JSON), bir işlem (to, data, value içeren JSON), bir EIP-7702 yetkilendirmesi ya da mesaj metni veya hex.",
       "examples": "Örnekler:",
       "examplePermit": "Token permit",
       "examplePermit2": "Permit2",
@@ -4136,7 +4204,26 @@
         "unreadableBytes": "Bu baytlar okunabilir metin değil, bu yüzden ne imzalayacağınızı bilemezsiniz. Tam olarak ne olduğunu bilmiyorsanız imzalamayın.",
         "plainMessage": "Düz bir mesaj: imzalamak cüzdanın size ait olduğunu kanıtlar ve tek başına fon taşımaz.",
         "signInMessage": "Bir giriş mesajına benziyor. İçinde adı geçen sitenin bulunduğunuz site olduğunu kontrol edin.",
-        "messageMentionsFunds": "Metinde onay, transfer, talep veya airdrop geçiyor. Bir mesaj tek başına fon taşıyamaz, ama dolandırıcılar bu kelimeleri sonradan başka şeyler imzalatmak için kullanır."
+        "messageMentionsFunds": "Metinde onay, transfer, talep veya airdrop geçiyor. Bir mesaj tek başına fon taşıyamaz, ama dolandırıcılar bu kelimeleri sonradan başka şeyler imzalatmak için kullanır.",
+        "siweMessage": "{domain} için bir giriş mesajı. Bulunduğunuz sitenin bu olduğunu kontrol edin.",
+        "siteMatches": "Giriş mesajı, girdiğiniz site olan {domain} adını taşıyor.",
+        "siteMismatch": "Giriş mesajı {domain} için, ama siz {site} üzerindesiniz. Başka bir siteye giriş yapmanızı isteyen bir site büyük olasılıkla kimlik avıdır. İmzalamayın.",
+        "safeDelegatecall": "Bu Safe işlemi delegatecall kullanıyor: {to}, Safe ve içindeki her şey üzerinde tam kontrolle kendi kodunu çalıştırır.",
+        "safeAdmin": "Bu Safe işlemi Safe'i kimin kontrol ettiğini değiştiriyor ({action}).",
+        "safeValue": "Safe, yerel coin'inden {value} wei gönderecek.",
+        "authorization": "İmzalamak, {delegate} sözleşmesinin cüzdanınız gibi çalışmasına izin verir: yetkilendirmenin kapsadığı her ağda sahip olduğunuz her şeyi yeniden sormadan taşıyabilir.",
+        "authorizationAllChains": "Yalnızca bir ağı değil, tüm ağları kapsıyor (chainId 0).",
+        "authorizationReset": "Bu, cüzdanınızın yetkilendirmesini kaldırır (standart hesaba döner).",
+        "knownDrainer": "{name} bilinen bir drainer sözleşmesidir.",
+        "knownDelegate": "Sözleşme {name}; bilinen bir cüzdan üreticisinin akıllı hesabı. Bunu yalnızca kendi cüzdan uygulamanızın ayarlarından imzalayın.",
+        "unknownDelegate": "CRYPY bu sözleşmeyi tanımlayamıyor. Şimdiye kadar görülen yetkilendirmelerin çoğu “sweeper” sözleşmelerine işaret ediyor. Bir web sitesinin istediği yetkilendirmeyi imzalamayın.",
+        "txApprove": "Onaylamak, {spender} adresinin bu token'ı cüzdanınızdan şimdi ve daha sonra, yeniden sormadan harcamasına izin verir.",
+        "txApproveAll": "Onaylamak, {spender} adresinin bu koleksiyondan sahip olduğunuz tüm NFT'leri şimdi ve daha sonra almasına izin verir. NFT'ler en çok bu yolla çalınır.",
+        "txRevoke": "Bu bir izni kaldırır: hiçbir şey vermez.",
+        "txTransfer": "Bu, token'ları {to} adresine gönderir. Adresi karakter karakter kontrol edin.",
+        "txUnknownCall": "CRYPY'nin tanımadığı bir çağrı ({selector} fonksiyonu). İşlem Verisi Çözücü ile çözün ve ne yaptığını anlamıyorsanız göndermeyin.",
+        "txValue": "Ayrıca ağın coin'inden {value} wei gönderir.",
+        "txNoChain": "İstek bir ağ belirtmiyor: cüzdanınız bulunduğu ağı kullanır."
       },
       "patterns": {
         "permit": "Token permit (ERC-2612): harcama izni",
@@ -4145,7 +4232,8 @@
         "permit2-batch": "Permit2: birden çok token için harcama izni",
         "permit2-transfer": "Permit2: tek seferlik transfer",
         "seaport": "Pazar yeri emri (Seaport)",
-        "other": "Türlendirilmiş veri (tanınmadı)"
+        "other": "Türlendirilmiş veri (tanınmadı)",
+        "safe-tx": "Safe çoklu imza işlemi"
       },
       "kindMessage": "Mesaj",
       "kindHash": "Ham hash (kör imza)",
@@ -4174,12 +4262,59 @@
       "allFields": "Tüm alanlar",
       "hash": "EIP-712 hash",
       "hashHelp": "Cüzdanın gerçekte imzaladığı değer. Cüzdanınız gösterdiğinde ekranıyla karşılaştırın.",
-      "local": "Tarayıcınızda çözüldü. Hiçbir şey imzalanmaz, gönderilmez veya sorgulanmaz; adresler yalnızca CRYPY'nin kendi listesinden adlandırılır.",
+      "local": "Tarayıcınızda okunur. Drainer listesi düğmesine basmadıkça hiçbir şey imzalanmaz ya da gönderilmez (bastığınızda yalnızca adresler gönderilir). Adlar CRYPY'nin kendi listelerinden gelir.",
       "errors": {
         "empty": "",
         "json": "Bu geçerli bir JSON değil. İsteğin tamamını, açılış ve kapanış süslü parantezleriyle yapıştırın.",
-        "not-typed-data": "Bu JSON EIP-712 türlendirilmiş veri değil: types, primaryType ve message gerekir.",
+        "not-typed-data": "Bu JSON, CRYPY'nin okuyabildiği bir imza ya da işlem isteği değil: tipli veri için types, primaryType ve message; bir işlem için “to” adresi gerekir.",
         "too-large": "Çözmek için çok uzun."
+      },
+      "exampleApproveAll": "Tüm NFT'leri onaylama",
+      "exampleAuthorization": "EIP-7702 yetkilendirmesi",
+      "siteLabel": "Bulunduğunuz web sitesi (isteğe bağlı)",
+      "siteHint": "Giriş mesajları için: CRYPY mesajın bu siteyi adlandırdığını kontrol eder.",
+      "verdict": {
+        "danger": {
+          "title": "Tehlike: emin değilseniz imzalamayın",
+          "body": "Bu istek, cüzdanları boşaltmak için kullanılan bir kalıpla eşleşiyor. İmzalamak token'larınızı, NFT'lerinizi ya da cüzdanınızın kontrolünü verebilir."
+        },
+        "warning": {
+          "title": "Uyarı: bu bir izin verir",
+          "body": "İmzalamak, birine fonlarınız üzerinde gerçek bir izin verir. Yalnızca güvendiğiniz bir uygulamanın gerçek sitesinde imzalayın."
+        },
+        "check": {
+          "title": "İmzalamadan önce kontrol edin",
+          "body": "Açıkça tehlikeli bir şey yok, ama bakılması gereken bir şey var (aşağıya bakın)."
+        },
+        "noSigns": {
+          "title": "Tehlike işareti bulunamadı",
+          "body": "CRYPY bu istekte tehlikeli bir şey bulmadı. Bu bir güvenlik garantisi değil: ne imzaladığınızı anlamıyorsanız imzalamayın."
+        }
+      },
+      "txPatterns": {
+        "approve": "İşlem: token onayı",
+        "approve-all": "İşlem: bir koleksiyonun tüm NFT'leri için onay",
+        "revoke-all": "İşlem: bir onayı kaldırır",
+        "transfer": "İşlem: token transferi",
+        "permit2-approve": "İşlem: Permit2 onayı",
+        "send": "İşlem: coin gönderir",
+        "call": "İşlem: sözleşme çağrısı (tanınmadı)"
+      },
+      "kindAuthorization": "EIP-7702 yetkilendirmesi: cüzdanınızın kontrolünü bir sözleşmeye verir",
+      "to": "Gönderilen adres",
+      "functionName": "Fonksiyon",
+      "amount": "Miktar",
+      "coinValue": "Gönderilen coin",
+      "delegate": "Yetkili sözleşme",
+      "allChains": "Tüm ağlar (chainId 0)",
+      "lists": {
+        "button": "Adresleri drainer listelerinde kontrol et",
+        "checking": "Kontrol ediliyor…",
+        "sends": "İsteğe bağlı: bu istekteki {count} adresi herkese açık drainer listelerinde arayın. Yalnızca adresler gönderilir.",
+        "clean": "Bu adreslerin hiçbiri CRYPY'nin kontrol ettiği drainer listelerinde yok.",
+        "flagged": "{address} bir drainer listesinde ({lists}). İmzalamayın.",
+        "failed": "Listeler şu anda kontrol edilemedi. Bir dakika sonra yeniden deneyin.",
+        "late": "Listeler: ScamSniffer'ın açık dolandırıcılık listesi (7 gün gecikmeyle yayımlanır) ve CRYPY'nin kendi listesi. Yeni drainer'lar eksik olabilir."
       }
     },
     "keccakHash": {
@@ -4732,6 +4867,64 @@
         "comma": "Ondalık için nokta kullanın (2.5).",
         "too-large": "Çok büyük.",
         "too-precise": "Çok fazla ondalık basamak."
+      }
+    },
+    "siteChecker": {
+      "label": "Web sitesi ya da bağlantı",
+      "placeholder": "app.example.com ya da https://…",
+      "check": "Siteyi kontrol et",
+      "checking": "Kontrol ediliyor…",
+      "examples": "Deneyin:",
+      "willSend": "Yalnızca site adı kontrol edilir: {host}",
+      "verdict": {
+        "blocked": {
+          "title": "Bir kimlik avı engel listesinde: cüzdanınızı bağlamayın",
+          "body": "Herkese açık bir engel listesi bu siteyi dolandırıcılık olarak tanımlıyor. Kapatın, hiçbir şey imzalamayın; zaten bağlandıysanız ya da imzaladıysanız onaylarınızı kontrol edin."
+        },
+        "lookalike": {
+          "title": "Gerçek bir sitenin kopyasına benziyor",
+          "body": "Ad, ünlü bir kripto sitesinden yalnızca bir harf farklı. Dolandırıcılar böyle adlar kaydeder. Gerçek sitenin adresini kendiniz yazın."
+        },
+        "caution": {
+          "title": "Dikkat: adda uyarı işaretleri var",
+          "body": "Hiçbir engel listesi bu siteyi içermiyor, ama adında dolandırıcılık sayfalarında sık görülen işaretler var (aşağıya bakın). Bu bir dolandırıcılık kanıtı değil: ziyaret etmek istediğiniz site olduğundan emin olun."
+        },
+        "known": {
+          "title": "MetaMask'in gerçek siteler listesinde",
+          "body": "MetaMask bu siteyi gerçek bir site olarak listeliyor. Bu bir güvenlik garantisi değil: gerçek siteler de hacklenebilir. Adres çubuğunu kontrol edin ve cüzdanınızın imzalamanızı istediği şeyi okuyun."
+        },
+        "unknown": {
+          "title": "Bu siteyi hiçbir liste bilmiyor",
+          "body": "CRYPY'nin kontrol ettiği hiçbir engel listesinde ve MetaMask'in gerçek siteler listesinde yok. Bu, yeni ve küçük siteler ile taze dolandırıcılıklar için normaldir. Kendiniz aramadığınız bağlantılara dikkat edin."
+        }
+      },
+      "blockedBy": "Listeleyen",
+      "sources": {
+        "metamask": "MetaMask'in eth-phishing-detect engel listesi ({domain})",
+        "scamsniffer": "ScamSniffer dolandırıcılık veritabanı ({domain})"
+      },
+      "lookalike": "Benzediği site: {site}",
+      "signals": {
+        "punycode": "Ad, başka alfabelerden benzer harfler kullanıyor (“xn--” ile başlıyor); gerçek bir adı kopyalamak için yaygın bir hile.",
+        "ip": "Bağlantı bir site adına değil, çıplak bir IP adresine gidiyor. Gerçek kripto siteleri bunu yapmaz.",
+        "openHost": "Site {host} üzerinde; burada herkes dakikalar içinde sayfa yayımlayabilir.",
+        "brand": "Ad “{brand}” içeriyor, ama gerçek site olan {official} değil."
+      },
+      "signalsTitle": "Uyarı işaretleri (sezgisel)",
+      "host": "Kontrol edilen site",
+      "listsTitle": "Kontrol edilen listeler",
+      "listAt": "{list}: {date} tarihli kopya",
+      "listMissing": "{list}: henüz kopya yok (yakında yeniden denenecek)",
+      "delayNote": "ScamSniffer açık listesini 7 gün gecikmeyle yayımlar; bu yüzden en yeni dolandırıcılık siteleri eksik olabilir.",
+      "credit": "Engel listeleri: MetaMask eth-phishing-detect ve ScamSniffer scam-database, lisanslarına uygun olarak kaynak gösterilerek kullanılır.",
+      "always": "Hiçbir araç bir sitenin güvenli olduğunu garanti edemez. Adres çubuğunu her zaman kontrol edin ve kurtarma ifadenizi asla bir web sitesine yazmayın.",
+      "errors": {
+        "empty": "Bir web sitesi ya da bağlantı girin.",
+        "invalid": "Bu bir web sitesi adına benzemiyor.",
+        "scheme": "Yalnızca web bağlantıları (http ya da https) kontrol edilebilir.",
+        "too-long": "Bu bağlantı çok uzun.",
+        "rateLimited": "Kısa sürede çok fazla kontrol yapıldı. Bir dakika bekleyip yeniden deneyin.",
+        "unavailable": "Kontrol şu anda yapılamadı. Bir dakika sonra yeniden deneyin."
       }
     }
   },

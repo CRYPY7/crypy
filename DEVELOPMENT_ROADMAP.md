@@ -2,12 +2,62 @@
 
 Status: **Approved** — Nov 2026 (rev. 6). **M0–M2.5 done; M3–M6 built (M6 on 2026-11-21).** Every milestone ends with typecheck, lint, tests and build actually run, PROGRESS.md updated, owner review.
 
-> **Current priority (owner decision 2026-11-28): R6, more EVM chains**, then new features (each with a usefulness
-> check first). The infrastructure rebuild R0–R5 is done (31 of 31 speed targets on the server; INFRASTRUCTURE_DESIGN.md)
-> and the feature freeze is lifted.
+> **Current priority (owner decisions 2026-11-28 and 2026-12-02): the 9 free "make first" tools, then the 4 paid
+> ones; heavy blockchain-data features later.** See "Build order" below. R6 (more EVM chains) is paused. The infrastructure rebuild
+> R0–R5 is done (31 of 31 speed targets on the server; INFRASTRUCTURE_DESIGN.md) and the feature freeze is lifted.
 >
 > **Before that (owner decision 2026-11-24): Stabilization (S0–S6, below).** New features (Token Market &
 > Charts, new chains, new tools) wait until S6 passes. No redesign: the current design stays.
+
+## Build order (owner decision 2026-11-28)
+
+Why: build what is quick to make and useful now, start earning, and leave features that need large amounts of
+blockchain data (history, discovery, indexers, more chains) until later. Each item still gets a usefulness check
+for owner approval before it is built.
+
+**Easy** means: runs in the browser or needs only a few reads per use; no history scanning, no indexer, no new
+always-on worker, no audited contract. **Complex** means any of those.
+
+### Owner decision 2026-12-02: the feature checklist
+
+Every feature not built yet (229: 187 from the catalog, F-xxx, and 42 roadmap items, X-xxx) is rated in the Sheet
+**"CRYPY — Feature priority checklist"** (https://claude.ai/artifact/Vwt7WLAXXdv6ydvZq83QNe): usefulness in
+November 2026, effort, status, and the owner's choice. The owner accepted Claude's picks: **15 make first, 156
+later, 58 don't make** (everything rated "Useless (Nov 2026)", e.g. DAO governance, NFT rarity and monitors, yield and
+TVL trackers, Sui/Aptos/XRP/Stellar tools, small developer tools; F-203 time zone converter moved to later by the
+owner). The Sheet is the source of truth for "later" and "don't make"; FEATURE_REGISTRY.md keeps the catalog.
+
+### Stage E — make first: free tools (now, in this order)
+
+#1–#4 ✅ built 2026-12-02 (wallet-safety batch 1, PROGRESS.md); next: #5–#9.
+
+1. **Signature Safety Checker** (X-01): paste a signature request; plain-words warning for Permit, Permit2,
+   approve-all and marketplace orders (builds on the EIP-712 decoder).
+2. **Website Safety Check** (X-02): a dApp link checked against free phishing lists before connecting.
+3. **EIP-7702 delegation check** (F-046): CRYPY already detects delegated wallets; show the delegate contract, whether
+   it is known, and a warning, on the address page and in Approvals.
+4. **Known bad spender list** (F-054): approvals to known drainer contracts flagged, from free public lists whose
+   terms allow commercial use.
+5. **Address labels** (F-014): your own labels on address pages (address book exists; labels everywhere, local only).
+6. **Add Network / Add Token** (X-03): one click into MetaMask or Trust Wallet (user-started wallet request).
+7. **ENS lookup and reverse lookup** (F-247, F-248): in search and on address pages.
+8. **Contract Reader** (F-186) and **calldata decoding for any verified contract** (F-024): the ABI is loaded from
+   Sourcify instead of pasted.
+9. **Batch Scanner Excel / JSON export** (X-07).
+
+### Stage P — make first: paid (gate: legal and tax advice, Safe wallet, lawyer review of the legal pages)
+
+10. **Payments base and CRYPY Pro** (X-26): credits and a plan, USDT/USDC to the Safe, checked by the server.
+11. **Batch revoke** (X-27): many approvals in one signature (single revoke stays free).
+12. **Bulk scan Pro** (X-28): large and saved lists, scheduled re-scans with alerts.
+13. **Hardware-wallet affiliate links** (X-30).
+
+### Stage L — later
+
+The 156 "Later" rows of the checklist, among them: more EVM chains (R6), multichain activity, Token Market &
+Charts, transaction simulation, full approval history and the indexer features, Batch Scanner Part B, holder snapshot,
+Tron and Solana, Urdu and Arabic, the Phase B contract tools (multisender, locks and vesting, safe token creator,
+liquidity and token managers, wallet migration) and the Phase C business products.
 
 ## Stabilization — make every live feature work for everyone, always (owner decision 2026-11-24)
 

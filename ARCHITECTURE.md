@@ -1012,7 +1012,7 @@ DEX decoders, per chain family:                      (one per DEX design)
 
 - `scripts/server/backup.sh` → `/usr/local/sbin/crypy-backup` (root-owned, installed from git HEAD by
   `install-backup.sh`, which `update.sh` and `setup.sh` run; cron in `/etc/cron.d/crypy-backup`).
-- Nightly `pg_dump -Fc` (data of `saved_results`, `sign_in_nonces`, `telegram_link_codes` excluded) to
+- Nightly `pg_dump -Fc` (data of `saved_results`, `tokens`, `security_lists`, `sign_in_nonces`, `telegram_link_codes` excluded) to
   `/var/backups/crypy` (14 days); then `age` (X25519 public key; the identity is only in the owner's password manager)
   and `rclone` to R2 (remote defined by `RCLONE_CONFIG_R2_*` environment variables from `/etc/crypy/backup.env`, root
   only; `no_check_bucket` so a bucket-scoped token works); upload size checked; R2 copies older than 14 days deleted.
@@ -1022,6 +1022,34 @@ DEX decoders, per chain family:                      (one per DEX design)
   judged by `lib/health/backup.ts`; probe `server:backup` (hourly, `CRYPY_BACKUP_STATUS_DIR` overrides the folder)
   feeds /admin and the owner's Telegram messages through the usual health-check transitions.
 - Restore: `pg_restore --clean --if-exists --no-owner --role=crypy` (README "Backups").
+
+## 12x. Wallet-safety batch 1 (2026-12-02)
+
+- **Public safety lists:** `server/security/lists.ts`. Sources (credited on every page that uses them):
+  MetaMask eth-phishing-detect `src/config.json` (DBAD licence) and ScamSniffer scam-database
+  `blacklist/domains.json` and `blacklist/address.json` (GPL-3.0 data, "free for commercial use"; open copy 7 days
+  late). Worker job `security-lists` (hourly check, daily download, `CRYPY_WORKER_SKIP=security-lists` to stop) →
+  table `security_lists` (one row per list: `payload`, `count`, SHA-256 `version`, `fetched_at`; migration 0009).
+  Domains stored as sorted 64-bit hashes (first 8 bytes of SHA-256, base64), binary-searched in memory; MetaMask's
+  list of real sites and its famous-site list kept as text; addresses as a JSON array. Read into memory at most
+  hourly per process; no stored copy → "no copy yet", never a guess. Path entries (one page on a shared host) are
+  dropped: CRYPY only receives host names. Data left out of backups (downloaded again).
+- **Website Safety Check:** `lib/site-check/domain.ts` (pure: host parsing in the browser, parents, edit distance,
+  MetaMask's look-alike rule, heuristic signals, verdict order blocked > known > lookalike > caution > unknown) and
+  `GET /api/v1/site-check?host=` (a bare host only, anything else is INVALID_INPUT; search limiter; outcome
+  `site-check`, partial while a list has no copy). Tool `site-checker` (Security).
+- **Drainer addresses:** `addressFlags()` = ScamSniffer's list ∪ the drainer entries of `config/known-delegates.ts`.
+  `GET /api/v1/address-flags?addresses=` (≤ 20; outcome `address-flags`) for the Signature Safety Checker's opt-in
+  button. Approvals: `services/approvals.ts` re-rates each served chain with `withDrainerFlags` (sets
+  `spender.drainerList`; `lib/approvals/evaluate.ts` → risk `malicious`, reason `drainerList`, or `disputed` when
+  CRYPY's own list names an official contract).
+- **EIP-7702:** `AddressLookup.delegate` (from the `0xef0100` code); `server/security/delegation.ts` →
+  `drainer | wallet | unknown` from `config/known-delegates.ts` (each address with its confirming source) and the
+  address lists, plus Sourcify status (2.5 s at most); `components/entity/delegation.tsx` on the address page and the
+  Approvals tab (inside Suspense, nothing for wallets that never delegated).
+- **Signature Safety Checker:** `modules/tools/signature-decoder/decode.ts` adds `transaction` and `authorization`
+  kinds, `safe-tx` typed data, SIWE domain vs the site entered, `verdictOf` (never "safe") and `addressesIn`
+  (for the opt-in list check; only addresses are sent).
 
 ## 13. Performance budget
 

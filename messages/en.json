@@ -950,20 +950,20 @@
       "shortName": "Slippage & Price Impact"
     },
     "signature-decoder": {
-      "name": "Signature Request Decoder",
-      "question": "What am I being asked to sign?",
-      "description": "Paste what your wallet asks you to sign and see in plain words what it allows: token permits, Permit2, NFT orders and messages.",
-      "input": "A signature request",
-      "cta": "Decode",
+      "name": "Signature Safety Checker",
+      "question": "Is it safe to sign this?",
+      "description": "Paste what your wallet asks you to sign or send and see in plain words what it allows: permits, Permit2, approve-all, NFT orders, Safe transactions, EIP-7702 delegations and sign-in messages.",
+      "input": "A signature or transaction request",
+      "cta": "Check",
       "features": [
-        "Explains token permits, Permit2 and marketplace orders",
-        "Flags unlimited amounts, unknown spenders and blind signatures",
-        "Decoded in your browser: nothing is signed or sent"
+        "A clear verdict: danger, warning, check, or no danger signs found",
+        "Explains permits, Permit2, approve-all, NFT orders, Safe transactions and EIP-7702 delegations",
+        "Optional check of the addresses against public drainer lists"
       ],
       "howTo": [
-        "Copy the request your wallet or the website shows (the typed data JSON or the message).",
-        "Paste it in the box.",
-        "Read what signing would allow before you decide."
+        "Copy the request your wallet or the website shows (typed data, transaction or message).",
+        "Paste it in the box, and type the website you're on if it's a sign-in message.",
+        "Read the verdict and what signing would allow before you decide."
       ],
       "faq": [
         {
@@ -976,20 +976,24 @@
         },
         {
           "q": "Does CRYPY sign or send anything?",
-          "a": "No. It only reads what you paste, in your browser. It can't sign: it has no access to your wallet."
+          "a": "No. It reads what you paste in your browser and can't sign: it has no access to your wallet. Only if you press “Check addresses against drainer lists” are the addresses in the request (and nothing else) sent to CRYPY's server to be looked up."
         },
         {
           "q": "Is a request CRYPY doesn't flag safe?",
           "a": "Not necessarily. CRYPY recognises common request types and checks for known danger signs; it can't know every app. If you don't understand what a request does, don't sign it."
         },
         {
+          "q": "What is an EIP-7702 authorization?",
+          "a": "Since Ethereum's Pectra upgrade, a wallet can let a contract run as the wallet. Wallets use it for smart-account features, but thieves use it too: a wallet delegated to a sweeper loses every coin that arrives. Only sign one from your own wallet app's settings."
+        },
+        {
           "q": "What is the EIP-712 hash?",
           "a": "The value your wallet actually signs. Some wallets show it, so you can check you're looking at the same request."
         }
       ],
-      "seoTitle": "Wallet Signature Request Decoder (EIP-712, Permit) | CRYPY",
-      "seoDescription": "Paste a wallet signature request and see what it allows: token permits, Permit2, NFT listings and messages, with danger signs flagged. In your browser.",
-      "shortName": "Signature Decoder"
+      "seoTitle": "Signature Safety Checker: Is It Safe to Sign? | CRYPY",
+      "seoDescription": "Paste a wallet signature or transaction request and see if it's dangerous: permits, Permit2, approve-all, NFT orders, EIP-7702 delegations, drainer addresses.",
+      "shortName": "Signature Check"
     },
     "keccak-hash": {
       "name": "Keccak-256 Hash & Function Selector",
@@ -1512,6 +1516,48 @@
       "seoTitle": "Calldata Gas Calculator (EIP-7623 Floor) | CRYPY",
       "seoDescription": "Work out the intrinsic gas of transaction data: zero and non-zero bytes, contract creation and the Pectra calldata floor, with the cost at your gas price.",
       "shortName": "Calldata Gas"
+    },
+    "site-checker": {
+      "name": "Website Safety Check",
+      "question": "Is this crypto site a known scam?",
+      "description": "Check a website or link against public phishing blocklists before you connect your wallet, and spot look-alike names of real crypto sites.",
+      "input": "A website or link",
+      "cta": "Check site",
+      "features": [
+        "Checked against MetaMask's and ScamSniffer's phishing blocklists",
+        "Spots look-alike names and fake pages on free hosting",
+        "Only the website name is sent: never the rest of the link"
+      ],
+      "howTo": [
+        "Copy the link you were sent, or type the website's name.",
+        "Press “Check site”.",
+        "Read the verdict before you connect your wallet or sign anything."
+      ],
+      "faq": [
+        {
+          "q": "Where do the results come from?",
+          "a": "From two public blocklists that wallets use: MetaMask's eth-phishing-detect and ScamSniffer's open scam database. CRYPY downloads them once a day, and also checks the name for look-alikes of famous crypto sites."
+        },
+        {
+          "q": "Does “no list knows this site” mean it's safe?",
+          "a": "No. New scam sites appear every hour, and ScamSniffer's open list is published 7 days late. A site no list knows may be new, small or a fresh scam. Treat unexpected links, airdrops and “claim” pages with care."
+        },
+        {
+          "q": "What does CRYPY send to its server?",
+          "a": "Only the website's name, such as app.example.com. The path, the query and anything after # stay in your browser, and nothing is stored."
+        },
+        {
+          "q": "A real site of mine is listed. What can I do?",
+          "a": "Ask the list's maintainers to review it: MetaMask's list on its GitHub page (eth-phishing-detect), ScamSniffer's through its website. CRYPY shows their lists as they are and can't change them."
+        },
+        {
+          "q": "Can a real site still be dangerous?",
+          "a": "Yes. Real sites can be hacked, and fake ads can lead to copies. Always check the address bar, and read what your wallet asks you to sign."
+        }
+      ],
+      "seoTitle": "Crypto Website Safety Check: Phishing Site Checker | CRYPY",
+      "seoDescription": "Check a crypto website or link against MetaMask's and ScamSniffer's phishing blocklists and spot look-alike domains, before you connect your wallet.",
+      "shortName": "Site Check"
     }
   },
   "toolPage": {
@@ -2866,6 +2912,7 @@
         "spenderContract": "Unknown contract",
         "spenderUnreadable": "Couldn't be read",
         "badgeMalicious": "Malicious (GoPlus)",
+        "badgeMaliciousList": "Malicious (drainer list)",
         "badgeHigh": "High risk",
         "badgeCheck": "Check",
         "badgeKnown": "Known app",
@@ -2877,13 +2924,15 @@
         "badgeUnused": "Unused",
         "badgeRevoked": "Revoked",
         "reasonMalicious": "GoPlus lists this address as malicious. It can take your {symbol}, now and later.",
+        "reasonDrainerList": "A public list of drainers and scam addresses ({lists}) names this spender. It can take your {symbol}, now and later: revoke it.",
+        "badgeDrainerList": "On a drainer list",
         "reasonWallet": "This is a person's wallet, not an app. Apps never need this; it is a common way scams drain wallets.",
         "reasonUnknownContract": "Its source isn't published and it isn't on CRYPY's list of known apps. Check it's an app you meant to use.",
         "reasonUnreadable": "CRYPY couldn't read what this spender is. Check it before keeping the approval.",
         "reasonUnused": "You hold no {symbol}, so nothing is at risk today. Safe to revoke if you no longer use it.",
         "revoke": "Revoke",
         "howTitle": "How we checked.",
-        "how": "Approvals were found with GoPlus's approval list and CRYPY's own checks (popular apps and Permit2 for every token you hold, and your approvals of the last few hours for those tokens). Every allowance shown was then read again from the blockchain. \"At risk now\" is the smaller of the allowance and what you hold, at on-chain prices. An approval CRYPY couldn't find isn't shown, so this list may be incomplete.",
+        "how": "Approvals were found with GoPlus's approval list and CRYPY's own checks (popular apps and Permit2 for every token you hold, and your approvals of the last few hours for those tokens). Every allowance shown was then read again from the blockchain. Spenders are also checked against public drainer lists (ScamSniffer's open list, published 7 days late, and CRYPY's own). \"At risk now\" is the smaller of the allowance and what you hold, at on-chain prices. An approval CRYPY couldn't find isn't shown, so this list may be incomplete.",
         "howSafety": "Revoking costs a small network fee and is signed in your own wallet. CRYPY never asks for your seed phrase or private key, and never sends anything without your click.",
         "goplusDown": "GoPlus didn't answer on {chains}. Only CRYPY's own checks ran there (popular apps and Permit2 for the tokens you hold), so approvals to other spenders may be missing. Check again in a minute.",
         "chainDown": "{chain} couldn't be read right now. Check again in a minute.",
@@ -2943,7 +2992,7 @@
         "goplusPartial": "GoPlus sent a partial list on {chains}, which is common for busy wallets. CRYPY used it together with its own checks; some approvals may still be missing.",
         "badgeNewContract": "New contract",
         "goplusName": "Named by GoPlus: {name}",
-        "reasonDisputed": "GoPlus lists this address as malicious, but CRYPY's own list identifies it as {name}, an official contract. Phishing sites sometimes send approvals through official contracts, so revoke it if you don't remember approving it yourself.",
+        "reasonDisputed": "GoPlus or a public drainer list names this address as malicious, but CRYPY's own list identifies it as {name}, an official contract. Phishing sites sometimes send approvals through official contracts, so revoke it if you don't remember approving it yourself.",
         "badgeDisputed": "GoPlus: flagged",
         "checkOne": "1 approval to check",
         "checkOther": "{count} approvals to check",
@@ -3093,6 +3142,25 @@
       "download": "Download PNG",
       "close": "Close",
       "local": "Made in your browser. A public address only: never share a recovery phrase or private key."
+    },
+    "delegation": {
+      "label": "EIP-7702 delegation",
+      "title": {
+        "drainer": "This wallet hands control to a known drainer on {chain}",
+        "wallet": "This wallet uses a smart-account contract on {chain}",
+        "unknown": "This wallet hands control to an unknown contract on {chain}"
+      },
+      "drainer": "With EIP-7702, this wallet runs the code of a contract that a public list ({lists}) names as a sweeper: it sends away coins as soon as they arrive. Setting this up needs the wallet's private key, so the key is in a thief's hands.",
+      "wallet": "With EIP-7702, this wallet runs the code of {name}, a smart-account contract from a known wallet maker. That's normal if you turned on smart-account features in your wallet. It's a fact about the code, not a safety promise.",
+      "unknown": "With EIP-7702, this wallet runs the code of a contract CRYPY can't name. That isn't proof of a problem, but studies found that most delegations seen so far point to sweeper contracts used by thieves. If you didn't turn on smart-account features yourself, treat the wallet as compromised.",
+      "delegateLabel": "Delegate contract:",
+      "source": {
+        "verified": "source code published (Sourcify)",
+        "not-found": "source code not published",
+        "unknown": "source code not checked"
+      },
+      "whatNow": "To undo a delegation, use your wallet's option to switch back to a standard account. Only you can do it, from your wallet.",
+      "whatNowDrainer": "Don't send coins to this address: they'll be swept away. Move anything left to a new wallet with a new recovery phrase, and revoke its approvals. Undoing the delegation doesn't help while the thief has the key."
     }
   },
   "wallet": {
@@ -4102,8 +4170,8 @@
       }
     },
     "signatureDecoder": {
-      "label": "What the wallet asks you to sign",
-      "placeholder": "Paste the request: the typed data (JSON with types, domain, message) or the message text or hex.",
+      "label": "What the wallet asks you to sign or send",
+      "placeholder": "Paste the request: typed data (JSON with types, domain, message), a transaction (JSON with to, data, value), an EIP-7702 authorization, or the message text or hex.",
       "examples": "Examples:",
       "examplePermit": "Token permit",
       "examplePermit2": "Permit2",
@@ -4136,7 +4204,26 @@
         "unreadableBytes": "These bytes aren't readable text, so you can't tell what you'd sign. Don't sign unless you know exactly what it is.",
         "plainMessage": "A plain message: signing it proves you own the wallet, and moves no funds by itself.",
         "signInMessage": "It looks like a sign-in message. Check that the website named in it is the site you're on.",
-        "messageMentionsFunds": "The text mentions approvals, transfers, claims or airdrops. A message can't move funds by itself, but scams use such words to make you sign other things next."
+        "messageMentionsFunds": "The text mentions approvals, transfers, claims or airdrops. A message can't move funds by itself, but scams use such words to make you sign other things next.",
+        "siweMessage": "A sign-in message for {domain}. Check that this is the site you're on.",
+        "siteMatches": "The sign-in message names {domain}, the site you entered.",
+        "siteMismatch": "The sign-in message is for {domain}, but you're on {site}. A site that asks you to sign in to another site is likely phishing. Don't sign.",
+        "safeDelegatecall": "This Safe transaction uses delegatecall: {to} would run its code with full control of the Safe and everything in it.",
+        "safeAdmin": "This Safe transaction changes who controls the Safe ({action}).",
+        "safeValue": "The Safe would send {value} wei of its native coin.",
+        "authorization": "Signing lets {delegate} run as your wallet: it could move everything you hold, on every chain the authorization covers, without asking again.",
+        "authorizationAllChains": "It covers every chain (chainId 0), not just one.",
+        "authorizationReset": "This removes your wallet's delegation (back to a standard account).",
+        "knownDrainer": "{name} is a known drainer contract.",
+        "knownDelegate": "The contract is {name}, a smart account from a known wallet maker. Only sign this from your wallet app's own settings.",
+        "unknownDelegate": "CRYPY can't name this contract. Most delegations seen in the wild point to sweeper contracts. Don't sign one a website asks for.",
+        "txApprove": "Approving lets {spender} spend this token from your wallet, now and later, without asking again.",
+        "txApproveAll": "Approving lets {spender} take every NFT you hold of this collection, now and later. This is the most common way NFTs are stolen.",
+        "txRevoke": "This removes a permission: it doesn't give anything away.",
+        "txTransfer": "This sends tokens to {to}. Check the address character by character.",
+        "txUnknownCall": "A call CRYPY doesn't recognise (function {selector}). Decode it with the Transaction Data Decoder, and don't send it if you can't tell what it does.",
+        "txValue": "It also sends {value} wei of the chain's coin.",
+        "txNoChain": "The request names no chain: your wallet will use the chain it's on."
       },
       "patterns": {
         "permit": "Token permit (ERC-2612): spending permission",
@@ -4145,7 +4232,8 @@
         "permit2-batch": "Permit2: spending permission for several tokens",
         "permit2-transfer": "Permit2: one-time transfer",
         "seaport": "Marketplace order (Seaport)",
-        "other": "Typed data (not recognised)"
+        "other": "Typed data (not recognised)",
+        "safe-tx": "Safe multisig transaction"
       },
       "kindMessage": "Message",
       "kindHash": "Raw hash (blind signature)",
@@ -4174,12 +4262,59 @@
       "allFields": "All fields",
       "hash": "EIP-712 hash",
       "hashHelp": "What the wallet actually signs. Compare it with your wallet's screen when it shows one.",
-      "local": "Decoded in your browser. Nothing is signed, sent or looked up; addresses are named only from CRYPY's own list.",
+      "local": "Read in your browser. Nothing is signed or sent, unless you press the drainer-list button (then only the addresses are sent). Names come from CRYPY's own lists.",
       "errors": {
         "empty": "",
         "json": "This isn't valid JSON. Paste the whole request, with its opening and closing braces.",
-        "not-typed-data": "This JSON isn't EIP-712 typed data: it needs types, primaryType and message.",
+        "not-typed-data": "This JSON isn't a signature or transaction request CRYPY can read: typed data needs types, primaryType and message; a transaction needs a “to” address.",
         "too-large": "Too long to decode."
+      },
+      "exampleApproveAll": "Approve all NFTs",
+      "exampleAuthorization": "EIP-7702 authorization",
+      "siteLabel": "Website you're on (optional)",
+      "siteHint": "For sign-in messages: CRYPY checks that the message names this site.",
+      "verdict": {
+        "danger": {
+          "title": "Danger: don't sign unless you're sure",
+          "body": "This request matches a pattern used to drain wallets. Signing can give away your tokens or NFTs, or control of your wallet."
+        },
+        "warning": {
+          "title": "Warning: this gives a permission",
+          "body": "Signing gives someone a real permission over your funds. Only sign on the app's real site, for an app you trust."
+        },
+        "check": {
+          "title": "Check before you sign",
+          "body": "Nothing clearly dangerous, but something needs a look (see below)."
+        },
+        "noSigns": {
+          "title": "No danger signs found",
+          "body": "CRYPY found nothing dangerous in this request. That isn't a safety promise: if you don't understand what you're signing, don't sign."
+        }
+      },
+      "txPatterns": {
+        "approve": "Transaction: token approval",
+        "approve-all": "Transaction: approval for all NFTs of a collection",
+        "revoke-all": "Transaction: removes an approval",
+        "transfer": "Transaction: token transfer",
+        "permit2-approve": "Transaction: Permit2 approval",
+        "send": "Transaction: sends coins",
+        "call": "Transaction: contract call (not recognised)"
+      },
+      "kindAuthorization": "EIP-7702 authorization: hands your wallet's control to a contract",
+      "to": "Sent to",
+      "functionName": "Function",
+      "amount": "Amount",
+      "coinValue": "Coins sent",
+      "delegate": "Delegate contract",
+      "allChains": "Every chain (chainId 0)",
+      "lists": {
+        "button": "Check addresses against drainer lists",
+        "checking": "Checking…",
+        "sends": "Optional: look up the {count} address(es) in this request on public drainer lists. Only the addresses are sent.",
+        "clean": "None of these addresses is on the drainer lists CRYPY checks.",
+        "flagged": "{address} is on a drainer list ({lists}). Don't sign.",
+        "failed": "The lists couldn't be checked right now. Try again in a minute.",
+        "late": "Lists: ScamSniffer's open scam list (published 7 days late) and CRYPY's own. New drainers may be missing."
       }
     },
     "keccakHash": {
@@ -4733,6 +4868,64 @@
         "too-large": "Too large.",
         "too-precise": "Too many decimal places."
       }
+    },
+    "siteChecker": {
+      "label": "Website or link",
+      "placeholder": "app.example.com or https://…",
+      "check": "Check site",
+      "checking": "Checking…",
+      "examples": "Try:",
+      "willSend": "Only the website name is checked: {host}",
+      "verdict": {
+        "blocked": {
+          "title": "On a phishing blocklist: don't connect your wallet",
+          "body": "A public blocklist names this site as a scam. Close it, don't sign anything, and if you already connected or signed, check your approvals."
+        },
+        "lookalike": {
+          "title": "Looks like a copy of a real site",
+          "body": "The name is one letter away from a famous crypto site. Scammers register names like this. Type the real site's address yourself instead."
+        },
+        "caution": {
+          "title": "Be careful: warning signs in the name",
+          "body": "No blocklist names this site, but its name has signs often seen on scam pages (see below). That isn't proof of a scam: check it's the site you meant to visit."
+        },
+        "known": {
+          "title": "On MetaMask's list of real sites",
+          "body": "MetaMask lists this site as a real one. That isn't a safety promise: real sites can be hacked. Check the address bar and read what your wallet asks you to sign."
+        },
+        "unknown": {
+          "title": "No list knows this site",
+          "body": "It isn't on any blocklist CRYPY checks, and it isn't on MetaMask's list of real sites. That's normal for new and small sites, and for fresh scams. Be careful with links you didn't look for yourself."
+        }
+      },
+      "blockedBy": "Listed by",
+      "sources": {
+        "metamask": "MetaMask's eth-phishing-detect blocklist ({domain})",
+        "scamsniffer": "ScamSniffer's scam database ({domain})"
+      },
+      "lookalike": "Looks like: {site}",
+      "signals": {
+        "punycode": "The name uses look-alike letters from other alphabets (it starts with “xn--”), a common trick to copy a real name.",
+        "ip": "The link points to a bare IP address, not a website name. Real crypto sites don't do this.",
+        "openHost": "It's on {host}, where anyone can publish a page in minutes.",
+        "brand": "The name contains “{brand}” but it isn't {official}, the real site."
+      },
+      "signalsTitle": "Warning signs (heuristic)",
+      "host": "Website checked",
+      "listsTitle": "Lists checked",
+      "listAt": "{list}: copy from {date}",
+      "listMissing": "{list}: no copy yet (checked again soon)",
+      "delayNote": "ScamSniffer publishes its open list 7 days late, so the newest scam sites may be missing.",
+      "credit": "Blocklists: MetaMask eth-phishing-detect and ScamSniffer scam-database, used with credit under their licences.",
+      "always": "No tool can promise a site is safe. Check the address bar every time, and never type your recovery phrase into any website.",
+      "errors": {
+        "empty": "Enter a website or link.",
+        "invalid": "That doesn't look like a website name.",
+        "scheme": "Only website links (http or https) can be checked.",
+        "too-long": "That link is too long.",
+        "rateLimited": "Too many checks in a short time. Wait a minute and try again.",
+        "unavailable": "The check couldn't run right now. Try again in a minute."
+      }
     }
   },
   "seo": {
@@ -5225,6 +5418,8 @@
         "portfolio-safety": "Portfolio safety checks",
         "timestamp-block": "Timestamp & block",
         "token-info": "Token info (batch scanner)",
+        "site-check": "Website Safety Check",
+        "address-flags": "Drainer address check",
         "account": "Sign-in, watchlist and alerts",
         "pages": "Server errors (any page)"
       }

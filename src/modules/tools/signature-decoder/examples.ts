@@ -76,3 +76,23 @@ export const examplePermit2 = JSON.stringify(
 );
 
 export const exampleMessage = "Sign in to example.org\n\nNonce: 8f3a2c\nIssued At: 2026-11-24T10:00:00Z";
+
+/** A transaction request that approves a stranger for every NFT of a collection (BAYC contract, made-up spender). */
+export const exampleApproveAll = JSON.stringify(
+  {
+    from: owner,
+    to: "0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D",
+    chainId: "0x1",
+    value: "0x0",
+    data: `0xa22cb465000000000000000000000000${stranger.slice(2)}0000000000000000000000000000000000000000000000000000000000000001`,
+  },
+  null,
+  2,
+);
+
+/** An EIP-7702 authorization for every chain (chainId 0) to an unknown contract. */
+export const exampleAuthorization = JSON.stringify(
+  { chainId: 0, address: "0x4a8f6aa8d2b1e0f3c9d7b2a1e5f6c7d8e9f0a1b2", nonce: 7 },
+  null,
+  2,
+);

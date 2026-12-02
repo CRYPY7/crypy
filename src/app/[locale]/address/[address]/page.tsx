@@ -9,6 +9,7 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { AddressTabs } from "@/components/entity/address-tabs";
 import { ChainScopeBar } from "@/components/entity/chain-scope";
+import { DelegationNotices } from "@/components/entity/delegation";
 import { EntityHeader, EntitySkeleton, Notice } from "@/components/entity/entity-parts";
 import { CheckingNotice, FreshLine, NotCheckedNotice, SavedNotice, SavedTag } from "@/components/entity/freshness";
 import { ChainHoldingsSection, TotalValue } from "@/components/entity/holdings";
@@ -188,6 +189,10 @@ async function AddressContent({
         pending={f.readPending!}
         labels={{ retry: f.refresh!, retrying: f.refreshing! }}
       />
+
+      <Suspense fallback={null}>
+        <DelegationNotices lookups={result.lookups.filter((l) => scope.scan.includes(l.chain))} locale={locale} />
+      </Suspense>
 
       {scope.scan.length > 0 && (
         <section aria-labelledby="identity" className="flex flex-col gap-3">

@@ -289,6 +289,21 @@ export const tokens = pgTable(
   (table) => [uniqueIndex("tokens_key_idx").on(table.chain, table.address), index("tokens_used_idx").on(table.usedAt)],
 );
 
+/**
+ * Public safety lists (wallet-safety batch 1): phishing domains and drainer addresses from free lists that allow
+ * commercial use (MetaMask eth-phishing-detect, ScamSniffer scam-database), refreshed daily by the worker. One row per
+ * list. `payload` holds the list compactly: sorted 64-bit domain hashes in base64, or JSON for small lists. Nothing
+ * about visitors is stored.
+ */
+export const securityLists = pgTable("security_lists", {
+  source: text("source").primaryKey(),
+  payload: text("payload").notNull(),
+  count: integer("count").notNull(),
+  /** SHA-256 of the downloaded file, to skip unchanged downloads. */
+  version: text("version").notNull(),
+  fetchedAt: timestamp("fetched_at", { withTimezone: true }).notNull(),
+});
+
 export const schema = {
   users,
   accounts,
@@ -306,4 +321,5 @@ export const schema = {
   visitorOutcomes,
   savedResults,
   tokens,
+  securityLists,
 };

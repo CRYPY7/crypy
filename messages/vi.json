@@ -950,21 +950,21 @@
       "seoDescription": "Tính số nhận tối thiểu từ dung sai trượt giá và tác động giá của một giao dịch trong pool kiểu Uniswap v2. Chỉ đọc, trong trình duyệt của bạn."
     },
     "signature-decoder": {
-      "name": "Trình giải mã yêu cầu ký",
-      "shortName": "Giải mã chữ ký",
-      "question": "Tôi đang được yêu cầu ký cái gì?",
-      "description": "Dán nội dung ví yêu cầu bạn ký và xem bằng lời đơn giản nó cho phép điều gì: permit token, Permit2, lệnh NFT và tin nhắn.",
-      "input": "Một yêu cầu ký",
-      "cta": "Giải mã",
+      "name": "Kiểm tra an toàn chữ ký",
+      "shortName": "Kiểm tra chữ ký",
+      "question": "Ký cái này có an toàn không?",
+      "description": "Dán nội dung ví yêu cầu bạn ký hoặc gửi và xem bằng lời đơn giản nó cho phép gì: permit, Permit2, phê duyệt tất cả, lệnh NFT, giao dịch Safe, ủy quyền EIP-7702 và tin nhắn đăng nhập.",
+      "input": "Một yêu cầu ký hoặc giao dịch",
+      "cta": "Kiểm tra",
       "features": [
-        "Giải thích permit token, Permit2 và lệnh sàn NFT",
-        "Cảnh báo số lượng không giới hạn, bên chi tiêu lạ và ký mù",
-        "Giải mã trong trình duyệt của bạn: không ký hay gửi gì"
+        "Kết luận rõ ràng: nguy hiểm, cảnh báo, cần xem lại hoặc không thấy dấu hiệu nguy hiểm",
+        "Giải thích permit, Permit2, phê duyệt tất cả, lệnh NFT, giao dịch Safe và ủy quyền EIP-7702",
+        "Tùy chọn kiểm tra các địa chỉ trong danh sách drainer công khai"
       ],
       "howTo": [
-        "Sao chép yêu cầu mà ví hoặc trang web hiển thị (JSON dữ liệu có kiểu hoặc tin nhắn).",
-        "Dán vào ô.",
-        "Đọc xem việc ký sẽ cho phép điều gì trước khi quyết định."
+        "Sao chép yêu cầu mà ví hoặc trang web hiển thị (dữ liệu có kiểu, giao dịch hoặc tin nhắn).",
+        "Dán vào ô, và nếu là tin nhắn đăng nhập thì gõ trang web bạn đang ở.",
+        "Đọc kết luận và những gì chữ ký sẽ cho phép trước khi quyết định."
       ],
       "faq": [
         {
@@ -977,19 +977,23 @@
         },
         {
           "q": "CRYPY có ký hay gửi gì không?",
-          "a": "Không. Nó chỉ đọc những gì bạn dán, trong trình duyệt của bạn. Nó không thể ký: nó không có quyền truy cập ví của bạn."
+          "a": "Không. Công cụ chỉ đọc nội dung bạn dán trong trình duyệt và không thể ký: nó không truy cập được ví của bạn. Chỉ khi bạn bấm “Kiểm tra địa chỉ trong danh sách drainer” thì các địa chỉ trong yêu cầu (và không gì khác) mới được gửi tới CRYPY để tra cứu."
         },
         {
           "q": "Yêu cầu không bị CRYPY cảnh báo có an toàn không?",
           "a": "Không hẳn. CRYPY nhận ra các loại yêu cầu phổ biến và kiểm tra các dấu hiệu nguy hiểm đã biết; nó không thể biết mọi ứng dụng. Nếu bạn không hiểu một yêu cầu làm gì, đừng ký."
         },
         {
+          "q": "Ủy quyền EIP-7702 là gì?",
+          "a": "Từ bản nâng cấp Pectra của Ethereum, một ví có thể cho phép một hợp đồng hoạt động như chính ví đó. Các ví dùng tính năng này cho tài khoản thông minh, nhưng kẻ trộm cũng dùng: ví đã ủy quyền cho hợp đồng “sweeper” sẽ mất mọi đồng coin được gửi đến. Chỉ ký ủy quyền này trong phần cài đặt của chính ứng dụng ví của bạn."
+        },
+        {
           "q": "Hash EIP-712 là gì?",
           "a": "Giá trị mà ví của bạn thực sự ký. Một số ví hiển thị nó, để bạn có thể kiểm tra mình đang xem cùng một yêu cầu."
         }
       ],
-      "seoTitle": "Trình giải mã yêu cầu ký của ví (EIP-712) | CRYPY",
-      "seoDescription": "Dán yêu cầu ký từ ví và xem nó cho phép điều gì: permit token, Permit2, rao bán NFT và tin nhắn, kèm dấu hiệu nguy hiểm. Trong trình duyệt của bạn."
+      "seoTitle": "Kiểm tra chữ ký: ký có an toàn không? | CRYPY",
+      "seoDescription": "Dán yêu cầu ký hoặc giao dịch từ ví và xem có nguy hiểm không: permit, Permit2, phê duyệt tất cả, lệnh NFT, ủy quyền EIP-7702, địa chỉ drainer."
     },
     "keccak-hash": {
       "name": "Hash Keccak-256 và bộ chọn hàm",
@@ -1512,6 +1516,48 @@
       "seoTitle": "Máy tính gas calldata (mức sàn EIP-7623) | CRYPY",
       "seoDescription": "Tính gas nội tại của dữ liệu giao dịch: byte 0 và khác 0, tạo hợp đồng và mức sàn calldata của Pectra, kèm chi phí theo giá gas của bạn.",
       "shortName": "Gas calldata"
+    },
+    "site-checker": {
+      "name": "Kiểm tra an toàn trang web",
+      "question": "Trang crypto này có phải lừa đảo đã biết không?",
+      "description": "Kiểm tra một trang web hoặc liên kết trong các danh sách chặn lừa đảo công khai trước khi kết nối ví, và phát hiện tên giả mạo các trang crypto thật.",
+      "input": "Một trang web hoặc liên kết",
+      "cta": "Kiểm tra trang",
+      "features": [
+        "Đối chiếu với danh sách chặn lừa đảo của MetaMask và ScamSniffer",
+        "Phát hiện tên giống và trang giả trên dịch vụ lưu trữ miễn phí",
+        "Chỉ gửi tên trang: không bao giờ gửi phần còn lại của liên kết"
+      ],
+      "howTo": [
+        "Sao chép liên kết bạn nhận được, hoặc gõ tên trang web.",
+        "Bấm “Kiểm tra trang”.",
+        "Đọc kết luận trước khi kết nối ví hoặc ký bất cứ thứ gì."
+      ],
+      "faq": [
+        {
+          "q": "Kết quả lấy từ đâu?",
+          "a": "Từ hai danh sách chặn công khai mà các ví sử dụng: eth-phishing-detect của MetaMask và cơ sở dữ liệu lừa đảo mở của ScamSniffer. CRYPY tải chúng mỗi ngày một lần và còn kiểm tra tên có giả mạo các trang crypto nổi tiếng không."
+        },
+        {
+          "q": "“Không danh sách nào biết trang này” có nghĩa là an toàn không?",
+          "a": "Không. Mỗi giờ đều có trang lừa đảo mới, và danh sách mở của ScamSniffer công bố trễ 7 ngày. Một trang không có trong danh sách nào có thể là trang mới, nhỏ, hoặc một vụ lừa đảo vừa xuất hiện. Hãy cẩn thận với liên kết bất ngờ, airdrop và trang “claim”."
+        },
+        {
+          "q": "CRYPY gửi gì lên máy chủ?",
+          "a": "Chỉ tên trang, ví dụ app.example.com. Đường dẫn, tham số truy vấn và mọi thứ sau dấu # đều ở lại trong trình duyệt, và không có gì được lưu."
+        },
+        {
+          "q": "Trang thật của tôi bị đưa vào danh sách. Tôi làm gì?",
+          "a": "Hãy đề nghị bên quản lý danh sách xem xét lại: danh sách của MetaMask trên trang GitHub (eth-phishing-detect), của ScamSniffer qua trang web của họ. CRYPY hiển thị nguyên trạng các danh sách và không thể sửa chúng."
+        },
+        {
+          "q": "Trang thật vẫn có thể nguy hiểm không?",
+          "a": "Có. Trang thật có thể bị tấn công, và quảng cáo giả có thể dẫn tới bản sao. Luôn kiểm tra thanh địa chỉ và đọc những gì ví yêu cầu bạn ký."
+        }
+      ],
+      "seoTitle": "Kiểm tra an toàn trang web crypto: phát hiện lừa đảo | CRYPY",
+      "seoDescription": "Kiểm tra trang web hoặc liên kết crypto trong danh sách chặn lừa đảo của MetaMask và ScamSniffer, và phát hiện tên miền giả mạo trước khi kết nối ví.",
+      "shortName": "Kiểm tra trang"
     }
   },
   "toolPage": {
@@ -2883,7 +2929,7 @@
         "reasonUnused": "Bạn không giữ {symbol}, nên hôm nay không có gì chịu rủi ro. Có thể thu hồi yên tâm nếu bạn không còn dùng.",
         "revoke": "Thu hồi",
         "howTitle": "Cách chúng tôi kiểm tra.",
-        "how": "Phê duyệt được tìm qua danh sách phê duyệt của GoPlus và các kiểm tra riêng của CRYPY (ứng dụng phổ biến và Permit2 cho mọi token bạn giữ, cùng các phê duyệt của bạn trong vài giờ qua với các token đó). Sau đó mỗi hạn mức hiển thị đều được đọc lại từ blockchain. \"Đang chịu rủi ro\" là giá trị nhỏ hơn giữa hạn mức và số bạn đang giữ, theo giá on-chain. Phê duyệt mà CRYPY không tìm thấy sẽ không hiện, nên danh sách này có thể chưa đầy đủ.",
+        "how": "Phê duyệt được tìm qua danh sách phê duyệt của GoPlus và các kiểm tra riêng của CRYPY (ứng dụng phổ biến và Permit2 cho mọi token bạn giữ, cùng các phê duyệt của bạn trong vài giờ qua với các token đó). Sau đó mỗi hạn mức hiển thị đều được đọc lại từ blockchain. \"Đang chịu rủi ro\" là giá trị nhỏ hơn giữa hạn mức và số bạn đang giữ, theo giá on-chain. Phê duyệt mà CRYPY không tìm thấy sẽ không hiện, nên danh sách này có thể chưa đầy đủ. Mỗi bên được cấp quyền cũng được đối chiếu với các danh sách công khai về drainer (danh sách mở của ScamSniffer, công bố trễ 7 ngày, và danh sách riêng của CRYPY).",
         "howSafety": "Thu hồi tốn một khoản phí mạng nhỏ và được ký trong chính ví của bạn. CRYPY không bao giờ hỏi cụm từ khôi phục hay khóa riêng, và không bao giờ gửi gì nếu bạn chưa bấm.",
         "goplusDown": "GoPlus không phản hồi trên {chains}. Ở đó chỉ có kiểm tra riêng của CRYPY (ứng dụng phổ biến và Permit2 cho token bạn giữ), nên phê duyệt cho bên chi tiêu khác có thể bị thiếu. Hãy kiểm tra lại sau một phút.",
         "chainDown": "Hiện không đọc được {chain}. Hãy kiểm tra lại sau một phút.",
@@ -2943,12 +2989,15 @@
         "goplusPartial": "GoPlus chỉ gửi một phần danh sách trên {chains}, điều thường gặp với ví hoạt động nhiều. CRYPY dùng nó cùng với kiểm tra riêng; một số phê duyệt vẫn có thể bị thiếu.",
         "badgeNewContract": "Hợp đồng mới",
         "goplusName": "Tên theo GoPlus: {name}",
-        "reasonDisputed": "GoPlus liệt kê địa chỉ này là độc hại, nhưng danh sách riêng của CRYPY xác định đây là {name}, một hợp đồng chính thức. Trang lừa đảo đôi khi gửi phê duyệt qua hợp đồng chính thức, nên hãy thu hồi nếu bạn không nhớ mình đã tự phê duyệt.",
+        "reasonDisputed": "GoPlus hoặc một danh sách drainer công khai đánh dấu địa chỉ này là độc hại, nhưng danh sách riêng của CRYPY xác định đây là {name}, một hợp đồng chính thức. Trang lừa đảo đôi khi xin quyền qua hợp đồng chính thức, nên hãy thu hồi nếu bạn không nhớ mình đã cấp quyền.",
         "badgeDisputed": "GoPlus: bị đánh dấu",
         "checkOne": "1 phê duyệt cần kiểm tra",
         "checkOther": "{count} phê duyệt cần kiểm tra",
         "checkBody": "Không phê duyệt nào dành cho một ví hay địa chỉ bị đánh dấu độc hại, nhưng những phê duyệt này dành cho hợp đồng CRYPY chưa xác định đầy đủ. Hãy thu hồi những cái bạn không nhận ra hoặc không còn dùng.",
-        "recentSkipped": "Hiện không tìm được phê duyệt của bạn trong vài giờ qua trên {chains} (node phản hồi chậm). Các phê duyệt tìm được bằng kiểm tra khác vẫn hiển thị; hãy kiểm tra lại sau một phút."
+        "recentSkipped": "Hiện không tìm được phê duyệt của bạn trong vài giờ qua trên {chains} (node phản hồi chậm). Các phê duyệt tìm được bằng kiểm tra khác vẫn hiển thị; hãy kiểm tra lại sau một phút.",
+        "reasonDrainerList": "Một danh sách công khai về drainer và địa chỉ lừa đảo ({lists}) có tên bên được cấp quyền này. Nó có thể lấy {symbol} của bạn, bây giờ và sau này: hãy thu hồi.",
+        "badgeDrainerList": "Có trong danh sách drainer",
+        "badgeMaliciousList": "Độc hại (danh sách drainer)"
       }
     },
     "activity": {
@@ -3093,6 +3142,25 @@
       "download": "Tải PNG",
       "close": "Đóng",
       "local": "Được tạo trong trình duyệt của bạn. Chỉ là địa chỉ công khai: đừng bao giờ chia sẻ cụm từ khôi phục hay khóa riêng tư."
+    },
+    "delegation": {
+      "label": "Ủy quyền EIP-7702",
+      "title": {
+        "drainer": "Ví này trao quyền điều khiển cho một drainer đã biết trên {chain}",
+        "wallet": "Ví này dùng hợp đồng tài khoản thông minh trên {chain}",
+        "unknown": "Ví này trao quyền điều khiển cho một hợp đồng không rõ trên {chain}"
+      },
+      "drainer": "Với EIP-7702, ví này chạy mã của một hợp đồng mà danh sách công khai ({lists}) gọi là “sweeper”: nó chuyển đi mọi đồng coin ngay khi vừa đến. Thiết lập này cần khóa riêng của ví, nên khóa đang nằm trong tay kẻ trộm.",
+      "wallet": "Với EIP-7702, ví này chạy mã của {name}, một hợp đồng tài khoản thông minh của nhà sản xuất ví có tên tuổi. Điều này bình thường nếu bạn đã bật tính năng tài khoản thông minh trong ví. Đây là thông tin về mã, không phải cam kết an toàn.",
+      "unknown": "Với EIP-7702, ví này chạy mã của một hợp đồng mà CRYPY không xác định được. Điều đó không chứng minh có vấn đề, nhưng các nghiên cứu cho thấy phần lớn ủy quyền đến nay trỏ tới hợp đồng “sweeper” của kẻ trộm. Nếu bạn không tự bật tính năng tài khoản thông minh, hãy coi như ví đã bị chiếm.",
+      "delegateLabel": "Hợp đồng được ủy quyền:",
+      "source": {
+        "verified": "đã công bố mã nguồn (Sourcify)",
+        "not-found": "chưa công bố mã nguồn",
+        "unknown": "chưa kiểm tra mã nguồn"
+      },
+      "whatNow": "Để hủy ủy quyền, hãy dùng tùy chọn chuyển về tài khoản tiêu chuẩn trong ví. Chỉ bạn mới làm được, từ ví của mình.",
+      "whatNowDrainer": "Đừng gửi coin tới địa chỉ này: chúng sẽ bị chuyển đi ngay. Chuyển mọi thứ còn lại sang ví mới với cụm từ khôi phục mới và thu hồi các quyền của ví cũ. Hủy ủy quyền vô ích khi kẻ trộm vẫn giữ khóa."
     }
   },
   "wallet": {
@@ -4102,8 +4170,8 @@
       }
     },
     "signatureDecoder": {
-      "label": "Nội dung ví yêu cầu bạn ký",
-      "placeholder": "Dán yêu cầu: dữ liệu có kiểu (JSON có types, domain, message) hoặc văn bản hay hex của tin nhắn.",
+      "label": "Nội dung ví yêu cầu bạn ký hoặc gửi",
+      "placeholder": "Dán yêu cầu: dữ liệu có kiểu (JSON có types, domain, message), một giao dịch (JSON có to, data, value), một ủy quyền EIP-7702, hoặc nội dung tin nhắn dạng chữ hay hex.",
       "examples": "Ví dụ:",
       "examplePermit": "Permit token",
       "examplePermit2": "Permit2",
@@ -4136,7 +4204,26 @@
         "unreadableBytes": "Các byte này không phải văn bản đọc được, nên bạn không thể biết mình sẽ ký gì. Đừng ký trừ khi bạn biết chính xác nó là gì.",
         "plainMessage": "Một tin nhắn thông thường: ký chỉ chứng minh ví là của bạn, tự nó không chuyển tiền.",
         "signInMessage": "Có vẻ là tin nhắn đăng nhập. Hãy kiểm tra trang web được nhắc trong đó chính là trang bạn đang truy cập.",
-        "messageMentionsFunds": "Văn bản nhắc đến phê duyệt, chuyển tiền, nhận thưởng hoặc airdrop. Một tin nhắn tự nó không thể chuyển tiền, nhưng kẻ lừa đảo dùng những từ này để khiến bạn ký thứ khác sau đó."
+        "messageMentionsFunds": "Văn bản nhắc đến phê duyệt, chuyển tiền, nhận thưởng hoặc airdrop. Một tin nhắn tự nó không thể chuyển tiền, nhưng kẻ lừa đảo dùng những từ này để khiến bạn ký thứ khác sau đó.",
+        "siweMessage": "Tin nhắn đăng nhập cho {domain}. Kiểm tra đây có đúng là trang bạn đang ở không.",
+        "siteMatches": "Tin nhắn đăng nhập ghi {domain}, đúng trang bạn đã nhập.",
+        "siteMismatch": "Tin nhắn đăng nhập dành cho {domain}, nhưng bạn đang ở {site}. Trang yêu cầu bạn đăng nhập vào trang khác rất có thể là lừa đảo. Đừng ký.",
+        "safeDelegatecall": "Giao dịch Safe này dùng delegatecall: {to} sẽ chạy mã của nó với toàn quyền điều khiển Safe và mọi thứ bên trong.",
+        "safeAdmin": "Giao dịch Safe này thay đổi người điều khiển Safe ({action}).",
+        "safeValue": "Safe sẽ gửi {value} wei coin gốc của nó.",
+        "authorization": "Ký sẽ cho {delegate} hoạt động như ví của bạn: nó có thể chuyển mọi thứ bạn có, trên mọi chuỗi mà ủy quyền bao gồm, mà không hỏi lại.",
+        "authorizationAllChains": "Ủy quyền áp dụng cho mọi chuỗi (chainId 0), không chỉ một chuỗi.",
+        "authorizationReset": "Điều này gỡ ủy quyền của ví (trở về tài khoản tiêu chuẩn).",
+        "knownDrainer": "{name} là một hợp đồng drainer đã biết.",
+        "knownDelegate": "Hợp đồng là {name}, tài khoản thông minh của một nhà sản xuất ví có tên tuổi. Chỉ ký điều này trong phần cài đặt của chính ứng dụng ví của bạn.",
+        "unknownDelegate": "CRYPY không xác định được hợp đồng này. Phần lớn ủy quyền thấy được đến nay trỏ tới hợp đồng “sweeper”. Đừng ký ủy quyền do trang web yêu cầu.",
+        "txApprove": "Phê duyệt cho phép {spender} tiêu token này từ ví của bạn, bây giờ và sau này, mà không hỏi lại.",
+        "txApproveAll": "Phê duyệt cho phép {spender} lấy mọi NFT bạn có trong bộ sưu tập này, bây giờ và sau này. Đây là cách NFT bị đánh cắp phổ biến nhất.",
+        "txRevoke": "Điều này gỡ một quyền: không trao đi thứ gì.",
+        "txTransfer": "Điều này gửi token tới {to}. Hãy kiểm tra địa chỉ từng ký tự.",
+        "txUnknownCall": "Một lệnh gọi CRYPY không nhận ra (hàm {selector}). Giải mã bằng Bộ giải mã dữ liệu giao dịch và đừng gửi nếu bạn không biết nó làm gì.",
+        "txValue": "Giao dịch cũng gửi {value} wei coin của chuỗi.",
+        "txNoChain": "Yêu cầu không ghi chuỗi: ví sẽ dùng chuỗi đang chọn."
       },
       "patterns": {
         "permit": "Permit token (ERC-2612): quyền chi tiêu",
@@ -4145,7 +4232,8 @@
         "permit2-batch": "Permit2: quyền chi tiêu cho nhiều token",
         "permit2-transfer": "Permit2: chuyển một lần",
         "seaport": "Lệnh sàn NFT (Seaport)",
-        "other": "Dữ liệu có kiểu (chưa nhận ra)"
+        "other": "Dữ liệu có kiểu (chưa nhận ra)",
+        "safe-tx": "Giao dịch đa chữ ký Safe"
       },
       "kindMessage": "Tin nhắn",
       "kindHash": "Hash thô (ký mù)",
@@ -4174,12 +4262,59 @@
       "allFields": "Tất cả các trường",
       "hash": "Hash EIP-712",
       "hashHelp": "Giá trị mà ví thực sự ký. Hãy so sánh với màn hình ví khi ví hiển thị nó.",
-      "local": "Được giải mã trong trình duyệt của bạn. Không ký, gửi hay tra cứu gì; địa chỉ chỉ được đặt tên theo danh sách riêng của CRYPY.",
+      "local": "Được đọc trong trình duyệt của bạn. Không có gì được ký hay gửi đi, trừ khi bạn bấm nút danh sách drainer (khi đó chỉ gửi các địa chỉ). Tên lấy từ danh sách riêng của CRYPY.",
       "errors": {
         "empty": "",
         "json": "Đây không phải JSON hợp lệ. Hãy dán toàn bộ yêu cầu, kèm dấu ngoặc nhọn mở và đóng.",
-        "not-typed-data": "JSON này không phải dữ liệu có kiểu EIP-712: cần có types, primaryType và message.",
+        "not-typed-data": "JSON này không phải yêu cầu ký hay giao dịch mà CRYPY đọc được: dữ liệu có kiểu cần types, primaryType và message; giao dịch cần địa chỉ “to”.",
         "too-large": "Quá dài để giải mã."
+      },
+      "exampleApproveAll": "Phê duyệt tất cả NFT",
+      "exampleAuthorization": "Ủy quyền EIP-7702",
+      "siteLabel": "Trang web bạn đang ở (không bắt buộc)",
+      "siteHint": "Với tin nhắn đăng nhập: CRYPY kiểm tra tin nhắn có ghi đúng trang này không.",
+      "verdict": {
+        "danger": {
+          "title": "Nguy hiểm: đừng ký nếu chưa chắc chắn",
+          "body": "Yêu cầu này khớp với kiểu dùng để rút sạch ví. Ký có thể trao đi token, NFT hoặc quyền điều khiển ví của bạn."
+        },
+        "warning": {
+          "title": "Cảnh báo: điều này cấp một quyền",
+          "body": "Ký sẽ cho ai đó quyền thật đối với tiền của bạn. Chỉ ký trên trang thật của ứng dụng, với ứng dụng bạn tin tưởng."
+        },
+        "check": {
+          "title": "Xem lại trước khi ký",
+          "body": "Không có gì rõ ràng nguy hiểm, nhưng có điểm cần xem lại (bên dưới)."
+        },
+        "noSigns": {
+          "title": "Không thấy dấu hiệu nguy hiểm",
+          "body": "CRYPY không thấy gì nguy hiểm trong yêu cầu này. Đó không phải cam kết an toàn: nếu bạn không hiểu mình đang ký gì, đừng ký."
+        }
+      },
+      "txPatterns": {
+        "approve": "Giao dịch: phê duyệt token",
+        "approve-all": "Giao dịch: phê duyệt tất cả NFT của một bộ sưu tập",
+        "revoke-all": "Giao dịch: gỡ một quyền đã cấp",
+        "transfer": "Giao dịch: chuyển token",
+        "permit2-approve": "Giao dịch: phê duyệt Permit2",
+        "send": "Giao dịch: gửi coin",
+        "call": "Giao dịch: gọi hợp đồng (không nhận ra)"
+      },
+      "kindAuthorization": "Ủy quyền EIP-7702: trao quyền điều khiển ví của bạn cho một hợp đồng",
+      "to": "Gửi tới",
+      "functionName": "Hàm",
+      "amount": "Số lượng",
+      "coinValue": "Coin gửi đi",
+      "delegate": "Hợp đồng được ủy quyền",
+      "allChains": "Mọi chuỗi (chainId 0)",
+      "lists": {
+        "button": "Kiểm tra địa chỉ trong danh sách drainer",
+        "checking": "Đang kiểm tra…",
+        "sends": "Tùy chọn: tra {count} địa chỉ trong yêu cầu này ở các danh sách drainer công khai. Chỉ các địa chỉ được gửi đi.",
+        "clean": "Không địa chỉ nào trong số này có trong danh sách drainer mà CRYPY kiểm tra.",
+        "flagged": "{address} có trong danh sách drainer ({lists}). Đừng ký.",
+        "failed": "Hiện chưa kiểm tra được danh sách. Thử lại sau một phút.",
+        "late": "Danh sách: danh sách lừa đảo mở của ScamSniffer (công bố trễ 7 ngày) và danh sách riêng của CRYPY. Có thể thiếu drainer mới."
       }
     },
     "keccakHash": {
@@ -4732,6 +4867,64 @@
         "comma": "Dùng dấu chấm cho phần thập phân (2.5).",
         "too-large": "Quá lớn.",
         "too-precise": "Quá nhiều chữ số thập phân."
+      }
+    },
+    "siteChecker": {
+      "label": "Trang web hoặc liên kết",
+      "placeholder": "app.example.com hoặc https://…",
+      "check": "Kiểm tra trang",
+      "checking": "Đang kiểm tra…",
+      "examples": "Thử:",
+      "willSend": "Chỉ tên trang được kiểm tra: {host}",
+      "verdict": {
+        "blocked": {
+          "title": "Có trong danh sách chặn lừa đảo: đừng kết nối ví",
+          "body": "Một danh sách chặn công khai xác định trang này là lừa đảo. Hãy đóng nó, đừng ký gì, và nếu đã kết nối hoặc đã ký, hãy kiểm tra các quyền đã cấp."
+        },
+        "lookalike": {
+          "title": "Trông giống bản sao của một trang thật",
+          "body": "Tên chỉ khác một chữ cái so với một trang crypto nổi tiếng. Kẻ lừa đảo hay đăng ký tên như vậy. Hãy tự gõ địa chỉ của trang thật."
+        },
+        "caution": {
+          "title": "Cẩn thận: tên có dấu hiệu đáng ngờ",
+          "body": "Không danh sách chặn nào có trang này, nhưng tên của nó có dấu hiệu thường thấy ở trang lừa đảo (xem bên dưới). Điều đó không chứng minh là lừa đảo: hãy chắc rằng đây là trang bạn định truy cập."
+        },
+        "known": {
+          "title": "Có trong danh sách trang thật của MetaMask",
+          "body": "MetaMask liệt kê trang này là trang thật. Đó không phải cam kết an toàn: trang thật vẫn có thể bị tấn công. Kiểm tra thanh địa chỉ và đọc những gì ví yêu cầu bạn ký."
+        },
+        "unknown": {
+          "title": "Không danh sách nào biết trang này",
+          "body": "Trang không có trong danh sách chặn nào mà CRYPY kiểm tra, cũng không có trong danh sách trang thật của MetaMask. Điều này bình thường với trang mới, trang nhỏ, và cả các vụ lừa đảo vừa xuất hiện. Hãy cẩn thận với liên kết không phải do bạn tự tìm."
+        }
+      },
+      "blockedBy": "Có trong",
+      "sources": {
+        "metamask": "Danh sách chặn eth-phishing-detect của MetaMask ({domain})",
+        "scamsniffer": "Cơ sở dữ liệu lừa đảo ScamSniffer ({domain})"
+      },
+      "lookalike": "Trông giống: {site}",
+      "signals": {
+        "punycode": "Tên dùng chữ cái trông giống từ bảng chữ khác (bắt đầu bằng “xn--”), một mẹo phổ biến để sao chép tên thật.",
+        "ip": "Liên kết trỏ tới một địa chỉ IP trần, không phải tên trang. Trang crypto thật không làm vậy.",
+        "openHost": "Trang nằm trên {host}, nơi ai cũng có thể đăng một trang trong vài phút.",
+        "brand": "Tên có chứa “{brand}” nhưng không phải {official}, trang thật."
+      },
+      "signalsTitle": "Dấu hiệu đáng ngờ (suy đoán)",
+      "host": "Trang đã kiểm tra",
+      "listsTitle": "Danh sách đã kiểm tra",
+      "listAt": "{list}: bản sao ngày {date}",
+      "listMissing": "{list}: chưa có bản sao (sẽ thử lại sớm)",
+      "delayNote": "ScamSniffer công bố danh sách mở trễ 7 ngày, nên có thể thiếu các trang lừa đảo mới nhất.",
+      "credit": "Danh sách chặn: MetaMask eth-phishing-detect và ScamSniffer scam-database, được dùng có ghi nguồn theo giấy phép của họ.",
+      "always": "Không công cụ nào có thể cam kết một trang là an toàn. Luôn kiểm tra thanh địa chỉ và không bao giờ nhập cụm từ khôi phục vào bất kỳ trang web nào.",
+      "errors": {
+        "empty": "Nhập một trang web hoặc liên kết.",
+        "invalid": "Đó không giống tên một trang web.",
+        "scheme": "Chỉ kiểm tra được liên kết web (http hoặc https).",
+        "too-long": "Liên kết quá dài.",
+        "rateLimited": "Kiểm tra quá nhiều trong thời gian ngắn. Đợi một phút rồi thử lại.",
+        "unavailable": "Hiện chưa kiểm tra được. Thử lại sau một phút."
       }
     }
   },

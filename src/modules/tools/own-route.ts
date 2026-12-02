@@ -35,4 +35,5 @@ export const ownRouteTools: readonly ToolId[] = [
   "bytecode-compare",
   "nft-uri-decoder",
   "calldata-gas",
+  "site-checker",
 ];

@@ -1,7 +1,7 @@
 /**
  * Approvals → risk per approval and a summary. Pure, deterministic, unit-tested; the same for every chain family.
  *
- *   malicious: GoPlus lists the spender as malicious (outside source, labelled)
+ *   malicious: GoPlus, or a public drainer list (ScamSniffer, CRYPY's own), names the spender (outside source, labelled)
  *   high:      the spender is a person's wallet (no app needs that) — a common way scams drain wallets
  *   check:     an unknown contract whose source isn't published
  *   known:     a contract from CRYPY's list or one GoPlus trusts
@@ -12,7 +12,15 @@ import type { ApprovalFact } from "./types";
 
 export type ApprovalRisk = "malicious" | "high" | "check" | "known" | "normal";
 export type ApprovalReason =
-  "malicious" | "wallet" | "disputed" | "newContract" | "unknownContract" | "unused" | "unreadable" | "spamToken";
+  | "malicious"
+  | "drainerList"
+  | "wallet"
+  | "disputed"
+  | "newContract"
+  | "unknownContract"
+  | "unused"
+  | "unreadable"
+  | "spamToken";
 
 /** An unknown contract created this soon before the approval is a common drainer pattern. */
 export const NEW_CONTRACT_DAYS = 30;
@@ -49,17 +57,20 @@ export function rateApproval(a: ApprovalFact, spamToken = false): RatedApproval 
   const unused = a.balance !== null && BigInt(a.balance) === 0n;
   // GoPlus flags it, but CRYPY's own list names it as an official contract (phishing sites also route approvals
   // through official contracts): "check", with both views shown; never known-good, never hidden.
-  const disputed = Boolean(s.goplus?.malicious && s.name && s.type === "contract");
+  const listed = (s.drainerList?.length ?? 0) > 0;
+  const disputed = Boolean((s.goplus?.malicious || listed) && s.name && s.type === "contract");
   let risk: ApprovalRisk;
   if (disputed) risk = "check";
-  else if (s.goplus?.malicious) risk = "malicious";
+  else if (s.goplus?.malicious || listed) risk = "malicious";
   else if (s.type === "wallet" || s.type === "delegated") risk = "high";
   else if (s.name || s.goplus?.trusted) risk = "known";
   else if (s.sourceVerified === true) risk = "normal";
   else risk = "check";
   const reason: ApprovalReason | null =
     risk === "malicious"
-      ? "malicious"
+      ? s.goplus?.malicious
+        ? "malicious"
+        : "drainerList"
       : risk === "high"
         ? "wallet"
         : disputed

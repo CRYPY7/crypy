@@ -128,6 +128,7 @@ export const statusComponents: readonly StatusComponent[] = [
   toolComponent("bytecode-compare", []),
   toolComponent("nft-uri-decoder", []),
   toolComponent("calldata-gas", []),
+  toolComponent("site-checker", []),
   ...liveChains.map((c) => ({
     id: `chain:${c.key}`,
     group: "chains" as const,

@@ -144,7 +144,14 @@ export const evmAdapter: ChainFamilyAdapter = {
     const hasCode = Boolean(code && code !== "0x");
     if (!hasCode) return { chain: chain.key, kind: "account", hasActivity: nonce > 0, nativeBalance };
     if (code && code.toLowerCase().startsWith(EIP7702_PREFIX) && code.length === 48) {
-      return { chain: chain.key, kind: "account", hasActivity: true, delegated: true, nativeBalance };
+      return {
+        chain: chain.key,
+        kind: "account",
+        hasActivity: true,
+        delegated: true,
+        delegate: getAddress(`0x${code.slice(8)}`),
+        nativeBalance,
+      };
     }
     const token = await readToken(client, target).catch(() => undefined);
     return token

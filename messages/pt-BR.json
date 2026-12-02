@@ -950,21 +950,21 @@
       "seoDescription": "Calcule o mínimo recebido a partir de uma tolerância de slippage e o impacto no preço de um swap em um pool estilo Uniswap v2. Somente leitura, no navegador."
     },
     "signature-decoder": {
-      "name": "Decodificador de solicitações de assinatura",
-      "shortName": "Decodificador de assinaturas",
-      "question": "O que estão me pedindo para assinar?",
-      "description": "Cole o que sua carteira pede para assinar e veja em palavras simples o que isso permite: permits de tokens, Permit2, ordens de NFT e mensagens.",
-      "input": "Uma solicitação de assinatura",
-      "cta": "Decodificar",
+      "name": "Verificador de segurança de assinaturas",
+      "shortName": "Verificar assinatura",
+      "question": "É seguro assinar isto?",
+      "description": "Cole o que sua carteira pede para assinar ou enviar e veja em palavras simples o que isso permite: permits, Permit2, aprovar tudo, ordens de NFT, transações Safe, delegações EIP-7702 e mensagens de login.",
+      "input": "Uma solicitação de assinatura ou de transação",
+      "cta": "Verificar",
       "features": [
-        "Explica permits de tokens, Permit2 e ordens de marketplace",
-        "Sinaliza quantidades ilimitadas, gastadores desconhecidos e assinaturas às cegas",
-        "Decodificado no seu navegador: nada é assinado ou enviado"
+        "Um veredito claro: perigo, alerta, confira ou nenhum sinal de perigo",
+        "Explica permits, Permit2, aprovar tudo, ordens de NFT, transações Safe e delegações EIP-7702",
+        "Verificação opcional dos endereços em listas públicas de drenadores"
       ],
       "howTo": [
-        "Copie a solicitação que sua carteira ou o site mostra (o JSON de dados tipados ou a mensagem).",
-        "Cole na caixa.",
-        "Leia o que assinar permitiria antes de decidir."
+        "Copie a solicitação que sua carteira ou o site mostra (dados tipados, transação ou mensagem).",
+        "Cole na caixa e, se for uma mensagem de login, digite o site em que você está.",
+        "Leia o veredito e o que assinar permitiria antes de decidir."
       ],
       "faq": [
         {
@@ -976,20 +976,24 @@
           "a": "Muitas carteiras mostram os dados de uma solicitação de assinatura ou permitem copiá-los. Desenvolvedores podem vê-la na chamada eth_signTypedData_v4 ou personal_sign da página. Cole como está."
         },
         {
-          "q": "O CRYPY assina ou envia algo?",
-          "a": "Não. Ele só lê o que você cola, no seu navegador. Não pode assinar: não tem acesso à sua carteira."
+          "q": "A CRYPY assina ou envia alguma coisa?",
+          "a": "Não. Ela lê o que você cola no seu navegador e não pode assinar: não tem acesso à sua carteira. Só se você clicar em “Verificar endereços em listas de drenadores” os endereços da solicitação (e nada mais) são enviados à CRYPY para consulta."
         },
         {
           "q": "Uma solicitação que o CRYPY não sinaliza é segura?",
           "a": "Não necessariamente. O CRYPY reconhece tipos comuns de solicitação e procura sinais de perigo conhecidos; não conhece todos os apps. Se você não entende o que uma solicitação faz, não assine."
         },
         {
+          "q": "O que é uma autorização EIP-7702?",
+          "a": "Desde a atualização Pectra do Ethereum, uma carteira pode deixar um contrato agir como a carteira. As carteiras usam isso para recursos de conta inteligente, mas ladrões também: uma carteira delegada a um “sweeper” perde cada moeda que chega. Só assine uma pelas configurações do seu próprio app de carteira."
+        },
+        {
           "q": "O que é o hash EIP-712?",
           "a": "O valor que sua carteira realmente assina. Algumas carteiras o mostram, então dá para confirmar que você está vendo a mesma solicitação."
         }
       ],
-      "seoTitle": "Decodificador de assinaturas de carteira (EIP-712) | CRYPY",
-      "seoDescription": "Cole uma solicitação de assinatura da carteira e veja o que ela permite: permits de tokens, Permit2, vendas de NFT e mensagens, com sinais de perigo. No navegador."
+      "seoTitle": "Verificador de assinaturas: é seguro assinar? | CRYPY",
+      "seoDescription": "Cole uma solicitação de assinatura ou transação e veja se é perigosa: permits, Permit2, aprovar tudo, ordens de NFT, delegações EIP-7702 e drenadores."
     },
     "keccak-hash": {
       "name": "Hash Keccak-256 e seletor de função",
@@ -1512,6 +1516,48 @@
       "seoTitle": "Calculadora de gás de calldata (piso EIP-7623) | CRYPY",
       "seoDescription": "Calcule o gás intrínseco dos dados de uma transação: bytes zero e não zero, criação de contrato e o piso da Pectra, com o custo ao seu preço de gás.",
       "shortName": "Gás de calldata"
+    },
+    "site-checker": {
+      "name": "Verificador de segurança de sites",
+      "question": "Este site cripto é um golpe conhecido?",
+      "description": "Verifique um site ou link nas listas públicas de phishing antes de conectar sua carteira e identifique nomes que imitam sites cripto reais.",
+      "input": "Um site ou link",
+      "cta": "Verificar site",
+      "features": [
+        "Comparado com as listas de phishing da MetaMask e da ScamSniffer",
+        "Identifica nomes parecidos e páginas falsas em hospedagem gratuita",
+        "Só o nome do site é enviado: nunca o resto do link"
+      ],
+      "howTo": [
+        "Copie o link que você recebeu ou digite o nome do site.",
+        "Clique em “Verificar site”.",
+        "Leia o veredito antes de conectar sua carteira ou assinar qualquer coisa."
+      ],
+      "faq": [
+        {
+          "q": "De onde vêm os resultados?",
+          "a": "De duas listas públicas de bloqueio usadas por carteiras: a eth-phishing-detect da MetaMask e o banco de dados aberto de golpes da ScamSniffer. A CRYPY baixa as duas uma vez por dia e também procura no nome imitações de sites cripto famosos."
+        },
+        {
+          "q": "“Nenhuma lista conhece este site” quer dizer que ele é seguro?",
+          "a": "Não. Sites de golpe novos surgem a cada hora, e a lista aberta da ScamSniffer é publicada com 7 dias de atraso. Um site que nenhuma lista conhece pode ser novo, pequeno ou um golpe recente. Cuidado com links inesperados, airdrops e páginas de “claim”."
+        },
+        {
+          "q": "O que a CRYPY envia ao servidor?",
+          "a": "Só o nome do site, como app.example.com. O caminho, a consulta e tudo depois de # ficam no seu navegador, e nada é guardado."
+        },
+        {
+          "q": "Um site meu, verdadeiro, está na lista. O que posso fazer?",
+          "a": "Peça uma revisão a quem mantém a lista: a da MetaMask na página dela no GitHub (eth-phishing-detect) e a da ScamSniffer pelo site dela. A CRYPY mostra as listas como estão e não pode alterá-las."
+        },
+        {
+          "q": "Um site verdadeiro pode ser perigoso?",
+          "a": "Sim. Sites verdadeiros podem ser hackeados, e anúncios falsos podem levar a cópias. Confira sempre a barra de endereço e leia o que a sua carteira pede para assinar."
+        }
+      ],
+      "seoTitle": "Verificador de segurança de sites cripto (phishing) | CRYPY",
+      "seoDescription": "Verifique um site ou link cripto nas listas de phishing da MetaMask e da ScamSniffer e identifique domínios imitadores antes de conectar sua carteira.",
+      "shortName": "Verificar site"
     }
   },
   "toolPage": {
@@ -2883,7 +2929,7 @@
         "reasonUnused": "Você não tem {symbol}, então nada está em risco hoje. Pode revogar com tranquilidade se não usa mais.",
         "revoke": "Revogar",
         "howTitle": "Como verificamos.",
-        "how": "As aprovações foram encontradas com a lista de aprovações do GoPlus e as próprias verificações do CRYPY (apps populares e Permit2 para cada token que você tem, e suas aprovações das últimas horas para esses tokens). Cada permissão mostrada foi depois lida de novo na blockchain. \"Em risco agora\" é o menor valor entre a permissão e o que você tem, a preços da rede. Uma aprovação que o CRYPY não conseguiu encontrar não aparece, então esta lista pode estar incompleta.",
+        "how": "As aprovações foram encontradas com a lista de aprovações do GoPlus e as próprias verificações do CRYPY (apps populares e Permit2 para cada token que você tem, e suas aprovações das últimas horas para esses tokens). Cada permissão mostrada foi depois lida de novo na blockchain. \"Em risco agora\" é o menor valor entre a permissão e o que você tem, a preços da rede. Uma aprovação que o CRYPY não conseguiu encontrar não aparece, então esta lista pode estar incompleta. Cada gastador também é comparado com listas públicas de drenadores (a lista aberta da ScamSniffer, publicada com 7 dias de atraso, e a própria lista da CRYPY).",
         "howSafety": "Revogar custa uma pequena taxa de rede e é assinado na sua própria carteira. O CRYPY nunca pede sua frase-semente ou chave privada, e nunca envia nada sem o seu clique.",
         "goplusDown": "O GoPlus não respondeu na {chains}. Lá só rodaram as próprias verificações do CRYPY (apps populares e Permit2 para os tokens que você tem), então aprovações para outros gastadores podem faltar. Verifique de novo em um minuto.",
         "chainDown": "Não foi possível ler a {chain} agora. Verifique de novo em um minuto.",
@@ -2943,12 +2989,15 @@
         "goplusPartial": "O GoPlus enviou uma lista parcial na {chains}, o que é comum em carteiras muito ativas. O CRYPY a usou junto com as próprias verificações; algumas aprovações ainda podem faltar.",
         "badgeNewContract": "Contrato novo",
         "goplusName": "Nome dado pelo GoPlus: {name}",
-        "reasonDisputed": "O GoPlus lista este endereço como malicioso, mas a própria lista do CRYPY o identifica como {name}, um contrato oficial. Sites de phishing às vezes enviam aprovações por contratos oficiais, então revogue se você não se lembra de ter aprovado.",
+        "reasonDisputed": "A GoPlus ou uma lista pública de drenadores marca este endereço como malicioso, mas a lista própria da CRYPY o identifica como {name}, um contrato oficial. Sites de phishing às vezes pedem aprovações por meio de contratos oficiais, então revogue se você não lembra de ter aprovado.",
         "badgeDisputed": "GoPlus: marcado",
         "checkOne": "1 aprovação para verificar",
         "checkOther": "{count} aprovações para verificar",
         "checkBody": "Nenhuma vai para uma carteira ou para um endereço marcado como malicioso, mas estas vão para contratos que o CRYPY não consegue identificar por completo. Revogue as que você não reconhece ou não usa mais.",
-        "recentSkipped": "Não foi possível pesquisar suas aprovações das últimas horas na {chains} agora (o nó estava lento). As aprovações encontradas pelas outras verificações aparecem; verifique de novo em um minuto."
+        "recentSkipped": "Não foi possível pesquisar suas aprovações das últimas horas na {chains} agora (o nó estava lento). As aprovações encontradas pelas outras verificações aparecem; verifique de novo em um minuto.",
+        "reasonDrainerList": "Uma lista pública de drenadores e endereços de golpe ({lists}) inclui este gastador. Ele pode levar seus {symbol}, agora e depois: revogue.",
+        "badgeDrainerList": "Em uma lista de drenadores",
+        "badgeMaliciousList": "Malicioso (lista de drenadores)"
       }
     },
     "activity": {
@@ -3093,6 +3142,25 @@
       "download": "Baixar PNG",
       "close": "Fechar",
       "local": "Criado no seu navegador. Apenas um endereço público: nunca compartilhe uma frase de recuperação ou chave privada."
+    },
+    "delegation": {
+      "label": "Delegação EIP-7702",
+      "title": {
+        "drainer": "Esta carteira passa o controle para um drenador conhecido em {chain}",
+        "wallet": "Esta carteira usa um contrato de conta inteligente em {chain}",
+        "unknown": "Esta carteira passa o controle para um contrato desconhecido em {chain}"
+      },
+      "drainer": "Com a EIP-7702, esta carteira executa o código de um contrato que uma lista pública ({lists}) aponta como “sweeper”: ele envia embora as moedas assim que chegam. Configurar isso exige a chave privada da carteira, então a chave está nas mãos de um ladrão.",
+      "wallet": "Com a EIP-7702, esta carteira executa o código de {name}, um contrato de conta inteligente de um fabricante de carteiras conhecido. É normal se você ativou recursos de conta inteligente na sua carteira. É um fato sobre o código, não uma promessa de segurança.",
+      "unknown": "Com a EIP-7702, esta carteira executa o código de um contrato que a CRYPY não consegue identificar. Isso não prova um problema, mas estudos mostraram que a maioria das delegações vistas até agora aponta para contratos “sweeper” usados por ladrões. Se você mesmo não ativou recursos de conta inteligente, trate a carteira como comprometida.",
+      "delegateLabel": "Contrato delegado:",
+      "source": {
+        "verified": "código-fonte publicado (Sourcify)",
+        "not-found": "código-fonte não publicado",
+        "unknown": "código-fonte não verificado"
+      },
+      "whatNow": "Para desfazer uma delegação, use a opção da sua carteira para voltar a uma conta padrão. Só você pode fazer isso, pela sua carteira.",
+      "whatNowDrainer": "Não envie moedas para este endereço: elas serão levadas. Passe o que sobrou para uma carteira nova com uma nova frase de recuperação e revogue as aprovações dela. Desfazer a delegação não adianta enquanto o ladrão tiver a chave."
     }
   },
   "wallet": {
@@ -4102,8 +4170,8 @@
       }
     },
     "signatureDecoder": {
-      "label": "O que a carteira pede para você assinar",
-      "placeholder": "Cole a solicitação: os dados tipados (JSON com types, domain, message) ou o texto ou hex da mensagem.",
+      "label": "O que a carteira pede para você assinar ou enviar",
+      "placeholder": "Cole a solicitação: dados tipados (JSON com types, domain, message), uma transação (JSON com to, data, value), uma autorização EIP-7702, ou o texto ou hex da mensagem.",
       "examples": "Exemplos:",
       "examplePermit": "Permit de token",
       "examplePermit2": "Permit2",
@@ -4136,7 +4204,26 @@
         "unreadableBytes": "Estes bytes não são texto legível, então não dá para saber o que você assinaria. Não assine a menos que saiba exatamente o que é.",
         "plainMessage": "Uma mensagem simples: assiná-la prova que a carteira é sua e não move fundos por si só.",
         "signInMessage": "Parece uma mensagem de login. Confira se o site citado é o site em que você está.",
-        "messageMentionsFunds": "O texto menciona aprovações, transferências, resgates ou airdrops. Uma mensagem não move fundos sozinha, mas golpes usam essas palavras para fazer você assinar outras coisas depois."
+        "messageMentionsFunds": "O texto menciona aprovações, transferências, resgates ou airdrops. Uma mensagem não move fundos sozinha, mas golpes usam essas palavras para fazer você assinar outras coisas depois.",
+        "siweMessage": "Uma mensagem de login para {domain}. Confira se é o site em que você está.",
+        "siteMatches": "A mensagem de login cita {domain}, o site que você digitou.",
+        "siteMismatch": "A mensagem de login é para {domain}, mas você está em {site}. Um site que pede login em outro site provavelmente é phishing. Não assine.",
+        "safeDelegatecall": "Esta transação do Safe usa delegatecall: {to} executaria o próprio código com controle total do Safe e de tudo que há nele.",
+        "safeAdmin": "Esta transação do Safe muda quem controla o Safe ({action}).",
+        "safeValue": "O Safe enviaria {value} wei da sua moeda nativa.",
+        "authorization": "Assinar permite que {delegate} aja como a sua carteira: poderia mover tudo o que você tem, em cada rede coberta pela autorização, sem pedir de novo.",
+        "authorizationAllChains": "Cobre todas as redes (chainId 0), não só uma.",
+        "authorizationReset": "Isto remove a delegação da sua carteira (volta a ser uma conta padrão).",
+        "knownDrainer": "{name} é um contrato drenador conhecido.",
+        "knownDelegate": "O contrato é {name}, uma conta inteligente de um fabricante de carteiras conhecido. Só assine isto pelas configurações do seu próprio app de carteira.",
+        "unknownDelegate": "A CRYPY não consegue identificar este contrato. A maioria das delegações vistas até agora aponta para contratos “sweeper”. Não assine uma que um site pedir.",
+        "txApprove": "Aprovar permite que {spender} gaste este token da sua carteira, agora e depois, sem pedir de novo.",
+        "txApproveAll": "Aprovar permite que {spender} leve todos os NFTs que você tem desta coleção, agora e depois. É a forma mais comum de roubar NFTs.",
+        "txRevoke": "Isto remove uma permissão: não entrega nada.",
+        "txTransfer": "Isto envia tokens para {to}. Confira o endereço caractere por caractere.",
+        "txUnknownCall": "Uma chamada que a CRYPY não reconhece (função {selector}). Decodifique com o decodificador de dados de transação e não envie se não souber o que ela faz.",
+        "txValue": "Também envia {value} wei da moeda da rede.",
+        "txNoChain": "A solicitação não indica rede: sua carteira usará a rede em que estiver."
       },
       "patterns": {
         "permit": "Permit de token (ERC-2612): permissão de gasto",
@@ -4145,7 +4232,8 @@
         "permit2-batch": "Permit2: permissão de gasto para vários tokens",
         "permit2-transfer": "Permit2: transferência única",
         "seaport": "Ordem de marketplace (Seaport)",
-        "other": "Dados tipados (não reconhecidos)"
+        "other": "Dados tipados (não reconhecidos)",
+        "safe-tx": "Transação multisig do Safe"
       },
       "kindMessage": "Mensagem",
       "kindHash": "Hash bruto (assinatura às cegas)",
@@ -4174,12 +4262,59 @@
       "allFields": "Todos os campos",
       "hash": "Hash EIP-712",
       "hashHelp": "O que a carteira realmente assina. Compare com a tela da sua carteira quando ela mostrar.",
-      "local": "Decodificado no seu navegador. Nada é assinado, enviado ou consultado; endereços só recebem nomes da lista própria do CRYPY.",
+      "local": "Lido no seu navegador. Nada é assinado nem enviado, a menos que você clique no botão das listas de drenadores (aí só os endereços são enviados). Os nomes vêm das listas próprias da CRYPY.",
       "errors": {
         "empty": "",
         "json": "Isto não é um JSON válido. Cole a solicitação inteira, com as chaves de abertura e fechamento.",
-        "not-typed-data": "Este JSON não é um dado tipado EIP-712: precisa de types, primaryType e message.",
+        "not-typed-data": "Este JSON não é uma solicitação de assinatura ou transação que a CRYPY consiga ler: dados tipados precisam de types, primaryType e message; uma transação precisa de um endereço “to”.",
         "too-large": "Longo demais para decodificar."
+      },
+      "exampleApproveAll": "Aprovar todos os NFTs",
+      "exampleAuthorization": "Autorização EIP-7702",
+      "siteLabel": "Site em que você está (opcional)",
+      "siteHint": "Para mensagens de login: a CRYPY confere se a mensagem cita este site.",
+      "verdict": {
+        "danger": {
+          "title": "Perigo: não assine se não tiver certeza",
+          "body": "Esta solicitação segue um padrão usado para esvaziar carteiras. Assinar pode entregar seus tokens ou NFTs, ou o controle da sua carteira."
+        },
+        "warning": {
+          "title": "Alerta: isto dá uma permissão",
+          "body": "Assinar dá a alguém uma permissão real sobre seus fundos. Só assine no site verdadeiro do app, para um app em que você confia."
+        },
+        "check": {
+          "title": "Confira antes de assinar",
+          "body": "Nada claramente perigoso, mas algo merece atenção (veja abaixo)."
+        },
+        "noSigns": {
+          "title": "Nenhum sinal de perigo encontrado",
+          "body": "A CRYPY não encontrou nada perigoso nesta solicitação. Isso não é uma promessa de segurança: se você não entende o que está assinando, não assine."
+        }
+      },
+      "txPatterns": {
+        "approve": "Transação: aprovação de token",
+        "approve-all": "Transação: aprovação de todos os NFTs de uma coleção",
+        "revoke-all": "Transação: remove uma aprovação",
+        "transfer": "Transação: transferência de tokens",
+        "permit2-approve": "Transação: aprovação no Permit2",
+        "send": "Transação: envia moedas",
+        "call": "Transação: chamada de contrato (não reconhecida)"
+      },
+      "kindAuthorization": "Autorização EIP-7702: passa o controle da sua carteira para um contrato",
+      "to": "Enviado para",
+      "functionName": "Função",
+      "amount": "Quantidade",
+      "coinValue": "Moedas enviadas",
+      "delegate": "Contrato delegado",
+      "allChains": "Todas as redes (chainId 0)",
+      "lists": {
+        "button": "Verificar endereços em listas de drenadores",
+        "checking": "Verificando…",
+        "sends": "Opcional: consulte os {count} endereço(s) desta solicitação em listas públicas de drenadores. Só os endereços são enviados.",
+        "clean": "Nenhum destes endereços está nas listas de drenadores que a CRYPY verifica.",
+        "flagged": "{address} está em uma lista de drenadores ({lists}). Não assine.",
+        "failed": "Não foi possível verificar as listas agora. Tente de novo em um minuto.",
+        "late": "Listas: a lista aberta de golpes da ScamSniffer (publicada com 7 dias de atraso) e a própria da CRYPY. Drenadores novos podem faltar."
       }
     },
     "keccakHash": {
@@ -4732,6 +4867,64 @@
         "comma": "Use ponto para decimais (2.5).",
         "too-large": "Grande demais.",
         "too-precise": "Casas decimais demais."
+      }
+    },
+    "siteChecker": {
+      "label": "Site ou link",
+      "placeholder": "app.example.com ou https://…",
+      "check": "Verificar site",
+      "checking": "Verificando…",
+      "examples": "Experimente:",
+      "willSend": "Só o nome do site é verificado: {host}",
+      "verdict": {
+        "blocked": {
+          "title": "Em uma lista de phishing: não conecte sua carteira",
+          "body": "Uma lista pública de bloqueio aponta este site como golpe. Feche-o, não assine nada e, se já conectou ou assinou, confira suas aprovações."
+        },
+        "lookalike": {
+          "title": "Parece uma cópia de um site verdadeiro",
+          "body": "O nome está a uma letra de um site cripto famoso. Golpistas registram nomes assim. Digite você mesmo o endereço do site verdadeiro."
+        },
+        "caution": {
+          "title": "Cuidado: sinais de alerta no nome",
+          "body": "Nenhuma lista de bloqueio inclui este site, mas o nome tem sinais comuns em páginas de golpe (veja abaixo). Isso não prova golpe: confira se é o site que você queria visitar."
+        },
+        "known": {
+          "title": "Na lista de sites verdadeiros da MetaMask",
+          "body": "A MetaMask lista este site como verdadeiro. Não é uma promessa de segurança: sites verdadeiros podem ser hackeados. Confira a barra de endereço e leia o que sua carteira pede para assinar."
+        },
+        "unknown": {
+          "title": "Nenhuma lista conhece este site",
+          "body": "Ele não está em nenhuma lista de bloqueio que a CRYPY verifica, nem na lista de sites verdadeiros da MetaMask. Isso é normal para sites novos e pequenos, e para golpes recentes. Cuidado com links que você não procurou."
+        }
+      },
+      "blockedBy": "Listado por",
+      "sources": {
+        "metamask": "Lista de bloqueio eth-phishing-detect da MetaMask ({domain})",
+        "scamsniffer": "Banco de dados de golpes da ScamSniffer ({domain})"
+      },
+      "lookalike": "Parece com: {site}",
+      "signals": {
+        "punycode": "O nome usa letras parecidas de outros alfabetos (começa com “xn--”), um truque comum para copiar um nome verdadeiro.",
+        "ip": "O link aponta para um endereço IP, não para um nome de site. Sites cripto verdadeiros não fazem isso.",
+        "openHost": "Está em {host}, onde qualquer pessoa publica uma página em minutos.",
+        "brand": "O nome contém “{brand}”, mas não é {official}, o site verdadeiro."
+      },
+      "signalsTitle": "Sinais de alerta (heurísticos)",
+      "host": "Site verificado",
+      "listsTitle": "Listas verificadas",
+      "listAt": "{list}: cópia de {date}",
+      "listMissing": "{list}: ainda sem cópia (nova tentativa em breve)",
+      "delayNote": "A ScamSniffer publica sua lista aberta com 7 dias de atraso, então os sites de golpe mais novos podem faltar.",
+      "credit": "Listas de bloqueio: eth-phishing-detect da MetaMask e scam-database da ScamSniffer, usadas com crédito conforme suas licenças.",
+      "always": "Nenhuma ferramenta pode prometer que um site é seguro. Confira a barra de endereço sempre e nunca digite sua frase de recuperação em nenhum site.",
+      "errors": {
+        "empty": "Digite um site ou link.",
+        "invalid": "Isso não parece o nome de um site.",
+        "scheme": "Só links da web (http ou https) podem ser verificados.",
+        "too-long": "Esse link é longo demais.",
+        "rateLimited": "Muitas verificações em pouco tempo. Espere um minuto e tente de novo.",
+        "unavailable": "A verificação não pôde ser feita agora. Tente de novo em um minuto."
       }
     }
   },

@@ -265,3 +265,23 @@ describe("new contracts and GoPlus spender details", () => {
     expect(lead!.spenderCreatedAt).toBe(1731965020);
   });
 });
+
+describe("drainer lists (F-054)", () => {
+  it("rates a spender on a drainer list as malicious, with its own reason", () => {
+    const r = rateApproval(fact({ spender: { drainerList: ["scamsniffer"] } }));
+    expect(r.risk).toBe("malicious");
+    expect(r.reason).toBe("drainerList");
+    expect(r.attention).toBe(true);
+  });
+  it("keeps GoPlus's reason when GoPlus also flags it", () => {
+    const r = rateApproval(
+      fact({ spender: { drainerList: ["crypy"], goplus: { malicious: true, doubt: false, trusted: false } } }),
+    );
+    expect(r.reason).toBe("malicious");
+  });
+  it("a listed contract that CRYPY names as official is disputed, never known-good", () => {
+    const r = rateApproval(fact({ spender: { drainerList: ["scamsniffer"], name: "PancakeSwap Router" } }));
+    expect(r.risk).toBe("check");
+    expect(r.reason).toBe("disputed");
+  });
+});
