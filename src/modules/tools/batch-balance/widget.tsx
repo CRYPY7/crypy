@@ -8,6 +8,8 @@ import { cn } from "@/lib/utils";
 import { fill } from "@/modules/tools/shared/ui";
 import type enMessages from "../../../../messages/en.json";
 import { AddressEditor } from "./editor";
+import { type LoadedList, SaveListBar } from "@/components/scan-lists/save-bar";
+import type { ScanListStrings } from "@/components/scan-lists/api";
 import { type Entry, parseList } from "./parse";
 import { MAX_SCAN_WALLETS } from "@/lib/plans/plans";
 import { refreshPlan, usePlan } from "@/lib/plans/use-plan";
@@ -128,12 +130,19 @@ export function BatchBalanceScanner({
   knownAssets,
   locale,
   addressPathPrefix,
+  listStrings,
+  listsHref,
+  proHref,
 }: {
   strings: BatchStrings;
   chains: BatchChain[];
   knownAssets: BatchAssetDef[];
   locale: string;
   addressPathPrefix: string;
+  /** Saved lists (Bulk scan Pro, X-28). */
+  listStrings: ScanListStrings;
+  listsHref: string;
+  proHref: string;
 }) {
   const [text, setText] = useState("");
   const [selected, setSelected] = useState<string[]>(chains.map((c) => c.key));
@@ -645,6 +654,36 @@ export function BatchBalanceScanner({
     ]),
   );
 
+  /** A saved list into the editor: its addresses, chains and tokens (labels aren't saved). */
+  const loadList = (list: LoadedList) => {
+    setText(list.addresses.join("\n"));
+    setSelected(chains.filter((c) => list.chains.includes(c.key)).map((c) => c.key));
+    setTokens(list.assets.map((a) => ({ ...a, chains: { ...a.chains } })));
+    setNotice(null);
+    setPhase("input");
+  };
+  const saveBar = (addresses: string[], chainKeys: string[], scanAssets: ScanAsset[]) => (
+    <SaveListBar
+      s={listStrings}
+      locale={locale}
+      addresses={addresses}
+      chains={chainKeys}
+      assets={scanAssets
+        .filter((a) => a.key !== "native")
+        .map((a) => ({
+          key: a.key,
+          symbol: a.symbol,
+          name: a.name,
+          chains: Object.fromEntries(
+            Object.entries(a.chains).filter((e): e is [string, { address: string; decimals: number }] => !!e[1]),
+          ),
+        }))}
+      listsHref={listsHref}
+      proHref={proHref}
+      onLoad={loadList}
+    />
+  );
+
   if ((phase === "done" && scan) || phase === "scanning") {
     const shownAssets = scan?.assets ?? assets;
     return (
@@ -677,6 +716,13 @@ export function BatchBalanceScanner({
             )}
           </p>
         )}
+        {phase === "done" &&
+          scan &&
+          saveBar(
+            scan.entries.map((e) => e.address),
+            scan.chains,
+            scan.assets,
+          )}
         <ResultsView
           s={s}
           locale={locale}
@@ -857,6 +903,12 @@ export function BatchBalanceScanner({
           {s.scan}
         </button>
       </div>
+
+      {saveBar(
+        parsed.entries.map((e) => e.address),
+        activeChains.map((c) => c.key),
+        assets,
+      )}
 
       {notice && (
         <div

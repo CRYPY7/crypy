@@ -52,7 +52,8 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
     USDT/USDC on 5 networks to the owner's wallet (a Safe is advised), checked on-chain by the server.
 11. **Batch revoke** (X-27): ✅ built 2026-12-03 — up to 20 approvals on one network in one wallet confirmation
     (EIP-5792, all or nothing), $1 per batch in the network's coin or free with Pro; single revokes stay free.
-12. **Bulk scan Pro** (X-28): large and saved lists, scheduled re-scans with alerts.
+12. **Bulk scan Pro** (X-28): ✅ built 2026-12-03 — saved lists, weekly or daily re-scans, what changed, Telegram
+    alerts, last 5 scans kept.
 13. **Hardware-wallet affiliate links** (X-30).
 
 ### Stage L — later

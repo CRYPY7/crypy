@@ -724,7 +724,7 @@
         },
         {
           "q": "Listem saklanıyor mu?",
-          "a": "Yalnızca taranırken. Adresler tarama sürerken sunucunun belleğinde tutulur ve bittikten en geç 1 saat sonra silinir; asla kayda geçirilmez veya diske yazılmaz. Etiketler tarayıcınızdan hiç çıkmaz ve liste asla sayfa adresine konmaz."
+          "a": "Yalnızca taranırken. Adresler tarama sürerken sunucunun belleğinde tutulur ve bittikten en geç 1 saat sonra silinir; asla kayda geçirilmez veya diske yazılmaz. Etiketler tarayıcınızdan hiç çıkmaz ve liste asla sayfa adresine konmaz. Bunu bir liste olarak kaydederseniz (CRYPY Pro), adresleri, zincirleri ve tokenleri son 5 taramanın sonuçlarıyla birlikte, listeyi veya hesabınızı silene kadar hesabınızda saklanır."
         },
         {
           "q": "Bakiyeler nereden geliyor?",
@@ -1685,7 +1685,7 @@
         "CRYPY asla kurtarma ifadesi, gizli ifade veya özel anahtar istemez, toplamaz veya saklamaz. Hiçbir CRYPY sayfası veya mesajı bunları sizden istemez.",
         "Aradığınız adresler, tokenlar ve işlem hash'leri herkese açık blokzincir verileridir. Yanıt vermek için CRYPY sunucusu blokzincir veri sağlayıcılarına (Alchemy, Infura, Ankr, dRPC ve genel düğümler gibi) ve güvenlik hizmetlerine (GoPlus, Sourcify) sorgu gönderir. Bu sorgular tarayıcınızdan değil CRYPY sunucusundan çıkar, bu yüzden sağlayıcılar IP adresinizi görmez. CRYPY kimin neye baktığının kaydını tutmaz. Bir sağlayıcı arızalandığında da sayfanın çalışması için her adres, token ve zincir için son tam sonuç (bakiyeler, etkinlik, onaylar, token kontrolleri) CRYPY'nin veritabanına kaydedilir ve biri ona en son baktıktan 7 gün sonra silinir. IP adresiniz veya sizi tanımlayan herhangi bir bilgi olmadan kaydedilir.",
         "Hesap olmadan diliniz, temanız, portföy listeniz, son görüntülenenler ve görünüm tercihleriniz yalnızca kendi tarayıcınızda saklanır. Portföydeki adresler bakiyeleri sorgulamak için tek tek gönderilir; her adres sorgusunda olduğu gibi her cüzdanın son sonucu en fazla 7 gün saklanır, ancak listeniz ve etiketleriniz asla saklanmaz. Portföyün son güvenlik kontrolü sonuçları da her ziyarette yeniden çalışmaması için tarayıcınızda 6 saat saklanır.",
-        "Toplu Bakiye Tarayıcı'da bir liste taradığınızda adresler tarama sürerken sunucunun belleğinde tutulur ve bittikten en geç 1 saat sonra silinir. Asla kayda geçirilmez veya diske yazılmaz; etiketler tarayıcınızdan hiç çıkmaz.",
+        "Toplu Bakiye Tarayıcı'da bir liste taradığınızda adresler tarama sürerken sunucunun belleğinde tutulur ve bittikten en geç 1 saat sonra silinir. Asla kayda geçirilmez veya diske yazılmaz; etiketler tarayıcınızdan hiç çıkmaz. Bir liste kaydederseniz (CRYPY Pro), adresleri, zincirleri ve tokenleri ile son 5 taramasının sonuçları, listeyi veya hesabı silene kadar hesabınızla birlikte saklanır; verilerinizi indirdiğinizde bunlar da dahil edilir.",
         "Çerezler: CRYPY yalnızca çalışmak için gereken çerezleri kullanır: NEXT_LOCALE (diliniz), crypy_chains (hangi ağların taranacağı) ve crypy_session (yalnızca giriş yaptıktan sonra). Reklam veya analiz çerezi ya da izleme betiği yoktur. Siteyi koruyan Cloudflare, insanları botlardan ayırmak için kendi güvenlik çerezini (__cf_bm gibi) ayarlayabilir.",
         "Cüzdan bağlamak isteğe bağlıdır. CRYPY yalnızca genel adresinizi okur ve bağlanmak asla bir şey imzalamanızı istemez. WalletConnect ile bağlanırsanız bağlantı Reown'un WalletConnect hizmeti üzerinden geçer.",
         "Cüzdanınızla giriş yapmak isteğe bağlıdır ve yalnızca izleme listesi ve uyarılar, daha yüksek ücretsiz limitler ve CRYPY Pro için gerekir. Bu imzalı bir mesajdır, asla bir işlem değil. Ardından CRYPY cüzdan adresinizi, etiketleri ve uyarı seçenekleriyle izleme listenizi, sessiz saatlerinizi ve saat diliminizi ve bir oturum kodunu (yalnızca parmak izi) saklar. Portföyünüzü hesabınızda tutmayı seçerseniz adresleri ve etiketleri de saklanır.",
@@ -5512,7 +5512,8 @@
       "portfolioWallets": "Portföy cüzdanları",
       "watchItems": "İzleme listesi ve uyarılar",
       "activityExport": "Etkinliği CSV olarak dışa aktarma",
-      "activityOlderPages": "Daha eski etkinlik sayfaları"
+      "activityOlderPages": "Daha eski etkinlik sayfaları",
+      "savedLists": "Haftalık yeniden tarama ve uyarılı kayıtlı listeler"
     },
     "yes": "Dahil",
     "no": "Dahil değil",
@@ -5667,7 +5668,8 @@
       "Günde 50 sunucu taraması",
       "50 cüzdan takibi ve uyarılarla 50 öğe izleme",
       "Excel ve JSON dışa aktarımı",
-      "Tam etkinlik geçmişi"
+      "Tam etkinlik geçmişi",
+      "Her hafta yeniden taranan, değişiklik uyarılı kayıtlı listeler"
     ],
     "proCta": "Pro'ya geç",
     "creditsCta": "Tarama kredisi satın al",
@@ -5732,7 +5734,8 @@
         "browserScanWallets": "Tarayıcınızda tarama başına cüzdan",
         "portfolioWallets": "Portföy cüzdanları",
         "watchItems": "İzlenen öğeler",
-        "richExports": "Excel ve JSON dışa aktarımı"
+        "richExports": "Excel ve JSON dışa aktarımı",
+        "savedLists": "Kayıtlı listeler"
       },
       "included": "Dahil",
       "notIncluded": "Dahil değil",
@@ -5747,7 +5750,8 @@
       },
       "kinds": {
         "server-scan": "CRYPY sunucularında toplu tarama",
-        "batch-revoke": "Toplu iptal"
+        "batch-revoke": "Toplu iptal",
+        "saved-scan": "Kayıtlı liste taraması"
       },
       "size": "{wallets} cüzdan × {chains} ağ",
       "freeScan": "1 ücretsiz tarama",
@@ -5801,5 +5805,114 @@
     "endsSoon": "CRYPY Pro'nuz bir gün içinde, {date} tarihinde bitiyor. Otomatik olarak yenilenmez.",
     "renew": "Süre ekle",
     "dismiss": "Bu mesajı gizle"
+  },
+  "scanLists": {
+    "title": "Kayıtlı listeler",
+    "intro": "Toplu Bakiye Tarayıcı için cüzdan listeleriniz: istediğinizde veya bir takvime göre yeniden taranır, son taramadan bu yana nelerin değiştiği gösterilir.",
+    "metaTitle": "Kayıtlı listeler",
+    "proOnly": "Kayıtlı listeler ve planlı yeniden taramalar CRYPY Pro'nun parçasıdır.",
+    "seePro": "CRYPY Pro'yu gör",
+    "signIn": "Kayıtlı listelerinizi görmek için cüzdanınızla giriş yapın.",
+    "loading": "Listeleriniz yükleniyor…",
+    "error": "Listeleriniz yüklenemedi. Birazdan tekrar deneyin.",
+    "tryAgain": "Tekrar dene",
+    "empty": "Henüz kayıtlı liste yok. Toplu Bakiye Tarayıcı'da bir liste tarayın, ardından “Bu listeyi kaydet”i seçin.",
+    "openScanner": "Toplu Bakiye Tarayıcı'yı aç",
+    "count": "{count} / {max} liste",
+    "columns": {
+      "name": "Liste",
+      "wallets": "Cüzdanlar",
+      "schedule": "Yeniden tarama",
+      "last": "Son tarama",
+      "next": "Sonraki tarama",
+      "actions": "İşlemler"
+    },
+    "wallets": "{count} cüzdan · {chains}",
+    "schedules": {
+      "off": "Yalnızca istediğimde",
+      "weekly": "Her hafta",
+      "daily": "Her gün"
+    },
+    "dailyTooBig": "Günlük yeniden taramalar en fazla {max} cüzdanlık listeler içindir; haftalık tarama her boyutta çalışır.",
+    "alerts": "Bir şey değiştiğinde Telegram uyarısı",
+    "alertsNeedTelegram": "Uyarılar, İzleme listesi sayfasında bağlanan Telegram sohbetine gider.",
+    "never": "Henüz taranmadı",
+    "running": "Şu anda taranıyor…",
+    "due": "Birkaç dakika içinde",
+    "noChanges": "Değişiklik yok",
+    "firstScan": "İlk tarama",
+    "incomplete": "Bazı hücreler okunamadı",
+    "summary": "Değişen cüzdan: {wallets} · artan: {up} · azalan: {down}",
+    "scanNow": "Şimdi tara",
+    "scanQueued": "Sırada: tarama birkaç dakika içinde başlar.",
+    "tooSoon": "Bu liste 10 dakikadan kısa süre önce tarandı. Biraz sonra tekrar deneyin.",
+    "alreadyRunning": "Bu liste şu anda taranıyor.",
+    "open": "Aç",
+    "load": "Tarayıcıya yükle",
+    "delete": "Sil",
+    "deleteConfirm": "“{name}” ve sonuçları silinsin mi? Bu geri alınamaz.",
+    "rename": "Yeniden adlandır",
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "saved": "Kaydedildi.",
+    "back": "Tüm kayıtlı listeler",
+    "notFound": "Bu liste bulunamadı. Silinmiş olabilir.",
+    "history": "Saklanan taramalar (son {max})",
+    "trigger": {
+      "manual": "İsteğe bağlı",
+      "scheduled": "Planlı"
+    },
+    "changesTitle": "Önceki taramadan bu yana neler değişti",
+    "changesFirst": "Bu, listenin ilk taraması; henüz karşılaştırılacak bir şey yok.",
+    "changesNone": "Önceki taramadan bu yana hiçbir şey değişmedi.",
+    "changesMore": "{total} değişiklikten ilk {shown} tanesi gösteriliyor.",
+    "changeColumns": {
+      "address": "Adres",
+      "chain": "Zincir",
+      "asset": "Varlık",
+      "before": "Önce",
+      "after": "Sonra",
+      "difference": "Fark"
+    },
+    "balancesTitle": "Bu taramadaki bakiyeler",
+    "balancesNote": "Her zincirde bir şey tutan cüzdanlar. Değerler bu taramayla okunan zincir üstü fiyatları kullanır.",
+    "balancesNone": "Bu listedeki hiçbir cüzdan taranan zincirlerde bir şey tutmuyordu.",
+    "cards": {
+      "withBalance": "Bakiyesi olan cüzdanlar",
+      "empty": "Boş cüzdanlar",
+      "unread": "Okunamadı",
+      "total": "Toplam değer"
+    },
+    "balanceColumns": {
+      "address": "Adres",
+      "chain": "Zincir",
+      "value": "Değer"
+    },
+    "downloadCsv": "CSV indir",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "showing": "{from}–{to} / {total}",
+    "unknownAsset": "Token {address}",
+    "bar": {
+      "title": "Kayıtlı listeler",
+      "save": "Bu listeyi kaydet",
+      "load": "Kayıtlı bir liste yükle",
+      "manage": "Kayıtlı listeleri yönet",
+      "name": "Ad",
+      "namePlaceholder": "Örneğin: Ekip cüzdanları",
+      "schedule": "Yeniden tarama",
+      "labelsNote": "Adresler, zincirler ve tokenler hesabınıza kaydedilir; etiketler bu tarayıcıda kalır.",
+      "saveButton": "Listeyi kaydet",
+      "saving": "Kaydediliyor…",
+      "savedAs": "“{name}” olarak kaydedildi. İlk taraması birkaç dakika içinde yapılır.",
+      "viewList": "Görüntüle",
+      "tooMany": "Zaten {max} kayıtlı listeniz var. Yenisini kaydetmek için birini silin.",
+      "failed": "Liste kaydedilemedi. Tekrar deneyin.",
+      "loadFailed": "Liste yüklenemedi. Tekrar deneyin.",
+      "loaded": "“{name}” yüklendi ({count} cüzdan).",
+      "choose": "Bir liste seçin…",
+      "none": "Henüz kayıtlı liste yok.",
+      "proHint": "CRYPY Pro ile listeleri kaydedin, her hafta yeniden tarayın ve bakiyeler değiştiğinde uyarı alın."
+    }
   }
 }

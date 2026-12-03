@@ -31,6 +31,13 @@ export default async function AccountPage() {
       <header className="mt-4 mb-8">
         <h1 className="text-3xl font-bold">{t("account.title")}</h1>
         <p className="mt-2 text-muted-foreground">{t("account.intro")}</p>
+        <a
+          href={localePath(locale, "/account/lists")}
+          className="mt-3 inline-block font-semibold text-primary underline"
+          data-testid="account-lists-link"
+        >
+          {t("scanLists.title")}
+        </a>
       </header>
       <PlanUsage
         s={strings}

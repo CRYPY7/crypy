@@ -40,6 +40,7 @@ export interface PlanUsageStrings {
     | "serverScanWallets"
     | "serverScansPerDay"
     | "browserScanWallets"
+    | "savedLists"
     | "portfolioWallets"
     | "watchItems"
     | "richExports",
@@ -138,6 +139,7 @@ const LIMIT_ROWS: (keyof PlanUsageStrings["limits"] & keyof Limits)[] = [
   "serverScanWallets",
   "serverScansPerDay",
   "browserScanWallets",
+  "savedLists",
   "portfolioWallets",
   "watchItems",
   "richExports",

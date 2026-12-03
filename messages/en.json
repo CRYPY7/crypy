@@ -724,7 +724,7 @@
         },
         {
           "q": "Is my list stored?",
-          "a": "Only while it's being scanned. The addresses are held in the server's memory while the scan runs and deleted within 1 hour after it ends; they're never logged or written to disk. Labels never leave your browser, and the list is never put in the page address."
+          "a": "Only while it's being scanned. The addresses are held in the server's memory while the scan runs and deleted within 1 hour after it ends; they're never logged or written to disk. Labels never leave your browser, and the list is never put in the page address. If you save it as a list (CRYPY Pro), its addresses, chains and tokens are kept on your account with the results of its last 5 scans, until you delete the list or your account."
         },
         {
           "q": "Where do the balances come from?",
@@ -1685,7 +1685,7 @@
         "CRYPY never asks for, collects or stores seed phrases, recovery phrases or private keys. No CRYPY page or message will ever ask you for them.",
         "Addresses, tokens and transaction hashes you look up are public blockchain data. To answer, CRYPY's server asks blockchain data providers (such as Alchemy, Infura, Ankr, dRPC and public nodes) and security services (GoPlus, Sourcify) about them. These requests come from CRYPY's server, not your browser, so the providers don't see your IP address. CRYPY doesn't keep a record of who looked up what. So that a page still works when a provider fails, the last complete result for each address, token and chain (balances, activity, approvals, token checks) is saved in CRYPY's database and deleted 7 days after anyone last looked it up. It is saved without your IP address or anything else that identifies you.",
         "Without an account, your language, theme, portfolio list, recently viewed items and display choices are saved only in your own browser. The portfolio's addresses are sent one at a time to look up their balances; like any address lookup, each wallet's last result is kept for up to 7 days, but your list and labels never are. The Portfolio's latest safety check results are also kept in your browser for 6 hours, so they don't run on every visit.",
-        "When you scan a list in the Batch Balance Scanner, its addresses are held in the server's memory while the scan runs and deleted within 1 hour after it ends. They are never logged or written to disk, and labels never leave your browser.",
+        "When you scan a list in the Batch Balance Scanner, its addresses are held in the server's memory while the scan runs and deleted within 1 hour after it ends. They are never logged or written to disk, and labels never leave your browser. If you save a list (CRYPY Pro), its addresses, chains and tokens, and the results of its last 5 scans, are kept with your account until you delete the list or the account; they are included when you download your data.",
         "Cookies: CRYPY uses only cookies it needs to work: NEXT_LOCALE (your language), crypy_chains (which chains to scan) and crypy_session (only after you sign in). There are no advertising or analytics cookies and no tracking scripts. Cloudflare, which protects the site, may set its own security cookie (such as __cf_bm) to tell people apart from bots.",
         "Connecting a wallet is optional. CRYPY only reads your public address from it, and connecting never asks you to sign anything. If you connect through WalletConnect, the connection runs through Reown's WalletConnect service.",
         "Signing in with your wallet is optional and needed only for the Watchlist and alerts, higher free limits and CRYPY Pro. It is a signed message, never a transaction. CRYPY then stores your wallet address, your watchlist with its labels and alert choices, your quiet hours and time zone, and a session code (only its fingerprint). If you choose to keep your portfolio on your account, its addresses and labels are stored too.",
@@ -5759,7 +5759,8 @@
       "portfolioWallets": "Portfolio wallets",
       "watchItems": "Watchlist and alerts",
       "activityExport": "Activity CSV export",
-      "activityOlderPages": "Older activity pages"
+      "activityOlderPages": "Older activity pages",
+      "savedLists": "Saved lists with weekly re-scans and alerts"
     },
     "yes": "Included",
     "no": "Not included",
@@ -5914,7 +5915,8 @@
       "50 server scans a day",
       "Track 50 wallets and watch 50 with alerts",
       "Excel and JSON exports",
-      "Full activity history"
+      "Full activity history",
+      "Saved lists, re-scanned every week, with change alerts"
     ],
     "proCta": "Get Pro",
     "creditsCta": "Buy scan credits",
@@ -5979,7 +5981,8 @@
         "browserScanWallets": "Wallets per scan in your browser",
         "portfolioWallets": "Portfolio wallets",
         "watchItems": "Watchlist items",
-        "richExports": "Excel and JSON exports"
+        "richExports": "Excel and JSON exports",
+        "savedLists": "Saved lists"
       },
       "included": "Included",
       "notIncluded": "Not included",
@@ -5994,7 +5997,8 @@
       },
       "kinds": {
         "server-scan": "Batch scan on CRYPY's servers",
-        "batch-revoke": "Batch revoke"
+        "batch-revoke": "Batch revoke",
+        "saved-scan": "Saved list scan"
       },
       "size": "{wallets} wallets × {chains} chains",
       "freeScan": "1 free scan",
@@ -6048,5 +6052,114 @@
     "endsSoon": "Your CRYPY Pro ends within a day, on {date}. It doesn't renew automatically.",
     "renew": "Add more time",
     "dismiss": "Hide this message"
+  },
+  "scanLists": {
+    "title": "Saved lists",
+    "intro": "Your wallet lists for the Batch Balance Scanner, re-scanned on request or on a schedule, with what changed since the last scan.",
+    "metaTitle": "Saved lists",
+    "proOnly": "Saved lists and scheduled re-scans are part of CRYPY Pro.",
+    "seePro": "See CRYPY Pro",
+    "signIn": "Sign in with your wallet to see your saved lists.",
+    "loading": "Loading your lists…",
+    "error": "Your lists couldn't be loaded. Try again in a moment.",
+    "tryAgain": "Try again",
+    "empty": "No saved lists yet. Scan a list in the Batch Balance Scanner, then choose “Save this list”.",
+    "openScanner": "Open the Batch Balance Scanner",
+    "count": "{count} of {max} lists",
+    "columns": {
+      "name": "List",
+      "wallets": "Wallets",
+      "schedule": "Re-scan",
+      "last": "Last scan",
+      "next": "Next scan",
+      "actions": "Actions"
+    },
+    "wallets": "{count} wallets · {chains}",
+    "schedules": {
+      "off": "Only when I ask",
+      "weekly": "Every week",
+      "daily": "Every day"
+    },
+    "dailyTooBig": "Daily re-scans are for lists up to {max} wallets; weekly works for any size.",
+    "alerts": "Telegram alert when something changes",
+    "alertsNeedTelegram": "Alerts go to the Telegram chat linked on the Watchlist page.",
+    "never": "Not scanned yet",
+    "running": "Scanning now…",
+    "due": "Within a few minutes",
+    "noChanges": "No changes",
+    "firstScan": "First scan",
+    "incomplete": "Some cells couldn't be read",
+    "summary": "Wallets changed: {wallets} · up: {up} · down: {down}",
+    "scanNow": "Scan now",
+    "scanQueued": "Queued: the scan starts within a few minutes.",
+    "tooSoon": "This list was scanned less than 10 minutes ago. Try again a little later.",
+    "alreadyRunning": "This list is being scanned right now.",
+    "open": "Open",
+    "load": "Load in scanner",
+    "delete": "Delete",
+    "deleteConfirm": "Delete “{name}” and its results? This can't be undone.",
+    "rename": "Rename",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "Saved.",
+    "back": "All saved lists",
+    "notFound": "This list wasn't found. It may have been deleted.",
+    "history": "Scans kept (the last {max})",
+    "trigger": {
+      "manual": "On request",
+      "scheduled": "Scheduled"
+    },
+    "changesTitle": "What changed since the scan before",
+    "changesFirst": "This is the list's first scan, so there's nothing to compare yet.",
+    "changesNone": "Nothing changed since the scan before.",
+    "changesMore": "Showing the first {shown} changes of {total}.",
+    "changeColumns": {
+      "address": "Address",
+      "chain": "Chain",
+      "asset": "Asset",
+      "before": "Before",
+      "after": "After",
+      "difference": "Difference"
+    },
+    "balancesTitle": "Balances in this scan",
+    "balancesNote": "Wallets holding something on each chain. Values use the on-chain prices read with this scan.",
+    "balancesNone": "No wallet in this list held anything on the scanned chains.",
+    "cards": {
+      "withBalance": "Wallets with a balance",
+      "empty": "Empty wallets",
+      "unread": "Couldn't be read",
+      "total": "Total value"
+    },
+    "balanceColumns": {
+      "address": "Address",
+      "chain": "Chain",
+      "value": "Value"
+    },
+    "downloadCsv": "Download CSV",
+    "previous": "Previous",
+    "next": "Next",
+    "showing": "{from}–{to} of {total}",
+    "unknownAsset": "Token {address}",
+    "bar": {
+      "title": "Saved lists",
+      "save": "Save this list",
+      "load": "Load a saved list",
+      "manage": "Manage saved lists",
+      "name": "Name",
+      "namePlaceholder": "For example: Team wallets",
+      "schedule": "Re-scan",
+      "labelsNote": "Addresses, chains and tokens are saved on your account; labels stay in this browser.",
+      "saveButton": "Save list",
+      "saving": "Saving…",
+      "savedAs": "Saved as “{name}”. Its first scan runs within a few minutes.",
+      "viewList": "View it",
+      "tooMany": "You have {max} saved lists already. Delete one to save another.",
+      "failed": "The list couldn't be saved. Try again.",
+      "loadFailed": "The list couldn't be loaded. Try again.",
+      "loaded": "Loaded “{name}” ({count} wallets).",
+      "choose": "Choose a list…",
+      "none": "No saved lists yet.",
+      "proHint": "Save lists, re-scan them every week and get alerts when balances change, with CRYPY Pro."
+    }
   }
 }

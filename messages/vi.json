@@ -724,7 +724,7 @@
         },
         {
           "q": "Danh sách của tôi có được lưu không?",
-          "a": "Chỉ trong lúc quét. Các địa chỉ được giữ trong bộ nhớ máy chủ khi đang quét và bị xóa trong vòng 1 giờ sau khi xong; không bao giờ được ghi log hay ghi ra đĩa. Nhãn không bao giờ rời khỏi trình duyệt của bạn, và danh sách không bao giờ được đưa vào địa chỉ trang."
+          "a": "Chỉ trong lúc quét. Các địa chỉ được giữ trong bộ nhớ máy chủ khi đang quét và bị xóa trong vòng 1 giờ sau khi xong; không bao giờ được ghi log hay ghi ra đĩa. Nhãn không bao giờ rời khỏi trình duyệt của bạn, và danh sách không bao giờ được đưa vào địa chỉ trang. Nếu bạn lưu nó thành danh sách (CRYPY Pro), địa chỉ, chuỗi và token của nó được giữ trong tài khoản của bạn cùng kết quả của 5 lần quét gần nhất, cho tới khi bạn xóa danh sách hoặc tài khoản."
         },
         {
           "q": "Số dư lấy từ đâu?",
@@ -1685,7 +1685,7 @@
         "CRYPY không bao giờ yêu cầu, thu thập hay lưu cụm từ khôi phục, cụm từ bí mật hoặc khóa riêng. Không trang hay tin nhắn nào của CRYPY sẽ hỏi bạn những thứ này.",
         "Địa chỉ, token và hash giao dịch bạn tìm là dữ liệu blockchain công khai. Để trả lời, máy chủ CRYPY truy vấn các nhà cung cấp dữ liệu blockchain (như Alchemy, Infura, Ankr, dRPC và node công khai) và dịch vụ bảo mật (GoPlus, Sourcify). Các truy vấn này đi từ máy chủ CRYPY, không phải từ trình duyệt của bạn, nên nhà cung cấp không thấy địa chỉ IP của bạn. CRYPY không lưu lại ai đã tra cứu gì. Để trang vẫn hoạt động khi một nhà cung cấp gặp sự cố, kết quả đầy đủ gần nhất cho mỗi địa chỉ, token và chuỗi (số dư, hoạt động, phê duyệt, kiểm tra token) được lưu trong cơ sở dữ liệu của CRYPY và bị xóa 7 ngày sau lần cuối có người tra cứu. Kết quả được lưu mà không kèm địa chỉ IP của bạn hay bất cứ thông tin nào nhận dạng bạn.",
         "Khi không có tài khoản, ngôn ngữ, giao diện, danh sách danh mục, mục đã xem gần đây và tùy chọn hiển thị chỉ được lưu trong trình duyệt của bạn. Các địa chỉ trong danh mục được gửi lần lượt từng cái để tra số dư; như mọi lần tra cứu địa chỉ, kết quả gần nhất của mỗi ví được giữ tối đa 7 ngày, nhưng danh sách và nhãn của bạn thì không bao giờ. Kết quả kiểm tra an toàn gần nhất của danh mục cũng được lưu trong trình duyệt của bạn trong 6 giờ, để không phải chạy lại mỗi lần truy cập.",
-        "Khi bạn quét một danh sách trong Quét số dư hàng loạt, các địa chỉ chỉ được giữ trong bộ nhớ máy chủ khi đang quét và bị xóa trong vòng 1 giờ sau khi xong. Chúng không bao giờ được ghi log hay ghi ra đĩa, và nhãn không bao giờ rời khỏi trình duyệt của bạn.",
+        "Khi bạn quét một danh sách trong Quét số dư hàng loạt, các địa chỉ chỉ được giữ trong bộ nhớ máy chủ khi đang quét và bị xóa trong vòng 1 giờ sau khi xong. Chúng không bao giờ được ghi log hay ghi ra đĩa, và nhãn không bao giờ rời khỏi trình duyệt của bạn. Nếu bạn lưu một danh sách (CRYPY Pro), địa chỉ, chuỗi và token của nó cùng kết quả của 5 lần quét gần nhất được giữ cùng tài khoản của bạn cho tới khi bạn xóa danh sách hoặc tài khoản; chúng có trong dữ liệu khi bạn tải xuống.",
         "Cookie: CRYPY chỉ dùng các cookie cần thiết để hoạt động: NEXT_LOCALE (ngôn ngữ), crypy_chains (mạng cần quét) và crypy_session (chỉ sau khi bạn đăng nhập). Không có cookie quảng cáo, phân tích hay tập lệnh theo dõi. Cloudflare, dịch vụ bảo vệ trang, có thể đặt cookie bảo mật riêng (như __cf_bm) để phân biệt người với bot.",
         "Kết nối ví là tùy chọn. CRYPY chỉ đọc địa chỉ công khai của bạn, và kết nối không bao giờ yêu cầu bạn ký gì. Nếu bạn kết nối qua WalletConnect, kết nối đi qua dịch vụ WalletConnect của Reown.",
         "Đăng nhập bằng ví là tùy chọn và chỉ cần cho danh sách theo dõi và cảnh báo, giới hạn miễn phí cao hơn và CRYPY Pro. Đó là một tin nhắn được ký, không bao giờ là giao dịch. Sau đó CRYPY lưu địa chỉ ví, danh sách theo dõi kèm nhãn và tùy chọn cảnh báo, giờ yên lặng và múi giờ, cùng một mã phiên (chỉ lưu dấu vân tay của mã). Nếu bạn chọn giữ danh mục trong tài khoản, địa chỉ và nhãn của danh mục cũng được lưu.",
@@ -5512,7 +5512,8 @@
       "portfolioWallets": "Số ví trong danh mục",
       "watchItems": "Danh sách theo dõi và cảnh báo",
       "activityExport": "Xuất hoạt động ra CSV",
-      "activityOlderPages": "Các trang hoạt động cũ hơn"
+      "activityOlderPages": "Các trang hoạt động cũ hơn",
+      "savedLists": "Danh sách đã lưu, quét lại hằng tuần và có cảnh báo"
     },
     "yes": "Có",
     "no": "Không có",
@@ -5667,7 +5668,8 @@
       "50 lượt quét trên máy chủ mỗi ngày",
       "Theo dõi 50 ví và giám sát 50 mục kèm cảnh báo",
       "Xuất Excel và JSON",
-      "Toàn bộ lịch sử hoạt động"
+      "Toàn bộ lịch sử hoạt động",
+      "Danh sách đã lưu, quét lại hằng tuần, có cảnh báo thay đổi"
     ],
     "proCta": "Nâng cấp Pro",
     "creditsCta": "Mua tín dụng quét",
@@ -5732,7 +5734,8 @@
         "browserScanWallets": "Số ví mỗi lần quét trong trình duyệt",
         "portfolioWallets": "Số ví trong danh mục",
         "watchItems": "Số mục theo dõi",
-        "richExports": "Xuất Excel và JSON"
+        "richExports": "Xuất Excel và JSON",
+        "savedLists": "Danh sách đã lưu"
       },
       "included": "Có",
       "notIncluded": "Không có",
@@ -5747,7 +5750,8 @@
       },
       "kinds": {
         "server-scan": "Quét hàng loạt trên máy chủ của CRYPY",
-        "batch-revoke": "Thu hồi hàng loạt"
+        "batch-revoke": "Thu hồi hàng loạt",
+        "saved-scan": "Quét danh sách đã lưu"
       },
       "size": "{wallets} ví × {chains} mạng",
       "freeScan": "1 lượt quét miễn phí",
@@ -5801,5 +5805,114 @@
     "endsSoon": "CRYPY Pro của bạn hết hạn trong vòng một ngày, vào {date}. Gói không tự động gia hạn.",
     "renew": "Thêm thời gian",
     "dismiss": "Ẩn thông báo này"
+  },
+  "scanLists": {
+    "title": "Danh sách đã lưu",
+    "intro": "Các danh sách ví của bạn cho Trình quét số dư hàng loạt, được quét lại khi bạn yêu cầu hoặc theo lịch, kèm những gì đã thay đổi so với lần quét trước.",
+    "metaTitle": "Danh sách đã lưu",
+    "proOnly": "Danh sách đã lưu và quét lại theo lịch là một phần của CRYPY Pro.",
+    "seePro": "Xem CRYPY Pro",
+    "signIn": "Đăng nhập bằng ví để xem các danh sách đã lưu.",
+    "loading": "Đang tải danh sách của bạn…",
+    "error": "Không tải được danh sách của bạn. Hãy thử lại sau ít phút.",
+    "tryAgain": "Thử lại",
+    "empty": "Chưa có danh sách nào được lưu. Hãy quét một danh sách trong Trình quét số dư hàng loạt, rồi chọn “Lưu danh sách này”.",
+    "openScanner": "Mở Trình quét số dư hàng loạt",
+    "count": "{count}/{max} danh sách",
+    "columns": {
+      "name": "Danh sách",
+      "wallets": "Ví",
+      "schedule": "Quét lại",
+      "last": "Lần quét gần nhất",
+      "next": "Lần quét tiếp theo",
+      "actions": "Thao tác"
+    },
+    "wallets": "{count} ví · {chains}",
+    "schedules": {
+      "off": "Chỉ khi tôi yêu cầu",
+      "weekly": "Hằng tuần",
+      "daily": "Hằng ngày"
+    },
+    "dailyTooBig": "Quét lại hằng ngày chỉ dành cho danh sách tối đa {max} ví; quét hằng tuần dùng được cho mọi kích thước.",
+    "alerts": "Cảnh báo Telegram khi có thay đổi",
+    "alertsNeedTelegram": "Cảnh báo được gửi tới cuộc trò chuyện Telegram đã liên kết ở trang Theo dõi.",
+    "never": "Chưa quét",
+    "running": "Đang quét…",
+    "due": "Trong vài phút tới",
+    "noChanges": "Không có thay đổi",
+    "firstScan": "Lần quét đầu tiên",
+    "incomplete": "Một số ô không đọc được",
+    "summary": "Ví thay đổi: {wallets} · tăng: {up} · giảm: {down}",
+    "scanNow": "Quét ngay",
+    "scanQueued": "Đã xếp hàng: lần quét sẽ bắt đầu trong vài phút.",
+    "tooSoon": "Danh sách này vừa được quét chưa đầy 10 phút trước. Hãy thử lại sau ít phút.",
+    "alreadyRunning": "Danh sách này đang được quét.",
+    "open": "Mở",
+    "load": "Tải vào trình quét",
+    "delete": "Xóa",
+    "deleteConfirm": "Xóa “{name}” và kết quả của nó? Không thể hoàn tác.",
+    "rename": "Đổi tên",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "saved": "Đã lưu.",
+    "back": "Tất cả danh sách đã lưu",
+    "notFound": "Không tìm thấy danh sách này. Có thể nó đã bị xóa.",
+    "history": "Các lần quét được giữ ({max} lần gần nhất)",
+    "trigger": {
+      "manual": "Theo yêu cầu",
+      "scheduled": "Theo lịch"
+    },
+    "changesTitle": "Những gì đã thay đổi so với lần quét trước",
+    "changesFirst": "Đây là lần quét đầu tiên của danh sách nên chưa có gì để so sánh.",
+    "changesNone": "Không có gì thay đổi so với lần quét trước.",
+    "changesMore": "Đang hiển thị {shown} thay đổi đầu tiên trong tổng số {total}.",
+    "changeColumns": {
+      "address": "Địa chỉ",
+      "chain": "Chuỗi",
+      "asset": "Tài sản",
+      "before": "Trước",
+      "after": "Sau",
+      "difference": "Chênh lệch"
+    },
+    "balancesTitle": "Số dư trong lần quét này",
+    "balancesNote": "Các ví đang giữ tài sản trên từng chuỗi. Giá trị dùng giá on-chain đọc được trong lần quét này.",
+    "balancesNone": "Không ví nào trong danh sách này giữ tài sản trên các chuỗi đã quét.",
+    "cards": {
+      "withBalance": "Ví có số dư",
+      "empty": "Ví trống",
+      "unread": "Không đọc được",
+      "total": "Tổng giá trị"
+    },
+    "balanceColumns": {
+      "address": "Địa chỉ",
+      "chain": "Chuỗi",
+      "value": "Giá trị"
+    },
+    "downloadCsv": "Tải CSV",
+    "previous": "Trước",
+    "next": "Sau",
+    "showing": "{from}–{to} / {total}",
+    "unknownAsset": "Token {address}",
+    "bar": {
+      "title": "Danh sách đã lưu",
+      "save": "Lưu danh sách này",
+      "load": "Tải một danh sách đã lưu",
+      "manage": "Quản lý danh sách đã lưu",
+      "name": "Tên",
+      "namePlaceholder": "Ví dụ: Ví của nhóm",
+      "schedule": "Quét lại",
+      "labelsNote": "Địa chỉ, chuỗi và token được lưu trong tài khoản của bạn; nhãn chỉ ở lại trong trình duyệt này.",
+      "saveButton": "Lưu danh sách",
+      "saving": "Đang lưu…",
+      "savedAs": "Đã lưu thành “{name}”. Lần quét đầu tiên sẽ chạy trong vài phút.",
+      "viewList": "Xem",
+      "tooMany": "Bạn đã có {max} danh sách đã lưu. Hãy xóa một danh sách để lưu cái mới.",
+      "failed": "Không lưu được danh sách. Hãy thử lại.",
+      "loadFailed": "Không tải được danh sách. Hãy thử lại.",
+      "loaded": "Đã tải “{name}” ({count} ví).",
+      "choose": "Chọn một danh sách…",
+      "none": "Chưa có danh sách nào được lưu.",
+      "proHint": "Với CRYPY Pro, hãy lưu danh sách, quét lại hằng tuần và nhận cảnh báo khi số dư thay đổi."
+    }
   }
 }

@@ -1165,6 +1165,30 @@ DEX decoders, per chain family:                      (one per DEX design)
   at a time for free, so skipping it for Pro in the browser is acceptable. Known limit: a wallet that bundles calls
   through ERC-4337 sends from another address, so its fee shows as `wrong-sender` (revokes are unaffected).
 
+## 12za. Bulk scan Pro: saved lists (X-28, 2026-12-03)
+
+- **Rules (pure):** `lib/scan-lists/rules.ts` — `MAX_LISTS` (= `LIMITS.pro.savedLists`, 20), `MAX_LIST_WALLETS`
+  10,000, `DAILY_MAX_WALLETS` 2,000, `KEEP_RESULTS` 5, `RUN_NOW_GAP_MS` 10 min; `newListInput` / `listUpdate` (zod;
+  names cleaned of control characters and `<>`), `cleanAddresses`, `nextRunAt`, `scheduleAllowed`; snapshots
+  (`snapshotChain`: sparse rows index → [native, ...tokens], only non-zero or unreadable, plus `unread`) and
+  `compareSnapshots` (changes per wallet/chain/asset, ≤ 2,000 listed; summary wallets/up/down/emptied/funded/unknown).
+  Addresses, chains and tokens are fixed once saved, so positions stay comparable.
+- **Tables (migration 0012):** `scan_lists` (user, name, addresses jsonb, wallets, chains, tokens, `assets` for display,
+  schedule, alerts, `next_run_at`, `running_since`, `last_run_at`), `scan_results` (list, trigger, complete, snapshot,
+  changes, started/finished). Both cascade with the account; included in the account download.
+- **Service:** `server/scan-lists/service.ts` — `listsFor`, `createList` (Pro, row lock for the 20-list count, live
+  EVM chains with balances only), `listFor`, `updateList`, `deleteList`, `requestRun`, `resultsFor`, `resultFor`;
+  `runDueList` (worker job `scan-lists`, every 2 minutes): the oldest due list of a Pro member, claimed with
+  `running_since` (stale after 3 h), scanned by `engineScanner` (the website's `scanManager()` with owner
+  `list:<id>`, rows collected with `more` paging), snapshot stored, older results beyond 5 deleted, next run set,
+  usage `saved-scan` recorded, Telegram `changesMessage` when something changed and alerts are on. A full scan line
+  ("busy") or an error releases the list for the next round.
+- **API:** `GET|POST /api/v1/scan-lists` (POST ≤ 600 KB; nginx 1 MB), `GET|PATCH|DELETE /api/v1/scan-lists/{id}`,
+  `POST /api/v1/scan-lists/{id}/run`, `GET /api/v1/scan-lists/{id}/results/{resultId}`; session + same origin,
+  `accountLimiter`; business refusals are answers (`{refused}`).
+- **UI:** `components/scan-lists/` — `save-bar.tsx` (in the scanner: save, load, `?list=` from "Load in scanner"),
+  `lists-manager.tsx` (/account/lists), `list-detail.tsx` (/account/lists/{id}: history, changes, balances, CSV).
+
 ## 13. Performance budget
 
 Rules added in M9 (accessibility and speed):

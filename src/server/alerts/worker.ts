@@ -19,6 +19,7 @@ import { pruneSaved } from "@/server/saved/store";
 import { paymentRound } from "@/server/payments/service";
 import { pruneUsage } from "@/server/plans/access";
 import { runProReminders } from "@/server/plans/reminders";
+import { runDueList } from "@/server/scan-lists/service";
 import { pruneUsageEvents } from "@/server/plans/usage";
 import { pruneTokens } from "@/server/tokens/registry";
 import { PRICE_JOB_MS, runPriceJob } from "@/server/tokens/price-job";
@@ -196,6 +197,18 @@ export function startAlertsWorker(): void {
       },
       "payments",
       25_000,
+    );
+  // Saved scan lists (Bulk scan Pro, X-28): the oldest due list of a Pro member, one at a time, through the same
+  // scan engine and line as visitors' server scans.
+  if (!skip.has("scan-lists"))
+    every(
+      2 * 60_000,
+      async () => {
+        const { ran, changes } = await runDueList();
+        if (ran) console.log(`[crypy] saved list scanned (${changes} wallets changed)`);
+      },
+      "scan-lists",
+      60_000,
     );
   if (!skip.has("bot")) startTelegramBot();
 }

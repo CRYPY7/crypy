@@ -85,6 +85,13 @@
       "when": 1796280227104,
       "tag": "0011_usage_events",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796305171906,
+      "tag": "0012_scan_lists",
+      "breakpoints": true
     }
   ]
 }

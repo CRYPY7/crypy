@@ -386,7 +386,70 @@ export const usageEvents = pgTable(
   (t) => [index("usage_events_user").on(t.userId, t.createdAt)],
 );
 
+/** A token of a saved list (lib/scan-lists/rules.ts `listAsset`). */
+export interface ListAsset {
+  key: string;
+  symbol: string;
+  name: string;
+  chains: Record<string, { address: string; decimals: number }>;
+}
+
+/**
+ * Saved scan lists (Bulk scan Pro, X-28): a Pro member's wallet lists, re-scanned on request or on a schedule.
+ * Addresses, chains and tokens are fixed once saved; name, schedule and alerts can change.
+ */
+export const scanLists = pgTable(
+  "scan_lists",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    /** Checksummed addresses, in order (no labels: those stay in the browser). */
+    addresses: jsonb("addresses").$type<string[]>().notNull(),
+    wallets: integer("wallets").notNull(),
+    chains: jsonb("chains").$type<string[]>().notNull(),
+    tokens: jsonb("tokens").$type<Record<string, string[]>>().notNull(),
+    /** The tokens' names, symbols and decimals per chain, as the page knew them (for showing results). */
+    assets: jsonb("assets").$type<ListAsset[]>().notNull().default([]),
+    /** "off", "daily" or "weekly". */
+    schedule: text("schedule").notNull().default("off"),
+    alerts: boolean("alerts").notNull().default(false),
+    /** When the next scan is due (a schedule, or "Scan now"); null = not due. */
+    nextRunAt: timestamp("next_run_at", { withTimezone: true }),
+    /** Set while a scan of this list runs (a crash leaves it; it counts as stale after 3 hours). */
+    runningSince: timestamp("running_since", { withTimezone: true }),
+    lastRunAt: timestamp("last_run_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("scan_lists_user").on(t.userId, t.createdAt), index("scan_lists_due").on(t.nextRunAt)],
+);
+
+/** One finished scan of a saved list: the snapshot (lib/scan-lists/rules.ts) and what changed since the one before. */
+export const scanResults = pgTable(
+  "scan_results",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    listId: uuid("list_id")
+      .notNull()
+      .references(() => scanLists.id, { onDelete: "cascade" }),
+    /** "scheduled" or "manual". */
+    trigger: text("trigger").notNull(),
+    /** true when every cell was read. */
+    complete: boolean("complete").notNull(),
+    snapshot: jsonb("snapshot").notNull(),
+    /** ChangeSummary and the first changes, or null for the first scan. */
+    changes: jsonb("changes"),
+    startedAt: timestamp("started_at", { withTimezone: true }).notNull(),
+    finishedAt: timestamp("finished_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("scan_results_list").on(t.listId, t.finishedAt)],
+);
+
 export const schema = {
+  scanLists,
+  scanResults,
   payments,
   usageEvents,
   usageCounts,

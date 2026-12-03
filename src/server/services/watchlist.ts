@@ -17,7 +17,7 @@ import {
   watchOnlyDefaults,
 } from "@/lib/watchlist/rules";
 import { type Db, getDb } from "@/server/db/client";
-import { accounts, alerts, portfolios, sessions, users, watchItems } from "@/server/db/schema";
+import { accounts, alerts, portfolios, scanLists, sessions, users, watchItems } from "@/server/db/schema";
 
 /** A person's watchlist (M8). Every query is scoped to the signed-in user's id. */
 type Row = typeof watchItems.$inferSelect;
@@ -151,6 +151,16 @@ export async function exportAccount(userId: string, db?: Db) {
     wallets: wallets.map((w) => ({ accountId: w.accountId, addedAt: w.createdAt.toISOString() })),
     sessions: signedIn.map((s) => ({ startedAt: s.createdAt.toISOString(), expiresAt: s.expiresAt.toISOString() })),
     watchlist: await listWatchItems(userId, database),
+    savedLists: (await database.select().from(scanLists).where(eq(scanLists.userId, userId))).map((l) => ({
+      name: l.name,
+      addresses: l.addresses,
+      chains: l.chains,
+      tokens: l.tokens,
+      schedule: l.schedule,
+      alerts: l.alerts,
+      createdAt: l.createdAt.toISOString(),
+      lastRunAt: l.lastRunAt?.toISOString() ?? null,
+    })),
     telegram: user?.telegramChatId
       ? { chatId: user.telegramChatId, username: user.telegramUsername, linkedAt: user.telegramLinkedAt?.toISOString() }
       : null,

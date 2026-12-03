@@ -724,7 +724,7 @@
         },
         {
           "q": "我的列表会被保存吗？",
-          "a": "只在扫描期间。扫描运行时地址保存在服务器内存中，并在结束后 1 小时内删除；从不记录，也不写入磁盘。标签从不离开你的浏览器，列表也从不放入页面地址。"
+          "a": "只在扫描期间。扫描运行时地址保存在服务器内存中，并在结束后 1 小时内删除；从不记录，也不写入磁盘。标签从不离开你的浏览器，列表也从不放入页面地址。 如果你将其保存为列表（CRYPY Pro），其地址、链和代币以及最近 5 次扫描的结果会保存在你的账户中，直到你删除该列表或你的账户。"
         },
         {
           "q": "余额从哪里来？",
@@ -1685,7 +1685,7 @@
         "CRYPY 从不索要、收集或保存助记词、恢复短语或私钥。CRYPY 的任何页面或消息都不会向您索要这些信息。",
         "您搜索的地址、代币和交易哈希都是公开的区块链数据。为了回答您的查询，CRYPY 服务器会向区块链数据提供商（如 Alchemy、Infura、Ankr、dRPC 和公共节点）以及安全服务（GoPlus、Sourcify）发出请求。这些请求由 CRYPY 服务器发出，而不是您的浏览器，所以提供商看不到您的 IP 地址。CRYPY 不记录谁查询了什么。为了在数据提供方出故障时页面仍能显示结果，每个地址、代币和链的最近一次完整结果（余额、活动、授权、代币检查）会保存在 CRYPY 的数据库中，并在最后一次有人查询的 7 天后删除。保存时不包含您的 IP 地址或任何可识别您身份的信息。",
         "不登录账户时，您的语言、主题、投资组合列表、最近查看的内容和显示选项只保存在您自己的浏览器中。投资组合中的地址会逐个发送以查询余额；与任何地址查询一样，每个钱包的最近结果最多保留 7 天，但您的列表和标签从不保存。投资组合最近一次安全检查的结果也会在您的浏览器中保存 6 小时，因此不会在每次访问时都重新检查。",
-        "当你在批量余额扫描中扫描列表时，地址仅在扫描期间保存在服务器内存中，并在扫描结束后 1 小时内删除。它们从不被记录或写入磁盘，标签也从不离开你的浏览器。",
+        "当你在批量余额扫描中扫描列表时，地址仅在扫描期间保存在服务器内存中，并在扫描结束后 1 小时内删除。它们从不被记录或写入磁盘，标签也从不离开你的浏览器。 如果你保存一个列表（CRYPY Pro），其地址、链和代币以及最近 5 次扫描的结果会与你的账户一起保存，直到你删除该列表或账户；下载你的数据时会包含这些内容。",
         "Cookie：CRYPY 只使用运行所必需的 Cookie：NEXT_LOCALE（您的语言）、crypy_chains（要扫描的网络）和 crypy_session（仅在您登录后）。没有广告或分析 Cookie，也没有跟踪脚本。保护本网站的 Cloudflare 可能会设置自己的安全 Cookie（如 __cf_bm），用来区分真人和机器人。",
         "连接钱包是可选的。CRYPY 只读取您的公开地址，连接绝不会要求您签名任何东西。如果您通过 WalletConnect 连接，连接会经过 Reown 的 WalletConnect 服务。",
         "用钱包登录是可选的，只有监控列表和提醒、更高的免费上限以及 CRYPY Pro 才需要。这是一条签名消息，绝不是交易。登录后，CRYPY 会保存您的钱包地址、带标签和提醒选项的监控列表、免打扰时段和时区，以及一个会话代码（只保存其指纹）。如果您选择把资产组合保存在账户中，其地址和标签也会被保存。",
@@ -5512,7 +5512,8 @@
       "portfolioWallets": "资产组合钱包数",
       "watchItems": "监控列表和提醒",
       "activityExport": "活动 CSV 导出",
-      "activityOlderPages": "更早的活动页面"
+      "activityOlderPages": "更早的活动页面",
+      "savedLists": "已保存的列表，每周重新扫描并提醒"
     },
     "yes": "包含",
     "no": "不包含",
@@ -5667,7 +5668,8 @@
       "每天 50 次服务器扫描",
       "跟踪 50 个钱包，并为 50 个设置提醒",
       "Excel 和 JSON 导出",
-      "完整的活动历史"
+      "完整的活动历史",
+      "已保存的列表，每周重新扫描并提醒变化"
     ],
     "proCta": "获取 Pro",
     "creditsCta": "购买扫描额度",
@@ -5732,7 +5734,8 @@
         "browserScanWallets": "浏览器中每次扫描的钱包数",
         "portfolioWallets": "资产组合钱包数",
         "watchItems": "监控项目数",
-        "richExports": "Excel 和 JSON 导出"
+        "richExports": "Excel 和 JSON 导出",
+        "savedLists": "已保存的列表"
       },
       "included": "包含",
       "notIncluded": "不包含",
@@ -5747,7 +5750,8 @@
       },
       "kinds": {
         "server-scan": "在 CRYPY 服务器上的批量扫描",
-        "batch-revoke": "批量撤销"
+        "batch-revoke": "批量撤销",
+        "saved-scan": "已保存列表扫描"
       },
       "size": "{wallets} 个钱包 × {chains} 个网络",
       "freeScan": "1 次免费扫描",
@@ -5801,5 +5805,114 @@
     "endsSoon": "您的 CRYPY Pro 将在一天内（{date}）到期，不会自动续费。",
     "renew": "延长时间",
     "dismiss": "隐藏此消息"
+  },
+  "scanLists": {
+    "title": "已保存的列表",
+    "intro": "你在批量余额扫描器中使用的钱包列表，可按需或按计划重新扫描，并显示自上次扫描以来的变化。",
+    "metaTitle": "已保存的列表",
+    "proOnly": "已保存的列表和定时重新扫描属于 CRYPY Pro 功能。",
+    "seePro": "查看 CRYPY Pro",
+    "signIn": "使用你的钱包登录以查看已保存的列表。",
+    "loading": "正在加载你的列表…",
+    "error": "无法加载你的列表。请稍后再试。",
+    "tryAgain": "重试",
+    "empty": "还没有已保存的列表。在批量余额扫描器中扫描一个列表，然后选择“保存此列表”。",
+    "openScanner": "打开批量余额扫描器",
+    "count": "{count} / {max} 个列表",
+    "columns": {
+      "name": "列表",
+      "wallets": "钱包",
+      "schedule": "重新扫描",
+      "last": "上次扫描",
+      "next": "下次扫描",
+      "actions": "操作"
+    },
+    "wallets": "{count} 个钱包 · {chains}",
+    "schedules": {
+      "off": "仅在我要求时",
+      "weekly": "每周",
+      "daily": "每天"
+    },
+    "dailyTooBig": "每日重新扫描仅适用于不超过 {max} 个钱包的列表；每周扫描适用于任何大小。",
+    "alerts": "有变化时发送 Telegram 提醒",
+    "alertsNeedTelegram": "提醒会发送到在监控列表页面关联的 Telegram 聊天。",
+    "never": "尚未扫描",
+    "running": "正在扫描…",
+    "due": "几分钟内",
+    "noChanges": "没有变化",
+    "firstScan": "首次扫描",
+    "incomplete": "部分单元格无法读取",
+    "summary": "有变化的钱包：{wallets} · 增加：{up} · 减少：{down}",
+    "scanNow": "立即扫描",
+    "scanQueued": "已排队：扫描将在几分钟内开始。",
+    "tooSoon": "此列表在 10 分钟内刚扫描过。请稍后再试。",
+    "alreadyRunning": "此列表正在扫描。",
+    "open": "打开",
+    "load": "在扫描器中加载",
+    "delete": "删除",
+    "deleteConfirm": "删除“{name}”及其结果？此操作无法撤销。",
+    "rename": "重命名",
+    "save": "保存",
+    "cancel": "取消",
+    "saved": "已保存。",
+    "back": "所有已保存的列表",
+    "notFound": "找不到此列表，可能已被删除。",
+    "history": "保留的扫描（最近 {max} 次）",
+    "trigger": {
+      "manual": "按需",
+      "scheduled": "定时"
+    },
+    "changesTitle": "与上一次扫描相比的变化",
+    "changesFirst": "这是该列表的首次扫描，暂时没有可比较的内容。",
+    "changesNone": "与上一次扫描相比没有变化。",
+    "changesMore": "显示 {total} 项变化中的前 {shown} 项。",
+    "changeColumns": {
+      "address": "地址",
+      "chain": "链",
+      "asset": "资产",
+      "before": "之前",
+      "after": "之后",
+      "difference": "差额"
+    },
+    "balancesTitle": "本次扫描的余额",
+    "balancesNote": "在各条链上持有资产的钱包。价值使用本次扫描读取的链上价格。",
+    "balancesNone": "此列表中没有钱包在所扫描的链上持有任何资产。",
+    "cards": {
+      "withBalance": "有余额的钱包",
+      "empty": "空钱包",
+      "unread": "无法读取",
+      "total": "总价值"
+    },
+    "balanceColumns": {
+      "address": "地址",
+      "chain": "链",
+      "value": "价值"
+    },
+    "downloadCsv": "下载 CSV",
+    "previous": "上一页",
+    "next": "下一页",
+    "showing": "{from}–{to}，共 {total}",
+    "unknownAsset": "代币 {address}",
+    "bar": {
+      "title": "已保存的列表",
+      "save": "保存此列表",
+      "load": "加载已保存的列表",
+      "manage": "管理已保存的列表",
+      "name": "名称",
+      "namePlaceholder": "例如：团队钱包",
+      "schedule": "重新扫描",
+      "labelsNote": "地址、链和代币会保存在你的账户中；标签只保留在此浏览器中。",
+      "saveButton": "保存列表",
+      "saving": "正在保存…",
+      "savedAs": "已保存为“{name}”。首次扫描将在几分钟内运行。",
+      "viewList": "查看",
+      "tooMany": "你已保存 {max} 个列表。删除一个后才能保存新的。",
+      "failed": "无法保存列表。请重试。",
+      "loadFailed": "无法加载列表。请重试。",
+      "loaded": "已加载“{name}”（{count} 个钱包）。",
+      "choose": "选择一个列表…",
+      "none": "还没有已保存的列表。",
+      "proHint": "使用 CRYPY Pro 保存列表、每周重新扫描，并在余额变化时收到提醒。"
+    }
   }
 }

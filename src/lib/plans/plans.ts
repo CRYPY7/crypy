@@ -29,6 +29,8 @@ export interface Limits {
   activityOlderPages: number;
   /** Batch revoke (many approvals in one confirmation) without the per-batch fee. */
   freeBatchRevoke: boolean;
+  /** Saved scan lists with scheduled re-scans and change alerts (Bulk scan Pro, X-28). */
+  savedLists: number;
 }
 
 export const LIMITS: Record<Tier, Limits> = {
@@ -42,6 +44,7 @@ export const LIMITS: Record<Tier, Limits> = {
     activityExport: false,
     activityOlderPages: 2,
     freeBatchRevoke: false,
+    savedLists: 0,
   },
   free: {
     serverScanWallets: 100,
@@ -53,6 +56,7 @@ export const LIMITS: Record<Tier, Limits> = {
     activityExport: true,
     activityOlderPages: 2,
     freeBatchRevoke: false,
+    savedLists: 0,
   },
   pro: {
     serverScanWallets: 10_000,
@@ -64,6 +68,7 @@ export const LIMITS: Record<Tier, Limits> = {
     activityExport: true,
     activityOlderPages: Infinity,
     freeBatchRevoke: true,
+    savedLists: 20,
   },
 };
 

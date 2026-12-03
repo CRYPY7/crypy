@@ -65,4 +65,7 @@ make). The checklist decides the order; this registry keeps the catalog statuses
   free. See ARCHITECTURE.md §12z.
 - **Paid features Part 2, built 2026-12-03 (checklist #11):** batch revoke (X-27 → Built): several approvals on one
   network revoked in one wallet confirmation (EIP-5792, all or nothing), $1 per batch in the network's coin, free with
-  Pro; single revokes stay free. Next: Bulk scan Pro (#12, X-28), affiliate page (#13). See ARCHITECTURE.md §12z.
+  Pro; single revokes stay free. See ARCHITECTURE.md §12z.
+- **Paid features Part 3, built 2026-12-03 (checklist #12):** Bulk scan Pro (X-28 → Built): saved lists (20 × up to
+  10,000 wallets), re-scans on request, weekly (any size) or daily (≤ 2,000), what changed between scans, Telegram
+  alerts, last 5 scans kept. Next: affiliate page (#13). See ARCHITECTURE.md §12za.

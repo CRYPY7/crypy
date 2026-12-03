@@ -724,7 +724,7 @@
         },
         {
           "q": "Minha lista fica guardada?",
-          "a": "Só enquanto é escaneada. Os endereços ficam na memória do servidor durante o escaneamento e são apagados em até 1 hora depois do fim; nunca são registrados nem gravados em disco. Os rótulos nunca saem do seu navegador, e a lista nunca vai para o endereço da página."
+          "a": "Só enquanto é escaneada. Os endereços ficam na memória do servidor durante o escaneamento e são apagados em até 1 hora depois do fim; nunca são registrados nem gravados em disco. Os rótulos nunca saem do seu navegador, e a lista nunca vai para o endereço da página. Se você salvá-la como lista (CRYPY Pro), seus endereços, redes e tokens ficam na sua conta com os resultados das últimas 5 varreduras, até você excluir a lista ou sua conta."
         },
         {
           "q": "De onde vêm os saldos?",
@@ -1685,7 +1685,7 @@
         "O CRYPY nunca pede, coleta ou guarda frases-semente, frases de recuperação ou chaves privadas. Nenhuma página ou mensagem do CRYPY vai pedir isso a você.",
         "Os endereços, tokens e hashes de transação que você pesquisa são dados públicos da blockchain. Para responder, o servidor do CRYPY consulta provedores de dados de blockchain (como Alchemy, Infura, Ankr, dRPC e nós públicos) e serviços de segurança (GoPlus, Sourcify). Essas consultas saem do servidor do CRYPY, não do seu navegador, então os provedores não veem o seu endereço IP. O CRYPY não mantém registro de quem consultou o quê. Para que uma página continue funcionando quando um provedor falha, o último resultado completo de cada endereço, token e rede (saldos, atividade, aprovações, verificações de tokens) é salvo no banco de dados do CRYPY e apagado 7 dias depois da última consulta feita por qualquer pessoa. Ele é salvo sem o seu endereço IP nem nada que identifique você.",
         "Sem uma conta, seu idioma, tema, lista do portfólio, itens vistos recentemente e preferências de exibição ficam salvos apenas no seu navegador. Os endereços do portfólio são enviados um de cada vez para consultar os saldos; como em qualquer consulta de endereço, o último resultado de cada carteira é mantido por até 7 dias, mas sua lista e seus rótulos nunca. Os resultados mais recentes das verificações de segurança do portfólio também ficam salvos no seu navegador por 6 horas, para não serem repetidas a cada visita.",
-        "Quando você escaneia uma lista no Scanner de saldos em lote, os endereços ficam na memória do servidor durante o escaneamento e são apagados em até 1 hora depois do fim. Nunca são registrados nem gravados em disco, e os rótulos nunca saem do seu navegador.",
+        "Quando você escaneia uma lista no Scanner de saldos em lote, os endereços ficam na memória do servidor durante o escaneamento e são apagados em até 1 hora depois do fim. Nunca são registrados nem gravados em disco, e os rótulos nunca saem do seu navegador. Se você salvar uma lista (CRYPY Pro), seus endereços, redes e tokens, e os resultados das últimas 5 varreduras, ficam com sua conta até você excluir a lista ou a conta; eles são incluídos quando você baixa seus dados.",
         "Cookies: o CRYPY usa só os cookies de que precisa para funcionar: NEXT_LOCALE (seu idioma), crypy_chains (quais redes analisar) e crypy_session (só depois que você entra). Não há cookies de publicidade nem de análise, nem scripts de rastreamento. A Cloudflare, que protege o site, pode definir o próprio cookie de segurança (como __cf_bm) para diferenciar pessoas de robôs.",
         "Conectar uma carteira é opcional. O CRYPY só lê o seu endereço público, e conectar nunca pede que você assine nada. Se você conectar pelo WalletConnect, a conexão passa pelo serviço WalletConnect da Reown.",
         "Entrar com a sua carteira é opcional e só é necessário para o monitoramento e os alertas, limites gratuitos maiores e o CRYPY Pro. É uma mensagem assinada, nunca uma transação. Depois disso, o CRYPY guarda o endereço da sua carteira, sua lista de monitoramento com rótulos e opções de alerta, seu horário de silêncio e fuso horário, e um código de sessão (só a impressão digital dele). Se você escolher manter o portfólio na sua conta, os endereços e rótulos dele também são guardados.",
@@ -5512,7 +5512,8 @@
       "portfolioWallets": "Carteiras no portfólio",
       "watchItems": "Lista de monitoramento e alertas",
       "activityExport": "Exportar atividade em CSV",
-      "activityOlderPages": "Páginas de atividade mais antigas"
+      "activityOlderPages": "Páginas de atividade mais antigas",
+      "savedLists": "Listas salvas com varreduras semanais e alertas"
     },
     "yes": "Incluído",
     "no": "Não incluído",
@@ -5667,7 +5668,8 @@
       "50 escaneamentos no servidor por dia",
       "Acompanhe 50 carteiras e monitore 50 com alertas",
       "Exportação para Excel e JSON",
-      "Histórico de atividade completo"
+      "Histórico de atividade completo",
+      "Listas salvas, verificadas de novo toda semana, com alertas de mudanças"
     ],
     "proCta": "Assinar o Pro",
     "creditsCta": "Comprar créditos de escaneamento",
@@ -5732,7 +5734,8 @@
         "browserScanWallets": "Carteiras por escaneamento no seu navegador",
         "portfolioWallets": "Carteiras no portfólio",
         "watchItems": "Itens monitorados",
-        "richExports": "Exportação para Excel e JSON"
+        "richExports": "Exportação para Excel e JSON",
+        "savedLists": "Listas salvas"
       },
       "included": "Incluído",
       "notIncluded": "Não incluído",
@@ -5747,7 +5750,8 @@
       },
       "kinds": {
         "server-scan": "Escaneamento em lote nos servidores da CRYPY",
-        "batch-revoke": "Revogação em lote"
+        "batch-revoke": "Revogação em lote",
+        "saved-scan": "Varredura de lista salva"
       },
       "size": "{wallets} carteiras × {chains} redes",
       "freeScan": "1 escaneamento grátis",
@@ -5801,5 +5805,114 @@
     "endsSoon": "Seu CRYPY Pro termina em menos de um dia, em {date}. Ele não é renovado automaticamente.",
     "renew": "Adicionar mais tempo",
     "dismiss": "Ocultar esta mensagem"
+  },
+  "scanLists": {
+    "title": "Listas salvas",
+    "intro": "Suas listas de carteiras para o Verificador de saldos em lote, verificadas de novo quando você pedir ou em uma agenda, com o que mudou desde a última varredura.",
+    "metaTitle": "Listas salvas",
+    "proOnly": "Listas salvas e varreduras agendadas fazem parte do CRYPY Pro.",
+    "seePro": "Ver o CRYPY Pro",
+    "signIn": "Entre com sua carteira para ver suas listas salvas.",
+    "loading": "Carregando suas listas…",
+    "error": "Não foi possível carregar suas listas. Tente de novo em instantes.",
+    "tryAgain": "Tentar de novo",
+    "empty": "Ainda não há listas salvas. Verifique uma lista no Verificador de saldos em lote e escolha “Salvar esta lista”.",
+    "openScanner": "Abrir o Verificador de saldos em lote",
+    "count": "{count} de {max} listas",
+    "columns": {
+      "name": "Lista",
+      "wallets": "Carteiras",
+      "schedule": "Nova varredura",
+      "last": "Última varredura",
+      "next": "Próxima varredura",
+      "actions": "Ações"
+    },
+    "wallets": "{count} carteiras · {chains}",
+    "schedules": {
+      "off": "Só quando eu pedir",
+      "weekly": "Toda semana",
+      "daily": "Todo dia"
+    },
+    "dailyTooBig": "Varreduras diárias são para listas de até {max} carteiras; a semanal funciona com qualquer tamanho.",
+    "alerts": "Alerta no Telegram quando algo mudar",
+    "alertsNeedTelegram": "Os alertas vão para o chat do Telegram vinculado na página de Monitoramento.",
+    "never": "Ainda não verificada",
+    "running": "Verificando agora…",
+    "due": "Em poucos minutos",
+    "noChanges": "Sem mudanças",
+    "firstScan": "Primeira varredura",
+    "incomplete": "Algumas células não puderam ser lidas",
+    "summary": "Carteiras com mudanças: {wallets} · subiram: {up} · caíram: {down}",
+    "scanNow": "Verificar agora",
+    "scanQueued": "Na fila: a varredura começa em poucos minutos.",
+    "tooSoon": "Esta lista foi verificada há menos de 10 minutos. Tente um pouco mais tarde.",
+    "alreadyRunning": "Esta lista está sendo verificada agora.",
+    "open": "Abrir",
+    "load": "Carregar no verificador",
+    "delete": "Excluir",
+    "deleteConfirm": "Excluir “{name}” e seus resultados? Não dá para desfazer.",
+    "rename": "Renomear",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "saved": "Salvo.",
+    "back": "Todas as listas salvas",
+    "notFound": "Esta lista não foi encontrada. Ela pode ter sido excluída.",
+    "history": "Varreduras guardadas (as últimas {max})",
+    "trigger": {
+      "manual": "Sob pedido",
+      "scheduled": "Agendada"
+    },
+    "changesTitle": "O que mudou desde a varredura anterior",
+    "changesFirst": "Esta é a primeira varredura da lista, então ainda não há com o que comparar.",
+    "changesNone": "Nada mudou desde a varredura anterior.",
+    "changesMore": "Mostrando as primeiras {shown} mudanças de {total}.",
+    "changeColumns": {
+      "address": "Endereço",
+      "chain": "Rede",
+      "asset": "Ativo",
+      "before": "Antes",
+      "after": "Depois",
+      "difference": "Diferença"
+    },
+    "balancesTitle": "Saldos nesta varredura",
+    "balancesNote": "Carteiras com algo em cada rede. Os valores usam os preços on-chain lidos nesta varredura.",
+    "balancesNone": "Nenhuma carteira desta lista tinha algo nas redes verificadas.",
+    "cards": {
+      "withBalance": "Carteiras com saldo",
+      "empty": "Carteiras vazias",
+      "unread": "Não puderam ser lidas",
+      "total": "Valor total"
+    },
+    "balanceColumns": {
+      "address": "Endereço",
+      "chain": "Rede",
+      "value": "Valor"
+    },
+    "downloadCsv": "Baixar CSV",
+    "previous": "Anterior",
+    "next": "Próxima",
+    "showing": "{from}–{to} de {total}",
+    "unknownAsset": "Token {address}",
+    "bar": {
+      "title": "Listas salvas",
+      "save": "Salvar esta lista",
+      "load": "Carregar uma lista salva",
+      "manage": "Gerenciar listas salvas",
+      "name": "Nome",
+      "namePlaceholder": "Por exemplo: Carteiras da equipe",
+      "schedule": "Nova varredura",
+      "labelsNote": "Endereços, redes e tokens ficam salvos na sua conta; os rótulos ficam neste navegador.",
+      "saveButton": "Salvar lista",
+      "saving": "Salvando…",
+      "savedAs": "Salva como “{name}”. A primeira varredura acontece em poucos minutos.",
+      "viewList": "Ver",
+      "tooMany": "Você já tem {max} listas salvas. Exclua uma para salvar outra.",
+      "failed": "Não foi possível salvar a lista. Tente de novo.",
+      "loadFailed": "Não foi possível carregar a lista. Tente de novo.",
+      "loaded": "“{name}” carregada ({count} carteiras).",
+      "choose": "Escolha uma lista…",
+      "none": "Ainda não há listas salvas.",
+      "proHint": "Salve listas, verifique-as de novo toda semana e receba alertas quando os saldos mudarem, com o CRYPY Pro."
+    }
   }
 }

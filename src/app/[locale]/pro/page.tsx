@@ -39,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const GROUPS: { id: "scanning" | "tracking" | "exports"; rows: (keyof Limits)[] }[] = [
-  { id: "scanning", rows: ["serverScanWallets", "serverScansPerDay", "browserScanWallets"] },
+  { id: "scanning", rows: ["serverScanWallets", "serverScansPerDay", "browserScanWallets", "savedLists"] },
   { id: "tracking", rows: ["portfolioWallets", "watchItems"] },
   { id: "exports", rows: ["richExports", "activityExport", "activityOlderPages", "freeBatchRevoke"] },
 ];
@@ -75,6 +75,8 @@ export default async function ProPage() {
         <Minus className="mx-auto size-4 text-muted-foreground/60" aria-label={t("pro.no")} />
       );
     if (v === Infinity) return t("pro.unlimited");
+    if (row === "savedLists" && v === 0)
+      return <Minus className="mx-auto size-4 text-muted-foreground/60" aria-label={t("pro.no")} />;
     if (row === "watchItems" && v === 0) return <span className="text-muted-foreground">{t("pro.needsAccount")}</span>;
     return number.format(v);
   };

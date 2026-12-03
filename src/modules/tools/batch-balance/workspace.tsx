@@ -4,6 +4,7 @@ import { batchAssets } from "@/config/batch-assets";
 import { chains } from "@/config/chains";
 import type { Locale } from "@/i18n/locales";
 import { localePath } from "@/lib/routes";
+import type { ScanListStrings } from "@/components/scan-lists/api";
 import { BatchBalanceScanner, type BatchStrings } from "./widget";
 
 /** Server wrapper: translated strings and the chains that can be scanned (live EVM chains with balances). */
@@ -26,6 +27,9 @@ export async function BatchBalanceWorkspace({ locale }: { locale: Locale }) {
       knownAssets={[...batchAssets]}
       locale={locale}
       addressPathPrefix={`${localePath(locale, "/address")}/`}
+      listStrings={t.raw("scanLists") as ScanListStrings}
+      listsHref={localePath(locale, "/account/lists")}
+      proHref={localePath(locale, "/pro")}
     />
   );
 }
