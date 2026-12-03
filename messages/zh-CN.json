@@ -5433,20 +5433,17 @@
     "seoTitle": "CRYPY Pro：更大扫描量、更多钱包、用加密货币支付 | CRYPY",
     "seoDescription": "CRYPY 的所有安全检查都保持免费。CRYPY Pro 增加 10,000 个钱包的扫描、50 个钱包的资产组合、50 个提醒和 Excel 导出。可用 USDT、USDC 或原生币支付。",
     "title": "CRYPY Pro",
-    "intro": "所有安全检查对所有人都保持免费。Pro 适合需要扫描、跟踪和监控大量钱包的人：更高的上限和更多导出格式，免手续费的批量撤销即将推出。",
-    "pricesTitle": "价格",
+    "intro": "适合需要扫描、跟踪和监控大量钱包的人：更高的上限和更多导出格式，用您自己的钱包以加密货币支付。",
     "freeName": "免费",
-    "freeText": "所有安全检查、代币和合约扫描、授权、单个撤销、交易、计算器和开发者工具。用钱包登录可获得更高上限和提醒。",
+    "freeText": "所有安全检查，用钱包登录后还可获得更高的上限。",
     "proName": "Pro",
     "perMonth": "/ 月",
-    "orYear": "或每年 {price}",
-    "proText": "最多扫描 10,000 个钱包，跟踪 50 个钱包，监控 50 项，并导出为 Excel 和 JSON。免手续费的批量撤销即将推出。",
+    "proText": "适合需要处理大量钱包的研究者、交易者和团队。",
     "payAsYouGo": "按次付费",
     "creditsLine": "{price} 可在套餐之外扫描 {wallets} 个钱包",
     "revokeLine": "每次批量撤销 {price}（Pro 免费）",
     "payAsYouGoText": "无需套餐。扫描额度永不过期。",
     "compareTitle": "各套餐包含的内容",
-    "alwaysFree": "对所有人始终免费：代币和合约检查、授权列表、单个撤销、签名和网站检查、地址和交易页面、计算器、开发者工具、ENS 和标签。",
     "feature": "功能",
     "tiers": {
       "visitor": "访客",
@@ -5485,12 +5482,7 @@
         "free": "免费账户",
         "pro": "Pro"
       },
-      "product": "购买内容",
-      "products": {
-        "pro-month": "Pro 1 个月，{price}",
-        "pro-year": "Pro 1 年，{price}",
-        "scan-credits": "5,000 个扫描额度，{price}"
-      },
+      "product": "选择购买内容",
       "productNames": {
         "pro-month": "Pro，1 个月",
         "pro-year": "Pro，1 年",
@@ -5539,7 +5531,27 @@
         "rateLimited": "请求过多，请稍等片刻。"
       },
       "paidPro": "谢谢！已为您的账户添加 {days} 天 Pro。",
-      "paidCredits": "谢谢！已为您的账户添加 {credits} 个扫描额度。"
+      "paidCredits": "谢谢！已为您的账户添加 {credits} 个扫描额度。",
+      "productNotes": {
+        "pro-month": "每次支付一个月",
+        "pro-year": "每月 {perMonth} · 节省 {percent}%",
+        "scan-credits": "超出套餐的 {wallets} 次钱包扫描，永不过期"
+      },
+      "summaryTitle": "订单摘要",
+      "summaryItem": "产品",
+      "total": "合计",
+      "summaryNote": "接下来会显示准确的币种金额，15 分钟内有效。",
+      "trust": [
+        "直接从您的钱包付到 CRYPY 的钱包",
+        "不会自动续费",
+        "在您在钱包中批准之前，不会发送任何内容"
+      ],
+      "copy": "复制地址",
+      "copied": "已复制",
+      "sendExactly": "请准确发送",
+      "stepSent": "金额已生成",
+      "stepConfirming": "已发送，确认中",
+      "stepCredited": "已计入您的账户"
     },
     "faqTitle": "关于 Pro 的问题",
     "faq": [
@@ -5568,6 +5580,68 @@
         "a": "不会。每个额度可在服务器扫描中覆盖一个超出套餐上限的钱包。"
       }
     ],
-    "soon": "即将推出"
+    "soon": "即将推出",
+    "heroTitle": "更大的扫描量，更多的钱包。安全检查始终免费。",
+    "heroCta": "获取 Pro",
+    "compareCta": "比较套餐",
+    "trust": [
+      "用加密货币支付，无需银行卡",
+      "不会自动续费",
+      "从您自己的钱包支付",
+      "在区块链上核对"
+    ],
+    "pricingTitle": "简单的价格",
+    "pricingText": "免费开始。需要更大的列表、更多钱包和更多导出格式时再升级。",
+    "billing": "付费周期",
+    "monthly": "按月",
+    "yearly": "按年",
+    "save": "节省 {percent}%",
+    "freePeriod": "永久",
+    "freeFeatures": [
+      "所有代币、合约、签名和网站检查",
+      "授权列表和单个撤销",
+      "在我们的服务器上扫描 100 个钱包，每天 10 次",
+      "跟踪 10 个钱包，并为 3 个设置提醒",
+      "CSV 导出"
+    ],
+    "freeCta": "浏览免费工具",
+    "proBadge": "适合重度用户",
+    "perYear": "/ 年",
+    "yearlyEquivalent": "每月 {price}，按年支付",
+    "monthlyNote": "每次支付一个月",
+    "proFeatures": [
+      "每个列表最多扫描 10,000 个钱包",
+      "每天 50 次服务器扫描",
+      "跟踪 50 个钱包，并为 50 个设置提醒",
+      "Excel 和 JSON 导出",
+      "完整的活动历史"
+    ],
+    "proSoonFeature": "免手续费的批量撤销",
+    "proCta": "获取 Pro",
+    "creditsCta": "购买扫描额度",
+    "alwaysFreeTitle": "对所有人始终免费",
+    "alwaysFreeText": "安全检查从不需要付费，付费也绝不会改变检查结果。",
+    "alwaysFreeItems": [
+      "代币和合约检查",
+      "授权列表和单个撤销",
+      "签名和网站检查",
+      "地址和交易页面",
+      "计算器和开发者工具",
+      "ENS 名称和您自己的标签"
+    ],
+    "compareText": "各套餐的上限。用钱包登录是免费的，绝不是一笔交易。",
+    "tierNotes": {
+      "visitor": "无需登录",
+      "free": "免费登录",
+      "pro": "{price} / 月"
+    },
+    "groups": {
+      "scanning": "扫描",
+      "tracking": "跟踪和提醒",
+      "exports": "导出和历史"
+    },
+    "finalTitle": "准备好进行更大的扫描了吗？",
+    "finalText": "选择套餐，从您的钱包付款，付款一经确认，上限立即提高。",
+    "finalCta": "获取 Pro"
   }
 }

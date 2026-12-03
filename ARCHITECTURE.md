@@ -1123,7 +1123,9 @@ DEX decoders, per chain family:                      (one per DEX design)
   `{txHash}`.
 - **Browser:** `wallets/evm/payment.ts` `buildPayment` (pure: refuses another receiver, another token or a malformed
   amount); `wallets/evm/pay-runner.ts` (connected account must be the payer; switch network; `sendTransaction`);
-  `components/pro/checkout.tsx`; page `app/[locale]/pro`.
+  `components/pro/checkout.tsx`; page `app/[locale]/pro`. Since the redesign (2026-12-03) the price cards
+  (`components/pro/plan-cards.tsx`, Monthly / Yearly switch) pre-select a product in the checkout with the window event
+  `crypy:pro-product`; coin logos in `public/coins/`.
 
 ## 13. Performance budget
 

@@ -1,10 +1,14 @@
 "use client";
 
-import { QUOTE_MINUTES } from "@/config/payments";
-import { refreshPlan } from "@/lib/plans/use-plan";
-import { CircleCheck, KeyRound, Loader2, TriangleAlert } from "lucide-react";
+import { Check, CircleCheck, KeyRound, Loader2, ShieldCheck, TriangleAlert } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ChainIcon } from "@/components/chain-icon";
+import { CopyButton } from "@/components/entity/copy-button";
+import { PRO_PRODUCT_EVENT, type ChoosableProduct } from "@/components/pro/plan-cards";
+import { buttonVariants } from "@/components/ui/button-variants";
+import { QUOTE_MINUTES } from "@/config/payments";
 import { formatAmount } from "@/lib/format/amount";
+import { refreshPlan } from "@/lib/plans/use-plan";
 import { cn } from "@/lib/utils";
 import { useWallet } from "@/wallets/wallet-root";
 
@@ -23,11 +27,22 @@ export interface CheckoutStrings {
   credits: string;
   tiers: Record<"visitor" | "free" | "pro", string>;
   product: string;
-  /** {price} */
-  products: Record<"pro-month" | "pro-year" | "scan-credits", string>;
   productNames: Record<"pro-month" | "pro-year" | "scan-credits", string>;
+  /** Under each product's name; filled in by the page ({perMonth}, {percent}, {wallets} already replaced). */
+  productNotes: Record<"pro-month" | "pro-year" | "scan-credits", string>;
   network: string;
   coin: string;
+  summaryTitle: string;
+  summaryItem: string;
+  total: string;
+  summaryNote: string;
+  trust: string[];
+  copy: string;
+  copied: string;
+  sendExactly: string;
+  stepSent: string;
+  stepConfirming: string;
+  stepCredited: string;
   getQuote: string;
   quoting: string;
   /** {amount}, {network} */
@@ -121,11 +136,6 @@ async function call<T>(url: string, init?: RequestInit): Promise<ApiAnswer<T>> {
 const fill = (t: string, v: Record<string, string | number>) =>
   t.replace(/\{(\w+)\}/g, (m, k: string) => (k in v ? String(v[k]) : m));
 
-const primary =
-  "inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-60";
-const select =
-  "h-11 w-full rounded-xl border border-input bg-card px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/25";
-
 /**
  * Buying Pro or scan credits (X-26): sign in with the wallet, choose a network and coin, get the exact amount, pay
  * from the same wallet, then wait while CRYPY checks the payment on-chain. Nothing is sent until "Pay" is pressed and
@@ -158,6 +168,20 @@ export function ProCheckout({
   const connected = state.status === "connected" && !!state.address;
   const usd = (cents: number) =>
     new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(cents / 100);
+
+  // The price cards above pre-select a product (plan-cards.tsx).
+  useEffect(() => {
+    const choose = (event: Event) => {
+      const detail = (event as CustomEvent<ChoosableProduct>).detail;
+      if (detail in prices) {
+        setProduct(detail);
+        setQuote((q) => (q?.status === "submitted" ? q : null));
+      }
+    };
+    window.addEventListener(PRO_PRODUCT_EVENT, choose);
+    return () => window.removeEventListener(PRO_PRODUCT_EVENT, choose);
+  }, [prices]);
+
   const noteText = (note: string | null) => (note && note in s.notes ? s.notes[note as keyof typeof s.notes] : "");
 
   const loadPlan = useCallback(async () => {
@@ -280,6 +304,22 @@ export function ProCheckout({
     }
   };
 
+  const optionOf = (p: Payment) => options.find((o) => o.chain === p.chain && o.coin === p.coin);
+  const amountText = (p: Payment) => `${formatAmount(p.amountRaw, p.decimals, locale, 8)} ${optionOf(p)?.symbol ?? ""}`;
+  const txLink = (p: Payment) => (p.txHash && optionOf(p)?.explorer ? `${optionOf(p)!.explorer}/tx/${p.txHash}` : null);
+  const coinIcon = (o: Option) =>
+    o.coin === "native" ? (
+      <ChainIcon chain={o.chain === "bsc" || o.chain === "polygon" ? o.chain : "ethereum"} size={20} />
+    ) : (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={`/coins/${o.coin}.svg`} width={20} height={20} alt="" aria-hidden="true" className="shrink-0" />
+    );
+  const choice = (selected: boolean) =>
+    cn(
+      "flex cursor-pointer items-center gap-3 rounded-xl border bg-background p-3 text-sm transition-colors hover:border-primary/60",
+      selected && "border-primary bg-primary/5",
+    );
+
   if (!plan) {
     return (
       <p className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -289,129 +329,222 @@ export function ProCheckout({
     );
   }
 
-  const optionOf = (p: Payment) => options.find((o) => o.chain === p.chain && o.coin === p.coin);
-  const amountText = (p: Payment) => `${formatAmount(p.amountRaw, p.decimals, locale, 8)} ${optionOf(p)?.symbol ?? ""}`;
-  const txLink = (p: Payment) => (p.txHash && optionOf(p)?.explorer ? `${optionOf(p)!.explorer}/tx/${p.txHash}` : null);
-
-  if (!plan.signedIn) {
-    return (
-      <div className="flex flex-col gap-3 rounded-2xl border bg-card p-5" data-testid="pro-signin">
-        <h3 className="font-semibold">{s.signInTitle}</h3>
-        <p className="text-sm text-muted-foreground">{s.signInText}</p>
-        <button
-          type="button"
-          className={cn(primary, "w-fit")}
-          disabled={busy === "sign"}
-          onClick={() => {
-            if (connected && actions) void signIn();
-            else {
-              pendingSignIn.current = true;
-              openWallet();
-            }
-          }}
-        >
-          <KeyRound className="size-4" aria-hidden="true" />
-          {busy === "sign" ? s.signingIn : connected ? s.signIn : s.connectAndSignIn}
-        </button>
-        {error && (
-          <p role="alert" className="text-sm text-critical">
-            {error}
-          </p>
-        )}
-      </div>
-    );
-  }
-
   const until = plan.planUntil
     ? new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date(plan.planUntil))
     : null;
+  const stepTitle = (n: number, text: string) => (
+    <span className="flex items-center gap-2 text-sm font-semibold">
+      <span className="flex size-6 items-center justify-center rounded-full bg-primary/15 text-xs text-primary">
+        {n}
+      </span>
+      {text}
+    </span>
+  );
+
+  const signInBox = (
+    <div className="flex flex-col gap-3" data-testid="pro-signin">
+      <p className="text-sm font-semibold">{s.signInTitle}</p>
+      <p className="text-sm text-muted-foreground">{s.signInText}</p>
+      <button
+        type="button"
+        className={cn(buttonVariants({ size: "xl" }), "w-full")}
+        disabled={busy === "sign"}
+        onClick={() => {
+          if (connected && actions) void signIn();
+          else {
+            pendingSignIn.current = true;
+            openWallet();
+          }
+        }}
+      >
+        {busy === "sign" ? <Loader2 className="animate-spin" aria-hidden="true" /> : <KeyRound aria-hidden="true" />}
+        {busy === "sign" ? s.signingIn : connected ? s.signIn : s.connectAndSignIn}
+      </button>
+    </div>
+  );
+
+  const quoteMinutes =
+    quote && now
+      ? Math.max(0, Math.min(QUOTE_MINUTES, Math.ceil((new Date(quote.expiresAt).getTime() - now) / 60_000)))
+      : QUOTE_MINUTES;
+  const progress = !quote ? 0 : quote.status === "paid" ? 3 : quote.status === "submitted" ? 2 : 1;
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap gap-x-6 gap-y-1 rounded-2xl border bg-card p-4 text-sm" data-testid="pro-plan">
-        <span className="font-semibold">{fill(s.current, { tier: s.tiers[plan.tier] })}</span>
-        {plan.tier === "pro" && until && <span>{fill(s.proUntil, { date: until })}</span>}
-        <span>{fill(s.credits, { count: new Intl.NumberFormat(locale).format(plan.scanCredits) })}</span>
-      </div>
+    <div className="flex flex-col gap-6">
+      {plan.signedIn && (
+        <div
+          className="flex flex-wrap items-center gap-x-6 gap-y-1 rounded-2xl border bg-card px-5 py-3 text-sm"
+          data-testid="pro-plan"
+        >
+          <span className="font-semibold">{fill(s.current, { tier: s.tiers[plan.tier] })}</span>
+          {plan.tier === "pro" && until && <span>{fill(s.proUntil, { date: until })}</span>}
+          <span className="text-muted-foreground">
+            {fill(s.credits, { count: new Intl.NumberFormat(locale).format(plan.scanCredits) })}
+          </span>
+        </div>
+      )}
 
       {!quote || quote.status === "expired" ? (
-        <div className="grid gap-4 rounded-2xl border bg-card p-5 md:grid-cols-3">
-          <fieldset className="flex flex-col gap-2">
-            <legend className="mb-1 text-sm font-medium">{s.product}</legend>
-            {(Object.keys(prices) as (keyof typeof prices)[]).map((p) => (
-              <label key={p} className="flex items-center gap-2 text-sm">
-                <input
-                  type="radio"
-                  name="product"
-                  checked={product === p}
-                  onChange={() => setProduct(p)}
-                  className="size-4 accent-primary"
-                />
-                {fill(s.products[p], { price: usd(prices[p]) })}
-              </label>
-            ))}
-          </fieldset>
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="pay-network" className="text-sm font-medium">
-              {s.network}
-            </label>
-            <select id="pay-network" value={chain} onChange={(e) => setChain(e.target.value)} className={select}>
-              {chains.map(([key, name]) => (
-                <option key={key} value={key}>
-                  {name}
-                </option>
+        <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
+          <div className="flex flex-col gap-6 rounded-2xl border bg-card p-5 sm:p-6">
+            <fieldset className="flex flex-col gap-3">
+              <legend className="mb-3">{stepTitle(1, s.product)}</legend>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {(Object.keys(prices) as (keyof typeof prices)[]).map((p) => (
+                  <label key={p} className={cn(choice(product === p), "flex-col items-start gap-1")}>
+                    <span className="flex w-full items-center justify-between gap-2">
+                      <span className="font-semibold">{s.productNames[p]}</span>
+                      <input
+                        type="radio"
+                        name="product"
+                        checked={product === p}
+                        onChange={() => setProduct(p)}
+                        className="size-4 accent-primary"
+                      />
+                    </span>
+                    <span className="text-xl font-bold">{usd(prices[p])}</span>
+                    <span className="text-xs text-muted-foreground">{s.productNotes[p]}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset className="flex flex-col gap-3">
+              <legend className="mb-3">{stepTitle(2, s.network)}</legend>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+                {chains.map(([key, name]) => (
+                  <label key={key} className={choice(chain === key)}>
+                    <input
+                      type="radio"
+                      name="network"
+                      checked={chain === key}
+                      onChange={() => setChain(key)}
+                      className="sr-only"
+                    />
+                    <ChainIcon chain={key} size={20} />
+                    <span className="font-medium">{name}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset className="flex flex-col gap-3">
+              <legend className="mb-3">{stepTitle(3, s.coin)}</legend>
+              <div className="flex flex-wrap gap-3">
+                {coins.map((o) => (
+                  <label key={o.coin} className={cn(choice(option?.coin === o.coin), "min-w-28")}>
+                    <input
+                      type="radio"
+                      name="coin"
+                      checked={option?.coin === o.coin}
+                      onChange={() => setCoin(o.coin)}
+                      className="sr-only"
+                    />
+                    {coinIcon(o)}
+                    <span className="font-medium">{o.symbol}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+
+          <aside
+            className="flex flex-col gap-4 self-start rounded-2xl border bg-card p-5 lg:sticky lg:top-20"
+            data-testid="pro-summary"
+          >
+            <h3 className="font-semibold">{s.summaryTitle}</h3>
+            <dl className="flex flex-col gap-2 text-sm">
+              <div className="flex justify-between gap-3">
+                <dt className="text-muted-foreground">{s.summaryItem}</dt>
+                <dd className="font-medium">{s.productNames[product]}</dd>
+              </div>
+              <div className="flex justify-between gap-3">
+                <dt className="text-muted-foreground">{s.network}</dt>
+                <dd className="flex items-center gap-1.5 font-medium">
+                  <ChainIcon chain={chain} size={16} />
+                  {chains.find(([k]) => k === chain)?.[1]}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-3">
+                <dt className="text-muted-foreground">{s.coin}</dt>
+                <dd className="font-medium">{option?.symbol}</dd>
+              </div>
+              <div className="mt-2 flex items-baseline justify-between gap-3 border-t pt-3">
+                <dt className="font-semibold">{s.total}</dt>
+                <dd className="text-2xl font-bold">{usd(prices[product])}</dd>
+              </div>
+            </dl>
+            {plan.signedIn ? (
+              <>
+                <p className="text-xs text-muted-foreground">{s.summaryNote}</p>
+                <button
+                  type="button"
+                  className={cn(buttonVariants({ size: "xl" }), "w-full")}
+                  disabled={busy === "quote"}
+                  onClick={() => void getQuote()}
+                >
+                  {busy === "quote" && <Loader2 className="animate-spin" aria-hidden="true" />}
+                  {busy === "quote" ? s.quoting : s.getQuote}
+                </button>
+              </>
+            ) : (
+              signInBox
+            )}
+            {error && (
+              <p role="alert" className="text-sm text-critical">
+                {error}
+              </p>
+            )}
+            <ul className="flex flex-col gap-1.5 border-t pt-3 text-xs text-muted-foreground">
+              {s.trust.map((line) => (
+                <li key={line} className="flex items-start gap-2">
+                  <ShieldCheck className="mt-px size-3.5 shrink-0 text-low" aria-hidden="true" />
+                  {line}
+                </li>
               ))}
-            </select>
-          </div>
-          <fieldset className="flex flex-col gap-2">
-            <legend className="mb-1 text-sm font-medium">{s.coin}</legend>
-            {coins.map((o) => (
-              <label key={o.coin} className="flex items-center gap-2 text-sm">
-                <input
-                  type="radio"
-                  name="coin"
-                  checked={option?.coin === o.coin}
-                  onChange={() => setCoin(o.coin)}
-                  className="size-4 accent-primary"
-                />
-                {o.symbol}
-              </label>
-            ))}
-          </fieldset>
-          <div className="md:col-span-3">
-            <button type="button" className={primary} disabled={busy === "quote"} onClick={() => void getQuote()}>
-              {busy === "quote" ? s.quoting : s.getQuote}
-            </button>
-          </div>
+            </ul>
+          </aside>
         </div>
       ) : (
-        <div className="flex flex-col gap-3 rounded-2xl border bg-card p-5" data-testid="pro-quote">
-          <p className="text-lg font-semibold" dir="auto">
-            {fill(s.quoteLine, {
-              amount: amountText(quote),
-              network: optionOf(quote)?.chainName ?? quote.chain,
-            })}
-          </p>
-          <p className="text-sm break-all">{fill(s.quoteTo, { address: treasury })}</p>
+        <div
+          className="mx-auto flex w-full max-w-2xl flex-col gap-5 rounded-2xl border bg-card p-6"
+          data-testid="pro-quote"
+        >
+          <ol className="grid grid-cols-3 gap-2 text-xs" aria-label={s.summaryTitle}>
+            {[s.stepSent, s.stepConfirming, s.stepCredited].map((label, i) => (
+              <li key={label} className="flex flex-col gap-1.5">
+                <span className={cn("h-1.5 rounded-full", progress > i ? "bg-primary" : "bg-muted")} />
+                <span className={progress > i ? "font-semibold" : "text-muted-foreground"}>{label}</span>
+              </li>
+            ))}
+          </ol>
+          <div>
+            <p className="text-sm text-muted-foreground">{s.sendExactly}</p>
+            <p className="mt-1 text-lg font-semibold" dir="auto">
+              {fill(s.quoteLine, {
+                amount: amountText(quote),
+                network: optionOf(quote)?.chainName ?? quote.chain,
+              })}
+            </p>
+          </div>
+          <div className="flex items-center gap-3 rounded-xl border bg-background p-3">
+            <p className="min-w-0 flex-1 font-mono text-sm break-all" dir="ltr">
+              {fill(s.quoteTo, { address: treasury })}
+            </p>
+            <CopyButton value={treasury} label={s.copy} copiedLabel={s.copied} />
+          </div>
           {quote.status === "quoted" && (
             <>
               <p className="text-sm text-muted-foreground">
-                {fill(s.quoteValid, {
-                  minutes: now
-                    ? Math.max(
-                        0,
-                        Math.min(QUOTE_MINUTES, Math.ceil((new Date(quote.expiresAt).getTime() - now) / 60_000)),
-                      )
-                    : QUOTE_MINUTES,
-                })}{" "}
-                {s.quoteNote}
+                {fill(s.quoteValid, { minutes: quoteMinutes })} {s.quoteNote}
               </p>
               <button
                 type="button"
-                className={cn(primary, "w-fit")}
+                className={cn(buttonVariants({ size: "xl" }), "w-full sm:w-fit")}
                 disabled={busy === "pay"}
                 onClick={() => void pay()}
               >
+                {busy === "pay" && <Loader2 className="animate-spin" aria-hidden="true" />}
                 {busy === "pay" ? s.paying : s.pay}
               </button>
             </>
@@ -423,7 +556,11 @@ export function ProCheckout({
             </p>
           )}
           {quote.status === "paid" && (
-            <p className="flex items-start gap-2 text-sm text-low" role="status" data-testid="pro-paid">
+            <p
+              className="flex items-start gap-2 rounded-xl bg-low/10 p-3 text-sm text-low"
+              role="status"
+              data-testid="pro-paid"
+            >
               <CircleCheck className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               {quote.note
                 ? fill(s.paidPartly, { note: noteText(quote.note) })
@@ -438,50 +575,66 @@ export function ProCheckout({
               {fill(s.failed, { note: noteText(quote.note) })}
             </p>
           )}
-          {txLink(quote) && (
-            <a
-              href={txLink(quote)!}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-primary underline"
-            >
-              {s.viewTx}
-            </a>
+          {error && (
+            <p role="alert" className="text-sm text-critical">
+              {error}
+            </p>
           )}
-          {(quote.status === "paid" || quote.status === "failed") && (
-            <button type="button" className="w-fit text-sm text-primary underline" onClick={() => setQuote(null)}>
-              {s.newPurchase}
-            </button>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {txLink(quote) && (
+              <a href={txLink(quote)!} target="_blank" rel="noopener noreferrer" className="text-primary underline">
+                {s.viewTx}
+              </a>
+            )}
+            {(quote.status === "paid" || quote.status === "failed") && (
+              <button type="button" className="text-primary underline" onClick={() => setQuote(null)}>
+                {s.newPurchase}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {plan.signedIn && (
+        <div>
+          <h3 className="font-semibold">{s.history}</h3>
+          {history.length === 0 ? (
+            <p className="mt-1 text-sm text-muted-foreground">{s.noHistory}</p>
+          ) : (
+            <ul className="mt-2 divide-y rounded-2xl border bg-card text-sm">
+              {history.map((p) => (
+                <li key={p.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
+                  <span className="font-medium">{s.productNames[p.product as keyof typeof prices] ?? p.product}</span>
+                  <span dir="ltr">{amountText(p)}</span>
+                  <span
+                    className={cn(
+                      "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium",
+                      p.status === "paid"
+                        ? "bg-low/10 text-low"
+                        : p.status === "failed"
+                          ? "bg-critical/10 text-critical"
+                          : "bg-muted",
+                    )}
+                  >
+                    {p.status === "paid" && <Check className="size-3" aria-hidden="true" />}
+                    {s.statuses[p.status as "paid"] ?? p.status}
+                  </span>
+                  {txLink(p) && (
+                    <a
+                      href={txLink(p)!}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ms-auto text-primary underline"
+                    >
+                      {s.viewTx}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
           )}
         </div>
       )}
-      {error && (
-        <p role="alert" className="text-sm text-critical">
-          {error}
-        </p>
-      )}
-
-      <div>
-        <h3 className="font-semibold">{s.history}</h3>
-        {history.length === 0 ? (
-          <p className="mt-1 text-sm text-muted-foreground">{s.noHistory}</p>
-        ) : (
-          <ul className="mt-2 divide-y rounded-2xl border bg-card text-sm">
-            {history.map((p) => (
-              <li key={p.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 p-3">
-                <span className="font-medium">{s.productNames[p.product as keyof typeof prices] ?? p.product}</span>
-                <span dir="ltr">{amountText(p)}</span>
-                <span className="text-muted-foreground">{s.statuses[p.status as "paid"] ?? p.status}</span>
-                {txLink(p) && (
-                  <a href={txLink(p)!} target="_blank" rel="noopener noreferrer" className="text-primary underline">
-                    {s.viewTx}
-                  </a>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
     </div>
   );
 }

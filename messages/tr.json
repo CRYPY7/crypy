@@ -5433,20 +5433,17 @@
     "seoTitle": "CRYPY Pro: Büyük Taramalar, Kriptoyla Ödeme | CRYPY",
     "seoDescription": "Tüm güvenlik kontrolleri ücretsiz kalır. Pro 10.000 cüzdanlık taramalar, 50 uyarı ve Excel dışa aktarımı ekler. USDT, USDC veya yerel coinlerle ödeyin.",
     "title": "CRYPY Pro",
-    "intro": "Tüm güvenlik kontrolleri herkes için ücretsiz kalır. Pro, çok sayıda cüzdanı tarayan, takip eden ve izleyenler içindir: daha yüksek limitler ve daha fazla dışa aktarma biçimi; ücretsiz toplu iptal yakında geliyor.",
-    "pricesTitle": "Fiyatlar",
+    "intro": "Çok sayıda cüzdanı tarayan, takip eden ve izleyenler için: daha yüksek limitler ve daha fazla dışa aktarma biçimi, kendi cüzdanınızdan kriptoyla ödenir.",
     "freeName": "Ücretsiz",
-    "freeText": "Tüm güvenlik kontrolleri, token ve sözleşme taramaları, onaylar, tek tek iptal, işlemler, hesap makineleri ve geliştirici araçları. Daha yüksek limitler ve uyarılar için cüzdanınızla giriş yapın.",
+    "freeText": "Tüm güvenlik kontrolleri; cüzdanınızla giriş yapınca daha yüksek limitler.",
     "proName": "Pro",
     "perMonth": "/ ay",
-    "orYear": "veya yıllık {price}",
-    "proText": "10.000 cüzdana kadar tarayın, 50 cüzdan takip edin, 50 öğe izleyin ve Excel ile JSON'a aktarın. Ücretsiz toplu iptal yakında geliyor.",
+    "proText": "Çok sayıda cüzdanla çalışan araştırmacılar, yatırımcılar ve ekipler için.",
     "payAsYouGo": "Kullandıkça öde",
     "creditsLine": "Planınızın üzerindeki {wallets} cüzdan taraması için {price}",
     "revokeLine": "Toplu iptal başına {price} (Pro ile ücretsiz)",
     "payAsYouGoText": "Plan gerekmez. Tarama kredilerinin süresi dolmaz.",
     "compareTitle": "Her planın içeriği",
-    "alwaysFree": "Herkes için her zaman ücretsiz: token ve sözleşme kontrolleri, onay listesi, tek tek iptal, imza ve site kontrolleri, adres ve işlem sayfaları, hesap makineleri, geliştirici araçları, ENS ve etiketler.",
     "feature": "Özellik",
     "tiers": {
       "visitor": "Ziyaretçi",
@@ -5486,11 +5483,6 @@
         "pro": "Pro"
       },
       "product": "Ne satın alınacak",
-      "products": {
-        "pro-month": "1 aylık Pro, {price}",
-        "pro-year": "1 yıllık Pro, {price}",
-        "scan-credits": "5.000 tarama kredisi, {price}"
-      },
       "productNames": {
         "pro-month": "Pro, 1 ay",
         "pro-year": "Pro, 1 yıl",
@@ -5539,7 +5531,27 @@
         "rateLimited": "Çok fazla istek. Lütfen biraz bekleyin."
       },
       "paidPro": "Teşekkürler! Hesabınıza {days} gün Pro eklendi.",
-      "paidCredits": "Teşekkürler! Hesabınıza {credits} tarama kredisi eklendi."
+      "paidCredits": "Teşekkürler! Hesabınıza {credits} tarama kredisi eklendi.",
+      "productNotes": {
+        "pro-month": "Her seferinde bir ay ödeyin",
+        "pro-year": "Aylık {perMonth} · %{percent} tasarruf",
+        "scan-credits": "Planınızın üzerinde {wallets} cüzdan taraması, süresi dolmaz"
+      },
+      "summaryTitle": "Sipariş özeti",
+      "summaryItem": "Ürün",
+      "total": "Toplam",
+      "summaryNote": "Sonra coin cinsinden tam tutarı göreceksiniz; 15 dakika geçerlidir.",
+      "trust": [
+        "Doğrudan cüzdanınızdan CRYPY'nin cüzdanına ödenir",
+        "Otomatik yenileme yok",
+        "Cüzdanınızda onaylayana kadar hiçbir şey gönderilmez"
+      ],
+      "copy": "Adresi kopyala",
+      "copied": "Kopyalandı",
+      "sendExactly": "Tam olarak gönderin",
+      "stepSent": "Tutar hazır",
+      "stepConfirming": "Gönderildi, onaylanıyor",
+      "stepCredited": "Hesabınıza eklendi"
     },
     "faqTitle": "Pro hakkında sorular",
     "faq": [
@@ -5568,6 +5580,68 @@
         "a": "Hayır. Her kredi, sunucu taramasında planınızın limitinin üzerindeki bir cüzdanı karşılar."
       }
     ],
-    "soon": "Yakında"
+    "soon": "Yakında",
+    "heroTitle": "Daha büyük taramalar, daha çok cüzdan. Güvenlik ücretsiz kalır.",
+    "heroCta": "Pro'ya geç",
+    "compareCta": "Planları karşılaştır",
+    "trust": [
+      "Kriptoyla ödeme, kart gerekmez",
+      "Otomatik yenileme yok",
+      "Kendi cüzdanınızdan ödenir",
+      "Blokzincirde kontrol edilir"
+    ],
+    "pricingTitle": "Basit fiyatlar",
+    "pricingText": "Ücretsiz başlayın. Daha büyük listeler, daha çok cüzdan ve daha fazla dışa aktarma gerektiğinde yükseltin.",
+    "billing": "Ödeme dönemi",
+    "monthly": "Aylık",
+    "yearly": "Yıllık",
+    "save": "%{percent} tasarruf",
+    "freePeriod": "her zaman",
+    "freeFeatures": [
+      "Tüm token, sözleşme, imza ve site kontrolleri",
+      "Onay listesi ve tek tek iptal",
+      "Sunucularımızda 100 cüzdan tarama, günde 10 kez",
+      "10 cüzdan takibi ve uyarılarla 3 öğe izleme",
+      "CSV dışa aktarımı"
+    ],
+    "freeCta": "Ücretsiz araçları keşfedin",
+    "proBadge": "Yoğun kullanım için",
+    "perYear": "/ yıl",
+    "yearlyEquivalent": "Aylık {price}, yıllık ödenir",
+    "monthlyNote": "Her seferinde bir ay ödeyin",
+    "proFeatures": [
+      "Liste başına 10.000 cüzdana kadar tarama",
+      "Günde 50 sunucu taraması",
+      "50 cüzdan takibi ve uyarılarla 50 öğe izleme",
+      "Excel ve JSON dışa aktarımı",
+      "Tam etkinlik geçmişi"
+    ],
+    "proSoonFeature": "Ücretsiz toplu iptal",
+    "proCta": "Pro'ya geç",
+    "creditsCta": "Tarama kredisi satın al",
+    "alwaysFreeTitle": "Herkes için her zaman ücretsiz",
+    "alwaysFreeText": "Güvenlik asla ücretli değildir ve ödeme yapmak bir kontrolün sonucunu asla değiştirmez.",
+    "alwaysFreeItems": [
+      "Token ve sözleşme kontrolleri",
+      "Onay listesi ve tek tek iptal",
+      "İmza ve site kontrolleri",
+      "Adres ve işlem sayfaları",
+      "Hesap makineleri ve geliştirici araçları",
+      "ENS adları ve kendi etiketleriniz"
+    ],
+    "compareText": "Her planın limitleri. Cüzdanınızla giriş yapmak ücretsizdir ve asla bir işlem değildir.",
+    "tierNotes": {
+      "visitor": "Giriş yok",
+      "free": "Ücretsiz giriş",
+      "pro": "{price} / ay"
+    },
+    "groups": {
+      "scanning": "Tarama",
+      "tracking": "Takip ve uyarılar",
+      "exports": "Dışa aktarma ve geçmiş"
+    },
+    "finalTitle": "Daha büyük taramalara hazır mısınız?",
+    "finalText": "Bir plan seçin, cüzdanınızdan ödeyin; ödeme onaylanır onaylanmaz limitleriniz artar.",
+    "finalCta": "Pro'ya geç"
   }
 }

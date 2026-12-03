@@ -5433,20 +5433,17 @@
     "seoTitle": "CRYPY Pro: quét lớn hơn, thanh toán bằng crypto | CRYPY",
     "seoDescription": "Mọi kiểm tra an toàn vẫn miễn phí. Pro thêm quét 10.000 ví, danh mục 50 ví, 50 cảnh báo và xuất Excel. Thanh toán bằng USDT, USDC hoặc coin gốc.",
     "title": "CRYPY Pro",
-    "intro": "Mọi kiểm tra an toàn vẫn miễn phí cho tất cả mọi người. Pro dành cho người quét, theo dõi và giám sát nhiều ví: giới hạn cao hơn và nhiều định dạng xuất hơn, thu hồi hàng loạt không mất phí sắp ra mắt.",
-    "pricesTitle": "Giá",
+    "intro": "Dành cho người quét, theo dõi và giám sát nhiều ví: giới hạn cao hơn và nhiều định dạng xuất hơn, thanh toán bằng crypto từ ví của chính bạn.",
     "freeName": "Miễn phí",
-    "freeText": "Mọi kiểm tra an toàn, quét token và hợp đồng, phê duyệt, thu hồi từng cái, giao dịch, máy tính và công cụ cho nhà phát triển. Đăng nhập bằng ví để có giới hạn cao hơn và cảnh báo.",
+    "freeText": "Mọi kiểm tra an toàn, cùng giới hạn cao hơn khi bạn đăng nhập bằng ví.",
     "proName": "Pro",
     "perMonth": "/ tháng",
-    "orYear": "hoặc {price} mỗi năm",
-    "proText": "Quét tối đa 10.000 ví, theo dõi 50 ví, giám sát 50 mục và xuất ra Excel và JSON. Thu hồi hàng loạt không mất phí sắp ra mắt.",
+    "proText": "Dành cho nhà nghiên cứu, nhà giao dịch và các nhóm làm việc với nhiều ví.",
     "payAsYouGo": "Trả theo lượt dùng",
     "creditsLine": "{price} cho {wallets} lượt quét ví vượt gói của bạn",
     "revokeLine": "{price} mỗi lần thu hồi hàng loạt (miễn phí với Pro)",
     "payAsYouGoText": "Không cần gói. Tín dụng quét không bao giờ hết hạn.",
     "compareTitle": "Mỗi gói gồm những gì",
-    "alwaysFree": "Luôn miễn phí cho mọi người: kiểm tra token và hợp đồng, danh sách phê duyệt, thu hồi từng cái, kiểm tra chữ ký và trang web, trang địa chỉ và giao dịch, máy tính, công cụ cho nhà phát triển, ENS và nhãn.",
     "feature": "Tính năng",
     "tiers": {
       "visitor": "Khách",
@@ -5485,12 +5482,7 @@
         "free": "Tài khoản miễn phí",
         "pro": "Pro"
       },
-      "product": "Mua gì",
-      "products": {
-        "pro-month": "Pro 1 tháng, {price}",
-        "pro-year": "Pro 1 năm, {price}",
-        "scan-credits": "5.000 tín dụng quét, {price}"
-      },
+      "product": "Chọn mua gì",
       "productNames": {
         "pro-month": "Pro, 1 tháng",
         "pro-year": "Pro, 1 năm",
@@ -5539,7 +5531,27 @@
         "rateLimited": "Quá nhiều yêu cầu. Vui lòng chờ một chút."
       },
       "paidPro": "Cảm ơn bạn! Đã cộng {days} ngày Pro vào tài khoản của bạn.",
-      "paidCredits": "Cảm ơn bạn! Đã cộng {credits} tín dụng quét vào tài khoản của bạn."
+      "paidCredits": "Cảm ơn bạn! Đã cộng {credits} tín dụng quét vào tài khoản của bạn.",
+      "productNotes": {
+        "pro-month": "Trả từng tháng một",
+        "pro-year": "{perMonth} mỗi tháng · tiết kiệm {percent}%",
+        "scan-credits": "{wallets} lượt quét ví vượt gói của bạn, không bao giờ hết hạn"
+      },
+      "summaryTitle": "Tóm tắt đơn hàng",
+      "summaryItem": "Sản phẩm",
+      "total": "Tổng",
+      "summaryNote": "Tiếp theo bạn sẽ thấy số tiền chính xác bằng coin, có hiệu lực trong 15 phút.",
+      "trust": [
+        "Thanh toán thẳng từ ví của bạn đến ví của CRYPY",
+        "Không tự động gia hạn",
+        "Không có gì được gửi cho đến khi bạn phê duyệt trong ví"
+      ],
+      "copy": "Sao chép địa chỉ",
+      "copied": "Đã sao chép",
+      "sendExactly": "Gửi chính xác",
+      "stepSent": "Đã có số tiền",
+      "stepConfirming": "Đã gửi, đang xác nhận",
+      "stepCredited": "Đã cộng vào tài khoản"
     },
     "faqTitle": "Câu hỏi về Pro",
     "faq": [
@@ -5568,6 +5580,68 @@
         "a": "Không. Mỗi tín dụng bù cho một ví vượt giới hạn gói của bạn trong một lần quét trên máy chủ."
       }
     ],
-    "soon": "Sắp ra mắt"
+    "soon": "Sắp ra mắt",
+    "heroTitle": "Quét lớn hơn, nhiều ví hơn. An toàn vẫn miễn phí.",
+    "heroCta": "Nâng cấp Pro",
+    "compareCta": "So sánh các gói",
+    "trust": [
+      "Thanh toán bằng crypto, không cần thẻ",
+      "Không tự động gia hạn",
+      "Thanh toán từ ví của chính bạn",
+      "Được kiểm tra trên blockchain"
+    ],
+    "pricingTitle": "Giá đơn giản",
+    "pricingText": "Bắt đầu miễn phí. Nâng cấp khi bạn cần danh sách lớn hơn, nhiều ví hơn và nhiều định dạng xuất hơn.",
+    "billing": "Chu kỳ thanh toán",
+    "monthly": "Theo tháng",
+    "yearly": "Theo năm",
+    "save": "Tiết kiệm {percent}%",
+    "freePeriod": "mãi mãi",
+    "freeFeatures": [
+      "Mọi kiểm tra token, hợp đồng, chữ ký và trang web",
+      "Danh sách phê duyệt và thu hồi từng cái",
+      "Quét 100 ví trên máy chủ của chúng tôi, 10 lần mỗi ngày",
+      "Theo dõi 10 ví và giám sát 3 mục kèm cảnh báo",
+      "Xuất CSV"
+    ],
+    "freeCta": "Khám phá công cụ miễn phí",
+    "proBadge": "Cho người dùng nhiều",
+    "perYear": "/ năm",
+    "yearlyEquivalent": "{price} mỗi tháng, trả theo năm",
+    "monthlyNote": "Trả từng tháng một",
+    "proFeatures": [
+      "Quét tối đa 10.000 ví mỗi danh sách",
+      "50 lượt quét trên máy chủ mỗi ngày",
+      "Theo dõi 50 ví và giám sát 50 mục kèm cảnh báo",
+      "Xuất Excel và JSON",
+      "Toàn bộ lịch sử hoạt động"
+    ],
+    "proSoonFeature": "Thu hồi hàng loạt không mất phí",
+    "proCta": "Nâng cấp Pro",
+    "creditsCta": "Mua tín dụng quét",
+    "alwaysFreeTitle": "Luôn miễn phí cho mọi người",
+    "alwaysFreeText": "An toàn không bao giờ phải trả tiền, và trả tiền không bao giờ thay đổi kết quả kiểm tra.",
+    "alwaysFreeItems": [
+      "Kiểm tra token và hợp đồng",
+      "Danh sách phê duyệt và thu hồi từng cái",
+      "Kiểm tra chữ ký và trang web",
+      "Trang địa chỉ và giao dịch",
+      "Máy tính và công cụ cho nhà phát triển",
+      "Tên ENS và nhãn của riêng bạn"
+    ],
+    "compareText": "Giới hạn của từng gói. Đăng nhập bằng ví là miễn phí và không bao giờ là một giao dịch.",
+    "tierNotes": {
+      "visitor": "Không đăng nhập",
+      "free": "Đăng nhập miễn phí",
+      "pro": "{price} / tháng"
+    },
+    "groups": {
+      "scanning": "Quét",
+      "tracking": "Theo dõi và cảnh báo",
+      "exports": "Xuất và lịch sử"
+    },
+    "finalTitle": "Sẵn sàng quét lớn hơn?",
+    "finalText": "Chọn một gói, thanh toán từ ví của bạn, và giới hạn tăng ngay khi khoản thanh toán được xác nhận.",
+    "finalCta": "Nâng cấp Pro"
   }
 }

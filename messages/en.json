@@ -5657,20 +5657,17 @@
     "seoTitle": "CRYPY Pro: Bigger Scans, More Wallets, Pay in Crypto | CRYPY",
     "seoDescription": "Every CRYPY safety check stays free. Pro adds 10,000-wallet scans, a 50-wallet portfolio, 50 alerts and Excel exports. Pay in USDT, USDC or native coins.",
     "title": "CRYPY Pro",
-    "intro": "Every safety check stays free, for everyone. Pro is for people who scan, track and watch a lot of wallets: bigger limits and richer exports, with free batch revokes coming soon.",
-    "pricesTitle": "Prices",
+    "intro": "For people who scan, track and watch many wallets: bigger limits and richer exports, paid in crypto from your own wallet.",
     "freeName": "Free",
-    "freeText": "All safety checks, token and contract scans, approvals, single revokes, transactions, calculators and developer tools. Sign in with your wallet for higher limits and alerts.",
+    "freeText": "Every safety check, plus higher limits when you sign in with your wallet.",
     "proName": "Pro",
     "perMonth": "/ month",
-    "orYear": "or {price} a year",
-    "proText": "Scan up to 10,000 wallets, track 50 wallets, watch 50 items and export to Excel and JSON. Batch revokes at no fee are coming soon.",
+    "proText": "For researchers, traders and teams who work with many wallets.",
     "payAsYouGo": "Pay as you go",
     "creditsLine": "{price} for {wallets} wallet scans above your plan",
     "revokeLine": "{price} per batch revoke (free with Pro)",
     "payAsYouGoText": "No plan needed. Scan credits never expire.",
     "compareTitle": "What each plan includes",
-    "alwaysFree": "Always free for everyone: token and contract checks, the approvals list, single revokes, signature and site checks, address and transaction pages, calculators, developer tools, ENS and labels.",
     "feature": "Feature",
     "tiers": {
       "visitor": "Visitor",
@@ -5709,12 +5706,7 @@
         "free": "Free account",
         "pro": "Pro"
       },
-      "product": "What to buy",
-      "products": {
-        "pro-month": "Pro for 1 month, {price}",
-        "pro-year": "Pro for 1 year, {price}",
-        "scan-credits": "5,000 scan credits, {price}"
-      },
+      "product": "Choose what to buy",
       "productNames": {
         "pro-month": "Pro, 1 month",
         "pro-year": "Pro, 1 year",
@@ -5763,7 +5755,27 @@
         "rateLimited": "Too many requests. Please wait a moment."
       },
       "paidPro": "Thank you! {days} days of Pro added to your account.",
-      "paidCredits": "Thank you! {credits} scan credits added to your account."
+      "paidCredits": "Thank you! {credits} scan credits added to your account.",
+      "productNotes": {
+        "pro-month": "Pay one month at a time",
+        "pro-year": "{perMonth} a month · save {percent}%",
+        "scan-credits": "{wallets} wallet scans above your plan, never expire"
+      },
+      "summaryTitle": "Order summary",
+      "total": "Total",
+      "summaryNote": "Next you'll see the exact coin amount, valid for 15 minutes.",
+      "trust": [
+        "Paid straight from your wallet to CRYPY's",
+        "No automatic renewal",
+        "Nothing is sent until you approve it in your wallet"
+      ],
+      "copy": "Copy address",
+      "copied": "Copied",
+      "sendExactly": "Send exactly",
+      "stepSent": "Amount ready",
+      "stepConfirming": "Sent, confirming",
+      "stepCredited": "Added to your account",
+      "summaryItem": "Product"
     },
     "faqTitle": "Questions about Pro",
     "faq": [
@@ -5792,6 +5804,68 @@
         "a": "No. Each credit covers one wallet above your plan's limit in a server scan."
       }
     ],
-    "soon": "Coming soon"
+    "soon": "Coming soon",
+    "heroTitle": "Bigger scans and more wallets. Safety stays free.",
+    "heroCta": "Get Pro",
+    "compareCta": "Compare plans",
+    "trust": [
+      "Pay with crypto, no card",
+      "No automatic renewal",
+      "Paid from your own wallet",
+      "Checked on the blockchain"
+    ],
+    "pricingTitle": "Simple pricing",
+    "pricingText": "Start free. Upgrade when you need bigger lists, more wallets and richer exports.",
+    "billing": "Billing period",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "save": "Save {percent}%",
+    "freePeriod": "forever",
+    "freeFeatures": [
+      "All token, contract, signature and site checks",
+      "Approvals list and single revokes",
+      "Scan 100 wallets on our servers, 10 times a day",
+      "Track 10 wallets and watch 3 with alerts",
+      "CSV export"
+    ],
+    "freeCta": "Explore the free tools",
+    "proBadge": "For heavy users",
+    "perYear": "/ year",
+    "yearlyEquivalent": "{price} a month, paid yearly",
+    "monthlyNote": "Pay one month at a time",
+    "proFeatures": [
+      "Scan up to 10,000 wallets per list",
+      "50 server scans a day",
+      "Track 50 wallets and watch 50 with alerts",
+      "Excel and JSON exports",
+      "Full activity history"
+    ],
+    "proSoonFeature": "Batch revokes at no fee",
+    "proCta": "Get Pro",
+    "creditsCta": "Buy scan credits",
+    "alwaysFreeTitle": "Always free, for everyone",
+    "alwaysFreeText": "Safety is never behind a paywall, and paying never changes what a check says.",
+    "alwaysFreeItems": [
+      "Token and contract checks",
+      "Approvals list and single revokes",
+      "Signature and site checks",
+      "Address and transaction pages",
+      "Calculators and developer tools",
+      "ENS names and your own labels"
+    ],
+    "compareText": "Limits for each plan. Signing in with your wallet is free and is never a transaction.",
+    "tierNotes": {
+      "visitor": "No sign-in",
+      "free": "Free sign-in",
+      "pro": "{price} / month"
+    },
+    "groups": {
+      "scanning": "Scanning",
+      "tracking": "Tracking and alerts",
+      "exports": "Exports and history"
+    },
+    "finalTitle": "Ready for bigger scans?",
+    "finalText": "Pick a plan, pay from your wallet, and your limits go up as soon as the payment is confirmed.",
+    "finalCta": "Get Pro"
   }
 }

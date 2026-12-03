@@ -1,18 +1,36 @@
 import type { Metadata } from "next";
-import { Check, Minus } from "lucide-react";
+import {
+  ArrowRight,
+  Calculator,
+  CalendarClock,
+  Check,
+  ChevronDown,
+  Coins,
+  FileSearch,
+  KeyRound,
+  Minus,
+  PenLine,
+  ShieldCheck,
+  Sparkles,
+  Tag,
+  Wallet,
+} from "lucide-react";
 import { notFound } from "next/navigation";
 import { locale as localeParam } from "next/root-params";
 import { getTranslations } from "next-intl/server";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { ProCheckout, type CheckoutStrings } from "@/components/pro/checkout";
+import { ChooseProductButton, PlanCards, type PlanCardStrings } from "@/components/pro/plan-cards";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { getChain } from "@/config/chains";
 import { TREASURY_ADDRESS, payOptions } from "@/config/payments";
 import { isLocale } from "@/i18n/locales";
 import { LIMITS, type Limits, PRODUCTS, type Tier } from "@/lib/plans/plans";
 import { pageAlternates } from "@/lib/metadata";
 import { localePath } from "@/lib/routes";
+import { cn } from "@/lib/utils";
 
-/** CRYPY Pro and the free limits (X-26, owner decision 2026-12-03). */
+/** CRYPY Pro and the free limits (X-26, owner decision 2026-12-03; page redesigned 2026-12-03). */
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await localeParam();
   if (!isLocale(locale)) return {};
@@ -20,139 +38,250 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: { absolute: t("seoTitle") }, description: t("seoDescription"), ...pageAlternates(locale, "/pro") };
 }
 
-const ROWS: (keyof Limits)[] = [
-  "serverScanWallets",
-  "serverScansPerDay",
-  "browserScanWallets",
-  "richExports",
-  "freeBatchRevoke",
-  "portfolioWallets",
-  "watchItems",
-  "activityExport",
-  "activityOlderPages",
+const GROUPS: { id: "scanning" | "tracking" | "exports"; rows: (keyof Limits)[] }[] = [
+  { id: "scanning", rows: ["serverScanWallets", "serverScansPerDay", "browserScanWallets"] },
+  { id: "tracking", rows: ["portfolioWallets", "watchItems"] },
+  { id: "exports", rows: ["richExports", "activityExport", "activityOlderPages", "freeBatchRevoke"] },
 ];
+const TRUST_ICONS = [Coins, CalendarClock, Wallet, ShieldCheck];
+const FREE_ICONS = [FileSearch, KeyRound, PenLine, Wallet, Calculator, Tag];
+const tiers: Tier[] = ["visitor", "free", "pro"];
 
 export default async function ProPage() {
   const locale = await localeParam();
   if (!isLocale(locale)) notFound();
   const t = await getTranslations();
   const number = new Intl.NumberFormat(locale);
-  const usd = (cents: number) =>
-    new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(cents / 100);
+  const usd = (cents: number, digits = 0) =>
+    new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+    }).format(cents / 100);
+
+  const month = PRODUCTS["pro-month"].cents;
+  const year = PRODUCTS["pro-year"].cents;
+  const percent = Math.round((1 - year / (month * 12)) * 100);
+  const perMonth = usd(year / 12, 2);
+  const credits = number.format(PRODUCTS["scan-credits"].scanCredits!);
+
   const cell = (tier: Tier, row: keyof Limits) => {
     const v = LIMITS[tier][row];
     if (typeof v === "boolean")
       return v ? (
-        <Check className="mx-auto size-4 text-low" aria-label={t("pro.yes")} />
+        <Check className="mx-auto size-5 text-low" aria-label={t("pro.yes")} />
       ) : (
-        <Minus className="mx-auto size-4 text-muted-foreground" aria-label={t("pro.no")} />
+        <Minus className="mx-auto size-4 text-muted-foreground/60" aria-label={t("pro.no")} />
       );
     if (v === Infinity) return t("pro.unlimited");
-    if (row === "watchItems" && v === 0) return t("pro.needsAccount");
+    if (row === "watchItems" && v === 0) return <span className="text-muted-foreground">{t("pro.needsAccount")}</span>;
     return number.format(v);
   };
-  const tiers: Tier[] = ["visitor", "free", "pro"];
+  const soon = (
+    <span className="ms-2 rounded bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
+      {t("pro.soon")}
+    </span>
+  );
+  const cardStrings: PlanCardStrings = {
+    billing: t("pro.billing"),
+    monthly: t("pro.monthly"),
+    yearly: t("pro.yearly"),
+    save: t("pro.save", { percent }),
+    freeName: t("pro.freeName"),
+    freePrice: usd(0),
+    freePeriod: t("pro.freePeriod"),
+    freeText: t("pro.freeText"),
+    freeFeatures: t.raw("pro.freeFeatures") as string[],
+    freeCta: t("pro.freeCta"),
+    proName: t("pro.proName"),
+    proBadge: t("pro.proBadge"),
+    proMonthPrice: usd(month),
+    proYearPrice: usd(year),
+    perMonth: t("pro.perMonth"),
+    perYear: t("pro.perYear"),
+    yearlyEquivalent: t("pro.yearlyEquivalent", { price: perMonth }),
+    monthlyNote: t("pro.monthlyNote"),
+    proText: t("pro.proText"),
+    proFeatures: t.raw("pro.proFeatures") as string[],
+    proSoonFeature: t("pro.proSoonFeature"),
+    soon: t("pro.soon"),
+    proCta: t("pro.proCta"),
+  };
+  const checkoutStrings = { ...(t.raw("pro.checkout") as CheckoutStrings) };
+  checkoutStrings.productNotes = {
+    "pro-month": t("pro.checkout.productNotes.pro-month"),
+    "pro-year": t("pro.checkout.productNotes.pro-year", { perMonth, percent }),
+    "scan-credits": t("pro.checkout.productNotes.scan-credits", { wallets: credits }),
+  };
   const chainNames = [...new Set(payOptions.map((o) => o.chain))].map((c) => t(`chains.${c}`)).join(", ");
+  const section = "mt-20 scroll-mt-20";
+  const heading = "text-center text-2xl font-bold sm:text-3xl";
+  const lead = "mx-auto mt-3 max-w-2xl text-center text-muted-foreground";
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <Breadcrumbs
         label={t("nav.breadcrumb")}
         items={[{ label: t("nav.home"), href: localePath(locale) }, { label: t("pro.title") }]}
       />
-      <header className="mt-4">
-        <h1 className="text-3xl leading-tight font-bold sm:text-4xl">{t("pro.title")}</h1>
-        <p className="mt-3 max-w-3xl text-muted-foreground sm:text-lg">{t("pro.intro")}</p>
+
+      <header className="relative mt-6 overflow-hidden rounded-3xl border bg-card px-6 py-12 text-center sm:py-16">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--color-primary)_0%,transparent_60%)] opacity-15"
+        />
+        <div className="relative">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
+            <Sparkles className="size-4" aria-hidden="true" />
+            {t("pro.title")}
+          </span>
+          <h1 className="mx-auto mt-5 max-w-3xl text-4xl leading-tight font-bold sm:text-5xl">{t("pro.heroTitle")}</h1>
+          <p className="mx-auto mt-4 max-w-2xl text-muted-foreground sm:text-lg">{t("pro.intro")}</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <ChooseProductButton product="pro-year" className={buttonVariants({ size: "xl" })}>
+              {t("pro.heroCta")}
+              <ArrowRight aria-hidden="true" className="rtl:rotate-180" />
+            </ChooseProductButton>
+            <a href="#compare" className={buttonVariants({ variant: "outline", size: "xl" })}>
+              {t("pro.compareCta")}
+            </a>
+          </div>
+          <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+            {(t.raw("pro.trust") as string[]).map((line, i) => {
+              const Icon = TRUST_ICONS[i] ?? ShieldCheck;
+              return (
+                <li key={line} className="flex items-center gap-2">
+                  <Icon className="size-4 text-primary" aria-hidden="true" />
+                  {line}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </header>
 
-      <section aria-labelledby="prices" className="mt-8 grid gap-4 md:grid-cols-3">
-        <h2 id="prices" className="sr-only">
-          {t("pro.pricesTitle")}
+      <section aria-labelledby="pricing" className={section}>
+        <h2 id="pricing" className={heading}>
+          {t("pro.pricingTitle")}
         </h2>
-        <div className="rounded-2xl border bg-card p-5">
-          <h3 className="text-lg font-semibold">{t("pro.freeName")}</h3>
-          <p className="mt-1 text-3xl font-bold">{usd(0)}</p>
-          <p className="mt-2 text-sm text-muted-foreground">{t("pro.freeText")}</p>
+        <p className={lead}>{t("pro.pricingText")}</p>
+        <div className="mt-8">
+          <PlanCards s={cardStrings} freeHref={localePath(locale, "/tools")} />
         </div>
-        <div className="rounded-2xl border-2 border-primary bg-card p-5">
-          <h3 className="text-lg font-semibold">{t("pro.proName")}</h3>
-          <p className="mt-1 text-3xl font-bold">
-            {usd(PRODUCTS["pro-month"].cents)}
-            <span className="text-base font-normal text-muted-foreground"> {t("pro.perMonth")}</span>
-          </p>
-          <p className="text-sm text-muted-foreground">{t("pro.orYear", { price: usd(PRODUCTS["pro-year"].cents) })}</p>
-          <p className="mt-2 text-sm text-muted-foreground">{t("pro.proText")}</p>
-        </div>
-        <div className="rounded-2xl border bg-card p-5">
-          <h3 className="text-lg font-semibold">{t("pro.payAsYouGo")}</h3>
-          <ul className="mt-2 flex flex-col gap-1.5 text-sm">
-            <li>
-              {t("pro.creditsLine", {
-                price: usd(PRODUCTS["scan-credits"].cents),
-                wallets: number.format(PRODUCTS["scan-credits"].scanCredits!),
-              })}
-            </li>
-            <li>
-              {t("pro.revokeLine", { price: usd(PRODUCTS["batch-revoke"].cents) })}
-              <span className="ms-2 rounded bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
-                {t("pro.soon")}
-              </span>
-            </li>
-          </ul>
-          <p className="mt-2 text-sm text-muted-foreground">{t("pro.payAsYouGoText")}</p>
+        <div className="mx-auto mt-5 flex max-w-4xl flex-col gap-4 rounded-2xl border bg-card p-5 sm:flex-row sm:items-center">
+          <div className="flex-1">
+            <h3 className="font-semibold">{t("pro.payAsYouGo")}</h3>
+            <ul className="mt-2 flex flex-col gap-1 text-sm">
+              <li>{t("pro.creditsLine", { price: usd(PRODUCTS["scan-credits"].cents), wallets: credits })}</li>
+              <li>
+                {t("pro.revokeLine", { price: usd(PRODUCTS["batch-revoke"].cents) })}
+                {soon}
+              </li>
+            </ul>
+            <p className="mt-1 text-sm text-muted-foreground">{t("pro.payAsYouGoText")}</p>
+          </div>
+          <ChooseProductButton product="scan-credits" className={buttonVariants({ variant: "outline", size: "md" })}>
+            {t("pro.creditsCta")}
+          </ChooseProductButton>
         </div>
       </section>
 
-      <section aria-labelledby="compare" className="mt-10">
-        <h2 id="compare" className="text-xl font-semibold">
+      <section aria-labelledby="always-free" className={section}>
+        <h2 id="always-free" className={heading}>
+          {t("pro.alwaysFreeTitle")}
+        </h2>
+        <p className={lead}>{t("pro.alwaysFreeText")}</p>
+        <ul className="mx-auto mt-8 grid max-w-4xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {(t.raw("pro.alwaysFreeItems") as string[]).map((item, i) => {
+            const Icon = FREE_ICONS[i] ?? ShieldCheck;
+            return (
+              <li key={item} className="flex items-center gap-3 rounded-xl border bg-card p-4 text-sm font-medium">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-low/10 text-low">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                {item}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section id="compare" aria-labelledby="compare-title" className={section}>
+        <h2 id="compare-title" className={heading}>
           {t("pro.compareTitle")}
         </h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t("pro.alwaysFree")}</p>
-        <div className="mt-4 overflow-x-auto rounded-2xl border" tabIndex={0} role="group" aria-labelledby="compare">
-          <table className="w-full min-w-[36rem] text-sm">
-            <thead className="bg-muted/50">
-              <tr>
-                <th scope="col" className="p-3 text-start font-semibold">
+        <p className={lead}>{t("pro.compareText")}</p>
+        <div
+          className="mx-auto mt-8 max-w-4xl overflow-x-auto rounded-2xl border bg-card"
+          tabIndex={0}
+          role="group"
+          aria-labelledby="compare-title"
+        >
+          <table className="w-full text-xs sm:text-sm">
+            <thead>
+              <tr className="border-b">
+                <th scope="col" className="p-2 text-start font-semibold sm:p-4">
                   {t("pro.feature")}
                 </th>
                 {tiers.map((tier) => (
-                  <th key={tier} scope="col" className="p-3 text-center font-semibold">
+                  <th
+                    key={tier}
+                    scope="col"
+                    className={cn(
+                      "w-16 p-2 text-center font-semibold sm:w-32 sm:p-4",
+                      tier === "pro" && "bg-primary/10 text-primary",
+                    )}
+                  >
                     {t(`pro.tiers.${tier}`)}
+                    <span className="block text-xs font-normal text-muted-foreground">
+                      {t(`pro.tierNotes.${tier}`, { price: usd(month) })}
+                    </span>
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y">
-              {ROWS.map((row) => (
-                <tr key={row}>
-                  <th scope="row" className="p-3 text-start font-normal">
-                    {t(`pro.rows.${row}`)}
-                    {row === "freeBatchRevoke" && (
-                      <span className="ms-2 rounded bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
-                        {t("pro.soon")}
-                      </span>
-                    )}
+            {GROUPS.map((group) => (
+              <tbody key={group.id} className="divide-y border-b last:border-b-0">
+                <tr className="bg-muted/40">
+                  <th
+                    scope="colgroup"
+                    colSpan={4}
+                    className="px-2 py-2 text-start text-xs font-semibold tracking-wide text-muted-foreground uppercase sm:px-4"
+                  >
+                    {t(`pro.groups.${group.id}`)}
                   </th>
-                  {tiers.map((tier) => (
-                    <td key={tier} className="p-3 text-center">
-                      {cell(tier, row)}
-                    </td>
-                  ))}
                 </tr>
-              ))}
-            </tbody>
+                {group.rows.map((row) => (
+                  <tr key={row}>
+                    <th scope="row" className="px-2 py-3 text-start font-normal sm:px-4">
+                      {t(`pro.rows.${row}`)}
+                      {row === "freeBatchRevoke" && soon}
+                    </th>
+                    {tiers.map((tier) => (
+                      <td
+                        key={tier}
+                        className={cn("px-2 py-3 text-center sm:px-4", tier === "pro" && "bg-primary/5 font-semibold")}
+                      >
+                        {cell(tier, row)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            ))}
           </table>
         </div>
       </section>
 
-      <section aria-labelledby="buy" className="mt-10">
-        <h2 id="buy" className="text-xl font-semibold">
+      <section id="buy" aria-labelledby="buy-title" className={section}>
+        <h2 id="buy-title" className={heading}>
           {t("pro.buyTitle")}
         </h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t("pro.buyIntro", { chains: chainNames })}</p>
-        <div className="mt-4">
+        <p className={lead}>{t("pro.buyIntro", { chains: chainNames })}</p>
+        <div className="mt-8">
           <ProCheckout
-            strings={t.raw("pro.checkout") as CheckoutStrings}
+            strings={checkoutStrings}
             locale={locale}
             treasury={TREASURY_ADDRESS}
             options={payOptions.map((o) => ({
@@ -162,27 +291,38 @@ export default async function ProPage() {
               chainName: t(`chains.${o.chain}`),
               explorer: getChain(o.chain)?.explorer.url ?? "",
             }))}
-            prices={{
-              "pro-month": PRODUCTS["pro-month"].cents,
-              "pro-year": PRODUCTS["pro-year"].cents,
-              "scan-credits": PRODUCTS["scan-credits"].cents,
-            }}
+            prices={{ "pro-month": month, "pro-year": year, "scan-credits": PRODUCTS["scan-credits"].cents }}
           />
         </div>
       </section>
 
-      <section aria-labelledby="faq" className="mt-10">
-        <h2 id="faq" className="text-xl font-semibold">
+      <section aria-labelledby="faq" className={section}>
+        <h2 id="faq" className={heading}>
           {t("pro.faqTitle")}
         </h2>
-        <dl className="mt-4 flex flex-col gap-4">
+        <div className="mx-auto mt-8 flex max-w-3xl flex-col gap-3">
           {(t.raw("pro.faq") as { q: string; a: string }[]).map((item) => (
-            <div key={item.q} className="rounded-2xl border bg-card p-4">
-              <dt className="font-semibold">{item.q}</dt>
-              <dd className="mt-1 text-sm text-muted-foreground">{item.a}</dd>
-            </div>
+            <details key={item.q} className="group rounded-2xl border bg-card">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold [&::-webkit-details-marker]:hidden">
+                {item.q}
+                <ChevronDown
+                  className="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </summary>
+              <p className="px-5 pb-5 text-sm text-muted-foreground">{item.a}</p>
+            </details>
           ))}
-        </dl>
+        </div>
+      </section>
+
+      <section className="mt-20 rounded-3xl border bg-card px-6 py-12 text-center">
+        <h2 className="text-2xl font-bold sm:text-3xl">{t("pro.finalTitle")}</h2>
+        <p className={lead}>{t("pro.finalText")}</p>
+        <ChooseProductButton product="pro-year" className={cn(buttonVariants({ size: "xl" }), "mt-6")}>
+          {t("pro.finalCta")}
+          <ArrowRight aria-hidden="true" className="rtl:rotate-180" />
+        </ChooseProductButton>
       </section>
     </div>
   );

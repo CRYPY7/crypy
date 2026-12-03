@@ -5433,20 +5433,17 @@
     "seoTitle": "CRYPY Pro: escaneos grandes y pago en cripto | CRYPY",
     "seoDescription": "Todas las revisiones de seguridad siguen gratis. Pro añade escaneos de 10.000 billeteras, 50 alertas y Excel. Paga con USDT, USDC o monedas nativas.",
     "title": "CRYPY Pro",
-    "intro": "Todas las revisiones de seguridad siguen gratis, para todos. Pro es para quienes escanean, siguen y vigilan muchas billeteras: límites más altos y más formatos de exportación, y pronto revocaciones en lote sin comisión.",
-    "pricesTitle": "Precios",
+    "intro": "Para quienes escanean, siguen y vigilan muchas billeteras: límites más altos y más formatos de exportación, pagados en cripto desde tu propia billetera.",
     "freeName": "Gratis",
-    "freeText": "Todas las revisiones de seguridad, escaneos de tokens y contratos, aprobaciones, revocaciones individuales, transacciones, calculadoras y herramientas para desarrolladores. Inicia sesión con tu billetera para tener límites más altos y alertas.",
+    "freeText": "Todas las revisiones de seguridad, y límites más altos cuando inicias sesión con tu billetera.",
     "proName": "Pro",
     "perMonth": "/ mes",
-    "orYear": "o {price} al año",
-    "proText": "Escanea hasta 10.000 billeteras, sigue 50 billeteras, vigila 50 elementos y exporta a Excel y JSON. Las revocaciones en lote sin comisión llegarán pronto.",
+    "proText": "Para investigadores, traders y equipos que trabajan con muchas billeteras.",
     "payAsYouGo": "Paga por uso",
     "creditsLine": "{price} por {wallets} escaneos de billeteras por encima de tu plan",
     "revokeLine": "{price} por revocación en lote (gratis con Pro)",
     "payAsYouGoText": "No necesitas un plan. Los créditos de escaneo nunca caducan.",
     "compareTitle": "Qué incluye cada plan",
-    "alwaysFree": "Siempre gratis para todos: revisiones de tokens y contratos, la lista de aprobaciones, revocaciones individuales, revisiones de firmas y sitios, páginas de direcciones y transacciones, calculadoras, herramientas para desarrolladores, ENS y etiquetas.",
     "feature": "Función",
     "tiers": {
       "visitor": "Visitante",
@@ -5485,12 +5482,7 @@
         "free": "Cuenta gratis",
         "pro": "Pro"
       },
-      "product": "Qué comprar",
-      "products": {
-        "pro-month": "Pro por 1 mes, {price}",
-        "pro-year": "Pro por 1 año, {price}",
-        "scan-credits": "5.000 créditos de escaneo, {price}"
-      },
+      "product": "Elige qué comprar",
       "productNames": {
         "pro-month": "Pro, 1 mes",
         "pro-year": "Pro, 1 año",
@@ -5539,7 +5531,27 @@
         "rateLimited": "Demasiadas solicitudes. Espera un momento."
       },
       "paidPro": "¡Gracias! Se añadieron {days} días de Pro a tu cuenta.",
-      "paidCredits": "¡Gracias! Se añadieron {credits} créditos de escaneo a tu cuenta."
+      "paidCredits": "¡Gracias! Se añadieron {credits} créditos de escaneo a tu cuenta.",
+      "productNotes": {
+        "pro-month": "Paga un mes cada vez",
+        "pro-year": "{perMonth} al mes · ahorra {percent} %",
+        "scan-credits": "{wallets} escaneos de billeteras por encima de tu plan, nunca caducan"
+      },
+      "summaryTitle": "Resumen del pedido",
+      "summaryItem": "Producto",
+      "total": "Total",
+      "summaryNote": "A continuación verás el monto exacto en la moneda, válido durante 15 minutos.",
+      "trust": [
+        "Pagado directamente de tu billetera a la de CRYPY",
+        "Sin renovación automática",
+        "No se envía nada hasta que lo apruebes en tu billetera"
+      ],
+      "copy": "Copiar dirección",
+      "copied": "Copiado",
+      "sendExactly": "Envía exactamente",
+      "stepSent": "Monto listo",
+      "stepConfirming": "Enviado, confirmando",
+      "stepCredited": "Añadido a tu cuenta"
     },
     "faqTitle": "Preguntas sobre Pro",
     "faq": [
@@ -5568,6 +5580,68 @@
         "a": "No. Cada crédito cubre una billetera por encima del límite de tu plan en un escaneo en servidor."
       }
     ],
-    "soon": "Próximamente"
+    "soon": "Próximamente",
+    "heroTitle": "Escaneos más grandes y más billeteras. La seguridad sigue gratis.",
+    "heroCta": "Obtener Pro",
+    "compareCta": "Comparar planes",
+    "trust": [
+      "Paga con cripto, sin tarjeta",
+      "Sin renovación automática",
+      "Pagado desde tu propia billetera",
+      "Revisado en la blockchain"
+    ],
+    "pricingTitle": "Precios sencillos",
+    "pricingText": "Empieza gratis. Mejora cuando necesites listas más grandes, más billeteras y más formatos de exportación.",
+    "billing": "Periodo de pago",
+    "monthly": "Mensual",
+    "yearly": "Anual",
+    "save": "Ahorra {percent} %",
+    "freePeriod": "para siempre",
+    "freeFeatures": [
+      "Todas las revisiones de tokens, contratos, firmas y sitios",
+      "Lista de aprobaciones y revocaciones individuales",
+      "Escanea 100 billeteras en nuestros servidores, 10 veces al día",
+      "Sigue 10 billeteras y vigila 3 con alertas",
+      "Exportación a CSV"
+    ],
+    "freeCta": "Explorar las herramientas gratis",
+    "proBadge": "Para uso intensivo",
+    "perYear": "/ año",
+    "yearlyEquivalent": "{price} al mes, pagado anualmente",
+    "monthlyNote": "Paga un mes cada vez",
+    "proFeatures": [
+      "Escanea hasta 10.000 billeteras por lista",
+      "50 escaneos en servidor al día",
+      "Sigue 50 billeteras y vigila 50 con alertas",
+      "Exportación a Excel y JSON",
+      "Historial de actividad completo"
+    ],
+    "proSoonFeature": "Revocaciones en lote sin comisión",
+    "proCta": "Obtener Pro",
+    "creditsCta": "Comprar créditos de escaneo",
+    "alwaysFreeTitle": "Siempre gratis, para todos",
+    "alwaysFreeText": "La seguridad nunca está detrás de un pago, y pagar nunca cambia lo que dice una revisión.",
+    "alwaysFreeItems": [
+      "Revisiones de tokens y contratos",
+      "Lista de aprobaciones y revocaciones individuales",
+      "Revisiones de firmas y sitios",
+      "Páginas de direcciones y transacciones",
+      "Calculadoras y herramientas para desarrolladores",
+      "Nombres ENS y tus propias etiquetas"
+    ],
+    "compareText": "Límites de cada plan. Iniciar sesión con tu billetera es gratis y nunca es una transacción.",
+    "tierNotes": {
+      "visitor": "Sin iniciar sesión",
+      "free": "Inicio de sesión gratis",
+      "pro": "{price} / mes"
+    },
+    "groups": {
+      "scanning": "Escaneos",
+      "tracking": "Seguimiento y alertas",
+      "exports": "Exportación e historial"
+    },
+    "finalTitle": "¿Listo para escaneos más grandes?",
+    "finalText": "Elige un plan, paga desde tu billetera y tus límites suben en cuanto se confirma el pago.",
+    "finalCta": "Obtener Pro"
   }
 }

@@ -8,13 +8,20 @@ const TREASURY = "0xEa59C9588E41ab0A654AA26d6849388fB597e7bb";
 test("the Pro page shows prices, what's always free, and each plan's limits", async ({ page }) => {
   await page.goto("/en/pro");
   const main = page.locator("#main");
-  await expect(main.getByRole("heading", { name: "CRYPY Pro", level: 1 })).toBeVisible();
-  await expect(main.getByText("$6")).toBeVisible();
-  await expect(main.getByText("or $49 a year")).toBeVisible();
-  await expect(main.getByText(/Always free for everyone/)).toBeVisible();
+  await expect(main.getByRole("heading", { name: /Bigger scans and more wallets/, level: 1 })).toBeVisible();
+  // Yearly is shown first; the switch shows the monthly price.
+  const pro = main.getByTestId("pro-card");
+  await expect(pro).toContainText("$49");
+  await expect(pro).toContainText("$4.08 a month, paid yearly");
+  await main.getByRole("button", { name: "Monthly" }).click();
+  await expect(pro).toContainText("$6");
+  await expect(main.getByRole("heading", { name: "Always free, for everyone" })).toBeVisible();
   const table = main.getByRole("table");
   const row = (name: string) => table.getByRole("row").filter({ has: page.getByRole("rowheader", { name }) });
   await expect(row("Wallets per scan on CRYPY's servers")).toContainText(/50\s*100\s*10,000/);
+  // "Get Pro" on the card picks the plan in the checkout below.
+  await pro.getByRole("button", { name: "Get Pro" }).click();
+  await expect(main.getByRole("radio", { name: /Pro, 1 month/ })).toBeChecked();
   await expect(row("Watchlist and alerts")).toContainText(/Sign in\s*3\s*50/);
   // Batch revoke isn't built yet (Part 2): never sold as if it were.
   await expect(table.getByRole("rowheader", { name: /Batch revokes without a fee/ })).toContainText("Coming soon");
@@ -50,9 +57,10 @@ test("signed in: an exact quote to CRYPY's wallet; nothing is sent when the wall
   await page.getByRole("button", { name: "Test Wallet" }).click();
   await expect(main.getByTestId("pro-plan")).toContainText("Your plan: Free account", { timeout: 30_000 });
 
-  await main.getByRole("radio", { name: /Pro for 1 year/ }).check();
-  await main.getByRole("combobox", { name: "Network" }).selectOption("bsc");
-  await main.getByRole("radio", { name: "USDT" }).check();
+  await main.getByRole("radio", { name: /Pro, 1 year/ }).check();
+  await main.getByRole("radio", { name: "BNB Chain" }).check({ force: true });
+  await main.getByRole("radio", { name: "USDT" }).check({ force: true });
+  await expect(main.getByTestId("pro-summary")).toContainText("$49");
   await main.getByRole("button", { name: "Get the exact amount" }).click();
   const quote = main.getByTestId("pro-quote");
   await expect(quote).toContainText("Send 49 USDT on BNB Chain");

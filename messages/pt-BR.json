@@ -5433,20 +5433,17 @@
     "seoTitle": "CRYPY Pro: escaneamentos maiores e pague em cripto | CRYPY",
     "seoDescription": "Todas as verificações de segurança continuam grátis. O Pro adiciona escaneamentos de 10.000 carteiras, 50 alertas e Excel. Pague com USDT, USDC ou nativas.",
     "title": "CRYPY Pro",
-    "intro": "Todas as verificações de segurança continuam grátis, para todos. O Pro é para quem escaneia, acompanha e monitora muitas carteiras: limites maiores e mais formatos de exportação, com revogações em lote sem taxa em breve.",
-    "pricesTitle": "Preços",
+    "intro": "Para quem escaneia, acompanha e monitora muitas carteiras: limites maiores e mais formatos de exportação, pagos em cripto com a sua própria carteira.",
     "freeName": "Grátis",
-    "freeText": "Todas as verificações de segurança, análises de tokens e contratos, aprovações, revogações individuais, transações, calculadoras e ferramentas para desenvolvedores. Entre com a sua carteira para ter limites maiores e alertas.",
+    "freeText": "Todas as verificações de segurança, e limites maiores quando você entra com a sua carteira.",
     "proName": "Pro",
     "perMonth": "/ mês",
-    "orYear": "ou {price} por ano",
-    "proText": "Escaneie até 10.000 carteiras, acompanhe 50 carteiras, monitore 50 itens e exporte para Excel e JSON. Revogações em lote sem taxa chegam em breve.",
+    "proText": "Para pesquisadores, traders e equipes que trabalham com muitas carteiras.",
     "payAsYouGo": "Pague pelo uso",
     "creditsLine": "{price} por {wallets} escaneamentos de carteiras acima do seu plano",
     "revokeLine": "{price} por revogação em lote (grátis com o Pro)",
     "payAsYouGoText": "Não precisa de plano. Os créditos de escaneamento nunca expiram.",
     "compareTitle": "O que cada plano inclui",
-    "alwaysFree": "Sempre grátis para todos: verificações de tokens e contratos, a lista de aprovações, revogações individuais, verificações de assinaturas e sites, páginas de endereços e transações, calculadoras, ferramentas para desenvolvedores, ENS e rótulos.",
     "feature": "Recurso",
     "tiers": {
       "visitor": "Visitante",
@@ -5485,12 +5482,7 @@
         "free": "Conta grátis",
         "pro": "Pro"
       },
-      "product": "O que comprar",
-      "products": {
-        "pro-month": "Pro por 1 mês, {price}",
-        "pro-year": "Pro por 1 ano, {price}",
-        "scan-credits": "5.000 créditos de escaneamento, {price}"
-      },
+      "product": "Escolha o que comprar",
       "productNames": {
         "pro-month": "Pro, 1 mês",
         "pro-year": "Pro, 1 ano",
@@ -5539,7 +5531,27 @@
         "rateLimited": "Muitas solicitações. Aguarde um momento."
       },
       "paidPro": "Obrigado! {days} dias de Pro foram adicionados à sua conta.",
-      "paidCredits": "Obrigado! {credits} créditos de escaneamento foram adicionados à sua conta."
+      "paidCredits": "Obrigado! {credits} créditos de escaneamento foram adicionados à sua conta.",
+      "productNotes": {
+        "pro-month": "Pague um mês de cada vez",
+        "pro-year": "{perMonth} por mês · economize {percent}%",
+        "scan-credits": "{wallets} escaneamentos de carteiras acima do seu plano, nunca expiram"
+      },
+      "summaryTitle": "Resumo do pedido",
+      "summaryItem": "Produto",
+      "total": "Total",
+      "summaryNote": "Em seguida você verá o valor exato na moeda, válido por 15 minutos.",
+      "trust": [
+        "Pago direto da sua carteira para a da CRYPY",
+        "Sem renovação automática",
+        "Nada é enviado até você aprovar na sua carteira"
+      ],
+      "copy": "Copiar endereço",
+      "copied": "Copiado",
+      "sendExactly": "Envie exatamente",
+      "stepSent": "Valor pronto",
+      "stepConfirming": "Enviado, confirmando",
+      "stepCredited": "Adicionado à sua conta"
     },
     "faqTitle": "Perguntas sobre o Pro",
     "faq": [
@@ -5568,6 +5580,68 @@
         "a": "Não. Cada crédito cobre uma carteira acima do limite do seu plano em um escaneamento no servidor."
       }
     ],
-    "soon": "Em breve"
+    "soon": "Em breve",
+    "heroTitle": "Escaneamentos maiores e mais carteiras. A segurança continua grátis.",
+    "heroCta": "Assinar o Pro",
+    "compareCta": "Comparar planos",
+    "trust": [
+      "Pague com cripto, sem cartão",
+      "Sem renovação automática",
+      "Pago com a sua própria carteira",
+      "Verificado na blockchain"
+    ],
+    "pricingTitle": "Preços simples",
+    "pricingText": "Comece grátis. Faça upgrade quando precisar de listas maiores, mais carteiras e mais formatos de exportação.",
+    "billing": "Período de cobrança",
+    "monthly": "Mensal",
+    "yearly": "Anual",
+    "save": "Economize {percent}%",
+    "freePeriod": "para sempre",
+    "freeFeatures": [
+      "Todas as verificações de tokens, contratos, assinaturas e sites",
+      "Lista de aprovações e revogações individuais",
+      "Escaneie 100 carteiras nos nossos servidores, 10 vezes por dia",
+      "Acompanhe 10 carteiras e monitore 3 com alertas",
+      "Exportação em CSV"
+    ],
+    "freeCta": "Explorar as ferramentas grátis",
+    "proBadge": "Para uso intenso",
+    "perYear": "/ ano",
+    "yearlyEquivalent": "{price} por mês, pago anualmente",
+    "monthlyNote": "Pague um mês de cada vez",
+    "proFeatures": [
+      "Escaneie até 10.000 carteiras por lista",
+      "50 escaneamentos no servidor por dia",
+      "Acompanhe 50 carteiras e monitore 50 com alertas",
+      "Exportação para Excel e JSON",
+      "Histórico de atividade completo"
+    ],
+    "proSoonFeature": "Revogações em lote sem taxa",
+    "proCta": "Assinar o Pro",
+    "creditsCta": "Comprar créditos de escaneamento",
+    "alwaysFreeTitle": "Sempre grátis, para todos",
+    "alwaysFreeText": "A segurança nunca fica atrás de um pagamento, e pagar nunca muda o que uma verificação diz.",
+    "alwaysFreeItems": [
+      "Verificações de tokens e contratos",
+      "Lista de aprovações e revogações individuais",
+      "Verificações de assinaturas e sites",
+      "Páginas de endereços e transações",
+      "Calculadoras e ferramentas para desenvolvedores",
+      "Nomes ENS e seus próprios rótulos"
+    ],
+    "compareText": "Limites de cada plano. Entrar com a sua carteira é grátis e nunca é uma transação.",
+    "tierNotes": {
+      "visitor": "Sem login",
+      "free": "Login gratuito",
+      "pro": "{price} / mês"
+    },
+    "groups": {
+      "scanning": "Escaneamentos",
+      "tracking": "Acompanhamento e alertas",
+      "exports": "Exportação e histórico"
+    },
+    "finalTitle": "Pronto para escaneamentos maiores?",
+    "finalText": "Escolha um plano, pague com a sua carteira e seus limites aumentam assim que o pagamento é confirmado.",
+    "finalCta": "Assinar o Pro"
   }
 }

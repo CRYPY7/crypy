@@ -44,6 +44,31 @@ Last updated: 2026-12-03
 | Paid features Part 1: limits, payments, CRYPY Pro (#10) | 🟡 Built 2026-12-03: plan limits, crypto payments, /pro; owner's real payment test pending    |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                          |
 
+## Pro page redesign (owner request 2026-12-03)
+
+Owner: the Pro page didn't look professional enough; build the redesign directly (no mockup first).
+
+- **Hero:** headline, one line on who Pro is for, "Get Pro" and "Compare plans", and four trust points (pay with
+  crypto, no automatic renewal, paid from your own wallet, checked on the blockchain).
+- **Pricing:** Free and Pro cards with a Monthly / Yearly switch (yearly first: $49 a year, "$4.08 a month, paid
+  yearly", "Save 32%"), a feature checklist and a button on each card; batch revoke marked "Coming soon". "Get Pro"
+  picks the plan in the checkout and scrolls to it. Pay as you go in its own strip with "Buy scan credits".
+- **Always free:** six safety features in a grid, with "paying never changes what a check says".
+- **Comparison table:** grouped (scanning, tracking and alerts, exports and history), the Pro column highlighted, each
+  plan's note under its name; fits a phone without sideways scrolling.
+- **Checkout:** three numbered steps (what to buy, network with chain logos, coin with logos) beside an order summary
+  with the total; it can be filled in before signing in, and the summary's button is "Connect and sign in" until
+  then. The quote shows a three-step progress line (amount ready, sent and confirming, added to your account), the
+  exact amount, the wallet with a copy button and the time left. History with status chips.
+- **FAQ** opens one question at a time; a closing "Ready for bigger scans?" band.
+- USDT and USDC logos added (`public/coins/`, cryptocurrency-icons, CC0-1.0). No new dependency.
+- All texts in the 6 Beta languages. No fake reviews, user counts or countdowns.
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: 754 passed, 79 skipped. Build passed. Browser,
+full run: 376 passed, 20 skipped, 0 failed (Pro test updated: yearly/monthly switch, "Get Pro" picks the plan in the
+checkout, network and coin choices, order total). Accessibility found one low-contrast badge ("Save 32%" on the
+selected switch in light theme), fixed before the full run. Screenshots checked: desktop light and dark, phone.
+
 ## Paid features Part 1: owner's live test and fixes (2026-12-03)
 
 - **Owner's real payments on crypy.org passed:** 6 USDT on BNB Chain (Pro, 05:16 UTC) and 1 USDC on BNB Chain (5,000
