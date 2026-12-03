@@ -1121,6 +1121,15 @@ DEX decoders, per chain family:                      (one per DEX design)
 - **API:** `GET /api/v1/plan`; `POST /api/v1/payments` (session + same origin; quote), `GET /api/v1/payments` (recent:
   submitted, paid, failed); `GET /api/v1/payments/{id}` (re-checks a submitted one), `POST /api/v1/payments/{id}`
   `{txHash}`.
+- **Billing foundation (2026-12-03):** `scanCost()` and `nextUtcMidnight()` in `lib/plans/plans.ts` (shared by the
+  Batch Scanner's meter and `POST /api/v1/batch-scans`); `server/plans/usage.ts` (`recordUsage`, `usageHistory`,
+  `pruneUsageEvents`; table `usage_events`, migration 0011); `GET /api/v1/usage`; `/api/v1/plan` adds
+  `today.serverScans` and `today.resetsAt`. `lib/plans/use-plan.ts` is one shared store per page
+  (`useSyncExternalStore`; `refreshPlan()` updates every reader); `lib/plans/use-time-left.ts`. Page
+  `app/[locale]/account` (`components/account/plan-usage.tsx`, receipts built in the browser as escaped HTML). Pro
+  reminders: `server/plans/reminders.ts` (`reminderDue` pure, `runProReminders`, worker job `pro-reminders`,
+  `users.pro_reminder`), `components/pro/pro-ending-banner.tsx` in the layout (only where `crypy.wallet.used` is set).
+  Admin earnings: `server/payments/admin.ts` (`earnedCents` = credited share of the price).
 - **Browser:** `wallets/evm/payment.ts` `buildPayment` (pure: refuses another receiver, another token or a malformed
   amount); `wallets/evm/pay-runner.ts` (connected account must be the payer; switch network; `sendTransaction`);
   `components/pro/checkout.tsx`; page `app/[locale]/pro`. Since the redesign (2026-12-03) the price cards

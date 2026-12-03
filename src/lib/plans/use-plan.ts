@@ -1,58 +1,103 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { LIMITS, type Limits, type Tier } from "./plans";
 
 export interface PlanState {
   tier: Tier;
   limits: Limits;
   signedIn: boolean;
+  address: string | null;
+  planUntil: string | null;
   scanCredits: number;
+  /** Today's use of the daily limits (null when the server couldn't count) and when they start again. */
+  today: { serverScans: number | null; resetsAt: string | null };
   /** False until the server answered (visitor limits meanwhile). */
   loaded: boolean;
 }
 
-const visitor: PlanState = { tier: "visitor", limits: LIMITS.visitor, signedIn: false, scanCredits: 0, loaded: false };
-let pending: Promise<PlanState> | null = null;
+interface PlanAnswer {
+  tier: Tier;
+  signedIn: boolean;
+  address: string | null;
+  planUntil: string | null;
+  scanCredits: number;
+  today?: { serverScans: number | null; resetsAt: string };
+}
 
-function fetchPlan(): Promise<PlanState> {
+const visitor: PlanState = {
+  tier: "visitor",
+  limits: LIMITS.visitor,
+  signedIn: false,
+  address: null,
+  planUntil: null,
+  scanCredits: 0,
+  today: { serverScans: null, resetsAt: null },
+  loaded: false,
+};
+
+/** One shared copy per page: every part of the page sees the same plan, and a refresh updates all of them. */
+let current: PlanState = visitor;
+let pending: Promise<void> | null = null;
+const listeners = new Set<() => void>();
+
+function publish(next: PlanState) {
+  current = next;
+  for (const listener of listeners) listener();
+}
+
+function load(): Promise<void> {
   pending ??= fetch("/api/v1/plan")
-    .then((r) => r.json() as Promise<{ ok: boolean; data?: { tier: Tier; signedIn: boolean; scanCredits: number } }>)
+    .then((r) => r.json() as Promise<{ ok: boolean; data?: PlanAnswer }>)
     .then((body) =>
-      body.ok && body.data
-        ? {
-            tier: body.data.tier,
-            limits: LIMITS[body.data.tier],
-            signedIn: body.data.signedIn,
-            scanCredits: body.data.scanCredits,
-            loaded: true,
-          }
-        : { ...visitor, loaded: true },
+      publish(
+        body.ok && body.data
+          ? {
+              tier: body.data.tier,
+              limits: LIMITS[body.data.tier],
+              signedIn: body.data.signedIn,
+              address: body.data.address,
+              planUntil: body.data.planUntil,
+              scanCredits: body.data.scanCredits,
+              today: {
+                serverScans: body.data.today?.serverScans ?? null,
+                resetsAt: body.data.today?.resetsAt ?? null,
+              },
+              loaded: true,
+            }
+          : { ...visitor, loaded: true },
+      ),
     )
     .catch(() => {
       pending = null;
-      return { ...visitor, loaded: true };
+      publish({ ...visitor, loaded: true });
     });
   return pending;
 }
 
-/** Forget the cached plan (after sign-in, sign-out or a purchase). */
-export function refreshPlan() {
+/** Read the plan again (after sign-in, sign-out, a purchase or a scan); every part of the page updates. */
+export function refreshPlan(): Promise<void> {
   pending = null;
+  return load();
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
 }
 
 /**
- * The visitor's plan and limits (lib/plans/plans.ts), read once per page load. Pages use it to show limits; the
- * server enforces them where it does the work.
+ * The visitor's plan, limits, credits and today's use (lib/plans/plans.ts), read once per page load and shared.
+ * Pages use it to show limits and costs before anything starts; the server enforces them where it does the work.
  */
 export function usePlan(): PlanState {
-  const [plan, setPlan] = useState<PlanState>(visitor);
+  const plan = useSyncExternalStore(
+    subscribe,
+    () => current,
+    () => visitor,
+  );
   useEffect(() => {
-    let live = true;
-    void fetchPlan().then((p) => live && setPlan(p));
-    return () => {
-      live = false;
-    };
+    void load();
   }, []);
   return plan;
 }

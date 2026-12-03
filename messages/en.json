@@ -732,7 +732,7 @@
         },
         {
           "q": "How many addresses can I check?",
-          "a": "Free without an account: 50 wallets per scan on CRYPY's servers (3 scans a day) or 100 in your browser. Sign in with your wallet for 100 and 200 (10 scans a day). CRYPY Pro scans up to 10,000 wallets either way, and scan credits cover a single bigger list. Every scan covers any of the 5 chains, with the native coin plus up to 5 tokens."
+          "a": "Free without an account: 50 wallets per scan on CRYPY's servers (3 scans a day) or 100 in your browser. Sign in with your wallet for 100 and 200 (10 scans a day). CRYPY Pro scans up to 10,000 wallets either way. Scan credits cover wallets above your free limit, and scans after today's free ones (1 credit per wallet). Every scan covers any of the 5 chains, with the native coin plus up to 5 tokens."
         },
         {
           "q": "Why does an address show as a contract?",
@@ -3301,7 +3301,14 @@
       "unsupported": "Your wallet doesn't support this request. Add it by hand with the details shown here.",
       "failed": "Your wallet didn't answer. Try again, or add it by hand with the details shown here.",
       "connectFirst": "No browser wallet found on this page. Connect your wallet, then press the button again."
-    }
+    },
+    "planUsage": "Plan and usage",
+    "tiers": {
+      "visitor": "Not signed in",
+      "free": "Free",
+      "pro": "Pro"
+    },
+    "credits": "{credits} credits"
   },
   "utilities": {
     "common": {
@@ -3700,8 +3707,8 @@
         "stopOther": "Stop that scan",
         "lost": "This scan is no longer on CRYPY's servers (results are kept for 1 hour after a scan ends). Scan again for fresh results.",
         "failed": "The scan couldn't be started. Please try again.",
-        "planLimit": "Your plan scans up to {max} wallets at a time on CRYPY's servers. Split the list, scan it in your browser, or get more with CRYPY Pro or scan credits.",
-        "dailyScans": "You've used today's {limit} scans on CRYPY's servers. They reset at 00:00 UTC. Scans in your browser are still available.",
+        "planLimit": "This list is over your plan's {max} free wallets per scan, and you don't have enough credits for the rest. Split the list, scan it in your browser, or get credits or CRYPY Pro.",
+        "dailyScans": "You've used today's {limit} free scans on CRYPY's servers, and you don't have enough credits for this scan. Free scans start again at 00:00 UTC; scans in your browser are still available.",
         "seePro": "See CRYPY Pro"
       },
       "crossChecked": "{compared} wallets cross-checked with a second node: all matched",
@@ -3716,7 +3723,6 @@
         "server": "On CRYPY's servers",
         "serverBadge": "Recommended",
         "serverNote": "Private: your list and IP address never reach a node service. Keeps going if you refresh or close the tab.",
-        "serverLimit": "Your plan: up to {max} wallets per scan, {perDay} scans a day.",
         "browser": "In my browser",
         "browserBadge": "Always free",
         "browserNote": "Bigger lists, up to {max} wallets. Your browser reads directly from public blockchain nodes.",
@@ -3731,7 +3737,22 @@
         "csv": "CSV",
         "json": "JSON (exact amounts)"
       },
-      "proBadge": "Pro"
+      "proBadge": "Pro",
+      "usage": {
+        "scansToday": "Free scans today: {used} of {perDay} used",
+        "resetsIn": "starts again in {hours} h {minutes} min",
+        "perScan": "Up to {max} wallets free per scan",
+        "credits": "{credits} credits",
+        "costFree": "Uses 1 of today's free scans ({left} left after this one).",
+        "costFreeCredits": "Uses 1 free scan, plus {credits} credits for the wallets above {max} ({left} credits left after).",
+        "costCredits": "Today's free scans are used: this scan uses {credits} credits, 1 per wallet ({left} left after).",
+        "needPlan": "This list is over the {max} free wallets per scan: it needs {need} credits, and you have {have}.",
+        "needPlanVisitor": "Up to {max} wallets per scan without an account. Sign in with your wallet for more, or scan in your browser.",
+        "needDaily": "Today's {perDay} free scans are used, and this scan needs {need} credits (you have {have}). Free scans {time}.",
+        "needDailyVisitor": "Today's {perDay} free scans are used. Free scans {time}. Scan in your browser, or sign in with your wallet for more.",
+        "buyCredits": "Buy credits",
+        "seeUsage": "See plans"
+      }
     },
     "token-security": {
       "label": "Token contract address",
@@ -5437,7 +5458,8 @@
       "health": "Health",
       "visitors": "What visitors got",
       "providers": "Providers",
-      "updates": "Status updates"
+      "updates": "Status updates",
+      "payments": "Payments"
     },
     "signedInAs": "Signed in as {address} (admin)",
     "viewPublic": "View public status page",
@@ -5651,6 +5673,28 @@
       "restingAll": "Resting (whole provider)",
       "restingSome": "Resting for: {methods}",
       "inUse": "In use"
+    },
+    "payments": {
+      "title": "Payments",
+      "sub": "Crypto payments to the treasury, checked on-chain. Amounts are what was credited (short or late payments by value).",
+      "unavailable": "Payments couldn't be read from the database.",
+      "totals": {
+        "today": "Today (UTC)",
+        "week": "Last 7 days",
+        "month": "This month",
+        "all": "All time"
+      },
+      "count": "{count, plural, one {# payment} other {# payments}}",
+      "days": "Earnings per day, last 14 days",
+      "needsLook": "{count, plural, one {# payment to look at} other {# payments to look at}} (last 30 days: not accepted, still checking, short or late)",
+      "cols": {
+        "when": "When (UTC)",
+        "product": "Product",
+        "paid": "Credited",
+        "payer": "Wallet",
+        "status": "Status"
+      },
+      "none": "No payments yet."
     }
   },
   "pro": {
@@ -5775,7 +5819,8 @@
       "stepSent": "Amount ready",
       "stepConfirming": "Sent, confirming",
       "stepCredited": "Added to your account",
-      "summaryItem": "Product"
+      "summaryItem": "Product",
+      "seeUsage": "Plan and usage"
     },
     "faqTitle": "Questions about Pro",
     "faq": [
@@ -5867,5 +5912,105 @@
     "finalTitle": "Ready for bigger scans?",
     "finalText": "Pick a plan, pay from your wallet, and your limits go up as soon as the payment is confirmed.",
     "finalCta": "Get Pro"
+  },
+  "account": {
+    "title": "Plan and usage",
+    "intro": "Your plan, what you've used today, your credits and your payments. Only you can see this page.",
+    "usage": {
+      "loading": "Loading…",
+      "signInTitle": "Sign in with your wallet",
+      "signInText": "Your plan, credits and payments belong to the wallet you sign in with. Signing in is a free message, never a transaction.",
+      "signIn": "Sign in",
+      "connectAndSignIn": "Connect and sign in",
+      "signingIn": "Check your wallet…",
+      "signInFailed": "Signing in didn't work. Please try again.",
+      "planTitle": "Your plan",
+      "tiers": {
+        "visitor": "Visitor",
+        "free": "Free account",
+        "pro": "Pro"
+      },
+      "proUntil": "Pro until {date}",
+      "proDaysLeft": "{days} days left. Pro doesn't renew automatically.",
+      "freeNote": "Every safety check is free. Pro raises your limits.",
+      "getPro": "Get Pro",
+      "renew": "Add more time",
+      "creditsTitle": "Scan credits",
+      "creditsNote": "1 credit = 1 wallet scanned beyond your free limits. Credits never expire.",
+      "buyCredits": "Buy credits",
+      "todayTitle": "Free server scans today",
+      "scansToday": "{used} of {perDay} free scans used. After that, scans use credits.",
+      "resetsIn": "Starts again in {hours} h {minutes} min (00:00 UTC)",
+      "limitsTitle": "Your limits",
+      "limits": {
+        "serverScanWallets": "Wallets per server scan, free",
+        "serverScansPerDay": "Free server scans a day",
+        "browserScanWallets": "Wallets per scan in your browser",
+        "portfolioWallets": "Portfolio wallets",
+        "watchItems": "Watchlist items",
+        "richExports": "Excel and JSON exports"
+      },
+      "included": "Included",
+      "notIncluded": "Not included",
+      "unlimited": "Unlimited",
+      "historyTitle": "What you used",
+      "historyEmpty": "Nothing yet. Your server scans will be listed here.",
+      "historyHead": {
+        "when": "When",
+        "what": "What",
+        "size": "Size",
+        "cost": "Used"
+      },
+      "kinds": {
+        "server-scan": "Batch scan on CRYPY's servers"
+      },
+      "size": "{wallets} wallets × {chains} chains",
+      "freeScan": "1 free scan",
+      "creditsUsed": "{credits} credits",
+      "freeScanPlusCredits": "1 free scan + {credits} credits",
+      "paymentsTitle": "Payments",
+      "paymentsEmpty": "No payments yet.",
+      "paymentsHead": {
+        "when": "Date",
+        "what": "Product",
+        "amount": "Amount",
+        "status": "Status"
+      },
+      "productNames": {
+        "pro-month": "Pro, 1 month",
+        "pro-year": "Pro, 1 year",
+        "scan-credits": "Scan credits"
+      },
+      "statuses": {
+        "submitted": "Checking",
+        "paid": "Paid",
+        "failed": "Not accepted"
+      },
+      "viewTx": "Transaction",
+      "receipt": "Receipt",
+      "receiptDoc": {
+        "title": "Payment receipt",
+        "number": "Receipt number",
+        "date": "Date paid",
+        "billedTo": "Paid by wallet",
+        "product": "Product",
+        "price": "Price",
+        "paid": "Amount paid",
+        "network": "Network",
+        "paidTo": "Paid to CRYPY's wallet",
+        "transaction": "Transaction hash",
+        "credited": "Added to the account",
+        "creditedDays": "{days} days of Pro",
+        "creditedCredits": "{credits} scan credits",
+        "footer": "Paid in crypto on the blockchain from the wallet above. CRYPY never holds customers' funds. This receipt is for your records."
+      },
+      "loadFailed": "Your history couldn't be loaded right now. Please refresh the page."
+    }
+  },
+  "proBanner": {
+    "endsIn": "Your CRYPY Pro ends in {days} days, on {date}. It doesn't renew automatically.",
+    "endsSoon": "Your CRYPY Pro ends within a day, on {date}. It doesn't renew automatically.",
+    "renew": "Add more time",
+    "dismiss": "Hide this message"
   }
 }

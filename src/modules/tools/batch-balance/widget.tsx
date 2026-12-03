@@ -11,6 +11,7 @@ import { AddressEditor } from "./editor";
 import { type Entry, parseList } from "./parse";
 import { MAX_SCAN_WALLETS } from "@/lib/plans/plans";
 import { refreshPlan, usePlan } from "@/lib/plans/use-plan";
+import { CostLine, ServerUsage, costOf } from "./usage";
 import type { ScanAsset, ScanPrices, ScanRow } from "./results";
 import { type ChainProgress, type JobStatus, ScanProgress } from "./progress";
 import { ResultsView } from "./results-view";
@@ -160,9 +161,16 @@ export function BatchBalanceScanner({
   const following = useRef(0);
   useEffect(() => () => void (following.current += 1), []);
 
-  // Plan limits (lib/plans/plans.ts): prepaid scan credits raise the server limit, up to the largest scan.
+  // Plan limits (lib/plans/plans.ts): prepaid scan credits raise the server limit, up to the largest scan; once
+  // today's free scans are used, a signed-in person scans on credits only (scanCost, the server's own rule).
   const plan = usePlan();
-  const serverMax = Math.min(MAX_SCAN_WALLETS, plan.limits.serverScanWallets + (plan.signedIn ? plan.scanCredits : 0));
+  const freeScansLeft = (plan.today.serverScans ?? 0) < plan.limits.serverScansPerDay;
+  const serverMax = Math.min(
+    MAX_SCAN_WALLETS,
+    freeScansLeft || !plan.signedIn
+      ? plan.limits.serverScanWallets + (plan.signedIn ? plan.scanCredits : 0)
+      : Math.max(plan.scanCredits, 1),
+  );
   const maxAddresses = mode === "browser" ? plan.limits.browserScanWallets : serverMax;
   const parsed = useMemo(() => parseList(text, maxAddresses), [text, maxAddresses]);
   const activeChains = chains.filter((c) => selected.includes(c.key));
@@ -171,7 +179,12 @@ export function BatchBalanceScanner({
     (sum, c) => sum + parsed.entries.length * assets.filter((a) => a.key === "native" || a.chains[c.key]).length,
     0,
   );
-  const canScan = parsed.entries.length > 0 && activeChains.length > 0 && phase !== "scanning";
+  const cost = costOf(plan, parsed.entries.length);
+  const canScan =
+    parsed.entries.length > 0 &&
+    activeChains.length > 0 &&
+    phase !== "scanning" &&
+    (mode === "browser" || !plan.loaded || cost.ok);
   const seconds = estimateSeconds(balances);
   const number = new Intl.NumberFormat(locale);
 
@@ -338,6 +351,8 @@ export function BatchBalanceScanner({
       // Shown below.
     }
     if (!result) return setNotice({ text: s.refused.failed });
+    // Whatever the answer, today's use and credits may have changed (another tab, the last free scan).
+    void refreshPlan();
     if (result.refused === "busy") return setNotice({ text: s.refused.busy });
     if (result.refused === "too-many") return setNotice({ text: fill(s.refused.tooMany, { max: result.maxWallets }) });
     if (result.refused === "daily-limit") {
@@ -351,7 +366,6 @@ export function BatchBalanceScanner({
     if (result.refused === "daily-scans")
       return setNotice({ text: fill(s.refused.dailyScans, { limit: number.format(result.perDay) }), pro: true });
     const at = new Date();
-    if (result.creditsUsed) refreshPlan();
     writeSaved({ jobId: result.jobId, text, selected, tokens, at: at.toISOString() });
     prepare(entries, chainKeys, scanAssets);
     setJob({ id: result.jobId, status: "starting", position: null, startsIn: null });
@@ -662,6 +676,7 @@ export function BatchBalanceScanner({
             parsed={parsed}
             max={maxAddresses}
             proHref={plan.tier === "pro" ? undefined : `/${locale}/pro`}
+            locale={locale}
           />
         </Step>
         <div className="flex flex-col gap-4">
@@ -740,14 +755,11 @@ export function BatchBalanceScanner({
                     ? s.mode.serverNote
                     : fill(s.mode.browserNote, { max: number.format(plan.limits.browserScanWallets) })}
                 </span>
-                <span className="text-muted-foreground">
-                  {value === "server"
-                    ? fill(s.mode.serverLimit, {
-                        max: number.format(serverMax),
-                        perDay: number.format(plan.limits.serverScansPerDay),
-                      })
-                    : s.mode.browserKeepOpen}
-                </span>
+                {value === "server" ? (
+                  <ServerUsage plan={plan} u={s.usage} locale={locale} />
+                ) : (
+                  <span className="text-muted-foreground">{s.mode.browserKeepOpen}</span>
+                )}
               </span>
             </label>
           ))}
@@ -765,7 +777,7 @@ export function BatchBalanceScanner({
 
       <div className="flex flex-col gap-3 rounded-2xl border bg-card p-4 sm:flex-row sm:items-center sm:p-5">
         <div className="min-w-0 flex-1">
-          {canScan ? (
+          {parsed.entries.length > 0 && activeChains.length > 0 ? (
             <>
               <p className="font-semibold">
                 {fill(s.ready, {
@@ -786,6 +798,9 @@ export function BatchBalanceScanner({
             </>
           ) : (
             <p className="text-sm text-muted-foreground">{s.readyNone}</p>
+          )}
+          {mode === "server" && plan.loaded && parsed.entries.length > 0 && activeChains.length > 0 && (
+            <CostLine plan={plan} cost={cost} u={s.usage} locale={locale} />
           )}
         </div>
         <button

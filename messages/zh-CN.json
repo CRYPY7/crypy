@@ -732,7 +732,7 @@
         },
         {
           "q": "我能检查多少个地址？",
-          "a": "无需账户即可免费使用：在 CRYPY 服务器上每次扫描 50 个钱包（每天 3 次），或在浏览器中每次 100 个。用钱包登录后分别为 100 和 200 个（每天 10 次）。CRYPY Pro 两种方式都最多可扫描 10,000 个钱包，扫描额度可用于单次更大的列表。每次扫描都可覆盖 5 个网络中的任意一个，包括原生币和最多 5 个代币。"
+          "a": "无需账户即可免费使用：在 CRYPY 服务器上每次扫描 50 个钱包（每天 3 次），或在浏览器中每次 100 个。用钱包登录后分别为 100 和 200 个（每天 10 次）。CRYPY Pro 两种方式都最多可扫描 10,000 个钱包。扫描额度可用于超出免费上限的钱包，以及当天免费次数用完后的扫描（每个钱包 1 个额度）。每次扫描都可覆盖 5 个网络中的任意一个，包括原生币和最多 5 个代币。"
         },
         {
           "q": "为什么某个地址显示为合约？",
@@ -3301,7 +3301,14 @@
       "unsupported": "你的钱包不支持此请求。请使用这里显示的信息手动添加。",
       "failed": "你的钱包没有响应。请重试，或使用这里显示的信息手动添加。",
       "connectFirst": "此页面上没有找到浏览器钱包。请连接钱包，然后再按一次按钮。"
-    }
+    },
+    "planUsage": "套餐与用量",
+    "tiers": {
+      "visitor": "未登录",
+      "free": "免费",
+      "pro": "Pro"
+    },
+    "credits": "{credits} 个额度"
   },
   "utilities": {
     "common": {
@@ -3700,8 +3707,8 @@
         "stopOther": "停止那个扫描",
         "lost": "此扫描已不在 CRYPY 服务器上（扫描结束后结果保留 1 小时）。请重新扫描以获取最新结果。",
         "failed": "无法开始扫描。请重试。",
-        "planLimit": "您的套餐每次在 CRYPY 服务器上最多扫描 {max} 个钱包。请拆分列表、在浏览器中扫描，或通过 CRYPY Pro 或扫描额度获得更多。",
-        "dailyScans": "您今天在 CRYPY 服务器上的 {limit} 次扫描已用完，将于 UTC 00:00 重置。在浏览器中扫描仍然可用。",
+        "planLimit": "此列表超过您套餐每次 {max} 个免费钱包，且剩余部分的额度不足。请拆分列表、在浏览器中扫描，或购买额度或 CRYPY Pro。",
+        "dailyScans": "您今天在 CRYPY 服务器上的 {limit} 次免费扫描已用完，且额度不足以完成本次扫描。免费扫描将于 UTC 00:00 恢复；在浏览器中扫描仍然可用。",
         "seePro": "查看 CRYPY Pro"
       },
       "crossChecked": "已用第二个节点交叉核对 {compared} 个钱包：全部一致",
@@ -3716,7 +3723,6 @@
         "server": "在 CRYPY 服务器上",
         "serverBadge": "推荐",
         "serverNote": "私密：你的列表和 IP 地址不会到达任何节点服务。刷新或关闭标签页后仍会继续。",
-        "serverLimit": "您的套餐：每次扫描最多 {max} 个钱包，每天 {perDay} 次扫描。",
         "browser": "在我的浏览器中",
         "browserBadge": "永久免费",
         "browserNote": "更大的列表，最多 {max} 个钱包。你的浏览器直接从公共区块链节点读取。",
@@ -3731,7 +3737,22 @@
         "csv": "CSV",
         "json": "JSON（精确数量）"
       },
-      "proBadge": "Pro"
+      "proBadge": "Pro",
+      "usage": {
+        "scansToday": "今日免费扫描：已用 {used} / {perDay} 次",
+        "resetsIn": "{hours} 小时 {minutes} 分钟后恢复",
+        "perScan": "每次扫描最多免费 {max} 个钱包",
+        "credits": "{credits} 个额度",
+        "costFree": "使用今天的 1 次免费扫描（之后还剩 {left} 次）。",
+        "costFreeCredits": "使用 1 次免费扫描，超出 {max} 个的钱包另用 {credits} 个额度（之后剩余 {left} 个额度）。",
+        "costCredits": "今天的免费扫描已用完：本次扫描使用 {credits} 个额度，每个钱包 1 个（之后剩余 {left} 个）。",
+        "needPlan": "此列表超过每次 {max} 个免费钱包：需要 {need} 个额度，您有 {have} 个。",
+        "needPlanVisitor": "不登录时每次扫描最多 {max} 个钱包。用钱包登录可获得更多，或在浏览器中扫描。",
+        "needDaily": "今天的 {perDay} 次免费扫描已用完，本次扫描需要 {need} 个额度（您有 {have} 个）。免费扫描将在{time}。",
+        "needDailyVisitor": "今天的 {perDay} 次免费扫描已用完。免费扫描将在{time}。可在浏览器中扫描，或用钱包登录获得更多。",
+        "buyCredits": "购买额度",
+        "seeUsage": "查看套餐"
+      }
     },
     "token-security": {
       "label": "代币合约地址",
@@ -5551,7 +5572,8 @@
       "sendExactly": "请准确发送",
       "stepSent": "金额已生成",
       "stepConfirming": "已发送，确认中",
-      "stepCredited": "已计入您的账户"
+      "stepCredited": "已计入您的账户",
+      "seeUsage": "套餐与用量"
     },
     "faqTitle": "关于 Pro 的问题",
     "faq": [
@@ -5643,5 +5665,105 @@
     "finalTitle": "准备好进行更大的扫描了吗？",
     "finalText": "选择套餐，从您的钱包付款，付款一经确认，上限立即提高。",
     "finalCta": "获取 Pro"
+  },
+  "account": {
+    "title": "套餐与用量",
+    "intro": "您的套餐、今天的用量、额度和付款记录。只有您能看到此页面。",
+    "usage": {
+      "loading": "加载中…",
+      "signInTitle": "用钱包登录",
+      "signInText": "您的套餐、额度和付款属于您登录所用的钱包。登录只是一条免费消息，绝不是交易。",
+      "signIn": "登录",
+      "connectAndSignIn": "连接并登录",
+      "signingIn": "请查看您的钱包…",
+      "signInFailed": "登录未成功，请重试。",
+      "planTitle": "您的套餐",
+      "tiers": {
+        "visitor": "访客",
+        "free": "免费账户",
+        "pro": "Pro"
+      },
+      "proUntil": "Pro 有效期至 {date}",
+      "proDaysLeft": "还剩 {days} 天。Pro 不会自动续费。",
+      "freeNote": "所有安全检查都是免费的。Pro 会提高您的上限。",
+      "getPro": "获取 Pro",
+      "renew": "延长时间",
+      "creditsTitle": "扫描额度",
+      "creditsNote": "1 个额度 = 超出免费上限后扫描 1 个钱包。额度永不过期。",
+      "buyCredits": "购买额度",
+      "todayTitle": "今日免费服务器扫描",
+      "scansToday": "已用 {used} / {perDay} 次免费扫描。之后的扫描将使用额度。",
+      "resetsIn": "{hours} 小时 {minutes} 分钟后恢复（UTC 00:00）",
+      "limitsTitle": "您的上限",
+      "limits": {
+        "serverScanWallets": "每次服务器扫描的免费钱包数",
+        "serverScansPerDay": "每天免费服务器扫描次数",
+        "browserScanWallets": "浏览器中每次扫描的钱包数",
+        "portfolioWallets": "资产组合钱包数",
+        "watchItems": "监控项目数",
+        "richExports": "Excel 和 JSON 导出"
+      },
+      "included": "包含",
+      "notIncluded": "不包含",
+      "unlimited": "无限制",
+      "historyTitle": "使用记录",
+      "historyEmpty": "暂无记录。您的服务器扫描会显示在这里。",
+      "historyHead": {
+        "when": "时间",
+        "what": "内容",
+        "size": "规模",
+        "cost": "用量"
+      },
+      "kinds": {
+        "server-scan": "在 CRYPY 服务器上的批量扫描"
+      },
+      "size": "{wallets} 个钱包 × {chains} 个网络",
+      "freeScan": "1 次免费扫描",
+      "creditsUsed": "{credits} 个额度",
+      "freeScanPlusCredits": "1 次免费扫描 + {credits} 个额度",
+      "paymentsTitle": "付款",
+      "paymentsEmpty": "还没有付款。",
+      "paymentsHead": {
+        "when": "日期",
+        "what": "产品",
+        "amount": "金额",
+        "status": "状态"
+      },
+      "productNames": {
+        "pro-month": "Pro，1 个月",
+        "pro-year": "Pro，1 年",
+        "scan-credits": "扫描额度"
+      },
+      "statuses": {
+        "submitted": "核对中",
+        "paid": "已付款",
+        "failed": "未接受"
+      },
+      "viewTx": "交易",
+      "receipt": "收据",
+      "receiptDoc": {
+        "title": "付款收据",
+        "number": "收据编号",
+        "date": "付款日期",
+        "billedTo": "付款钱包",
+        "product": "产品",
+        "price": "价格",
+        "paid": "实付金额",
+        "network": "网络",
+        "paidTo": "收款的 CRYPY 钱包",
+        "transaction": "交易哈希",
+        "credited": "已计入账户",
+        "creditedDays": "{days} 天 Pro",
+        "creditedCredits": "{credits} 个扫描额度",
+        "footer": "已从上述钱包在区块链上以加密货币支付。CRYPY 从不托管客户资金。此收据供您留存。"
+      },
+      "loadFailed": "目前无法加载您的记录，请刷新页面。"
+    }
+  },
+  "proBanner": {
+    "endsIn": "您的 CRYPY Pro 将在 {days} 天后（{date}）到期，不会自动续费。",
+    "endsSoon": "您的 CRYPY Pro 将在一天内（{date}）到期，不会自动续费。",
+    "renew": "延长时间",
+    "dismiss": "隐藏此消息"
   }
 }

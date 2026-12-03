@@ -44,6 +44,42 @@ Last updated: 2026-12-03
 | Paid features Part 1: limits, payments, CRYPY Pro (#10) | 🟡 Built 2026-12-03: plan limits, crypto payments, /pro; owner's real payment test pending    |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                          |
 
+## Billing foundation: fair credits, usage, Plan and usage page, reminders, admin payments (2026-12-03)
+
+Owner report: after buying 5,000 credits and using the 10 free scans, the scanner refused ("today's 10 scans used")
+although credits were left; usage and credits weren't visible anywhere. Owner approved the plan: billing foundation
+now, before batch revoke and Bulk scan Pro.
+
+- **Fair credits** (`lib/plans/plans.ts` `scanCost`, the same rule on the page and the server): while today's free
+  scans last, a scan is free up to the plan's wallets per scan and each wallet above costs 1 credit; once they're used,
+  a signed-in person keeps scanning on credits (1 per wallet); visitors are refused past their limits. The free use is
+  taken atomically; if another scan took the last one meanwhile, the scan is priced on credits instead.
+- **Usage record:** new table `usage_events` (migration 0011, with `users.pro_reminder`): one line per server scan of a
+  signed-in person (wallets, chains, free use, credits). Deleted with the account, pruned after 400 days, included in
+  "Download my data" (with payments). `/api/v1/plan` now also returns today's free scans and when they start again;
+  new `/api/v1/usage` (history and payments).
+- **Batch Scanner:** a usage meter under "On CRYPY's servers" (free scans today with a bar, when they start again,
+  free wallets per scan, credits) and a line before the Scan button saying what the scan will use, or why it can't
+  run and what to do (with "Buy credits"). Scan is disabled when the server would refuse. Numbers formatted
+  ("6 / 5,100"). The plan is one shared store on the page and refreshes after every scan.
+- **Plan and usage page** (`/account`, private: noindex, robots-disallowed): plan with end date and days left, credits,
+  today's free scans with a bar and reset time, your limits, what you used (date, scan size, free scan or credits),
+  payments with transaction links and a downloadable receipt (HTML: receipt number, date, wallet, product, price,
+  amount, network, CRYPY's wallet, transaction, what was added). Linked from the wallet menu (plan badge and credits)
+  and from the Pro page.
+- **Pro ending reminders:** a banner on every page in the last 7 days of Pro (only for people who used a wallet on this
+  device; hideable), and Telegram messages 7 days and 1 day before the end (worker job `pro-reminders`, hourly, once
+  each per end date; English like other alerts).
+- **Admin → Payments:** earnings today / 7 days / this month / all time (value actually credited), the last 14 days
+  as bars, payments to look at (not accepted, still checking, short or late) and the last 30 payments.
+- Translations: all new texts in the 6 Beta languages (admin stays English).
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: 762 passed, 79 skipped (new: cost rule, Pro
+reminders incl. sending once, earnings by credited value, usage history and pruning, and the scan route for signed-in
+people: 10 free scans, then credits 1 per wallet, refusal when credits run out, credits only for wallets above the
+free limit). Build passed. Browser, full run: 382 passed, 20 skipped, 0 failed (new: Plan and usage signed out and
+signed in, wallet menu badge and link, scanner meter and cost line; accessibility on /en/account).
+
 ## Pro page redesign (owner request 2026-12-03)
 
 Owner: the Pro page didn't look professional enough; build the redesign directly (no mockup first).

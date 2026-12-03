@@ -9,6 +9,7 @@ import { type Connector, useConnect, useConnection, useDisconnect } from "wagmi"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { cn } from "@/lib/utils";
+import { usePlan } from "@/lib/plans/use-plan";
 import type { WalletStrings } from "../types";
 
 interface Props {
@@ -99,6 +100,7 @@ export function WalletDialog({ strings, locale, dialogOpen, onDialogOpenChange }
                 {chainName ?? connection.chainId}
               </p>
               {!chainName && <p className="text-high">{strings.unsupportedNetwork}</p>}
+              <PlanLink locale={locale} strings={strings} onNavigate={() => onDialogOpenChange(false)} />
               <div className="flex flex-wrap gap-2">
                 <Link
                   href={`/${locale}/address/${connection.address}`}
@@ -249,5 +251,38 @@ function WalletConnectPanel({ uri, strings, onBack }: { uri: string; strings: Wa
         </button>
       </div>
     </div>
+  );
+}
+
+/** The plan's badge and credits, linking to "Plan and usage" (read when the dialog opens). */
+function PlanLink({ locale, strings, onNavigate }: { locale: string; strings: WalletStrings; onNavigate: () => void }) {
+  const plan = usePlan();
+  return (
+    <Link
+      href={`/${locale}/account`}
+      onClick={onNavigate}
+      className="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 hover:border-primary"
+      data-testid="wallet-plan"
+    >
+      <span className="font-medium">{strings.planUsage}</span>
+      {plan.loaded && (
+        <span className="flex items-center gap-2 text-xs">
+          <span
+            className={
+              plan.tier === "pro"
+                ? "rounded-full bg-primary px-2 py-0.5 font-semibold text-primary-foreground"
+                : "rounded-full bg-muted px-2 py-0.5 font-semibold"
+            }
+          >
+            {strings.tiers[plan.tier]}
+          </span>
+          {plan.signedIn && (
+            <span className="text-muted-foreground">
+              {strings.credits.replace("{credits}", new Intl.NumberFormat(locale).format(plan.scanCredits))}
+            </span>
+          )}
+        </span>
+      )}
+    </Link>
   );
 }

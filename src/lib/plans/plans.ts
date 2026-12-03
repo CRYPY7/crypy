@@ -105,3 +105,39 @@ export function limitsJson(tier: Tier): Record<keyof Limits, number | boolean | 
     number | boolean | null
   >;
 }
+
+/**
+ * What a server scan of `wallets` wallets costs (owner decision 2026-12-03, "fair credits"):
+ *  - while today's free scans last, a scan is free up to the plan's wallets per scan, and each wallet above that
+ *    costs 1 credit;
+ *  - once today's free scans are used, a signed-in person can keep scanning on credits: every wallet costs 1 credit;
+ *  - visitors have no credits: past their limits a scan is refused.
+ * The page shows this before a scan starts; the server applies the same rule.
+ */
+export type ScanCost =
+  | { ok: true; freeUse: boolean; credits: number }
+  | { ok: false; reason: "plan-limit" | "daily-scans"; creditsNeeded: number };
+
+export function scanCost(input: {
+  limits: Limits;
+  signedIn: boolean;
+  usedToday: number;
+  credits: number;
+  wallets: number;
+}): ScanCost {
+  const { limits, signedIn, usedToday, credits, wallets } = input;
+  if (usedToday < limits.serverScansPerDay) {
+    const extra = Math.max(0, wallets - limits.serverScanWallets);
+    if (extra === 0) return { ok: true, freeUse: true, credits: 0 };
+    if (signedIn && credits >= extra) return { ok: true, freeUse: true, credits: extra };
+    return { ok: false, reason: "plan-limit", creditsNeeded: extra };
+  }
+  if (signedIn && wallets > 0 && credits >= wallets) return { ok: true, freeUse: false, credits: wallets };
+  return { ok: false, reason: "daily-scans", creditsNeeded: wallets };
+}
+
+/** The next 00:00 UTC, when daily uses start again. */
+export function nextUtcMidnight(now: Date = new Date()): Date {
+  const next = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1));
+  return next;
+}

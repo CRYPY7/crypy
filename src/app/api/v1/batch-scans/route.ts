@@ -7,9 +7,10 @@ import { scanManager } from "@/server/batch-scan/service";
 import { readBodyJson } from "@/server/http/body";
 import { fail, ok } from "@/server/http/response";
 import { clientKey, scanStartLimiter } from "@/server/rate-limit";
-import { MAX_SCAN_WALLETS } from "@/lib/plans/plans";
-import { requestAccess, returnUse, takeUse } from "@/server/plans/access";
+import { MAX_SCAN_WALLETS, nextUtcMidnight, scanCost } from "@/lib/plans/plans";
+import { requestAccess, returnUse, takeUse, usedToday } from "@/server/plans/access";
 import { returnScanCredits, takeScanCredits } from "@/server/plans/credits";
+import { recordUsage } from "@/server/plans/usage";
 
 /** Room for the largest plan; the person's own plan limit is checked below. */
 const MAX_ADDRESSES = MAX_SCAN_WALLETS;
@@ -48,47 +49,65 @@ export async function POST(request: NextRequest) {
     chains.map((chain) => [chain, [...new Set((parsed.data.tokens[chain] ?? []).map((t) => t.toLowerCase()))]]),
   );
   const access = await requestAccess(request);
-  const resetsAt = new Date(`${new Date().toISOString().slice(0, 10)}T00:00:00Z`);
-  resetsAt.setUTCDate(resetsAt.getUTCDate() + 1);
-  const extra = Math.max(0, addresses.length - access.limits.serverScanWallets);
-  if (extra > 0 && (!access.userId || access.scanCredits < extra)) {
-    return ok(
+  const resetsAt = nextUtcMidnight();
+  const signedIn = !!access.userId;
+  // The cost rule is shared with the page (lib/plans/plans.ts scanCost), which shows it before the scan starts.
+  const costFor = (usedToday: number) =>
+    scanCost({
+      limits: access.limits,
+      signedIn,
+      usedToday,
+      credits: access.scanCredits,
+      wallets: addresses.length,
+    });
+  const refuse = (reason: "plan-limit" | "daily-scans", creditsNeeded: number) =>
+    ok(
       {
-        refused: "plan-limit",
+        refused: reason,
         tier: access.tier,
         maxWallets: access.limits.serverScanWallets,
+        perDay: access.limits.serverScansPerDay,
         credits: access.scanCredits,
+        creditsNeeded,
+        resetsAt: resetsAt.toISOString(),
       },
       { sources: [] },
     );
-  }
+
+  let cost: ReturnType<typeof scanCost>;
   try {
-    if (!(await takeUse(access.subject, "server-scan", access.limits.serverScansPerDay))) {
-      return ok(
-        {
-          refused: "daily-scans",
-          tier: access.tier,
-          perDay: access.limits.serverScansPerDay,
-          resetsAt: resetsAt.toISOString(),
-        },
-        { sources: [] },
-      );
+    cost = costFor(await usedToday(access.subject, "server-scan"));
+    if (!cost.ok) return refuse(cost.reason, cost.creditsNeeded);
+    // Take the free daily use atomically; if another scan took the last one meanwhile, price it on credits.
+    if (cost.freeUse && !(await takeUse(access.subject, "server-scan", access.limits.serverScansPerDay))) {
+      cost = costFor(access.limits.serverScansPerDay);
+      if (!cost.ok) return refuse(cost.reason, cost.creditsNeeded);
     }
   } catch {
     return fail("UPSTREAM_UNAVAILABLE");
   }
-  if (extra > 0 && !(await takeScanCredits(access.userId!, extra).catch(() => false))) {
-    await returnUse(access.subject, "server-scan").catch(() => {});
-    return ok(
-      { refused: "plan-limit", tier: access.tier, maxWallets: access.limits.serverScanWallets, credits: 0 },
-      { sources: [] },
-    );
+  const giveBackUse = async () => {
+    if (cost.ok && cost.freeUse) await returnUse(access.subject, "server-scan").catch(() => {});
+  };
+  if (cost.credits > 0 && !(await takeScanCredits(access.userId!, cost.credits).catch(() => false))) {
+    await giveBackUse();
+    return refuse(cost.freeUse ? "plan-limit" : "daily-scans", cost.credits);
   }
   const result = scanManager().create(owner, { chains, addresses, tokens });
   if (result.refused) {
     // The scan didn't start: the day's use and any credits are given back.
-    await returnUse(access.subject, "server-scan").catch(() => {});
-    if (extra > 0) await returnScanCredits(access.userId!, extra).catch(() => {});
+    await giveBackUse();
+    if (cost.credits > 0) await returnScanCredits(access.userId!, cost.credits).catch(() => {});
+    return ok(result, { sources: [] });
   }
-  return ok({ ...result, ...(extra > 0 && !result.refused ? { creditsUsed: extra } : {}) }, { sources: [] });
+  if (access.userId) {
+    await recordUsage(access.userId, {
+      kind: "server-scan",
+      wallets: addresses.length,
+      chains: chains.length,
+      freeUse: cost.freeUse,
+      credits: cost.credits,
+    }).catch(() => {});
+  }
+  return ok({ ...result, creditsUsed: cost.credits, freeUse: cost.freeUse }, { sources: [] });
 }

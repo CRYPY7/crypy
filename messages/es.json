@@ -732,7 +732,7 @@
         },
         {
           "q": "¿Cuántas direcciones puedo revisar?",
-          "a": "Gratis sin cuenta: 50 billeteras por escaneo en los servidores de CRYPY (3 escaneos al día) o 100 en tu navegador. Inicia sesión con tu billetera para tener 100 y 200 (10 escaneos al día). CRYPY Pro escanea hasta 10.000 billeteras de cualquier forma, y los créditos de escaneo cubren una sola lista más grande. Cada escaneo cubre cualquiera de las 5 cadenas, con la moneda nativa y hasta 5 tokens."
+          "a": "Gratis sin cuenta: 50 billeteras por escaneo en los servidores de CRYPY (3 escaneos al día) o 100 en tu navegador. Inicia sesión con tu billetera para tener 100 y 200 (10 escaneos al día). CRYPY Pro escanea hasta 10.000 billeteras de cualquier forma. Los créditos de escaneo cubren las billeteras por encima de tu límite gratis y los escaneos después de los gratis del día (1 crédito por billetera). Cada escaneo cubre cualquiera de las 5 cadenas, con la moneda nativa y hasta 5 tokens."
         },
         {
           "q": "¿Por qué una dirección aparece como contrato?",
@@ -3301,7 +3301,14 @@
       "unsupported": "Tu billetera no admite esta solicitud. Añádela a mano con los datos que se muestran aquí.",
       "failed": "Tu billetera no respondió. Inténtalo de nuevo o añádela a mano con los datos que se muestran aquí.",
       "connectFirst": "No se encontró ninguna billetera de navegador en esta página. Conecta tu billetera y vuelve a pulsar el botón."
-    }
+    },
+    "planUsage": "Plan y uso",
+    "tiers": {
+      "visitor": "Sin sesión",
+      "free": "Gratis",
+      "pro": "Pro"
+    },
+    "credits": "{credits} créditos"
   },
   "utilities": {
     "common": {
@@ -3700,8 +3707,8 @@
         "stopOther": "Detener ese escaneo",
         "lost": "Este escaneo ya no está en los servidores de CRYPY (los resultados se guardan 1 hora después de terminar). Vuelve a escanear para obtener resultados nuevos.",
         "failed": "No se pudo iniciar el escaneo. Vuelve a intentarlo.",
-        "planLimit": "Tu plan escanea hasta {max} billeteras a la vez en los servidores de CRYPY. Divide la lista, escanéala en tu navegador o consigue más con CRYPY Pro o créditos de escaneo.",
-        "dailyScans": "Ya usaste los {limit} escaneos de hoy en los servidores de CRYPY. Se renuevan a las 00:00 UTC. Los escaneos en tu navegador siguen disponibles.",
+        "planLimit": "Esta lista supera las {max} billeteras gratis por escaneo de tu plan y no tienes créditos suficientes para el resto. Divide la lista, escanéala en tu navegador o consigue créditos o CRYPY Pro.",
+        "dailyScans": "Ya usaste los {limit} escaneos gratis de hoy en los servidores de CRYPY y no tienes créditos suficientes para este escaneo. Los escaneos gratis vuelven a las 00:00 UTC; los escaneos en tu navegador siguen disponibles.",
         "seePro": "Ver CRYPY Pro"
       },
       "crossChecked": "{compared} billeteras verificadas con un segundo nodo: todas coinciden",
@@ -3716,7 +3723,6 @@
         "server": "En los servidores de CRYPY",
         "serverBadge": "Recomendado",
         "serverNote": "Privado: tu lista y tu dirección IP nunca llegan a un servicio de nodos. Sigue aunque recargues o cierres la pestaña.",
-        "serverLimit": "Tu plan: hasta {max} billeteras por escaneo, {perDay} escaneos al día.",
         "browser": "En mi navegador",
         "browserBadge": "Siempre gratis",
         "browserNote": "Listas más grandes, hasta {max} billeteras. Tu navegador lee directamente de nodos públicos de la blockchain.",
@@ -3731,7 +3737,22 @@
         "csv": "CSV",
         "json": "JSON (cantidades exactas)"
       },
-      "proBadge": "Pro"
+      "proBadge": "Pro",
+      "usage": {
+        "scansToday": "Escaneos gratis hoy: {used} de {perDay} usados",
+        "resetsIn": "vuelven en {hours} h {minutes} min",
+        "perScan": "Hasta {max} billeteras gratis por escaneo",
+        "credits": "{credits} créditos",
+        "costFree": "Usa 1 de los escaneos gratis de hoy (quedan {left} después de este).",
+        "costFreeCredits": "Usa 1 escaneo gratis, más {credits} créditos por las billeteras por encima de {max} (te quedarán {left} créditos).",
+        "costCredits": "Los escaneos gratis de hoy ya se usaron: este escaneo usa {credits} créditos, 1 por billetera (te quedarán {left}).",
+        "needPlan": "Esta lista supera las {max} billeteras gratis por escaneo: necesita {need} créditos y tienes {have}.",
+        "needPlanVisitor": "Hasta {max} billeteras por escaneo sin cuenta. Inicia sesión con tu billetera para más, o escanea en tu navegador.",
+        "needDaily": "Ya se usaron los {perDay} escaneos gratis de hoy, y este escaneo necesita {need} créditos (tienes {have}). Los escaneos gratis {time}.",
+        "needDailyVisitor": "Ya se usaron los {perDay} escaneos gratis de hoy. Los escaneos gratis {time}. Escanea en tu navegador, o inicia sesión con tu billetera para más.",
+        "buyCredits": "Comprar créditos",
+        "seeUsage": "Ver planes"
+      }
     },
     "token-security": {
       "label": "Dirección del contrato del token",
@@ -5551,7 +5572,8 @@
       "sendExactly": "Envía exactamente",
       "stepSent": "Monto listo",
       "stepConfirming": "Enviado, confirmando",
-      "stepCredited": "Añadido a tu cuenta"
+      "stepCredited": "Añadido a tu cuenta",
+      "seeUsage": "Plan y uso"
     },
     "faqTitle": "Preguntas sobre Pro",
     "faq": [
@@ -5643,5 +5665,105 @@
     "finalTitle": "¿Listo para escaneos más grandes?",
     "finalText": "Elige un plan, paga desde tu billetera y tus límites suben en cuanto se confirma el pago.",
     "finalCta": "Obtener Pro"
+  },
+  "account": {
+    "title": "Plan y uso",
+    "intro": "Tu plan, lo que usaste hoy, tus créditos y tus pagos. Solo tú puedes ver esta página.",
+    "usage": {
+      "loading": "Cargando…",
+      "signInTitle": "Inicia sesión con tu billetera",
+      "signInText": "Tu plan, tus créditos y tus pagos pertenecen a la billetera con la que inicias sesión. Iniciar sesión es un mensaje gratuito, nunca una transacción.",
+      "signIn": "Iniciar sesión",
+      "connectAndSignIn": "Conectar e iniciar sesión",
+      "signingIn": "Revisa tu billetera…",
+      "signInFailed": "No se pudo iniciar sesión. Inténtalo de nuevo.",
+      "planTitle": "Tu plan",
+      "tiers": {
+        "visitor": "Visitante",
+        "free": "Cuenta gratis",
+        "pro": "Pro"
+      },
+      "proUntil": "Pro hasta el {date}",
+      "proDaysLeft": "Quedan {days} días. Pro no se renueva automáticamente.",
+      "freeNote": "Todas las revisiones de seguridad son gratis. Pro aumenta tus límites.",
+      "getPro": "Obtener Pro",
+      "renew": "Añadir más tiempo",
+      "creditsTitle": "Créditos de escaneo",
+      "creditsNote": "1 crédito = 1 billetera escaneada por encima de tus límites gratis. Los créditos nunca caducan.",
+      "buyCredits": "Comprar créditos",
+      "todayTitle": "Escaneos gratis en servidor hoy",
+      "scansToday": "{used} de {perDay} escaneos gratis usados. Después, los escaneos usan créditos.",
+      "resetsIn": "Vuelven en {hours} h {minutes} min (00:00 UTC)",
+      "limitsTitle": "Tus límites",
+      "limits": {
+        "serverScanWallets": "Billeteras por escaneo en servidor, gratis",
+        "serverScansPerDay": "Escaneos gratis en servidor al día",
+        "browserScanWallets": "Billeteras por escaneo en tu navegador",
+        "portfolioWallets": "Billeteras en el portafolio",
+        "watchItems": "Elementos en seguimiento",
+        "richExports": "Exportación a Excel y JSON"
+      },
+      "included": "Incluido",
+      "notIncluded": "No incluido",
+      "unlimited": "Sin límite",
+      "historyTitle": "Lo que usaste",
+      "historyEmpty": "Nada todavía. Aquí aparecerán tus escaneos en servidor.",
+      "historyHead": {
+        "when": "Cuándo",
+        "what": "Qué",
+        "size": "Tamaño",
+        "cost": "Usado"
+      },
+      "kinds": {
+        "server-scan": "Escaneo en lote en los servidores de CRYPY"
+      },
+      "size": "{wallets} billeteras × {chains} cadenas",
+      "freeScan": "1 escaneo gratis",
+      "creditsUsed": "{credits} créditos",
+      "freeScanPlusCredits": "1 escaneo gratis + {credits} créditos",
+      "paymentsTitle": "Pagos",
+      "paymentsEmpty": "Todavía no hay pagos.",
+      "paymentsHead": {
+        "when": "Fecha",
+        "what": "Producto",
+        "amount": "Monto",
+        "status": "Estado"
+      },
+      "productNames": {
+        "pro-month": "Pro, 1 mes",
+        "pro-year": "Pro, 1 año",
+        "scan-credits": "Créditos de escaneo"
+      },
+      "statuses": {
+        "submitted": "Revisando",
+        "paid": "Pagado",
+        "failed": "No aceptado"
+      },
+      "viewTx": "Transacción",
+      "receipt": "Recibo",
+      "receiptDoc": {
+        "title": "Recibo de pago",
+        "number": "Número de recibo",
+        "date": "Fecha de pago",
+        "billedTo": "Pagado por la billetera",
+        "product": "Producto",
+        "price": "Precio",
+        "paid": "Monto pagado",
+        "network": "Red",
+        "paidTo": "Pagado a la billetera de CRYPY",
+        "transaction": "Hash de la transacción",
+        "credited": "Añadido a la cuenta",
+        "creditedDays": "{days} días de Pro",
+        "creditedCredits": "{credits} créditos de escaneo",
+        "footer": "Pagado en cripto en la blockchain desde la billetera indicada. CRYPY nunca guarda fondos de sus clientes. Este recibo es para tus registros."
+      },
+      "loadFailed": "Tu historial no se pudo cargar ahora. Actualiza la página."
+    }
+  },
+  "proBanner": {
+    "endsIn": "Tu CRYPY Pro termina en {days} días, el {date}. No se renueva automáticamente.",
+    "endsSoon": "Tu CRYPY Pro termina en menos de un día, el {date}. No se renueva automáticamente.",
+    "renew": "Añadir más tiempo",
+    "dismiss": "Ocultar este mensaje"
   }
 }

@@ -3,7 +3,7 @@ import { siteUrl } from "@/config/env";
 import { locales } from "@/i18n/locales";
 
 /** Result pages that call blockchain providers on every visit. */
-const RESULT_PAGES = ["address", "tx", "token", "search", "admin"];
+const RESULT_PAGES = ["address", "tx", "token", "search", "admin", "account"];
 
 /**
  * Crawlers may read the site, but not the infinite result pages (addresses, transactions,
@@ -20,9 +20,9 @@ export default function robots(): MetadataRoute.Robots {
       // understand "*" in the middle of a path (Meta's crawler kept opening /en/address/... pages).
       disallow: [
         "/api/",
-        ...RESULT_PAGES.map((page) => `/*/${page}${page === "search" || page === "admin" ? "" : "/"}`),
+        ...RESULT_PAGES.map((page) => `/*/${page}${["search", "admin", "account"].includes(page) ? "" : "/"}`),
         ...locales.flatMap((locale) =>
-          RESULT_PAGES.map((page) => `/${locale}/${page}${page === "search" || page === "admin" ? "" : "/"}`),
+          RESULT_PAGES.map((page) => `/${locale}/${page}${["search", "admin", "account"].includes(page) ? "" : "/"}`),
         ),
       ],
     },

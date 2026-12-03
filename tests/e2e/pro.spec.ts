@@ -80,3 +80,33 @@ test("signed in: an exact quote to CRYPY's wallet; nothing is sent when the wall
   expect(list.data.payments).toEqual([]);
   await expect(main.getByText("No payments yet.")).toBeVisible();
 });
+
+test("Plan and usage: sign-in first, then the plan, credits, today's free scans and empty history", async ({
+  page,
+}) => {
+  await page.goto("/en/account");
+  const main = page.locator("#main");
+  await expect(main.getByRole("heading", { name: "Plan and usage", level: 1 })).toBeVisible();
+  await expect(main.getByTestId("account-signin")).toBeVisible();
+  const robots = await page.locator('meta[name="robots"]').first().getAttribute("content");
+  expect(robots).toContain("noindex");
+
+  const account = privateKeyToAccount(generatePrivateKey());
+  await page.exposeFunction("__testSign", (raw: string) =>
+    account.signMessage({ message: { raw: raw as `0x${string}` } }),
+  );
+  await page.addInitScript(installSigningWallet, account.address);
+  await page.reload();
+  await main.getByRole("button", { name: "Connect and sign in" }).click();
+  await page.getByRole("button", { name: "Test Wallet" }).click();
+  await expect(main.getByTestId("account-plan")).toContainText("Free account", { timeout: 30_000 });
+  await expect(main.getByTestId("account-credits")).toContainText("0");
+  await expect(main.getByTestId("account-today")).toContainText("0 of 10 free scans used");
+  await expect(main.getByText("Nothing yet. Your server scans will be listed here.")).toBeVisible();
+  await expect(main.getByText("No payments yet.")).toBeVisible();
+
+  // The wallet menu shows the plan and links here.
+  await page.getByRole("button", { name: new RegExp(account.address.slice(2, 6), "i") }).click();
+  await expect(page.getByTestId("wallet-plan")).toContainText("Free");
+  await expect(page.getByTestId("wallet-plan")).toHaveAttribute("href", "/en/account");
+});

@@ -732,7 +732,7 @@
         },
         {
           "q": "Tôi kiểm tra được bao nhiêu địa chỉ?",
-          "a": "Miễn phí không cần tài khoản: 50 ví mỗi lần quét trên máy chủ của CRYPY (3 lượt mỗi ngày) hoặc 100 ví trong trình duyệt. Đăng nhập bằng ví để có 100 và 200 ví (10 lượt mỗi ngày). CRYPY Pro quét tối đa 10.000 ví theo cả hai cách, còn tín dụng quét dùng cho một danh sách lớn hơn. Mỗi lần quét bao gồm bất kỳ mạng nào trong 5 mạng, với coin gốc và tối đa 5 token."
+          "a": "Miễn phí không cần tài khoản: 50 ví mỗi lần quét trên máy chủ của CRYPY (3 lượt mỗi ngày) hoặc 100 ví trong trình duyệt. Đăng nhập bằng ví để có 100 và 200 ví (10 lượt mỗi ngày). CRYPY Pro quét tối đa 10.000 ví theo cả hai cách. Tín dụng quét dùng cho các ví vượt giới hạn miễn phí và cho các lần quét sau khi hết lượt miễn phí trong ngày (1 tín dụng mỗi ví). Mỗi lần quét bao gồm bất kỳ mạng nào trong 5 mạng, với coin gốc và tối đa 5 token."
         },
         {
           "q": "Vì sao một địa chỉ hiện là hợp đồng?",
@@ -3301,7 +3301,14 @@
       "unsupported": "Ví của bạn không hỗ trợ yêu cầu này. Hãy thêm thủ công bằng thông tin hiển thị ở đây.",
       "failed": "Ví của bạn không phản hồi. Hãy thử lại hoặc thêm thủ công bằng thông tin hiển thị ở đây.",
       "connectFirst": "Không tìm thấy ví trình duyệt trên trang này. Hãy kết nối ví rồi bấm nút lại."
-    }
+    },
+    "planUsage": "Gói và mức dùng",
+    "tiers": {
+      "visitor": "Chưa đăng nhập",
+      "free": "Miễn phí",
+      "pro": "Pro"
+    },
+    "credits": "{credits} tín dụng"
   },
   "utilities": {
     "common": {
@@ -3700,8 +3707,8 @@
         "stopOther": "Dừng lượt quét đó",
         "lost": "Lượt quét này không còn trên máy chủ của CRYPY (kết quả được giữ 1 giờ sau khi quét xong). Hãy quét lại để có kết quả mới.",
         "failed": "Không thể bắt đầu quét. Vui lòng thử lại.",
-        "planLimit": "Gói của bạn quét tối đa {max} ví mỗi lần trên máy chủ của CRYPY. Hãy chia nhỏ danh sách, quét trong trình duyệt, hoặc quét nhiều hơn với CRYPY Pro hay tín dụng quét.",
-        "dailyScans": "Bạn đã dùng hết {limit} lượt quét hôm nay trên máy chủ của CRYPY. Lượt quét được làm mới lúc 00:00 UTC. Bạn vẫn có thể quét trong trình duyệt.",
+        "planLimit": "Danh sách này vượt {max} ví miễn phí mỗi lần quét của gói và bạn không đủ tín dụng cho phần còn lại. Hãy chia nhỏ danh sách, quét trong trình duyệt, hoặc mua tín dụng hay CRYPY Pro.",
+        "dailyScans": "Bạn đã dùng hết {limit} lượt quét miễn phí hôm nay trên máy chủ của CRYPY và không đủ tín dụng cho lần quét này. Lượt quét miễn phí được làm mới lúc 00:00 UTC; bạn vẫn có thể quét trong trình duyệt.",
         "seePro": "Xem CRYPY Pro"
       },
       "crossChecked": "Đã đối chiếu {compared} ví với nút thứ hai: tất cả khớp",
@@ -3716,7 +3723,6 @@
         "server": "Trên máy chủ của CRYPY",
         "serverBadge": "Khuyên dùng",
         "serverNote": "Riêng tư: danh sách và địa chỉ IP của bạn không bao giờ đến dịch vụ nút mạng nào. Vẫn tiếp tục nếu bạn tải lại hoặc đóng tab.",
-        "serverLimit": "Gói của bạn: tối đa {max} ví mỗi lần quét, {perDay} lượt quét mỗi ngày.",
         "browser": "Trong trình duyệt của tôi",
         "browserBadge": "Luôn miễn phí",
         "browserNote": "Danh sách lớn hơn, tối đa {max} ví. Trình duyệt của bạn đọc trực tiếp từ các nút blockchain công khai.",
@@ -3731,7 +3737,22 @@
         "csv": "CSV",
         "json": "JSON (số lượng chính xác)"
       },
-      "proBadge": "Pro"
+      "proBadge": "Pro",
+      "usage": {
+        "scansToday": "Lượt quét miễn phí hôm nay: đã dùng {used}/{perDay}",
+        "resetsIn": "làm mới sau {hours} giờ {minutes} phút",
+        "perScan": "Tối đa {max} ví miễn phí mỗi lần quét",
+        "credits": "{credits} tín dụng",
+        "costFree": "Dùng 1 lượt quét miễn phí hôm nay (sau lần này còn {left}).",
+        "costFreeCredits": "Dùng 1 lượt quét miễn phí, cộng {credits} tín dụng cho các ví vượt {max} (sau đó còn {left} tín dụng).",
+        "costCredits": "Đã dùng hết lượt quét miễn phí hôm nay: lần quét này dùng {credits} tín dụng, 1 cho mỗi ví (sau đó còn {left}).",
+        "needPlan": "Danh sách vượt {max} ví miễn phí mỗi lần quét: cần {need} tín dụng, bạn có {have}.",
+        "needPlanVisitor": "Không có tài khoản thì tối đa {max} ví mỗi lần quét. Đăng nhập bằng ví để quét nhiều hơn, hoặc quét trong trình duyệt.",
+        "needDaily": "Đã dùng hết {perDay} lượt quét miễn phí hôm nay, và lần quét này cần {need} tín dụng (bạn có {have}). Lượt quét miễn phí {time}.",
+        "needDailyVisitor": "Đã dùng hết {perDay} lượt quét miễn phí hôm nay. Lượt quét miễn phí {time}. Hãy quét trong trình duyệt, hoặc đăng nhập bằng ví để quét nhiều hơn.",
+        "buyCredits": "Mua tín dụng",
+        "seeUsage": "Xem các gói"
+      }
     },
     "token-security": {
       "label": "Địa chỉ hợp đồng token",
@@ -5551,7 +5572,8 @@
       "sendExactly": "Gửi chính xác",
       "stepSent": "Đã có số tiền",
       "stepConfirming": "Đã gửi, đang xác nhận",
-      "stepCredited": "Đã cộng vào tài khoản"
+      "stepCredited": "Đã cộng vào tài khoản",
+      "seeUsage": "Gói và mức dùng"
     },
     "faqTitle": "Câu hỏi về Pro",
     "faq": [
@@ -5643,5 +5665,105 @@
     "finalTitle": "Sẵn sàng quét lớn hơn?",
     "finalText": "Chọn một gói, thanh toán từ ví của bạn, và giới hạn tăng ngay khi khoản thanh toán được xác nhận.",
     "finalCta": "Nâng cấp Pro"
+  },
+  "account": {
+    "title": "Gói và mức dùng",
+    "intro": "Gói của bạn, những gì đã dùng hôm nay, tín dụng và các khoản thanh toán. Chỉ bạn xem được trang này.",
+    "usage": {
+      "loading": "Đang tải…",
+      "signInTitle": "Đăng nhập bằng ví",
+      "signInText": "Gói, tín dụng và thanh toán của bạn thuộc về ví bạn dùng để đăng nhập. Đăng nhập là một tin nhắn miễn phí, không bao giờ là giao dịch.",
+      "signIn": "Đăng nhập",
+      "connectAndSignIn": "Kết nối và đăng nhập",
+      "signingIn": "Hãy kiểm tra ví của bạn…",
+      "signInFailed": "Không đăng nhập được. Vui lòng thử lại.",
+      "planTitle": "Gói của bạn",
+      "tiers": {
+        "visitor": "Khách",
+        "free": "Tài khoản miễn phí",
+        "pro": "Pro"
+      },
+      "proUntil": "Pro đến {date}",
+      "proDaysLeft": "Còn {days} ngày. Pro không tự động gia hạn.",
+      "freeNote": "Mọi kiểm tra an toàn đều miễn phí. Pro nâng giới hạn của bạn.",
+      "getPro": "Nâng cấp Pro",
+      "renew": "Thêm thời gian",
+      "creditsTitle": "Tín dụng quét",
+      "creditsNote": "1 tín dụng = 1 ví được quét vượt giới hạn miễn phí. Tín dụng không bao giờ hết hạn.",
+      "buyCredits": "Mua tín dụng",
+      "todayTitle": "Lượt quét miễn phí trên máy chủ hôm nay",
+      "scansToday": "Đã dùng {used}/{perDay} lượt quét miễn phí. Sau đó, các lần quét sẽ dùng tín dụng.",
+      "resetsIn": "Làm mới sau {hours} giờ {minutes} phút (00:00 UTC)",
+      "limitsTitle": "Giới hạn của bạn",
+      "limits": {
+        "serverScanWallets": "Số ví miễn phí mỗi lần quét trên máy chủ",
+        "serverScansPerDay": "Lượt quét miễn phí trên máy chủ mỗi ngày",
+        "browserScanWallets": "Số ví mỗi lần quét trong trình duyệt",
+        "portfolioWallets": "Số ví trong danh mục",
+        "watchItems": "Số mục theo dõi",
+        "richExports": "Xuất Excel và JSON"
+      },
+      "included": "Có",
+      "notIncluded": "Không có",
+      "unlimited": "Không giới hạn",
+      "historyTitle": "Những gì bạn đã dùng",
+      "historyEmpty": "Chưa có gì. Các lần quét trên máy chủ sẽ hiện ở đây.",
+      "historyHead": {
+        "when": "Khi nào",
+        "what": "Nội dung",
+        "size": "Quy mô",
+        "cost": "Đã dùng"
+      },
+      "kinds": {
+        "server-scan": "Quét hàng loạt trên máy chủ của CRYPY"
+      },
+      "size": "{wallets} ví × {chains} mạng",
+      "freeScan": "1 lượt quét miễn phí",
+      "creditsUsed": "{credits} tín dụng",
+      "freeScanPlusCredits": "1 lượt quét miễn phí + {credits} tín dụng",
+      "paymentsTitle": "Thanh toán",
+      "paymentsEmpty": "Chưa có khoản thanh toán nào.",
+      "paymentsHead": {
+        "when": "Ngày",
+        "what": "Sản phẩm",
+        "amount": "Số tiền",
+        "status": "Trạng thái"
+      },
+      "productNames": {
+        "pro-month": "Pro, 1 tháng",
+        "pro-year": "Pro, 1 năm",
+        "scan-credits": "Tín dụng quét"
+      },
+      "statuses": {
+        "submitted": "Đang kiểm tra",
+        "paid": "Đã thanh toán",
+        "failed": "Không được chấp nhận"
+      },
+      "viewTx": "Giao dịch",
+      "receipt": "Biên nhận",
+      "receiptDoc": {
+        "title": "Biên nhận thanh toán",
+        "number": "Số biên nhận",
+        "date": "Ngày thanh toán",
+        "billedTo": "Ví thanh toán",
+        "product": "Sản phẩm",
+        "price": "Giá",
+        "paid": "Số tiền đã trả",
+        "network": "Mạng",
+        "paidTo": "Ví nhận của CRYPY",
+        "transaction": "Mã hash giao dịch",
+        "credited": "Đã cộng vào tài khoản",
+        "creditedDays": "{days} ngày Pro",
+        "creditedCredits": "{credits} tín dụng quét",
+        "footer": "Đã thanh toán bằng crypto trên blockchain từ ví ở trên. CRYPY không bao giờ giữ tiền của khách hàng. Biên nhận này để bạn lưu giữ."
+      },
+      "loadFailed": "Hiện chưa tải được lịch sử của bạn. Vui lòng tải lại trang."
+    }
+  },
+  "proBanner": {
+    "endsIn": "CRYPY Pro của bạn hết hạn sau {days} ngày, vào {date}. Gói không tự động gia hạn.",
+    "endsSoon": "CRYPY Pro của bạn hết hạn trong vòng một ngày, vào {date}. Gói không tự động gia hạn.",
+    "renew": "Thêm thời gian",
+    "dismiss": "Ẩn thông báo này"
   }
 }

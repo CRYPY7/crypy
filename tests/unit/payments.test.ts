@@ -3,7 +3,7 @@ import { decodeFunctionData, erc20Abi, getAddress } from "viem";
 import { afterAll, describe, expect, it } from "vitest";
 import { TREASURY_ADDRESS, payOption, payOptions } from "@/config/payments";
 import { centsOf, creditFor, extendPlan, nativeAmount, stableAmount } from "@/lib/plans/payment-math";
-import { LIMITS, PRODUCTS, tierOf } from "@/lib/plans/plans";
+import { LIMITS, PRODUCTS, nextUtcMidnight, scanCost, tierOf } from "@/lib/plans/plans";
 import { buildPayment } from "@/wallets/evm/payment";
 
 process.env.PGLITE_DIR = "memory";
@@ -12,6 +12,9 @@ const { payments, users } = await import("@/server/db/schema");
 const access = await import("@/server/plans/access");
 const credits = await import("@/server/plans/credits");
 const svc = await import("@/server/payments/service");
+const usage = await import("@/server/plans/usage");
+const { reminderDue, reminderMessage, runProReminders } = await import("@/server/plans/reminders");
+const { earnedCents } = await import("@/server/payments/admin");
 
 const PAYER = "0xd8da6bf26964af9d7eed9e03e53415d37aa96045";
 const DAY = 86_400_000;
@@ -333,5 +336,103 @@ describe("payments", () => {
     await db.delete(users).where(eq(users.id, userId));
     const [kept] = await db.select().from(payments).where(eq(payments.id, row.id));
     expect(kept).toMatchObject({ id: row.id, userId: null });
+  });
+});
+
+describe("scan cost (shared by the page and the server)", () => {
+  const base = { limits: LIMITS.free, signedIn: true, credits: 0 };
+  it("free while free scans last, credits only above the per-scan limit", () => {
+    expect(scanCost({ ...base, usedToday: 0, wallets: 100 })).toEqual({ ok: true, freeUse: true, credits: 0 });
+    expect(scanCost({ ...base, credits: 50, usedToday: 9, wallets: 130 })).toEqual({
+      ok: true,
+      freeUse: true,
+      credits: 30,
+    });
+    expect(scanCost({ ...base, credits: 10, usedToday: 0, wallets: 130 })).toEqual({
+      ok: false,
+      reason: "plan-limit",
+      creditsNeeded: 30,
+    });
+  });
+  it("after the free scans, every wallet costs a credit; visitors are refused", () => {
+    expect(scanCost({ ...base, credits: 5000, usedToday: 10, wallets: 6 })).toEqual({
+      ok: true,
+      freeUse: false,
+      credits: 6,
+    });
+    expect(scanCost({ ...base, credits: 5, usedToday: 10, wallets: 6 })).toEqual({
+      ok: false,
+      reason: "daily-scans",
+      creditsNeeded: 6,
+    });
+    expect(scanCost({ limits: LIMITS.visitor, signedIn: false, credits: 0, usedToday: 3, wallets: 1 })).toMatchObject({
+      ok: false,
+      reason: "daily-scans",
+    });
+    expect(nextUtcMidnight(new Date("2026-12-03T05:00:00Z")).toISOString()).toBe("2026-12-04T00:00:00.000Z");
+  });
+});
+
+describe("Pro reminders and admin earnings", () => {
+  const until = new Date("2026-12-20T12:00:00Z");
+  it("reminds 7 days and 1 day before, once each", () => {
+    expect(reminderDue(until, new Date("2026-12-10T12:00:00Z"), null)).toBeNull();
+    expect(reminderDue(until, new Date("2026-12-14T12:00:00Z"), null)).toBe("7:2026-12-20");
+    expect(reminderDue(until, new Date("2026-12-15T12:00:00Z"), "7:2026-12-20")).toBeNull();
+    expect(reminderDue(until, new Date("2026-12-20T00:00:00Z"), "7:2026-12-20")).toBe("1:2026-12-20");
+    expect(reminderDue(until, new Date("2026-12-20T06:00:00Z"), "1:2026-12-20")).toBeNull();
+    expect(reminderDue(until, new Date("2026-12-21T00:00:00Z"), null)).toBeNull();
+    // A renewed plan (new end date) is reminded again.
+    expect(reminderDue(new Date("2027-01-19T12:00:00Z"), new Date("2027-01-15T12:00:00Z"), "1:2026-12-20")).toBe(
+      "7:2027-01-19",
+    );
+    const text = reminderMessage(until, new Date("2026-12-14T12:00:00Z"), new URL("https://crypy.org"));
+    expect(text).toContain("in 6 days");
+    expect(text).toContain("https://crypy.org/en/pro#buy");
+  });
+
+  it("sends each reminder once to linked Telegram chats", async () => {
+    const db = await getDb();
+    const now = new Date();
+    const [user] = await db
+      .insert(users)
+      .values({ plan: "pro", planUntil: new Date(now.getTime() + 3 * DAY), telegramChatId: `chat-${Math.random()}` })
+      .returning();
+    const sent: string[] = [];
+    const send = async (chat: string) => void sent.push(chat);
+    expect(await runProReminders({ db, now, send })).toBeGreaterThanOrEqual(1);
+    expect(sent).toContain(user!.telegramChatId);
+    const before = sent.length;
+    await runProReminders({ db, now, send });
+    expect(sent.length).toBe(before);
+  });
+
+  it("earnings count what was credited", () => {
+    const row = { product: "pro-year", cents: 4900, status: "paid", creditedDays: 365, creditedScans: null };
+    expect(earnedCents(row)).toBe(4900);
+    expect(earnedCents({ ...row, creditedDays: 182 })).toBe(Math.round(4900 * (182 / 365)));
+    expect(earnedCents({ ...row, status: "failed" })).toBe(0);
+    expect(
+      earnedCents({ product: "scan-credits", cents: 100, status: "paid", creditedDays: null, creditedScans: 5000 }),
+    ).toBe(100);
+  });
+
+  it("usage history lists the newest first", async () => {
+    const db = await getDb();
+    const [user] = await db.insert(users).values({}).returning();
+    await usage.recordUsage(
+      user!.id,
+      { kind: "server-scan", wallets: 6, chains: 5, freeUse: false, credits: 6 },
+      { db, now: new Date("2026-12-01T00:00:00Z") },
+    );
+    await usage.recordUsage(
+      user!.id,
+      { kind: "server-scan", wallets: 2, chains: 1, freeUse: true, credits: 0 },
+      { db, now: new Date("2026-12-02T00:00:00Z") },
+    );
+    const list = await usage.usageHistory(user!.id, { db });
+    expect(list.map((e) => e.wallets)).toEqual([2, 6]);
+    await usage.pruneUsageEvents({ db, now: new Date("2028-06-01T00:00:00Z") });
+    expect(await usage.usageHistory(user!.id, { db })).toEqual([]);
   });
 });

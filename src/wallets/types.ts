@@ -33,6 +33,11 @@ export interface WalletStrings {
   rejected: string;
   failed: string;
   chains: Record<number, string>;
+  /** Link to the "Plan and usage" page, with the plan's badge. */
+  planUsage: string;
+  tiers: Record<"visitor" | "free" | "pro", string>;
+  /** {credits} */
+  credits: string;
 }
 
 /** Remembered only so a returning user is reconnected silently; holds no keys or addresses. */

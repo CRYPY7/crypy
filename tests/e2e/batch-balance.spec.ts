@@ -171,11 +171,16 @@ test("a list above the visitor's server limit is refused with the way to more; t
 }) => {
   const list = Array.from({ length: 51 }, (_, i) => `0x${(i + 1).toString(16).padStart(40, "0")}`).join("\n");
   await page.goto("/en/tools/batch-balance");
-  await expect(page.getByText("Your plan: up to 50 wallets per scan, 3 scans a day.")).toBeVisible();
+  // The usage meter: today's free scans and the free wallets per scan (lib/plans/plans.ts).
+  const usage = page.getByTestId("scan-usage");
+  await expect(usage).toContainText("Free scans today: 0 of 3 used");
+  await expect(usage).toContainText("Up to 50 wallets free per scan");
   await page.getByRole("textbox", { name: /Address list/ }).fill(list);
   // On CRYPY's servers a visitor scans 50: the rest is marked, with the way to more.
   await expect(page.getByText("50 valid")).toBeVisible();
   await expect(page.getByText("1 over the limit, not scanned")).toBeVisible();
+  // Before scanning, the page says what the scan will use.
+  await expect(page.getByTestId("scan-cost")).toHaveText("Uses 1 of today's free scans (2 left after this one).");
   await expect(page.getByRole("link", { name: "See CRYPY Pro" }).first()).toHaveAttribute("href", "/en/pro");
   // The browser mode takes up to 100.
   await page.getByRole("radio", { name: /In my browser/ }).check();

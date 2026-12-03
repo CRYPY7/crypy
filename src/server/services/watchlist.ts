@@ -1,4 +1,6 @@
 import "server-only";
+import { recentPayments } from "@/server/payments/service";
+import { usageHistory } from "@/server/plans/usage";
 import { LIMITS, tierOf } from "@/lib/plans/plans";
 import { and, asc, count, desc, eq } from "drizzle-orm";
 import { getAddress } from "viem";
@@ -136,7 +138,16 @@ export async function exportAccount(userId: string, db?: Db) {
     .where(eq(sessions.userId, userId));
   return {
     exportedAt: new Date().toISOString(),
-    account: user ? { createdAt: user.createdAt.toISOString(), plan: user.plan } : null,
+    account: user
+      ? {
+          createdAt: user.createdAt.toISOString(),
+          plan: user.plan,
+          planUntil: user.planUntil?.toISOString() ?? null,
+          scanCredits: user.scanCredits,
+        }
+      : null,
+    usage: await usageHistory(userId, { db: database, limit: 200 }),
+    payments: await recentPayments(userId, { db: database, limit: 100 }),
     wallets: wallets.map((w) => ({ accountId: w.accountId, addedAt: w.createdAt.toISOString() })),
     sessions: signedIn.map((s) => ({ startedAt: s.createdAt.toISOString(), expiresAt: s.expiresAt.toISOString() })),
     watchlist: await listWatchItems(userId, database),

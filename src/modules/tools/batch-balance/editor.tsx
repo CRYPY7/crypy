@@ -9,7 +9,7 @@ import type { BatchStrings } from "./widget";
 
 const MAX_FILE_BYTES = 1_000_000;
 
-function noteText(s: BatchStrings, note: LineNote, max: number): string {
+function noteText(s: BatchStrings, note: LineNote, max: string): string {
   switch (note.kind) {
     case "duplicate":
       return fill(s.notes.duplicate, { line: note.firstLine });
@@ -33,6 +33,7 @@ export function AddressEditor({
   parsed,
   max = MAX_ADDRESSES,
   proHref,
+  locale = "en",
 }: {
   s: BatchStrings;
   text: string;
@@ -42,7 +43,9 @@ export function AddressEditor({
   max?: number;
   /** Shown next to "over the limit" when a bigger plan would take the list. */
   proHref?: string;
+  locale?: string;
 }) {
+  const maxText = new Intl.NumberFormat(locale).format(max);
   const area = useRef<HTMLTextAreaElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
   const gutter = useRef<HTMLDivElement>(null);
@@ -166,7 +169,7 @@ export function AddressEditor({
                     <span className="text-transparent">{line || " "}</span>
                     {note && (
                       <span className={cn("ms-3 font-sans text-xs", bad ? "text-critical" : "text-high")}>
-                        {noteText(s, note, max)}
+                        {noteText(s, note, maxText)}
                       </span>
                     )}
                   </div>
@@ -221,7 +224,7 @@ export function AddressEditor({
           </a>
         )}
         <span className="ms-auto text-muted-foreground">
-          {fill(s.countLine, { count: parsed.entries.length, max })}
+          {fill(s.countLine, { count: new Intl.NumberFormat(locale).format(parsed.entries.length), max: maxText })}
         </span>
       </div>
       {fileError && (

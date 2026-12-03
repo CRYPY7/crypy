@@ -33,6 +33,7 @@ export interface CheckoutStrings {
   network: string;
   coin: string;
   summaryTitle: string;
+  seeUsage: string;
   summaryItem: string;
   total: string;
   summaryNote: string;
@@ -381,6 +382,9 @@ export function ProCheckout({
           <span className="text-muted-foreground">
             {fill(s.credits, { count: new Intl.NumberFormat(locale).format(plan.scanCredits) })}
           </span>
+          <a href={`/${locale}/account`} className="ms-auto font-medium text-primary underline">
+            {s.seeUsage}
+          </a>
         </div>
       )}
 

@@ -25,6 +25,8 @@ export const users = pgTable("users", {
   planUntil: timestamp("plan_until", { withTimezone: true }),
   /** Prepaid Bulk scan credits: 1 credit = 1 wallet above the plan's per-scan limit. Never expire. */
   scanCredits: integer("scan_credits").notNull().default(0),
+  /** Last Pro-ending reminder sent, as "<days>:<plan end ISO date>" (server/plans/reminders.ts), so each is sent once. */
+  proReminder: text("pro_reminder"),
   /** Telegram chat that receives alerts (M8 Part 3). Set by the bot when the person presses Start with their code. */
   telegramChatId: text("telegram_chat_id").unique(),
   telegramUsername: text("telegram_username"),
@@ -360,8 +362,33 @@ export const usageCounts = pgTable(
   (t) => [uniqueIndex("usage_counts_key").on(t.subject, t.feature, t.day)],
 );
 
+/**
+ * What a signed-in person used (credits and free daily uses), for their "Plan and usage" page. Deleted with the
+ * account; nothing about visitors is kept here. Kept 400 days (pruned by the worker's housekeeping).
+ */
+export const usageEvents = pgTable(
+  "usage_events",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    /** "server-scan" (later: "batch-revoke", "bulk-scan"). */
+    kind: text("kind").notNull(),
+    /** Wallets in the scan; chains scanned. */
+    wallets: integer("wallets").notNull().default(0),
+    chains: smallint("chains").notNull().default(0),
+    /** Whether a free daily use was spent, and how many credits. */
+    freeUse: boolean("free_use").notNull().default(false),
+    credits: integer("credits").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("usage_events_user").on(t.userId, t.createdAt)],
+);
+
 export const schema = {
   payments,
+  usageEvents,
   usageCounts,
   users,
   accounts,

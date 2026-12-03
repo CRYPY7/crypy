@@ -47,6 +47,7 @@ export interface PaymentView {
   txHash: string | null;
   createdAt: string;
   expiresAt: string;
+  paidAt: string | null;
   creditedDays: number | null;
   creditedScans: number | null;
   /** A code the page translates: not-found, reverted, wrong-sender, no-payment, short, late. */
@@ -69,6 +70,7 @@ export function viewOf(row: PaymentRow): PaymentView {
     txHash: row.txHash,
     createdAt: row.createdAt.toISOString(),
     expiresAt: row.expiresAt.toISOString(),
+    paidAt: row.paidAt?.toISOString() ?? null,
     creditedDays: row.creditedDays,
     creditedScans: row.creditedScans,
     note: row.note,
@@ -135,14 +137,14 @@ export async function paymentFor(userId: string, id: string, options: { db?: Db 
   return row ?? null;
 }
 
-export async function recentPayments(userId: string, options: { db?: Db } = {}) {
+export async function recentPayments(userId: string, options: { db?: Db; limit?: number } = {}) {
   const db = options.db ?? (await getDb());
   const rows = await db
     .select()
     .from(payments)
     .where(and(eq(payments.userId, userId), inArray(payments.status, ["submitted", "paid", "failed"])))
     .orderBy(desc(payments.createdAt))
-    .limit(20);
+    .limit(options.limit ?? 20);
   return rows.map(viewOf);
 }
 

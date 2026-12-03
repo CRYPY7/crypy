@@ -17,6 +17,7 @@ import { builtLocales, isLocale, localeConfigs } from "@/i18n/locales";
 import { pageAlternates } from "@/lib/metadata";
 import { chains } from "@/config/chains";
 import { WalletRoot } from "@/wallets/wallet-root";
+import { ProEndingBanner } from "@/components/pro/pro-ending-banner";
 import { learnPath, localePath, toolPath } from "@/lib/routes";
 import { getCategoryLabels, getToolViews } from "@/lib/tools-view";
 
@@ -101,6 +102,13 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
               rejected: t("wallet.rejected"),
               failed: t("wallet.failed"),
               chains: Object.fromEntries(chains.map((chain) => [chain.evmChainId, t(`chains.${chain.key}`)])),
+              planUsage: t("wallet.planUsage"),
+              tiers: {
+                visitor: t("wallet.tiers.visitor"),
+                free: t("wallet.tiers.free"),
+                pro: t("wallet.tiers.pro"),
+              },
+              credits: t.raw("wallet.credits") as string,
             }}
           >
             <a
@@ -124,6 +132,15 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
                 <div className="hidden lg:block">
                   <LanguageNotice locale={locale} />
                 </div>
+                <ProEndingBanner
+                  locale={locale}
+                  s={{
+                    endsIn: t.raw("proBanner.endsIn") as string,
+                    endsSoon: t.raw("proBanner.endsSoon") as string,
+                    renew: t("proBanner.renew"),
+                    dismiss: t("proBanner.dismiss"),
+                  }}
+                />
                 <main id="main" className="pb-24 md:pb-0">
                   {children}
                 </main>

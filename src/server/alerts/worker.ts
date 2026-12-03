@@ -18,6 +18,8 @@ import { pruneOutcomes } from "@/server/outcomes/store";
 import { pruneSaved } from "@/server/saved/store";
 import { paymentRound } from "@/server/payments/service";
 import { pruneUsage } from "@/server/plans/access";
+import { runProReminders } from "@/server/plans/reminders";
+import { pruneUsageEvents } from "@/server/plans/usage";
 import { pruneTokens } from "@/server/tokens/registry";
 import { PRICE_JOB_MS, runPriceJob } from "@/server/tokens/price-job";
 import { watchVisitorOutcomes } from "@/server/outcomes/watch";
@@ -123,6 +125,7 @@ export function startAlertsWorker(): void {
       await pruneSaved();
       await pruneTokens();
       await pruneUsage();
+      await pruneUsageEvents();
     },
     "housekeeping",
   );
@@ -170,6 +173,17 @@ export function startAlertsWorker(): void {
       },
       "security-lists",
       20_000,
+    );
+  // Pro reminders (owner decision 2026-12-03): Telegram 7 days and 1 day before Pro ends; Pro never renews by itself.
+  if (!skip.has("pro-reminders"))
+    every(
+      60 * 60_000,
+      async () => {
+        const sent = await runProReminders();
+        if (sent) console.log(`[crypy] Pro reminders: ${sent} sent`);
+      },
+      "pro-reminders",
+      120_000,
     );
   // Payments (X-26): reported transactions checked on-chain until they are deep enough; old quotes expired.
   if (!skip.has("payments"))

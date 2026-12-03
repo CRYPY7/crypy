@@ -16,6 +16,7 @@ import { numberFormat } from "@/lib/format/intl";
 import { localePath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { adminAccessFromCookies } from "@/server/admin/auth";
+import { adminPayments } from "@/server/payments/admin";
 import { adminHealth } from "@/server/health/admin";
 import { readTime } from "@/server/health/runner";
 import { outcomesSince } from "@/server/outcomes/store";
@@ -96,14 +97,16 @@ const groups: CheckGroup[] = ["website", "chain", "tool", "alerts", "data", "ser
 async function Dashboard({ locale, address, show }: { locale: Locale; address: string; show?: string }) {
   const t = await getTranslations();
   const now = readTime();
-  const [health, updates, day, week] = await Promise.all([
+  const [health, updates, day, week, pay] = await Promise.all([
     adminHealth(now),
     publicUpdates(now),
     outcomesSince(now - 86_400_000).catch(() => []),
     outcomesSince(now - 7 * 86_400_000).catch(() => []),
+    adminPayments({ now }).catch(() => null),
   ]);
   const weekOf = (tool: string) => week.find((w) => w.tool === tool);
   const n = numberFormat(locale);
+  const usd = (cents: number) => numberFormat(locale, { style: "currency", currency: "USD" }).format(cents / 100);
   const percent = numberFormat(locale, { style: "percent", maximumFractionDigits: 1 });
   const ago = (iso: string) => Math.max(0, Math.floor((now - Date.parse(iso)) / 60_000));
   const label = (id: string) => {
@@ -132,7 +135,7 @@ async function Dashboard({ locale, address, show }: { locale: Locale; address: s
           {t("admin.badge")}
         </span>
         <nav aria-label={t("admin.nav.label")} className="flex flex-wrap gap-1">
-          {(["health", "visitors", "providers", "updates"] as const).map((id) => (
+          {(["health", "visitors", "payments", "providers", "updates"] as const).map((id) => (
             <a key={id} href={`#${id}`} className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-muted">
               {t(`admin.nav.${id}`)}
             </a>
@@ -328,6 +331,101 @@ async function Dashboard({ locale, address, show }: { locale: Locale; address: s
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section id="payments" aria-labelledby="payments-title" className={cn(card, "overflow-hidden")}>
+        <div className="px-4 py-4">
+          <h2 id="payments-title" className="text-lg font-semibold">
+            {t("admin.payments.title")}
+          </h2>
+          <p className="text-sm text-muted-foreground">{t("admin.payments.sub")}</p>
+        </div>
+        {!pay ? (
+          <p className="px-4 pb-4 text-sm text-critical">{t("admin.payments.unavailable")}</p>
+        ) : (
+          <div className="flex flex-col gap-4 px-4 pb-4">
+            <dl className="grid gap-3 sm:grid-cols-4" data-testid="admin-earnings">
+              {(["today", "week", "month", "all"] as const).map((k) => (
+                <div key={k} className="rounded-xl border p-3">
+                  <dt className="text-xs text-muted-foreground">{t(`admin.payments.totals.${k}`)}</dt>
+                  <dd className="text-xl font-bold tabular-nums">{usd(pay.totals[k].cents)}</dd>
+                  <dd className="text-xs text-muted-foreground">
+                    {t("admin.payments.count", { count: pay.totals[k].count })}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div className="flex h-24 items-end gap-1" aria-label={t("admin.payments.days")} role="img">
+              {pay.days.map((d) => {
+                const max = Math.max(1, ...pay.days.map((x) => x.cents));
+                return (
+                  <span
+                    key={d.day}
+                    title={`${d.day}: ${usd(d.cents)} (${d.count})`}
+                    className="flex-1 rounded-t bg-primary/70"
+                    style={{ height: `${Math.max(2, Math.round((d.cents / max) * 100))}%` }}
+                  />
+                );
+              })}
+            </div>
+            {pay.needsLook.length > 0 && (
+              <div className="rounded-xl border border-high/40 bg-high/8 p-3 text-sm" data-testid="admin-payments-look">
+                <p className="font-semibold">{t("admin.payments.needsLook", { count: pay.needsLook.length })}</p>
+                <ul className="mt-1 flex flex-col gap-1">
+                  {pay.needsLook.map((p) => (
+                    <li key={p.id} className="technical text-xs">
+                      {p.at.slice(0, 16).replace("T", " ")} · {p.product} · {p.chain}/{p.coin} · {p.status}
+                      {p.note ? ` (${p.note})` : ""} · {short(p.payer)}
+                      {p.txHash ? ` · ${p.txHash.slice(0, 10)}…` : ""}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div className="overflow-x-auto" tabIndex={0} role="group" aria-labelledby="payments-title">
+              <table className="w-full min-w-[44rem] text-sm">
+                <thead>
+                  <tr className="text-start text-xs tracking-wide text-muted-foreground uppercase">
+                    {(["when", "product", "paid", "payer", "status"] as const).map((col) => (
+                      <th key={col} scope="col" className="px-2 py-2 text-start font-semibold">
+                        {t(`admin.payments.cols.${col}`)}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {pay.recent.length === 0 ? (
+                    <tr>
+                      <td colSpan={5} className="px-2 py-3 text-muted-foreground">
+                        {t("admin.payments.none")}
+                      </td>
+                    </tr>
+                  ) : (
+                    pay.recent.map((p) => (
+                      <tr key={p.id} className="border-t">
+                        <td className="px-2 py-2 whitespace-nowrap tabular-nums">
+                          {p.at.slice(0, 16).replace("T", " ")}
+                        </td>
+                        <td className="px-2 py-2">{p.product}</td>
+                        <td className="px-2 py-2 tabular-nums">
+                          {usd(p.earnedCents)}
+                          <span className="block text-xs text-muted-foreground">
+                            {p.chain} · {p.coin}
+                          </span>
+                        </td>
+                        <td className="technical px-2 py-2 text-xs">{short(p.payer)}</td>
+                        <td className={cn("px-2 py-2", p.status === "failed" && "text-critical")}>
+                          {p.status}
+                          {p.note ? ` (${p.note})` : ""}
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
       </section>
 
       <section aria-labelledby="provider-health-title" className={cn(card, "overflow-hidden")}>

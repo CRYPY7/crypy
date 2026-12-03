@@ -732,7 +732,7 @@
         },
         {
           "q": "Quantos endereços posso verificar?",
-          "a": "Grátis sem conta: 50 carteiras por escaneamento nos servidores da CRYPY (3 escaneamentos por dia) ou 100 no seu navegador. Entre com a sua carteira para ter 100 e 200 (10 escaneamentos por dia). O CRYPY Pro escaneia até 10.000 carteiras nos dois modos, e os créditos de escaneamento cobrem uma única lista maior. Cada escaneamento cobre qualquer uma das 5 redes, com a moeda nativa e até 5 tokens."
+          "a": "Grátis sem conta: 50 carteiras por escaneamento nos servidores da CRYPY (3 escaneamentos por dia) ou 100 no seu navegador. Entre com a sua carteira para ter 100 e 200 (10 escaneamentos por dia). O CRYPY Pro escaneia até 10.000 carteiras nos dois modos. Os créditos de escaneamento cobrem as carteiras acima do seu limite grátis e os escaneamentos depois dos grátis do dia (1 crédito por carteira). Cada escaneamento cobre qualquer uma das 5 redes, com a moeda nativa e até 5 tokens."
         },
         {
           "q": "Por que um endereço aparece como contrato?",
@@ -3301,7 +3301,14 @@
       "unsupported": "Sua carteira não aceita este pedido. Adicione à mão com os dados mostrados aqui.",
       "failed": "Sua carteira não respondeu. Tente de novo ou adicione à mão com os dados mostrados aqui.",
       "connectFirst": "Nenhuma carteira de navegador encontrada nesta página. Conecte sua carteira e aperte o botão de novo."
-    }
+    },
+    "planUsage": "Plano e uso",
+    "tiers": {
+      "visitor": "Sem login",
+      "free": "Grátis",
+      "pro": "Pro"
+    },
+    "credits": "{credits} créditos"
   },
   "utilities": {
     "common": {
@@ -3700,8 +3707,8 @@
         "stopOther": "Interromper esse escaneamento",
         "lost": "Este escaneamento não está mais nos servidores da CRYPY (os resultados ficam guardados por 1 hora depois do fim). Escaneie de novo para ter resultados novos.",
         "failed": "Não foi possível iniciar o escaneamento. Tente de novo.",
-        "planLimit": "Seu plano escaneia até {max} carteiras por vez nos servidores da CRYPY. Divida a lista, escaneie no seu navegador ou consiga mais com o CRYPY Pro ou créditos de escaneamento.",
-        "dailyScans": "Você já usou os {limit} escaneamentos de hoje nos servidores da CRYPY. Eles são renovados às 00:00 UTC. Os escaneamentos no seu navegador continuam disponíveis.",
+        "planLimit": "Esta lista passa das {max} carteiras grátis por escaneamento do seu plano e você não tem créditos suficientes para o restante. Divida a lista, escaneie no seu navegador ou consiga créditos ou o CRYPY Pro.",
+        "dailyScans": "Você já usou os {limit} escaneamentos grátis de hoje nos servidores da CRYPY e não tem créditos suficientes para este escaneamento. Os escaneamentos grátis voltam às 00:00 UTC; os escaneamentos no seu navegador continuam disponíveis.",
         "seePro": "Ver o CRYPY Pro"
       },
       "crossChecked": "{compared} carteiras conferidas com um segundo nó: todas iguais",
@@ -3716,7 +3723,6 @@
         "server": "Nos servidores da CRYPY",
         "serverBadge": "Recomendado",
         "serverNote": "Privado: sua lista e seu endereço IP nunca chegam a um serviço de nós. Continua mesmo se você recarregar ou fechar a aba.",
-        "serverLimit": "Seu plano: até {max} carteiras por escaneamento, {perDay} escaneamentos por dia.",
         "browser": "No meu navegador",
         "browserBadge": "Sempre grátis",
         "browserNote": "Listas maiores, até {max} carteiras. Seu navegador lê direto de nós públicos da blockchain.",
@@ -3731,7 +3737,22 @@
         "csv": "CSV",
         "json": "JSON (valores exatos)"
       },
-      "proBadge": "Pro"
+      "proBadge": "Pro",
+      "usage": {
+        "scansToday": "Escaneamentos grátis hoje: {used} de {perDay} usados",
+        "resetsIn": "voltam em {hours} h {minutes} min",
+        "perScan": "Até {max} carteiras grátis por escaneamento",
+        "credits": "{credits} créditos",
+        "costFree": "Usa 1 dos escaneamentos grátis de hoje (restam {left} depois deste).",
+        "costFreeCredits": "Usa 1 escaneamento grátis, mais {credits} créditos pelas carteiras acima de {max} (restarão {left} créditos).",
+        "costCredits": "Os escaneamentos grátis de hoje já foram usados: este usa {credits} créditos, 1 por carteira (restarão {left}).",
+        "needPlan": "Esta lista passa das {max} carteiras grátis por escaneamento: precisa de {need} créditos e você tem {have}.",
+        "needPlanVisitor": "Até {max} carteiras por escaneamento sem conta. Entre com a sua carteira para mais, ou escaneie no seu navegador.",
+        "needDaily": "Os {perDay} escaneamentos grátis de hoje já foram usados, e este escaneamento precisa de {need} créditos (você tem {have}). Os escaneamentos grátis {time}.",
+        "needDailyVisitor": "Os {perDay} escaneamentos grátis de hoje já foram usados. Os escaneamentos grátis {time}. Escaneie no seu navegador, ou entre com a sua carteira para mais.",
+        "buyCredits": "Comprar créditos",
+        "seeUsage": "Ver planos"
+      }
     },
     "token-security": {
       "label": "Endereço do contrato do token",
@@ -5551,7 +5572,8 @@
       "sendExactly": "Envie exatamente",
       "stepSent": "Valor pronto",
       "stepConfirming": "Enviado, confirmando",
-      "stepCredited": "Adicionado à sua conta"
+      "stepCredited": "Adicionado à sua conta",
+      "seeUsage": "Plano e uso"
     },
     "faqTitle": "Perguntas sobre o Pro",
     "faq": [
@@ -5643,5 +5665,105 @@
     "finalTitle": "Pronto para escaneamentos maiores?",
     "finalText": "Escolha um plano, pague com a sua carteira e seus limites aumentam assim que o pagamento é confirmado.",
     "finalCta": "Assinar o Pro"
+  },
+  "account": {
+    "title": "Plano e uso",
+    "intro": "Seu plano, o que você usou hoje, seus créditos e seus pagamentos. Só você vê esta página.",
+    "usage": {
+      "loading": "Carregando…",
+      "signInTitle": "Entre com a sua carteira",
+      "signInText": "Seu plano, seus créditos e seus pagamentos pertencem à carteira com que você entra. Entrar é uma mensagem gratuita, nunca uma transação.",
+      "signIn": "Entrar",
+      "connectAndSignIn": "Conectar e entrar",
+      "signingIn": "Confira a sua carteira…",
+      "signInFailed": "Não foi possível entrar. Tente de novo.",
+      "planTitle": "Seu plano",
+      "tiers": {
+        "visitor": "Visitante",
+        "free": "Conta grátis",
+        "pro": "Pro"
+      },
+      "proUntil": "Pro até {date}",
+      "proDaysLeft": "Restam {days} dias. O Pro não é renovado automaticamente.",
+      "freeNote": "Todas as verificações de segurança são grátis. O Pro aumenta seus limites.",
+      "getPro": "Assinar o Pro",
+      "renew": "Adicionar mais tempo",
+      "creditsTitle": "Créditos de escaneamento",
+      "creditsNote": "1 crédito = 1 carteira escaneada além dos seus limites grátis. Os créditos nunca expiram.",
+      "buyCredits": "Comprar créditos",
+      "todayTitle": "Escaneamentos grátis no servidor hoje",
+      "scansToday": "{used} de {perDay} escaneamentos grátis usados. Depois disso, os escaneamentos usam créditos.",
+      "resetsIn": "Voltam em {hours} h {minutes} min (00:00 UTC)",
+      "limitsTitle": "Seus limites",
+      "limits": {
+        "serverScanWallets": "Carteiras por escaneamento no servidor, grátis",
+        "serverScansPerDay": "Escaneamentos grátis no servidor por dia",
+        "browserScanWallets": "Carteiras por escaneamento no seu navegador",
+        "portfolioWallets": "Carteiras no portfólio",
+        "watchItems": "Itens monitorados",
+        "richExports": "Exportação para Excel e JSON"
+      },
+      "included": "Incluído",
+      "notIncluded": "Não incluído",
+      "unlimited": "Ilimitado",
+      "historyTitle": "O que você usou",
+      "historyEmpty": "Nada ainda. Seus escaneamentos no servidor aparecerão aqui.",
+      "historyHead": {
+        "when": "Quando",
+        "what": "O quê",
+        "size": "Tamanho",
+        "cost": "Usado"
+      },
+      "kinds": {
+        "server-scan": "Escaneamento em lote nos servidores da CRYPY"
+      },
+      "size": "{wallets} carteiras × {chains} redes",
+      "freeScan": "1 escaneamento grátis",
+      "creditsUsed": "{credits} créditos",
+      "freeScanPlusCredits": "1 escaneamento grátis + {credits} créditos",
+      "paymentsTitle": "Pagamentos",
+      "paymentsEmpty": "Nenhum pagamento ainda.",
+      "paymentsHead": {
+        "when": "Data",
+        "what": "Produto",
+        "amount": "Valor",
+        "status": "Status"
+      },
+      "productNames": {
+        "pro-month": "Pro, 1 mês",
+        "pro-year": "Pro, 1 ano",
+        "scan-credits": "Créditos de escaneamento"
+      },
+      "statuses": {
+        "submitted": "Verificando",
+        "paid": "Pago",
+        "failed": "Não aceito"
+      },
+      "viewTx": "Transação",
+      "receipt": "Recibo",
+      "receiptDoc": {
+        "title": "Recibo de pagamento",
+        "number": "Número do recibo",
+        "date": "Data do pagamento",
+        "billedTo": "Pago pela carteira",
+        "product": "Produto",
+        "price": "Preço",
+        "paid": "Valor pago",
+        "network": "Rede",
+        "paidTo": "Pago para a carteira da CRYPY",
+        "transaction": "Hash da transação",
+        "credited": "Adicionado à conta",
+        "creditedDays": "{days} dias de Pro",
+        "creditedCredits": "{credits} créditos de escaneamento",
+        "footer": "Pago em cripto na blockchain com a carteira acima. A CRYPY nunca guarda fundos de clientes. Este recibo é para os seus registros."
+      },
+      "loadFailed": "Não foi possível carregar o seu histórico agora. Atualize a página."
+    }
+  },
+  "proBanner": {
+    "endsIn": "Seu CRYPY Pro termina em {days} dias, em {date}. Ele não é renovado automaticamente.",
+    "endsSoon": "Seu CRYPY Pro termina em menos de um dia, em {date}. Ele não é renovado automaticamente.",
+    "renew": "Adicionar mais tempo",
+    "dismiss": "Ocultar esta mensagem"
   }
 }
