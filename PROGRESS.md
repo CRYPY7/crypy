@@ -44,6 +44,23 @@ Last updated: 2026-12-03
 | Paid features Part 1: limits, payments, CRYPY Pro (#10) | 🟡 Built 2026-12-03: plan limits, crypto payments, /pro; owner's real payment test pending    |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                          |
 
+## Paid features Part 1: owner's live test and fixes (2026-12-03)
+
+- **Owner's real payments on crypy.org passed:** 6 USDT on BNB Chain (Pro, 05:16 UTC) and 1 USDC on BNB Chain (5,000
+  scan credits, 05:24 UTC, tx 0x8366…bd7e from 0x73f5…39ab), both confirmed on-chain and credited.
+- **Owner decisions:** the legal pages, including the payment paragraphs, were reviewed by the owner's lawyer; the
+  treasury stays the owner's own wallet (no Safe).
+- **Seen on-chain:** within two minutes of the first payment, two look-alike addresses (0xEa59eeD2…97bb and
+  0xeA545a…E7bb) sent 0.00006 USDT to the treasury: address poisoning aimed at whoever copies the treasury address
+  from its history. Checkout never uses copied addresses (it builds the payment itself), so it is unaffected.
+- **Fixed:** the confirmation said "Added: 0 days of Pro, 5000 scan credits"; it now names only what was bought
+  ("5,000 scan credits added", "30 days of Pro added"). Batch revoke isn't built yet (Part 2), so the page no longer
+  sells it as if it were: "Coming soon" beside the $1 batch revoke and the "Batch revokes without a fee" row, and the
+  Pro text and intro say it is coming. All 7 languages.
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit (payments): 19 passed. Build passed. Browser:
+Pro page and its accessibility tests 16 passed (new: batch revoke marked "Coming soon").
+
 ## Paid features Part 1: plan limits, crypto payments and CRYPY Pro (checklist #10, X-26, 2026-12-03)
 
 Owner decisions 2026-12-03: free with limits plus Pro; prices Pro $6/month or $49/year, scan credits $1 per 5,000

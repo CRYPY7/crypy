@@ -5657,14 +5657,14 @@
     "seoTitle": "CRYPY Pro: Bigger Scans, More Wallets, Pay in Crypto | CRYPY",
     "seoDescription": "Every CRYPY safety check stays free. Pro adds 10,000-wallet scans, a 50-wallet portfolio, 50 alerts and Excel exports. Pay in USDT, USDC or native coins.",
     "title": "CRYPY Pro",
-    "intro": "Every safety check stays free, for everyone. Pro is for people who scan, track and watch a lot of wallets: bigger limits, richer exports and free batch revokes.",
+    "intro": "Every safety check stays free, for everyone. Pro is for people who scan, track and watch a lot of wallets: bigger limits and richer exports, with free batch revokes coming soon.",
     "pricesTitle": "Prices",
     "freeName": "Free",
     "freeText": "All safety checks, token and contract scans, approvals, single revokes, transactions, calculators and developer tools. Sign in with your wallet for higher limits and alerts.",
     "proName": "Pro",
     "perMonth": "/ month",
     "orYear": "or {price} a year",
-    "proText": "Scan up to 10,000 wallets, track 50 wallets, watch 50 items, export to Excel and JSON, and revoke approvals in a batch at no fee.",
+    "proText": "Scan up to 10,000 wallets, track 50 wallets, watch 50 items and export to Excel and JSON. Batch revokes at no fee are coming soon.",
     "payAsYouGo": "Pay as you go",
     "creditsLine": "{price} for {wallets} wallet scans above your plan",
     "revokeLine": "{price} per batch revoke (free with Pro)",
@@ -5731,7 +5731,6 @@
       "pay": "Pay from my wallet",
       "paying": "Confirm in your wallet…",
       "waiting": "Payment sent. Waiting for the blockchain to confirm it; this usually takes under a minute.",
-      "paid": "Thank you! Added: {days} days of Pro, {credits} scan credits.",
       "paidPartly": "Payment received and credited by value. {note}",
       "failed": "This payment wasn't accepted. {note}",
       "viewTx": "View the transaction",
@@ -5762,7 +5761,9 @@
         "used": "That transaction has already been used for a payment.",
         "unavailable": "Payments are unavailable right now. Please try again later.",
         "rateLimited": "Too many requests. Please wait a moment."
-      }
+      },
+      "paidPro": "Thank you! {days} days of Pro added to your account.",
+      "paidCredits": "Thank you! {credits} scan credits added to your account."
     },
     "faqTitle": "Questions about Pro",
     "faq": [
@@ -5790,6 +5791,7 @@
         "q": "Do scan credits expire?",
         "a": "No. Each credit covers one wallet above your plan's limit in a server scan."
       }
-    ]
+    ],
+    "soon": "Coming soon"
   }
 }

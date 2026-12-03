@@ -16,6 +16,8 @@ test("the Pro page shows prices, what's always free, and each plan's limits", as
   const row = (name: string) => table.getByRole("row").filter({ has: page.getByRole("rowheader", { name }) });
   await expect(row("Wallets per scan on CRYPY's servers")).toContainText(/50\s*100\s*10,000/);
   await expect(row("Watchlist and alerts")).toContainText(/Sign in\s*3\s*50/);
+  // Batch revoke isn't built yet (Part 2): never sold as if it were.
+  await expect(table.getByRole("rowheader", { name: /Batch revokes without a fee/ })).toContainText("Coming soon");
   // Signed out: the purchase starts with a wallet sign-in, nothing else.
   await expect(main.getByTestId("pro-signin").getByRole("button", { name: "Connect and sign in" })).toBeVisible();
   // Linked from every page.

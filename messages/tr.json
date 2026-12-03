@@ -5433,14 +5433,14 @@
     "seoTitle": "CRYPY Pro: Büyük Taramalar, Kriptoyla Ödeme | CRYPY",
     "seoDescription": "Tüm güvenlik kontrolleri ücretsiz kalır. Pro 10.000 cüzdanlık taramalar, 50 uyarı ve Excel dışa aktarımı ekler. USDT, USDC veya yerel coinlerle ödeyin.",
     "title": "CRYPY Pro",
-    "intro": "Tüm güvenlik kontrolleri herkes için ücretsiz kalır. Pro, çok sayıda cüzdanı tarayan, takip eden ve izleyenler içindir: daha yüksek limitler, daha fazla dışa aktarma biçimi ve ücretsiz toplu iptal.",
+    "intro": "Tüm güvenlik kontrolleri herkes için ücretsiz kalır. Pro, çok sayıda cüzdanı tarayan, takip eden ve izleyenler içindir: daha yüksek limitler ve daha fazla dışa aktarma biçimi; ücretsiz toplu iptal yakında geliyor.",
     "pricesTitle": "Fiyatlar",
     "freeName": "Ücretsiz",
     "freeText": "Tüm güvenlik kontrolleri, token ve sözleşme taramaları, onaylar, tek tek iptal, işlemler, hesap makineleri ve geliştirici araçları. Daha yüksek limitler ve uyarılar için cüzdanınızla giriş yapın.",
     "proName": "Pro",
     "perMonth": "/ ay",
     "orYear": "veya yıllık {price}",
-    "proText": "10.000 cüzdana kadar tarayın, 50 cüzdan takip edin, 50 öğe izleyin, Excel ve JSON'a aktarın ve onayları ücretsiz olarak toplu iptal edin.",
+    "proText": "10.000 cüzdana kadar tarayın, 50 cüzdan takip edin, 50 öğe izleyin ve Excel ile JSON'a aktarın. Ücretsiz toplu iptal yakında geliyor.",
     "payAsYouGo": "Kullandıkça öde",
     "creditsLine": "Planınızın üzerindeki {wallets} cüzdan taraması için {price}",
     "revokeLine": "Toplu iptal başına {price} (Pro ile ücretsiz)",
@@ -5507,7 +5507,6 @@
       "pay": "Cüzdanımdan öde",
       "paying": "Cüzdanınızda onaylayın…",
       "waiting": "Ödeme gönderildi. Blokzincirin onaylaması bekleniyor; bu genellikle bir dakikadan kısa sürer.",
-      "paid": "Teşekkürler! Eklendi: {days} gün Pro, {credits} tarama kredisi.",
       "paidPartly": "Ödeme alındı ve değeri kadar hesabınıza eklendi. {note}",
       "failed": "Bu ödeme kabul edilmedi. {note}",
       "viewTx": "İşlemi görüntüle",
@@ -5538,7 +5537,9 @@
         "used": "Bu işlem zaten bir ödeme için kullanıldı.",
         "unavailable": "Ödemeler şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
         "rateLimited": "Çok fazla istek. Lütfen biraz bekleyin."
-      }
+      },
+      "paidPro": "Teşekkürler! Hesabınıza {days} gün Pro eklendi.",
+      "paidCredits": "Teşekkürler! Hesabınıza {credits} tarama kredisi eklendi."
     },
     "faqTitle": "Pro hakkında sorular",
     "faq": [
@@ -5566,6 +5567,7 @@
         "q": "Tarama kredilerinin süresi dolar mı?",
         "a": "Hayır. Her kredi, sunucu taramasında planınızın limitinin üzerindeki bir cüzdanı karşılar."
       }
-    ]
+    ],
+    "soon": "Yakında"
   }
 }

@@ -5433,14 +5433,14 @@
     "seoTitle": "CRYPY Pro: escaneamentos maiores e pague em cripto | CRYPY",
     "seoDescription": "Todas as verificações de segurança continuam grátis. O Pro adiciona escaneamentos de 10.000 carteiras, 50 alertas e Excel. Pague com USDT, USDC ou nativas.",
     "title": "CRYPY Pro",
-    "intro": "Todas as verificações de segurança continuam grátis, para todos. O Pro é para quem escaneia, acompanha e monitora muitas carteiras: limites maiores, mais formatos de exportação e revogações em lote sem taxa.",
+    "intro": "Todas as verificações de segurança continuam grátis, para todos. O Pro é para quem escaneia, acompanha e monitora muitas carteiras: limites maiores e mais formatos de exportação, com revogações em lote sem taxa em breve.",
     "pricesTitle": "Preços",
     "freeName": "Grátis",
     "freeText": "Todas as verificações de segurança, análises de tokens e contratos, aprovações, revogações individuais, transações, calculadoras e ferramentas para desenvolvedores. Entre com a sua carteira para ter limites maiores e alertas.",
     "proName": "Pro",
     "perMonth": "/ mês",
     "orYear": "ou {price} por ano",
-    "proText": "Escaneie até 10.000 carteiras, acompanhe 50 carteiras, monitore 50 itens, exporte para Excel e JSON e revogue aprovações em lote sem taxa.",
+    "proText": "Escaneie até 10.000 carteiras, acompanhe 50 carteiras, monitore 50 itens e exporte para Excel e JSON. Revogações em lote sem taxa chegam em breve.",
     "payAsYouGo": "Pague pelo uso",
     "creditsLine": "{price} por {wallets} escaneamentos de carteiras acima do seu plano",
     "revokeLine": "{price} por revogação em lote (grátis com o Pro)",
@@ -5507,7 +5507,6 @@
       "pay": "Pagar com a minha carteira",
       "paying": "Confirme na sua carteira…",
       "waiting": "Pagamento enviado. Aguardando a confirmação da blockchain; isso costuma levar menos de um minuto.",
-      "paid": "Obrigado! Adicionado: {days} dias de Pro, {credits} créditos de escaneamento.",
       "paidPartly": "Pagamento recebido e creditado pelo valor. {note}",
       "failed": "Este pagamento não foi aceito. {note}",
       "viewTx": "Ver a transação",
@@ -5538,7 +5537,9 @@
         "used": "Essa transação já foi usada para um pagamento.",
         "unavailable": "Os pagamentos não estão disponíveis agora. Tente mais tarde.",
         "rateLimited": "Muitas solicitações. Aguarde um momento."
-      }
+      },
+      "paidPro": "Obrigado! {days} dias de Pro foram adicionados à sua conta.",
+      "paidCredits": "Obrigado! {credits} créditos de escaneamento foram adicionados à sua conta."
     },
     "faqTitle": "Perguntas sobre o Pro",
     "faq": [
@@ -5566,6 +5567,7 @@
         "q": "Os créditos de escaneamento expiram?",
         "a": "Não. Cada crédito cobre uma carteira acima do limite do seu plano em um escaneamento no servidor."
       }
-    ]
+    ],
+    "soon": "Em breve"
   }
 }

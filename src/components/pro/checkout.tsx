@@ -41,7 +41,8 @@ export interface CheckoutStrings {
   paying: string;
   waiting: string;
   /** {days}, {credits} */
-  paid: string;
+  paidPro: string;
+  paidCredits: string;
   /** {note} */
   paidPartly: string;
   /** {note} */
@@ -426,7 +427,9 @@ export function ProCheckout({
               <CircleCheck className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               {quote.note
                 ? fill(s.paidPartly, { note: noteText(quote.note) })
-                : fill(s.paid, { days: quote.creditedDays ?? 0, credits: quote.creditedScans ?? 0 })}
+                : quote.creditedScans
+                  ? fill(s.paidCredits, { credits: new Intl.NumberFormat(locale).format(quote.creditedScans) })
+                  : fill(s.paidPro, { days: quote.creditedDays ?? 0 })}
             </p>
           )}
           {quote.status === "failed" && (

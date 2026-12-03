@@ -5433,14 +5433,14 @@
     "seoTitle": "CRYPY Pro: quét lớn hơn, thanh toán bằng crypto | CRYPY",
     "seoDescription": "Mọi kiểm tra an toàn vẫn miễn phí. Pro thêm quét 10.000 ví, danh mục 50 ví, 50 cảnh báo và xuất Excel. Thanh toán bằng USDT, USDC hoặc coin gốc.",
     "title": "CRYPY Pro",
-    "intro": "Mọi kiểm tra an toàn vẫn miễn phí cho tất cả mọi người. Pro dành cho người quét, theo dõi và giám sát nhiều ví: giới hạn cao hơn, nhiều định dạng xuất hơn và thu hồi hàng loạt không mất phí.",
+    "intro": "Mọi kiểm tra an toàn vẫn miễn phí cho tất cả mọi người. Pro dành cho người quét, theo dõi và giám sát nhiều ví: giới hạn cao hơn và nhiều định dạng xuất hơn, thu hồi hàng loạt không mất phí sắp ra mắt.",
     "pricesTitle": "Giá",
     "freeName": "Miễn phí",
     "freeText": "Mọi kiểm tra an toàn, quét token và hợp đồng, phê duyệt, thu hồi từng cái, giao dịch, máy tính và công cụ cho nhà phát triển. Đăng nhập bằng ví để có giới hạn cao hơn và cảnh báo.",
     "proName": "Pro",
     "perMonth": "/ tháng",
     "orYear": "hoặc {price} mỗi năm",
-    "proText": "Quét tối đa 10.000 ví, theo dõi 50 ví, giám sát 50 mục, xuất ra Excel và JSON, và thu hồi phê duyệt hàng loạt không mất phí.",
+    "proText": "Quét tối đa 10.000 ví, theo dõi 50 ví, giám sát 50 mục và xuất ra Excel và JSON. Thu hồi hàng loạt không mất phí sắp ra mắt.",
     "payAsYouGo": "Trả theo lượt dùng",
     "creditsLine": "{price} cho {wallets} lượt quét ví vượt gói của bạn",
     "revokeLine": "{price} mỗi lần thu hồi hàng loạt (miễn phí với Pro)",
@@ -5507,7 +5507,6 @@
       "pay": "Thanh toán từ ví của tôi",
       "paying": "Hãy xác nhận trong ví…",
       "waiting": "Đã gửi thanh toán. Đang chờ blockchain xác nhận; thường mất chưa đến một phút.",
-      "paid": "Cảm ơn bạn! Đã cộng: {days} ngày Pro, {credits} tín dụng quét.",
       "paidPartly": "Đã nhận thanh toán và cộng theo giá trị. {note}",
       "failed": "Khoản thanh toán này không được chấp nhận. {note}",
       "viewTx": "Xem giao dịch",
@@ -5538,7 +5537,9 @@
         "used": "Giao dịch đó đã được dùng cho một khoản thanh toán.",
         "unavailable": "Hiện không thể thanh toán. Vui lòng thử lại sau.",
         "rateLimited": "Quá nhiều yêu cầu. Vui lòng chờ một chút."
-      }
+      },
+      "paidPro": "Cảm ơn bạn! Đã cộng {days} ngày Pro vào tài khoản của bạn.",
+      "paidCredits": "Cảm ơn bạn! Đã cộng {credits} tín dụng quét vào tài khoản của bạn."
     },
     "faqTitle": "Câu hỏi về Pro",
     "faq": [
@@ -5566,6 +5567,7 @@
         "q": "Tín dụng quét có hết hạn không?",
         "a": "Không. Mỗi tín dụng bù cho một ví vượt giới hạn gói của bạn trong một lần quét trên máy chủ."
       }
-    ]
+    ],
+    "soon": "Sắp ra mắt"
   }
 }

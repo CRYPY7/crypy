@@ -5433,14 +5433,14 @@
     "seoTitle": "CRYPY Pro: escaneos grandes y pago en cripto | CRYPY",
     "seoDescription": "Todas las revisiones de seguridad siguen gratis. Pro añade escaneos de 10.000 billeteras, 50 alertas y Excel. Paga con USDT, USDC o monedas nativas.",
     "title": "CRYPY Pro",
-    "intro": "Todas las revisiones de seguridad siguen gratis, para todos. Pro es para quienes escanean, siguen y vigilan muchas billeteras: límites más altos, más formatos de exportación y revocaciones en lote sin comisión.",
+    "intro": "Todas las revisiones de seguridad siguen gratis, para todos. Pro es para quienes escanean, siguen y vigilan muchas billeteras: límites más altos y más formatos de exportación, y pronto revocaciones en lote sin comisión.",
     "pricesTitle": "Precios",
     "freeName": "Gratis",
     "freeText": "Todas las revisiones de seguridad, escaneos de tokens y contratos, aprobaciones, revocaciones individuales, transacciones, calculadoras y herramientas para desarrolladores. Inicia sesión con tu billetera para tener límites más altos y alertas.",
     "proName": "Pro",
     "perMonth": "/ mes",
     "orYear": "o {price} al año",
-    "proText": "Escanea hasta 10.000 billeteras, sigue 50 billeteras, vigila 50 elementos, exporta a Excel y JSON, y revoca aprobaciones en lote sin comisión.",
+    "proText": "Escanea hasta 10.000 billeteras, sigue 50 billeteras, vigila 50 elementos y exporta a Excel y JSON. Las revocaciones en lote sin comisión llegarán pronto.",
     "payAsYouGo": "Paga por uso",
     "creditsLine": "{price} por {wallets} escaneos de billeteras por encima de tu plan",
     "revokeLine": "{price} por revocación en lote (gratis con Pro)",
@@ -5507,7 +5507,6 @@
       "pay": "Pagar desde mi billetera",
       "paying": "Confirma en tu billetera…",
       "waiting": "Pago enviado. Esperando a que la blockchain lo confirme; suele tardar menos de un minuto.",
-      "paid": "¡Gracias! Se añadió: {days} días de Pro, {credits} créditos de escaneo.",
       "paidPartly": "Pago recibido y acreditado según su valor. {note}",
       "failed": "Este pago no fue aceptado. {note}",
       "viewTx": "Ver la transacción",
@@ -5538,7 +5537,9 @@
         "used": "Esa transacción ya se usó para un pago.",
         "unavailable": "Los pagos no están disponibles ahora. Inténtalo más tarde.",
         "rateLimited": "Demasiadas solicitudes. Espera un momento."
-      }
+      },
+      "paidPro": "¡Gracias! Se añadieron {days} días de Pro a tu cuenta.",
+      "paidCredits": "¡Gracias! Se añadieron {credits} créditos de escaneo a tu cuenta."
     },
     "faqTitle": "Preguntas sobre Pro",
     "faq": [
@@ -5566,6 +5567,7 @@
         "q": "¿Caducan los créditos de escaneo?",
         "a": "No. Cada crédito cubre una billetera por encima del límite de tu plan en un escaneo en servidor."
       }
-    ]
+    ],
+    "soon": "Próximamente"
   }
 }

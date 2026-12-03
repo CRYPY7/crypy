@@ -92,7 +92,12 @@ export default async function ProPage() {
                 wallets: number.format(PRODUCTS["scan-credits"].scanCredits!),
               })}
             </li>
-            <li>{t("pro.revokeLine", { price: usd(PRODUCTS["batch-revoke"].cents) })}</li>
+            <li>
+              {t("pro.revokeLine", { price: usd(PRODUCTS["batch-revoke"].cents) })}
+              <span className="ms-2 rounded bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
+                {t("pro.soon")}
+              </span>
+            </li>
           </ul>
           <p className="mt-2 text-sm text-muted-foreground">{t("pro.payAsYouGoText")}</p>
         </div>
@@ -122,6 +127,11 @@ export default async function ProPage() {
                 <tr key={row}>
                   <th scope="row" className="p-3 text-start font-normal">
                     {t(`pro.rows.${row}`)}
+                    {row === "freeBatchRevoke" && (
+                      <span className="ms-2 rounded bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
+                        {t("pro.soon")}
+                      </span>
+                    )}
                   </th>
                   {tiers.map((tier) => (
                     <td key={tier} className="p-3 text-center">
