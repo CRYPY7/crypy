@@ -39,7 +39,9 @@ for (const theme of ["dark", "light"] as const) {
       "/en/tokens",
       "/en/status",
       "/en/pro",
+      "/en/hardware-wallets",
       "/en/account",
+      "/en/account/lists",
       "/en/admin",
     ]) {
       test(`no accessibility violations: ${path}`, async ({ page }) => {

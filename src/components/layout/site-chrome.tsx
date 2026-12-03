@@ -139,6 +139,14 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
           <Link
             prefetch={false}
             data-intent-prefetch=""
+            href={localePath(locale, "/hardware-wallets")}
+            className="hover:text-foreground"
+          >
+            {t("nav.hardwareWallets")}
+          </Link>
+          <Link
+            prefetch={false}
+            data-intent-prefetch=""
             href={localePath(locale, "/status")}
             className="hover:text-foreground"
           >

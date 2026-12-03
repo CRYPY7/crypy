@@ -48,7 +48,8 @@
     "beta": "Beta",
     "learn": "Aprenda",
     "status": "Status",
-    "pro": "CRYPY Pro"
+    "pro": "CRYPY Pro",
+    "hardwareWallets": "Carteiras físicas"
   },
   "categories": {
     "all": "Todas",
@@ -5914,5 +5915,69 @@
       "none": "Ainda não há listas salvas.",
       "proHint": "Salve listas, verifique-as de novo toda semana e receba alertas quando os saldos mudarem, com o CRYPY Pro."
     }
+  },
+  "hardwareWallets": {
+    "title": "Carteiras físicas (hardware wallets)",
+    "seoTitle": "Carteiras físicas: como escolher e comprar | CRYPY",
+    "seoDescription": "Por que uma carteira física protege suas criptomoedas, o que comparar e como comprar e configurar com segurança: Ledger, Trezor, Keystone, BitBox e Tangem.",
+    "intro": "Uma carteira física guarda suas chaves em um pequeno dispositivo, então um computador ou celular invadido não consegue assinar por você. Cada transação e aprovação precisa ser confirmada no próprio dispositivo.",
+    "whyTitle": "Por que usar uma",
+    "why": [
+      "Suas chaves nunca tocam seu computador ou celular, então um malware não consegue copiá-las.",
+      "Você vê o que está assinando na tela do próprio dispositivo antes de confirmar.",
+      "Ela funciona com as carteiras que você já usa, como a MetaMask, no dia a dia e com mais proteção."
+    ],
+    "chooseTitle": "O que comparar",
+    "choose": [
+      "Tela: uma tela maior facilita ler o que você está assinando.",
+      "Conexão: USB, Bluetooth, NFC ou códigos QR (air-gapped, nunca conectada).",
+      "Código aberto: se qualquer pessoa pode verificar o código do dispositivo.",
+      "As redes e apps que você usa: confira se são suportados antes de comprar."
+    ],
+    "listTitle": "Carteiras físicas para conhecer",
+    "listNote": "Em ordem alfabética. Preços e ofertas mudam, por isso estão na loja de cada fabricante.",
+    "models": "Modelos: {models}",
+    "rangeTitle": "Na linha de produtos",
+    "visit": "Ir à loja da {brand}",
+    "affiliateTag": "Link de afiliado",
+    "descriptions": {
+      "bitbox": "Fabricada na Suíça pela Shift Crypto. Firmware de código aberto com builds reproduzíveis, uma pequena tela com controles de toque e um cartão microSD para backups. Conecta por USB-C.",
+      "keystone": "Air-gapped: assina lendo códigos QR com a câmera, nunca por cabo ou sem fio. Tela sensível ao toque de 4 polegadas com leitor de digital. Funciona com a MetaMask e outras carteiras por códigos QR.",
+      "ledger": "A maior fabricante; todos os modelos usam um chip Secure Element certificado. Nano S Plus e Nano X têm botões; Nano Gen5, Flex e Stax têm telas sensíveis ao toque E Ink com Bluetooth e NFC. Funciona com a MetaMask e o app Ledger Wallet.",
+      "tangem": "Cartões do tamanho de um cartão bancário, usados encostando no celular (NFC). Os 2 ou 3 cartões de um kit são backup um do outro, então por padrão não há frase de recuperação para anotar; perder todos os cartões significa perder o acesso.",
+      "trezor": "Fabricada pela SatoshiLabs na Tchéquia. Firmware de código aberto e um chip Secure Element. A Safe 3 tem botões; a Safe 5 e a Safe 7 têm telas coloridas sensíveis ao toque, e a Safe 7 adiciona Bluetooth. Funciona com a MetaMask e o app Trezor Suite."
+    },
+    "features": {
+      "touchscreen": "Tela sensível ao toque",
+      "buttons": "Botões",
+      "usb": "USB",
+      "bluetooth": "Bluetooth",
+      "nfc": "NFC",
+      "qr": "Códigos QR (air-gapped)",
+      "openSource": "Código aberto",
+      "secureElement": "Chip Secure Element",
+      "seedless": "Sem frase de recuperação por padrão",
+      "metamask": "Funciona com a MetaMask"
+    },
+    "safetyTitle": "Compre e configure com segurança",
+    "safety": [
+      "Compre apenas na loja do fabricante ou em um revendedor indicado por ele. Os links desta página levam aos fabricantes.",
+      "Confirme que o dispositivo é original com o app do fabricante ao conectá-lo pela primeira vez.",
+      "Configure você mesmo. Nunca use um dispositivo que chegue com frase de recuperação ou PIN já definidos.",
+      "Anote a frase de recuperação em papel ou metal. Nunca tire foto dela, não a digite em lugar nenhum nem guarde online.",
+      "Ninguém nunca vai precisar da sua frase de recuperação: nem o fabricante, nem o suporte, nem a CRYPY. Quem pedir é golpista.",
+      "Leia os avisos de segurança do fabricante e atualize o software do dispositivo pelo app dele."
+    ],
+    "useTitle": "Usando com a CRYPY",
+    "use": [
+      "Conecte pela sua carteira do navegador (por exemplo a MetaMask) e depois conecte essa carteira à CRYPY. A CRYPY nunca precisa da frase de recuperação do dispositivo.",
+      "Verifique e remova aprovações arriscadas com o Verificador de aprovações: cada revogação é confirmada na tela do seu dispositivo.",
+      "Não sabe o que um pedido significa? Cole-o na Verificação de assinaturas antes de confirmar no dispositivo."
+    ],
+    "approvalsLink": "Abrir o Verificador de aprovações",
+    "signatureLink": "Abrir a Verificação de assinaturas",
+    "disclosure": "Alguns links desta página são de afiliado: se você comprar por eles, a CRYPY pode ganhar uma comissão sem custo extra para você. Isso não muda quais carteiras aparecem nem o que esta página diz sobre elas.",
+    "noAffiliate": "A CRYPY não ganha nada com os links desta página.",
+    "notAdvice": "Informação geral, não um conselho para a sua situação. Nenhuma carteira física deixa você totalmente seguro: o dispositivo só assina o que você aprova, então leia sempre o que aparece na tela dele."
   }
 }

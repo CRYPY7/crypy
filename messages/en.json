@@ -48,7 +48,8 @@
     "beta": "Beta",
     "learn": "Learn",
     "status": "Status",
-    "pro": "CRYPY Pro"
+    "pro": "CRYPY Pro",
+    "hardwareWallets": "Hardware wallets"
   },
   "categories": {
     "all": "All",
@@ -6161,5 +6162,69 @@
       "none": "No saved lists yet.",
       "proHint": "Save lists, re-scan them every week and get alerts when balances change, with CRYPY Pro."
     }
+  },
+  "hardwareWallets": {
+    "title": "Hardware wallets",
+    "seoTitle": "Hardware Wallets: How to Choose and Buy Safely | CRYPY",
+    "seoDescription": "Why a hardware wallet protects your crypto, what to compare, and how to buy and set one up safely: Ledger, Trezor, Keystone, BitBox and Tangem.",
+    "intro": "A hardware wallet keeps your keys on a small device, so a hacked computer or phone can't sign for you. Every transaction and approval has to be confirmed on the device itself.",
+    "whyTitle": "Why use one",
+    "why": [
+      "Your keys never touch your computer or phone, so malware can't copy them.",
+      "You see what you're signing on the device's own screen before you confirm it.",
+      "It works with the wallets you already use, such as MetaMask, for everyday use with more protection."
+    ],
+    "chooseTitle": "What to compare",
+    "choose": [
+      "Screen: a bigger screen makes it easier to read what you're signing.",
+      "Connection: USB, Bluetooth, NFC or QR codes (air-gapped, never connected).",
+      "Open source: whether anyone can check the device's code.",
+      "The networks and apps you use: check that they're supported before you buy."
+    ],
+    "listTitle": "Hardware wallets to look at",
+    "listNote": "In alphabetical order. Prices and offers change, so they're on each maker's own store.",
+    "models": "Models: {models}",
+    "rangeTitle": "Across the range",
+    "visit": "Visit {brand}'s store",
+    "affiliateTag": "Affiliate link",
+    "descriptions": {
+      "bitbox": "Made in Switzerland by Shift Crypto. Open-source firmware with reproducible builds, a small screen with touch sliders and a microSD card for backups. Connects by USB-C.",
+      "keystone": "Air-gapped: it signs by scanning QR codes with its camera, never by cable or wireless. A 4-inch touchscreen with a fingerprint sensor. Works with MetaMask and other wallets through QR codes.",
+      "ledger": "The largest maker; every model uses a certified Secure Element chip. Nano S Plus and Nano X have buttons; Nano Gen5, Flex and Stax have E Ink touchscreens with Bluetooth and NFC. Works with MetaMask and the Ledger Wallet app.",
+      "tangem": "Cards the size of a bank card, used by tapping them on your phone (NFC). The 2 or 3 cards in a set back each other up, so by default there's no recovery phrase to write down; losing every card means losing access.",
+      "trezor": "Made by SatoshiLabs in Czechia. Open-source firmware and a Secure Element chip. Safe 3 has buttons; Safe 5 and Safe 7 have colour touchscreens, and Safe 7 adds Bluetooth. Works with MetaMask and the Trezor Suite app."
+    },
+    "features": {
+      "touchscreen": "Touchscreen",
+      "buttons": "Buttons",
+      "usb": "USB",
+      "bluetooth": "Bluetooth",
+      "nfc": "NFC",
+      "qr": "QR codes (air-gapped)",
+      "openSource": "Open source",
+      "secureElement": "Secure Element chip",
+      "seedless": "No recovery phrase by default",
+      "metamask": "Works with MetaMask"
+    },
+    "safetyTitle": "Buy and set it up safely",
+    "safety": [
+      "Buy only from the maker's own store or a reseller the maker lists. The links on this page go to the makers.",
+      "Check that the device is genuine with the maker's app when you first connect it.",
+      "Set it up yourself. Never use a device that arrives with a recovery phrase or PIN already set.",
+      "Write the recovery phrase on paper or metal. Never take a photo of it, type it anywhere or store it online.",
+      "Nobody will ever need your recovery phrase: not the maker, not support and not CRYPY. Anyone who asks is a scammer.",
+      "Read the maker's security notices and update the device's software from its own app."
+    ],
+    "useTitle": "Using it with CRYPY",
+    "use": [
+      "Connect it through your browser wallet (for example MetaMask), then connect that wallet to CRYPY. CRYPY never needs the device's recovery phrase.",
+      "Check and remove risky approvals with the Approval Checker: each revoke is confirmed on your device's screen.",
+      "Not sure what a request means? Paste it into the Signature Check before you confirm it on the device."
+    ],
+    "approvalsLink": "Open the Approval Checker",
+    "signatureLink": "Open the Signature Check",
+    "disclosure": "Some links on this page are affiliate links: if you buy through them, CRYPY may earn a commission at no extra cost to you. It doesn't change which wallets are listed or what this page says about them.",
+    "noAffiliate": "CRYPY earns nothing from the links on this page.",
+    "notAdvice": "General information, not advice for your situation. No hardware wallet makes you completely safe: a device only signs what you approve, so always read what's on its screen."
   }
 }

@@ -48,7 +48,8 @@
     "beta": "Beta",
     "learn": "Aprende",
     "status": "Estado",
-    "pro": "CRYPY Pro"
+    "pro": "CRYPY Pro",
+    "hardwareWallets": "Billeteras físicas"
   },
   "categories": {
     "all": "Todas",
@@ -5914,5 +5915,69 @@
       "none": "Aún no hay listas guardadas.",
       "proHint": "Guarda listas, vuelve a escanearlas cada semana y recibe alertas cuando cambien los saldos, con CRYPY Pro."
     }
+  },
+  "hardwareWallets": {
+    "title": "Billeteras físicas (hardware wallets)",
+    "seoTitle": "Billeteras físicas: cómo elegir y comprar seguro | CRYPY",
+    "seoDescription": "Por qué una billetera física protege tus criptomonedas, qué comparar y cómo comprarla y configurarla con seguridad: Ledger, Trezor, Keystone, BitBox, Tangem.",
+    "intro": "Una billetera física guarda tus claves en un pequeño dispositivo, así un ordenador o teléfono hackeado no puede firmar por ti. Cada transacción y aprobación se confirma en el propio dispositivo.",
+    "whyTitle": "Por qué usar una",
+    "why": [
+      "Tus claves nunca tocan tu ordenador ni tu teléfono, así que un malware no puede copiarlas.",
+      "Ves lo que firmas en la pantalla del propio dispositivo antes de confirmarlo.",
+      "Funciona con las billeteras que ya usas, como MetaMask, para el día a día con más protección."
+    ],
+    "chooseTitle": "Qué comparar",
+    "choose": [
+      "Pantalla: una pantalla más grande facilita leer lo que firmas.",
+      "Conexión: USB, Bluetooth, NFC o códigos QR (air-gapped, nunca conectada).",
+      "Código abierto: si cualquiera puede revisar el código del dispositivo.",
+      "Las redes y aplicaciones que usas: comprueba que estén soportadas antes de comprar."
+    ],
+    "listTitle": "Billeteras físicas a considerar",
+    "listNote": "En orden alfabético. Los precios y ofertas cambian, por eso están en la tienda de cada fabricante.",
+    "models": "Modelos: {models}",
+    "rangeTitle": "En la gama",
+    "visit": "Ir a la tienda de {brand}",
+    "affiliateTag": "Enlace de afiliado",
+    "descriptions": {
+      "bitbox": "Fabricada en Suiza por Shift Crypto. Firmware de código abierto con compilaciones reproducibles, una pequeña pantalla con controles táctiles y una tarjeta microSD para copias de seguridad. Se conecta por USB-C.",
+      "keystone": "Air-gapped: firma escaneando códigos QR con su cámara, nunca por cable ni de forma inalámbrica. Pantalla táctil de 4 pulgadas con sensor de huellas. Funciona con MetaMask y otras billeteras mediante códigos QR.",
+      "ledger": "El mayor fabricante; todos los modelos usan un chip Secure Element certificado. Nano S Plus y Nano X tienen botones; Nano Gen5, Flex y Stax tienen pantallas táctiles E Ink con Bluetooth y NFC. Funciona con MetaMask y la app Ledger Wallet.",
+      "tangem": "Tarjetas del tamaño de una tarjeta bancaria que se usan acercándolas al teléfono (NFC). Las 2 o 3 tarjetas de un juego se respaldan entre sí, así que por defecto no hay frase de recuperación que anotar; perder todas las tarjetas significa perder el acceso.",
+      "trezor": "Fabricada por SatoshiLabs en Chequia. Firmware de código abierto y un chip Secure Element. Safe 3 tiene botones; Safe 5 y Safe 7 tienen pantallas táctiles a color, y Safe 7 añade Bluetooth. Funciona con MetaMask y la app Trezor Suite."
+    },
+    "features": {
+      "touchscreen": "Pantalla táctil",
+      "buttons": "Botones",
+      "usb": "USB",
+      "bluetooth": "Bluetooth",
+      "nfc": "NFC",
+      "qr": "Códigos QR (air-gapped)",
+      "openSource": "Código abierto",
+      "secureElement": "Chip Secure Element",
+      "seedless": "Sin frase de recuperación por defecto",
+      "metamask": "Funciona con MetaMask"
+    },
+    "safetyTitle": "Cómprala y configúrala con seguridad",
+    "safety": [
+      "Compra solo en la tienda del fabricante o en un revendedor que el fabricante indique. Los enlaces de esta página llevan a los fabricantes.",
+      "Comprueba que el dispositivo es auténtico con la app del fabricante al conectarlo por primera vez.",
+      "Configúralo tú mismo. Nunca uses un dispositivo que llegue con una frase de recuperación o un PIN ya puestos.",
+      "Escribe la frase de recuperación en papel o metal. Nunca le hagas una foto, no la escribas en ningún sitio ni la guardes en línea.",
+      "Nadie necesitará nunca tu frase de recuperación: ni el fabricante, ni el soporte, ni CRYPY. Quien la pida es un estafador.",
+      "Lee los avisos de seguridad del fabricante y actualiza el software del dispositivo desde su propia app."
+    ],
+    "useTitle": "Usarla con CRYPY",
+    "use": [
+      "Conéctala a través de tu billetera del navegador (por ejemplo MetaMask) y luego conecta esa billetera a CRYPY. CRYPY nunca necesita la frase de recuperación del dispositivo.",
+      "Revisa y quita aprobaciones peligrosas con el Verificador de aprobaciones: cada revocación se confirma en la pantalla de tu dispositivo.",
+      "¿No sabes qué significa una solicitud? Pégala en la Revisión de firmas antes de confirmarla en el dispositivo."
+    ],
+    "approvalsLink": "Abrir el Verificador de aprobaciones",
+    "signatureLink": "Abrir la Revisión de firmas",
+    "disclosure": "Algunos enlaces de esta página son de afiliado: si compras a través de ellos, CRYPY puede ganar una comisión sin coste extra para ti. Eso no cambia qué billeteras aparecen ni lo que esta página dice de ellas.",
+    "noAffiliate": "CRYPY no gana nada con los enlaces de esta página.",
+    "notAdvice": "Información general, no un consejo para tu situación. Ninguna billetera física te hace totalmente seguro: un dispositivo solo firma lo que tú apruebas, así que lee siempre lo que muestra su pantalla."
   }
 }

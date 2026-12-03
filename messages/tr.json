@@ -48,7 +48,8 @@
     "beta": "Beta",
     "learn": "Öğren",
     "status": "Durum",
-    "pro": "CRYPY Pro"
+    "pro": "CRYPY Pro",
+    "hardwareWallets": "Donanım cüzdanları"
   },
   "categories": {
     "all": "Tümü",
@@ -5914,5 +5915,69 @@
       "none": "Henüz kayıtlı liste yok.",
       "proHint": "CRYPY Pro ile listeleri kaydedin, her hafta yeniden tarayın ve bakiyeler değiştiğinde uyarı alın."
     }
+  },
+  "hardwareWallets": {
+    "title": "Donanım cüzdanları",
+    "seoTitle": "Donanım Cüzdanları: Nasıl Seçilir ve Güvenle Alınır | CRYPY",
+    "seoDescription": "Donanım cüzdanı kriptonuzu neden korur, nelere bakılır, nasıl güvenle alınır ve kurulur: Ledger, Trezor, Keystone, BitBox ve Tangem karşılaştırması.",
+    "intro": "Donanım cüzdanı anahtarlarınızı küçük bir cihazda tutar; böylece ele geçirilmiş bir bilgisayar veya telefon sizin yerinize imza atamaz. Her işlem ve onay cihazın kendisinde onaylanmalıdır.",
+    "whyTitle": "Neden kullanmalı",
+    "why": [
+      "Anahtarlarınız bilgisayarınıza veya telefonunuza hiç değmez, bu yüzden kötü amaçlı yazılım onları kopyalayamaz.",
+      "Onaylamadan önce neyi imzaladığınızı cihazın kendi ekranında görürsünüz.",
+      "MetaMask gibi zaten kullandığınız cüzdanlarla çalışır; günlük kullanımda daha fazla koruma sağlar."
+    ],
+    "chooseTitle": "Nelere bakmalı",
+    "choose": [
+      "Ekran: büyük ekran, neyi imzaladığınızı okumayı kolaylaştırır.",
+      "Bağlantı: USB, Bluetooth, NFC veya QR kodları (air-gapped, hiç bağlanmaz).",
+      "Açık kaynak: cihazın kodunu herkesin inceleyip inceleyemeyeceği.",
+      "Kullandığınız ağlar ve uygulamalar: almadan önce desteklendiklerini kontrol edin."
+    ],
+    "listTitle": "Göz atabileceğiniz donanım cüzdanları",
+    "listNote": "Alfabetik sırayla. Fiyatlar ve kampanyalar değişir; bu yüzden her üreticinin kendi mağazasında yer alır.",
+    "models": "Modeller: {models}",
+    "rangeTitle": "Ürün yelpazesinde",
+    "visit": "{brand} mağazasına git",
+    "affiliateTag": "Satış ortaklığı bağlantısı",
+    "descriptions": {
+      "bitbox": "İsviçre'de Shift Crypto tarafından üretilir. Yeniden üretilebilir derlemelere sahip açık kaynak yazılım, dokunmatik kaydırıcılı küçük bir ekran ve yedekler için microSD kart. USB-C ile bağlanır.",
+      "keystone": "Air-gapped: kamerasıyla QR kodları tarayarak imzalar; kablo veya kablosuz bağlantı kullanmaz. Parmak izi sensörlü 4 inç dokunmatik ekran. QR kodlarıyla MetaMask ve diğer cüzdanlarla çalışır.",
+      "ledger": "En büyük üretici; tüm modellerde sertifikalı bir Secure Element çipi vardır. Nano S Plus ve Nano X düğmelidir; Nano Gen5, Flex ve Stax'ta Bluetooth ve NFC'li E Ink dokunmatik ekran bulunur. MetaMask ve Ledger Wallet uygulamasıyla çalışır.",
+      "tangem": "Banka kartı boyutunda kartlar; telefona dokundurarak kullanılır (NFC). Setteki 2 veya 3 kart birbirini yedekler; bu yüzden varsayılan olarak yazılacak bir kurtarma ifadesi yoktur. Tüm kartları kaybetmek erişimi kaybetmek demektir.",
+      "trezor": "Çekya'da SatoshiLabs tarafından üretilir. Açık kaynak yazılım ve Secure Element çipi. Safe 3 düğmelidir; Safe 5 ve Safe 7'de renkli dokunmatik ekran vardır, Safe 7 ayrıca Bluetooth ekler. MetaMask ve Trezor Suite uygulamasıyla çalışır."
+    },
+    "features": {
+      "touchscreen": "Dokunmatik ekran",
+      "buttons": "Düğmeler",
+      "usb": "USB",
+      "bluetooth": "Bluetooth",
+      "nfc": "NFC",
+      "qr": "QR kodları (air-gapped)",
+      "openSource": "Açık kaynak",
+      "secureElement": "Secure Element çipi",
+      "seedless": "Varsayılan olarak kurtarma ifadesi yok",
+      "metamask": "MetaMask ile çalışır"
+    },
+    "safetyTitle": "Güvenle alın ve kurun",
+    "safety": [
+      "Yalnızca üreticinin kendi mağazasından veya üreticinin listelediği bir satıcıdan alın. Bu sayfadaki bağlantılar üreticilere gider.",
+      "İlk bağladığınızda cihazın orijinal olduğunu üreticinin uygulamasıyla doğrulayın.",
+      "Kurulumu kendiniz yapın. Kurtarma ifadesi veya PIN önceden ayarlanmış gelen bir cihazı asla kullanmayın.",
+      "Kurtarma ifadesini kâğıda veya metale yazın. Asla fotoğrafını çekmeyin, hiçbir yere yazmayın, çevrimiçi saklamayın.",
+      "Kurtarma ifadenize kimsenin ihtiyacı yoktur: ne üreticinin, ne desteğin, ne de CRYPY'nin. İsteyen kişi dolandırıcıdır.",
+      "Üreticinin güvenlik duyurularını takip edin ve cihaz yazılımını kendi uygulamasından güncelleyin."
+    ],
+    "useTitle": "CRYPY ile kullanmak",
+    "use": [
+      "Cihazı tarayıcı cüzdanınız (örneğin MetaMask) üzerinden bağlayın, sonra o cüzdanı CRYPY'ye bağlayın. CRYPY cihazın kurtarma ifadesine asla ihtiyaç duymaz.",
+      "Riskli onayları Onay Denetleyicisi ile kontrol edip kaldırın: her iptal cihazınızın ekranında onaylanır.",
+      "Bir isteğin ne anlama geldiğinden emin değil misiniz? Cihazda onaylamadan önce İmza Kontrolü'ne yapıştırın."
+    ],
+    "approvalsLink": "Onay Denetleyicisi'ni aç",
+    "signatureLink": "İmza Kontrolü'nü aç",
+    "disclosure": "Bu sayfadaki bazı bağlantılar satış ortaklığı bağlantılarıdır: bunlar üzerinden satın alırsanız CRYPY, size ek maliyet olmadan komisyon kazanabilir. Bu, hangi cüzdanların listelendiğini veya bu sayfada onlar hakkında yazılanları değiştirmez.",
+    "noAffiliate": "CRYPY bu sayfadaki bağlantılardan hiçbir şey kazanmaz.",
+    "notAdvice": "Genel bilgidir, durumunuza özel tavsiye değildir. Hiçbir donanım cüzdanı sizi tamamen güvende tutmaz: cihaz yalnızca onayladığınız şeyi imzalar, bu yüzden ekranında yazanı her zaman okuyun."
   }
 }

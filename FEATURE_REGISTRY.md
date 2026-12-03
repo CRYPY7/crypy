@@ -68,4 +68,7 @@ make). The checklist decides the order; this registry keeps the catalog statuses
   Pro; single revokes stay free. See ARCHITECTURE.md §12z.
 - **Paid features Part 3, built 2026-12-03 (checklist #12):** Bulk scan Pro (X-28 → Built): saved lists (20 × up to
   10,000 wallets), re-scans on request, weekly (any size) or daily (≤ 2,000), what changed between scans, Telegram
-  alerts, last 5 scans kept. Next: affiliate page (#13). See ARCHITECTURE.md §12za.
+  alerts, last 5 scans kept. See ARCHITECTURE.md §12za.
+- **Paid features Part 4, built 2026-12-03 (checklist #13):** hardware wallets page (X-30 → Built): /hardware-wallets
+  with five makers, safety steps and affiliate links the owner adds in `src/config/hardware-wallets.ts`. All 13 "make
+  first" items of the checklist are built.

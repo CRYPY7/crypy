@@ -42,9 +42,32 @@ Last updated: 2026-12-03
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
 | Paid features Part 1: limits, payments, CRYPY Pro (#10) | 🟡 Built 2026-12-03: plan limits, crypto payments, /pro; owner's real payment test pending         |
+| Paid features Part 4: hardware wallets page (#13)       | ✅ Built 2026-12-03: /hardware-wallets; owner adds affiliate links when approved                   |
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## Paid features Part 4: hardware wallets page (X-30, 2026-12-03)
+
+Owner approved ("go next").
+
+- **Page `/hardware-wallets`** (indexable, in the sitemap, linked from every page's footer): why use a hardware
+  wallet, what to compare, five makers in alphabetical order (BitBox, Keystone, Ledger, Tangem, Trezor) with their
+  current models, a plain description and feature chips, a button to each maker's own store (new tab), how to buy
+  and set one up safely, how to use it with CRYPY (Approval Checker, Signature Check), and a "not advice" note.
+- **Affiliate links:** `src/config/hardware-wallets.ts`, one entry per maker with `url` (the maker's store) and
+  `affiliateUrl` (empty). When the owner adds an https affiliate link, the button uses it with
+  `rel="sponsored nofollow noopener noreferrer"`, shows "Affiliate link", and the page shows the disclosure; until then
+  it says "CRYPY earns nothing from the links on this page". No prices, ratings or reviews (prices change; the makers'
+  stores are the source); the order is alphabetical and never depends on a commission. No logos (trademarks).
+- Facts checked on 2026-12-03 against the makers' sites and 2026 reviews (lineups: Ledger Nano S Plus, Nano X, Nano
+  Gen5, Flex, Stax; Trezor Safe 3, 5, 7; Keystone 3 Pro; BitBox02 and Nova; Tangem cards).
+- Translations: all texts in the 6 Beta languages.
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: 784 passed, 79 skipped (new: links https only,
+affiliate links used only when https, every wallet and feature has text). Build passed. Browser, full run: 408
+passed, 20 skipped, 0 failed (new: the page's order, links, safety text, no prices, footer link; accessibility of
+/hardware-wallets and /account/lists).
 
 ## Paid features Part 3: Bulk scan Pro (X-28, 2026-12-03)
 

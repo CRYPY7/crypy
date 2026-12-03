@@ -48,7 +48,8 @@
     "beta": "Beta",
     "learn": "Học",
     "status": "Trạng thái",
-    "pro": "CRYPY Pro"
+    "pro": "CRYPY Pro",
+    "hardwareWallets": "Ví cứng"
   },
   "categories": {
     "all": "Tất cả",
@@ -5914,5 +5915,69 @@
       "none": "Chưa có danh sách nào được lưu.",
       "proHint": "Với CRYPY Pro, hãy lưu danh sách, quét lại hằng tuần và nhận cảnh báo khi số dư thay đổi."
     }
+  },
+  "hardwareWallets": {
+    "title": "Ví cứng (hardware wallet)",
+    "seoTitle": "Ví cứng: cách chọn và mua an toàn | CRYPY",
+    "seoDescription": "Vì sao ví cứng bảo vệ tiền mã hóa của bạn, cần so sánh những gì, và cách mua, thiết lập an toàn: Ledger, Trezor, Keystone, BitBox và Tangem.",
+    "intro": "Ví cứng giữ khóa của bạn trên một thiết bị nhỏ, nên máy tính hoặc điện thoại bị hack cũng không thể ký thay bạn. Mỗi giao dịch và phê duyệt đều phải được xác nhận trên chính thiết bị.",
+    "whyTitle": "Vì sao nên dùng",
+    "why": [
+      "Khóa của bạn không bao giờ chạm vào máy tính hay điện thoại, nên phần mềm độc hại không thể sao chép.",
+      "Bạn thấy nội dung mình sắp ký trên màn hình của thiết bị trước khi xác nhận.",
+      "Nó hoạt động với các ví bạn đang dùng, như MetaMask, để dùng hằng ngày với nhiều bảo vệ hơn."
+    ],
+    "chooseTitle": "Cần so sánh gì",
+    "choose": [
+      "Màn hình: màn hình lớn giúp đọc nội dung cần ký dễ hơn.",
+      "Kết nối: USB, Bluetooth, NFC hoặc mã QR (air-gapped, không bao giờ kết nối).",
+      "Mã nguồn mở: liệu ai cũng có thể kiểm tra mã của thiết bị.",
+      "Các mạng và ứng dụng bạn dùng: hãy kiểm tra chúng được hỗ trợ trước khi mua."
+    ],
+    "listTitle": "Các ví cứng nên xem",
+    "listNote": "Theo thứ tự chữ cái. Giá và ưu đãi thay đổi, nên hãy xem tại cửa hàng của từng nhà sản xuất.",
+    "models": "Các mẫu: {models}",
+    "rangeTitle": "Trong dòng sản phẩm",
+    "visit": "Đến cửa hàng của {brand}",
+    "affiliateTag": "Liên kết tiếp thị",
+    "descriptions": {
+      "bitbox": "Sản xuất tại Thụy Sĩ bởi Shift Crypto. Phần mềm mã nguồn mở có thể dựng lại, màn hình nhỏ với thanh cảm ứng và thẻ microSD để sao lưu. Kết nối qua USB-C.",
+      "keystone": "Air-gapped: ký bằng cách quét mã QR bằng camera, không bao giờ qua cáp hay không dây. Màn hình cảm ứng 4 inch có cảm biến vân tay. Dùng được với MetaMask và các ví khác qua mã QR.",
+      "ledger": "Nhà sản xuất lớn nhất; mọi mẫu đều dùng chip Secure Element đã được chứng nhận. Nano S Plus và Nano X có nút bấm; Nano Gen5, Flex và Stax có màn hình cảm ứng E Ink, Bluetooth và NFC. Dùng được với MetaMask và ứng dụng Ledger Wallet.",
+      "tangem": "Thẻ cỡ thẻ ngân hàng, dùng bằng cách chạm vào điện thoại (NFC). 2 hoặc 3 thẻ trong một bộ sao lưu cho nhau, nên mặc định không có cụm từ khôi phục để ghi lại; mất tất cả thẻ đồng nghĩa với mất quyền truy cập.",
+      "trezor": "Sản xuất bởi SatoshiLabs tại Séc. Phần mềm mã nguồn mở và chip Secure Element. Safe 3 có nút bấm; Safe 5 và Safe 7 có màn hình cảm ứng màu, Safe 7 có thêm Bluetooth. Dùng được với MetaMask và ứng dụng Trezor Suite."
+    },
+    "features": {
+      "touchscreen": "Màn hình cảm ứng",
+      "buttons": "Nút bấm",
+      "usb": "USB",
+      "bluetooth": "Bluetooth",
+      "nfc": "NFC",
+      "qr": "Mã QR (air-gapped)",
+      "openSource": "Mã nguồn mở",
+      "secureElement": "Chip Secure Element",
+      "seedless": "Mặc định không có cụm từ khôi phục",
+      "metamask": "Dùng được với MetaMask"
+    },
+    "safetyTitle": "Mua và thiết lập an toàn",
+    "safety": [
+      "Chỉ mua tại cửa hàng của nhà sản xuất hoặc đại lý do nhà sản xuất liệt kê. Các liên kết trên trang này dẫn tới nhà sản xuất.",
+      "Kiểm tra thiết bị là hàng chính hãng bằng ứng dụng của nhà sản xuất khi kết nối lần đầu.",
+      "Tự thiết lập. Không bao giờ dùng thiết bị được giao kèm cụm từ khôi phục hoặc mã PIN đã cài sẵn.",
+      "Ghi cụm từ khôi phục lên giấy hoặc kim loại. Không bao giờ chụp ảnh, gõ vào bất cứ đâu hay lưu trực tuyến.",
+      "Không ai cần cụm từ khôi phục của bạn: nhà sản xuất, bộ phận hỗ trợ hay CRYPY đều không. Ai hỏi xin đều là lừa đảo.",
+      "Đọc các thông báo bảo mật của nhà sản xuất và cập nhật phần mềm thiết bị qua ứng dụng chính thức."
+    ],
+    "useTitle": "Dùng cùng CRYPY",
+    "use": [
+      "Kết nối thiết bị qua ví trên trình duyệt (ví dụ MetaMask), rồi kết nối ví đó với CRYPY. CRYPY không bao giờ cần cụm từ khôi phục của thiết bị.",
+      "Kiểm tra và gỡ các phê duyệt rủi ro bằng Trình kiểm tra phê duyệt: mỗi lần thu hồi được xác nhận trên màn hình thiết bị.",
+      "Không chắc một yêu cầu nghĩa là gì? Hãy dán vào Kiểm tra chữ ký trước khi xác nhận trên thiết bị."
+    ],
+    "approvalsLink": "Mở Trình kiểm tra phê duyệt",
+    "signatureLink": "Mở Kiểm tra chữ ký",
+    "disclosure": "Một số liên kết trên trang này là liên kết tiếp thị: nếu bạn mua qua đó, CRYPY có thể nhận hoa hồng mà bạn không phải trả thêm. Điều này không thay đổi việc ví nào được liệt kê hay trang này nói gì về chúng.",
+    "noAffiliate": "CRYPY không nhận được gì từ các liên kết trên trang này.",
+    "notAdvice": "Thông tin chung, không phải lời khuyên cho trường hợp của bạn. Không ví cứng nào giúp bạn an toàn tuyệt đối: thiết bị chỉ ký những gì bạn chấp thuận, nên hãy luôn đọc nội dung trên màn hình của nó."
   }
 }

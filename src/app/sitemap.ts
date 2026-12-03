@@ -28,6 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       "/tokens",
       "/status",
       "/pro",
+      "/hardware-wallets",
     ].map((path) => ({ path })),
     // Guides carry their real "updated" date, so search engines know when to read them again.
     ...guideMetas.map((guide) => ({ path: `/learn/${guide.slug}`, lastModified: guide.updated })),

@@ -54,7 +54,8 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
     (EIP-5792, all or nothing), $1 per batch in the network's coin or free with Pro; single revokes stay free.
 12. **Bulk scan Pro** (X-28): ✅ built 2026-12-03 — saved lists, weekly or daily re-scans, what changed, Telegram
     alerts, last 5 scans kept.
-13. **Hardware-wallet affiliate links** (X-30).
+13. **Hardware-wallet affiliate links** (X-30): ✅ built 2026-12-03 — /hardware-wallets; the owner adds affiliate links
+    in `src/config/hardware-wallets.ts` once each maker's programme approves him.
 
 ### Stage L — later
 

@@ -1189,6 +1189,12 @@ DEX decoders, per chain family:                      (one per DEX design)
 - **UI:** `components/scan-lists/` — `save-bar.tsx` (in the scanner: save, load, `?list=` from "Load in scanner"),
   `lists-manager.tsx` (/account/lists), `list-detail.tsx` (/account/lists/{id}: history, changes, balances, CSV).
 
+## 12zb. Hardware wallets page (X-30, 2026-12-03)
+
+`app/[locale]/hardware-wallets/page.tsx` (static, indexable) reads `config/hardware-wallets.ts` (`HARDWARE_WALLETS`:
+brand, models, store `url`, `affiliateUrl`, feature keys; `walletLink` uses the affiliate link only when it is https).
+Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
+
 ## 13. Performance budget
 
 Rules added in M9 (accessibility and speed):

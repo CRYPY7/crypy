@@ -113,3 +113,26 @@ test("Plan and usage: sign-in first, then the plan, credits, today's free scans 
   await expect(page.getByTestId("wallet-plan")).toContainText("Free");
   await expect(page.getByTestId("wallet-plan")).toHaveAttribute("href", "/en/account");
 });
+
+test("hardware wallets page: makers' stores in new tabs, safety steps, an honest note about links", async ({
+  page,
+}) => {
+  await page.goto("/en/hardware-wallets");
+  await expect(page.getByRole("heading", { level: 1, name: "Hardware wallets" })).toBeVisible();
+  const wallets = page.getByTestId("hardware-wallet");
+  await expect(wallets).toHaveCount(5);
+  // Alphabetical, so the order says nothing about commissions.
+  await expect(wallets.locator("h3")).toHaveText(["BitBox", "Keystone", "Ledger", "Tangem", "Trezor"]);
+  for (const link of await wallets.getByRole("link").all()) {
+    expect(await link.getAttribute("href")).toMatch(/^https:\/\//);
+    expect(await link.getAttribute("target")).toBe("_blank");
+    expect(await link.getAttribute("rel")).toContain("noopener");
+  }
+  await expect(page.getByTestId("affiliate-disclosure")).toBeVisible();
+  await expect(page.getByText(/Nobody will ever need your recovery phrase/)).toBeVisible();
+  await expect(page.getByText(/\$\d/)).toHaveCount(0);
+  // Linked from every page's footer.
+  await page.goto("/en/tools");
+  await page.getByRole("contentinfo").getByRole("link", { name: "Hardware wallets" }).click();
+  await expect(page).toHaveURL(/\/en\/hardware-wallets$/);
+});
