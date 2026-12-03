@@ -47,7 +47,8 @@
     "new": "Novo",
     "beta": "Beta",
     "learn": "Aprenda",
-    "status": "Status"
+    "status": "Status",
+    "pro": "CRYPY Pro"
   },
   "categories": {
     "all": "Todas",
@@ -320,10 +321,10 @@
       "name": "Rastreador de portfólio",
       "question": "Todas as minhas carteiras juntas",
       "description": "Veja todas as suas carteiras juntas: um total entre carteiras e redes, por rede, por carteira e por token, com verificações rápidas de segurança.",
-      "input": "Até 20 endereços",
+      "input": "Os endereços das suas carteiras",
       "cta": "Abrir portfólio",
       "features": [
-        "Até 20 carteiras com seus próprios rótulos, sem criar conta",
+        "Várias carteiras com seus próprios rótulos, sem precisar de conta (5 grátis, 10 com um login gratuito, 50 com o Pro)",
         "Salvo só neste navegador: sua lista e seus rótulos nunca ficam no servidor do CRYPY",
         "Um total entre Ethereum, BNB Chain, Base, Arbitrum e Polygon",
         "Por rede, por carteira e principais ativos combinados entre redes",
@@ -358,7 +359,7 @@
         }
       ],
       "seoTitle": "Rastreador de portfólio cripto com várias carteiras | CRYPY",
-      "seoDescription": "Acompanhe até 20 carteiras em uma tela: valor por rede, carteira e token, com verificação de aprovações e tokens golpe. Sem cadastro."
+      "seoDescription": "Acompanhe várias carteiras em uma só tela: valor total por rede, carteira e token, com verificação de aprovações e tokens golpe. Sem cadastro; salvo no seu navegador."
     },
     "tx-checker": {
       "name": "Verificador de transações",
@@ -455,7 +456,7 @@
       "cta": "Configurar alertas",
       "features": [
         "Entre com sua carteira: uma mensagem assinada grátis, nunca uma transação",
-        "Monitore até 10 endereços (em todas as redes compatíveis) ou tokens, verificados mais ou menos a cada minuto",
+        "Monitore 3 endereços ou tokens de graça (50 com o CRYPY Pro), em todas as redes compatíveis, verificados mais ou menos a cada minuto",
         "Por item: moedas e tokens enviados ou recebidos acima de um valor, novas aprovações, grandes quedas de valor e mudanças na segurança e na liquidez de um token",
         "Alertas no Telegram com horário de silêncio, mais um histórico nesta página",
         "Baixe seus dados ou apague sua conta quando quiser"
@@ -700,7 +701,7 @@
     "batch-balance": {
       "name": "Scanner de saldos em lote",
       "question": "O que todas estas carteiras têm?",
-      "description": "Verifique saldos de moedas e tokens de até 500 endereços de uma vez nos servidores da CRYPY, ou até 10.000 no seu próprio navegador, nas redes que você escolher. Lidos direto da blockchain.",
+      "description": "Confira saldos de moedas e tokens de muitos endereços de uma vez nos servidores da CRYPY ou no seu próprio navegador, nas redes que você escolher. Lidos diretamente da blockchain.",
       "input": "Uma lista de endereços",
       "cta": "Analisar uma lista",
       "features": [
@@ -731,15 +732,15 @@
         },
         {
           "q": "Quantos endereços posso verificar?",
-          "a": "Até 500 endereços por escaneamento, em qualquer uma das 5 redes, com a moeda nativa e até 5 tokens. Listas maiores, listas salvas e reescaneamentos agendados estão planejados para depois."
+          "a": "Grátis sem conta: 50 carteiras por escaneamento nos servidores da CRYPY (3 escaneamentos por dia) ou 100 no seu navegador. Entre com a sua carteira para ter 100 e 200 (10 escaneamentos por dia). O CRYPY Pro escaneia até 10.000 carteiras nos dois modos, e os créditos de escaneamento cobrem uma única lista maior. Cada escaneamento cobre qualquer uma das 5 redes, com a moeda nativa e até 5 tokens."
         },
         {
           "q": "Por que um endereço aparece como contrato?",
           "a": "Ele tem código de contrato inteligente naquela rede. Carteiras que delegam a um código (EIP-7702) aparecem como carteiras delegadas."
         }
       ],
-      "seoTitle": "Verificador de saldos em lote: 500 endereços | CRYPY",
-      "seoDescription": "Verifique saldos de moedas e tokens de até 500 endereços de uma vez na Ethereum, BNB Chain, Base, Arbitrum e Polygon e exporte para Excel ou CSV. Grátis."
+      "seoTitle": "Verificador de saldos em lote: muitos endereços | CRYPY",
+      "seoDescription": "Confira saldos de moedas e tokens de muitos endereços de uma vez em Ethereum, BNB Chain, Base, Arbitrum e Polygon e exporte os resultados. Grátis para começar."
     },
     "token-valuation": {
       "name": "Calculadora de oferta e avaliação de tokens",
@@ -1687,9 +1688,10 @@
         "Quando você escaneia uma lista no Scanner de saldos em lote, os endereços ficam na memória do servidor durante o escaneamento e são apagados em até 1 hora depois do fim. Nunca são registrados nem gravados em disco, e os rótulos nunca saem do seu navegador.",
         "Cookies: o CRYPY usa só os cookies de que precisa para funcionar: NEXT_LOCALE (seu idioma), crypy_chains (quais redes analisar) e crypy_session (só depois que você entra). Não há cookies de publicidade nem de análise, nem scripts de rastreamento. A Cloudflare, que protege o site, pode definir o próprio cookie de segurança (como __cf_bm) para diferenciar pessoas de robôs.",
         "Conectar uma carteira é opcional. O CRYPY só lê o seu endereço público, e conectar nunca pede que você assine nada. Se você conectar pelo WalletConnect, a conexão passa pelo serviço WalletConnect da Reown.",
-        "Entrar com a sua carteira é opcional e só é necessário para o monitoramento e os alertas. É uma mensagem assinada, nunca uma transação. Depois disso, o CRYPY guarda o endereço da sua carteira, sua lista de monitoramento com rótulos e opções de alerta, seu horário de silêncio e fuso horário, e um código de sessão (só a impressão digital dele). Se você escolher manter o portfólio na sua conta, os endereços e rótulos dele também são guardados.",
+        "Entrar com a sua carteira é opcional e só é necessário para o monitoramento e os alertas, limites gratuitos maiores e o CRYPY Pro. É uma mensagem assinada, nunca uma transação. Depois disso, o CRYPY guarda o endereço da sua carteira, sua lista de monitoramento com rótulos e opções de alerta, seu horário de silêncio e fuso horário, e um código de sessão (só a impressão digital dele). Se você escolher manter o portfólio na sua conta, os endereços e rótulos dele também são guardados.",
         "Se você conectar o Telegram para os alertas, o CRYPY guarda o ID e o nome de usuário do seu chat no Telegram para enviar os alertas, e mantém o seu histórico de alertas por 90 dias. O Telegram entrega as mensagens conforme a própria política de privacidade.",
-        "Com a sessão iniciada, você pode baixar tudo o que o CRYPY tem sobre a sua conta, ou apagar a conta, o que remove tudo de uma vez. Os backups do banco de dados são mantidos por 14 dias, então os dados apagados também somem deles nesse prazo. Uma cópia criptografada de cada backup fica guardada na Cloudflare; só a CRYPY tem a chave que a abre.",
+        "Se você comprar o CRYPY Pro ou créditos de escaneamento, a CRYPY guarda o pagamento: qual produto, a rede e a moeda, o valor, a carteira que pagou e o hash da transação, que de qualquer forma é público na blockchain. Os limites dos visitantes são contados por dia com um código de mão única criado a partir do endereço de rede e da data, que não pode ser convertido de volta no endereço e muda todo dia; essas contagens são apagadas após 7 dias.",
+        "Com a sessão iniciada, você pode baixar tudo o que o CRYPY tem sobre a sua conta, ou apagar a conta, o que remove tudo de uma vez. Os backups do banco de dados são mantidos por 14 dias, então os dados apagados também somem deles nesse prazo. Uma cópia criptografada de cada backup fica guardada na Cloudflare; só a CRYPY tem a chave que a abre. Os registros de pagamento são mantidos depois que uma conta é excluída, sem o vínculo com a conta, porque são necessários para a contabilidade.",
         "Como a maioria dos sites, o servidor do CRYPY e a Cloudflare guardam registros técnicos (endereço IP, página pedida, horário e tipo de navegador) para manter o site seguro e funcionando, por exemplo para aplicar limites de requisições. Os registros do servidor do CRYPY são mantidos por cerca de duas semanas.",
         "O CRYPY não vende dados pessoais nem os compartilha com anunciantes."
       ]
@@ -1702,6 +1704,7 @@
         "O CRYPY nunca guarda, move ou administra seus fundos. Ações como revogar uma aprovação são transações que você revisa e confirma na sua própria carteira. Você é responsável por toda transação que confirma e pela taxa de rede dela.",
         "Os resultados vêm de nós de blockchain e de provedores de dados externos, que podem atrasar, ficar incompletos ou errar. As verificações de segurança mostram sinais de risco, nunca a garantia de que um token, contrato ou carteira é seguro. Os alertas podem chegar atrasados ou nem chegar, então não dependa deles como sua única proteção.",
         "Use o CRYPY de forma justa: não envie requisições automáticas em massa para contornar os limites, e não tente quebrar, sobrecarregar ou usar o site de forma indevida.",
+        "Recursos pagos: o CRYPY Pro e os créditos de escaneamento são pagos em cripto com a sua própria carteira, direto para a carteira da CRYPY mostrada na página do Pro, e começam quando o pagamento é confirmado na blockchain. O Pro não é renovado automaticamente. Pagamentos na blockchain não podem ser revertidos automaticamente; um pagamento menor ou que chega depois que o valor indicado expirou é creditado pelo seu valor. Todas as verificações de segurança continuam grátis, e pagar nunca muda o que uma verificação diz.",
         "O CRYPY é oferecido como está, sem garantias. Na medida permitida pela lei, o CRYPY não se responsabiliza por perdas decorrentes do uso do site ou da confiança nos seus resultados."
       ]
     },
@@ -3141,7 +3144,9 @@
         "how": "Transferências de moedas, tokens e NFTs de ou para este endereço, do histórico gratuito de transferências da Alchemy, das mais novas às mais antigas. \"Valor agora\" usa o preço de hoje na rede, não o preço da época. Os swaps são a nossa leitura das transferências de uma mesma transação, marcados como \"Interpretação\". O provável spam fica oculto por padrão e nunca é apagado.",
         "noInternal": "Na {chains}, as moedas movidas dentro de contratos (transferências internas) não estão na nossa fonte gratuita, então um pagamento vindo de um contrato pode faltar.",
         "statRecent": "só as últimas horas",
-        "howRecent": "Sem a fonte do histórico, o CRYPY lê direto da rede as transferências de tokens das últimas horas, só para os tokens que esta carteira tem agora."
+        "howRecent": "Sem a fonte do histórico, o CRYPY lê direto da rede as transferências de tokens das últimas horas, só para os tokens que esta carteira tem agora.",
+        "exportCsvSignIn": "Exportar CSV (login gratuito)",
+        "morePro": "Ver atividades mais antigas com o CRYPY Pro"
       }
     },
     "chainScope": {
@@ -3694,7 +3699,10 @@
         "active": "Você já tem um escaneamento em andamento, talvez em outra aba. Espere terminar ou interrompa-o aqui.",
         "stopOther": "Interromper esse escaneamento",
         "lost": "Este escaneamento não está mais nos servidores da CRYPY (os resultados ficam guardados por 1 hora depois do fim). Escaneie de novo para ter resultados novos.",
-        "failed": "Não foi possível iniciar o escaneamento. Tente de novo."
+        "failed": "Não foi possível iniciar o escaneamento. Tente de novo.",
+        "planLimit": "Seu plano escaneia até {max} carteiras por vez nos servidores da CRYPY. Divida a lista, escaneie no seu navegador ou consiga mais com o CRYPY Pro ou créditos de escaneamento.",
+        "dailyScans": "Você já usou os {limit} escaneamentos de hoje nos servidores da CRYPY. Eles são renovados às 00:00 UTC. Os escaneamentos no seu navegador continuam disponíveis.",
+        "seePro": "Ver o CRYPY Pro"
       },
       "crossChecked": "{compared} carteiras conferidas com um segundo nó: todas iguais",
       "crossCorrected": "{compared} carteiras conferidas com um segundo nó: {corrected} corrigidas após uma terceira leitura",
@@ -3708,7 +3716,7 @@
         "server": "Nos servidores da CRYPY",
         "serverBadge": "Recomendado",
         "serverNote": "Privado: sua lista e seu endereço IP nunca chegam a um serviço de nós. Continua mesmo se você recarregar ou fechar a aba.",
-        "serverLimit": "Grátis: até {max} carteiras por escaneamento.",
+        "serverLimit": "Seu plano: até {max} carteiras por escaneamento, {perDay} escaneamentos por dia.",
         "browser": "No meu navegador",
         "browserBadge": "Sempre grátis",
         "browserNote": "Listas maiores, até {max} carteiras. Seu navegador lê direto de nós públicos da blockchain.",
@@ -3722,7 +3730,8 @@
         "xlsx": "Excel (.xlsx)",
         "csv": "CSV",
         "json": "JSON (valores exatos)"
-      }
+      },
+      "proBadge": "Pro"
     },
     "token-security": {
       "label": "Endereço do contrato do token",
@@ -3814,7 +3823,7 @@
       "loadingSaved": "Carregando seu portfólio…",
       "emptyTitle": "Acompanhe todas as suas carteiras em um só lugar",
       "emptyText": "Adicione os endereços públicos das suas carteiras para ver um total, dividido por rede, carteira e token. Sem conta e sem chaves.",
-      "emptyPoint1": "Até 20 carteiras, com seus próprios rótulos",
+      "emptyPoint1": "Várias carteiras, com seus próprios rótulos",
       "emptyPoint2": "Salvo só neste navegador",
       "emptyPoint3": "Aprovações e tokens arriscados marcados por carteira",
       "addWallet": "Adicionar carteira",
@@ -3904,7 +3913,8 @@
       "watchButton": "Configurar alertas",
       "watchNote": "Exige entrar grátis com sua carteira (uma mensagem para assinar, sem transação). Até 10 itens monitorados; você escolhe quais das suas {count} carteiras.",
       "chainsSaved": "Não foi possível ler agora; exibido de uma leitura anterior (de até 7 dias): {chains}. Os totais incluem esses valores.",
-      "chainsReading": "Ainda lendo: {chains}. O total se atualiza sozinho em instantes."
+      "chainsReading": "Ainda lendo: {chains}. O total se atualiza sozinho em instantes.",
+      "morePro": "Acompanhe até {max} com o Pro"
     },
     "watchlist": {
       "loading": "Carregando…",
@@ -3984,7 +3994,7 @@
       "errInvalid": "Isso não é um endereço. Ele deve começar com 0x seguido de 40 caracteres.",
       "errChecksum": "As letras maiúsculas deste endereço não conferem com o checksum. Pode haver um erro de digitação; copie de novo.",
       "errSecret": "Isto parece uma frase-semente ou chave privada. Foi apagado e não foi salvo nem enviado. Nunca compartilhe isso com nenhum site.",
-      "errDuplicateOrFull": "Já monitorado, ou a lista está cheia (10 itens). Remova um para adicionar outro.",
+      "errDuplicateOrFull": "Já monitorado, ou a lista de monitoramento está cheia para o seu plano. Remova um para adicionar outro.",
       "errSignedOut": "Sua sessão foi encerrada. Entre de novo para continuar.",
       "errSave": "Não foi possível salvar essa mudança. Tente de novo.",
       "checkedEveryMinute": "Verificado mais ou menos a cada minuto",
@@ -4040,7 +4050,9 @@
       "importText": "Monitorar {count} carteira(s) do portfólio deste navegador, com seus rótulos? Depois você pode mudar o que cada uma gera de alerta.",
       "importNone": "Todas as carteiras do portfólio deste navegador já estão monitoradas.",
       "importButton": "Monitorar {count} carteira(s)",
-      "importNotNow": "Agora não"
+      "importNotNow": "Agora não",
+      "morePro": "Sua lista de monitoramento está cheia para o seu plano. O CRYPY Pro monitora até 50 itens.",
+      "seePro": "Ver o CRYPY Pro"
     },
     "manualFee": {
       "title": "Calcule uma taxa você mesmo",
@@ -5416,5 +5428,144 @@
       ]
     },
     "howItWorks": "Como funciona: as verificações usam dados públicos de teste (uma carteira, uma transação e um token muito conhecidos), nunca as pesquisas de ninguém. \"Funcionando\" significa que a última verificação passou; não garante que todo resultado esteja completo. Se esta página não carregar de jeito nenhum, o site inteiro está fora do ar e recebemos um aviso separado."
+  },
+  "pro": {
+    "seoTitle": "CRYPY Pro: escaneamentos maiores e pague em cripto | CRYPY",
+    "seoDescription": "Todas as verificações de segurança continuam grátis. O Pro adiciona escaneamentos de 10.000 carteiras, 50 alertas e Excel. Pague com USDT, USDC ou nativas.",
+    "title": "CRYPY Pro",
+    "intro": "Todas as verificações de segurança continuam grátis, para todos. O Pro é para quem escaneia, acompanha e monitora muitas carteiras: limites maiores, mais formatos de exportação e revogações em lote sem taxa.",
+    "pricesTitle": "Preços",
+    "freeName": "Grátis",
+    "freeText": "Todas as verificações de segurança, análises de tokens e contratos, aprovações, revogações individuais, transações, calculadoras e ferramentas para desenvolvedores. Entre com a sua carteira para ter limites maiores e alertas.",
+    "proName": "Pro",
+    "perMonth": "/ mês",
+    "orYear": "ou {price} por ano",
+    "proText": "Escaneie até 10.000 carteiras, acompanhe 50 carteiras, monitore 50 itens, exporte para Excel e JSON e revogue aprovações em lote sem taxa.",
+    "payAsYouGo": "Pague pelo uso",
+    "creditsLine": "{price} por {wallets} escaneamentos de carteiras acima do seu plano",
+    "revokeLine": "{price} por revogação em lote (grátis com o Pro)",
+    "payAsYouGoText": "Não precisa de plano. Os créditos de escaneamento nunca expiram.",
+    "compareTitle": "O que cada plano inclui",
+    "alwaysFree": "Sempre grátis para todos: verificações de tokens e contratos, a lista de aprovações, revogações individuais, verificações de assinaturas e sites, páginas de endereços e transações, calculadoras, ferramentas para desenvolvedores, ENS e rótulos.",
+    "feature": "Recurso",
+    "tiers": {
+      "visitor": "Visitante",
+      "free": "Conta grátis",
+      "pro": "Pro"
+    },
+    "rows": {
+      "serverScanWallets": "Carteiras por escaneamento nos servidores da CRYPY",
+      "serverScansPerDay": "Escaneamentos no servidor por dia",
+      "browserScanWallets": "Carteiras por escaneamento no seu navegador",
+      "richExports": "Exportação para Excel e JSON",
+      "freeBatchRevoke": "Revogações em lote sem taxa",
+      "portfolioWallets": "Carteiras no portfólio",
+      "watchItems": "Lista de monitoramento e alertas",
+      "activityExport": "Exportar atividade em CSV",
+      "activityOlderPages": "Páginas de atividade mais antigas"
+    },
+    "yes": "Incluído",
+    "no": "Não incluído",
+    "unlimited": "Ilimitado",
+    "needsAccount": "Entrar",
+    "buyTitle": "Comprar o Pro ou créditos de escaneamento",
+    "buyIntro": "Pague com a sua própria carteira em {chains}, com USDT, USDC ou a moeda própria da rede. A CRYPY verifica o pagamento na blockchain e o adiciona à sua conta.",
+    "checkout": {
+      "loading": "Carregando…",
+      "signInTitle": "Entre com a sua carteira",
+      "signInText": "Seu plano pertence à carteira com que você entra. Entrar é uma mensagem gratuita, nunca uma transação.",
+      "signIn": "Entrar",
+      "connectAndSignIn": "Conectar e entrar",
+      "signingIn": "Confira a sua carteira…",
+      "current": "Seu plano: {tier}",
+      "proUntil": "Pro até {date}",
+      "credits": "Créditos de escaneamento: {count}",
+      "tiers": {
+        "visitor": "Visitante",
+        "free": "Conta grátis",
+        "pro": "Pro"
+      },
+      "product": "O que comprar",
+      "products": {
+        "pro-month": "Pro por 1 mês, {price}",
+        "pro-year": "Pro por 1 ano, {price}",
+        "scan-credits": "5.000 créditos de escaneamento, {price}"
+      },
+      "productNames": {
+        "pro-month": "Pro, 1 mês",
+        "pro-year": "Pro, 1 ano",
+        "scan-credits": "Créditos de escaneamento"
+      },
+      "network": "Rede",
+      "coin": "Pagar com",
+      "getQuote": "Ver o valor exato",
+      "quoting": "Calculando o valor…",
+      "quoteLine": "Envie {amount} na {network}",
+      "quoteTo": "Para a carteira da CRYPY: {address}",
+      "quoteValid": "Este valor vale por mais {minutes} minutos.",
+      "quoteNote": "Sua carteira vai mostrar o pagamento para você conferir e aprovar. Pague somente com a carteira com que você entrou.",
+      "pay": "Pagar com a minha carteira",
+      "paying": "Confirme na sua carteira…",
+      "waiting": "Pagamento enviado. Aguardando a confirmação da blockchain; isso costuma levar menos de um minuto.",
+      "paid": "Obrigado! Adicionado: {days} dias de Pro, {credits} créditos de escaneamento.",
+      "paidPartly": "Pagamento recebido e creditado pelo valor. {note}",
+      "failed": "Este pagamento não foi aceito. {note}",
+      "viewTx": "Ver a transação",
+      "newPurchase": "Comprar outra coisa",
+      "history": "Seus pagamentos",
+      "noHistory": "Nenhum pagamento ainda.",
+      "statuses": {
+        "submitted": "Verificando",
+        "paid": "Pago",
+        "failed": "Não aceito"
+      },
+      "notes": {
+        "not-found": "A transação não foi encontrada na blockchain.",
+        "reverted": "A transação falhou na blockchain.",
+        "wrong-sender": "Foi enviada de uma carteira diferente da que está conectada à sessão.",
+        "no-payment": "A transação não pagou a carteira da CRYPY.",
+        "short": "Foi menos que o valor indicado.",
+        "late": "Chegou depois que o valor indicado expirou."
+      },
+      "errors": {
+        "signIn": "Não foi possível entrar. Tente de novo.",
+        "rejected": "Você cancelou na sua carteira. Nada foi enviado.",
+        "wrongAccount": "Sua carteira está em outra conta. Mude para a carteira com que você entrou.",
+        "wrongNetwork": "Sua carteira não conseguiu mudar para essa rede.",
+        "sendFailed": "A carteira não conseguiu enviar o pagamento. Nada foi cobrado.",
+        "price": "O preço desta moeda não está disponível agora. Tente USDT ou USDC.",
+        "tooMany": "Você tem valores em aberto demais. Aguarde 15 minutos ou conclua um.",
+        "used": "Essa transação já foi usada para um pagamento.",
+        "unavailable": "Os pagamentos não estão disponíveis agora. Tente mais tarde.",
+        "rateLimited": "Muitas solicitações. Aguarde um momento."
+      }
+    },
+    "faqTitle": "Perguntas sobre o Pro",
+    "faq": [
+      {
+        "q": "O que continua grátis?",
+        "a": "Todas as verificações de segurança: análises de tokens e contratos, a lista de aprovações, revogações individuais, verificações de assinaturas e sites, páginas de endereços e transações, calculadoras e ferramentas para desenvolvedores. Pagar nunca muda o que uma verificação diz."
+      },
+      {
+        "q": "Para onde vai o meu pagamento?",
+        "a": "Direto da sua carteira para a carteira da CRYPY mostrada acima. A CRYPY nunca guarda os seus fundos e nunca pede chaves nem frases-semente. O pagamento é verificado na blockchain antes de o seu plano começar."
+      },
+      {
+        "q": "E se eu pagar um pouco menos, ou atrasado?",
+        "a": "Nada se perde. Um pagamento é creditado pelo valor, ao preço indicado; assim, um pagamento menor ou atrasado dá um plano mais curto ou menos créditos."
+      },
+      {
+        "q": "Posso pedir reembolso?",
+        "a": "Pagamentos na blockchain não podem ser revertidos automaticamente. Se algo deu errado, fale conosco com o link da transação."
+      },
+      {
+        "q": "O Pro é renovado automaticamente?",
+        "a": "Não. Nada é retirado da sua carteira. Comprar de novo soma o tempo ao que ainda resta."
+      },
+      {
+        "q": "Os créditos de escaneamento expiram?",
+        "a": "Não. Cada crédito cobre uma carteira acima do limite do seu plano em um escaneamento no servidor."
+      }
+    ]
   }
 }

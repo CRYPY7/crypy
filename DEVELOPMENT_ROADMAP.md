@@ -48,7 +48,8 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
 
 ### Stage P — make first: paid (gate: legal and tax advice, Safe wallet, lawyer review of the legal pages)
 
-10. **Payments base and CRYPY Pro** (X-26): credits and a plan, USDT/USDC to the Safe, checked by the server.
+10. **Payments base and CRYPY Pro** (X-26): ✅ built 2026-12-03 — limits per plan, credits and Pro, native coins and
+    USDT/USDC on 5 networks to the owner's wallet (a Safe is advised), checked on-chain by the server.
 11. **Batch revoke** (X-27): many approvals in one signature (single revoke stays free).
 12. **Bulk scan Pro** (X-28): large and saved lists, scheduled re-scans with alerts.
 13. **Hardware-wallet affiliate links** (X-30).

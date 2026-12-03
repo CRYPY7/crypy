@@ -4,7 +4,8 @@ import { z } from "zod";
  * What a watched item alerts on (approved boards 39–41). Pure and shared by the browser and the server.
  * Alerts themselves are sent by the background checker (M8 Part 3); these are the person's choices.
  */
-export const MAX_WATCH_ITEMS = 10;
+/** The largest watchlist (Pro); each plan's own limit is in lib/plans/plans.ts. */
+export const MAX_WATCH_ITEMS = 50;
 export const MAX_LABEL = 40;
 
 const amount = z.object({

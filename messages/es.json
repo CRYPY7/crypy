@@ -47,7 +47,8 @@
     "new": "Nuevo",
     "beta": "Beta",
     "learn": "Aprende",
-    "status": "Estado"
+    "status": "Estado",
+    "pro": "CRYPY Pro"
   },
   "categories": {
     "all": "Todas",
@@ -320,10 +321,10 @@
       "name": "Seguimiento de portafolio",
       "question": "Todas mis billeteras juntas",
       "description": "Mira todas tus billeteras juntas: un total entre billeteras y cadenas, por cadena, por billetera y por token, con revisiones rápidas de seguridad.",
-      "input": "Hasta 20 direcciones",
+      "input": "Las direcciones de tus billeteras",
       "cta": "Abrir portafolio",
       "features": [
-        "Hasta 20 billeteras con tus propias etiquetas, sin crear una cuenta",
+        "Varias billeteras con tus propias etiquetas, sin crear una cuenta (5 gratis, 10 con un inicio de sesión gratis, 50 con Pro)",
         "Se guarda solo en este navegador: tu lista y tus etiquetas nunca se almacenan en el servidor de CRYPY",
         "Un total entre Ethereum, BNB Chain, Base, Arbitrum y Polygon",
         "Por cadena, por billetera y principales tenencias combinadas entre cadenas",
@@ -358,7 +359,7 @@
         }
       ],
       "seoTitle": "Portafolio cripto para varias billeteras | CRYPY",
-      "seoDescription": "Sigue hasta 20 billeteras en una vista: valor por cadena, billetera y token, con revisión de aprobaciones y tokens estafa. Sin registro."
+      "seoDescription": "Sigue varias billeteras en una sola vista: valor total por cadena, billetera y token, con revisión de aprobaciones y tokens estafa. Sin registro; se guarda en tu navegador."
     },
     "tx-checker": {
       "name": "Verificador de transacciones",
@@ -455,7 +456,7 @@
       "cta": "Configurar alertas",
       "features": [
         "Inicia sesión con tu billetera: un mensaje firmado gratis, nunca una transacción",
-        "Sigue hasta 10 direcciones (en todas las cadenas compatibles) o tokens, revisados más o menos cada minuto",
+        "Sigue 3 direcciones o tokens gratis (50 con CRYPY Pro), en todas las cadenas compatibles, revisados más o menos cada minuto",
         "Por elemento: monedas y tokens enviados o recibidos por encima de un monto, nuevas aprobaciones, grandes caídas de valor y cambios en la seguridad y la liquidez de un token",
         "Alertas en Telegram con horas de silencio, más un historial en esta página",
         "Descarga tus datos o elimina tu cuenta cuando quieras"
@@ -700,7 +701,7 @@
     "batch-balance": {
       "name": "Escáner de saldos en lote",
       "question": "¿Qué tienen todas estas billeteras?",
-      "description": "Revisa los saldos de monedas y tokens de hasta 500 direcciones a la vez en los servidores de CRYPY, o hasta 10.000 en tu propio navegador, en las cadenas que elijas. Leídos directamente de la blockchain.",
+      "description": "Consulta saldos de monedas y tokens de muchas direcciones a la vez en los servidores de CRYPY o en tu propio navegador, en las cadenas que elijas. Leídos directamente de la blockchain.",
       "input": "Una lista de direcciones",
       "cta": "Analizar una lista",
       "features": [
@@ -731,15 +732,15 @@
         },
         {
           "q": "¿Cuántas direcciones puedo revisar?",
-          "a": "Hasta 500 direcciones por escaneo, en cualquiera de las 5 cadenas, con la moneda nativa y hasta 5 tokens. Listas más grandes, listas guardadas y escaneos programados llegarán más adelante."
+          "a": "Gratis sin cuenta: 50 billeteras por escaneo en los servidores de CRYPY (3 escaneos al día) o 100 en tu navegador. Inicia sesión con tu billetera para tener 100 y 200 (10 escaneos al día). CRYPY Pro escanea hasta 10.000 billeteras de cualquier forma, y los créditos de escaneo cubren una sola lista más grande. Cada escaneo cubre cualquiera de las 5 cadenas, con la moneda nativa y hasta 5 tokens."
         },
         {
           "q": "¿Por qué una dirección aparece como contrato?",
           "a": "Tiene código de contrato inteligente en esa cadena. Las billeteras que delegan en código (EIP-7702) se muestran como billeteras delegadas."
         }
       ],
-      "seoTitle": "Verificador de saldos en lote: 500 direcciones | CRYPY",
-      "seoDescription": "Revisa los saldos de monedas y tokens de hasta 500 direcciones a la vez en Ethereum, BNB Chain, Base, Arbitrum y Polygon y expórtalos a Excel o CSV. Gratis."
+      "seoTitle": "Verificador de saldos en lote: muchas direcciones | CRYPY",
+      "seoDescription": "Consulta saldos de monedas y tokens de muchas direcciones a la vez en Ethereum, BNB Chain, Base, Arbitrum y Polygon, y exporta los resultados. Gratis para empezar."
     },
     "token-valuation": {
       "name": "Calculadora de suministro y valoración de tokens",
@@ -1687,9 +1688,10 @@
         "Cuando escaneas una lista en el Escáner de saldos en lote, sus direcciones se guardan en la memoria del servidor mientras dura el escaneo y se borran como máximo 1 hora después de terminar. Nunca se registran ni se escriben en disco, y las etiquetas nunca salen de tu navegador.",
         "Cookies: CRYPY usa solo las cookies que necesita para funcionar: NEXT_LOCALE (tu idioma), crypy_chains (qué cadenas analizar) y crypy_session (solo después de iniciar sesión). No hay cookies de publicidad ni de analítica, ni scripts de seguimiento. Cloudflare, que protege el sitio, puede poner su propia cookie de seguridad (como __cf_bm) para distinguir a las personas de los bots.",
         "Conectar una billetera es opcional. CRYPY solo lee tu dirección pública, y conectarla nunca te pide firmar nada. Si te conectas mediante WalletConnect, la conexión pasa por el servicio WalletConnect de Reown.",
-        "Iniciar sesión con tu billetera es opcional y solo hace falta para el seguimiento y las alertas. Es un mensaje firmado, nunca una transacción. Luego CRYPY guarda la dirección de tu billetera, tu lista de seguimiento con sus etiquetas y opciones de alerta, tus horas de silencio y tu zona horaria, y un código de sesión (solo su huella). Si eliges guardar tu portafolio en tu cuenta, también se guardan sus direcciones y etiquetas.",
+        "Iniciar sesión con tu billetera es opcional y solo hace falta para el seguimiento y las alertas, límites gratuitos más altos y CRYPY Pro. Es un mensaje firmado, nunca una transacción. Luego CRYPY guarda la dirección de tu billetera, tu lista de seguimiento con sus etiquetas y opciones de alerta, tus horas de silencio y tu zona horaria, y un código de sesión (solo su huella). Si eliges guardar tu portafolio en tu cuenta, también se guardan sus direcciones y etiquetas.",
         "Si conectas Telegram para las alertas, CRYPY guarda el ID y el nombre de usuario de tu chat de Telegram para enviarte alertas ahí, y conserva tu historial de alertas durante 90 días. Telegram entrega los mensajes según su propia política de privacidad.",
-        "Con la sesión iniciada, puedes descargar todo lo que CRYPY tiene sobre tu cuenta o eliminar tu cuenta, lo que lo borra todo de una vez. Las copias de seguridad de la base de datos se conservan 14 días, así que los datos eliminados también desaparecen de ellas en ese plazo. Se guarda una copia cifrada de cada copia de seguridad en Cloudflare; solo CRYPY tiene la clave que la abre.",
+        "Si compras CRYPY Pro o créditos de escaneo, CRYPY guarda el pago: qué producto, la red y la moneda, el monto, la billetera que paga y el hash de la transacción, que de todos modos es público en la blockchain. Los límites de los visitantes se cuentan por día con un código de un solo sentido creado a partir de la dirección de red y la fecha, que no se puede convertir de nuevo en la dirección y cambia cada día; estos conteos se borran después de 7 días.",
+        "Con la sesión iniciada, puedes descargar todo lo que CRYPY tiene sobre tu cuenta o eliminar tu cuenta, lo que lo borra todo de una vez. Las copias de seguridad de la base de datos se conservan 14 días, así que los datos eliminados también desaparecen de ellas en ese plazo. Se guarda una copia cifrada de cada copia de seguridad en Cloudflare; solo CRYPY tiene la clave que la abre. Los registros de pagos se conservan después de borrar una cuenta, sin el vínculo con la cuenta, porque se necesitan para la contabilidad.",
         "Como la mayoría de los sitios web, el servidor de CRYPY y Cloudflare guardan registros técnicos (dirección IP, página solicitada, hora y tipo de navegador) para mantener el sitio seguro y funcionando, por ejemplo, para aplicar límites de solicitudes. Los registros del servidor de CRYPY se conservan unas dos semanas.",
         "CRYPY no vende datos personales ni los comparte con anunciantes."
       ]
@@ -1702,6 +1704,7 @@
         "CRYPY nunca tiene, mueve ni administra tus fondos. Acciones como revocar una aprobación son transacciones que revisas y confirmas en tu propia billetera. Eres responsable de cada transacción que confirmas y de su comisión de red.",
         "Los resultados vienen de nodos de blockchain y de proveedores de datos externos, que pueden retrasarse, estar incompletos o equivocarse. Las revisiones de seguridad muestran señales de riesgo, nunca una garantía de que un token, contrato o billetera sea seguro. Las alertas pueden llegar tarde o no llegar, así que no dependas de ellas como tu única protección.",
         "Usa CRYPY de forma justa: no envíes solicitudes automáticas masivas para evadir sus límites, y no intentes romper, sobrecargar ni hacer mal uso del sitio.",
+        "Funciones de pago: CRYPY Pro y los créditos de escaneo se pagan en cripto desde tu propia billetera, directamente a la billetera de CRYPY que se muestra en la página de Pro, y empiezan cuando el pago se confirma en la blockchain. Pro no se renueva automáticamente. Los pagos en la blockchain no se pueden revertir automáticamente; un pago incompleto o que llega después de que caduque su monto se acredita según su valor. Todas las revisiones de seguridad siguen gratis, y pagar nunca cambia lo que dice una revisión.",
         "CRYPY se ofrece tal cual, sin garantías. En la medida en que la ley lo permita, CRYPY no se hace responsable de pérdidas por usar el sitio o confiar en sus resultados."
       ]
     },
@@ -3141,7 +3144,9 @@
         "how": "Transferencias de monedas, tokens y NFT hacia o desde esta dirección, del historial de transferencias gratuito de Alchemy, de lo más nuevo a lo más antiguo. \"Valor actual\" usa el precio de hoy en la cadena, no el precio de ese momento. Los swaps son nuestra lectura de las transferencias de una misma transacción, marcadas como \"Interpretación\". El probable spam se oculta por defecto y nunca se borra.",
         "noInternal": "En {chains}, las monedas movidas dentro de contratos (transferencias internas) no están en nuestra fuente gratuita, así que puede faltar un pago hecho por un contrato.",
         "statRecent": "solo las últimas horas",
-        "howRecent": "Sin la fuente del historial, CRYPY lee directamente de la cadena las últimas horas de transferencias de tokens, solo de los tokens que esta billetera tiene ahora."
+        "howRecent": "Sin la fuente del historial, CRYPY lee directamente de la cadena las últimas horas de transferencias de tokens, solo de los tokens que esta billetera tiene ahora.",
+        "exportCsvSignIn": "Exportar CSV (inicio de sesión gratis)",
+        "morePro": "Ver actividad más antigua con CRYPY Pro"
       }
     },
     "chainScope": {
@@ -3694,7 +3699,10 @@
         "active": "Ya tienes un escaneo en marcha, quizá en otra pestaña. Espera a que termine o detenlo aquí.",
         "stopOther": "Detener ese escaneo",
         "lost": "Este escaneo ya no está en los servidores de CRYPY (los resultados se guardan 1 hora después de terminar). Vuelve a escanear para obtener resultados nuevos.",
-        "failed": "No se pudo iniciar el escaneo. Vuelve a intentarlo."
+        "failed": "No se pudo iniciar el escaneo. Vuelve a intentarlo.",
+        "planLimit": "Tu plan escanea hasta {max} billeteras a la vez en los servidores de CRYPY. Divide la lista, escanéala en tu navegador o consigue más con CRYPY Pro o créditos de escaneo.",
+        "dailyScans": "Ya usaste los {limit} escaneos de hoy en los servidores de CRYPY. Se renuevan a las 00:00 UTC. Los escaneos en tu navegador siguen disponibles.",
+        "seePro": "Ver CRYPY Pro"
       },
       "crossChecked": "{compared} billeteras verificadas con un segundo nodo: todas coinciden",
       "crossCorrected": "{compared} billeteras verificadas con un segundo nodo: {corrected} corregidas tras una tercera lectura",
@@ -3708,7 +3716,7 @@
         "server": "En los servidores de CRYPY",
         "serverBadge": "Recomendado",
         "serverNote": "Privado: tu lista y tu dirección IP nunca llegan a un servicio de nodos. Sigue aunque recargues o cierres la pestaña.",
-        "serverLimit": "Gratis: hasta {max} billeteras por escaneo.",
+        "serverLimit": "Tu plan: hasta {max} billeteras por escaneo, {perDay} escaneos al día.",
         "browser": "En mi navegador",
         "browserBadge": "Siempre gratis",
         "browserNote": "Listas más grandes, hasta {max} billeteras. Tu navegador lee directamente de nodos públicos de la blockchain.",
@@ -3722,7 +3730,8 @@
         "xlsx": "Excel (.xlsx)",
         "csv": "CSV",
         "json": "JSON (cantidades exactas)"
-      }
+      },
+      "proBadge": "Pro"
     },
     "token-security": {
       "label": "Dirección del contrato del token",
@@ -3814,7 +3823,7 @@
       "loadingSaved": "Cargando tu portafolio…",
       "emptyTitle": "Sigue todas tus billeteras en un solo lugar",
       "emptyText": "Añade las direcciones públicas de tus billeteras para ver un total, dividido por cadena, billetera y token. Sin cuenta y sin claves.",
-      "emptyPoint1": "Hasta 20 billeteras, con tus propias etiquetas",
+      "emptyPoint1": "Varias billeteras, con tus propias etiquetas",
       "emptyPoint2": "Se guarda solo en este navegador",
       "emptyPoint3": "Aprobaciones y tokens riesgosos marcados por billetera",
       "addWallet": "Añadir billetera",
@@ -3904,7 +3913,8 @@
       "watchButton": "Configurar alertas",
       "watchNote": "Requiere iniciar sesión gratis con tu billetera (un mensaje para firmar, sin transacción). Hasta 10 elementos vigilados; tú eliges cuáles de tus {count} billeteras.",
       "chainsSaved": "No se pudo leer ahora; se muestra una lectura anterior (de hasta 7 días): {chains}. Los totales la incluyen.",
-      "chainsReading": "Todavía leyendo: {chains}. El total se actualiza solo en un momento."
+      "chainsReading": "Todavía leyendo: {chains}. El total se actualiza solo en un momento.",
+      "morePro": "Sigue hasta {max} con Pro"
     },
     "watchlist": {
       "loading": "Cargando…",
@@ -3984,7 +3994,7 @@
       "errInvalid": "Eso no es una dirección. Debe empezar con 0x seguido de 40 caracteres.",
       "errChecksum": "Las mayúsculas de esta dirección no coinciden con su checksum. Puede tener un error de escritura; vuelve a copiarla.",
       "errSecret": "Esto parece una frase semilla o una clave privada. Se borró y no se guardó ni se envió. Nunca la compartas con ningún sitio web.",
-      "errDuplicateOrFull": "Ya lo sigues, o la lista está llena (10 elementos). Quita uno para añadir otro.",
+      "errDuplicateOrFull": "Ya lo sigues, o la lista de seguimiento está llena para tu plan. Quita uno para añadir otro.",
       "errSignedOut": "Se cerró tu sesión. Vuelve a iniciar sesión para continuar.",
       "errSave": "No se pudo guardar ese cambio. Inténtalo de nuevo.",
       "checkedEveryMinute": "Se revisa más o menos cada minuto",
@@ -4040,7 +4050,9 @@
       "importText": "¿Seguir {count} billetera(s) del portafolio de este navegador, con sus etiquetas? Después puedes cambiar qué alerta activa cada una.",
       "importNone": "Ya sigues todas las billeteras del portafolio de este navegador.",
       "importButton": "Seguir {count} billetera(s)",
-      "importNotNow": "Ahora no"
+      "importNotNow": "Ahora no",
+      "morePro": "Tu lista de seguimiento está llena para tu plan. CRYPY Pro sigue hasta 50 elementos.",
+      "seePro": "Ver CRYPY Pro"
     },
     "manualFee": {
       "title": "Calcula una comisión tú mismo",
@@ -5416,5 +5428,144 @@
       ]
     },
     "howItWorks": "Cómo funciona: las revisiones usan datos públicos de prueba (una billetera, una transacción y un token muy conocidos), nunca las búsquedas de nadie. \"Funciona\" significa que la última revisión pasó; no garantiza que cada resultado esté completo. Si esta página no carga en absoluto, todo el sitio está caído y recibimos un aviso por separado."
+  },
+  "pro": {
+    "seoTitle": "CRYPY Pro: escaneos grandes y pago en cripto | CRYPY",
+    "seoDescription": "Todas las revisiones de seguridad siguen gratis. Pro añade escaneos de 10.000 billeteras, 50 alertas y Excel. Paga con USDT, USDC o monedas nativas.",
+    "title": "CRYPY Pro",
+    "intro": "Todas las revisiones de seguridad siguen gratis, para todos. Pro es para quienes escanean, siguen y vigilan muchas billeteras: límites más altos, más formatos de exportación y revocaciones en lote sin comisión.",
+    "pricesTitle": "Precios",
+    "freeName": "Gratis",
+    "freeText": "Todas las revisiones de seguridad, escaneos de tokens y contratos, aprobaciones, revocaciones individuales, transacciones, calculadoras y herramientas para desarrolladores. Inicia sesión con tu billetera para tener límites más altos y alertas.",
+    "proName": "Pro",
+    "perMonth": "/ mes",
+    "orYear": "o {price} al año",
+    "proText": "Escanea hasta 10.000 billeteras, sigue 50 billeteras, vigila 50 elementos, exporta a Excel y JSON, y revoca aprobaciones en lote sin comisión.",
+    "payAsYouGo": "Paga por uso",
+    "creditsLine": "{price} por {wallets} escaneos de billeteras por encima de tu plan",
+    "revokeLine": "{price} por revocación en lote (gratis con Pro)",
+    "payAsYouGoText": "No necesitas un plan. Los créditos de escaneo nunca caducan.",
+    "compareTitle": "Qué incluye cada plan",
+    "alwaysFree": "Siempre gratis para todos: revisiones de tokens y contratos, la lista de aprobaciones, revocaciones individuales, revisiones de firmas y sitios, páginas de direcciones y transacciones, calculadoras, herramientas para desarrolladores, ENS y etiquetas.",
+    "feature": "Función",
+    "tiers": {
+      "visitor": "Visitante",
+      "free": "Cuenta gratis",
+      "pro": "Pro"
+    },
+    "rows": {
+      "serverScanWallets": "Billeteras por escaneo en los servidores de CRYPY",
+      "serverScansPerDay": "Escaneos en servidor al día",
+      "browserScanWallets": "Billeteras por escaneo en tu navegador",
+      "richExports": "Exportación a Excel y JSON",
+      "freeBatchRevoke": "Revocaciones en lote sin comisión",
+      "portfolioWallets": "Billeteras en el portafolio",
+      "watchItems": "Lista de seguimiento y alertas",
+      "activityExport": "Exportar actividad a CSV",
+      "activityOlderPages": "Páginas de actividad más antiguas"
+    },
+    "yes": "Incluido",
+    "no": "No incluido",
+    "unlimited": "Sin límite",
+    "needsAccount": "Inicia sesión",
+    "buyTitle": "Compra Pro o créditos de escaneo",
+    "buyIntro": "Paga desde tu propia billetera en {chains}, con USDT, USDC o la moneda propia de la red. CRYPY revisa el pago en la blockchain y lo añade a tu cuenta.",
+    "checkout": {
+      "loading": "Cargando…",
+      "signInTitle": "Inicia sesión con tu billetera",
+      "signInText": "Tu plan pertenece a la billetera con la que inicias sesión. Iniciar sesión es un mensaje gratuito, nunca una transacción.",
+      "signIn": "Iniciar sesión",
+      "connectAndSignIn": "Conectar e iniciar sesión",
+      "signingIn": "Revisa tu billetera…",
+      "current": "Tu plan: {tier}",
+      "proUntil": "Pro hasta el {date}",
+      "credits": "Créditos de escaneo: {count}",
+      "tiers": {
+        "visitor": "Visitante",
+        "free": "Cuenta gratis",
+        "pro": "Pro"
+      },
+      "product": "Qué comprar",
+      "products": {
+        "pro-month": "Pro por 1 mes, {price}",
+        "pro-year": "Pro por 1 año, {price}",
+        "scan-credits": "5.000 créditos de escaneo, {price}"
+      },
+      "productNames": {
+        "pro-month": "Pro, 1 mes",
+        "pro-year": "Pro, 1 año",
+        "scan-credits": "Créditos de escaneo"
+      },
+      "network": "Red",
+      "coin": "Pagar con",
+      "getQuote": "Obtener el monto exacto",
+      "quoting": "Obteniendo el monto…",
+      "quoteLine": "Envía {amount} en {network}",
+      "quoteTo": "A la billetera de CRYPY: {address}",
+      "quoteValid": "Este monto es válido durante {minutes} minutos más.",
+      "quoteNote": "Tu billetera te mostrará el pago para que lo revises y lo apruebes. Paga solo desde la billetera con la que iniciaste sesión.",
+      "pay": "Pagar desde mi billetera",
+      "paying": "Confirma en tu billetera…",
+      "waiting": "Pago enviado. Esperando a que la blockchain lo confirme; suele tardar menos de un minuto.",
+      "paid": "¡Gracias! Se añadió: {days} días de Pro, {credits} créditos de escaneo.",
+      "paidPartly": "Pago recibido y acreditado según su valor. {note}",
+      "failed": "Este pago no fue aceptado. {note}",
+      "viewTx": "Ver la transacción",
+      "newPurchase": "Comprar otra cosa",
+      "history": "Tus pagos",
+      "noHistory": "Todavía no hay pagos.",
+      "statuses": {
+        "submitted": "Revisando",
+        "paid": "Pagado",
+        "failed": "No aceptado"
+      },
+      "notes": {
+        "not-found": "No se encontró la transacción en la blockchain.",
+        "reverted": "La transacción falló en la blockchain.",
+        "wrong-sender": "Se envió desde una billetera distinta a la de la sesión.",
+        "no-payment": "La transacción no pagó a la billetera de CRYPY.",
+        "short": "Fue menos que el monto indicado.",
+        "late": "Llegó después de que caducara el monto indicado."
+      },
+      "errors": {
+        "signIn": "No se pudo iniciar sesión. Inténtalo de nuevo.",
+        "rejected": "Lo cancelaste en tu billetera. No se envió nada.",
+        "wrongAccount": "Tu billetera está en otra cuenta. Cambia a la billetera con la que iniciaste sesión.",
+        "wrongNetwork": "Tu billetera no pudo cambiar a esa red.",
+        "sendFailed": "La billetera no pudo enviar el pago. No se cobró nada.",
+        "price": "El precio de esta moneda no está disponible ahora. Prueba con USDT o USDC.",
+        "tooMany": "Tienes demasiados montos abiertos. Espera 15 minutos o termina uno.",
+        "used": "Esa transacción ya se usó para un pago.",
+        "unavailable": "Los pagos no están disponibles ahora. Inténtalo más tarde.",
+        "rateLimited": "Demasiadas solicitudes. Espera un momento."
+      }
+    },
+    "faqTitle": "Preguntas sobre Pro",
+    "faq": [
+      {
+        "q": "¿Qué sigue siendo gratis?",
+        "a": "Todas las revisiones de seguridad: escaneos de tokens y contratos, la lista de aprobaciones, revocaciones individuales, revisiones de firmas y sitios, páginas de direcciones y transacciones, calculadoras y herramientas para desarrolladores. Pagar nunca cambia lo que dice una revisión."
+      },
+      {
+        "q": "¿A dónde va mi pago?",
+        "a": "Directamente de tu billetera a la billetera de CRYPY que se muestra arriba. CRYPY nunca guarda tus fondos y nunca pide claves ni frases semilla. El pago se revisa en la blockchain antes de que empiece tu plan."
+      },
+      {
+        "q": "¿Y si pago un poco menos, o tarde?",
+        "a": "No se pierde nada. Un pago se acredita según su valor al precio indicado, así que un pago corto o tardío da un plan más corto o menos créditos."
+      },
+      {
+        "q": "¿Puedo obtener un reembolso?",
+        "a": "Los pagos en la blockchain no se pueden revertir automáticamente. Si algo salió mal, contáctanos con el enlace de la transacción."
+      },
+      {
+        "q": "¿Pro se renueva automáticamente?",
+        "a": "No. Nunca se toma nada de tu billetera. Si vuelves a comprar, el tiempo se suma al que te queda."
+      },
+      {
+        "q": "¿Caducan los créditos de escaneo?",
+        "a": "No. Cada crédito cubre una billetera por encima del límite de tu plan en un escaneo en servidor."
+      }
+    ]
   }
 }

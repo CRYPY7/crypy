@@ -16,6 +16,8 @@ import { runInBackground } from "@/server/background";
 import { pruneProviderUsage, saveProviderUsage } from "@/server/chains/evm/usage-store";
 import { pruneOutcomes } from "@/server/outcomes/store";
 import { pruneSaved } from "@/server/saved/store";
+import { paymentRound } from "@/server/payments/service";
+import { pruneUsage } from "@/server/plans/access";
 import { pruneTokens } from "@/server/tokens/registry";
 import { PRICE_JOB_MS, runPriceJob } from "@/server/tokens/price-job";
 import { watchVisitorOutcomes } from "@/server/outcomes/watch";
@@ -120,6 +122,7 @@ export function startAlertsWorker(): void {
       await pruneOutcomes();
       await pruneSaved();
       await pruneTokens();
+      await pruneUsage();
     },
     "housekeeping",
   );
@@ -167,6 +170,18 @@ export function startAlertsWorker(): void {
       },
       "security-lists",
       20_000,
+    );
+  // Payments (X-26): reported transactions checked on-chain until they are deep enough; old quotes expired.
+  if (!skip.has("payments"))
+    every(
+      60_000,
+      async () => {
+        const { paid, errors } = await paymentRound();
+        if (paid) console.log(`[crypy] payments: ${paid} credited`);
+        if (errors.length) throw new Error(errors.join("; "));
+      },
+      "payments",
+      25_000,
     );
   if (!skip.has("bot")) startTelegramBot();
 }

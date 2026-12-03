@@ -32,13 +32,16 @@ export function AddressEditor({
   onText,
   parsed,
   max = MAX_ADDRESSES,
+  proHref,
 }: {
   s: BatchStrings;
   text: string;
   onText: (text: string) => void;
   parsed: ParsedList;
-  /** Addresses per scan (500 on CRYPY's servers, more in the browser mode). */
+  /** Addresses per scan, from the plan and the scan mode (lib/plans/plans.ts). */
   max?: number;
+  /** Shown next to "over the limit" when a bigger plan would take the list. */
+  proHref?: string;
 }) {
   const area = useRef<HTMLTextAreaElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
@@ -211,6 +214,11 @@ export function AddressEditor({
           <span className="rounded-full bg-critical/14 px-2.5 py-1 text-critical">
             {fill(s.overLimit, { count: parsed.overLimit })}
           </span>
+        )}
+        {parsed.overLimit > 0 && proHref && (
+          <a href={proHref} className="font-semibold text-primary underline">
+            {s.refused.seePro}
+          </a>
         )}
         <span className="ms-auto text-muted-foreground">
           {fill(s.countLine, { count: parsed.entries.length, max })}

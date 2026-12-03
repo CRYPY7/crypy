@@ -20,8 +20,11 @@ import {
 export const users = pgTable("users", {
   id: uuid("id").primaryKey().defaultRandom(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-  /** Revenue phases are modelled but switched off in V1 (ARCHITECTURE "Payment-ready V1"). */
+  /** "free" or "pro" (Pro counts only while `planUntil` is in the future; lib/plans/plans.ts). */
   plan: text("plan").notNull().default("free"),
+  planUntil: timestamp("plan_until", { withTimezone: true }),
+  /** Prepaid Bulk scan credits: 1 credit = 1 wallet above the plan's per-scan limit. Never expire. */
+  scanCredits: integer("scan_credits").notNull().default(0),
   /** Telegram chat that receives alerts (M8 Part 3). Set by the bot when the person presses Start with their code. */
   telegramChatId: text("telegram_chat_id").unique(),
   telegramUsername: text("telegram_username"),
@@ -304,7 +307,62 @@ export const securityLists = pgTable("security_lists", {
   fetchedAt: timestamp("fetched_at", { withTimezone: true }).notNull(),
 });
 
+/**
+ * Payments (X-26). A quote fixes the amount, network, coin and the wallet that must pay, for 15 minutes; the payer's
+ * transaction hash is checked on-chain by the server before anything is credited. A transaction can be used once.
+ * Money goes straight from the payer's wallet to CRYPY's treasury address: CRYPY never holds it.
+ */
+export const payments = pgTable(
+  "payments",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    /** Kept after an account is deleted (bookkeeping): the link to the account is removed, the payment stays. */
+    userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+    product: text("product").notNull(),
+    chain: text("chain").notNull(),
+    /** "native", "usdt" or "usdc". */
+    coin: text("coin").notNull(),
+    /** Token contract (lower case), null for the native coin. */
+    tokenAddress: text("token_address"),
+    treasury: text("treasury").notNull(),
+    payer: text("payer").notNull(),
+    amountRaw: text("amount_raw").notNull(),
+    decimals: smallint("decimals").notNull(),
+    cents: integer("cents").notNull(),
+    /** quoted | submitted | paid | expired | failed */
+    status: text("status").notNull(),
+    txHash: text("tx_hash").unique(),
+    /** Amount actually received (raw), once checked. */
+    receivedRaw: text("received_raw"),
+    /** What was credited: Pro days and scan credits (a late or short payment gets its share). */
+    creditedDays: integer("credited_days"),
+    creditedScans: integer("credited_scans"),
+    note: text("note"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    paidAt: timestamp("paid_at", { withTimezone: true }),
+  },
+  (t) => [index("payments_user_idx").on(t.userId), index("payments_status_idx").on(t.status)],
+);
+
+/**
+ * Daily use of limited features (Bulk scans), per signed-in user (`u:<id>`) or visitor (`v:<hashed key>`). Kept 7
+ * days. No addresses or lists are stored.
+ */
+export const usageCounts = pgTable(
+  "usage_counts",
+  {
+    subject: text("subject").notNull(),
+    feature: text("feature").notNull(),
+    day: text("day").notNull(),
+    count: integer("count").notNull().default(0),
+  },
+  (t) => [uniqueIndex("usage_counts_key").on(t.subject, t.feature, t.day)],
+);
+
 export const schema = {
+  payments,
+  usageCounts,
   users,
   accounts,
   sessions,

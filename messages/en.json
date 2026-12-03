@@ -47,7 +47,8 @@
     "new": "New",
     "beta": "Beta",
     "learn": "Learn",
-    "status": "Status"
+    "status": "Status",
+    "pro": "CRYPY Pro"
   },
   "categories": {
     "all": "All",
@@ -320,10 +321,10 @@
       "name": "Portfolio Tracker",
       "question": "All my wallets together",
       "description": "See all your wallets together: one total across wallets and chains, by chain, by wallet and by token, with quick safety checks.",
-      "input": "Up to 20 addresses",
+      "input": "Your wallet addresses",
       "cta": "Open portfolio",
       "features": [
-        "Up to 20 wallets with your own labels, no account needed",
+        "Several wallets with your own labels, no account needed (5 free, 10 with a free sign-in, 50 with Pro)",
         "Saved only in this browser: your list and labels are never stored on CRYPY's server",
         "One total across Ethereum, BNB Chain, Base, Arbitrum and Polygon",
         "By chain, by wallet and top holdings merged across chains",
@@ -358,7 +359,7 @@
         }
       ],
       "seoTitle": "Crypto Portfolio Tracker for Multiple Wallets | CRYPY",
-      "seoDescription": "Track up to 20 wallets in one view: total value by chain, wallet and token, with approval and scam-token checks. No sign-up; saved in your browser."
+      "seoDescription": "Track several wallets in one view: total value by chain, wallet and token, with approval and scam-token checks. No sign-up; saved in your browser."
     },
     "tx-checker": {
       "name": "Transaction Checker",
@@ -455,7 +456,7 @@
       "cta": "Set up alerts",
       "features": [
         "Sign in with your wallet: a free signed message, never a transaction",
-        "Watch up to 10 addresses (on every supported chain) or tokens, checked about every minute",
+        "Watch 3 addresses or tokens for free (50 with CRYPY Pro), on every supported chain, checked about every minute",
         "Per item: coins and tokens sent or received above an amount, new approvals, big drops in value, token security and liquidity changes",
         "Alerts in Telegram with quiet hours, plus a history on this page",
         "Download your data or delete your account at any time"
@@ -700,7 +701,7 @@
     "batch-balance": {
       "name": "Batch Balance Scanner",
       "question": "What do all these wallets hold?",
-      "description": "Check coin and token balances for up to 500 addresses at once on CRYPY's servers, or up to 10,000 in your own browser, on the chains you choose. Read directly from the blockchain.",
+      "description": "Check coin and token balances for many addresses at once on CRYPY's servers, or in your own browser, on the chains you choose. Read directly from the blockchain.",
       "input": "A list of addresses",
       "cta": "Scan a list",
       "features": [
@@ -731,15 +732,15 @@
         },
         {
           "q": "How many addresses can I check?",
-          "a": "Up to 500 addresses per scan, on any of the 5 chains, with the native coin plus up to 5 tokens. Bigger lists, saved lists and scheduled re-scans are planned for later."
+          "a": "Free without an account: 50 wallets per scan on CRYPY's servers (3 scans a day) or 100 in your browser. Sign in with your wallet for 100 and 200 (10 scans a day). CRYPY Pro scans up to 10,000 wallets either way, and scan credits cover a single bigger list. Every scan covers any of the 5 chains, with the native coin plus up to 5 tokens."
         },
         {
           "q": "Why does an address show as a contract?",
           "a": "It has smart-contract code on that chain. Wallets that delegate to code (EIP-7702) are shown as delegated wallets."
         }
       ],
-      "seoTitle": "Batch Wallet Balance Checker: 500 Addresses | CRYPY",
-      "seoDescription": "Check coin and token balances for up to 500 addresses at once on Ethereum, BNB Chain, Base, Arbitrum and Polygon, then export to Excel or CSV. Free."
+      "seoTitle": "Batch Wallet Balance Checker: Many Addresses at Once | CRYPY",
+      "seoDescription": "Check coin and token balances for many addresses at once on Ethereum, BNB Chain, Base, Arbitrum and Polygon, then export the results. Free to start."
     },
     "token-valuation": {
       "name": "Token Supply & Valuation Calculator",
@@ -1687,9 +1688,10 @@
         "When you scan a list in the Batch Balance Scanner, its addresses are held in the server's memory while the scan runs and deleted within 1 hour after it ends. They are never logged or written to disk, and labels never leave your browser.",
         "Cookies: CRYPY uses only cookies it needs to work: NEXT_LOCALE (your language), crypy_chains (which chains to scan) and crypy_session (only after you sign in). There are no advertising or analytics cookies and no tracking scripts. Cloudflare, which protects the site, may set its own security cookie (such as __cf_bm) to tell people apart from bots.",
         "Connecting a wallet is optional. CRYPY only reads your public address from it, and connecting never asks you to sign anything. If you connect through WalletConnect, the connection runs through Reown's WalletConnect service.",
-        "Signing in with your wallet is optional and needed only for the Watchlist and alerts. It is a signed message, never a transaction. CRYPY then stores your wallet address, your watchlist with its labels and alert choices, your quiet hours and time zone, and a session code (only its fingerprint). If you choose to keep your portfolio on your account, its addresses and labels are stored too.",
+        "Signing in with your wallet is optional and needed only for the Watchlist and alerts, higher free limits and CRYPY Pro. It is a signed message, never a transaction. CRYPY then stores your wallet address, your watchlist with its labels and alert choices, your quiet hours and time zone, and a session code (only its fingerprint). If you choose to keep your portfolio on your account, its addresses and labels are stored too.",
         "If you connect Telegram for alerts, CRYPY stores your Telegram chat ID and username to send alerts there, and keeps your alert history for 90 days. Telegram delivers the messages under its own privacy policy.",
-        "While signed in, you can download everything CRYPY holds about your account, or delete your account, which removes all of it at once. Database backups are kept for 14 days, so deleted data also disappears from them within that time. An encrypted copy of each backup is stored with Cloudflare; only CRYPY holds the key that opens it.",
+        "If you buy CRYPY Pro or scan credits, CRYPY stores the payment: which product, the network and coin, the amount, the paying wallet and the transaction hash, which is public on the blockchain anyway. Limits for visitors are counted per day under a one-way code made from the network address and the date, which can't be turned back into the address and changes every day; these counts are deleted after 7 days.",
+        "While signed in, you can download everything CRYPY holds about your account, or delete your account, which removes all of it at once. Database backups are kept for 14 days, so deleted data also disappears from them within that time. An encrypted copy of each backup is stored with Cloudflare; only CRYPY holds the key that opens it. Payment records are kept after an account is deleted, without the link to the account, because they are needed for bookkeeping.",
         "Like most websites, CRYPY's server and Cloudflare keep technical logs (IP address, page requested, time and browser type) to keep the site secure and working, for example to enforce request limits. CRYPY's server logs are kept for about two weeks.",
         "CRYPY does not sell personal data or share it with advertisers."
       ]
@@ -1702,6 +1704,7 @@
         "CRYPY never holds, moves or manages your funds. Actions such as revoking an approval are transactions you review and confirm in your own wallet. You are responsible for every transaction you confirm and for its network fee.",
         "Results come from blockchain nodes and outside data providers, which can be delayed, incomplete or wrong. Security checks show risk signals, never a guarantee that a token, contract or wallet is safe. Alerts can arrive late or not at all, so don't rely on them as your only protection.",
         "Please use CRYPY fairly: don't send automated bulk requests that work around its limits, and don't try to break, overload or misuse the site.",
+        "Paid features: CRYPY Pro and scan credits are paid in crypto from your own wallet, straight to CRYPY's wallet shown on the Pro page, and start once the payment is confirmed on the blockchain. Pro does not renew automatically. Blockchain payments can't be reversed automatically; a payment that is short or arrives after its quote expired is credited by its value. Every safety check stays free, and paying never changes what a check says.",
         "CRYPY is provided as it is, without warranties. As far as the law allows, CRYPY is not liable for losses from using the site or relying on its results."
       ]
     },
@@ -3141,7 +3144,9 @@
         "how": "Coin, token and NFT transfers to or from this address from Alchemy's free transfer history, newest first. \"Value now\" uses today's on-chain price, not the price at the time. Swaps are our reading of transfers in one transaction, labelled \"Interpretation\". Likely spam is hidden by default and never deleted.",
         "noInternal": "On {chains}, coins moved inside contracts (internal transfers) aren't in our free source, so a payment from a contract may be missing.",
         "statRecent": "last few hours only",
-        "howRecent": "Without the history source, CRYPY reads the last few hours of token transfers straight from the chain, only for tokens this wallet holds now."
+        "howRecent": "Without the history source, CRYPY reads the last few hours of token transfers straight from the chain, only for tokens this wallet holds now.",
+        "exportCsvSignIn": "Export CSV (free sign-in)",
+        "morePro": "See older activity with CRYPY Pro"
       }
     },
     "chainScope": {
@@ -3694,7 +3699,10 @@
         "active": "You already have a scan running, perhaps in another tab. Wait for it to finish, or stop it here.",
         "stopOther": "Stop that scan",
         "lost": "This scan is no longer on CRYPY's servers (results are kept for 1 hour after a scan ends). Scan again for fresh results.",
-        "failed": "The scan couldn't be started. Please try again."
+        "failed": "The scan couldn't be started. Please try again.",
+        "planLimit": "Your plan scans up to {max} wallets at a time on CRYPY's servers. Split the list, scan it in your browser, or get more with CRYPY Pro or scan credits.",
+        "dailyScans": "You've used today's {limit} scans on CRYPY's servers. They reset at 00:00 UTC. Scans in your browser are still available.",
+        "seePro": "See CRYPY Pro"
       },
       "crossChecked": "{compared} wallets cross-checked with a second node: all matched",
       "crossCorrected": "{compared} wallets cross-checked with a second node: {corrected} corrected after a third reading",
@@ -3708,7 +3716,7 @@
         "server": "On CRYPY's servers",
         "serverBadge": "Recommended",
         "serverNote": "Private: your list and IP address never reach a node service. Keeps going if you refresh or close the tab.",
-        "serverLimit": "Free: up to {max} wallets per scan.",
+        "serverLimit": "Your plan: up to {max} wallets per scan, {perDay} scans a day.",
         "browser": "In my browser",
         "browserBadge": "Always free",
         "browserNote": "Bigger lists, up to {max} wallets. Your browser reads directly from public blockchain nodes.",
@@ -3722,7 +3730,8 @@
         "xlsx": "Excel (.xlsx)",
         "csv": "CSV",
         "json": "JSON (exact amounts)"
-      }
+      },
+      "proBadge": "Pro"
     },
     "token-security": {
       "label": "Token contract address",
@@ -3814,7 +3823,7 @@
       "loadingSaved": "Loading your portfolio…",
       "emptyTitle": "Track all your wallets in one place",
       "emptyText": "Add the public addresses of your wallets to see one total, split by chain, wallet and token. No account and no keys needed.",
-      "emptyPoint1": "Up to 20 wallets, with your own labels",
+      "emptyPoint1": "Several wallets, with your own labels",
       "emptyPoint2": "Saved only in this browser",
       "emptyPoint3": "Approvals and risky tokens flagged per wallet",
       "addWallet": "Add wallet",
@@ -3904,7 +3913,8 @@
       "watchButton": "Set up alerts",
       "watchNote": "Needs a free sign-in with your wallet (a message to sign, no transaction). Up to 10 watched items; you choose which of your {count} wallets.",
       "chainsSaved": "Couldn't read now, shown from an earlier reading (up to 7 days old): {chains}. Totals include them.",
-      "chainsReading": "Still reading: {chains}. The total updates by itself in a moment."
+      "chainsReading": "Still reading: {chains}. The total updates by itself in a moment.",
+      "morePro": "Track up to {max} with Pro"
     },
     "watchlist": {
       "loading": "Loading…",
@@ -3984,7 +3994,7 @@
       "errInvalid": "That isn't an address. It should start with 0x followed by 40 characters.",
       "errChecksum": "The capital letters in this address don't match its checksum. It may have a typo; copy it again.",
       "errSecret": "This looks like a seed phrase or private key. It was cleared and not saved or sent. Never share it with any website.",
-      "errDuplicateOrFull": "Already watched, or the watchlist is full (10 items). Remove one to add another.",
+      "errDuplicateOrFull": "Already watched, or the watchlist is full for your plan. Remove one to add another.",
       "errSignedOut": "You were signed out. Sign in again to continue.",
       "errSave": "That change couldn't be saved. Try again.",
       "checkedEveryMinute": "Checked about every minute",
@@ -4040,7 +4050,9 @@
       "importText": "Watch {count} wallet(s) from this browser's Portfolio, with their labels? You can change what each one alerts on afterwards.",
       "importNone": "Every wallet in this browser's Portfolio is already watched.",
       "importButton": "Watch {count} wallet(s)",
-      "importNotNow": "Not now"
+      "importNotNow": "Not now",
+      "morePro": "Your watchlist is full for your plan. CRYPY Pro watches up to 50 items.",
+      "seePro": "See CRYPY Pro"
     },
     "manualFee": {
       "title": "Work out a fee yourself",
@@ -5640,5 +5652,144 @@
       "restingSome": "Resting for: {methods}",
       "inUse": "In use"
     }
+  },
+  "pro": {
+    "seoTitle": "CRYPY Pro: Bigger Scans, More Wallets, Pay in Crypto | CRYPY",
+    "seoDescription": "Every CRYPY safety check stays free. Pro adds 10,000-wallet scans, a 50-wallet portfolio, 50 alerts and Excel exports. Pay in USDT, USDC or native coins.",
+    "title": "CRYPY Pro",
+    "intro": "Every safety check stays free, for everyone. Pro is for people who scan, track and watch a lot of wallets: bigger limits, richer exports and free batch revokes.",
+    "pricesTitle": "Prices",
+    "freeName": "Free",
+    "freeText": "All safety checks, token and contract scans, approvals, single revokes, transactions, calculators and developer tools. Sign in with your wallet for higher limits and alerts.",
+    "proName": "Pro",
+    "perMonth": "/ month",
+    "orYear": "or {price} a year",
+    "proText": "Scan up to 10,000 wallets, track 50 wallets, watch 50 items, export to Excel and JSON, and revoke approvals in a batch at no fee.",
+    "payAsYouGo": "Pay as you go",
+    "creditsLine": "{price} for {wallets} wallet scans above your plan",
+    "revokeLine": "{price} per batch revoke (free with Pro)",
+    "payAsYouGoText": "No plan needed. Scan credits never expire.",
+    "compareTitle": "What each plan includes",
+    "alwaysFree": "Always free for everyone: token and contract checks, the approvals list, single revokes, signature and site checks, address and transaction pages, calculators, developer tools, ENS and labels.",
+    "feature": "Feature",
+    "tiers": {
+      "visitor": "Visitor",
+      "free": "Free account",
+      "pro": "Pro"
+    },
+    "rows": {
+      "serverScanWallets": "Wallets per scan on CRYPY's servers",
+      "serverScansPerDay": "Server scans a day",
+      "browserScanWallets": "Wallets per scan in your browser",
+      "richExports": "Excel and JSON exports",
+      "freeBatchRevoke": "Batch revokes without a fee",
+      "portfolioWallets": "Portfolio wallets",
+      "watchItems": "Watchlist and alerts",
+      "activityExport": "Activity CSV export",
+      "activityOlderPages": "Older activity pages"
+    },
+    "yes": "Included",
+    "no": "Not included",
+    "unlimited": "Unlimited",
+    "needsAccount": "Sign in",
+    "buyTitle": "Buy Pro or scan credits",
+    "buyIntro": "Pay from your own wallet on {chains}, with USDT, USDC or the network's own coin. CRYPY checks the payment on the blockchain and adds it to your account.",
+    "checkout": {
+      "loading": "Loading…",
+      "signInTitle": "Sign in with your wallet",
+      "signInText": "Your plan belongs to the wallet you sign in with. Signing in is a free message, never a transaction.",
+      "signIn": "Sign in",
+      "connectAndSignIn": "Connect and sign in",
+      "signingIn": "Check your wallet…",
+      "current": "Your plan: {tier}",
+      "proUntil": "Pro until {date}",
+      "credits": "Scan credits: {count}",
+      "tiers": {
+        "visitor": "Visitor",
+        "free": "Free account",
+        "pro": "Pro"
+      },
+      "product": "What to buy",
+      "products": {
+        "pro-month": "Pro for 1 month, {price}",
+        "pro-year": "Pro for 1 year, {price}",
+        "scan-credits": "5,000 scan credits, {price}"
+      },
+      "productNames": {
+        "pro-month": "Pro, 1 month",
+        "pro-year": "Pro, 1 year",
+        "scan-credits": "Scan credits"
+      },
+      "network": "Network",
+      "coin": "Pay with",
+      "getQuote": "Get the exact amount",
+      "quoting": "Getting the amount…",
+      "quoteLine": "Send {amount} on {network}",
+      "quoteTo": "To CRYPY's wallet: {address}",
+      "quoteValid": "This amount is valid for {minutes} more minutes.",
+      "quoteNote": "Your wallet will show the payment for you to check and approve. Only pay from the wallet you signed in with.",
+      "pay": "Pay from my wallet",
+      "paying": "Confirm in your wallet…",
+      "waiting": "Payment sent. Waiting for the blockchain to confirm it; this usually takes under a minute.",
+      "paid": "Thank you! Added: {days} days of Pro, {credits} scan credits.",
+      "paidPartly": "Payment received and credited by value. {note}",
+      "failed": "This payment wasn't accepted. {note}",
+      "viewTx": "View the transaction",
+      "newPurchase": "Buy something else",
+      "history": "Your payments",
+      "noHistory": "No payments yet.",
+      "statuses": {
+        "submitted": "Checking",
+        "paid": "Paid",
+        "failed": "Not accepted"
+      },
+      "notes": {
+        "not-found": "The transaction wasn't found on the blockchain.",
+        "reverted": "The transaction failed on the blockchain.",
+        "wrong-sender": "It was sent from a different wallet than the one signed in.",
+        "no-payment": "The transaction didn't pay CRYPY's wallet.",
+        "short": "It was less than the quoted amount.",
+        "late": "It arrived after the quote expired."
+      },
+      "errors": {
+        "signIn": "Signing in didn't work. Please try again.",
+        "rejected": "You cancelled it in your wallet. Nothing was sent.",
+        "wrongAccount": "Your wallet is on a different account. Switch to the wallet you signed in with.",
+        "wrongNetwork": "Your wallet couldn't switch to that network.",
+        "sendFailed": "The wallet couldn't send the payment. Nothing was charged.",
+        "price": "The price of this coin isn't available right now. Try USDT or USDC.",
+        "tooMany": "You have too many open quotes. Wait 15 minutes or finish one.",
+        "used": "That transaction has already been used for a payment.",
+        "unavailable": "Payments are unavailable right now. Please try again later.",
+        "rateLimited": "Too many requests. Please wait a moment."
+      }
+    },
+    "faqTitle": "Questions about Pro",
+    "faq": [
+      {
+        "q": "What stays free?",
+        "a": "Every safety check: token and contract scans, the approvals list, single revokes, signature and site checks, address and transaction pages, calculators and developer tools. Paying never changes what a check says."
+      },
+      {
+        "q": "Where does my payment go?",
+        "a": "Straight from your wallet to CRYPY's wallet shown above. CRYPY never holds your funds and never asks for keys or seed phrases. The payment is checked on the blockchain before your plan starts."
+      },
+      {
+        "q": "What if I pay a little less, or late?",
+        "a": "Nothing is lost. A payment is credited by its value at the quoted price, so a short or late payment gives a shorter plan or fewer credits."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Payments on the blockchain can't be reversed automatically. If something went wrong, contact us with the transaction link."
+      },
+      {
+        "q": "Does Pro renew automatically?",
+        "a": "No. Nothing is ever taken from your wallet. Buying again adds the time on top of what you have left."
+      },
+      {
+        "q": "Do scan credits expire?",
+        "a": "No. Each credit covers one wallet above your plan's limit in a server scan."
+      }
+    ]
   }
 }

@@ -71,6 +71,13 @@
       "when": 1796232893633,
       "tag": "0009_security_lists",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796259580504,
+      "tag": "0010_payments",
+      "breakpoints": true
     }
   ]
 }

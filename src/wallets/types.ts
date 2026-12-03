@@ -1,3 +1,4 @@
+import type { PayQuote } from "./evm/payment";
 import type { TokenToAdd, WalletAddOutcome } from "./evm/wallet-add";
 /** Wallet state shared with the whole app. Family-neutral so Tron/Solana wallets can join later. */
 export interface WalletState {
@@ -80,7 +81,16 @@ export interface WalletActions {
   addNetwork(chainId: number): Promise<WalletAddOutcome | null>;
   /** X-03: show a token in the connected wallet; null when no wallet is connected. Nothing is signed. */
   addToken(chainId: number, token: TokenToAdd): Promise<WalletAddOutcome | null>;
+  /** X-26: pay a CRYPY quote from the connected wallet (pay-runner.ts). Runs only when the person clicks "Pay". */
+  pay(quote: PayQuote): Promise<PayOutcome>;
 }
+
+export type PayOutcome =
+  | { status: "sent"; hash: string }
+  | { status: "wrong-account"; connected: string | null }
+  | { status: "wrong-network" }
+  | { status: "rejected" }
+  | { status: "failed" };
 
 export type SignInOutcome =
   | { status: "signed-in"; address: string }

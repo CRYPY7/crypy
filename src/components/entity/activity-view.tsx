@@ -1,5 +1,6 @@
 "use client";
 
+import { usePlan } from "@/lib/plans/use-plan";
 import {
   ArrowDown,
   ArrowLeftRight,
@@ -93,8 +94,14 @@ export function ActivityView({ owner, initial, hiddenTokens, names, strings: s, 
   });
   const groups = groupTransfers(shown);
 
+  // Plan limits (lib/plans/plans.ts): older pages beyond the plan's count and the CSV export point to /pro.
+  const plan = usePlan();
+  const [olderPages, setOlderPages] = useState(0);
+  const pagesLeft = olderPages < plan.limits.activityOlderPages;
+  const proHref = `/${locale}/pro`;
+
   const loadMore = async () => {
-    if (!next) return;
+    if (!next || !pagesLeft) return;
     setLoading(true);
     setLoadError(false);
     try {
@@ -105,6 +112,7 @@ export function ActivityView({ owner, initial, hiddenTokens, names, strings: s, 
       };
       if (!json.ok || !json.data) throw new Error("failed");
       const data = json.data;
+      setOlderPages((n) => n + 1);
       setTransfers((prev) => {
         const ids = new Set(prev.map((t) => `${t.chain}:${t.id}`));
         return [...prev, ...data.transfers.filter((t) => !ids.has(`${t.chain}:${t.id}`))];
@@ -248,15 +256,26 @@ export function ActivityView({ owner, initial, hiddenTokens, names, strings: s, 
             {s.listTitle}
           </h2>
           <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={exportCsv}
-              disabled={rated.length === 0}
-              className={buttonVariants({ variant: "outline", size: "sm" })}
-            >
-              <Download aria-hidden="true" />
-              {s.exportCsv}
-            </button>
+            {plan.limits.activityExport ? (
+              <button
+                type="button"
+                onClick={exportCsv}
+                disabled={rated.length === 0}
+                className={buttonVariants({ variant: "outline", size: "sm" })}
+              >
+                <Download aria-hidden="true" />
+                {s.exportCsv}
+              </button>
+            ) : (
+              <a
+                href={proHref}
+                className={buttonVariants({ variant: "outline", size: "sm" })}
+                data-testid="activity-csv-signin"
+              >
+                <Download aria-hidden="true" />
+                {s.exportCsvSignIn}
+              </a>
+            )}
             <button
               type="button"
               onClick={() => startRefresh(() => router.refresh())}
@@ -354,7 +373,16 @@ export function ActivityView({ owner, initial, hiddenTokens, names, strings: s, 
         )}
 
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          {next && (
+          {next && !pagesLeft && (
+            <a
+              href={proHref}
+              className={buttonVariants({ variant: "outline", size: "sm" })}
+              data-testid="activity-more-pro"
+            >
+              {s.morePro}
+            </a>
+          )}
+          {next && pagesLeft && (
             <button
               type="button"
               onClick={loadMore}

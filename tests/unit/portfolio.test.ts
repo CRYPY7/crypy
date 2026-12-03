@@ -60,7 +60,7 @@ describe("portfolio storage", () => {
     });
   });
   it("never keeps more than the wallet limit, and survives bad data", () => {
-    const many = Array.from({ length: 30 }, (_, i) => ({
+    const many = Array.from({ length: MAX_WALLETS + 10 }, (_, i) => ({
       address: `0x${(i + 1).toString(16).padStart(40, "0")}`,
       label: "",
       addedAt: 0,
@@ -219,11 +219,11 @@ describe("keeping the portfolio on the account", async () => {
     expect(sameWallets(merged, mergePortfolios(merged, account))).toBe(true);
   });
 
-  it("never more than 20 wallets", () => {
+  it("never more than the largest plan's wallets", () => {
     const many = (n: number, offset: number) =>
       Array.from({ length: n }, (_, i) => w(`0x${(i + offset).toString(16).padStart(40, "0")}`));
     expect(
-      mergePortfolios({ wallets: many(15, 0), snapshot: null }, { wallets: many(15, 100), snapshot: null }).wallets,
-    ).toHaveLength(20);
+      mergePortfolios({ wallets: many(30, 0), snapshot: null }, { wallets: many(30, 100), snapshot: null }).wallets,
+    ).toHaveLength(MAX_WALLETS);
   });
 });

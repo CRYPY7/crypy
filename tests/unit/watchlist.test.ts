@@ -1,3 +1,5 @@
+import { eq } from "drizzle-orm";
+import { LIMITS } from "@/lib/plans/plans";
 import { afterAll, describe, expect, it } from "vitest";
 import {
   MAX_WATCH_ITEMS,
@@ -45,13 +47,14 @@ describe("watchlist", () => {
     expect(token.item).toMatchObject({ chain: "bsc", rules: tokenDefaults });
   });
 
-  it("refuses duplicates, unknown chains, and more than the limit", async () => {
+  it("refuses duplicates, unknown chains, and more than the plan's limit", async () => {
     const { db, userId } = await newUser();
-    for (let i = 1; i <= MAX_WATCH_ITEMS; i++)
+    for (let i = 1; i <= LIMITS.free.watchItems; i++)
       expect((await svc.addWatchItem(userId, OWN, { kind: "address", target: addr(i), label: "" }, db)).ok).toBe(true);
     expect(await svc.addWatchItem(userId, OWN, { kind: "address", target: addr(99), label: "" }, db)).toEqual({
       ok: false,
       reason: "full",
+      max: LIMITS.free.watchItems,
     });
     await svc.removeWatchItem(userId, (await svc.listWatchItems(userId, db))[0]!.id, db);
     expect(await svc.addWatchItem(userId, OWN, { kind: "address", target: addr(2), label: "" }, db)).toEqual({
@@ -64,6 +67,23 @@ describe("watchlist", () => {
       ok: false,
       reason: "chain",
     });
+  });
+
+  it("Pro raises the limit while it lasts; items stay when it ends", async () => {
+    const { db, userId } = await newUser();
+    await db
+      .update(users)
+      .set({ plan: "pro", planUntil: new Date(Date.now() + 86_400_000) })
+      .where(eq(users.id, userId));
+    for (let i = 1; i <= LIMITS.free.watchItems + 2; i++)
+      expect((await svc.addWatchItem(userId, OWN, { kind: "address", target: addr(i), label: "" }, db)).ok).toBe(true);
+    await db
+      .update(users)
+      .set({ planUntil: new Date(Date.now() - 1000) })
+      .where(eq(users.id, userId));
+    expect((await svc.listWatchItems(userId, db)).length).toBe(LIMITS.free.watchItems + 2);
+    expect((await svc.addWatchItem(userId, OWN, { kind: "address", target: addr(50), label: "" }, db)).ok).toBe(false);
+    expect(MAX_WATCH_ITEMS).toBe(LIMITS.pro.watchItems);
   });
 
   it("one person can never see, change or remove another person's items", async () => {

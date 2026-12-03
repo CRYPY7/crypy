@@ -1,0 +1,107 @@
+/**
+ * CRYPY plans (owner decision 2026-12-03): three levels, the same rules everywhere.
+ *
+ *  - visitor: no account; daily counts per visitor (IP-based key, never stored as an address);
+ *  - free:    signed in with a wallet (no email, no money); higher limits;
+ *  - pro:     $6 a month or $49 a year; very high limits.
+ *
+ * Basic safety is never limited: token checks, the approvals list, single revokes, the signature and website checks,
+ * address and transaction pages, calculators and developer tools. Paying never changes what a check says.
+ * Pure and browser-safe: pages show the limits, the server enforces them.
+ */
+export type Tier = "visitor" | "free" | "pro";
+
+export interface Limits {
+  /** Bulk scan on CRYPY's servers: wallets per scan and scans per UTC day. */
+  serverScanWallets: number;
+  serverScansPerDay: number;
+  /** Bulk scan in the visitor's browser (a soft limit: the code runs on their computer). */
+  browserScanWallets: number;
+  /** Bulk scan exports besides CSV (Excel and JSON). */
+  richExports: boolean;
+  /** Portfolio wallets. */
+  portfolioWallets: number;
+  /** Watchlist items (alerts need an account). */
+  watchItems: number;
+  /** Activity: CSV export. */
+  activityExport: boolean;
+  /** Activity: "Load older" pages after the first one (Infinity = full history). */
+  activityOlderPages: number;
+  /** Batch revoke (many approvals in one confirmation) without the per-batch fee. */
+  freeBatchRevoke: boolean;
+}
+
+export const LIMITS: Record<Tier, Limits> = {
+  visitor: {
+    serverScanWallets: 50,
+    serverScansPerDay: 3,
+    browserScanWallets: 100,
+    richExports: false,
+    portfolioWallets: 5,
+    watchItems: 0,
+    activityExport: false,
+    activityOlderPages: 2,
+    freeBatchRevoke: false,
+  },
+  free: {
+    serverScanWallets: 100,
+    serverScansPerDay: 10,
+    browserScanWallets: 200,
+    richExports: false,
+    portfolioWallets: 10,
+    watchItems: 3,
+    activityExport: true,
+    activityOlderPages: 2,
+    freeBatchRevoke: false,
+  },
+  pro: {
+    serverScanWallets: 10_000,
+    serverScansPerDay: 50,
+    browserScanWallets: 10_000,
+    richExports: true,
+    portfolioWallets: 50,
+    watchItems: 50,
+    activityExport: true,
+    activityOlderPages: Infinity,
+    freeBatchRevoke: true,
+  },
+};
+
+/** Largest scan anyone can run (Pro, or with prepaid scan credits). */
+export const MAX_SCAN_WALLETS = 10_000;
+
+/** What can be bought. Prices in US cents. */
+export type ProductId = "pro-month" | "pro-year" | "scan-credits" | "batch-revoke";
+
+export interface Product {
+  id: ProductId;
+  cents: number;
+  /** Pro days added. */
+  proDays?: number;
+  /** Prepaid Bulk scan credits added (1 credit = 1 wallet above the plan's limit). */
+  scanCredits?: number;
+}
+
+export const PRODUCTS: Record<ProductId, Product> = {
+  "pro-month": { id: "pro-month", cents: 600, proDays: 30 },
+  "pro-year": { id: "pro-year", cents: 4_900, proDays: 365 },
+  "scan-credits": { id: "scan-credits", cents: 100, scanCredits: 5_000 },
+  "batch-revoke": { id: "batch-revoke", cents: 100 },
+};
+
+/** Products bought on the Pro page (batch revoke is paid inside its own transaction, see the Approvals tab). */
+export const SHOP_PRODUCTS: readonly ProductId[] = ["pro-month", "pro-year", "scan-credits"];
+
+export function tierOf(user: { plan: string; planUntil: Date | string | null } | null, now: Date = new Date()): Tier {
+  if (!user) return "visitor";
+  const until = user.planUntil ? new Date(user.planUntil) : null;
+  return user.plan === "pro" && until && until.getTime() > now.getTime() ? "pro" : "free";
+}
+
+/** JSON-safe limits (Infinity is sent as null). */
+export function limitsJson(tier: Tier): Record<keyof Limits, number | boolean | null> {
+  return Object.fromEntries(Object.entries(LIMITS[tier]).map(([k, v]) => [k, v === Infinity ? null : v])) as Record<
+    keyof Limits,
+    number | boolean | null
+  >;
+}

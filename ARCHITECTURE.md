@@ -395,6 +395,13 @@ names come only from CRYPY's own list; source status from Sourcify.
 | Abuse                                                                | `authLimiter` 20/min, `accountLimiter` 60/min per visitor; 10-item limit checked with a row lock                                                                                                                         |
 | Data kept                                                            | wallet address (CAIP-10), watchlist, session dates; no email, no IP; download and delete at any time                                                                                                                     |
 
+Payments (X-26, 2026-12-03): `pay-runner.ts` is the third module allowed a wallet action, and ESLint allows it only
+`sendTransaction`; the unit scan checks it has exactly one `sendTransaction(` call and builds the transaction only with
+`buildPayment`, which refuses any receiver but the `TREASURY_ADDRESS` constant and any token but the configured
+USDT/USDC. Nothing is sent without the click on "Pay from my wallet", and the wallet shows the payment for approval.
+The server credits only what the chain shows: a successful transaction from the signed-in wallet to the treasury, each
+hash once.
+
 ### 10d. Security review before launch (M9, 2026-11-22)
 
 Reviewed: every API route (24), sign-in and sessions, revoke (§10b), alerts and the Telegram bot, outbound requests,
@@ -1082,6 +1089,41 @@ DEX decoders, per chain family:                      (one per DEX design)
 - **Excel / JSON export (X-07):** `lib/export/xlsx.ts` (dependency-free one-sheet .xlsx: stored ZIP with CRC-32,
   inline strings, bold frozen header, Normal style); `modules/tools/batch-balance/results.ts` `exportTable` (shared by
   `toCsv`), `toXlsxRows`, `toJson`.
+
+## 12z. Plans, limits and payments (paid features Part 1, X-26, 2026-12-03)
+
+- **Plans:** `lib/plans/plans.ts` — `LIMITS` per tier (visitor / free / pro), `PRODUCTS` (cents, Pro days, scan
+  credits), `tierOf(user)` (Pro only while `users.plan_until` is in the future), `limitsJson`. Client hook
+  `lib/plans/use-plan.ts` (`GET /api/v1/plan`, read once per page load, visitor limits meanwhile; `refreshPlan`).
+- **Who is asking:** `server/plans/access.ts` — `requestAccess(request)` (a database error counts as visitor, never
+  Pro); daily counts in `usage_counts` (subject, feature, day): `takeUse` is one INSERT … ON CONFLICT DO UPDATE …
+  WHERE count < max, so two requests can't both take the last use; `returnUse`; `pruneUsage` (7 days, worker
+  housekeeping). Visitor subject = sha256(`crypy-usage:<UTC day>:<IP key>`), new every day.
+  `server/plans/credits.ts` — `takeScanCredits` / `returnScanCredits` (atomic, never below zero).
+- **Where limits are enforced:** `POST /api/v1/batch-scans` (wallets per scan → `refused: plan-limit` unless credits
+  cover the extra; scans per day → `refused: daily-scans`; use and credits given back if the scan can't start;
+  `SCAN_MAX_WALLETS` / `SCAN_DAILY_WALLETS` stay as hard server caps above every plan), `addWatchItem` (limit read
+  under the row lock). Browser-side work (portfolio size, browser scans, Excel/JSON export, Activity CSV and older
+  pages) reads `usePlan()`; these are not security limits.
+- **Payments:** `config/payments.ts` — `TREASURY_ADDRESS` (constant used by server and browser, so a changed server
+  answer can't redirect a payment), `payOptions` (each live chain's coin + USDT/USDC from `batch-assets`),
+  `PAY_CONFIRMATIONS`, `QUOTE_MINUTES` 15, `NATIVE_TOLERANCE` 2%. `lib/plans/payment-math.ts` — exact BigInt amounts
+  (`stableAmount`, `nativeAmount` rounded up to 6 significant digits), `creditFor` (full when on time and enough,
+  otherwise by value, never more than the product), `extendPlan`. `server/payments/service.ts` — `createQuote` (≤ 5
+  open), `reportTransaction` (quoted, expired or same-hash submitted; unique hash), `readPayment` (receipt status,
+  confirmations, `tx.from`, native `tx.to`/value or Transfer logs of the configured token `from=payer to=treasury`),
+  `settlePayment` (status change and account credit in one transaction, guarded by `status = submitted`),
+  `paymentRound` (worker job `payments`, every 60 s: expire quotes, re-check submitted). Notes are codes
+  (`not-found`, `reverted`, `wrong-sender`, `no-payment`, `short`, `late`) translated by the page.
+- **Tables (migration 0010):** `users.plan_until`, `users.scan_credits`; `payments` (user id ON DELETE SET NULL,
+  product, chain, coin, token, treasury, payer, amount_raw, decimals, cents, status, tx_hash unique, received_raw,
+  credited_days, credited_scans, note, created/expires/paid at); `usage_counts`.
+- **API:** `GET /api/v1/plan`; `POST /api/v1/payments` (session + same origin; quote), `GET /api/v1/payments` (recent:
+  submitted, paid, failed); `GET /api/v1/payments/{id}` (re-checks a submitted one), `POST /api/v1/payments/{id}`
+  `{txHash}`.
+- **Browser:** `wallets/evm/payment.ts` `buildPayment` (pure: refuses another receiver, another token or a malformed
+  amount); `wallets/evm/pay-runner.ts` (connected account must be the payer; switch network; `sendTransaction`);
+  `components/pro/checkout.tsx`; page `app/[locale]/pro`.
 
 ## 13. Performance budget
 

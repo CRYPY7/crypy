@@ -77,7 +77,7 @@ test("watch, choose alerts, rename, remove, download and delete the account", as
   await page.goto("/en/tools/watchlist");
   await signIn(page);
   const main = page.locator("#main");
-  await expect(main.getByTestId("watch-count")).toHaveText("Watching 0 of 10");
+  await expect(main.getByTestId("watch-count")).toHaveText("Watching 0 of 3");
 
   // One click watches the signed-in wallet with the own-wallet defaults.
   await main.getByRole("button", { name: /Watch my wallet/ }).click();
@@ -108,7 +108,13 @@ test("watch, choose alerts, rename, remove, download and delete the account", as
   await dialog.getByRole("textbox", { name: "Token contract address" }).fill(USDT);
   await dialog.getByRole("button", { name: "Watch", exact: true }).click();
   await expect(items).toHaveCount(3);
-  await expect(main.getByTestId("watch-count")).toHaveText("Watching 3 of 10");
+  // A free account watches 3 (lib/plans/plans.ts): full now, with the way to more.
+  await expect(main.getByTestId("watch-count")).toHaveText("Watching 3 of 3");
+  await expect(main.getByRole("button", { name: "Watch an address or token" })).toBeDisabled();
+  await expect(main.getByTestId("watch-pro").getByRole("link", { name: "See CRYPY Pro" })).toHaveAttribute(
+    "href",
+    "/en/pro",
+  );
 
   // Change an alert choice: saved on the server (survives a reload).
   const approvals = vitalik.getByRole("switch", { name: /New approval given/ });

@@ -20,7 +20,9 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } fr
 import { checkWalletInput, cleanLabel } from "@/lib/portfolio/input";
 import { PORTFOLIO_KEY, type SavedWallet, parsePortfolio } from "@/lib/portfolio/storage";
 import { cn } from "@/lib/utils";
-import { type AddressRules, MAX_WATCH_ITEMS, type TokenRules, type WatchItem } from "@/lib/watchlist/rules";
+import { type AddressRules, type TokenRules, type WatchItem } from "@/lib/watchlist/rules";
+import { LIMITS } from "@/lib/plans/plans";
+import { usePlan } from "@/lib/plans/use-plan";
 import { Panel, fill, inputClass } from "@/modules/tools/shared/ui";
 import { useWallet } from "@/wallets/wallet-root";
 import type { WatchlistProps } from "./widget";
@@ -222,7 +224,10 @@ function SignedIn({
   const [renaming, setRenaming] = useState<WatchItem | null>(null);
   const [code, setCode] = useState<Parameters<typeof WhereAlertsGo>[0]["code"]>(null);
   const list = items ?? [];
-  const full = list.length >= MAX_WATCH_ITEMS;
+  // Plan limit (lib/plans/plans.ts); a signed-in person is at least on the free account's limit.
+  const plan = usePlan();
+  const maxItems = plan.tier === "pro" ? LIMITS.pro.watchItems : LIMITS.free.watchItems;
+  const full = list.length >= maxItems;
   const alerts = useAlerts();
   // Arriving from Portfolio's "Set up alerts": offer to watch its wallets (read from this browser, never sent before
   // the person clicks).
@@ -243,7 +248,7 @@ function SignedIn({
     window.history.replaceState(null, "", url);
   };
   const importWallets = async () => {
-    for (const w of toImport.slice(0, MAX_WATCH_ITEMS - list.length)) {
+    for (const w of toImport.slice(0, maxItems - list.length)) {
       const result = await api<{ item: WatchItem }>("/api/v1/watchlist", {
         method: "POST",
         body: JSON.stringify({ kind: "address", target: w.address, label: w.label }),
@@ -293,8 +298,16 @@ function SignedIn({
           <div>
             <h2 className="text-lg font-semibold">{s.watchTitle}</h2>
             <p className="text-sm text-muted-foreground" data-testid="watch-count">
-              {fill(s.watching!, { count: list.length, max: MAX_WATCH_ITEMS })}
+              {fill(s.watching!, { count: list.length, max: maxItems })}
             </p>
+            {full && plan.tier !== "pro" && (
+              <p className="text-xs" data-testid="watch-pro">
+                {s.morePro}{" "}
+                <a href={`/${locale}/pro`} className="font-semibold text-primary underline">
+                  {s.seePro}
+                </a>
+              </p>
+            )}
             <p className="text-xs text-muted-foreground">
               {alerts.data && !alerts.data.checker.running ? s.checkerOff : s.checkedEveryMinute}
             </p>
@@ -318,12 +331,12 @@ function SignedIn({
             <p className="text-sm text-muted-foreground">
               {toImport.length === 0
                 ? s.importNone
-                : fill(s.importText!, { count: Math.min(toImport.length, MAX_WATCH_ITEMS - list.length) })}
+                : fill(s.importText!, { count: Math.min(toImport.length, maxItems - list.length) })}
             </p>
             <div className="flex flex-wrap gap-2">
-              {toImport.length > 0 && list.length < MAX_WATCH_ITEMS && (
+              {toImport.length > 0 && list.length < maxItems && (
                 <button type="button" className={primaryButton} onClick={() => void importWallets()}>
-                  {fill(s.importButton!, { count: Math.min(toImport.length, MAX_WATCH_ITEMS - list.length) })}
+                  {fill(s.importButton!, { count: Math.min(toImport.length, maxItems - list.length) })}
                 </button>
               )}
               <button type="button" className={secondaryButton} onClick={closeImport}>

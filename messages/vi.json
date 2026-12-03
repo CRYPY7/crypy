@@ -47,7 +47,8 @@
     "new": "Mới",
     "beta": "Beta",
     "learn": "Học",
-    "status": "Trạng thái"
+    "status": "Trạng thái",
+    "pro": "CRYPY Pro"
   },
   "categories": {
     "all": "Tất cả",
@@ -320,10 +321,10 @@
       "name": "Theo dõi danh mục",
       "question": "Tất cả ví của tôi ở một nơi",
       "description": "Xem mọi ví cùng lúc: một tổng chung qua các ví và mạng, theo mạng, theo ví và theo token, kèm kiểm tra an toàn nhanh.",
-      "input": "Tối đa 20 địa chỉ",
+      "input": "Địa chỉ ví của bạn",
       "cta": "Mở danh mục",
       "features": [
-        "Tối đa 20 ví với nhãn riêng của bạn, không cần tài khoản",
+        "Nhiều ví với nhãn của riêng bạn, không cần tài khoản (5 ví miễn phí, 10 ví khi đăng nhập miễn phí, 50 ví với Pro)",
         "Chỉ lưu trong trình duyệt này: danh sách và nhãn của bạn không bao giờ được lưu trên máy chủ CRYPY",
         "Một tổng chung trên Ethereum, BNB Chain, Base, Arbitrum và Polygon",
         "Theo mạng, theo ví và tài sản lớn nhất được gộp qua các mạng",
@@ -358,7 +359,7 @@
         }
       ],
       "seoTitle": "Theo dõi danh mục crypto nhiều ví | CRYPY",
-      "seoDescription": "Theo dõi tối đa 20 ví trên một màn hình: giá trị theo mạng, ví và token, kèm kiểm tra phê duyệt và token lừa đảo. Không cần đăng ký."
+      "seoDescription": "Theo dõi nhiều ví trong một màn hình: tổng giá trị theo mạng, ví và token, kèm kiểm tra phê duyệt và token lừa đảo. Không cần đăng ký; lưu trong trình duyệt của bạn."
     },
     "tx-checker": {
       "name": "Kiểm tra giao dịch",
@@ -455,7 +456,7 @@
       "cta": "Thiết lập cảnh báo",
       "features": [
         "Đăng nhập bằng ví: một tin nhắn ký miễn phí, không bao giờ là giao dịch",
-        "Theo dõi tối đa 10 địa chỉ (trên mọi mạng được hỗ trợ) hoặc token, kiểm tra khoảng mỗi phút",
+        "Theo dõi miễn phí 3 địa chỉ hoặc token (50 với CRYPY Pro), trên mọi mạng được hỗ trợ, kiểm tra khoảng mỗi phút",
         "Cho từng mục: gửi hoặc nhận coin và token trên một mức, phê duyệt mới, giá trị giảm mạnh và thay đổi về bảo mật, thanh khoản của token",
         "Cảnh báo Telegram có giờ yên lặng, kèm lịch sử trên trang này",
         "Tải dữ liệu của bạn hoặc xóa tài khoản bất cứ lúc nào"
@@ -700,7 +701,7 @@
     "batch-balance": {
       "name": "Quét số dư hàng loạt",
       "question": "Tất cả các ví này có gì?",
-      "description": "Kiểm tra số dư coin và token của tối đa 500 địa chỉ cùng lúc trên máy chủ CRYPY, hoặc tối đa 10.000 địa chỉ ngay trong trình duyệt của bạn, trên các mạng bạn chọn. Đọc trực tiếp từ blockchain.",
+      "description": "Kiểm tra số dư coin và token của nhiều địa chỉ cùng lúc trên máy chủ của CRYPY hoặc trong trình duyệt của bạn, trên các mạng bạn chọn. Đọc trực tiếp từ blockchain.",
       "input": "Một danh sách địa chỉ",
       "cta": "Quét danh sách",
       "features": [
@@ -731,15 +732,15 @@
         },
         {
           "q": "Tôi kiểm tra được bao nhiêu địa chỉ?",
-          "a": "Tối đa 500 địa chỉ mỗi lần quét, trên bất kỳ chuỗi nào trong 5 chuỗi, gồm đồng gốc và tối đa 5 token. Danh sách lớn hơn, danh sách đã lưu và quét lại theo lịch sẽ có sau."
+          "a": "Miễn phí không cần tài khoản: 50 ví mỗi lần quét trên máy chủ của CRYPY (3 lượt mỗi ngày) hoặc 100 ví trong trình duyệt. Đăng nhập bằng ví để có 100 và 200 ví (10 lượt mỗi ngày). CRYPY Pro quét tối đa 10.000 ví theo cả hai cách, còn tín dụng quét dùng cho một danh sách lớn hơn. Mỗi lần quét bao gồm bất kỳ mạng nào trong 5 mạng, với coin gốc và tối đa 5 token."
         },
         {
           "q": "Vì sao một địa chỉ hiện là hợp đồng?",
           "a": "Nó có mã hợp đồng thông minh trên mạng đó. Ví ủy quyền cho mã (EIP-7702) được hiển thị là ví ủy quyền."
         }
       ],
-      "seoTitle": "Kiểm tra số dư ví hàng loạt: 500 địa chỉ | CRYPY",
-      "seoDescription": "Kiểm tra số dư coin và token của tối đa 500 địa chỉ cùng lúc trên Ethereum, BNB Chain, Base, Arbitrum và Polygon, rồi xuất ra Excel hoặc CSV. Miễn phí."
+      "seoTitle": "Kiểm tra số dư ví hàng loạt: nhiều địa chỉ cùng lúc | CRYPY",
+      "seoDescription": "Kiểm tra số dư coin và token của nhiều địa chỉ cùng lúc trên Ethereum, BNB Chain, Base, Arbitrum và Polygon, rồi xuất kết quả. Bắt đầu miễn phí."
     },
     "token-valuation": {
       "name": "Máy tính nguồn cung và định giá token",
@@ -1687,9 +1688,10 @@
         "Khi bạn quét một danh sách trong Quét số dư hàng loạt, các địa chỉ chỉ được giữ trong bộ nhớ máy chủ khi đang quét và bị xóa trong vòng 1 giờ sau khi xong. Chúng không bao giờ được ghi log hay ghi ra đĩa, và nhãn không bao giờ rời khỏi trình duyệt của bạn.",
         "Cookie: CRYPY chỉ dùng các cookie cần thiết để hoạt động: NEXT_LOCALE (ngôn ngữ), crypy_chains (mạng cần quét) và crypy_session (chỉ sau khi bạn đăng nhập). Không có cookie quảng cáo, phân tích hay tập lệnh theo dõi. Cloudflare, dịch vụ bảo vệ trang, có thể đặt cookie bảo mật riêng (như __cf_bm) để phân biệt người với bot.",
         "Kết nối ví là tùy chọn. CRYPY chỉ đọc địa chỉ công khai của bạn, và kết nối không bao giờ yêu cầu bạn ký gì. Nếu bạn kết nối qua WalletConnect, kết nối đi qua dịch vụ WalletConnect của Reown.",
-        "Đăng nhập bằng ví là tùy chọn và chỉ cần cho danh sách theo dõi và cảnh báo. Đó là một tin nhắn được ký, không bao giờ là giao dịch. Sau đó CRYPY lưu địa chỉ ví, danh sách theo dõi kèm nhãn và tùy chọn cảnh báo, giờ yên lặng và múi giờ, cùng một mã phiên (chỉ lưu dấu vân tay của mã). Nếu bạn chọn giữ danh mục trong tài khoản, địa chỉ và nhãn của danh mục cũng được lưu.",
+        "Đăng nhập bằng ví là tùy chọn và chỉ cần cho danh sách theo dõi và cảnh báo, giới hạn miễn phí cao hơn và CRYPY Pro. Đó là một tin nhắn được ký, không bao giờ là giao dịch. Sau đó CRYPY lưu địa chỉ ví, danh sách theo dõi kèm nhãn và tùy chọn cảnh báo, giờ yên lặng và múi giờ, cùng một mã phiên (chỉ lưu dấu vân tay của mã). Nếu bạn chọn giữ danh mục trong tài khoản, địa chỉ và nhãn của danh mục cũng được lưu.",
         "Nếu bạn kết nối Telegram để nhận cảnh báo, CRYPY lưu ID cuộc trò chuyện và tên người dùng Telegram để gửi cảnh báo, và giữ lịch sử cảnh báo 90 ngày. Telegram chuyển tin nhắn theo chính sách quyền riêng tư của họ.",
-        "Khi đã đăng nhập, bạn có thể tải mọi thứ CRYPY có về tài khoản của bạn, hoặc xóa tài khoản để xóa tất cả cùng lúc. Bản sao lưu cơ sở dữ liệu được giữ 14 ngày, nên dữ liệu đã xóa cũng biến mất khỏi bản sao lưu trong thời gian đó. Một bản sao đã mã hóa của mỗi bản sao lưu được lưu tại Cloudflare; chỉ CRYPY giữ khóa để mở nó.",
+        "Nếu bạn mua CRYPY Pro hoặc tín dụng quét, CRYPY lưu khoản thanh toán: sản phẩm nào, mạng và coin, số tiền, ví thanh toán và mã hash giao dịch, vốn đã công khai trên blockchain. Giới hạn của khách được đếm theo ngày dưới một mã một chiều tạo từ địa chỉ mạng và ngày, không thể chuyển ngược lại thành địa chỉ và thay đổi mỗi ngày; các số đếm này bị xóa sau 7 ngày.",
+        "Khi đã đăng nhập, bạn có thể tải mọi thứ CRYPY có về tài khoản của bạn, hoặc xóa tài khoản để xóa tất cả cùng lúc. Bản sao lưu cơ sở dữ liệu được giữ 14 ngày, nên dữ liệu đã xóa cũng biến mất khỏi bản sao lưu trong thời gian đó. Một bản sao đã mã hóa của mỗi bản sao lưu được lưu tại Cloudflare; chỉ CRYPY giữ khóa để mở nó. Hồ sơ thanh toán được giữ lại sau khi tài khoản bị xóa, không còn liên kết với tài khoản, vì cần cho việc kế toán.",
         "Như hầu hết các trang web, máy chủ CRYPY và Cloudflare giữ nhật ký kỹ thuật (địa chỉ IP, trang được yêu cầu, thời gian và loại trình duyệt) để giữ trang an toàn và hoạt động, ví dụ để áp giới hạn yêu cầu. Nhật ký của máy chủ CRYPY được giữ khoảng hai tuần.",
         "CRYPY không bán dữ liệu cá nhân và không chia sẻ với nhà quảng cáo."
       ]
@@ -1702,6 +1704,7 @@
         "CRYPY không bao giờ giữ, chuyển hay quản lý tiền của bạn. Các thao tác như thu hồi phê duyệt là giao dịch bạn xem xét và xác nhận trong ví của mình. Bạn chịu trách nhiệm cho mọi giao dịch mình xác nhận và phí mạng của nó.",
         "Kết quả đến từ node blockchain và nhà cung cấp dữ liệu bên ngoài, có thể chậm, thiếu hoặc sai. Kiểm tra bảo mật hiển thị tín hiệu rủi ro, không bao giờ đảm bảo token, hợp đồng hay ví là an toàn. Cảnh báo có thể đến muộn hoặc không đến, vì vậy đừng dựa vào chúng như lớp bảo vệ duy nhất.",
         "Hãy dùng CRYPY công bằng: đừng gửi lượng lớn yêu cầu tự động để vượt giới hạn, và đừng cố phá hỏng, làm quá tải hay lạm dụng trang.",
+        "Tính năng trả phí: CRYPY Pro và tín dụng quét được thanh toán bằng crypto từ ví của chính bạn, thẳng đến ví của CRYPY hiển thị trên trang Pro, và bắt đầu khi khoản thanh toán được xác nhận trên blockchain. Pro không tự động gia hạn. Thanh toán trên blockchain không thể tự động hoàn lại; khoản thanh toán thiếu hoặc đến sau khi mức giá đã báo hết hạn sẽ được cộng theo giá trị. Mọi kiểm tra an toàn vẫn miễn phí, và trả tiền không bao giờ thay đổi kết quả kiểm tra.",
         "CRYPY được cung cấp nguyên trạng, không có bảo đảm. Trong phạm vi pháp luật cho phép, CRYPY không chịu trách nhiệm cho tổn thất do sử dụng trang hoặc dựa vào kết quả của trang."
       ]
     },
@@ -3141,7 +3144,9 @@
         "how": "Các lần chuyển coin, token và NFT đến hoặc đi từ địa chỉ này lấy từ lịch sử chuyển khoản miễn phí của Alchemy, từ mới đến cũ. \"Giá trị hiện tại\" dùng giá on-chain hôm nay, không phải giá lúc đó. Hoán đổi là cách chúng tôi đọc các lần chuyển trong một giao dịch, gắn nhãn \"Diễn giải\". Nghi là rác được ẩn mặc định và không bao giờ bị xóa.",
         "noInternal": "Trên {chains}, coin được chuyển bên trong hợp đồng (chuyển nội bộ) không có trong nguồn miễn phí của chúng tôi, nên khoản thanh toán từ hợp đồng có thể bị thiếu.",
         "statRecent": "chỉ vài giờ qua",
-        "howRecent": "Khi không có nguồn lịch sử, CRYPY đọc trực tiếp từ mạng các lần chuyển token trong vài giờ qua, chỉ với những token ví này đang giữ."
+        "howRecent": "Khi không có nguồn lịch sử, CRYPY đọc trực tiếp từ mạng các lần chuyển token trong vài giờ qua, chỉ với những token ví này đang giữ.",
+        "exportCsvSignIn": "Xuất CSV (đăng nhập miễn phí)",
+        "morePro": "Xem hoạt động cũ hơn với CRYPY Pro"
       }
     },
     "chainScope": {
@@ -3694,7 +3699,10 @@
         "active": "Bạn đã có một lượt quét đang chạy, có thể ở tab khác. Hãy đợi nó xong hoặc dừng nó tại đây.",
         "stopOther": "Dừng lượt quét đó",
         "lost": "Lượt quét này không còn trên máy chủ của CRYPY (kết quả được giữ 1 giờ sau khi quét xong). Hãy quét lại để có kết quả mới.",
-        "failed": "Không thể bắt đầu quét. Vui lòng thử lại."
+        "failed": "Không thể bắt đầu quét. Vui lòng thử lại.",
+        "planLimit": "Gói của bạn quét tối đa {max} ví mỗi lần trên máy chủ của CRYPY. Hãy chia nhỏ danh sách, quét trong trình duyệt, hoặc quét nhiều hơn với CRYPY Pro hay tín dụng quét.",
+        "dailyScans": "Bạn đã dùng hết {limit} lượt quét hôm nay trên máy chủ của CRYPY. Lượt quét được làm mới lúc 00:00 UTC. Bạn vẫn có thể quét trong trình duyệt.",
+        "seePro": "Xem CRYPY Pro"
       },
       "crossChecked": "Đã đối chiếu {compared} ví với nút thứ hai: tất cả khớp",
       "crossCorrected": "Đã đối chiếu {compared} ví với nút thứ hai: {corrected} ví được sửa sau lần đọc thứ ba",
@@ -3708,7 +3716,7 @@
         "server": "Trên máy chủ của CRYPY",
         "serverBadge": "Khuyên dùng",
         "serverNote": "Riêng tư: danh sách và địa chỉ IP của bạn không bao giờ đến dịch vụ nút mạng nào. Vẫn tiếp tục nếu bạn tải lại hoặc đóng tab.",
-        "serverLimit": "Miễn phí: tối đa {max} ví mỗi lần quét.",
+        "serverLimit": "Gói của bạn: tối đa {max} ví mỗi lần quét, {perDay} lượt quét mỗi ngày.",
         "browser": "Trong trình duyệt của tôi",
         "browserBadge": "Luôn miễn phí",
         "browserNote": "Danh sách lớn hơn, tối đa {max} ví. Trình duyệt của bạn đọc trực tiếp từ các nút blockchain công khai.",
@@ -3722,7 +3730,8 @@
         "xlsx": "Excel (.xlsx)",
         "csv": "CSV",
         "json": "JSON (số lượng chính xác)"
-      }
+      },
+      "proBadge": "Pro"
     },
     "token-security": {
       "label": "Địa chỉ hợp đồng token",
@@ -3814,7 +3823,7 @@
       "loadingSaved": "Đang tải danh mục của bạn…",
       "emptyTitle": "Theo dõi mọi ví ở một nơi",
       "emptyText": "Thêm địa chỉ công khai của các ví để xem một tổng chung, chia theo mạng, ví và token. Không cần tài khoản, không cần khóa.",
-      "emptyPoint1": "Tối đa 20 ví, với nhãn riêng của bạn",
+      "emptyPoint1": "Nhiều ví, với nhãn của riêng bạn",
       "emptyPoint2": "Chỉ lưu trong trình duyệt này",
       "emptyPoint3": "Đánh dấu phê duyệt và token rủi ro theo từng ví",
       "addWallet": "Thêm ví",
@@ -3904,7 +3913,8 @@
       "watchButton": "Thiết lập cảnh báo",
       "watchNote": "Cần đăng nhập miễn phí bằng ví (ký một tin nhắn, không phải giao dịch). Tối đa 10 mục theo dõi; bạn chọn ví nào trong {count} ví của mình.",
       "chainsSaved": "Không đọc được lúc này, hiển thị lần đọc trước (tối đa 7 ngày): {chains}. Tổng có bao gồm phần này.",
-      "chainsReading": "Vẫn đang đọc: {chains}. Tổng sẽ tự cập nhật trong giây lát."
+      "chainsReading": "Vẫn đang đọc: {chains}. Tổng sẽ tự cập nhật trong giây lát.",
+      "morePro": "Theo dõi tối đa {max} ví với Pro"
     },
     "watchlist": {
       "loading": "Đang tải…",
@@ -3984,7 +3994,7 @@
       "errInvalid": "Đây không phải địa chỉ. Địa chỉ phải bắt đầu bằng 0x, theo sau là 40 ký tự.",
       "errChecksum": "Chữ hoa trong địa chỉ này không khớp với checksum. Có thể bị gõ sai; hãy sao chép lại.",
       "errSecret": "Đây có vẻ là cụm từ khôi phục hoặc khóa riêng. Đã xóa, không lưu và không gửi đi. Đừng bao giờ chia sẻ nó với bất kỳ trang web nào.",
-      "errDuplicateOrFull": "Đã được theo dõi, hoặc danh sách đã đầy (10 mục). Hãy xóa một mục để thêm mục khác.",
+      "errDuplicateOrFull": "Đã được theo dõi, hoặc danh sách theo dõi đã đầy với gói của bạn. Hãy xóa một mục để thêm mục khác.",
       "errSignedOut": "Bạn đã bị đăng xuất. Hãy đăng nhập lại để tiếp tục.",
       "errSave": "Không lưu được thay đổi này. Hãy thử lại.",
       "checkedEveryMinute": "Kiểm tra khoảng mỗi phút",
@@ -4040,7 +4050,9 @@
       "importText": "Theo dõi {count} ví từ danh mục của trình duyệt này, kèm nhãn? Sau đó bạn có thể đổi điều kiện cảnh báo cho từng ví.",
       "importNone": "Mọi ví trong danh mục của trình duyệt này đều đã được theo dõi.",
       "importButton": "Theo dõi {count} ví",
-      "importNotNow": "Để sau"
+      "importNotNow": "Để sau",
+      "morePro": "Danh sách theo dõi đã đầy với gói của bạn. CRYPY Pro theo dõi tối đa 50 mục.",
+      "seePro": "Xem CRYPY Pro"
     },
     "manualFee": {
       "title": "Tự tính phí",
@@ -5416,5 +5428,144 @@
       ]
     },
     "howItWorks": "Cách hoạt động: các lần kiểm tra dùng dữ liệu thử công khai (một ví, giao dịch và token nổi tiếng), không bao giờ dùng nội dung tìm kiếm của ai. \"Hoạt động\" nghĩa là lần kiểm tra gần nhất đã đạt; không cam kết mọi kết quả đều đầy đủ. Nếu trang này hoàn toàn không tải được, toàn bộ trang web đang ngừng và chúng tôi sẽ nhận cảnh báo riêng."
+  },
+  "pro": {
+    "seoTitle": "CRYPY Pro: quét lớn hơn, thanh toán bằng crypto | CRYPY",
+    "seoDescription": "Mọi kiểm tra an toàn vẫn miễn phí. Pro thêm quét 10.000 ví, danh mục 50 ví, 50 cảnh báo và xuất Excel. Thanh toán bằng USDT, USDC hoặc coin gốc.",
+    "title": "CRYPY Pro",
+    "intro": "Mọi kiểm tra an toàn vẫn miễn phí cho tất cả mọi người. Pro dành cho người quét, theo dõi và giám sát nhiều ví: giới hạn cao hơn, nhiều định dạng xuất hơn và thu hồi hàng loạt không mất phí.",
+    "pricesTitle": "Giá",
+    "freeName": "Miễn phí",
+    "freeText": "Mọi kiểm tra an toàn, quét token và hợp đồng, phê duyệt, thu hồi từng cái, giao dịch, máy tính và công cụ cho nhà phát triển. Đăng nhập bằng ví để có giới hạn cao hơn và cảnh báo.",
+    "proName": "Pro",
+    "perMonth": "/ tháng",
+    "orYear": "hoặc {price} mỗi năm",
+    "proText": "Quét tối đa 10.000 ví, theo dõi 50 ví, giám sát 50 mục, xuất ra Excel và JSON, và thu hồi phê duyệt hàng loạt không mất phí.",
+    "payAsYouGo": "Trả theo lượt dùng",
+    "creditsLine": "{price} cho {wallets} lượt quét ví vượt gói của bạn",
+    "revokeLine": "{price} mỗi lần thu hồi hàng loạt (miễn phí với Pro)",
+    "payAsYouGoText": "Không cần gói. Tín dụng quét không bao giờ hết hạn.",
+    "compareTitle": "Mỗi gói gồm những gì",
+    "alwaysFree": "Luôn miễn phí cho mọi người: kiểm tra token và hợp đồng, danh sách phê duyệt, thu hồi từng cái, kiểm tra chữ ký và trang web, trang địa chỉ và giao dịch, máy tính, công cụ cho nhà phát triển, ENS và nhãn.",
+    "feature": "Tính năng",
+    "tiers": {
+      "visitor": "Khách",
+      "free": "Tài khoản miễn phí",
+      "pro": "Pro"
+    },
+    "rows": {
+      "serverScanWallets": "Số ví mỗi lần quét trên máy chủ của CRYPY",
+      "serverScansPerDay": "Lượt quét trên máy chủ mỗi ngày",
+      "browserScanWallets": "Số ví mỗi lần quét trong trình duyệt",
+      "richExports": "Xuất Excel và JSON",
+      "freeBatchRevoke": "Thu hồi hàng loạt không mất phí",
+      "portfolioWallets": "Số ví trong danh mục",
+      "watchItems": "Danh sách theo dõi và cảnh báo",
+      "activityExport": "Xuất hoạt động ra CSV",
+      "activityOlderPages": "Các trang hoạt động cũ hơn"
+    },
+    "yes": "Có",
+    "no": "Không có",
+    "unlimited": "Không giới hạn",
+    "needsAccount": "Cần đăng nhập",
+    "buyTitle": "Mua Pro hoặc tín dụng quét",
+    "buyIntro": "Thanh toán từ ví của chính bạn trên {chains}, bằng USDT, USDC hoặc coin gốc của mạng. CRYPY kiểm tra khoản thanh toán trên blockchain và cộng vào tài khoản của bạn.",
+    "checkout": {
+      "loading": "Đang tải…",
+      "signInTitle": "Đăng nhập bằng ví",
+      "signInText": "Gói của bạn thuộc về ví bạn dùng để đăng nhập. Đăng nhập là một tin nhắn miễn phí, không bao giờ là giao dịch.",
+      "signIn": "Đăng nhập",
+      "connectAndSignIn": "Kết nối và đăng nhập",
+      "signingIn": "Hãy kiểm tra ví của bạn…",
+      "current": "Gói của bạn: {tier}",
+      "proUntil": "Pro đến {date}",
+      "credits": "Tín dụng quét: {count}",
+      "tiers": {
+        "visitor": "Khách",
+        "free": "Tài khoản miễn phí",
+        "pro": "Pro"
+      },
+      "product": "Mua gì",
+      "products": {
+        "pro-month": "Pro 1 tháng, {price}",
+        "pro-year": "Pro 1 năm, {price}",
+        "scan-credits": "5.000 tín dụng quét, {price}"
+      },
+      "productNames": {
+        "pro-month": "Pro, 1 tháng",
+        "pro-year": "Pro, 1 năm",
+        "scan-credits": "Tín dụng quét"
+      },
+      "network": "Mạng",
+      "coin": "Thanh toán bằng",
+      "getQuote": "Lấy số tiền chính xác",
+      "quoting": "Đang tính số tiền…",
+      "quoteLine": "Gửi {amount} trên {network}",
+      "quoteTo": "Đến ví của CRYPY: {address}",
+      "quoteValid": "Số tiền này còn hiệu lực trong {minutes} phút nữa.",
+      "quoteNote": "Ví của bạn sẽ hiển thị khoản thanh toán để bạn kiểm tra và phê duyệt. Chỉ thanh toán từ ví bạn đã dùng để đăng nhập.",
+      "pay": "Thanh toán từ ví của tôi",
+      "paying": "Hãy xác nhận trong ví…",
+      "waiting": "Đã gửi thanh toán. Đang chờ blockchain xác nhận; thường mất chưa đến một phút.",
+      "paid": "Cảm ơn bạn! Đã cộng: {days} ngày Pro, {credits} tín dụng quét.",
+      "paidPartly": "Đã nhận thanh toán và cộng theo giá trị. {note}",
+      "failed": "Khoản thanh toán này không được chấp nhận. {note}",
+      "viewTx": "Xem giao dịch",
+      "newPurchase": "Mua thứ khác",
+      "history": "Các khoản thanh toán của bạn",
+      "noHistory": "Chưa có khoản thanh toán nào.",
+      "statuses": {
+        "submitted": "Đang kiểm tra",
+        "paid": "Đã thanh toán",
+        "failed": "Không được chấp nhận"
+      },
+      "notes": {
+        "not-found": "Không tìm thấy giao dịch trên blockchain.",
+        "reverted": "Giao dịch đã thất bại trên blockchain.",
+        "wrong-sender": "Giao dịch được gửi từ một ví khác với ví đã đăng nhập.",
+        "no-payment": "Giao dịch không thanh toán cho ví của CRYPY.",
+        "short": "Số tiền ít hơn mức đã báo.",
+        "late": "Khoản tiền đến sau khi mức đã báo hết hạn."
+      },
+      "errors": {
+        "signIn": "Không đăng nhập được. Vui lòng thử lại.",
+        "rejected": "Bạn đã hủy trong ví. Không có gì được gửi.",
+        "wrongAccount": "Ví của bạn đang ở tài khoản khác. Hãy chuyển sang ví bạn đã dùng để đăng nhập.",
+        "wrongNetwork": "Ví của bạn không chuyển được sang mạng đó.",
+        "sendFailed": "Ví không gửi được khoản thanh toán. Không có khoản phí nào bị trừ.",
+        "price": "Hiện chưa có giá của coin này. Hãy thử USDT hoặc USDC.",
+        "tooMany": "Bạn có quá nhiều mức giá đang mở. Hãy chờ 15 phút hoặc hoàn tất một mức.",
+        "used": "Giao dịch đó đã được dùng cho một khoản thanh toán.",
+        "unavailable": "Hiện không thể thanh toán. Vui lòng thử lại sau.",
+        "rateLimited": "Quá nhiều yêu cầu. Vui lòng chờ một chút."
+      }
+    },
+    "faqTitle": "Câu hỏi về Pro",
+    "faq": [
+      {
+        "q": "Những gì vẫn miễn phí?",
+        "a": "Mọi kiểm tra an toàn: quét token và hợp đồng, danh sách phê duyệt, thu hồi từng cái, kiểm tra chữ ký và trang web, trang địa chỉ và giao dịch, máy tính và công cụ cho nhà phát triển. Trả tiền không bao giờ thay đổi kết quả kiểm tra."
+      },
+      {
+        "q": "Khoản thanh toán của tôi đi đâu?",
+        "a": "Đi thẳng từ ví của bạn đến ví của CRYPY hiển thị ở trên. CRYPY không bao giờ giữ tiền của bạn và không bao giờ hỏi khóa hay cụm từ khôi phục. Khoản thanh toán được kiểm tra trên blockchain trước khi gói của bạn bắt đầu."
+      },
+      {
+        "q": "Nếu tôi trả thiếu một chút hoặc trả muộn thì sao?",
+        "a": "Không mất gì cả. Khoản thanh toán được cộng theo giá trị ở mức giá đã báo, nên thanh toán thiếu hoặc muộn sẽ cho gói ngắn hơn hoặc ít tín dụng hơn."
+      },
+      {
+        "q": "Tôi có được hoàn tiền không?",
+        "a": "Thanh toán trên blockchain không thể tự động hoàn lại. Nếu có sự cố, hãy liên hệ với chúng tôi kèm liên kết giao dịch."
+      },
+      {
+        "q": "Pro có tự động gia hạn không?",
+        "a": "Không. Không có gì bị lấy từ ví của bạn. Mua lại sẽ cộng thêm thời gian vào thời gian còn lại."
+      },
+      {
+        "q": "Tín dụng quét có hết hạn không?",
+        "a": "Không. Mỗi tín dụng bù cho một ví vượt giới hạn gói của bạn trong một lần quét trên máy chủ."
+      }
+    ]
   }
 }

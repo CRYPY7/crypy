@@ -8,7 +8,9 @@ import { cn } from "@/lib/utils";
 import { fill } from "@/modules/tools/shared/ui";
 import type enMessages from "../../../../messages/en.json";
 import { AddressEditor } from "./editor";
-import { BROWSER_MAX_ADDRESSES, type Entry, MAX_ADDRESSES, parseList } from "./parse";
+import { type Entry, parseList } from "./parse";
+import { MAX_SCAN_WALLETS } from "@/lib/plans/plans";
+import { refreshPlan, usePlan } from "@/lib/plans/use-plan";
 import type { ScanAsset, ScanPrices, ScanRow } from "./results";
 import { type ChainProgress, type JobStatus, ScanProgress } from "./progress";
 import { ResultsView } from "./results-view";
@@ -79,11 +81,13 @@ interface JobView {
 }
 
 type CreateResult =
-  | { jobId: string; refused?: undefined }
+  | { jobId: string; refused?: undefined; creditsUsed?: number }
   | { refused: "active"; jobId: string }
   | { refused: "busy" }
   | { refused: "too-many"; maxWallets: number }
-  | { refused: "daily-limit"; dailyWallets: number; resetsAt: string };
+  | { refused: "daily-limit"; dailyWallets: number; resetsAt: string }
+  | { refused: "plan-limit"; tier: string; maxWallets: number; credits: number }
+  | { refused: "daily-scans"; tier: string; perDay: number; resetsAt: string };
 
 function readSaved(): SavedScan | null {
   try {
@@ -136,7 +140,7 @@ export function BatchBalanceScanner({
     startsIn: number | null;
   }>({ id: "", status: "starting", position: null, startsIn: null });
   const [progress, setProgress] = useState<Record<string, ChainProgress>>({});
-  const [notice, setNotice] = useState<{ text: string; stopJob?: string } | null>(null);
+  const [notice, setNotice] = useState<{ text: string; stopJob?: string; pro?: boolean } | null>(null);
   /** Where the scan runs: CRYPY's servers (default, private) or this browser (public nodes, always free). */
   const [mode, setMode] = useState<"server" | "browser">("server");
   const [runMode, setRunMode] = useState<"server" | "browser">("server");
@@ -156,7 +160,10 @@ export function BatchBalanceScanner({
   const following = useRef(0);
   useEffect(() => () => void (following.current += 1), []);
 
-  const maxAddresses = mode === "browser" ? BROWSER_MAX_ADDRESSES : MAX_ADDRESSES;
+  // Plan limits (lib/plans/plans.ts): prepaid scan credits raise the server limit, up to the largest scan.
+  const plan = usePlan();
+  const serverMax = Math.min(MAX_SCAN_WALLETS, plan.limits.serverScanWallets + (plan.signedIn ? plan.scanCredits : 0));
+  const maxAddresses = mode === "browser" ? plan.limits.browserScanWallets : serverMax;
   const parsed = useMemo(() => parseList(text, maxAddresses), [text, maxAddresses]);
   const activeChains = chains.filter((c) => selected.includes(c.key));
   const assets = useMemo(() => [nativeAsset(activeChains), ...tokens], [activeChains, tokens]);
@@ -339,7 +346,12 @@ export function BatchBalanceScanner({
       });
     }
     if (result.refused === "active") return setNotice({ text: s.refused.active, stopJob: result.jobId });
+    if (result.refused === "plan-limit")
+      return setNotice({ text: fill(s.refused.planLimit, { max: number.format(result.maxWallets) }), pro: true });
+    if (result.refused === "daily-scans")
+      return setNotice({ text: fill(s.refused.dailyScans, { limit: number.format(result.perDay) }), pro: true });
     const at = new Date();
+    if (result.creditsUsed) refreshPlan();
     writeSaved({ jobId: result.jobId, text, selected, tokens, at: at.toISOString() });
     prepare(entries, chainKeys, scanAssets);
     setJob({ id: result.jobId, status: "starting", position: null, startsIn: null });
@@ -488,10 +500,15 @@ export function BatchBalanceScanner({
               ? fill(s.refused.daily, { limit: new Intl.NumberFormat(locale).format(result.dailyWallets) })
               : result?.refused === "too-many"
                 ? fill(s.refused.tooMany, { max: result.maxWallets })
-                : result?.refused === "active"
-                  ? s.refused.active
-                  : s.refused.failed,
+                : result?.refused === "plan-limit"
+                  ? fill(s.refused.planLimit, { max: number.format(result.maxWallets) })
+                  : result?.refused === "daily-scans"
+                    ? fill(s.refused.dailyScans, { limit: number.format(result.perDay) })
+                    : result?.refused === "active"
+                      ? s.refused.active
+                      : s.refused.failed,
         stopJob: result?.refused === "active" ? result.jobId : undefined,
+        pro: result?.refused === "plan-limit" || result?.refused === "daily-scans",
       });
       return;
     }
@@ -594,7 +611,12 @@ export function BatchBalanceScanner({
         )}
         {notice && (
           <p role="alert" className="rounded-xl border border-high/40 bg-high/8 px-4 py-3 text-sm">
-            {notice.text}
+            {notice.text}{" "}
+            {notice.pro && (
+              <a href={`/${locale}/pro`} className="font-semibold text-primary underline">
+                {s.refused.seePro}
+              </a>
+            )}
           </p>
         )}
         <ResultsView
@@ -633,7 +655,14 @@ export function BatchBalanceScanner({
     <div className="flex flex-col gap-4">
       <div className="grid items-start gap-4 lg:grid-cols-[1.4fr_1fr]">
         <Step n={1} title={s.steps.addresses} hint={s.addressesHint}>
-          <AddressEditor s={s} text={text} onText={setText} parsed={parsed} max={maxAddresses} />
+          <AddressEditor
+            s={s}
+            text={text}
+            onText={setText}
+            parsed={parsed}
+            max={maxAddresses}
+            proHref={plan.tier === "pro" ? undefined : `/${locale}/pro`}
+          />
         </Step>
         <div className="flex flex-col gap-4">
           <Step n={2} title={s.steps.chains} hint={s.chainsHint}>
@@ -709,11 +738,14 @@ export function BatchBalanceScanner({
                 <span>
                   {value === "server"
                     ? s.mode.serverNote
-                    : fill(s.mode.browserNote, { max: number.format(BROWSER_MAX_ADDRESSES) })}
+                    : fill(s.mode.browserNote, { max: number.format(plan.limits.browserScanWallets) })}
                 </span>
                 <span className="text-muted-foreground">
                   {value === "server"
-                    ? fill(s.mode.serverLimit, { max: number.format(MAX_ADDRESSES) })
+                    ? fill(s.mode.serverLimit, {
+                        max: number.format(serverMax),
+                        perDay: number.format(plan.limits.serverScansPerDay),
+                      })
                     : s.mode.browserKeepOpen}
                 </span>
               </span>
@@ -773,6 +805,14 @@ export function BatchBalanceScanner({
           className="flex flex-col gap-2 rounded-xl border border-high/40 bg-high/8 px-4 py-3 text-sm sm:flex-row sm:items-center"
         >
           <p className="flex-1">{notice.text}</p>
+          {notice.pro && (
+            <a
+              href={`/${locale}/pro`}
+              className="inline-flex h-9 items-center rounded-lg bg-primary px-3 font-semibold text-primary-foreground hover:bg-primary/90"
+            >
+              {s.refused.seePro}
+            </a>
+          )}
           {notice.stopJob && (
             <button
               type="button"

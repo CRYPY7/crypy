@@ -29,6 +29,8 @@ for (const theme of ["dark", "light"] as const) {
       "/en/tools",
       "/en/tools/token-security",
       "/en/tools/gas-tracker",
+      "/en/tools/add-network",
+      "/en/tools/contract-reader",
       "/en/settings",
       "/ur",
       "/en/learn",
@@ -36,6 +38,7 @@ for (const theme of ["dark", "light"] as const) {
       "/en/gas/ethereum",
       "/en/tokens",
       "/en/status",
+      "/en/pro",
       "/en/admin",
     ]) {
       test(`no accessibility violations: ${path}`, async ({ page }) => {

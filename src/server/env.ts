@@ -43,12 +43,13 @@ const schema = z.object({
   RPC_DAILY_REQUESTS: z.coerce.number().int().positive().default(50_000),
   /**
    * Batch scans on the server (BATCH_SCANNER_DESIGN.md §7). Limits are settings so plans can differ later: scans
-   * running at once, scans waiting in line, wallets per scan, wallets per visitor per UTC day.
+   * running at once, scans waiting in line, and two hard caps above every plan: wallets per scan and wallets per
+   * network address per UTC day. Each person's plan limits (lib/plans/plans.ts) are checked first.
    */
   SCAN_MAX_RUNNING: z.coerce.number().int().positive().default(4),
   SCAN_MAX_QUEUED: z.coerce.number().int().positive().default(50),
-  SCAN_MAX_WALLETS: z.coerce.number().int().positive().default(1_000),
-  SCAN_DAILY_WALLETS: z.coerce.number().int().positive().default(5_000),
+  SCAN_MAX_WALLETS: z.coerce.number().int().positive().default(10_000),
+  SCAN_DAILY_WALLETS: z.coerce.number().int().positive().default(200_000),
   /**
    * Outage drill (stabilization S2, staging only): chains listed here (comma-separated keys, e.g. "polygon") are
    * treated as down by balances, activity, approvals, token security and gas, to check that pages still show a

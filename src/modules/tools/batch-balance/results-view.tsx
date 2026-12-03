@@ -34,6 +34,7 @@ import {
   viewRows,
 } from "./results";
 import { buildXlsx } from "@/lib/export/xlsx";
+import { usePlan } from "@/lib/plans/use-plan";
 import type { ChainProgress } from "./progress";
 import type { BatchChain, BatchStrings } from "./widget";
 
@@ -524,7 +525,7 @@ export function ResultsView({
               withBalance={withBalance}
               empty={emptyAddresses}
             />
-            <ExportMenu s={s} onExport={exportAs} />
+            <ExportMenu s={s} onExport={exportAs} proHref={`/${locale}/pro`} />
           </div>
         </div>
 
@@ -785,7 +786,7 @@ export function ResultsView({
             wide
           />
         </div>
-        <ExportMenu s={s} onExport={exportAs} wide />
+        <ExportMenu s={s} onExport={exportAs} proHref={`/${locale}/pro`} wide />
       </div>
     </div>
   );
@@ -843,12 +844,16 @@ function TypeBadge({ type, s }: { type: AccountType | null; s: BatchStrings }) {
 function ExportMenu({
   s,
   onExport,
+  proHref,
   wide = false,
 }: {
   s: BatchStrings;
   onExport: (format: "csv" | "xlsx" | "json") => void;
+  proHref: string;
   wide?: boolean;
 }) {
+  // Excel and JSON are Pro (lib/plans/plans.ts); CSV is for everyone.
+  const { limits } = usePlan();
   const item = "rounded-md px-3 py-2 text-start text-sm hover:bg-muted";
   return (
     <details className={cn("relative", wide && "flex-[1.6]")} data-testid="export-menu">
@@ -867,19 +872,26 @@ function ExportMenu({
           wide ? "end-0 bottom-full mb-1" : "end-0 mt-1",
         )}
       >
-        {(["xlsx", "csv", "json"] as const).map((format) => (
-          <button
-            key={format}
-            type="button"
-            className={item}
-            onClick={(event) => {
-              event.currentTarget.closest("details")?.removeAttribute("open");
-              onExport(format);
-            }}
-          >
-            {s.exportFormats[format]}
-          </button>
-        ))}
+        {(["xlsx", "csv", "json"] as const).map((format) =>
+          format !== "csv" && !limits.richExports ? (
+            <a key={format} href={proHref} className={cn(item, "flex items-center justify-between gap-2")}>
+              {s.exportFormats[format]}
+              <span className="rounded bg-primary/15 px-1.5 text-[11px] font-semibold text-primary">{s.proBadge}</span>
+            </a>
+          ) : (
+            <button
+              key={format}
+              type="button"
+              className={item}
+              onClick={(event) => {
+                event.currentTarget.closest("details")?.removeAttribute("open");
+                onExport(format);
+              }}
+            >
+              {s.exportFormats[format]}
+            </button>
+          ),
+        )}
       </div>
     </details>
   );

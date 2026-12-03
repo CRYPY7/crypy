@@ -20,8 +20,9 @@ import { formatUsd } from "@/lib/format/money";
 import type { ChainHoldings } from "@/lib/portfolio/holdings";
 import { type WalletOverview, combinePortfolio, portfolioCsv } from "@/lib/portfolio/combine";
 import { checkWalletInput, cleanLabel } from "@/lib/portfolio/input";
+import { LIMITS } from "@/lib/plans/plans";
+import { usePlan } from "@/lib/plans/use-plan";
 import {
-  MAX_WALLETS,
   PORTFOLIO_KEY,
   type PortfolioData,
   type SavedWallet,
@@ -429,6 +430,8 @@ export default function PortfolioTracker({
     setComparison(null);
   };
 
+  const plan = usePlan();
+
   const exportCsv = () => {
     const url = URL.createObjectURL(new Blob([portfolioCsv(summary, chainName)], { type: "text/csv;charset=utf-8" }));
     const link = document.createElement("a");
@@ -450,12 +453,15 @@ export default function PortfolioTracker({
 
   const connected = wallet.status === "connected" && wallet.address ? wallet.address : null;
   const connectedSaved = connected && data.wallets.some((w) => w.address.toLowerCase() === connected.toLowerCase());
-  const full = data.wallets.length >= MAX_WALLETS;
+  // Plan limit (lib/plans/plans.ts). Wallets already saved stay; only new ones are refused.
+  const maxWallets = plan.limits.portfolioWallets;
+  const full = data.wallets.length >= maxWallets;
 
   const addDialog = dialog && (
     <WalletDialog
       s={s}
       existing={data.wallets}
+      max={maxWallets}
       editing={dialog.edit}
       onClose={() => setDialog(null)}
       onSave={(address, label) => {
@@ -653,8 +659,17 @@ export default function PortfolioTracker({
         <div className="flex items-center justify-between gap-2 px-4 pt-4 sm:px-6 sm:pt-5">
           <h2 className="text-lg font-semibold">{s.walletsTitle}</h2>
           <span className="text-sm text-muted-foreground">
-            {fill(s.walletCount!, { count: data.wallets.length, max: MAX_WALLETS })}
+            {fill(s.walletCount!, { count: data.wallets.length, max: maxWallets })}
           </span>
+          {full && plan.tier !== "pro" && (
+            <a
+              href={`/${locale}/pro`}
+              className="text-sm font-semibold text-primary underline"
+              data-testid="portfolio-pro"
+            >
+              {fill(s.morePro!, { max: LIMITS.pro.portfolioWallets })}
+            </a>
+          )}
         </div>
         <ul className="mt-3 divide-y divide-border border-t border-border">
           {summary.wallets.map((w, i) => {
@@ -930,12 +945,14 @@ function IconButton({ label, onClick, children }: { label: string; onClick: () =
 function WalletDialog({
   s,
   existing,
+  max,
   editing,
   onClose,
   onSave,
 }: {
   s: PortfolioStrings;
   existing: SavedWallet[];
+  max: number;
   editing?: SavedWallet;
   onClose: () => void;
   onSave: (address: string, label: string) => void;
@@ -962,7 +979,7 @@ function WalletDialog({
       );
     }
     if (existing.some((w) => w.address === checked.address)) return setError(s.errDuplicate!);
-    if (existing.length >= MAX_WALLETS) return setError(fill(s.errFull!, { max: MAX_WALLETS }));
+    if (existing.length >= max) return setError(fill(s.errFull!, { max }));
     onSave(checked.address, label);
   };
 

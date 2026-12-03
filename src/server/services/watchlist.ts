@@ -1,4 +1,5 @@
 import "server-only";
+import { LIMITS, tierOf } from "@/lib/plans/plans";
 import { and, asc, count, desc, eq } from "drizzle-orm";
 import { getAddress } from "viem";
 import { getChain } from "@/config/chains";
@@ -63,12 +64,18 @@ export async function addWatchItem(
   }
   return database.transaction(async (tx) => {
     // Lock the person's row so two adds at once can't both pass the limit check.
-    await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for("update");
+    const [owner] = await tx
+      .select({ plan: users.plan, planUntil: users.planUntil })
+      .from(users)
+      .where(eq(users.id, userId))
+      .for("update");
+    // Plan limit (lib/plans/plans.ts): items already watched stay when a plan ends; only new ones are refused.
+    const max = LIMITS[tierOf(owner ?? null)].watchItems;
     const [{ value: total } = { value: 0 }] = await tx
       .select({ value: count() })
       .from(watchItems)
       .where(eq(watchItems.userId, userId));
-    if (total >= MAX_WATCH_ITEMS) return { ok: false, reason: "full" } as const;
+    if (total >= Math.min(max, MAX_WATCH_ITEMS)) return { ok: false, reason: "full", max } as const;
     const inserted = await tx
       .insert(watchItems)
       .values({ userId, kind: input.kind, chain, target, label: cleanLabel(input.label), rules })

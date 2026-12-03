@@ -15,7 +15,8 @@ test("activity tab lists transfers newest first, with filters, export and an hon
   const main = page.locator("#main");
   await expect(main.getByRole("heading", { name: "Transfers" })).toBeVisible({ timeout: 60_000 });
   await expect(main.getByText(/How we got this/)).toBeVisible();
-  await expect(main.getByRole("button", { name: "Export CSV" })).toBeVisible();
+  // Visitors: the CSV export needs a free sign-in (lib/plans/plans.ts).
+  await expect(main.getByRole("link", { name: "Export CSV (free sign-in)" })).toHaveAttribute("href", "/en/pro");
   await expect(main.getByRole("button", { name: "Received" })).toBeVisible();
   // Either the full history (with a link to each transaction) or the recent-only notice.
   const history = main.getByText(/Full history isn't available right now/);

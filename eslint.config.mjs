@@ -80,6 +80,20 @@ const eslintConfig = defineConfig([
     rules: { "no-restricted-imports": "off" },
   },
   {
+    // The reviewed payment flow (X-26): may send one transaction, checked by payment.ts (treasury, coin, amount).
+    files: ["src/wallets/evm/pay-runner.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        ...["wagmi/actions", "@wagmi/core"].map((name) => ({
+          name,
+          importNames: signingActions.filter((action) => action !== "sendTransaction"),
+          message: "The payment runner may only send the checked payment transaction.",
+        })),
+      ],
+    },
+  },
+  {
     // The reviewed sign-in flow (M8): may ask for a message signature (signMessage) on CRYPY's sign-in text, nothing else.
     files: ["src/wallets/evm/sign-in-runner.ts"],
     rules: {

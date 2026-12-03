@@ -5,7 +5,8 @@ import { checkWalletInput, cleanLabel } from "./input";
  * and the last total seen (for "since you last looked"). Read defensively: anything malformed is dropped.
  */
 export const PORTFOLIO_KEY = "crypy.portfolio";
-export const MAX_WALLETS = 20;
+/** The largest portfolio (Pro); each plan's own limit is in lib/plans/plans.ts. */
+export const MAX_WALLETS = 50;
 /** The "since you last looked" reference is kept for at least this long, so a refresh doesn't reset it. */
 export const SNAPSHOT_MIN_AGE_MS = 60 * 60 * 1000;
 

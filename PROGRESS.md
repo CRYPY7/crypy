@@ -1,47 +1,92 @@
 # CRYPY — Progress
 
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
 ## Milestones
 
-| Milestone                                              | Status                                                                                        |
-| ------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| M0 Setup and design approval                           | ✅ Done                                                                                       |
-| M1 Foundation                                          | ✅ Done (2026-11-19)                                                                          |
-| M2 Multi-chain core, search routing, wallet connection | ✅ Done (2026-11-20)                                                                          |
-| M2.5 Free utilities                                    | ✅ Done (2026-11-20)                                                                          |
-| M3 Address overview (Balance Scanner)                  | ✅ Built (2026-11-20); owner check with Alchemy pending                                       |
-| Desktop sidebar layout, chain icons, recently viewed   | ✅ Done (2026-11-20, design approved)                                                         |
-| M4 Transaction page                                    | ✅ Done (2026-11-20)                                                                          |
-| M4.1 Transaction Intelligence                          | ✅ Done (2026-11-20, design approved)                                                         |
-| M4.2 Transaction Intelligence V2, Part 1               | ✅ Built (2026-11-20, design approved with owner's conditions)                                |
-| M4.5 Batch Balance Scanner                             | ✅ Built (2026-11-20, design approved)                                                        |
-| M5 Token Security                                      | 🟡 Built, not complete: parts deferred (see roadmap "Deferred parts")                         |
-| M5.2 Token Security: finishing parts                   | 🟡 Built 2026-11-20; explorer source check needs owner decision; 3 lockers pending addresses  |
-| M5.1 Liquidity holders ("Who holds the liquidity")     | 🟡 Built 2026-11-20 (design approved, boards 21–23); parts deferred (see roadmap)             |
-| M5.5 Token Market & Charts (own on-chain data)         | Planned (approved 2026-11-20)                                                                 |
-| M6 Approvals and safe revoke                           | 🟡 Built 2026-11-21 (design approved, boards 24–27); parts deferred (see roadmap)             |
-| M7 Activity tab (Address Analyzer)                     | 🟡 Built 2026-11-21 (design approved, boards 28–30); Alchemy path needs the owner's live test |
-| M7 Gas Tracker, Timestamp & Block Converter            | ✅ Built 2026-11-21 (designs approved, boards 31–33); owner live checks passed                |
-| M7 Chain picker (address tools)                        | ✅ Built 2026-11-21 (design approved, boards 34–35)                                           |
-| M7 Base, Arbitrum, Polygon                             | 🟡 Built 2026-11-21: every tool incl. Token Security; some lockers and pool designs deferred  |
-| M8 Part 1 Portfolio (Tool 7)                           | 🟡 Built 2026-11-21 (design approved, boards 36–38); sync and alerts added in Parts 2–3       |
-| Alchemy per-second pacing                              | ✅ Built 2026-11-22; owner PC check pending                                                   |
-| M8 Part 2 Wallet sign-in, database, Watchlist (Tool 8) | 🟡 Built 2026-11-22 (boards 39–41)                                                            |
-| M8 Part 3 Alerts and Telegram                          | 🟡 Built 2026-11-22; owner's real Telegram test passed; parts deferred (see roadmap)          |
-| M9 Part 1 Security review                              | ✅ Done 2026-11-22: 6 findings fixed, launch requirements written (ARCHITECTURE.md §10d)      |
-| M9 Part 2 Accessibility and speed                      | 🟡 Built 2026-11-22: 0 axe violations, CLS 0; data pages below 90 in simulation (see roadmap) |
-| M9 Part 3 Online (friends preview)                     | ✅ Live 2026-11-22 on crypy.org (DigitalOcean + Cloudflare), abuse protection verified        |
-| M9 Part 4 Public beta                                  | 🟡 Built 2026-11-22: open to search engines; legal pages await a lawyer (see roadmap)         |
-| SEO Phase 1 Technical and on-page                      | ✅ Built 2026-11-22 (SEO_ROADMAP.md); Search Console setup by the owner pending               |
-| SEO Phase 2 Learn hub (12 guides)                      | ✅ Built 2026-11-22 (design approved, boards 42–45)                                           |
-| SEO Phase 3 Gas by chain, token checks                 | ✅ Built 2026-11-22 (design approved, boards 46–50); daily checks start on the server         |
-| M9 Part 5 Monitoring: health checks, status, admin     | ✅ Built 2026-11-23 (designs approved, boards 51–54); owner sets ADMIN_WALLETS on the server  |
-| Languages wave 1 (6 Beta languages)                    | 🟡 Built 2026-11-23: all text and 12 guides translated; native review pending for each        |
-| Stabilization S0–S6 (owner decision 2026-11-24)        | 🟡 In progress: S0, S1 started; S2 built; S3 started 2026-11-25; features paused until S6     |
-| Wallet-safety batch 1 (checklist "make first" #1–#4)   | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists  |
-| Free-tools batch 2 (checklist "make first" #5–#9)      | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export       |
-| M3–M9                                                  | Planned (see DEVELOPMENT_ROADMAP.md)                                                          |
+| Milestone                                               | Status                                                                                        |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| M0 Setup and design approval                            | ✅ Done                                                                                       |
+| M1 Foundation                                           | ✅ Done (2026-11-19)                                                                          |
+| M2 Multi-chain core, search routing, wallet connection  | ✅ Done (2026-11-20)                                                                          |
+| M2.5 Free utilities                                     | ✅ Done (2026-11-20)                                                                          |
+| M3 Address overview (Balance Scanner)                   | ✅ Built (2026-11-20); owner check with Alchemy pending                                       |
+| Desktop sidebar layout, chain icons, recently viewed    | ✅ Done (2026-11-20, design approved)                                                         |
+| M4 Transaction page                                     | ✅ Done (2026-11-20)                                                                          |
+| M4.1 Transaction Intelligence                           | ✅ Done (2026-11-20, design approved)                                                         |
+| M4.2 Transaction Intelligence V2, Part 1                | ✅ Built (2026-11-20, design approved with owner's conditions)                                |
+| M4.5 Batch Balance Scanner                              | ✅ Built (2026-11-20, design approved)                                                        |
+| M5 Token Security                                       | 🟡 Built, not complete: parts deferred (see roadmap "Deferred parts")                         |
+| M5.2 Token Security: finishing parts                    | 🟡 Built 2026-11-20; explorer source check needs owner decision; 3 lockers pending addresses  |
+| M5.1 Liquidity holders ("Who holds the liquidity")      | 🟡 Built 2026-11-20 (design approved, boards 21–23); parts deferred (see roadmap)             |
+| M5.5 Token Market & Charts (own on-chain data)          | Planned (approved 2026-11-20)                                                                 |
+| M6 Approvals and safe revoke                            | 🟡 Built 2026-11-21 (design approved, boards 24–27); parts deferred (see roadmap)             |
+| M7 Activity tab (Address Analyzer)                      | 🟡 Built 2026-11-21 (design approved, boards 28–30); Alchemy path needs the owner's live test |
+| M7 Gas Tracker, Timestamp & Block Converter             | ✅ Built 2026-11-21 (designs approved, boards 31–33); owner live checks passed                |
+| M7 Chain picker (address tools)                         | ✅ Built 2026-11-21 (design approved, boards 34–35)                                           |
+| M7 Base, Arbitrum, Polygon                              | 🟡 Built 2026-11-21: every tool incl. Token Security; some lockers and pool designs deferred  |
+| M8 Part 1 Portfolio (Tool 7)                            | 🟡 Built 2026-11-21 (design approved, boards 36–38); sync and alerts added in Parts 2–3       |
+| Alchemy per-second pacing                               | ✅ Built 2026-11-22; owner PC check pending                                                   |
+| M8 Part 2 Wallet sign-in, database, Watchlist (Tool 8)  | 🟡 Built 2026-11-22 (boards 39–41)                                                            |
+| M8 Part 3 Alerts and Telegram                           | 🟡 Built 2026-11-22; owner's real Telegram test passed; parts deferred (see roadmap)          |
+| M9 Part 1 Security review                               | ✅ Done 2026-11-22: 6 findings fixed, launch requirements written (ARCHITECTURE.md §10d)      |
+| M9 Part 2 Accessibility and speed                       | 🟡 Built 2026-11-22: 0 axe violations, CLS 0; data pages below 90 in simulation (see roadmap) |
+| M9 Part 3 Online (friends preview)                      | ✅ Live 2026-11-22 on crypy.org (DigitalOcean + Cloudflare), abuse protection verified        |
+| M9 Part 4 Public beta                                   | 🟡 Built 2026-11-22: open to search engines; legal pages await a lawyer (see roadmap)         |
+| SEO Phase 1 Technical and on-page                       | ✅ Built 2026-11-22 (SEO_ROADMAP.md); Search Console setup by the owner pending               |
+| SEO Phase 2 Learn hub (12 guides)                       | ✅ Built 2026-11-22 (design approved, boards 42–45)                                           |
+| SEO Phase 3 Gas by chain, token checks                  | ✅ Built 2026-11-22 (design approved, boards 46–50); daily checks start on the server         |
+| M9 Part 5 Monitoring: health checks, status, admin      | ✅ Built 2026-11-23 (designs approved, boards 51–54); owner sets ADMIN_WALLETS on the server  |
+| Languages wave 1 (6 Beta languages)                     | 🟡 Built 2026-11-23: all text and 12 guides translated; native review pending for each        |
+| Stabilization S0–S6 (owner decision 2026-11-24)         | 🟡 In progress: S0, S1 started; S2 built; S3 started 2026-11-25; features paused until S6     |
+| Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists  |
+| Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export       |
+| Paid features Part 1: limits, payments, CRYPY Pro (#10) | 🟡 Built 2026-12-03: plan limits, crypto payments, /pro; owner's real payment test pending    |
+| M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                          |
+
+## Paid features Part 1: plan limits, crypto payments and CRYPY Pro (checklist #10, X-26, 2026-12-03)
+
+Owner decisions 2026-12-03: free with limits plus Pro; prices Pro $6/month or $49/year, scan credits $1 per 5,000
+wallets, batch revoke $1 (Part 2); payments in each network's coin or USDT/USDC on Ethereum, BNB Chain, Base,
+Arbitrum and Polygon, straight to the owner's wallet `0xEa59…e7bb` (an ordinary wallet for now; a 2-of-n Safe is
+advised before Pro is announced).
+
+- **Three levels** (`src/lib/plans/plans.ts`, one table): visitor, free account (wallet sign-in), Pro.
+  Server scan 50 / 100 / 10,000 wallets and 3 / 10 / 50 scans a day; browser scan 100 / 200 / 10,000; Excel and JSON
+  export Pro only (CSV for everyone); portfolio 5 / 10 / 50; watchlist none / 3 / 50; Activity CSV with a free
+  sign-in; older Activity pages 2 / 2 / all. Safety is never limited: token and contract checks, the approvals list,
+  single revokes, signature and site checks, address and transaction pages, calculators, developer tools.
+- **Enforced on the server** where the server does the work: Batch scans (wallets per scan, scans per day in
+  `usage_counts`, counted atomically; visitors under a daily one-way hash of the IP), watchlist size (items kept when
+  Pro ends; only new ones refused). Shown in the browser for browser-side work (portfolio, browser scans, exports,
+  Activity pages), each with a link to /pro.
+- **Scan credits:** a signed-in person can scan above the plan's limit, one credit per extra wallet, taken in one
+  statement and given back if the scan doesn't start.
+- **Payments:** quote (exact amount, 15 minutes; coins priced from on-chain DEX prices, rounded up) → the browser
+  checks the payment against the treasury constant and the configured token before the wallet opens (`pay-runner.ts`,
+  `sendTransaction` only) → the transaction hash is reported → the server reads the receipt (success, enough
+  confirmations, sent by the signed-in wallet, native coin or token Transfer to the treasury) and credits in one
+  database transaction. A hash is used once. Short or late payments are credited by value (coins within 2% count in
+  full); late reports after a quote expired still count; a coin payment is never credited at zero when its price is
+  missing (it waits). The worker re-checks every minute and gives up after 6 hours. Payment records stay after an
+  account is deleted (bookkeeping), without the link to the account.
+- **/pro page:** prices, what's always free, the limits table, checkout (sign-in, product, network, coin, quote, pay,
+  status, history) and FAQ; linked from the footer and from every limit notice, in the sitemap (a sidebar link made the sidebar
+  overflow a 1440×900 screen, so it was left out). Privacy and terms have new payment
+  paragraphs (lawyer review still pending for the legal pages).
+- **Old texts updated:** Batch Scanner (500 → plan limits), Portfolio (20), Watchlist (10).
+- **Translations:** all new and changed texts in es, pt-BR, zh-CN, ru, tr, vi.
+- **Not done here (later parts):** batch revoke with the $1 fee (#11), Bulk scan Pro saved lists and weekly re-scans
+  (#12), hardware-wallet affiliate page (#13). No automatic refunds; refunds by contact.
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: 754 passed, 79 skipped (22 new: plans, payment
+maths, the payment builder, daily uses, credits, quotes and settlement incl. short/late/expired/wrong sender, the
+batch-scan route's plan refusals). Build passed. Browser: new `pro.spec.ts` (page, API sign-in rules, signed-in quote:
+exact amount to the treasury, nothing sent when the wallet can't switch network), batch, watchlist and activity tests
+updated to the limits; /en/pro added to the accessibility test. Full browser run: 373 passed, 20 skipped, 3 failed: the
+sidebar no longer fit a 1440×900 screen with a Pro link (link removed from the sidebar), and two live-chain reads (an
+unknown ENS name on Ethereum; an old Ethereum block's time on public nodes, "couldn't be read right now"). After a
+rebuild the layout, ENS and gas files passed (the block-time test once more on its own: 6 of 6).
 
 ## Free-tools batch 2: checklist "make first" #5–#9 (2026-12-02)
 

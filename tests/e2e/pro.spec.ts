@@ -1,0 +1,72 @@
+import { expect, test } from "@playwright/test";
+import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
+import { installSigningWallet } from "./signing-wallet";
+
+/** CRYPY Pro (X-26): prices and limits from lib/plans/plans.ts, wallet sign-in, an exact quote to the treasury. */
+const TREASURY = "0xEa59C9588E41ab0A654AA26d6849388fB597e7bb";
+
+test("the Pro page shows prices, what's always free, and each plan's limits", async ({ page }) => {
+  await page.goto("/en/pro");
+  const main = page.locator("#main");
+  await expect(main.getByRole("heading", { name: "CRYPY Pro", level: 1 })).toBeVisible();
+  await expect(main.getByText("$6")).toBeVisible();
+  await expect(main.getByText("or $49 a year")).toBeVisible();
+  await expect(main.getByText(/Always free for everyone/)).toBeVisible();
+  const table = main.getByRole("table");
+  const row = (name: string) => table.getByRole("row").filter({ has: page.getByRole("rowheader", { name }) });
+  await expect(row("Wallets per scan on CRYPY's servers")).toContainText(/50\s*100\s*10,000/);
+  await expect(row("Watchlist and alerts")).toContainText(/Sign in\s*3\s*50/);
+  // Signed out: the purchase starts with a wallet sign-in, nothing else.
+  await expect(main.getByTestId("pro-signin").getByRole("button", { name: "Connect and sign in" })).toBeVisible();
+  // Linked from every page.
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "CRYPY Pro" })).toHaveAttribute(
+    "href",
+    "/en/pro",
+  );
+});
+
+test("payments need a session and refuse other sites", async ({ request, baseURL }) => {
+  const origin = new URL(baseURL!).origin;
+  const data = { product: "pro-month", chain: "bsc", coin: "usdt" };
+  expect((await request.post("/api/v1/payments", { headers: { origin }, data })).status()).toBe(401);
+  expect((await request.get("/api/v1/payments")).status()).toBe(401);
+  const plan = await (await request.get("/api/v1/plan")).json();
+  expect(plan.data).toMatchObject({ tier: "visitor", signedIn: false });
+});
+
+test("signed in: an exact quote to CRYPY's wallet; nothing is sent when the wallet can't switch network", async ({
+  page,
+}) => {
+  const account = privateKeyToAccount(generatePrivateKey());
+  await page.exposeFunction("__testSign", (raw: string) =>
+    account.signMessage({ message: { raw: raw as `0x${string}` } }),
+  );
+  await page.addInitScript(installSigningWallet, account.address);
+  await page.goto("/en/pro");
+  const main = page.locator("#main");
+  await main.getByRole("button", { name: "Connect and sign in" }).click();
+  await page.getByRole("button", { name: "Test Wallet" }).click();
+  await expect(main.getByTestId("pro-plan")).toContainText("Your plan: Free account", { timeout: 30_000 });
+
+  await main.getByRole("radio", { name: /Pro for 1 year/ }).check();
+  await main.getByRole("combobox", { name: "Network" }).selectOption("bsc");
+  await main.getByRole("radio", { name: "USDT" }).check();
+  await main.getByRole("button", { name: "Get the exact amount" }).click();
+  const quote = main.getByTestId("pro-quote");
+  await expect(quote).toContainText("Send 49 USDT on BNB Chain");
+  await expect(quote).toContainText(TREASURY);
+  await expect(quote).toContainText(/valid for 1[45] more minutes/);
+
+  // The test wallet can't switch networks: the payment stops there, and no transaction was asked for.
+  await quote.getByRole("button", { name: "Pay from my wallet" }).click();
+  await expect(main.getByRole("alert")).toContainText(/couldn't switch|couldn't send|cancelled/);
+  const methods = await page.evaluate(() =>
+    (window as unknown as { __walletRequests: { method: string }[] }).__walletRequests.map((r) => r.method),
+  );
+  expect(methods).not.toContain("eth_sendTransaction");
+
+  // Nothing was paid, so the history has no payment (an open quote is not a payment).
+  const list = await page.evaluate(async () => (await fetch("/api/v1/payments")).json());
+  expect(list.data.payments).toEqual([]);
+  await expect(main.getByText("No payments yet.")).toBeVisible();
+});
