@@ -9,27 +9,35 @@ import { join } from "node:path";
  * health checks, daily token checks, housekeeping) must run in only one of them, or alerts could go out twice and
  * two processes would read the bot's messages.
  *
- * So, on the server, each process knows its port (CRYPY_INSTANCE_PORT, set by the systemd unit) and runs the worker
- * only while `.crypy-worker` in the app folder names that port; update.sh rewrites the file at the switch. The file is
- * read at most every 5 s. Without CRYPY_INSTANCE_PORT (the owner's PC, tests, the old single service) or without the
- * file, the process is the owner, as before.
+ * So, on the server, each process knows its name and runs the worker only while `.crypy-worker` in the app folder
+ * names it. Since S4 (2026-12-03) the background work has its own service (crypy-worker, CRYPY_ROLE=worker, named
+ * "worker"); the website instances are named by their port (CRYPY_INSTANCE_PORT). update.sh names the worker once it
+ * runs, and names the live website instance instead if the worker doesn't start, so the background work never stops.
+ * The file is read at most every 5 s. A process without a name (the owner's PC, tests) or without the file is the
+ * owner, as before.
  */
 const READ_EVERY_MS = 5_000;
 let cached: { at: number; owner: boolean } | null = null;
 
+/** This process's name in `.crypy-worker`: "worker" for the worker service, else the website instance's port. */
+export function processName(): string | null {
+  if (process.env.CRYPY_ROLE?.trim() === "worker") return "worker";
+  return process.env.CRYPY_INSTANCE_PORT?.trim() || null;
+}
+
 export function isWorkerOwner(now = Date.now()): boolean {
-  const port = process.env.CRYPY_INSTANCE_PORT?.trim();
-  if (!port) return true;
+  const name = processName();
+  if (!name) return true;
   if (cached && now - cached.at < READ_EVERY_MS) return cached.owner;
   let owner = true;
   try {
     const named = readFileSync(join(process.cwd(), ".crypy-worker"), "utf8").trim();
-    owner = named === "" || named === port;
+    owner = named === "" || named === name;
   } catch {
     owner = true;
   }
   if (cached && cached.owner !== owner)
-    console.log(`[crypy] background worker ${owner ? "taken over by" : "handed over from"} this process (${port})`);
+    console.log(`[crypy] background worker ${owner ? "taken over by" : "handed over from"} this process (${name})`);
   cached = { at: now, owner };
   return owner;
 }

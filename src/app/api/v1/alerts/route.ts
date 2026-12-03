@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import { currentUser } from "@/server/auth/request";
 import { checkerStatus } from "@/server/alerts/checker";
+import { readWorkerStatus } from "@/server/worker-status";
 import { listAlerts } from "@/server/alerts/store";
 import { serverEnv } from "@/server/env";
 import { fail, ok } from "@/server/http/response";
@@ -32,7 +33,11 @@ export async function GET(request: NextRequest) {
         alerts,
         bot: { available: Boolean(bot?.username), username: bot?.username ?? null },
         // Which chains the checker could search in its last round (the page names any it couldn't).
-        checker: { running: serverEnv.CRYPY_WORKER === "on", chains: checkerStatus() },
+        // The worker service reports it (S4: another process); this process's own memory when they're one process.
+        checker: {
+          running: serverEnv.CRYPY_WORKER === "on",
+          chains: (await readWorkerStatus<ReturnType<typeof checkerStatus>>("alert-checker"))?.data ?? checkerStatus(),
+        },
       },
       { sources: [] },
     );

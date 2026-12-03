@@ -93,14 +93,23 @@ export function providersFor(chain: ChainConfig): Provider[] {
 
 // ---- Daily usage meter -------------------------------------------------------------------------
 
-interface Usage {
-  day: string;
+interface Counts {
   requests: number;
   units: number;
-  /** Alchemy only: compute units by method, and the part spent by background work. */
-  byMethod: Map<string, number>;
   backgroundUnits: number;
 }
+
+interface Usage extends Counts {
+  /** Today's totals as this process knows them: every process's saved counts plus this process's unsaved ones. */
+  day: string;
+  /** Alchemy only: compute units by method (this process), and the part spent by background work. */
+  byMethod: Map<string, number>;
+  /** This process's own counts today, and how much of them is already in the database (S4: several processes). */
+  own: Counts;
+  ownSaved: Counts;
+}
+
+const zero = (): Counts => ({ requests: 0, units: 0, backgroundUnits: 0 });
 
 // One meter per server process. Next.js can load this module more than once (pages, API routes),
 // so the map lives on globalThis to keep a single count.
@@ -113,7 +122,7 @@ function usageFor(key: string): Usage {
   const day = today();
   let entry = usage.get(key);
   if (!entry || entry.day !== day) {
-    entry = { day, requests: 0, units: 0, byMethod: new Map(), backgroundUnits: 0 };
+    entry = { day, ...zero(), byMethod: new Map(), own: zero(), ownSaved: zero() };
     usage.set(key, entry);
   }
   return entry;
@@ -184,11 +193,16 @@ export function requestsToday(provider: Provider): number {
 export function recordUsage(provider: Provider, method: string): void {
   const used = usageFor(budgetKey(provider));
   used.requests += 1;
+  used.own.requests += 1;
   if (provider.kind !== "alchemy") return;
   const units = alchemyUnits(method);
   used.units += units;
+  used.own.units += units;
   used.byMethod.set(method, (used.byMethod.get(method) ?? 0) + units);
-  if (isBackground()) used.backgroundUnits += units;
+  if (isBackground()) {
+    used.backgroundUnits += units;
+    used.own.backgroundUnits += units;
+  }
 }
 
 export class BudgetExhaustedError extends Error {
@@ -255,37 +269,48 @@ export function resetUsage(): void {
 }
 
 /** Today's counts per budget key, for saving (usage-store.ts). */
+/**
+ * What this process counted today since its last save (S4: the website and the worker service each save their own
+ * share, and the database adds them up). `snapshot` is passed back to `syncUsage` after the save.
+ */
 export function usageToSave(): {
-  day: string;
-  provider: string;
-  requests: number;
-  units: number;
-  backgroundUnits: number;
-}[] {
+  rows: { day: string; provider: string; requests: number; units: number; backgroundUnits: number }[];
+  snapshot: Map<string, Counts>;
+} {
   const day = today();
-  return [...usage.entries()]
-    .filter(([, value]) => value.day === day)
-    .map(([provider, value]) => ({
-      day,
-      provider,
-      requests: value.requests,
-      units: value.units,
-      backgroundUnits: value.backgroundUnits,
-    }));
+  const snapshot = new Map<string, Counts>();
+  const rows = [];
+  for (const [provider, value] of usage.entries()) {
+    if (value.day !== day) continue;
+    snapshot.set(provider, { ...value.own });
+    const delta = {
+      requests: value.own.requests - value.ownSaved.requests,
+      units: value.own.units - value.ownSaved.units,
+      backgroundUnits: value.own.backgroundUnits - value.ownSaved.backgroundUnits,
+    };
+    if (delta.requests || delta.units || delta.backgroundUnits) rows.push({ day, provider, ...delta });
+  }
+  return { rows, snapshot };
 }
 
 /**
- * Adds today's saved counts from before a restart to this process's counts (once, when the usage store is first read).
- * Requests made by an earlier process after its last save (at most a minute) are not known.
+ * After a save: today's totals of every process (from the database) become this process's view, plus whatever it
+ * counted since the snapshot. So all processes share one daily budget (within about a minute).
  */
-export function addSavedUsage(
-  saved: { provider: string; requests: number; units: number; backgroundUnits: number }[],
+export function syncUsage(
+  totals: { provider: string; requests: number; units: number; backgroundUnits: number }[],
+  snapshot: Map<string, Counts>,
 ): void {
-  for (const row of saved) {
+  for (const [provider, own] of snapshot) {
+    const entry = usage.get(provider);
+    if (entry && entry.day === today()) entry.ownSaved = { ...own };
+  }
+  for (const row of totals) {
     const entry = usageFor(row.provider);
-    entry.requests += row.requests;
-    entry.units += row.units;
-    entry.backgroundUnits += row.backgroundUnits;
+    const since = snapshot.get(row.provider) ?? entry.ownSaved;
+    entry.requests = row.requests + (entry.own.requests - since.requests);
+    entry.units = row.units + (entry.own.units - since.units);
+    entry.backgroundUnits = row.backgroundUnits + (entry.own.backgroundUnits - since.backgroundUnits);
   }
 }
 

@@ -3,15 +3,14 @@ import { and, eq, gte, lt, sql } from "drizzle-orm";
 import { getDb } from "@/server/db/client";
 import { providerUsage } from "@/server/db/schema";
 import { monthDays } from "./alchemy-budget";
-import { addSavedUsage, setAlchemyMonthUsage, usageToSave } from "./providers";
+import { setAlchemyMonthUsage, syncUsage, usageToSave } from "./providers";
 
 /**
- * Keeps the free-plan counters in the database (provider_usage): read once at start, saved every minute by the
- * worker. Without it a restart (every update) would start the day from zero, and Alchemy's limit couldn't follow the
- * monthly plan. Numbers and host names only.
+ * Keeps the free-plan counters in the database (provider_usage), saved every minute by every process. Each process
+ * adds what it counted since its last save, then takes today's totals back (S4: the website and the worker service
+ * run side by side and share one daily budget). Without it a restart (every update) would start the day from zero, and
+ * Alchemy's limit couldn't follow the monthly plan. Numbers and host names only.
  */
-const loadedKey = Symbol.for("crypy.usageStoreLoadedDay");
-const holder = globalThis as unknown as Record<symbol, string | undefined>;
 
 /** Units Alchemy spent before today this month, as saved; also tells the meter. */
 async function refreshMonth(now: number): Promise<void> {
@@ -26,36 +25,26 @@ async function refreshMonth(now: number): Promise<void> {
   setAlchemyMonthUsage(today, Number(row?.units ?? 0));
 }
 
-/** First run of a day in this process: add what earlier processes saved today, then learn the month. */
-async function loadToday(now: number): Promise<void> {
-  const { today } = monthDays(now);
-  if (holder[loadedKey] === today) return;
-  const db = await getDb();
-  const saved = await db.select().from(providerUsage).where(eq(providerUsage.day, today));
-  // Only on the process's first load: on a new day the in-memory counts start fresh by themselves.
-  if (holder[loadedKey] === undefined) addSavedUsage(saved);
-  holder[loadedKey] = today;
-}
-
-/** Saves today's counts (absolute values) and refreshes the month. Run by the worker every minute. */
+/** Adds this process's new counts, takes today's totals of all processes back, and refreshes the month. */
 export async function saveProviderUsage(now = Date.now()): Promise<void> {
-  await loadToday(now);
-  const rows = usageToSave();
-  if (rows.length > 0) {
-    const db = await getDb();
+  const { today } = monthDays(now);
+  const { rows, snapshot } = usageToSave();
+  const db = await getDb();
+  if (rows.length > 0)
     await db
       .insert(providerUsage)
       .values(rows.map((row) => ({ ...row, updatedAt: new Date(now) })))
       .onConflictDoUpdate({
         target: [providerUsage.day, providerUsage.provider],
         set: {
-          requests: sql`excluded.requests`,
-          units: sql`excluded.units`,
-          backgroundUnits: sql`excluded.background_units`,
+          requests: sql`${providerUsage.requests} + excluded.requests`,
+          units: sql`${providerUsage.units} + excluded.units`,
+          backgroundUnits: sql`${providerUsage.backgroundUnits} + excluded.background_units`,
           updatedAt: sql`excluded.updated_at`,
         },
       });
-  }
+  const totals = await db.select().from(providerUsage).where(eq(providerUsage.day, today));
+  syncUsage(totals, snapshot);
   await refreshMonth(now);
 }
 
@@ -66,7 +55,5 @@ export async function pruneProviderUsage(now = Date.now()): Promise<void> {
   await db.delete(providerUsage).where(lt(providerUsage.day, cutoff));
 }
 
-/** Test helper. */
-export function resetUsageStore(): void {
-  delete holder[loadedKey];
-}
+/** Test helper (nothing to reset since S4; kept for the tests that call it). */
+export function resetUsageStore(): void {}

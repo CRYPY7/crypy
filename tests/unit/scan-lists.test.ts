@@ -276,6 +276,23 @@ describe("saved lists on the account", () => {
     expect(after).toBeUndefined();
   });
 
+  it("a worker service that starts again releases lists the previous one was scanning", async () => {
+    const { db, userId } = await person(true);
+    const made = await svc.createList(
+      userId,
+      newListInput.parse({ name: "R", addresses: [addr(9)], chains: ["bsc"] }),
+      {
+        db,
+        now,
+      },
+    );
+    if (!made.ok) throw new Error(made.reason);
+    await db.update(scanLists).set({ runningSince: now }).where(eq(scanLists.id, made.list.id));
+    expect(await svc.releaseRunningLists({ db })).toBeGreaterThanOrEqual(1);
+    const [row] = await db.select().from(scanLists).where(eq(scanLists.id, made.list.id));
+    expect(row?.runningSince).toBeNull();
+  });
+
   it("the alert message names the list and links to it on the public site only", () => {
     const summary = { wallets: 2, up: 1, down: 1, emptied: 1, funded: 0, unknown: 0 };
     expect(svc.changesMessage("A & B", "id-1", summary, new URL("https://crypy.org"))).toBe(

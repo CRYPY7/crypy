@@ -373,6 +373,20 @@ export const engineScanner: Scanner = async (owner, request) => {
   }
 };
 
+/**
+ * At the worker service's start (S4): a list marked as running was being scanned by the previous worker, which has
+ * stopped (an update or a restart), so it is due again at once instead of waiting 3 hours.
+ */
+export async function releaseRunningLists(options: { db?: Db } = {}): Promise<number> {
+  const db = options.db ?? (await getDb());
+  const rows = await db
+    .update(scanLists)
+    .set({ runningSince: null })
+    .where(isNotNull(scanLists.runningSince))
+    .returning({ id: scanLists.id });
+  return rows.length;
+}
+
 /** The Telegram message after a scan with changes (English, values escaped). Pure. */
 export function changesMessage(name: string, listId: string, summary: ChangeSummary, site: URL): string {
   const link = new URL(`/en/account/lists/${listId}`, site).toString();

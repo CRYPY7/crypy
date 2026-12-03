@@ -4,6 +4,7 @@ import { alchemyDailyLimit, daysInMonth, monthDays } from "@/server/chains/evm/a
 process.env.PGLITE_DIR = "memory";
 const { resetDb, getDb } = await import("@/server/db/client");
 const { providerUsage } = await import("@/server/db/schema");
+const { and, eq, sql } = await import("drizzle-orm");
 const providers = await import("@/server/chains/evm/providers");
 const store = await import("@/server/chains/evm/usage-store");
 
@@ -70,11 +71,24 @@ describe("usage store", () => {
     expect(row.requests).toBe(41);
     expect(row.alchemy?.usedEarlierThisMonth).toBe(today !== monthStart ? 400_000 : 0);
 
-    // Saved again: absolute values, no double counting.
+    // Saved again: only what is new is added, no double counting.
     providers.recordUsage(alchemy, "alchemy_getTokenBalances");
     await store.saveProviderUsage(now);
     const saved = (await db.select().from(providerUsage)).find((r) => r.day === today && r.provider === "alchemy");
     expect(saved).toMatchObject({ requests: 42, units: 1_040 });
+    // Another process (the worker service) saves its own share: this process sees the shared total at its next save.
+    await db
+      .update(providerUsage)
+      .set({ requests: sql`${providerUsage.requests} + 100`, units: sql`${providerUsage.units} + 5000` })
+      .where(and(eq(providerUsage.day, today), eq(providerUsage.provider, "alchemy")));
+    providers.recordUsage(alchemy, "alchemy_getTokenBalances");
+    await store.saveProviderUsage(now);
+    const shared = (await db.select().from(providerUsage)).find((r) => r.day === today && r.provider === "alchemy");
+    expect(shared).toMatchObject({ requests: 143, units: 6_060 });
+    expect(providers.usageSnapshot().find((u) => u.provider === "alchemy")).toMatchObject({
+      requests: 143,
+      units: 6_060,
+    });
     expect(providers.alchemyLimitToday(now)).toBe(
       alchemyDailyLimit({ monthly: MONTH, usedEarlierThisMonth: today !== monthStart ? 400_000 : 0, now }),
     );

@@ -447,7 +447,18 @@ export const scanResults = pgTable(
   (t) => [index("scan_results_list").on(t.listId, t.finishedAt)],
 );
 
+/**
+ * What the background worker service last reported (S4: the website reads it, as the worker runs in another
+ * process). One row per key, e.g. "alert-checker" → which chains the alerts checker could search.
+ */
+export const workerStatus = pgTable("worker_status", {
+  key: text("key").primaryKey(),
+  data: jsonb("data").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 export const schema = {
+  workerStatus,
   scanLists,
   scanResults,
   payments,

@@ -23,6 +23,8 @@
 /.crypy-port.tmp
 /.crypy-worker
 /.crypy-worker.tmp
+/.crypy-worker.env
+/.crypy-worker.env.tmp
 /.crypy-instance-*.env
 /.crypy-instance-*.env.tmp
 /.incoming.*/

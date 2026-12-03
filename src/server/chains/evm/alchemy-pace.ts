@@ -1,4 +1,5 @@
 import "server-only";
+import { rateShare } from "@/server/role";
 
 /**
  * Alchemy's free plan allows about 300 compute units (CU) per second for the whole account: every chain and every
@@ -17,8 +18,11 @@ import "server-only";
  * Each request inside a JSON-RPC batch is counted on its own, as Alchemy does.
  */
 
-/** Below the free plan's 300 CU/s, leaving room for timing differences between our clock and Alchemy's. */
-export const ALCHEMY_CU_PER_SECOND = 250;
+/**
+ * Below the free plan's 300 CU/s, leaving room for timing differences between our clock and Alchemy's; this process's
+ * share of it when the website and the worker run as separate services (S4).
+ */
+export const ALCHEMY_CU_PER_SECOND = Math.round(250 * rateShare());
 
 /** After Alchemy itself says "too many requests", send nothing to it for this long (its limit is per second). */
 export const ALCHEMY_PAUSE_MS = 2_000;

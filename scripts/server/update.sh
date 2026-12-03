@@ -5,7 +5,8 @@
 # beside the live one on the other port (crypy@3000 / crypy@3001), and nginx moves to it only once it answers; the old
 # one then finishes its open pages and stops. If the new version doesn't answer, it is stopped and nothing changed.
 # Built static files are collected in .static, so pages already open in a browser keep finding the files of the
-# version they were loaded with. The background worker runs in one process only: .crypy-worker names its port.
+# version they were loaded with. The background worker runs in one process only: .crypy-worker names it ("worker" for
+# the crypy-worker service since S4, or a website port while the worker isn't running).
 set -euo pipefail
 APP_DIR="/opt/crypy/app"
 [ "$(id -u)" -eq 0 ] || { echo "Run as root."; exit 1; }
@@ -178,6 +179,25 @@ if ! bash "$APP_DIR/scripts/server/nginx-site.sh" "${DOMAIN:-crypy.org}"; then
 fi
 write_file .crypy-worker "$NEW_PORT"
 systemctl enable "$NEW_UNIT" >/dev/null 2>&1
+
+# Background work (S4): its own service on the new build. The new website instance holds it until the worker answers;
+# if the worker doesn't start, the website keeps it, so alerts, payments and saved-list scans never stop.
+write_file .crypy-worker.env "CRYPY_DIST_DIR=$NEW"
+systemctl enable crypy-worker >/dev/null 2>&1 || true
+systemctl restart crypy-worker || true
+worker_ok=0
+for _ in $(seq 1 30); do
+  if curl -fs -o /dev/null "http://127.0.0.1:3100/robots.txt"; then worker_ok=1; break; fi
+  sleep 2
+done
+if [ "$worker_ok" = 1 ]; then
+  write_file .crypy-worker worker
+  echo "Background worker running as its own service (crypy-worker)."
+else
+  systemctl stop crypy-worker || true
+  echo "WARNING: the background worker didn't start, so the website (port $NEW_PORT) keeps running it."
+  echo "Check: journalctl -u crypy-worker -n 80 --no-pager"
+fi
 
 # Let the old process finish the pages it is still streaming, then stop it for good.
 sleep 20

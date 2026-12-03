@@ -440,6 +440,15 @@ Accepted (documented):
 - Rate limits and the Alchemy/GoPlus pacing are kept in memory: right for one server; a shared store is needed with
   several.
 
+Background worker service (S4, 2026-12-03): `crypy-worker` (unit written by `app-unit.sh`; `CRYPY_ROLE=worker`,
+`next start` on 127.0.0.1:3100, build folder from `.crypy-worker.env`) runs every worker job; website instances run
+with `CRYPY_ROLE=web`. `server/worker-owner.ts` `processName()` is "worker" or the website's port, and `.crypy-worker`
+names the owner (update.sh names `worker` once it answers on 3100, else the live website port). Per-second limits are
+split by `CRYPY_RATE_SHARE` (`server/role.ts`: website 0.7, worker 0.3; `alchemy-pace.ts`, `goplus-budget.ts`); daily
+provider budgets are shared through `provider_usage` (`usage-store.ts`: each process adds its delta, then takes the
+day's totals back, `providers.ts` `usageToSave` / `syncUsage`). Reports the website shows come from `worker_status`
+(`server/worker-status.ts`, migration 0013). At start the worker releases saved lists marked as running.
+
 Updates without a gap (B-023): the app runs as `crypy@<port>` (template from `app-unit.sh`, ports 3000 / 3001, build
 folder per instance in `.crypy-instance-<port>.env`); `update.sh` starts the new build on the other port, switches the
 nginx upstream (`.crypy-port`) with a graceful reload once it answers and has been warmed up (each page type opened

@@ -9,7 +9,8 @@ import { ROUND_MS } from "@/lib/health/checks";
 import { pruneLinkCodes } from "@/server/services/telegram";
 import { runDueTokenChecks } from "@/server/services/token-checks";
 import { startTelegramBot } from "@/server/telegram/bot";
-import { checkRound } from "./checker";
+import { saveWorkerStatus } from "@/server/worker-status";
+import { checkerStatus, checkRound } from "./checker";
 import { deliverQueued } from "./deliver";
 import { pruneAlerts } from "./store";
 import { runInBackground } from "@/server/background";
@@ -19,7 +20,7 @@ import { pruneSaved } from "@/server/saved/store";
 import { paymentRound } from "@/server/payments/service";
 import { pruneUsage } from "@/server/plans/access";
 import { runProReminders } from "@/server/plans/reminders";
-import { runDueList } from "@/server/scan-lists/service";
+import { releaseRunningLists, runDueList } from "@/server/scan-lists/service";
 import { pruneUsageEvents } from "@/server/plans/usage";
 import { pruneTokens } from "@/server/tokens/registry";
 import { PRICE_JOB_MS, runPriceJob } from "@/server/tokens/price-job";
@@ -108,6 +109,8 @@ export function startAlertsWorker(): void {
       CHECK_MS,
       async () => {
         const { alerts, errors } = await checkRound();
+        // The website shows which chains could be searched; it runs in another process (S4).
+        await saveWorkerStatus("alert-checker", checkerStatus());
         if (alerts) console.log(`[crypy] alerts checker: ${alerts} new alert(s)`);
         if (errors.length) throw new Error(errors.join("; "));
       },
@@ -200,6 +203,11 @@ export function startAlertsWorker(): void {
     );
   // Saved scan lists (Bulk scan Pro, X-28): the oldest due list of a Pro member, one at a time, through the same
   // scan engine and line as visitors' server scans.
+  // The worker service just started, so no saved list is being scanned any more (the previous worker stopped).
+  if (process.env.CRYPY_ROLE?.trim() === "worker")
+    void releaseRunningLists().catch((error: unknown) =>
+      console.warn(`[crypy] saved lists not released: ${redactKeys((error as Error).message)}`),
+    );
   if (!skip.has("scan-lists"))
     every(
       2 * 60_000,

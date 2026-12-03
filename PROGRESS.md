@@ -42,10 +42,44 @@ Last updated: 2026-12-03
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
 | Paid features Part 1: limits, payments, CRYPY Pro (#10) | 🟡 Built 2026-12-03: plan limits, crypto payments, /pro; owner's real payment test pending         |
+| S4: background worker as its own service                | 🟡 Built 2026-12-03: crypy-worker service; first live update pending                               |
 | Paid features Part 4: hardware wallets page (#13)       | ✅ Built 2026-12-03: /hardware-wallets; owner adds affiliate links when approved                   |
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## Stabilization S4: background worker as its own service (2026-12-03)
+
+Owner approved ("lets go"; Urdu and Arabic not needed now).
+
+- **What changed for the server:** the background work (alerts checker and delivery, Telegram bot, payments, scans of
+  saved lists, Pro reminders, health checks, daily token checks, safety lists, housekeeping) now runs in its own
+  service, `crypy-worker` (the same build, `next start` on port 3100 of this machine only; nginx never sends
+  visitors there). The website instances (crypy@3000/3001) only serve visitors. A slow job or a crash in the
+  background no longer slows down or stops the site, and the reverse.
+- **Updates:** `update.sh` starts the new website, switches nginx, then restarts the worker on the new build. The new
+  website holds the background work until the worker answers, then `.crypy-worker` names `worker`; if the worker
+  doesn't start, the website keeps the work (nothing stops) and the update prints how to see why.
+- **Limits shared correctly between the two:** per-second and per-minute limits are split by `CRYPY_RATE_SHARE`
+  (website 0.7, worker 0.3: Alchemy 175 + 75 of 250 CU/s, GoPlus 21 + 9 of 30 a minute). Daily budgets are now
+  shared through the database: each process adds what it counted since its last save and takes today's totals back
+  every minute (before, the last save of one process overwrote the other's count).
+- **The website reads what the worker reports:** which chains the alerts checker could search comes from the new
+  `worker_status` table (migration 0013).
+- **Saved lists:** when the worker service starts, lists the previous worker was scanning are released and run again
+  at once (instead of waiting 3 hours).
+- Checked here with a real PostgreSQL 16 and both processes running from the production build: website answers, the
+  worker runs the jobs (safety lists, token checks, health round, checker status saved), the website runs none.
+  Memory: website about 210 MB, worker about 290 MB.
+- **Not moved:** visitors' server scans (Batch Balance Scanner) still run in the website process, because the page
+  follows them in that process's memory; an update still ends a scan that is running (as before).
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: 791 passed, 79 skipped (new: worker naming and
+take-over, rate shares, scripts, shared daily usage between processes, saved-list release). Build passed. Browser,
+full run: 407 passed, 20 skipped, 1 failed (Timestamp converter, live data; passed on re-run).
+
+**Owner check after the update:** `systemctl status crypy-worker --no-pager` shows "active (running)", and
+`cat /opt/crypy/app/.crypy-worker` shows `worker`. Check memory with `free -m` (the worker adds about 300 MB).
 
 ## Paid features Part 4: hardware wallets page (X-30, 2026-12-03)
 

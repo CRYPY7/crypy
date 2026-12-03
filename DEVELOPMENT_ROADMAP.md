@@ -120,7 +120,8 @@ used up before 00:00 UTC on a normal day.
     calculator, contract bytecode comparer, NFT token URI & metadata decoder, JSON diff, calldata gas calculator.
   - **Backups built 2026-11-25:** nightly encrypted copy in Cloudflare R2 (owner's choice), weekly restore test,
     Telegram on failure, restore steps in the README. Owner: run `crypy-backup setup` once.
-  - **Still open in S4:** the background worker as its own service; Redis; staging droplet.
+  - **Background worker as its own service ✅ built 2026-12-03** (crypy-worker; shared daily budgets, split
+    per-second limits). **Still open in S4:** Redis; staging droplet.
 - **Owner's working rule (2026-11-25):** before building a feature, write a short usefulness check (who needs it, the
   problem, how often, what they use today, fit with "wallet safety and research"); the owner approves the list first.
 - **S4 — A server that doesn't fall over.** Background worker as its own service; Redis for limits, pacers and the

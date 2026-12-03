@@ -1,5 +1,6 @@
 import "server-only";
 import { countToday } from "@/server/health/counters";
+import { rateShare } from "@/server/role";
 
 /**
  * One shared pace for GoPlus calls from this server (free plan: 150 compute units a minute, 30,000 a day; in tests
@@ -20,9 +21,11 @@ import { countToday } from "@/server/health/counters";
  */
 export type GoPlusPriority = "page" | "portfolio" | "background";
 
-export const PER_MINUTE = 30;
-export const BURST = 10;
-export const RESERVE = 4;
+/** This process's share of GoPlus's limit when the website and the worker run as separate services (S4). */
+const SHARE = rateShare();
+export const PER_MINUTE = Math.max(1, Math.round(30 * SHARE));
+export const BURST = Math.max(1, Math.round(10 * SHARE));
+export const RESERVE = Math.round(4 * SHARE);
 export const BACKGROUND_PER_MINUTE = 8;
 export const PORTFOLIO_PER_MINUTE = 15;
 export const PORTFOLIO_RESERVE = 2;
