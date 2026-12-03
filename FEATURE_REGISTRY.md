@@ -62,4 +62,7 @@ make). The checklist decides the order; this registry keeps the catalog statuses
   See ARCHITECTURE.md §12y.
 - **Paid features Part 1, built 2026-12-03 (checklist #10):** plan limits (visitor / free account / Pro), crypto
   payments to the owner's wallet and CRYPY Pro at /pro (X-26 → Built). Excel/JSON export (X-07) is now Pro; CSV stays
-  free. Next: batch revoke (#11, X-27), Bulk scan Pro (#12, X-28), affiliate page (#13). See ARCHITECTURE.md §12z.
+  free. See ARCHITECTURE.md §12z.
+- **Paid features Part 2, built 2026-12-03 (checklist #11):** batch revoke (X-27 → Built): several approvals on one
+  network revoked in one wallet confirmation (EIP-5792, all or nothing), $1 per batch in the network's coin, free with
+  Pro; single revokes stay free. Next: Bulk scan Pro (#12, X-28), affiliate page (#13). See ARCHITECTURE.md §12z.

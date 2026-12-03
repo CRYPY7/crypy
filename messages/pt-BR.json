@@ -3015,7 +3015,7 @@
         "howSafety": "Revogar custa uma pequena taxa de rede e é assinado na sua própria carteira. O CRYPY nunca pede sua frase-semente ou chave privada, e nunca envia nada sem o seu clique.",
         "goplusDown": "O GoPlus não respondeu na {chains}. Lá só rodaram as próprias verificações do CRYPY (apps populares e Permit2 para os tokens que você tem), então aprovações para outros gastadores podem faltar. Verifique de novo em um minuto.",
         "chainDown": "Não foi possível ler a {chain} agora. Verifique de novo em um minuto.",
-        "batchNote": "Revogar várias em uma transação (revogação em lote) está prevista como ferramenta paga mais tarde. Revogações individuais e verificações básicas sempre continuam grátis.",
+        "batchNote": "Várias aprovações na mesma rede podem ser removidas com uma única confirmação da carteira (revogação em lote): US$ 1 por lote na moeda dessa rede, grátis com o Pro. Revogar uma de cada vez e todas as verificações continuam grátis.",
         "dialogTitle": "Revogar esta aprovação",
         "dialogToken": "Token",
         "dialogCollection": "Coleção",
@@ -3079,7 +3079,37 @@
         "recentSkipped": "Não foi possível pesquisar suas aprovações das últimas horas na {chains} agora (o nó estava lento). As aprovações encontradas pelas outras verificações aparecem; verifique de novo em um minuto.",
         "reasonDrainerList": "Uma lista pública de drenadores e endereços de golpe ({lists}) inclui este gastador. Ele pode levar seus {symbol}, agora e depois: revogue.",
         "badgeDrainerList": "Em uma lista de drenadores",
-        "badgeMaliciousList": "Malicioso (lista de drenadores)"
+        "badgeMaliciousList": "Malicioso (lista de drenadores)",
+        "batchButton": "Revogar {count} na {chain} com uma confirmação",
+        "batchButtonNote": "US$ 1 por lote · grátis com o Pro · uma de cada vez continua grátis",
+        "batchGroupButton": "Revogar estas {count} na {chain} com uma confirmação",
+        "batchTitle": "Revogar {count} aprovações com uma confirmação",
+        "batchOn": "Todas na {chain}, a partir da sua carteira conectada.",
+        "batchPreparing": "Verificando sua carteira e testando cada revogação…",
+        "batchUnsupported": "Sua carteira não consegue enviar várias ações em uma única confirmação na {chain}. Você ainda pode revogá-las uma de cada vez, grátis exceto as taxas de rede.",
+        "batchOneByOne": "Revogar uma de cada vez (grátis)",
+        "batchFeeFailed": "Não foi possível preparar a taxa agora (o preço da moeda pode estar indisponível). Tente de novo ou revogue uma de cada vez de graça.",
+        "batchActionRevoke": "Revogar {token} → {spender}",
+        "batchActionFee": "Taxa da CRYPY: {amount} para {treasury}",
+        "batchFee": "Taxa da CRYPY",
+        "batchFeeValue": "{amount} (cerca de US$ 1), adicionada como última ação",
+        "batchFeePro": "Sem taxa: incluída no seu plano Pro",
+        "batchWalletShows": "Sua carteira mostrará uma solicitação com {count} ações, exatamente como listadas acima. Confira se coincidem antes de confirmar.",
+        "batchTesting": "Testando cada revogação…",
+        "batchTested": "Cada revogação foi testada no bloco mais recente e funciona.",
+        "batchNotTested": "Pelo menos uma revogação não pôde ser testada, então este lote não pode ser enviado. Revogue uma de cada vez.",
+        "batchRowNotTested": "Não testada",
+        "batchRowCleared": "Removida",
+        "batchRowNotCleared": "Ainda mostra uma permissão",
+        "batchAllOrNothing": "Todas acontecem juntas ou nenhuma: se uma falhar, nada muda e nenhuma taxa é cobrada.",
+        "batchSeePro": "Revogações em lote são grátis com o Pro",
+        "batchDoneAll": "Todas as {total} aprovações foram revogadas",
+        "batchDoneSome": "{cleared} de {total} aprovações revogadas",
+        "batchFeeReported": "Taxa enviada com o lote; ela é confirmada na blockchain em breve.",
+        "batchFeeNotReported": "O lote foi concluído, mas não conseguimos registrar a taxa agora. Você não precisa fazer mais nada.",
+        "batchTestFailed": "A revogação {n} falhou no teste, então nada foi enviado e nenhuma taxa foi cobrada.",
+        "batchFailed": "O lote não foi concluído, então nada mudou e nenhuma taxa foi cobrada. Você pode tentar de novo ou revogar uma de cada vez.",
+        "batchRejected": "Você rejeitou a solicitação na sua carteira. Nada foi enviado, nenhuma taxa foi cobrada e as aprovações não mudaram."
       }
     },
     "activity": {
@@ -3556,7 +3586,7 @@
       "valid": "{count} válidos",
       "duplicates": "Duplicados combinados: {count}",
       "problems": "Problemas: {count} · o primeiro na linha {line}",
-      "overLimit": "{count} acima do limite, não analisados",
+      "overLimit": "{count} acima do seu limite de {max}, não verificadas",
       "countLine": "{count} / {max} endereços · rótulos depois de uma vírgula são opcionais",
       "notes": {
         "duplicate": "Duplicado da linha {line} · combinado",
@@ -3580,7 +3610,7 @@
       "alreadyAdded": "Este token já está na lista.",
       "lookupFailed": "Não foi possível verificar este contrato agora. Tente de novo daqui a pouco.",
       "decimals": "{decimals} casas decimais",
-      "ready": "Pronto: {addresses} endereços × {chains} redes × {assets} ativos",
+      "ready": "Pronto — endereços: {addresses} · redes: {chains} · ativos: {assets}",
       "readyNone": "Adicione pelo menos um endereço válido e escolha uma rede.",
       "estimate": "Cerca de {requests} requisições à blockchain",
       "scan": "Analisar saldos",
@@ -3709,7 +3739,8 @@
         "failed": "Não foi possível iniciar o escaneamento. Tente de novo.",
         "planLimit": "Esta lista passa das {max} carteiras grátis por escaneamento do seu plano e você não tem créditos suficientes para o restante. Divida a lista, escaneie no seu navegador ou consiga créditos ou o CRYPY Pro.",
         "dailyScans": "Você já usou os {limit} escaneamentos grátis de hoje nos servidores da CRYPY e não tem créditos suficientes para este escaneamento. Os escaneamentos grátis voltam às 00:00 UTC; os escaneamentos no seu navegador continuam disponíveis.",
-        "seePro": "Ver o CRYPY Pro"
+        "seePro": "Ver o CRYPY Pro",
+        "tooLarge": "Esta lista é maior do que os servidores da CRYPY aceitam em uma varredura. Divida-a em listas menores e tente de novo."
       },
       "crossChecked": "{compared} carteiras conferidas com um segundo nó: todas iguais",
       "crossCorrected": "{compared} carteiras conferidas com um segundo nó: {corrected} corrigidas após uma terceira leitura",
@@ -3725,7 +3756,7 @@
         "serverNote": "Privado: sua lista e seu endereço IP nunca chegam a um serviço de nós. Continua mesmo se você recarregar ou fechar a aba.",
         "browser": "No meu navegador",
         "browserBadge": "Sempre grátis",
-        "browserNote": "Listas maiores, até {max} carteiras. Seu navegador lê direto de nós públicos da blockchain.",
+        "browserNote": "Até {max} carteiras por varredura. Seu navegador lê diretamente de nós públicos da blockchain.",
         "browserKeepOpen": "Deixe esta aba aberta até terminar.",
         "warningTitle": "Seu endereço IP e sua lista de carteiras vão para nós públicos",
         "warning": "Serviços de nós públicos (como PublicNode, dRPC e o nó próprio de cada rede) verão seu endereço IP e as carteiras que você escaneia. A CRYPY não as vê. Se esses nós não conseguirem ler algumas carteiras, você pode concluí-las nos servidores da CRYPY com um clique.",
@@ -5454,7 +5485,7 @@
     "seoTitle": "CRYPY Pro: escaneamentos maiores e pague em cripto | CRYPY",
     "seoDescription": "Todas as verificações de segurança continuam grátis. O Pro adiciona escaneamentos de 10.000 carteiras, 50 alertas e Excel. Pague com USDT, USDC ou nativas.",
     "title": "CRYPY Pro",
-    "intro": "Para quem escaneia, acompanha e monitora muitas carteiras: limites maiores e mais formatos de exportação, pagos em cripto com a sua própria carteira.",
+    "intro": "Para quem escaneia, acompanha, monitora e limpa muitas carteiras: limites maiores, exportações mais completas e revogações em lote sem taxa, pagos em cripto a partir da sua própria carteira.",
     "freeName": "Grátis",
     "freeText": "Todas as verificações de segurança, e limites maiores quando você entra com a sua carteira.",
     "proName": "Pro",
@@ -5602,7 +5633,6 @@
         "a": "Não. Cada crédito cobre uma carteira acima do limite do seu plano em um escaneamento no servidor."
       }
     ],
-    "soon": "Em breve",
     "heroTitle": "Escaneamentos maiores e mais carteiras. A segurança continua grátis.",
     "heroCta": "Assinar o Pro",
     "compareCta": "Comparar planos",
@@ -5638,7 +5668,6 @@
       "Exportação para Excel e JSON",
       "Histórico de atividade completo"
     ],
-    "proSoonFeature": "Revogações em lote sem taxa",
     "proCta": "Assinar o Pro",
     "creditsCta": "Comprar créditos de escaneamento",
     "alwaysFreeTitle": "Sempre grátis, para todos",
@@ -5664,7 +5693,8 @@
     },
     "finalTitle": "Pronto para escaneamentos maiores?",
     "finalText": "Escolha um plano, pague com a sua carteira e seus limites aumentam assim que o pagamento é confirmado.",
-    "finalCta": "Assinar o Pro"
+    "finalCta": "Assinar o Pro",
+    "proBatchFeature": "Revogações em lote sem taxa"
   },
   "account": {
     "title": "Plano e uso",
@@ -5715,7 +5745,8 @@
         "cost": "Usado"
       },
       "kinds": {
-        "server-scan": "Escaneamento em lote nos servidores da CRYPY"
+        "server-scan": "Escaneamento em lote nos servidores da CRYPY",
+        "batch-revoke": "Revogação em lote"
       },
       "size": "{wallets} carteiras × {chains} redes",
       "freeScan": "1 escaneamento grátis",
@@ -5732,7 +5763,8 @@
       "productNames": {
         "pro-month": "Pro, 1 mês",
         "pro-year": "Pro, 1 ano",
-        "scan-credits": "Créditos de escaneamento"
+        "scan-credits": "Créditos de escaneamento",
+        "batch-revoke": "Taxa de revogação em lote"
       },
       "statuses": {
         "submitted": "Verificando",
@@ -5757,7 +5789,10 @@
         "creditedCredits": "{credits} créditos de escaneamento",
         "footer": "Pago em cripto na blockchain com a carteira acima. A CRYPY nunca guarda fundos de clientes. Este recibo é para os seus registros."
       },
-      "loadFailed": "Não foi possível carregar o seu histórico agora. Atualize a página."
+      "loadFailed": "Não foi possível carregar o seu histórico agora. Atualize a página.",
+      "sizeRevokes": "{count} aprovações",
+      "revokeIncluded": "Incluído no Pro",
+      "revokeFee": "Taxa de US$ 1"
     }
   },
   "proBanner": {

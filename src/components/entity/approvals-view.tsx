@@ -9,11 +9,13 @@ import type { RatedApproval } from "@/lib/approvals/evaluate";
 import { formatAmount, shortenId } from "@/lib/format/amount";
 import { formatUsd } from "@/lib/format/money";
 import { cn } from "@/lib/utils";
+import { MAX_BATCH_REVOKES } from "@/wallets/evm/batch-revoke";
 import type { ApprovalsReport } from "@/server/services/approvals";
 import type { RevokeRequest } from "@/wallets/types";
 import { useWallet } from "@/wallets/wallet-root";
 import { type ApprovalsChainInfo, type ApprovalsStrings, fill } from "./approvals-shared";
 import { CheckingNotice, NotCheckedNotice, SavedNotice } from "./freshness";
+import { BatchRevokeDialog } from "./batch-revoke-dialog";
 import { RevokeDialog, type RevokeTarget } from "./revoke-dialog";
 
 type Row = RatedApproval & { chain: string; id: string };
@@ -46,6 +48,7 @@ export function ApprovalsView({
   const [chainFilter, setChainFilter] = useState<string>("all");
   const [revoked, setRevoked] = useState<Set<string>>(() => new Set());
   const [queue, setQueue] = useState<RevokeTarget[] | null>(null);
+  const [batch, setBatch] = useState<RevokeTarget[] | null>(null);
 
   const rows: Row[] = useMemo(
     () =>
@@ -123,6 +126,25 @@ export function ApprovalsView({
     });
     if (targets.length > 0) setQueue(targets);
   };
+
+  /** X-27: the largest same-network group of these rows (2–20), for one batch confirmation; null if under 2. */
+  const batchOf = (list: Row[]): RevokeTarget[] | null => {
+    const byChain = new Map<string, RevokeTarget[]>();
+    for (const r of list) {
+      const t = target(r);
+      if (t) byChain.set(r.chain, [...(byChain.get(r.chain) ?? []), t]);
+    }
+    const best = [...byChain.values()].sort((a, b) => b.length - a.length)[0] ?? [];
+    return best.length >= 2 ? best.slice(0, MAX_BATCH_REVOKES) : null;
+  };
+  const startBatch = (targets: RevokeTarget[]) => {
+    if (!isOwner) {
+      openWallet();
+      return;
+    }
+    setBatch(targets);
+  };
+  const flaggedBatch = batchOf(attentionLive);
 
   const blocks = report.chains
     .map((c) =>
@@ -242,6 +264,9 @@ export function ApprovalsView({
                   : s.connectToRevoke}
               </button>
               <span className="text-xs text-muted-foreground">{s.revokeFlaggedNote}</span>
+              {flaggedBatch && isOwner && (
+                <BatchButton s={s} targets={flaggedBatch} onClick={() => startBatch(flaggedBatch)} />
+              )}
             </>
           )}
           <button
@@ -315,41 +340,55 @@ export function ApprovalsView({
             )}
           </div>
 
-          {groups.map((g) => (
-            <div key={g.key} className="flex flex-col gap-2">
-              <h3 className="text-sm">
-                <span className={cn("font-semibold", g.key === "attention" && "text-critical")}>
-                  {fill(g.title!, { count: g.rows.length })}
-                </span>
-                <span className="text-muted-foreground"> · {g.note}</span>
-              </h3>
-              <div className="overflow-hidden rounded-xl border bg-card">
-                <div className="hidden gap-3 border-b bg-muted px-4 py-2 text-xs text-muted-foreground lg:grid lg:grid-cols-[3fr_4fr_3fr_2fr_2fr_auto]">
-                  <span>{s.colToken}</span>
-                  <span>{s.colSpender}</span>
-                  <span>{s.colAllowance}</span>
-                  <span>{s.colAtRisk}</span>
-                  <span>{s.colLast}</span>
-                  <span className="sr-only">{s.revoke}</span>
+          {groups.map((g) => {
+            const groupBatch = isOwner && g.key !== "attention" ? batchOf(g.rows) : null;
+            return (
+              <div key={g.key} className="flex flex-col gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-sm">
+                    <span className={cn("font-semibold", g.key === "attention" && "text-critical")}>
+                      {fill(g.title!, { count: g.rows.length })}
+                    </span>
+                    <span className="text-muted-foreground"> · {g.note}</span>
+                  </h3>
+                  {groupBatch && (
+                    <button
+                      type="button"
+                      onClick={() => startBatch(groupBatch)}
+                      className={buttonVariants({ variant: "outline", size: "sm" })}
+                    >
+                      {fill(s.batchGroupButton!, { count: groupBatch.length, chain: groupBatch[0]!.chain.name })}
+                    </button>
+                  )}
                 </div>
-                <ul>
-                  {g.rows.map((r) => (
-                    <ApprovalRow
-                      key={r.id}
-                      row={r}
-                      s={s}
-                      locale={locale}
-                      chain={chainInfo(r.chain)}
-                      tokenPath={tokenPath}
-                      addressPath={addressPath}
-                      canRevoke={isOwner}
-                      onRevoke={() => startRevoke([r])}
-                    />
-                  ))}
-                </ul>
+                <div className="overflow-hidden rounded-xl border bg-card">
+                  <div className="hidden gap-3 border-b bg-muted px-4 py-2 text-xs text-muted-foreground lg:grid lg:grid-cols-[3fr_4fr_3fr_2fr_2fr_auto]">
+                    <span>{s.colToken}</span>
+                    <span>{s.colSpender}</span>
+                    <span>{s.colAllowance}</span>
+                    <span>{s.colAtRisk}</span>
+                    <span>{s.colLast}</span>
+                    <span className="sr-only">{s.revoke}</span>
+                  </div>
+                  <ul>
+                    {g.rows.map((r) => (
+                      <ApprovalRow
+                        key={r.id}
+                        row={r}
+                        s={s}
+                        locale={locale}
+                        chain={chainInfo(r.chain)}
+                        tokenPath={tokenPath}
+                        addressPath={addressPath}
+                        canRevoke={isOwner}
+                        onRevoke={() => startRevoke([r])}
+                      />
+                    ))}
+                  </ul>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </section>
       )}
 
@@ -360,6 +399,23 @@ export function ApprovalsView({
         <p>{s.howSafety}</p>
         <p>{s.batchNote}</p>
       </div>
+
+      {batch && (
+        <BatchRevokeDialog
+          targets={batch}
+          strings={s}
+          locale={locale}
+          onRevoked={(id) => setRevoked((prev) => new Set(prev).add(id))}
+          onOneByOne={() => {
+            setQueue(batch);
+            setBatch(null);
+          }}
+          onClose={() => {
+            setBatch(null);
+            router.refresh();
+          }}
+        />
+      )}
 
       {queue && (
         <RevokeDialog
@@ -373,6 +429,22 @@ export function ApprovalsView({
           }}
         />
       )}
+    </div>
+  );
+}
+
+function BatchButton({ s, targets, onClick }: { s: ApprovalsStrings; targets: RevokeTarget[]; onClick: () => void }) {
+  return (
+    <div className="flex flex-col gap-0.5">
+      <button
+        type="button"
+        onClick={onClick}
+        data-testid="batch-revoke"
+        className={buttonVariants({ variant: "outline", size: "sm" })}
+      >
+        {fill(s.batchButton!, { count: targets.length, chain: targets[0]!.chain.name })}
+      </button>
+      <span className="text-xs text-muted-foreground">{s.batchButtonNote}</span>
     </div>
   );
 }

@@ -23,8 +23,11 @@ test("the Pro page shows prices, what's always free, and each plan's limits", as
   await pro.getByRole("button", { name: "Get Pro" }).click();
   await expect(main.getByRole("radio", { name: /Pro, 1 month/ })).toBeChecked();
   await expect(row("Watchlist and alerts")).toContainText(/Sign in\s*3\s*50/);
-  // Batch revoke isn't built yet (Part 2): never sold as if it were.
-  await expect(table.getByRole("rowheader", { name: /Batch revokes without a fee/ })).toContainText("Coming soon");
+  // Batch revoke is built (X-27): a real Pro feature, no "Coming soon" anywhere.
+  await expect(row("Batch revokes without a fee")).toBeVisible();
+  await expect(pro).toContainText("Batch revokes at no fee");
+  await expect(main.getByText("$1 per batch revoke (free with Pro)")).toBeVisible();
+  await expect(main.getByText("Coming soon")).toHaveCount(0);
   // Signed out: the purchase starts with a wallet sign-in, nothing else.
   await expect(main.getByTestId("pro-signin").getByRole("button", { name: "Connect and sign in" })).toBeVisible();
   // Linked from every page.

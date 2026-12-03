@@ -94,6 +94,21 @@ const eslintConfig = defineConfig([
     },
   },
   {
+    // The reviewed batch revoke flow (X-27): may send one atomic batch, checked by batch-revoke.ts (zeroing revokes,
+    // plus at most the fee to the treasury).
+    files: ["src/wallets/evm/batch-revoke-runner.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        ...["wagmi/actions", "@wagmi/core"].map((name) => ({
+          name,
+          importNames: signingActions.filter((action) => action !== "sendCalls"),
+          message: "The batch revoke runner may only send the checked batch of calls.",
+        })),
+      ],
+    },
+  },
+  {
     // The reviewed sign-in flow (M8): may ask for a message signature (signMessage) on CRYPY's sign-in text, nothing else.
     files: ["src/wallets/evm/sign-in-runner.ts"],
     rules: {

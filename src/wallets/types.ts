@@ -88,7 +88,24 @@ export interface WalletActions {
   addToken(chainId: number, token: TokenToAdd): Promise<WalletAddOutcome | null>;
   /** X-26: pay a CRYPY quote from the connected wallet (pay-runner.ts). Runs only when the person clicks "Pay". */
   pay(quote: PayQuote): Promise<PayOutcome>;
+  /** X-27: can the connected wallet run several calls in one confirmation on this chain? Nothing is signed. */
+  batchSupport(chainId: number): Promise<"atomic" | "none">;
+  /** X-27: several revokes in one confirmation, plus the fee unless Pro (batch-revoke-runner.ts). On click only. */
+  batchRevoke(
+    requests: RevokeRequest[],
+    fee: PayQuote | null,
+    onStep: (step: RevokeStep) => void,
+  ): Promise<BatchRevokeOutcome>;
 }
+
+export type BatchRevokeOutcome =
+  | { status: "revoked"; hash: string; block: string; cleared: boolean[] }
+  | { status: "wrong-account"; connected: string | null }
+  | { status: "wrong-network" }
+  | { status: "unsupported" }
+  | { status: "rejected" }
+  | { status: "test-failed"; index: number }
+  | { status: "failed"; hash?: string };
 
 export type PayOutcome =
   | { status: "sent"; hash: string }

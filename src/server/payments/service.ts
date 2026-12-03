@@ -128,6 +128,58 @@ export async function createQuote(
   return { ok: true, payment: viewOf(row!) };
 }
 
+/**
+ * The batch revoke fee (X-27): $1 in the network's own coin, paid inside the batch itself. No account is needed (the
+ * person may not be signed in); open quotes are limited per paying wallet instead.
+ */
+export async function createBatchFeeQuote(
+  input: { userId: string | null; payer: string; chain: string },
+  options: { db?: Db; now?: Date; priceOf?: (chain: string) => Promise<number | null> } = {},
+): Promise<QuoteResult> {
+  const product = PRODUCTS["batch-revoke"];
+  const option = payOption(input.chain, "native");
+  if (!option) return { ok: false, reason: "option" };
+  const db = options.db ?? (await getDb());
+  const now = options.now ?? new Date();
+  const payer = input.payer.toLowerCase();
+  const open = await db
+    .select({ n: sql<number>`count(*)::int` })
+    .from(payments)
+    .where(and(eq(payments.payer, payer), eq(payments.status, "quoted"), sql`${payments.expiresAt} > ${now}`));
+  if ((open[0]?.n ?? 0) >= MAX_OPEN_QUOTES) return { ok: false, reason: "too-many" };
+  const usd = await (options.priceOf ?? nativeUsd)(input.chain);
+  if (!usd) return { ok: false, reason: "price" };
+  const [row] = await db
+    .insert(payments)
+    .values({
+      userId: input.userId,
+      product: product.id,
+      chain: option.chain,
+      coin: option.coin,
+      tokenAddress: null,
+      treasury: TREASURY_ADDRESS.toLowerCase(),
+      payer,
+      amountRaw: nativeAmount(product.cents, usd, option.decimals).toString(),
+      decimals: option.decimals,
+      cents: product.cents,
+      status: "quoted",
+      expiresAt: new Date(now.getTime() + QUOTE_MINUTES * 60_000),
+      createdAt: now,
+    })
+    .returning();
+  return { ok: true, payment: viewOf(row!) };
+}
+
+/** A batch revoke fee by id (reported without an account: the on-chain check proves who paid). */
+export async function batchFeeFor(id: string, options: { db?: Db } = {}) {
+  const db = options.db ?? (await getDb());
+  const [row] = await db
+    .select()
+    .from(payments)
+    .where(and(eq(payments.id, id), eq(payments.product, "batch-revoke")));
+  return row ?? null;
+}
+
 export async function paymentFor(userId: string, id: string, options: { db?: Db } = {}) {
   const db = options.db ?? (await getDb());
   const [row] = await db
@@ -174,6 +226,8 @@ export type ChainFacts =
   | { state: "not-found" }
   | { state: "pending"; confirmations: number }
   | { state: "reverted" }
+  /** Mined, but what reached the treasury can't be read (old state on a non-archive node): retried, then given up. */
+  | { state: "unreadable" }
   | { state: "mined"; from: string; received: bigint; blockTime: Date };
 
 export async function readPayment(row: PaymentRow, client?: PublicClient): Promise<ChainFacts> {
@@ -196,6 +250,18 @@ export async function readPayment(row: PaymentRow, client?: PublicClient): Promi
   let received = 0n;
   if (!row.tokenAddress) {
     if (tx.to?.toLowerCase() === treasury) received = tx.value;
+    else if (row.product === "batch-revoke" && tx.from.toLowerCase() === row.payer) {
+      // Inside a batch (EIP-5792 / EIP-7702) the coin moves in an internal call, so the transaction isn't addressed
+      // to the treasury: the treasury's balance change across that block is what it received (batch fee only).
+      // Free nodes keep recent state only, so this is read soon after the report (and by the worker each minute).
+      const balances = await Promise.all([
+        c.getBalance({ address: treasury as `0x${string}`, blockNumber: receipt.blockNumber }),
+        c.getBalance({ address: treasury as `0x${string}`, blockNumber: receipt.blockNumber - 1n }),
+      ]).catch(() => null);
+      if (!balances) return { state: "unreadable" };
+      const [after, before] = balances;
+      received = after > before ? after - before : 0n;
+    }
   } else {
     for (const log of receipt.logs) {
       if (log.address.toLowerCase() !== row.tokenAddress) continue;
@@ -241,6 +307,11 @@ export async function settlePayment(
     return now.getTime() - row.createdAt.getTime() > GIVE_UP_MS ? update({ status: "failed", note: "not-found" }) : row;
   }
   if (facts.state === "reverted") return update({ status: "failed", note: "reverted" });
+  if (facts.state === "unreadable") {
+    return now.getTime() - row.createdAt.getTime() > GIVE_UP_MS
+      ? update({ status: "failed", note: "unreadable" })
+      : row;
+  }
   if (facts.from !== row.payer) return update({ status: "failed", note: "wrong-sender" });
   if (facts.received === 0n) return update({ status: "failed", note: "no-payment" });
 

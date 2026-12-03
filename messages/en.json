@@ -3018,7 +3018,7 @@
         "howSafety": "Revoking costs a small network fee and is signed in your own wallet. CRYPY never asks for your seed phrase or private key, and never sends anything without your click.",
         "goplusDown": "GoPlus didn't answer on {chains}. Only CRYPY's own checks ran there (popular apps and Permit2 for the tokens you hold), so approvals to other spenders may be missing. Check again in a minute.",
         "chainDown": "{chain} couldn't be read right now. Check again in a minute.",
-        "batchNote": "Revoking several in one transaction (batch revoke) is planned as a paid tool later. Single revokes and basic checks always stay free.",
+        "batchNote": "Several approvals on one network can be removed in one wallet confirmation (batch revoke): $1 per batch in that network's coin, free with Pro. Revoking one at a time and every check always stay free.",
         "dialogTitle": "Revoke this approval",
         "dialogToken": "Token",
         "dialogCollection": "Collection",
@@ -3079,7 +3079,37 @@
         "checkOne": "1 approval to check",
         "checkOther": "{count} approvals to check",
         "checkBody": "None goes to a wallet or an address flagged as malicious, but these go to contracts CRYPY can't fully identify. Revoke the ones you don't recognise or no longer use.",
-        "recentSkipped": "Your approvals of the last few hours couldn't be searched on {chains} right now (the node was slow). Approvals found by the other checks are shown; check again in a minute."
+        "recentSkipped": "Your approvals of the last few hours couldn't be searched on {chains} right now (the node was slow). Approvals found by the other checks are shown; check again in a minute.",
+        "batchButton": "Revoke {count} on {chain} in one confirmation",
+        "batchButtonNote": "$1 per batch · free with Pro · one at a time stays free",
+        "batchGroupButton": "Revoke these {count} on {chain} in one confirmation",
+        "batchTitle": "Revoke {count} approvals in one confirmation",
+        "batchOn": "All on {chain}, from your connected wallet.",
+        "batchPreparing": "Checking your wallet and testing each revoke…",
+        "batchUnsupported": "Your wallet can't send several actions in one confirmation on {chain}. You can still revoke them one at a time, free apart from network fees.",
+        "batchOneByOne": "Revoke one at a time (free)",
+        "batchFeeFailed": "The fee couldn't be prepared right now (the coin's price may be unavailable). Try again, or revoke one at a time for free.",
+        "batchActionRevoke": "Revoke {token} → {spender}",
+        "batchActionFee": "CRYPY fee: {amount} to {treasury}",
+        "batchFee": "CRYPY fee",
+        "batchFeeValue": "{amount} (about $1), added as the last action",
+        "batchFeePro": "No fee — included in your Pro plan",
+        "batchWalletShows": "Your wallet will show one request with {count} actions, exactly as listed above. Check that they match before you confirm.",
+        "batchTesting": "Testing each revoke…",
+        "batchTested": "Each revoke was tested against the latest block and works.",
+        "batchNotTested": "At least one revoke could not be tested, so this batch can't be sent. Revoke one at a time instead.",
+        "batchRowNotTested": "Not tested",
+        "batchRowCleared": "Cleared",
+        "batchRowNotCleared": "Still shows an allowance",
+        "batchAllOrNothing": "All of these happen together or none do: if one fails, nothing changes and no fee is taken.",
+        "batchSeePro": "Batch revokes are free with Pro",
+        "batchDoneAll": "All {total} approvals revoked",
+        "batchDoneSome": "{cleared} of {total} approvals revoked",
+        "batchFeeReported": "Fee sent with the batch; it is confirmed on-chain shortly.",
+        "batchFeeNotReported": "The batch went through, but we couldn't record the fee just now. Nothing more is needed from you.",
+        "batchTestFailed": "Revoke {n} failed its test, so nothing was sent and no fee was taken.",
+        "batchFailed": "The batch didn't go through, so nothing changed and no fee was taken. You can try again or revoke one at a time.",
+        "batchRejected": "You rejected the request in your wallet. Nothing was sent, no fee was taken and the approvals are unchanged."
       }
     },
     "activity": {
@@ -3556,7 +3586,7 @@
       "valid": "{count} valid",
       "duplicates": "Duplicates merged: {count}",
       "problems": "Problems: {count} · first on line {line}",
-      "overLimit": "{count} over the limit, not scanned",
+      "overLimit": "{count} over your limit of {max}, not scanned",
       "countLine": "{count} / {max} addresses · labels after a comma are optional",
       "notes": {
         "duplicate": "Duplicate of line {line} · merged",
@@ -3580,7 +3610,7 @@
       "alreadyAdded": "This token is already in the list.",
       "lookupFailed": "Couldn't check this contract right now. Try again in a moment.",
       "decimals": "{decimals} decimals",
-      "ready": "Ready: {addresses} addresses × {chains} chains × {assets} assets",
+      "ready": "Ready — addresses: {addresses} · chains: {chains} · assets: {assets}",
       "readyNone": "Add at least one valid address and pick a chain.",
       "estimate": "About {requests} blockchain requests",
       "scan": "Scan balances",
@@ -3709,7 +3739,8 @@
         "failed": "The scan couldn't be started. Please try again.",
         "planLimit": "This list is over your plan's {max} free wallets per scan, and you don't have enough credits for the rest. Split the list, scan it in your browser, or get credits or CRYPY Pro.",
         "dailyScans": "You've used today's {limit} free scans on CRYPY's servers, and you don't have enough credits for this scan. Free scans start again at 00:00 UTC; scans in your browser are still available.",
-        "seePro": "See CRYPY Pro"
+        "seePro": "See CRYPY Pro",
+        "tooLarge": "This list is larger than CRYPY's servers accept in one scan. Split it into smaller lists and try again."
       },
       "crossChecked": "{compared} wallets cross-checked with a second node: all matched",
       "crossCorrected": "{compared} wallets cross-checked with a second node: {corrected} corrected after a third reading",
@@ -3725,7 +3756,7 @@
         "serverNote": "Private: your list and IP address never reach a node service. Keeps going if you refresh or close the tab.",
         "browser": "In my browser",
         "browserBadge": "Always free",
-        "browserNote": "Bigger lists, up to {max} wallets. Your browser reads directly from public blockchain nodes.",
+        "browserNote": "Up to {max} wallets per scan. Your browser reads directly from public blockchain nodes.",
         "browserKeepOpen": "Keep this tab open until it finishes.",
         "warningTitle": "Your IP address and wallet list go to public nodes",
         "warning": "Public node services (such as PublicNode, dRPC and each chain's own node) will see your IP address and the wallets you scan. CRYPY doesn't see them. If those nodes can't read some wallets, you can finish them on CRYPY's servers with one click.",
@@ -5701,7 +5732,7 @@
     "seoTitle": "CRYPY Pro: Bigger Scans, More Wallets, Pay in Crypto | CRYPY",
     "seoDescription": "Every CRYPY safety check stays free. Pro adds 10,000-wallet scans, a 50-wallet portfolio, 50 alerts and Excel exports. Pay in USDT, USDC or native coins.",
     "title": "CRYPY Pro",
-    "intro": "For people who scan, track and watch many wallets: bigger limits and richer exports, paid in crypto from your own wallet.",
+    "intro": "For people who scan, track, watch and clean up many wallets: bigger limits, richer exports and fee-free batch revokes, paid in crypto from your own wallet.",
     "freeName": "Free",
     "freeText": "Every safety check, plus higher limits when you sign in with your wallet.",
     "proName": "Pro",
@@ -5849,7 +5880,6 @@
         "a": "No. Each credit covers one wallet above your plan's limit in a server scan."
       }
     ],
-    "soon": "Coming soon",
     "heroTitle": "Bigger scans and more wallets. Safety stays free.",
     "heroCta": "Get Pro",
     "compareCta": "Compare plans",
@@ -5885,7 +5915,6 @@
       "Excel and JSON exports",
       "Full activity history"
     ],
-    "proSoonFeature": "Batch revokes at no fee",
     "proCta": "Get Pro",
     "creditsCta": "Buy scan credits",
     "alwaysFreeTitle": "Always free, for everyone",
@@ -5911,7 +5940,8 @@
     },
     "finalTitle": "Ready for bigger scans?",
     "finalText": "Pick a plan, pay from your wallet, and your limits go up as soon as the payment is confirmed.",
-    "finalCta": "Get Pro"
+    "finalCta": "Get Pro",
+    "proBatchFeature": "Batch revokes at no fee"
   },
   "account": {
     "title": "Plan and usage",
@@ -5962,7 +5992,8 @@
         "cost": "Used"
       },
       "kinds": {
-        "server-scan": "Batch scan on CRYPY's servers"
+        "server-scan": "Batch scan on CRYPY's servers",
+        "batch-revoke": "Batch revoke"
       },
       "size": "{wallets} wallets × {chains} chains",
       "freeScan": "1 free scan",
@@ -5979,7 +6010,8 @@
       "productNames": {
         "pro-month": "Pro, 1 month",
         "pro-year": "Pro, 1 year",
-        "scan-credits": "Scan credits"
+        "scan-credits": "Scan credits",
+        "batch-revoke": "Batch revoke fee"
       },
       "statuses": {
         "submitted": "Checking",
@@ -6004,7 +6036,10 @@
         "creditedCredits": "{credits} scan credits",
         "footer": "Paid in crypto on the blockchain from the wallet above. CRYPY never holds customers' funds. This receipt is for your records."
       },
-      "loadFailed": "Your history couldn't be loaded right now. Please refresh the page."
+      "loadFailed": "Your history couldn't be loaded right now. Please refresh the page.",
+      "sizeRevokes": "{count} approvals",
+      "revokeIncluded": "Included in Pro",
+      "revokeFee": "$1 fee"
     }
   },
   "proBanner": {

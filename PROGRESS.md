@@ -42,7 +42,61 @@ Last updated: 2026-12-03
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists  |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export       |
 | Paid features Part 1: limits, payments, CRYPY Pro (#10) | 🟡 Built 2026-12-03: plan limits, crypto payments, /pro; owner's real payment test pending    |
+| Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending  |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                          |
+
+## Fix: large server scans couldn't start (owner report 2026-12-03)
+
+Owner report (screenshot): a 4,976-wallet list paid with credits showed "The scan couldn't be started. Please try
+again." Cause: nginx accepts request bodies up to 64 KB, and a 4,976-wallet list is about 220 KB, so nginx answered
+413 (an HTML page) before the app saw the request. The page couldn't read that answer and showed the generic message.
+
+- `scripts/server/nginx-site.sh`: `location = /api/v1/batch-scans` allows 1 MB (10,000 wallets are about 450 KB; the
+  app keeps its own 600 KB cap). Every other route keeps 64 KB. Applied by `update.sh`, which rewrites the nginx site
+  and keeps the old one if `nginx -t` refuses it.
+- The page now says when a list is too large for one scan instead of "try again".
+- Wording: the browser option no longer says "Bigger lists" (it isn't bigger when credits raise the server limit); the
+  ready line reads "Ready — addresses: 4,976 · chains: 5 · assets: 1" (no "1 assets", number formatted); the limit chip
+  names the limit ("24 over your limit of 4,976, not scanned"). Translated into the 6 Beta languages.
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: 773 passed, 79 skipped (new: a 4,976-wallet
+list on credits is accepted and the nginx rule is present). Build passed. Browser, full run: 387 passed, 20 skipped,
+1 failed (the live ENS lookup test, unrelated; passed on re-run). New: a 413 answer shows the "too large" message.
+
+## Paid features Part 2: batch revoke (X-27, 2026-12-03)
+
+Owner approved ("go"). Several approvals on one network are now removed in one wallet confirmation.
+
+- **How it works:** on the approvals page, "Revoke N on <network> in one confirmation" appears under the flagged
+  summary and on each group with 2 or more approvals on one network (up to 20; the chain filter picks another network).
+  The dialog checks that the wallet can batch atomically (EIP-5792), tests every revoke against the latest block, shows
+  the list and the fee, and opens the wallet once. All calls happen together or none do. The result shows each
+  approval as cleared or not, read again from the chain.
+- **Price:** $1 per batch in the network's own coin, added as the last call of the same batch to CRYPY's treasury
+  constant; free with Pro. No account is needed to pay the fee. Revoking one at a time stays free, and the dialog
+  always offers it (also when the wallet can't batch, the fee can't be prepared, or anything fails).
+- **Safety:** only the new `batch-revoke-runner.ts` may send a batch (ESLint: `sendCalls` only; unit scan: exactly one
+  call, built by `buildBatchRevoke`). `assertBatch` refuses any added, changed, reordered or redirected call, a fee in a
+  token, from another wallet, on another network or to another address. Nothing is sent before the click.
+- **Server:** fee quotes and reports (`/api/v1/batch-fee`), checked on-chain; inside a batch the fee is read from the
+  treasury's balance change in that block (batch fee only). Usage lines "Batch revoke" on Plan and usage (fee paid or
+  included in Pro); fee payments appear in the payment list and admin earnings.
+- **Pro page:** "Coming soon" removed; batch revoke is a listed Pro feature; intro updated.
+- Translations: all new texts in the 6 Beta languages.
+- **Known limits:** wallets without atomic batching on that network (many today) get the one-at-a-time flow. A wallet
+  that sends batches through ERC-4337 sends from another address, so its fee isn't recognised (`wrong-sender`; the
+  revokes themselves work). The fee check needs recent state from the node; if it can't be read, it is retried and
+  given up after 6 hours, never credited unseen.
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: 772 passed, 79 skipped (new: batch builder and
+final check, fee quotes, in-batch fee reading incl. unreadable state, fee and usage routes, signing scan extended).
+Build passed. Browser, full run: 383 passed, 20 skipped, 3 failed — two were the Pro page test still expecting
+"Coming soon" (updated), one a first-load timing failure in an approvals test; all 20 Pro and approvals tests then
+passed on a re-run (new: wallet that can't batch gets the free flow with nothing sent; wallet that can batch gets one
+`wallet_sendCalls` with the exact zeroing calls, atomic, and the fee to the treasury last).
+
+**Owner test needed:** with a wallet that supports batching (for example MetaMask with smart-account features on
+Ethereum or BNB Chain), revoke 2 small approvals in one confirmation and check the $1 fee arrives.
 
 ## Billing foundation: fair credits, usage, Plan and usage page, reminders, admin payments (2026-12-03)
 

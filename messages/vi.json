@@ -3015,7 +3015,7 @@
         "howSafety": "Thu hồi tốn một khoản phí mạng nhỏ và được ký trong chính ví của bạn. CRYPY không bao giờ hỏi cụm từ khôi phục hay khóa riêng, và không bao giờ gửi gì nếu bạn chưa bấm.",
         "goplusDown": "GoPlus không phản hồi trên {chains}. Ở đó chỉ có kiểm tra riêng của CRYPY (ứng dụng phổ biến và Permit2 cho token bạn giữ), nên phê duyệt cho bên chi tiêu khác có thể bị thiếu. Hãy kiểm tra lại sau một phút.",
         "chainDown": "Hiện không đọc được {chain}. Hãy kiểm tra lại sau một phút.",
-        "batchNote": "Thu hồi nhiều phê duyệt trong một giao dịch (thu hồi hàng loạt) dự kiến sẽ là công cụ trả phí sau này. Thu hồi từng cái và kiểm tra cơ bản luôn miễn phí.",
+        "batchNote": "Nhiều phê duyệt trên cùng một mạng có thể được gỡ bằng một lần xác nhận ví (thu hồi hàng loạt): 1 $ mỗi lô bằng coin của mạng đó, miễn phí với Pro. Thu hồi từng cái và mọi kiểm tra luôn miễn phí.",
         "dialogTitle": "Thu hồi phê duyệt này",
         "dialogToken": "Token",
         "dialogCollection": "Bộ sưu tập",
@@ -3079,7 +3079,37 @@
         "recentSkipped": "Hiện không tìm được phê duyệt của bạn trong vài giờ qua trên {chains} (node phản hồi chậm). Các phê duyệt tìm được bằng kiểm tra khác vẫn hiển thị; hãy kiểm tra lại sau một phút.",
         "reasonDrainerList": "Một danh sách công khai về drainer và địa chỉ lừa đảo ({lists}) có tên bên được cấp quyền này. Nó có thể lấy {symbol} của bạn, bây giờ và sau này: hãy thu hồi.",
         "badgeDrainerList": "Có trong danh sách drainer",
-        "badgeMaliciousList": "Độc hại (danh sách drainer)"
+        "badgeMaliciousList": "Độc hại (danh sách drainer)",
+        "batchButton": "Thu hồi {count} trên {chain} trong một lần xác nhận",
+        "batchButtonNote": "1 $ mỗi lô · miễn phí với Pro · thu hồi từng cái vẫn miễn phí",
+        "batchGroupButton": "Thu hồi {count} mục này trên {chain} trong một lần xác nhận",
+        "batchTitle": "Thu hồi {count} phê duyệt trong một lần xác nhận",
+        "batchOn": "Tất cả trên {chain}, từ ví đang kết nối của bạn.",
+        "batchPreparing": "Đang kiểm tra ví của bạn và thử từng lệnh thu hồi…",
+        "batchUnsupported": "Ví của bạn không thể gửi nhiều thao tác trong một lần xác nhận trên {chain}. Bạn vẫn có thể thu hồi từng cái, miễn phí ngoài phí mạng.",
+        "batchOneByOne": "Thu hồi từng cái (miễn phí)",
+        "batchFeeFailed": "Hiện không thể chuẩn bị phí (giá coin có thể chưa có). Hãy thử lại, hoặc thu hồi từng cái miễn phí.",
+        "batchActionRevoke": "Thu hồi {token} → {spender}",
+        "batchActionFee": "Phí CRYPY: {amount} tới {treasury}",
+        "batchFee": "Phí CRYPY",
+        "batchFeeValue": "{amount} (khoảng 1 $), thêm vào làm thao tác cuối",
+        "batchFeePro": "Không phí — đã bao gồm trong gói Pro của bạn",
+        "batchWalletShows": "Ví của bạn sẽ hiển thị một yêu cầu gồm {count} thao tác, đúng như danh sách ở trên. Hãy kiểm tra cho khớp trước khi xác nhận.",
+        "batchTesting": "Đang thử từng lệnh thu hồi…",
+        "batchTested": "Mỗi lệnh thu hồi đã được thử trên khối mới nhất và hoạt động.",
+        "batchNotTested": "Có ít nhất một lệnh thu hồi không thể thử, nên lô này không thể gửi. Hãy thu hồi từng cái.",
+        "batchRowNotTested": "Chưa thử",
+        "batchRowCleared": "Đã gỡ",
+        "batchRowNotCleared": "Vẫn còn hạn mức",
+        "batchAllOrNothing": "Tất cả cùng diễn ra hoặc không cái nào: nếu một cái thất bại, không có gì thay đổi và không thu phí.",
+        "batchSeePro": "Thu hồi hàng loạt miễn phí với Pro",
+        "batchDoneAll": "Đã thu hồi cả {total} phê duyệt",
+        "batchDoneSome": "Đã thu hồi {cleared}/{total} phê duyệt",
+        "batchFeeReported": "Phí đã được gửi cùng lô; sẽ sớm được xác nhận trên chuỗi.",
+        "batchFeeNotReported": "Lô đã hoàn tất, nhưng hiện chúng tôi chưa ghi nhận được phí. Bạn không cần làm gì thêm.",
+        "batchTestFailed": "Lệnh thu hồi thứ {n} không vượt qua bài thử, nên không có gì được gửi và không thu phí.",
+        "batchFailed": "Lô không hoàn tất, nên không có gì thay đổi và không thu phí. Bạn có thể thử lại hoặc thu hồi từng cái.",
+        "batchRejected": "Bạn đã từ chối yêu cầu trong ví. Không có gì được gửi, không thu phí và các phê duyệt không thay đổi."
       }
     },
     "activity": {
@@ -3556,7 +3586,7 @@
       "valid": "{count} hợp lệ",
       "duplicates": "Đã gộp trùng lặp: {count}",
       "problems": "Vấn đề: {count} · đầu tiên ở dòng {line}",
-      "overLimit": "{count} vượt giới hạn, không quét",
+      "overLimit": "{count} vượt giới hạn {max} của bạn, không được quét",
       "countLine": "{count} / {max} địa chỉ · nhãn sau dấu phẩy là tùy chọn",
       "notes": {
         "duplicate": "Trùng với dòng {line} · đã gộp",
@@ -3580,7 +3610,7 @@
       "alreadyAdded": "Token này đã có trong danh sách.",
       "lookupFailed": "Hiện không kiểm tra được hợp đồng này. Hãy thử lại sau ít phút.",
       "decimals": "{decimals} chữ số thập phân",
-      "ready": "Sẵn sàng: {addresses} địa chỉ × {chains} mạng × {assets} tài sản",
+      "ready": "Sẵn sàng — địa chỉ: {addresses} · chuỗi: {chains} · tài sản: {assets}",
       "readyNone": "Thêm ít nhất một địa chỉ hợp lệ và chọn một mạng.",
       "estimate": "Khoảng {requests} yêu cầu blockchain",
       "scan": "Quét số dư",
@@ -3709,7 +3739,8 @@
         "failed": "Không thể bắt đầu quét. Vui lòng thử lại.",
         "planLimit": "Danh sách này vượt {max} ví miễn phí mỗi lần quét của gói và bạn không đủ tín dụng cho phần còn lại. Hãy chia nhỏ danh sách, quét trong trình duyệt, hoặc mua tín dụng hay CRYPY Pro.",
         "dailyScans": "Bạn đã dùng hết {limit} lượt quét miễn phí hôm nay trên máy chủ của CRYPY và không đủ tín dụng cho lần quét này. Lượt quét miễn phí được làm mới lúc 00:00 UTC; bạn vẫn có thể quét trong trình duyệt.",
-        "seePro": "Xem CRYPY Pro"
+        "seePro": "Xem CRYPY Pro",
+        "tooLarge": "Danh sách này lớn hơn mức máy chủ CRYPY nhận trong một lần quét. Hãy chia thành các danh sách nhỏ hơn rồi thử lại."
       },
       "crossChecked": "Đã đối chiếu {compared} ví với nút thứ hai: tất cả khớp",
       "crossCorrected": "Đã đối chiếu {compared} ví với nút thứ hai: {corrected} ví được sửa sau lần đọc thứ ba",
@@ -3725,7 +3756,7 @@
         "serverNote": "Riêng tư: danh sách và địa chỉ IP của bạn không bao giờ đến dịch vụ nút mạng nào. Vẫn tiếp tục nếu bạn tải lại hoặc đóng tab.",
         "browser": "Trong trình duyệt của tôi",
         "browserBadge": "Luôn miễn phí",
-        "browserNote": "Danh sách lớn hơn, tối đa {max} ví. Trình duyệt của bạn đọc trực tiếp từ các nút blockchain công khai.",
+        "browserNote": "Tối đa {max} ví mỗi lần quét. Trình duyệt của bạn đọc trực tiếp từ các nút blockchain công khai.",
         "browserKeepOpen": "Hãy để tab này mở cho đến khi xong.",
         "warningTitle": "Địa chỉ IP và danh sách ví của bạn được gửi đến các nút công khai",
         "warning": "Các dịch vụ nút công khai (như PublicNode, dRPC và nút riêng của từng chuỗi) sẽ thấy địa chỉ IP của bạn và các ví bạn quét. CRYPY không thấy chúng. Nếu các nút đó không đọc được một số ví, bạn có thể hoàn tất chúng trên máy chủ CRYPY chỉ với một lần nhấp.",
@@ -5454,7 +5485,7 @@
     "seoTitle": "CRYPY Pro: quét lớn hơn, thanh toán bằng crypto | CRYPY",
     "seoDescription": "Mọi kiểm tra an toàn vẫn miễn phí. Pro thêm quét 10.000 ví, danh mục 50 ví, 50 cảnh báo và xuất Excel. Thanh toán bằng USDT, USDC hoặc coin gốc.",
     "title": "CRYPY Pro",
-    "intro": "Dành cho người quét, theo dõi và giám sát nhiều ví: giới hạn cao hơn và nhiều định dạng xuất hơn, thanh toán bằng crypto từ ví của chính bạn.",
+    "intro": "Dành cho người quét, theo dõi, giám sát và dọn dẹp nhiều ví: giới hạn cao hơn, xuất dữ liệu phong phú hơn và thu hồi hàng loạt không phí, thanh toán bằng crypto từ chính ví của bạn.",
     "freeName": "Miễn phí",
     "freeText": "Mọi kiểm tra an toàn, cùng giới hạn cao hơn khi bạn đăng nhập bằng ví.",
     "proName": "Pro",
@@ -5602,7 +5633,6 @@
         "a": "Không. Mỗi tín dụng bù cho một ví vượt giới hạn gói của bạn trong một lần quét trên máy chủ."
       }
     ],
-    "soon": "Sắp ra mắt",
     "heroTitle": "Quét lớn hơn, nhiều ví hơn. An toàn vẫn miễn phí.",
     "heroCta": "Nâng cấp Pro",
     "compareCta": "So sánh các gói",
@@ -5638,7 +5668,6 @@
       "Xuất Excel và JSON",
       "Toàn bộ lịch sử hoạt động"
     ],
-    "proSoonFeature": "Thu hồi hàng loạt không mất phí",
     "proCta": "Nâng cấp Pro",
     "creditsCta": "Mua tín dụng quét",
     "alwaysFreeTitle": "Luôn miễn phí cho mọi người",
@@ -5664,7 +5693,8 @@
     },
     "finalTitle": "Sẵn sàng quét lớn hơn?",
     "finalText": "Chọn một gói, thanh toán từ ví của bạn, và giới hạn tăng ngay khi khoản thanh toán được xác nhận.",
-    "finalCta": "Nâng cấp Pro"
+    "finalCta": "Nâng cấp Pro",
+    "proBatchFeature": "Thu hồi hàng loạt không phí"
   },
   "account": {
     "title": "Gói và mức dùng",
@@ -5715,7 +5745,8 @@
         "cost": "Đã dùng"
       },
       "kinds": {
-        "server-scan": "Quét hàng loạt trên máy chủ của CRYPY"
+        "server-scan": "Quét hàng loạt trên máy chủ của CRYPY",
+        "batch-revoke": "Thu hồi hàng loạt"
       },
       "size": "{wallets} ví × {chains} mạng",
       "freeScan": "1 lượt quét miễn phí",
@@ -5732,7 +5763,8 @@
       "productNames": {
         "pro-month": "Pro, 1 tháng",
         "pro-year": "Pro, 1 năm",
-        "scan-credits": "Tín dụng quét"
+        "scan-credits": "Tín dụng quét",
+        "batch-revoke": "Phí thu hồi hàng loạt"
       },
       "statuses": {
         "submitted": "Đang kiểm tra",
@@ -5757,7 +5789,10 @@
         "creditedCredits": "{credits} tín dụng quét",
         "footer": "Đã thanh toán bằng crypto trên blockchain từ ví ở trên. CRYPY không bao giờ giữ tiền của khách hàng. Biên nhận này để bạn lưu giữ."
       },
-      "loadFailed": "Hiện chưa tải được lịch sử của bạn. Vui lòng tải lại trang."
+      "loadFailed": "Hiện chưa tải được lịch sử của bạn. Vui lòng tải lại trang.",
+      "sizeRevokes": "{count} phê duyệt",
+      "revokeIncluded": "Đã gồm trong Pro",
+      "revokeFee": "Phí 1 $"
     }
   },
   "proBanner": {

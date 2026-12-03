@@ -113,38 +113,42 @@ export async function runRevoke(
     receipt.gasUsed !== undefined && receipt.effectiveGasPrice !== undefined
       ? formatEther(receipt.gasUsed * receipt.effectiveGasPrice)
       : null;
-  let cleared = false;
+  const cleared = await allowanceCleared(config, r, receipt.blockNumber);
+  return { status: "revoked", hash, block: receipt.blockNumber.toString(), feePaid, cleared };
+}
+
+/** Reads the permission again at `blockNumber`: true only when the chain says it is zero (shared with batch revoke). */
+export async function allowanceCleared(config: Config, r: RevokeRequest, blockNumber: bigint): Promise<boolean> {
+  const account = getAddress(r.owner);
+  const at = { chainId: r.chainId as ChainId, blockNumber } as const;
   try {
-    const at = { chainId, blockNumber: receipt.blockNumber } as const;
     if (r.kind === "token")
-      cleared =
+      return (
         (await readContract(config, {
           ...at,
           address: getAddress(r.token),
           abi: readAbi,
           functionName: "allowance",
           args: [account, getAddress(r.spender)],
-        })) === 0n;
-    else if (r.kind === "nft-all")
-      cleared = !(await readContract(config, {
+        })) === 0n
+      );
+    if (r.kind === "nft-all")
+      return !(await readContract(config, {
         ...at,
         address: getAddress(r.token),
         abi: readAbi,
         functionName: "isApprovedForAll",
         args: [account, getAddress(r.spender)],
       }));
-    else {
-      const [amount] = await readContract(config, {
-        ...at,
-        address: getAddress(r.permit2!),
-        abi: readAbi,
-        functionName: "allowance",
-        args: [account, getAddress(r.token), getAddress(r.spender)],
-      });
-      cleared = amount === 0n;
-    }
+    const [amount] = await readContract(config, {
+      ...at,
+      address: getAddress(r.permit2!),
+      abi: readAbi,
+      functionName: "allowance",
+      args: [account, getAddress(r.token), getAddress(r.spender)],
+    });
+    return amount === 0n;
   } catch {
-    cleared = false;
+    return false;
   }
-  return { status: "revoked", hash, block: receipt.blockNumber.toString(), feePaid, cleared };
 }

@@ -51,6 +51,10 @@ export interface PlanUsageStrings {
   historyTitle: string;
   historyEmpty: string;
   historyHead: Record<"when" | "what" | "size" | "cost", string>;
+  /** Batch revoke rows (X-27). */
+  sizeRevokes: string;
+  revokeIncluded: string;
+  revokeFee: string;
   kinds: Record<string, string>;
   /** {wallets}, {chains} */
   size: string;
@@ -410,14 +414,20 @@ export function PlanUsage({ s, locale, options }: { s: PlanUsageStrings; locale:
                     <td className="px-4 py-2.5 whitespace-nowrap">{dateTime.format(new Date(e.at))}</td>
                     <td className="px-4 py-2.5">{s.kinds[e.kind] ?? e.kind}</td>
                     <td className="px-4 py-2.5">
-                      {fill(s.size, { wallets: number.format(e.wallets), chains: number.format(e.chains) })}
+                      {e.kind === "batch-revoke"
+                        ? fill(s.sizeRevokes, { count: number.format(e.wallets) })
+                        : fill(s.size, { wallets: number.format(e.wallets), chains: number.format(e.chains) })}
                     </td>
                     <td className="px-4 py-2.5">
-                      {e.credits === 0
-                        ? s.freeScan
-                        : e.freeUse
-                          ? fill(s.freeScanPlusCredits, { credits: number.format(e.credits) })
-                          : fill(s.creditsUsed, { credits: number.format(e.credits) })}
+                      {e.kind === "batch-revoke"
+                        ? e.freeUse
+                          ? s.revokeIncluded
+                          : s.revokeFee
+                        : e.credits === 0
+                          ? s.freeScan
+                          : e.freeUse
+                            ? fill(s.freeScanPlusCredits, { credits: number.format(e.credits) })
+                            : fill(s.creditsUsed, { credits: number.format(e.credits) })}
                     </td>
                   </tr>
                 ))}

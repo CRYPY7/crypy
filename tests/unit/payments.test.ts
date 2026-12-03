@@ -337,6 +337,73 @@ describe("payments", () => {
     const [kept] = await db.select().from(payments).where(eq(payments.id, row.id));
     expect(kept).toMatchObject({ id: row.id, userId: null });
   });
+  it("batch revoke fee: native only, no account needed, limited per paying wallet", async () => {
+    const db = await getDb();
+    const payer = "0x00000000000000000000000000000000000b0a7c";
+    const first = await svc.createBatchFeeQuote({ userId: null, payer, chain: "bsc" }, { db, now, priceOf: price });
+    expect(first.ok).toBe(true);
+    if (!first.ok) return;
+    expect(first.payment).toMatchObject({ product: "batch-revoke", coin: "native", token: null, cents: 100, payer });
+    expect(first.payment.to.toLowerCase()).toBe(TREASURY_ADDRESS.toLowerCase());
+    expect(BigInt(first.payment.amountRaw)).toBe(nativeAmount(100, 600, 18));
+    expect(await svc.createBatchFeeQuote({ userId: null, payer, chain: "nope" }, { db, now })).toEqual({
+      ok: false,
+      reason: "option",
+    });
+    expect(
+      await svc.createBatchFeeQuote({ userId: null, payer, chain: "bsc" }, { db, now, priceOf: async () => null }),
+    ).toEqual({ ok: false, reason: "price" });
+    for (let i = 0; i < 4; i++)
+      expect(
+        (await svc.createBatchFeeQuote({ userId: null, payer, chain: "bsc" }, { db, now, priceOf: price })).ok,
+      ).toBe(true);
+    expect(await svc.createBatchFeeQuote({ userId: null, payer, chain: "bsc" }, { db, now, priceOf: price })).toEqual({
+      ok: false,
+      reason: "too-many",
+    });
+    expect((await svc.batchFeeFor(first.payment.id, { db }))?.id).toBe(first.payment.id);
+  });
+
+  it("batch revoke fee inside a batch: read from the treasury's balance change in that block", async () => {
+    const db = await getDb();
+    const payer = "0x00000000000000000000000000000000000b0a7d";
+    const q = await svc.createBatchFeeQuote({ userId: null, payer, chain: "bsc" }, { db, now, priceOf: price });
+    if (!q.ok) throw new Error(q.reason);
+    const submitted = await report(db, q.payment.id, hash(9001));
+    const amount = BigInt(q.payment.amountRaw);
+    const client = (balances: [bigint, bigint] | null, txTo = payer, from = payer) =>
+      ({
+        getTransactionReceipt: async () => ({ status: "success", blockNumber: 100n, logs: [] }),
+        getBlockNumber: async () => 200n,
+        getTransaction: async () => ({ to: txTo, from, value: 0n }),
+        getBlock: async () => ({ timestamp: BigInt(Math.floor(now.getTime() / 1000)) }),
+        getBalance: async ({ blockNumber }: { blockNumber: bigint }) => {
+          if (!balances) throw new Error("missing trie node");
+          return blockNumber === 100n ? balances[0] : balances[1];
+        },
+      }) as never;
+    expect(await svc.readPayment(submitted, client([5n + amount, 5n]))).toMatchObject({
+      state: "mined",
+      received: amount,
+    });
+    // Another wallet's batch, or a balance that fell: nothing counted.
+    expect(await svc.readPayment(submitted, client([5n + amount, 5n], payer, PAYER))).toMatchObject({ received: 0n });
+    expect(await svc.readPayment(submitted, client([1n, 5n]))).toMatchObject({ received: 0n });
+    // Old state a free node no longer keeps: retried, then given up after hours (never credited unseen).
+    expect(await svc.readPayment(submitted, client(null))).toEqual({ state: "unreadable" });
+    expect((await svc.settlePayment(submitted, { state: "unreadable" }, { db, now })).status).toBe("submitted");
+    const later = new Date(now.getTime() + 7 * 3_600_000);
+    expect(await svc.settlePayment(submitted, { state: "unreadable" }, { db, now: later })).toMatchObject({
+      status: "failed",
+      note: "unreadable",
+    });
+    // The balance rule is for the batch fee only: a Pro payment not addressed to the treasury still counts nothing.
+    const pro = await quote("pro-month", "bsc", "native");
+    const proSubmitted = await report(pro.db, pro.row.id, hash(9002));
+    expect(await svc.readPayment(proSubmitted, client([5n + amount, 5n], PAYER, PAYER))).toMatchObject({
+      received: 0n,
+    });
+  });
 });
 
 describe("scan cost (shared by the page and the server)", () => {

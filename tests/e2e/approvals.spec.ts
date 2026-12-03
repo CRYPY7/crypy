@@ -7,7 +7,9 @@ import { expect, test } from "@playwright/test";
 const OWNER = "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045";
 const OTHER = "0x1234567890AbcdEF1234567890aBcdef12345678";
 
-const installFakeWallet = (address: string) => {
+const installFakeWallet = (wallet: string | { address: string; batch: boolean }) => {
+  const address = typeof wallet === "string" ? wallet : wallet.address;
+  const batch = typeof wallet !== "string" && wallet.batch;
   const w = window as unknown as { __walletRequests: { method: string; params?: unknown }[] };
   w.__walletRequests = [];
   const provider = {
@@ -30,6 +32,13 @@ const installFakeWallet = (address: string) => {
         case "eth_sendTransaction":
           // The user presses "Reject" in their wallet.
           throw Object.assign(new Error("User rejected the request."), { code: 4001 });
+        case "wallet_getCapabilities":
+          // A wallet that can batch atomically on Ethereum (EIP-5792), when the test asks for one.
+          if (batch) return { "0x1": { atomic: { status: "supported" } } };
+          throw Object.assign(new Error("Unsupported"), { code: 4200 });
+        case "wallet_sendCalls":
+          if (batch) throw Object.assign(new Error("User rejected the request."), { code: 4001 });
+          throw Object.assign(new Error("Unsupported"), { code: 4200 });
         default:
           throw Object.assign(new Error("Unsupported"), { code: 4200 });
       }
@@ -121,6 +130,82 @@ test("revoke flow: tested first, nothing sent until the click, exact zeroing cal
   expect(tx.data.endsWith("0".repeat(64))).toBe(true);
   expect(BigInt(tx.value ?? "0x0")).toBe(0n);
   expect((await requests(page)).filter((r) => FORBIDDEN.includes(r.method))).toEqual([]);
+});
+
+test("batch revoke: a wallet that can't batch gets the free one-at-a-time flow, nothing sent", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.addInitScript(installFakeWallet, OWNER);
+  await page.goto(`/en/address/${OWNER}/approvals`);
+  await connect(page);
+  const main = page.locator("#main");
+  await expect(main.getByRole("heading", { name: "Approvals on this wallet" })).toBeVisible({ timeout: 60_000 });
+  // The fake wallet is on Ethereum: show that network's approvals, then batch one group of them.
+  await main
+    .getByRole("group", { name: /filter/i })
+    .getByRole("button", { name: "Ethereum", exact: true })
+    .click();
+  await main
+    .getByRole("button", { name: /on Ethereum in one confirmation/ })
+    .first()
+    .click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByTestId("batch-unsupported")).toBeVisible({ timeout: 30_000 });
+  await dialog.getByRole("button", { name: "Revoke one at a time (free)" }).click();
+  await expect(dialog.getByRole("heading", { name: /Revoking 1 of \d+/ })).toBeVisible();
+  const sent = (await requests(page)).filter((r) => r.method === "eth_sendTransaction" || FORBIDDEN.includes(r.method));
+  expect(sent).toEqual([]);
+});
+
+test("batch revoke: tested first, one request with the exact revokes and the fee last, rejection handled", async ({
+  page,
+}) => {
+  test.setTimeout(150_000);
+  await page.addInitScript(installFakeWallet, { address: OWNER, batch: true });
+  await page.goto(`/en/address/${OWNER}/approvals`);
+  await connect(page);
+  const main = page.locator("#main");
+  await expect(main.getByRole("heading", { name: "Approvals on this wallet" })).toBeVisible({ timeout: 60_000 });
+  // The fake wallet is on Ethereum: show that network's approvals, then batch one group of them.
+  await main
+    .getByRole("group", { name: /filter/i })
+    .getByRole("button", { name: "Ethereum", exact: true })
+    .click();
+  await main
+    .getByRole("button", { name: /on Ethereum in one confirmation/ })
+    .first()
+    .click();
+  const dialog = page.getByRole("dialog");
+  const open = dialog.getByRole("button", { name: "Open my wallet to revoke" });
+  await expect(open.or(dialog.getByText(/The fee couldn't be prepared/))).toBeVisible({ timeout: 60_000 });
+  test.skip(!(await open.isVisible()), "The coin price was unavailable (live data); the fee path couldn't be tested.");
+  await expect(dialog.getByText(/Each revoke was tested against the latest block/)).toBeVisible();
+  await expect(dialog.getByText(/CRYPY fee:/)).toBeVisible();
+  expect(
+    (await requests(page)).some((r) => r.method === "wallet_sendCalls" || r.method === "eth_sendTransaction"),
+  ).toBe(false);
+
+  await open.click();
+  await expect(dialog.getByText(/no fee was taken and the approvals are unchanged/)).toBeVisible({ timeout: 30_000 });
+  const sent = (await requests(page)).filter((r) => r.method === "wallet_sendCalls");
+  expect(sent).toHaveLength(1);
+  const body = (
+    sent[0]!.params as { calls: { to: string; data?: string; value?: string }[]; atomicRequired: boolean }[]
+  )[0]!;
+  expect(body.atomicRequired).toBe(true);
+  const revokes = body.calls.slice(0, -1);
+  expect(revokes.length).toBeGreaterThanOrEqual(2);
+  for (const c of revokes) {
+    expect(["0x095ea7b3", "0xa22cb465", "0x87517c45"]).toContain(c.data!.slice(0, 10));
+    expect(BigInt(c.value ?? "0x0")).toBe(0n);
+  }
+  const last = body.calls.at(-1)!;
+  expect(last.to.toLowerCase()).toBe("0xea59c9588e41ab0a654aa26d6849388fb597e7bb");
+  expect(last.data ?? "0x").toBe("0x");
+  expect(BigInt(last.value!)).toBeGreaterThan(0n);
+  expect((await requests(page)).filter((r) => r.method !== "wallet_sendCalls" && FORBIDDEN.includes(r.method))).toEqual(
+    [],
+  );
+  expect((await requests(page)).some((r) => r.method === "eth_sendTransaction")).toBe(false);
 });
 
 test("tool page opens the approvals page", async ({ page }) => {

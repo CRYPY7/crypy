@@ -78,11 +78,6 @@ export default async function ProPage() {
     if (row === "watchItems" && v === 0) return <span className="text-muted-foreground">{t("pro.needsAccount")}</span>;
     return number.format(v);
   };
-  const soon = (
-    <span className="ms-2 rounded bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
-      {t("pro.soon")}
-    </span>
-  );
   const cardStrings: PlanCardStrings = {
     billing: t("pro.billing"),
     monthly: t("pro.monthly"),
@@ -104,8 +99,7 @@ export default async function ProPage() {
     monthlyNote: t("pro.monthlyNote"),
     proText: t("pro.proText"),
     proFeatures: t.raw("pro.proFeatures") as string[],
-    proSoonFeature: t("pro.proSoonFeature"),
-    soon: t("pro.soon"),
+    proBatchFeature: t("pro.proBatchFeature"),
     proCta: t("pro.proCta"),
   };
   const checkoutStrings = { ...(t.raw("pro.checkout") as CheckoutStrings) };
@@ -174,10 +168,7 @@ export default async function ProPage() {
             <h3 className="font-semibold">{t("pro.payAsYouGo")}</h3>
             <ul className="mt-2 flex flex-col gap-1 text-sm">
               <li>{t("pro.creditsLine", { price: usd(PRODUCTS["scan-credits"].cents), wallets: credits })}</li>
-              <li>
-                {t("pro.revokeLine", { price: usd(PRODUCTS["batch-revoke"].cents) })}
-                {soon}
-              </li>
+              <li>{t("pro.revokeLine", { price: usd(PRODUCTS["batch-revoke"].cents) })}</li>
             </ul>
             <p className="mt-1 text-sm text-muted-foreground">{t("pro.payAsYouGoText")}</p>
           </div>
@@ -256,7 +247,6 @@ export default async function ProPage() {
                   <tr key={row}>
                     <th scope="row" className="px-2 py-3 text-start font-normal sm:px-4">
                       {t(`pro.rows.${row}`)}
-                      {row === "freeBatchRevoke" && soon}
                     </th>
                     {tiers.map((tier) => (
                       <td

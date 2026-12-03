@@ -50,7 +50,8 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
 
 10. **Payments base and CRYPY Pro** (X-26): ✅ built 2026-12-03 — limits per plan, credits and Pro, native coins and
     USDT/USDC on 5 networks to the owner's wallet (a Safe is advised), checked on-chain by the server.
-11. **Batch revoke** (X-27): many approvals in one signature (single revoke stays free).
+11. **Batch revoke** (X-27): ✅ built 2026-12-03 — up to 20 approvals on one network in one wallet confirmation
+    (EIP-5792, all or nothing), $1 per batch in the network's coin or free with Pro; single revokes stay free.
 12. **Bulk scan Pro** (X-28): large and saved lists, scheduled re-scans with alerts.
 13. **Hardware-wallet affiliate links** (X-30).
 

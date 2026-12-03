@@ -402,6 +402,14 @@ USDT/USDC. Nothing is sent without the click on "Pay from my wallet", and the wa
 The server credits only what the chain shows: a successful transaction from the signed-in wallet to the treasury, each
 hash once.
 
+Batch revoke (X-27, 2026-12-03): `batch-revoke-runner.ts` is the fourth module allowed a wallet action, and ESLint
+allows it only `sendCalls` (EIP-5792 `wallet_sendCalls`, `forceAtomic: true`: all calls or none). The unit scan checks
+exactly one `sendCalls(` call, built only with `buildBatchRevoke`. `batch-revoke.ts` allows only two kinds of call: the
+zeroing revokes of `revoke.ts` (each re-checked with `assertRevoke`) and at most one fee call, the network's own coin to
+the `TREASURY_ADDRESS` constant for the quoted amount with no call data, paid by the revoking wallet; `assertBatch`
+re-checks the final list (count, order, receiver, amount). Each revoke is tested with `eth_call` before the wallet
+opens; wallets without atomic batching are never asked and get the one-at-a-time flow, which stays free.
+
 ### 10d. Security review before launch (M9, 2026-11-22)
 
 Reviewed: every API route (24), sign-in and sessions, revoke (§10b), alerts and the Telegram bot, outbound requests,
@@ -447,7 +455,7 @@ disk with year-long immutable caching, upstream keep-alive, https and apex redir
 address comes from `CF-Connecting-IP` only for Cloudflare's ranges; certificates by webroot); `CRYPY_PREVIEW=1` adds `X-Robots-Tag: noindex, nofollow` and a
 disallow-all robots.txt until the official launch. Launch requirements for the VPS (nginx in front of `next start`): TLS; `proxy_set_header Host $host`,
 `X-Real-IP $remote_addr`, `X-Forwarded-For $proxy_add_x_forwarded_for`, `X-Forwarded-Proto $scheme`;
-`client_max_body_size 64k`; the app listening on 127.0.0.1 only; `.env` readable by the app user only; PostgreSQL
+`client_max_body_size 64k` (1 MB on `/api/v1/batch-scans` only, for wallet lists up to 10,000); the app listening on 127.0.0.1 only; `.env` readable by the app user only; PostgreSQL
 not exposed to the internet.
 
 ---
@@ -1135,6 +1143,25 @@ DEX decoders, per chain family:                      (one per DEX design)
   `components/pro/checkout.tsx`; page `app/[locale]/pro`. Since the redesign (2026-12-03) the price cards
   (`components/pro/plan-cards.tsx`, Monthly / Yearly switch) pre-select a product in the checkout with the window event
   `crypy:pro-product`; coin logos in `public/coins/`.
+- **Batch revoke (X-27, paid features Part 2, 2026-12-03):** several approvals on one network revoked in one wallet
+  confirmation. Browser: `wallets/evm/batch-revoke.ts` (`buildBatchRevoke`, `assertBatch`, `MAX_BATCH_REVOKES` 20),
+  `wallets/evm/batch-revoke-runner.ts` (`batchSupport` via `getCapabilities` → `atomic` supported/ready;
+  `runBatchRevoke`: build, account, network, capability, `eth_call` test of each revoke, `sendCalls`,
+  `waitForCallsStatus`, then `allowanceCleared` for each, shared with `revoke-runner.ts`), wired as
+  `actions.batchSupport` / `actions.batchRevoke`; `components/entity/batch-revoke-dialog.tsx` (list, fee, tests, one
+  confirmation, result per approval; falls back to the one-at-a-time `RevokeDialog`). Buttons on the approvals page:
+  "Revoke N on <chain> in one confirmation" under the flagged summary and on each group (largest same-network set,
+  2–20; the chain filter picks another network). Fee: $1 in the network's coin, added as the last call of the same
+  batch; none when `LIMITS[tier].freeBatchRevoke` (Pro). Server: `createBatchFeeQuote` (no account needed, ≤ 5 open
+  per paying wallet), `batchFeeFor`; `POST /api/v1/batch-fee` `{chain, payer}`, `POST /api/v1/batch-fee/{id}`
+  `{txHash, revokes}` (records a `batch-revoke` usage line when the quote has an account), `GET /api/v1/batch-fee/{id}`;
+  `POST /api/v1/usage` `{kind: "batch-revoke", revokes}` records a Pro member's fee-free batch. `readPayment`: inside a
+  batch the coin moves in an internal call, so for `batch-revoke` fees only, when the sender is the payer and the
+  transaction isn't addressed to the treasury, the treasury's balance change across that block is what it received
+  (read soon after the report; free nodes keep recent state only, so an unreadable result is retried and given up
+  after 6 h with note `unreadable`, never credited unseen). The fee is not an entitlement: anyone can always revoke one
+  at a time for free, so skipping it for Pro in the browser is acceptable. Known limit: a wallet that bundles calls
+  through ERC-4337 sends from another address, so its fee shows as `wrong-sender` (revokes are unaffected).
 
 ## 13. Performance budget
 

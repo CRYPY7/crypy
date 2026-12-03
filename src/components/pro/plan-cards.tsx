@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Check, Clock } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { useState } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { cn } from "@/lib/utils";
@@ -35,8 +35,8 @@ export interface PlanCardStrings {
   monthlyNote: string;
   proText: string;
   proFeatures: string[];
-  proSoonFeature: string;
-  soon: string;
+  /** Batch revokes at no fee (X-27). */
+  proBatchFeature: string;
   proCta: string;
 }
 
@@ -115,13 +115,7 @@ export function PlanCards({ s, freeHref }: { s: PlanCardStrings; freeHref: strin
           <p className="mt-2 text-sm text-muted-foreground">{s.proText}</p>
           <ul className="mt-5 flex flex-1 flex-col gap-2.5 text-sm">
             {s.proFeatures.map(feature)}
-            <li className="flex items-start gap-2 text-muted-foreground">
-              <Clock className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-              <span>
-                {s.proSoonFeature}{" "}
-                <span className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-semibold">{s.soon}</span>
-              </span>
-            </li>
+            {feature(s.proBatchFeature)}
           </ul>
           <button
             type="button"

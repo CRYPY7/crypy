@@ -3015,7 +3015,7 @@
         "howSafety": "İptal etmek küçük bir ağ ücreti tutar ve kendi cüzdanınızda imzalanır. CRYPY asla kurtarma ifadenizi veya özel anahtarınızı istemez ve tıklamanız olmadan hiçbir şey göndermez.",
         "goplusDown": "GoPlus {chains} üzerinde yanıt vermedi. Orada yalnızca CRYPY'nin kendi kontrolleri çalıştı (tuttuğunuz tokenlar için popüler uygulamalar ve Permit2), bu yüzden diğer harcayıcılara verilen onaylar eksik olabilir. Bir dakika sonra tekrar kontrol edin.",
         "chainDown": "{chain} şu anda okunamadı. Bir dakika sonra tekrar kontrol edin.",
-        "batchNote": "Tek işlemde birkaç onayı iptal etmek (toplu iptal) daha sonra ücretli bir araç olarak planlanıyor. Tekli iptaller ve temel kontroller her zaman ücretsiz kalır.",
+        "batchNote": "Aynı ağdaki birden fazla onay tek bir cüzdan onayıyla kaldırılabilir (toplu iptal): o ağın coin'iyle parti başına 1 $, Pro ile ücretsiz. Tek tek iptal etmek ve tüm kontroller her zaman ücretsizdir.",
         "dialogTitle": "Bu onayı iptal et",
         "dialogToken": "Token",
         "dialogCollection": "Koleksiyon",
@@ -3079,7 +3079,37 @@
         "recentSkipped": "Son birkaç saatteki onaylarınız şu anda {chains} üzerinde aranamadı (düğüm yavaştı). Diğer kontrollerle bulunan onaylar gösteriliyor; bir dakika sonra tekrar kontrol edin.",
         "reasonDrainerList": "Herkese açık bir drainer ve dolandırıcılık adresi listesi ({lists}) bu harcayıcıyı içeriyor. {symbol} varlıklarınızı şimdi ve daha sonra alabilir: iptal edin.",
         "badgeDrainerList": "Bir drainer listesinde",
-        "badgeMaliciousList": "Kötü amaçlı (drainer listesi)"
+        "badgeMaliciousList": "Kötü amaçlı (drainer listesi)",
+        "batchButton": "{chain} üzerinde {count} onayı tek onayla iptal et",
+        "batchButtonNote": "Parti başına 1 $ · Pro ile ücretsiz · tek tek iptal ücretsiz kalır",
+        "batchGroupButton": "{chain} üzerindeki bu {count} onayı tek onayla iptal et",
+        "batchTitle": "{count} onayı tek onayla iptal et",
+        "batchOn": "Hepsi {chain} üzerinde, bağlı cüzdanınızdan.",
+        "batchPreparing": "Cüzdanınız kontrol ediliyor ve her iptal test ediliyor…",
+        "batchUnsupported": "Cüzdanınız {chain} üzerinde birden fazla işlemi tek onayla gönderemiyor. Yine de bunları tek tek, ağ ücretleri dışında ücretsiz olarak iptal edebilirsiniz.",
+        "batchOneByOne": "Tek tek iptal et (ücretsiz)",
+        "batchFeeFailed": "Ücret şu anda hazırlanamadı (coin fiyatı alınamıyor olabilir). Tekrar deneyin veya ücretsiz olarak tek tek iptal edin.",
+        "batchActionRevoke": "{token} → {spender} iptal et",
+        "batchActionFee": "CRYPY ücreti: {amount}, {treasury} adresine",
+        "batchFee": "CRYPY ücreti",
+        "batchFeeValue": "{amount} (yaklaşık 1 $), son işlem olarak eklenir",
+        "batchFeePro": "Ücret yok — Pro planınıza dahil",
+        "batchWalletShows": "Cüzdanınız, tam olarak yukarıda listelendiği gibi {count} işlem içeren tek bir istek gösterecek. Onaylamadan önce eşleştiklerini kontrol edin.",
+        "batchTesting": "Her iptal test ediliyor…",
+        "batchTested": "Her iptal en son bloğa karşı test edildi ve çalışıyor.",
+        "batchNotTested": "En az bir iptal test edilemedi, bu yüzden bu parti gönderilemez. Bunun yerine tek tek iptal edin.",
+        "batchRowNotTested": "Test edilmedi",
+        "batchRowCleared": "Kaldırıldı",
+        "batchRowNotCleared": "Hâlâ izin görünüyor",
+        "batchAllOrNothing": "Bunların hepsi birlikte gerçekleşir ya da hiçbiri: biri başarısız olursa hiçbir şey değişmez ve ücret alınmaz.",
+        "batchSeePro": "Toplu iptaller Pro ile ücretsiz",
+        "batchDoneAll": "{total} onayın tamamı iptal edildi",
+        "batchDoneSome": "{total} onaydan {cleared} tanesi iptal edildi",
+        "batchFeeReported": "Ücret partiyle birlikte gönderildi; kısa süre içinde zincirde onaylanır.",
+        "batchFeeNotReported": "Parti gerçekleşti ancak ücreti şu anda kaydedemedik. Sizin başka bir şey yapmanız gerekmiyor.",
+        "batchTestFailed": "{n}. iptal testi geçemedi, bu yüzden hiçbir şey gönderilmedi ve ücret alınmadı.",
+        "batchFailed": "Parti gerçekleşmedi, bu yüzden hiçbir şey değişmedi ve ücret alınmadı. Tekrar deneyebilir veya tek tek iptal edebilirsiniz.",
+        "batchRejected": "İsteği cüzdanınızda reddettiniz. Hiçbir şey gönderilmedi, ücret alınmadı ve onaylar değişmedi."
       }
     },
     "activity": {
@@ -3556,7 +3586,7 @@
       "valid": "{count} geçerli",
       "duplicates": "Birleştirilen kopyalar: {count}",
       "problems": "Sorunlar: {count} · ilki {line}. satırda",
-      "overLimit": "{count} tanesi sınırın üzerinde, taranmadı",
+      "overLimit": "{max} sınırınızın üzerinde {count} adres, taranmadı",
       "countLine": "{count} / {max} adres · virgülden sonraki etiketler isteğe bağlıdır",
       "notes": {
         "duplicate": "{line}. satırın kopyası · birleştirildi",
@@ -3580,7 +3610,7 @@
       "alreadyAdded": "Bu token zaten listede.",
       "lookupFailed": "Bu kontrat şu anda kontrol edilemedi. Biraz sonra tekrar deneyin.",
       "decimals": "{decimals} ondalık",
-      "ready": "Hazır: {addresses} adres × {chains} ağ × {assets} varlık",
+      "ready": "Hazır — adres: {addresses} · zincir: {chains} · varlık: {assets}",
       "readyNone": "En az bir geçerli adres ekleyin ve bir ağ seçin.",
       "estimate": "Yaklaşık {requests} blokzincir isteği",
       "scan": "Bakiyeleri tara",
@@ -3709,7 +3739,8 @@
         "failed": "Tarama başlatılamadı. Lütfen tekrar deneyin.",
         "planLimit": "Bu liste planınızın tarama başına {max} ücretsiz cüzdanını aşıyor ve geri kalanı için yeterli krediniz yok. Listeyi bölün, tarayıcınızda tarayın ya da kredi veya CRYPY Pro alın.",
         "dailyScans": "CRYPY sunucularındaki bugünkü {limit} ücretsiz taramanızı kullandınız ve bu tarama için yeterli krediniz yok. Ücretsiz taramalar 00:00 UTC'de yenilenir; tarayıcınızda tarama yapmaya devam edebilirsiniz.",
-        "seePro": "CRYPY Pro'yu görün"
+        "seePro": "CRYPY Pro'yu görün",
+        "tooLarge": "Bu liste, CRYPY sunucularının tek bir taramada kabul ettiğinden büyük. Daha küçük listelere bölüp tekrar deneyin."
       },
       "crossChecked": "{compared} cüzdan ikinci bir düğümle çapraz kontrol edildi: hepsi eşleşti",
       "crossCorrected": "{compared} cüzdan ikinci bir düğümle çapraz kontrol edildi: üçüncü bir okumayla {corrected} tanesi düzeltildi",
@@ -3725,7 +3756,7 @@
         "serverNote": "Gizli: listeniz ve IP adresiniz hiçbir düğüm hizmetine ulaşmaz. Sayfayı yenileseniz veya kapatsanız da devam eder.",
         "browser": "Tarayıcımda",
         "browserBadge": "Her zaman ücretsiz",
-        "browserNote": "Daha büyük listeler, en fazla {max} cüzdan. Tarayıcınız doğrudan herkese açık blokzincir düğümlerinden okur.",
+        "browserNote": "Tarama başına en fazla {max} cüzdan. Tarayıcınız doğrudan herkese açık blokzincir düğümlerinden okur.",
         "browserKeepOpen": "Bitene kadar bu sekmeyi açık tutun.",
         "warningTitle": "IP adresiniz ve cüzdan listeniz herkese açık düğümlere gider",
         "warning": "Herkese açık düğüm hizmetleri (PublicNode, dRPC ve her ağın kendi düğümü gibi) IP adresinizi ve taradığınız cüzdanları görür. CRYPY bunları görmez. Bu düğümler bazı cüzdanları okuyamazsa, tek tıkla CRYPY sunucularında tamamlayabilirsiniz.",
@@ -5454,7 +5485,7 @@
     "seoTitle": "CRYPY Pro: Büyük Taramalar, Kriptoyla Ödeme | CRYPY",
     "seoDescription": "Tüm güvenlik kontrolleri ücretsiz kalır. Pro 10.000 cüzdanlık taramalar, 50 uyarı ve Excel dışa aktarımı ekler. USDT, USDC veya yerel coinlerle ödeyin.",
     "title": "CRYPY Pro",
-    "intro": "Çok sayıda cüzdanı tarayan, takip eden ve izleyenler için: daha yüksek limitler ve daha fazla dışa aktarma biçimi, kendi cüzdanınızdan kriptoyla ödenir.",
+    "intro": "Çok sayıda cüzdanı tarayan, takip eden, izleyen ve temizleyenler için: daha yüksek limitler, daha zengin dışa aktarımlar ve ücretsiz toplu iptaller, kendi cüzdanınızdan kriptoyla ödenir.",
     "freeName": "Ücretsiz",
     "freeText": "Tüm güvenlik kontrolleri; cüzdanınızla giriş yapınca daha yüksek limitler.",
     "proName": "Pro",
@@ -5602,7 +5633,6 @@
         "a": "Hayır. Her kredi, sunucu taramasında planınızın limitinin üzerindeki bir cüzdanı karşılar."
       }
     ],
-    "soon": "Yakında",
     "heroTitle": "Daha büyük taramalar, daha çok cüzdan. Güvenlik ücretsiz kalır.",
     "heroCta": "Pro'ya geç",
     "compareCta": "Planları karşılaştır",
@@ -5638,7 +5668,6 @@
       "Excel ve JSON dışa aktarımı",
       "Tam etkinlik geçmişi"
     ],
-    "proSoonFeature": "Ücretsiz toplu iptal",
     "proCta": "Pro'ya geç",
     "creditsCta": "Tarama kredisi satın al",
     "alwaysFreeTitle": "Herkes için her zaman ücretsiz",
@@ -5664,7 +5693,8 @@
     },
     "finalTitle": "Daha büyük taramalara hazır mısınız?",
     "finalText": "Bir plan seçin, cüzdanınızdan ödeyin; ödeme onaylanır onaylanmaz limitleriniz artar.",
-    "finalCta": "Pro'ya geç"
+    "finalCta": "Pro'ya geç",
+    "proBatchFeature": "Ücretsiz toplu iptaller"
   },
   "account": {
     "title": "Plan ve kullanım",
@@ -5715,7 +5745,8 @@
         "cost": "Kullanılan"
       },
       "kinds": {
-        "server-scan": "CRYPY sunucularında toplu tarama"
+        "server-scan": "CRYPY sunucularında toplu tarama",
+        "batch-revoke": "Toplu iptal"
       },
       "size": "{wallets} cüzdan × {chains} ağ",
       "freeScan": "1 ücretsiz tarama",
@@ -5732,7 +5763,8 @@
       "productNames": {
         "pro-month": "Pro, 1 ay",
         "pro-year": "Pro, 1 yıl",
-        "scan-credits": "Tarama kredisi"
+        "scan-credits": "Tarama kredisi",
+        "batch-revoke": "Toplu iptal ücreti"
       },
       "statuses": {
         "submitted": "Kontrol ediliyor",
@@ -5757,7 +5789,10 @@
         "creditedCredits": "{credits} tarama kredisi",
         "footer": "Yukarıdaki cüzdandan blokzincirde kriptoyla ödendi. CRYPY müşteri fonlarını asla tutmaz. Bu makbuz kayıtlarınız içindir."
       },
-      "loadFailed": "Geçmişiniz şu anda yüklenemedi. Lütfen sayfayı yenileyin."
+      "loadFailed": "Geçmişiniz şu anda yüklenemedi. Lütfen sayfayı yenileyin.",
+      "sizeRevokes": "{count} onay",
+      "revokeIncluded": "Pro'ya dahil",
+      "revokeFee": "1 $ ücret"
     }
   },
   "proBanner": {

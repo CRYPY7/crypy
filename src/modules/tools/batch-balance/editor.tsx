@@ -215,7 +215,7 @@ export function AddressEditor({
         )}
         {parsed.overLimit > 0 && (
           <span className="rounded-full bg-critical/14 px-2.5 py-1 text-critical">
-            {fill(s.overLimit, { count: parsed.overLimit })}
+            {fill(s.overLimit, { count: parsed.overLimit, max: maxText })}
           </span>
         )}
         {parsed.overLimit > 0 && proHref && (

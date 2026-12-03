@@ -69,6 +69,12 @@ PROXY='
         # Pages stream their live data: pass it on as it arrives.
         proxy_buffering off;'
 
+# A server scan sends its whole wallet list (up to 10,000 addresses, about 450 KB); the app caps it at 600 KB.
+SCAN="
+    location = /api/v1/batch-scans {
+        client_max_body_size 1m;${PROXY}
+    }"
+
 STATIC="
     # Built files have content hashes in their names, so they never change: cache them for a year.
     location /_next/static/ {
@@ -127,6 +133,7 @@ server {
 ${COMMON}
     location /.well-known/acme-challenge/ { root /var/www/html; }
 ${STATIC}
+${SCAN}
 
     location / {${PROXY}
     }
@@ -142,6 +149,7 @@ server {
 ${COMMON}
     location /.well-known/acme-challenge/ { root /var/www/html; }
 ${STATIC}
+${SCAN}
 
     location / {${PROXY}
     }

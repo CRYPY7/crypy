@@ -178,14 +178,28 @@ test("a list above the visitor's server limit is refused with the way to more; t
   await page.getByRole("textbox", { name: /Address list/ }).fill(list);
   // On CRYPY's servers a visitor scans 50: the rest is marked, with the way to more.
   await expect(page.getByText("50 valid")).toBeVisible();
-  await expect(page.getByText("1 over the limit, not scanned")).toBeVisible();
+  await expect(page.getByText("1 over your limit of 50, not scanned")).toBeVisible();
   // Before scanning, the page says what the scan will use.
   await expect(page.getByTestId("scan-cost")).toHaveText("Uses 1 of today's free scans (2 left after this one).");
   await expect(page.getByRole("link", { name: "See CRYPY Pro" }).first()).toHaveAttribute("href", "/en/pro");
   // The browser mode takes up to 100.
   await page.getByRole("radio", { name: /In my browser/ }).check();
   await expect(page.getByText("51 valid")).toBeVisible();
-  await expect(page.getByText(/over the limit/)).toHaveCount(0);
+  await expect(page.getByText(/over your limit/)).toHaveCount(0);
+});
+
+test("a list the web server refuses as too large says so, instead of 'try again'", async ({ page }) => {
+  // nginx answers 413 with an HTML page when a request body is over its limit (scripts/server/nginx-site.sh).
+  await page.route("**/api/v1/batch-scans", (route) =>
+    route.request().method() === "POST"
+      ? route.fulfill({ status: 413, contentType: "text/html", body: "<html>413 Request Entity Too Large</html>" })
+      : route.continue(),
+  );
+  await page.goto("/en/tools/batch-balance");
+  await page.getByRole("textbox", { name: /Address list/ }).fill("0x0000000000000000000000000000000000000001");
+  await page.getByRole("button", { name: "Scan balances" }).click();
+  await expect(page.getByText(/larger than CRYPY's servers accept in one scan/)).toBeVisible();
+  await expect(page.getByText(/^Ready — addresses: 1 · chains: \d+ · assets: 1$/)).toBeVisible();
 });
 
 test("the API refuses a list above the visitor's limit", async ({ request, baseURL }, info) => {

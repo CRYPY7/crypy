@@ -344,6 +344,8 @@ export function BatchBalanceScanner({
         headers: { "content-type": "application/json" },
         body: JSON.stringify(body),
       });
+      // A list larger than the web server accepts gets a plain-text 413 page, not JSON.
+      if (response.status === 413) return setNotice({ text: s.refused.tooLarge });
       const json = (await response.json()) as { ok: boolean; data?: CreateResult; error?: { code: string } };
       if (json.ok && json.data) result = json.data;
       else if (json.error?.code === "RATE_LIMITED") return setNotice({ text: s.error.rateLimited });
@@ -781,7 +783,7 @@ export function BatchBalanceScanner({
             <>
               <p className="font-semibold">
                 {fill(s.ready, {
-                  addresses: parsed.entries.length,
+                  addresses: number.format(parsed.entries.length),
                   chains: activeChains.length,
                   assets: assets.length,
                 })}

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { NextRequest } from "next/server";
 import { afterAll, describe, expect, it } from "vitest";
 import { LIMITS } from "@/lib/plans/plans";
@@ -118,5 +119,19 @@ describe("server scans for signed-in people: free scans first, then credits", ()
     await stop(answer.data.jobId);
     const [after] = await db.select({ c: users.scanCredits }).from(users).where(eq(users.id, userId));
     expect(after!.c).toBe(993);
+  });
+
+  it("a large list on credits (the owner's 4,976 wallets) is accepted; its body fits the 1 MB the web server allows", async () => {
+    const { cookie } = await signedIn(5_000);
+    const list = wallets(4_976, 50_000);
+    const size = JSON.stringify({ chains: ["bsc"], addresses: list }).length;
+    // scripts/server/nginx-site.sh allows 1 MB on this route; the app's own cap is 600 KB.
+    expect(size).toBeLessThan(600_000);
+    const nginx = readFileSync("scripts/server/nginx-site.sh", "utf8");
+    expect(nginx).toMatch(/location = \/api\/v1\/batch-scans \{\s*client_max_body_size 1m;/);
+    const answer = await (await start(list, "10.0.1.3", cookie)).json();
+    expect(answer.ok).toBe(true);
+    expect(answer.data).toMatchObject({ freeUse: true, creditsUsed: 4_976 - LIMITS.free.serverScanWallets });
+    await stop(answer.data.jobId);
   });
 });

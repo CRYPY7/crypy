@@ -194,7 +194,7 @@ describe("revoke transactions (the only transactions CRYPY builds)", () => {
     expect(() => buildRevoke({ ...r, spender: "0x123" })).toThrow(/address/);
   });
 
-  it("only the reviewed revoke, sign-in and payment runners can ask a wallet to send or sign", () => {
+  it("only the reviewed revoke, batch revoke, sign-in and payment runners can ask a wallet to send or sign", () => {
     const files: string[] = [];
     const walk = (dir: string) => {
       for (const name of readdirSync(dir)) {
@@ -208,6 +208,7 @@ describe("revoke transactions (the only transactions CRYPY builds)", () => {
       /\b(sendTransaction|writeContract|signMessage|signTypedData|sendCalls|useSendTransaction|useWriteContract|useSignMessage|useSignTypedData|useSendCalls|eth_sendTransaction|eth_sign|personal_sign)\b/;
     const users = files.filter((f) => signing.test(readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "")));
     expect(users.map((f) => f.replaceAll("\\", "/")).sort()).toEqual([
+      "src/wallets/evm/batch-revoke-runner.ts",
       "src/wallets/evm/pay-runner.ts",
       "src/wallets/evm/revoke-runner.ts",
       "src/wallets/evm/sign-in-runner.ts",
@@ -223,6 +224,17 @@ describe("revoke transactions (the only transactions CRYPY builds)", () => {
     expect(pay).not.toMatch(/\b(writeContract|signMessage|signTypedData|sendCalls|eth_sign\b|personal_sign)/);
     expect(pay.match(/\bsendTransaction\(/g)).toHaveLength(1);
     expect(pay).toMatch(/tx = buildPayment\(quote\)/);
+    // The batch revoke runner sends one batch of calls, built and checked by batch-revoke.ts; nothing else.
+    const batch = readFileSync("src/wallets/evm/batch-revoke-runner.ts", "utf8").replace(
+      /\/\*[\s\S]*?\*\/|\/\/.*$/gm,
+      "",
+    );
+    expect(batch).not.toMatch(
+      /\b(sendTransaction|writeContract|signMessage|signTypedData|eth_sendTransaction|eth_sign\b|personal_sign)/,
+    );
+    expect(batch.match(/\bsendCalls\(/g)).toHaveLength(1);
+    expect(batch).toMatch(/buildBatchRevoke\(/);
+    expect(batch).toMatch(/forceAtomic: true/);
   });
 });
 

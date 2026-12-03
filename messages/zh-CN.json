@@ -3015,7 +3015,7 @@
         "howSafety": "撤销需要少量网络费，并在您自己的钱包中签名。CRYPY 从不索要您的助记词或私钥，未经您点击从不发送任何东西。",
         "goplusDown": "GoPlus 在 {chains} 上没有响应。那里只运行了 CRYPY 自己的检查（针对您持有的代币检查热门应用和 Permit2），因此对其他使用方的授权可能遗漏。请一分钟后重新检查。",
         "chainDown": "暂时无法读取 {chain}。请一分钟后重新检查。",
-        "batchNote": "在一笔交易中撤销多个授权（批量撤销）计划以后作为付费工具推出。单个撤销和基础检查始终免费。",
+        "batchNote": "同一网络上的多个授权可以在一次钱包确认中撤销（批量撤销）：每批 1 美元，以该网络的原生币支付，Pro 用户免费。逐个撤销和所有检查始终免费。",
         "dialogTitle": "撤销此授权",
         "dialogToken": "代币",
         "dialogCollection": "系列",
@@ -3079,7 +3079,37 @@
         "recentSkipped": "暂时无法在 {chains} 上搜索您最近几小时的授权（节点响应慢）。其他检查找到的授权已显示；请一分钟后重新检查。",
         "reasonDrainerList": "一份公开的盗币和诈骗地址列表（{lists}）收录了这个授权对象。它现在和以后都能拿走你的 {symbol}：请撤销。",
         "badgeDrainerList": "在盗币地址列表中",
-        "badgeMaliciousList": "恶意（盗币地址列表）"
+        "badgeMaliciousList": "恶意（盗币地址列表）",
+        "batchButton": "在 {chain} 上一次确认撤销 {count} 个",
+        "batchButtonNote": "每批 1 美元 · Pro 免费 · 逐个撤销仍然免费",
+        "batchGroupButton": "在 {chain} 上一次确认撤销这 {count} 个",
+        "batchTitle": "一次确认撤销 {count} 个授权",
+        "batchOn": "全部在 {chain} 上，来自你已连接的钱包。",
+        "batchPreparing": "正在检查你的钱包并测试每个撤销…",
+        "batchUnsupported": "你的钱包无法在 {chain} 上通过一次确认发送多个操作。你仍然可以逐个撤销，除网络费用外免费。",
+        "batchOneByOne": "逐个撤销（免费）",
+        "batchFeeFailed": "目前无法准备费用（该币的价格可能暂时不可用）。请重试，或免费逐个撤销。",
+        "batchActionRevoke": "撤销 {token} → {spender}",
+        "batchActionFee": "CRYPY 费用：{amount} 转至 {treasury}",
+        "batchFee": "CRYPY 费用",
+        "batchFeeValue": "{amount}（约 1 美元），作为最后一个操作加入",
+        "batchFeePro": "无费用——已包含在你的 Pro 计划中",
+        "batchWalletShows": "你的钱包将显示一个包含 {count} 个操作的请求，与上方列表完全一致。确认前请核对是否相符。",
+        "batchTesting": "正在测试每个撤销…",
+        "batchTested": "每个撤销都已在最新区块上测试通过。",
+        "batchNotTested": "至少有一个撤销无法测试，因此无法发送此批次。请改为逐个撤销。",
+        "batchRowNotTested": "未测试",
+        "batchRowCleared": "已清除",
+        "batchRowNotCleared": "仍显示有授权额度",
+        "batchAllOrNothing": "这些操作要么全部执行，要么全部不执行：若有一个失败，则不会有任何更改，也不会收取费用。",
+        "batchSeePro": "Pro 用户批量撤销免费",
+        "batchDoneAll": "全部 {total} 个授权已撤销",
+        "batchDoneSome": "已撤销 {total} 个授权中的 {cleared} 个",
+        "batchFeeReported": "费用已随批次发送，稍后将在链上确认。",
+        "batchFeeNotReported": "批次已完成，但我们暂时无法记录该费用。你无需再做任何操作。",
+        "batchTestFailed": "第 {n} 个撤销测试失败，因此没有发送任何内容，也没有收取费用。",
+        "batchFailed": "批次未完成，因此没有任何更改，也没有收取费用。你可以重试或逐个撤销。",
+        "batchRejected": "你在钱包中拒绝了该请求。没有发送任何内容，没有收取费用，授权保持不变。"
       }
     },
     "activity": {
@@ -3556,7 +3586,7 @@
       "valid": "{count} 个有效",
       "duplicates": "已合并重复项：{count}",
       "problems": "问题：{count} · 第一个在第 {line} 行",
-      "overLimit": "{count} 个超出上限，不予扫描",
+      "overLimit": "{count} 个超出你的 {max} 个上限，未扫描",
       "countLine": "{count} / {max} 个地址 · 逗号后的标签可选",
       "notes": {
         "duplicate": "与第 {line} 行重复 · 已合并",
@@ -3580,7 +3610,7 @@
       "alreadyAdded": "此代币已在列表中。",
       "lookupFailed": "暂时无法检查此合约。请稍后重试。",
       "decimals": "{decimals} 位小数",
-      "ready": "就绪：{addresses} 个地址 × {chains} 个网络 × {assets} 种资产",
+      "ready": "就绪 — 地址：{addresses} · 链：{chains} · 资产：{assets}",
       "readyNone": "请至少添加一个有效地址并选择一个网络。",
       "estimate": "约 {requests} 次区块链请求",
       "scan": "扫描余额",
@@ -3709,7 +3739,8 @@
         "failed": "无法开始扫描。请重试。",
         "planLimit": "此列表超过您套餐每次 {max} 个免费钱包，且剩余部分的额度不足。请拆分列表、在浏览器中扫描，或购买额度或 CRYPY Pro。",
         "dailyScans": "您今天在 CRYPY 服务器上的 {limit} 次免费扫描已用完，且额度不足以完成本次扫描。免费扫描将于 UTC 00:00 恢复；在浏览器中扫描仍然可用。",
-        "seePro": "查看 CRYPY Pro"
+        "seePro": "查看 CRYPY Pro",
+        "tooLarge": "此列表超出了 CRYPY 服务器单次扫描可接受的大小。请拆分为较小的列表后重试。"
       },
       "crossChecked": "已用第二个节点交叉核对 {compared} 个钱包：全部一致",
       "crossCorrected": "已用第二个节点交叉核对 {compared} 个钱包：经第三次读取更正了 {corrected} 个",
@@ -3725,7 +3756,7 @@
         "serverNote": "私密：你的列表和 IP 地址不会到达任何节点服务。刷新或关闭标签页后仍会继续。",
         "browser": "在我的浏览器中",
         "browserBadge": "永久免费",
-        "browserNote": "更大的列表，最多 {max} 个钱包。你的浏览器直接从公共区块链节点读取。",
+        "browserNote": "每次扫描最多 {max} 个钱包。你的浏览器直接从公共区块链节点读取数据。",
         "browserKeepOpen": "请保持此标签页打开直到完成。",
         "warningTitle": "你的 IP 地址和钱包列表会发送到公共节点",
         "warning": "公共节点服务（如 PublicNode、dRPC 以及各链自己的节点）会看到你的 IP 地址和你扫描的钱包。CRYPY 看不到这些。如果这些节点无法读取某些钱包，你可以一键在 CRYPY 服务器上完成它们。",
@@ -5454,7 +5485,7 @@
     "seoTitle": "CRYPY Pro：更大扫描量、更多钱包、用加密货币支付 | CRYPY",
     "seoDescription": "CRYPY 的所有安全检查都保持免费。CRYPY Pro 增加 10,000 个钱包的扫描、50 个钱包的资产组合、50 个提醒和 Excel 导出。可用 USDT、USDC 或原生币支付。",
     "title": "CRYPY Pro",
-    "intro": "适合需要扫描、跟踪和监控大量钱包的人：更高的上限和更多导出格式，用您自己的钱包以加密货币支付。",
+    "intro": "适合需要扫描、跟踪、监控和清理大量钱包的用户：更高的限额、更丰富的导出和免费批量撤销，直接从你自己的钱包用加密货币支付。",
     "freeName": "免费",
     "freeText": "所有安全检查，用钱包登录后还可获得更高的上限。",
     "proName": "Pro",
@@ -5602,7 +5633,6 @@
         "a": "不会。每个额度可在服务器扫描中覆盖一个超出套餐上限的钱包。"
       }
     ],
-    "soon": "即将推出",
     "heroTitle": "更大的扫描量，更多的钱包。安全检查始终免费。",
     "heroCta": "获取 Pro",
     "compareCta": "比较套餐",
@@ -5638,7 +5668,6 @@
       "Excel 和 JSON 导出",
       "完整的活动历史"
     ],
-    "proSoonFeature": "免手续费的批量撤销",
     "proCta": "获取 Pro",
     "creditsCta": "购买扫描额度",
     "alwaysFreeTitle": "对所有人始终免费",
@@ -5664,7 +5693,8 @@
     },
     "finalTitle": "准备好进行更大的扫描了吗？",
     "finalText": "选择套餐，从您的钱包付款，付款一经确认，上限立即提高。",
-    "finalCta": "获取 Pro"
+    "finalCta": "获取 Pro",
+    "proBatchFeature": "批量撤销免费"
   },
   "account": {
     "title": "套餐与用量",
@@ -5715,7 +5745,8 @@
         "cost": "用量"
       },
       "kinds": {
-        "server-scan": "在 CRYPY 服务器上的批量扫描"
+        "server-scan": "在 CRYPY 服务器上的批量扫描",
+        "batch-revoke": "批量撤销"
       },
       "size": "{wallets} 个钱包 × {chains} 个网络",
       "freeScan": "1 次免费扫描",
@@ -5732,7 +5763,8 @@
       "productNames": {
         "pro-month": "Pro，1 个月",
         "pro-year": "Pro，1 年",
-        "scan-credits": "扫描额度"
+        "scan-credits": "扫描额度",
+        "batch-revoke": "批量撤销费用"
       },
       "statuses": {
         "submitted": "核对中",
@@ -5757,7 +5789,10 @@
         "creditedCredits": "{credits} 个扫描额度",
         "footer": "已从上述钱包在区块链上以加密货币支付。CRYPY 从不托管客户资金。此收据供您留存。"
       },
-      "loadFailed": "目前无法加载您的记录，请刷新页面。"
+      "loadFailed": "目前无法加载您的记录，请刷新页面。",
+      "sizeRevokes": "{count} 个授权",
+      "revokeIncluded": "已包含在 Pro 中",
+      "revokeFee": "1 美元费用"
     }
   },
   "proBanner": {

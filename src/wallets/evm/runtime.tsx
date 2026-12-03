@@ -6,6 +6,7 @@ import { WagmiProvider, useConnection } from "wagmi";
 import { WALLET_FLAG_KEY, type WalletActions, type WalletState, type WalletStrings } from "../types";
 import { createWalletConfig } from "./config";
 import { previewRevoke, runRevoke } from "./revoke-runner";
+import { batchSupport, runBatchRevoke } from "./batch-revoke-runner";
 import { runSignIn } from "./sign-in-runner";
 import { runAddNetwork, runAddToken } from "./wallet-add-runner";
 import { runPayment } from "./pay-runner";
@@ -34,6 +35,8 @@ const actions: WalletActions = {
   addNetwork: (chainId) => runAddNetwork(config, chainId),
   addToken: (chainId, token) => runAddToken(config, chainId, token),
   pay: (quote) => runPayment(config, quote),
+  batchSupport: (chainId) => batchSupport(config, chainId),
+  batchRevoke: (requests, fee, onStep) => runBatchRevoke(config, requests, fee, onStep),
 };
 
 /**
