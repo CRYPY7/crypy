@@ -60,25 +60,27 @@
     "developer": "Geliştirici"
   },
   "search": {
-    "label": "Bir cüzdan adresi, token kontratı veya işlem hash'i arayın",
-    "placeholder": "0x… adres, token kontratı veya işlem hash'i",
-    "compactPlaceholder": "Adres, token veya işlem hash'i",
+    "label": "Cüzdan adresi, ENS adı, token sözleşmesi veya işlem hash'i arayın",
+    "placeholder": "0x… adres, isim.eth, token sözleşmesi veya işlem hash'i",
+    "compactPlaceholder": "Adres, isim.eth, token veya hash",
     "submit": "Tara",
     "detects": "Otomatik algılar:",
     "types": {
       "address": "Cüzdan adresi",
       "token": "Token kontratı",
-      "tx": "İşlem hash'i"
+      "tx": "İşlem hash'i",
+      "ens": "ENS adı"
     },
     "result": {
-      "invalid": "Bu bir adres veya işlem hash'i gibi görünmüyor. Adresler 0x ile başlar ve ardından 40 karakter gelir; işlem hash'lerinde 64 karakter vardır.",
-      "empty": "Önce bir adres veya işlem hash'i yapıştırın.",
+      "invalid": "Bu bir adrese, ENS adına veya işlem hash'ine benzemiyor. Adresler 0x ile başlar ve ardından 40 karakter gelir; işlem hash'lerinde 64 karakter vardır; ENS adları .eth ile biter.",
+      "empty": "Önce bir adres, ENS adı veya işlem hash'i yapıştırın.",
       "bad-checksum": "Bu adres sağlama toplamıyla eşleşmiyor, yani büyük ihtimalle bir karakter değiştirilmiş veya yanlış yazılmış. Adresi asıl kaynaktan yeniden kopyalayın ve kesinlikle bu adrese fon göndermeyin.",
       "not-found-tx": "Bu işlemi desteklenen hiçbir ağda bulamadık. Başka bir ağda olabilir veya henüz yayınlanmamış olabilir.",
       "unavailable": "Şu anda blokzincire ulaşamadık. Lütfen bir dakika sonra tekrar deneyin.",
       "rate-limited": "Kısa sürede çok fazla arama yapıldı. Lütfen bir dakika bekleyip tekrar deneyin.",
       "error": "Bir sorun oluştu. Lütfen tekrar deneyin.",
-      "choose": "Birden fazla ağda bulundu. Hangisini açmak istersiniz?"
+      "choose": "Birden fazla ağda bulundu. Hangisini açmak istersiniz?",
+      "ens-not-found": "{name} hiçbir Ethereum adresine yönlendirmiyor. Yazımı kontrol edin: herkes benzer bir ad kaydedebilir."
     },
     "checking": "Desteklenen tüm ağlar kontrol ediliyor…",
     "partial": "{chains} şu anda kontrol edilemedi, bu yüzden sonuçlar eksik olabilir.",
@@ -707,7 +709,7 @@
         "Ethereum, BNB Chain, Base, Arbitrum ve Polygon: yerel coin artı en fazla 5 token",
         "Her parti aynı blokta, doğrudan zincirden okunur",
         "Toplamlar, zincir üstü fiyatlarla USD değerleri, sıralama ve filtreler",
-        "CSV olarak dışa aktarın veya bakiyeli ya da bakiyesiz adresleri kopyalayın"
+        "Excel, CSV veya JSON olarak dışa aktarın ya da bakiyesi olan veya olmayan adresleri kopyalayın"
       ],
       "howTo": [
         "Adreslerinizi her satıra bir tane olacak şekilde yapıştırın. İsterseniz virgülden sonra etiket ekleyin (0x…,Hazine) veya bir CSV/TXT dosyası yükleyin.",
@@ -737,7 +739,7 @@
         }
       ],
       "seoTitle": "Toplu Cüzdan Bakiye Kontrolü: 500 Adres | CRYPY",
-      "seoDescription": "Ethereum, BNB Chain, Base, Arbitrum ve Polygon'da 500 adrese kadar coin ve token bakiyesini tek seferde kontrol edin ve CSV olarak dışa aktarın."
+      "seoDescription": "Ethereum, BNB Chain, Base, Arbitrum ve Polygon'da 500 adrese kadar coin ve token bakiyesini tek seferde kontrol edin, Excel veya CSV'ye aktarın. Ücretsiz."
     },
     "token-valuation": {
       "name": "Token arzı ve değerleme hesaplayıcısı",
@@ -1558,6 +1560,82 @@
       "seoTitle": "Kripto Web Sitesi Güvenlik Kontrolü | CRYPY",
       "seoDescription": "Bir kripto sitesini ya da bağlantıyı MetaMask ve ScamSniffer kimlik avı listelerinde kontrol edin ve cüzdanınızı bağlamadan önce taklit alan adlarını fark edin.",
       "shortName": "Site Kontrolü"
+    },
+    "add-network": {
+      "name": "Cüzdana Ağ Ekle",
+      "question": "BNB Chain, Base veya Polygon'u MetaMask'e nasıl eklerim?",
+      "description": "BNB Chain, Base, Arbitrum veya Polygon'u doğru zincir kimliği, RPC ve gezginle tek tıkla MetaMask, Trust Wallet ve diğer cüzdanlara ekleyin.",
+      "input": "Bir ağ",
+      "cta": "Ağ ekle",
+      "features": [
+        "Tek tık: cüzdanınız onay ister, hiçbir şey imzalanmaz",
+        "Doğru zincir kimliği, para birimi sembolü, herkese açık RPC ve resmi gezgin",
+        "MetaMask, Trust Wallet ve diğer EVM cüzdanlarıyla çalışır"
+      ],
+      "howTo": [
+        "Bu sayfayı cüzdanınızın tarayıcısında açın veya cüzdanınızı bağlayın.",
+        "İstediğiniz ağda “… ağını cüzdana ekle” düğmesine basın.",
+        "Cüzdanınızdaki bilgileri kontrol edip onaylayın."
+      ],
+      "faq": [
+        {
+          "q": "Düğmeye basmak güvenli mi?",
+          "a": "Evet. Yalnızca cüzdanınızdan bir ağ eklemesini veya seçmesini ister; hiçbir şey imzalayamaz, gönderemez veya onaylayamaz. Cüzdanınız bilgileri gösterir ve onay ister."
+        },
+        {
+          "q": "RPC bilgileri neden önemli?",
+          "a": "Cüzdanınız bakiyeleri okur ve işlemleri ağın RPC adresi üzerinden gönderir. Sahte bir RPC yanlış bakiyeler gösterebilir veya hangi adresleri kullandığınızı kaydedebilir; bu yüzden ağları yalnızca güvendiğiniz kaynaklardan ekleyin."
+        },
+        {
+          "q": "Token nasıl eklerim?",
+          "a": "Tokenın sözleşme adresini CRYPY'de arayın, güvenlik kontrolünü okuyun ve token sayfasında “Cüzdana ekle” düğmesine basın. Yabancıların gönderdiği tokenlar çoğu zaman dolandırıcılıktır: eklemeniz gerekmez."
+        },
+        {
+          "q": "Düğmeye basınca bir şey olmuyor. Neden?",
+          "a": "Sayfada cüzdan bulunamadı. CRYPY'yi cüzdan uygulamanızın tarayıcısında açın veya üstteki düğmeyle cüzdanınızı bağlayıp tekrar basın. Bazı cüzdanlar bu yolla ağ eklemeyi desteklemez: bilgileri elle kopyalayın."
+        }
+      ],
+      "seoTitle": "BNB Chain, Base, Polygon'u MetaMask'e Ekle | CRYPY",
+      "seoDescription": "BNB Chain, Base, Arbitrum veya Polygon'u doğru zincir kimliği, herkese açık RPC ve resmi gezginle tek tıkla MetaMask veya Trust Wallet'a ekleyin.",
+      "shortName": "Ağ Ekle"
+    },
+    "contract-reader": {
+      "name": "Sözleşme Okuyucu",
+      "question": "Bu akıllı sözleşme şu anda ne diyor?",
+      "description": "Ethereum, BNB Chain, Base, Arbitrum veya Polygon'daki doğrulanmış her akıllı sözleşmeyi cüzdan olmadan okuyun: sahip, arz, ücretler, bakiyeler ve diğer tüm okuma fonksiyonları.",
+      "input": "Bir sözleşme adresi",
+      "cta": "Sözleşmeyi oku",
+      "features": [
+        "Fonksiyonlar sözleşmenin Sourcify'daki doğrulanmış kaynağından yüklenir",
+        "Proxy'ler şu anda çalışan koda kadar izlenir",
+        "Salt okunur: cüzdan yok, hiçbir şey imzalanmaz veya gönderilmez"
+      ],
+      "howTo": [
+        "Ağı seçin ve sözleşme adresini yapıştırın.",
+        "“Sözleşmeyi yükle” düğmesine basın: girdisi olmayan fonksiyonlar hemen okunur.",
+        "Diğer okuma fonksiyonlarının girdilerini doldurup “Oku” düğmesine basın."
+      ],
+      "faq": [
+        {
+          "q": "Fonksiyonlar nereden geliyor?",
+          "a": "Bir sözleşmenin yayımlanan kaynak kodunu zincirde dağıtılan kodla karşılaştıran ücretsiz ve açık bir hizmet olan Sourcify'dan. Burada yalnızca eşleşen (doğrulanmış) sözleşmeler okunabilir."
+        },
+        {
+          "q": "Kullanmak güvenli mi?",
+          "a": "Evet. Araç yalnızca okur: her çağrı hiçbir şeyi değiştiremeyen bir eth_call'dur ve cüzdan kullanılmaz. Yazma fonksiyonları listelenir ama asla çağrılmaz."
+        },
+        {
+          "q": "Proxy nedir?",
+          "a": "Her çağrıyı, sahibinin değiştirebileceği başka bir sözleşmeye, yani uygulama sözleşmesine ileten bir sözleşmedir. CRYPY güncel uygulamayı zincirden okur ve fonksiyonlarını gösterir. Yükseltilebilir bir sözleşme kurallarını daha sonra değiştirebilir."
+        },
+        {
+          "q": "Sözleşme doğrulanmamış. Ne yapmalıyım?",
+          "a": "Yayımlanmış kaynak kodu olmadan fonksiyonlar listelenemez. Bu, ekstra dikkat için bir nedendir: alım satım yapmadan önce tokenı Token Güvenlik Tarayıcısı ile kontrol edin."
+        }
+      ],
+      "seoTitle": "Akıllı Sözleşme Okuyucu: Doğrulanmış Sözleşmeler | CRYPY",
+      "seoDescription": "Ethereum, BNB Chain, Base, Arbitrum veya Polygon'daki doğrulanmış her akıllı sözleşmeyi okuyun: sahip, arz, ücretler ve bakiyeler. Cüzdan gerekmez.",
+      "shortName": "Sözleşme Okuyucu"
     }
   },
   "toolPage": {
@@ -1732,7 +1810,8 @@
       "unnamed": "Adsız token",
       "linkWarningTitle": "Bu tokenın adında bir web adresi var",
       "linkWarning": "Dolandırıcı tokenlar insanları çekmek için çoğu zaman adlarına bir site koyar. Token adlarında bulunan linkleri asla ziyaret etmeyin ve \"ücretsiz\" token talep etmeyin.",
-      "comingSoon": "Bu tokenın tam güvenlik kontrolleri — honeypot, vergiler, sahip yetkileri ve sahipler — M5 aşamasında geliyor."
+      "comingSoon": "Bu tokenın tam güvenlik kontrolleri — honeypot, vergiler, sahip yetkileri ve sahipler — M5 aşamasında geliyor.",
+      "readContract": "Sözleşmeyi oku"
     },
     "tx": {
       "title": "İşlem",
@@ -3161,6 +3240,27 @@
       },
       "whatNow": "Yetkilendirmeyi geri almak için cüzdanınızdaki standart hesaba dönme seçeneğini kullanın. Bunu yalnızca siz, kendi cüzdanınızdan yapabilirsiniz.",
       "whatNowDrainer": "Bu adrese coin göndermeyin: hemen çekilir. Kalan her şeyi yeni bir kurtarma ifadesine sahip yeni bir cüzdana taşıyın ve onaylarını iptal edin. Hırsız anahtarı elinde tuttuğu sürece yetkilendirmeyi geri almak işe yaramaz."
+    },
+    "ens": {
+      "primary": "Birincil ENS adı (sahibi tarafından ayarlanır, iki yönde de doğrulanır)"
+    },
+    "label": {
+      "add": "Etiketinizi ekleyin",
+      "edit": "Etiketi düzenle",
+      "save": "Kaydet",
+      "cancel": "İptal",
+      "remove": "Kaldır",
+      "inputLabel": "Bu adres için etiketiniz",
+      "placeholder": "Örneğin: Ledger'ım, Borsa yatırma adresi",
+      "local": "Yalnızca bu tarayıcıda, şurada saklanır:",
+      "book": "Adres Defteri",
+      "lookalike": "Dikkat: bu adres Adres Defterinizdeki “{label}” adresine benziyor ama farklı bir adres.",
+      "lookalikeText": "İlk ve son karakterleri aynı, ortası farklı. Dolandırıcılar geçmişinizi zehirlemek için böyle adresler üretir. Yanlışlıkla bu adrese asla gönderim yapmayın.",
+      "errors": {
+        "label": "Önce bir etiket yazın.",
+        "full": "Adres Defteriniz dolu (200 adres). Önce Adres Defterinden birini kaldırın.",
+        "invalid": "Bu adres kaydedilemez."
+      }
     }
   },
   "wallet": {
@@ -3184,7 +3284,19 @@
     "close": "Kapat",
     "rejected": "Bağlantı cüzdanınızda iptal edildi.",
     "failed": "Bağlanılamadı. Lütfen tekrar deneyin.",
-    "useMyWallet": "Cüzdanımı kullan"
+    "useMyWallet": "Cüzdanımı kullan",
+    "add": {
+      "network": "{chain} ağını cüzdana ekle",
+      "token": "{symbol} tokenını cüzdana ekle",
+      "working": "Cüzdanınızı kontrol edin…",
+      "networkAdded": "{chain} cüzdanınıza eklendi ve seçildi.",
+      "networkAlready": "{chain} zaten cüzdanınızda. Artık seçili ağ bu.",
+      "tokenAdded": "{symbol} artık cüzdanınızda {chain} ağında görünüyor.",
+      "rejected": "Cüzdanınızda iptal ettiniz. Hiçbir şey değişmedi.",
+      "unsupported": "Cüzdanınız bu isteği desteklemiyor. Burada gösterilen bilgilerle elle ekleyin.",
+      "failed": "Cüzdanınız yanıt vermedi. Tekrar deneyin veya burada gösterilen bilgilerle elle ekleyin.",
+      "connectFirst": "Bu sayfada tarayıcı cüzdanı bulunamadı. Cüzdanınızı bağlayın ve düğmeye tekrar basın."
+    }
   },
   "utilities": {
     "common": {
@@ -3347,7 +3459,27 @@
         "ownership-renounce": "Vazgeçme: bundan sonra kimse kontratın yalnızca sahibe açık fonksiyonlarını kullanamaz."
       },
       "heuristic": "Uyarılar fonksiyona ve değerlere dayanır. Harcayıcının kim olduğunu kontrol etmez.",
-      "ownAbi": "Sözleşmenin kendi ABI'siyle çöz"
+      "ownAbi": "Sözleşmenin kendi ABI'siyle çöz",
+      "verified": {
+        "title": "Doğrulanmış bir sözleşmenin koduyla çöz",
+        "intro": "İşlemin gönderildiği sözleşmeyi girin. Doğrulanmış fonksiyonları Sourcify'dan yüklenir; böylece yalnızca bilinenler değil, fonksiyonlarının hepsi çözülebilir.",
+        "network": "Ağ",
+        "address": "0x… sözleşme adresi",
+        "load": "Yükle",
+        "loading": "Yükleniyor…",
+        "loaded": "{name}: {count} fonksiyon yüklendi.",
+        "decoded": "{name} sözleşmesinin doğrulanmış koduyla çözüldü",
+        "noMatch": "Bu çağrı {name} sözleşmesinin fonksiyonlarından biri değil. Sözleşme ve ağ doğru mu?",
+        "mismatch": "Seçiciyle eşleşen bir fonksiyon var ama veriler parametrelerine uymuyor:",
+        "privacy": "CRYPY'ye yalnızca sözleşme adresi gönderilir. Çağrı verileri tarayıcınızda kalır.",
+        "errors": {
+          "address": "Bir sözleşme adresi girin: 0x ve ardından 40 karakter.",
+          "no-code": "Bu ağda bu adreste sözleşme yok. Ağı kontrol edin; bir cüzdan olabilir.",
+          "not-verified": "Bu sözleşmenin kaynak kodu Sourcify'da doğrulanmamış, bu yüzden fonksiyonları gösterilemiyor. Doğrulanmamış kod ekstra dikkat gerektirir.",
+          "unavailable": "Sourcify'a veya ağa şu anda ulaşılamadı. Bir dakika sonra tekrar deneyin.",
+          "rate-limited": "Kısa sürede çok fazla istek. Bir dakika bekleyip tekrar deneyin."
+        }
+      }
     },
     "balance-scanner": {
       "label": "Cüzdan adresi",
@@ -3478,7 +3610,7 @@
       "copyWithBalance": "Bakiyesi olan adresleri kopyala",
       "copyEmpty": "Boş adresleri kopyala",
       "copied": "Kopyalandı",
-      "export": "CSV dışa aktar",
+      "export": "Dışa aktar",
       "table": {
         "index": "#",
         "label": "Etiket",
@@ -3585,6 +3717,11 @@
         "warning": "Herkese açık düğüm hizmetleri (PublicNode, dRPC ve her ağın kendi düğümü gibi) IP adresinizi ve taradığınız cüzdanları görür. CRYPY bunları görmez. Bu düğümler bazı cüzdanları okuyamazsa, tek tıkla CRYPY sunucularında tamamlayabilirsiniz.",
         "finishOnServer": "CRYPY sunucularında tamamla",
         "scannedInBrowser": "tarayıcınızda tarandı"
+      },
+      "exportFormats": {
+        "xlsx": "Excel (.xlsx)",
+        "csv": "CSV",
+        "json": "JSON (tam miktarlar)"
       }
     },
     "token-security": {
@@ -4925,6 +5062,59 @@
         "too-long": "Bu bağlantı çok uzun.",
         "rateLimited": "Kısa sürede çok fazla kontrol yapıldı. Bir dakika bekleyip yeniden deneyin.",
         "unavailable": "Kontrol şu anda yapılamadı. Bir dakika sonra yeniden deneyin."
+      }
+    },
+    "addNetwork": {
+      "networkName": "Ağ adı",
+      "rpc": "RPC URL",
+      "chainId": "Zincir kimliği",
+      "symbol": "Para birimi sembolü",
+      "explorer": "Blok gezgini",
+      "builtIn": "Ethereum her cüzdanda yerleşik olarak bulunur: düğme yalnızca onu seçer.",
+      "safetyTitle": "Ağları yalnızca güvendiğiniz kaynaklardan ekleyin",
+      "safety": "Bir ağın RPC adresi cüzdanınızın ne gösterdiğini belirler. Sahte bir RPC sahip olmadığınız bakiyeleri gösterebilir, işlemleri gizleyebilir ve adreslerinizi kaydedebilir. Yukarıdaki bilgiler ücretsiz herkese açık düğümler (PublicNode ve ağların kendi düğümleri) ve resmi gezginlerdir. Cüzdanınız yine de onay ister.",
+      "tokens": "Token eklemek için sayfasını açın (sözleşme adresini arayın), güvenlik kontrolünü okuyun ve orada “Cüzdana ekle” düğmesine basın:",
+      "tokensLink": "Token Güvenlik Tarayıcısı"
+    },
+    "contractReader": {
+      "network": "Ağ",
+      "address": "Sözleşme adresi",
+      "addressPlaceholder": "0x… sözleşme adresi",
+      "load": "Sözleşmeyi yükle",
+      "loading": "Yükleniyor…",
+      "example": "Bir örnek deneyin (USDC)",
+      "verified": "Kaynak kodu yayımlanmış ve dağıtılan kodla eşleşiyor.",
+      "verifiedExact": "Sourcify'da doğrulandı (tam eşleşme)",
+      "verifiedPartial": "Sourcify'da doğrulandı",
+      "proxy": "Proxy: çalışan kod {name}",
+      "proxyUnverified": "Uygulama sözleşmesinin kodu doğrulanmamış: yalnızca proxy'nin kendi fonksiyonları gösteriliyor.",
+      "proxyImplementationOnly": "Proxy'nin kendisi doğrulanmamış; fonksiyonlar şu anda işaret ettiği doğrulanmış uygulama sözleşmesinden geliyor.",
+      "counts": "{read} okuma fonksiyonu, {write} yazma fonksiyonu.",
+      "readTitle": "Okuma fonksiyonları",
+      "noReads": "Bu sözleşmenin okuma fonksiyonu yok.",
+      "inputsTitle": "Girdiler",
+      "read": "Oku",
+      "reading": "Okunuyor…",
+      "writeTitle": "Yazma fonksiyonları",
+      "writeNote": "Yalnızca bilgi amaçlı listelenir. CRYPY bu araçtan asla işlem göndermez; bir sözleşmenin durumunu değiştirmek için cüzdanınız ve onayınız gerekir.",
+      "decodeLink": "Bu sözleşmeye gönderilen bir işlemi çöz →",
+      "sourcify": "Kaynağı Sourcify'da görüntüle",
+      "noValue": "Değer döndürülmedi.",
+      "withDecimals": "{decimals} ondalık",
+      "argHint": "Sayılar ondalık veya 0x onaltılık; listeler ve demetler JSON olarak, örneğin [\"0x…\", \"5\"].",
+      "results": {
+        "reverted": "Sözleşme bu girdileri reddetti (revert).",
+        "bad-args": "Bir girdi türüyle eşleşmiyor. Her alanı kontrol edin.",
+        "unknown-function": "Bu fonksiyon sözleşmenin doğrulanmış kodunda yok.",
+        "not-read": "Burada yalnızca okuma fonksiyonları çağrılabilir.",
+        "failed": "Ağ yanıt vermedi. Lütfen tekrar deneyin."
+      },
+      "errors": {
+        "address": "Bir sözleşme adresi girin: 0x ve ardından 40 karakter.",
+        "no-code": "Bu ağda bu adreste sözleşme yok. Ağı kontrol edin; bir cüzdan olabilir.",
+        "not-verified": "Bu sözleşmenin kaynak kodu Sourcify'da doğrulanmamış, bu yüzden fonksiyonları gösterilemiyor. Doğrulanmamış kod ekstra dikkat gerektirir.",
+        "unavailable": "Sourcify'a veya ağa şu anda ulaşılamadı. Bir dakika sonra tekrar deneyin.",
+        "rate-limited": "Kısa sürede çok fazla istek. Bir dakika bekleyip tekrar deneyin."
       }
     }
   },

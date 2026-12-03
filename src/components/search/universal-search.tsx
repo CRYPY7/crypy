@@ -13,7 +13,7 @@ import { localePath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 export type SearchMessageKey =
-  "invalid" | "empty" | "bad-checksum" | "not-found-tx" | "unavailable" | "rate-limited" | "error";
+  "invalid" | "empty" | "bad-checksum" | "not-found-tx" | "ens-not-found" | "unavailable" | "rate-limited" | "error";
 
 export interface SearchStrings {
   label: string;
@@ -59,7 +59,7 @@ interface Choice {
 type State =
   | { kind: "idle" }
   | { kind: "loading" }
-  | { kind: "message"; key: SearchMessageKey; tone: "warning" | "danger"; lowercase?: string }
+  | { kind: "message"; key: SearchMessageKey; tone: "warning" | "danger"; lowercase?: string; name?: string }
   | { kind: "choose"; choices: Choice[]; partial: string[]; overview?: string; inactive: string[] };
 
 interface ResolveResponse {
@@ -71,6 +71,7 @@ interface ResolveResponse {
     unavailable?: string[];
     overview?: string;
     inactive?: string[];
+    name?: string;
   };
   error?: { code: string };
 }
@@ -183,6 +184,8 @@ export function UniversalSearch({
       }
       if (data.status === "invalid") return setState({ kind: "message", key: "invalid", tone: "warning" });
       if (data.status === "not-found") return setState({ kind: "message", key: "not-found-tx", tone: "warning" });
+      if (data.status === "ens-not-found")
+        return setState({ kind: "message", key: "ens-not-found", tone: "warning", name: data.name ?? local.value });
       if (data.target) {
         router.push(localePath(locale, data.target));
         setState({ kind: "idle" });
@@ -278,7 +281,7 @@ export function UniversalSearch({
             )}
           >
             <div className="min-w-0 flex-1">
-              <p>{strings.result[state.key]}</p>
+              <p>{fill(strings.result[state.key], { name: state.name ?? "" })}</p>
               {state.lowercase && (
                 <Link
                   href={localePath(locale, `/address/${state.lowercase}`)}

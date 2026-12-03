@@ -9,7 +9,7 @@ import { EntitySkeleton, Notice } from "@/components/entity/entity-parts";
 import { isLocale } from "@/i18n/locales";
 import { localePath } from "@/lib/routes";
 import { pageAccess } from "@/server/page-guard";
-import { cachedResolve } from "@/server/services/lookups";
+import { resolveInput } from "@/server/services/lookups";
 import { observe } from "@/server/outcomes/record";
 import { classifySearch } from "@/lib/outcomes/classify";
 import { classifySearch as classifyInput } from "@/lib/search/classify";
@@ -41,7 +41,7 @@ async function SearchResult({ searchParams }: PageProps<"/[locale]/search">) {
   if (access !== "ok")
     return <Notice tone="warning">{t(access === "crawler" ? "entity.crawler" : "search.result.rate-limited")}</Notice>;
 
-  const result = await observe("search", () => cachedResolve(q), classifySearch).catch(() => null);
+  const result = await observe("search", () => resolveInput(q), classifySearch).catch(() => null);
   if (!result || result.status === "unavailable") {
     // No chain answered: an address still opens its page, which shows saved readings (stabilization S2).
     if (classifyInput(q).kind === "evm-address") redirect(localePath(locale, `/address/${q}`));
@@ -63,6 +63,8 @@ async function SearchResult({ searchParams }: PageProps<"/[locale]/search">) {
     );
   }
   if (result.status === "not-found") return <Notice tone="warning">{t("search.result.not-found-tx")}</Notice>;
+  if (result.status === "ens-not-found")
+    return <Notice tone="warning">{t("search.result.ens-not-found", { name: result.name })}</Notice>;
   if (result.target) redirect(localePath(locale, result.target));
 
   return (

@@ -36,4 +36,6 @@ export const relatedTools: Record<ToolId, readonly [ToolId, ToolId, ToolId]> = {
   "nft-uri-decoder": ["approval-checker", "encoding-converter", "tx-decoder"],
   "calldata-gas": ["gas-tracker", "tx-decoder", "abi-encoder"],
   "site-checker": ["signature-decoder", "approval-checker", "token-security"],
+  "add-network": ["site-checker", "token-security", "gas-tracker"],
+  "contract-reader": ["tx-decoder", "abi-encoder", "token-security"],
 };

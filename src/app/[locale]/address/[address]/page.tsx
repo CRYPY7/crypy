@@ -23,6 +23,7 @@ import { localePath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { pageAccess } from "@/server/page-guard";
 import { AddressQrButton } from "@/components/entity/address-qr";
+import { AddressIdentity } from "@/components/entity/address-identity";
 import { addressQrProps } from "@/components/entity/address-qr-props";
 import { chainScopeFor } from "@/server/services/chain-scope";
 import { explorerLink, resolveAddressPage } from "@/server/services/lookups";
@@ -173,7 +174,9 @@ async function AddressContent({
         copiedLabel={t("entity.copied")}
         idActions={<AddressQrButton address={result.address} initialNetwork={focused ?? undefined} {...qr} />}
         links={links}
-      />
+      >
+        <AddressIdentity address={result.address} locale={locale} />
+      </EntityHeader>
       <AddressTabs
         basePath={basePath}
         current="overview"

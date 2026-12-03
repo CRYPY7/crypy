@@ -18,6 +18,8 @@ import {
   Gauge,
   GitCompare,
   Globe,
+  Network,
+  BookOpenCheck,
   Image,
   FileSignature,
   Hash,
@@ -74,6 +76,8 @@ const icons = {
   image: Image,
   gauge: Gauge,
   globe: Globe,
+  network: Network,
+  "book-open-check": BookOpenCheck,
 } satisfies Record<ToolIconName, React.ComponentType<LucideProps>>;
 
 /** Server-rendered tool icon. Decorative: the tool name is always shown as text. */

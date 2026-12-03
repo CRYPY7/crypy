@@ -8,12 +8,13 @@ import { notFound } from "next/navigation";
 import { locale as localeParam } from "next/root-params";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
+import { AddToWallet, type AddToWalletStrings } from "@/wallets/add-to-wallet";
 import { getAddress } from "viem";
 import { EntityHeader, EntitySkeleton, Notice } from "@/components/entity/entity-parts";
 import { getChain } from "@/config/chains";
 import { isLocale } from "@/i18n/locales";
 import { looksLikeLink } from "@/lib/chains/sanitize";
-import { localePath } from "@/lib/routes";
+import { localePath, toolPath } from "@/lib/routes";
 import { OtherChains } from "@/components/entity/other-chains";
 import { TokenSecuritySection } from "@/components/entity/token-security";
 import { pageAccess } from "@/server/page-guard";
@@ -118,7 +119,24 @@ async function TokenContent({ params }: { params: Props["params"] }) {
         copyLabel={t("entity.copy")}
         copiedLabel={t("entity.copied")}
         links={explorer ? [{ href: explorer, label: t("entity.viewOn", { explorer: chain.explorer.name }) }] : []}
-      />
+      >
+        <div className="flex flex-wrap items-start gap-3">
+          {token.symbol && !suspiciousName && (
+            <AddToWallet
+              chain={chain.key}
+              token={{ address: checksummed, symbol: token.symbol, decimals: token.decimals }}
+              strings={t.raw("wallet.add") as AddToWalletStrings}
+            />
+          )}
+          <Link
+            href={`${toolPath(locale, "contract-reader")}?chain=${chain.key}&address=${checksummed}`}
+            prefetch={false}
+            className="inline-flex h-9 items-center rounded-lg px-3 text-sm font-medium text-primary hover:bg-muted"
+          >
+            {t("entity.token.readContract")}
+          </Link>
+        </div>
+      </EntityHeader>
 
       <Suspense fallback={<div className="h-12 animate-pulse rounded-xl bg-muted" />}>
         <OtherChains address={checksummed} current={chain.key} locale={locale} />

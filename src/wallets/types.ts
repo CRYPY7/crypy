@@ -1,3 +1,4 @@
+import type { TokenToAdd, WalletAddOutcome } from "./evm/wallet-add";
 /** Wallet state shared with the whole app. Family-neutral so Tron/Solana wallets can join later. */
 export interface WalletState {
   status: "disconnected" | "connecting" | "reconnecting" | "connected";
@@ -75,6 +76,10 @@ export interface WalletActions {
   revoke(request: RevokeRequest, onStep: (step: RevokeStep) => void): Promise<RevokeOutcome>;
   /** M8: sign in with a signed message (sign-in-runner.ts). Runs only when the person clicks "Sign in". */
   signIn(): Promise<SignInOutcome>;
+  /** X-03: select or add a network in the connected wallet; null when no wallet is connected. Nothing is signed. */
+  addNetwork(chainId: number): Promise<WalletAddOutcome | null>;
+  /** X-03: show a token in the connected wallet; null when no wallet is connected. Nothing is signed. */
+  addToken(chainId: number, token: TokenToAdd): Promise<WalletAddOutcome | null>;
 }
 
 export type SignInOutcome =

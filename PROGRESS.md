@@ -40,7 +40,52 @@ Last updated: 2026-12-02
 | Languages wave 1 (6 Beta languages)                    | 🟡 Built 2026-11-23: all text and 12 guides translated; native review pending for each        |
 | Stabilization S0–S6 (owner decision 2026-11-24)        | 🟡 In progress: S0, S1 started; S2 built; S3 started 2026-11-25; features paused until S6     |
 | Wallet-safety batch 1 (checklist "make first" #1–#4)   | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists  |
+| Free-tools batch 2 (checklist "make first" #5–#9)      | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export       |
 | M3–M9                                                  | Planned (see DEVELOPMENT_ROADMAP.md)                                                          |
+
+## Free-tools batch 2: checklist "make first" #5–#9 (2026-12-02)
+
+- **#5 Address labels (F-014):** the Address Book (browser only, never sent) now shows everywhere an address is: under
+  the address on its Overview, Approvals and Activity pages ("Add your label" / edit / remove in place) and beside
+  every address link on transaction pages. An address that only looks like a saved one (same first and last
+  characters) gets a red address-poisoning warning on its page. The book's storage moved to a shared store
+  (`src/modules/tools/address-book/store.ts`) used by the tool and the labels.
+- **#6 Add Network / Add Token (X-03):** new tool `/tools/add-network` (Wallet): each live network with its name,
+  chain ID, coin, public RPC and explorer (copy buttons) and an "Add … to wallet" button; a token page gets "Add
+  {symbol} to wallet" (hidden for names that contain links). Only `wallet_switchEthereumChain`,
+  `wallet_addEthereumChain` and `wallet_watchAsset`: nothing signs or sends. The connected wallet is used when there is
+  one (new WalletActions `addNetwork` / `addToken`), otherwise the wallet injected in the page, otherwise the connect
+  dialog opens. Network details come from CRYPY's chain list only.
+- **#7 ENS (F-247, F-248):** the search box accepts `.eth` names (normalized, ENSIP-15) and opens the address they
+  point to; an unknown name gets its own message. Address pages show the primary ENS name, read through the ENS
+  Universal Resolver on Ethereum, which returns it only when the name points back to the address (forward-verified);
+  names not in normalized form are not shown. Cached 5 min (forward) / 1 h (reverse); outages are never cached.
+- **#8 Contract Reader (F-186) and verified-ABI decoding (F-024):** new tool `/tools/contract-reader` (Developer).
+  `GET /api/v1/contract/abi` loads the contract's functions from Sourcify (free, open; cached 1 day, "not verified"
+  1 hour) and follows proxies: the current EIP-1967 implementation is read on-chain, Sourcify's recorded one is the
+  fallback, and an unverified proxy in front of verified code still works. `POST /api/v1/contract/read` runs only
+  view/pure functions of that verified ABI with arguments checked against their types (eth_call; at most 40 per
+  request); a revert is reported as an answer, an outage as an error. Functions without inputs are read on load;
+  amounts are also shown with the contract's decimals for supply/balance-like names. Write functions are listed,
+  never called. The Transaction Decoder gets "Decode with a verified contract's code": only the contract address is
+  sent; the call data is decoded in the browser. Token pages link to "Read contract". ABI input from Sourcify is
+  treated as untrusted (only well-formed functions, size and nesting limits). New admin outcome rows "Contract code
+  (Sourcify)" and "Contract Reader reads".
+- **#9 Batch Scanner export (X-07):** "Export" menu with Excel (.xlsx), CSV and JSON. The .xlsx is written in the
+  browser by a small dependency-free writer (`src/lib/export/xlsx.ts`: one sheet, bold frozen header, text as inline
+  strings so nothing runs as a formula); amounts are Excel numbers (15 significant digits), while CSV and JSON keep
+  every digit (JSON also has raw integers, decimals, contracts and the blocks read).
+- **Translations:** all new and changed texts in es, pt-BR, zh-CN, ru, tr, vi.
+- **Not done here:** ENS names other than `.eth` (DNS names on ENS); ENS avatars and text records; labels inside the
+  Approvals and Activity tables (they are on the pages' headers and transaction pages); calling write functions.
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: 732 passed, 79 skipped (17 new; 3 new live
+checks run with LIVE=1 against Sourcify and Ethereum: USDC proxy followed, vitalik.eth both ways). Build passed.
+Browser, full run: 351 passed, 20 skipped, 3 failed: the Address Book test picked the search box by the word "Name"
+(the search label now says "ENS name"; test made exact) and an in-text link without an underline (accessibility;
+fixed, all such links in the batch underlined). The new pages were added to the accessibility test, which found a
+copy button directly inside a definition list on Add Network (fixed). After a rebuild, the accessibility, Address
+Book and batch tests were run again: all passed. New `wallet-safety-2.spec.ts`: 8 tests × 2 screens.
 
 ## Wallet-safety batch 1: checklist "make first" #1–#4 (2026-12-02)
 

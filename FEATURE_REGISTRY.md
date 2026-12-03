@@ -5,14 +5,14 @@ the 291 tools of the owner's "Web3 Tool Decision Catalog" (2026-11-24), each wit
 CRYPY, what already covers it, priority and the owner's decision. The catalog is the long-term backlog, not
 permission to build everything: only rows marked **Approved for development** are built, one batch at a time.
 
-## Statuses (2026-12-02, after wallet-safety batch 1)
+## Statuses (2026-12-02, after free-tools batch 2)
 
 | Status                       | Count | Meaning                                                                                             |
 | ---------------------------- | ----- | --------------------------------------------------------------------------------------------------- |
-| Existing / Verified          | 100   | Live in CRYPY and covered by automated tests                                                        |
-| Existing / Needs improvement | 34    | Partly there (e.g. EVM only, known ABIs only, no standalone tool)                                   |
+| Existing / Verified          | 105   | Live in CRYPY and covered by automated tests                                                        |
+| Existing / Needs improvement | 32    | Partly there (e.g. EVM only, known ABIs only, no standalone tool)                                   |
 | Approved for development     | 0     | U1–U5 all built; the next batch waits for the owner's choice                                        |
-| Planned                      | 32    | Worth doing; not scheduled                                                                          |
+| Planned                      | 29    | Worth doing; not scheduled                                                                          |
 | Deferred                     | 119   | Needs the indexer (M5.5 Stage 2), always-on workers or a new chain family                           |
 | Rejected                     | 6     | Tax classification, address risk context, wallet clusters, cross-chain flows, NFT floors, JSON diff |
 
@@ -54,3 +54,9 @@ make). The checklist decides the order; this registry keeps the catalog statuses
   drainer-list check), Website Safety Check (X-02, new tool `site-checker`), EIP-7702 delegation check on address
   pages (F-046 → Existing / Verified), known drainer spenders in Approvals (F-054 → Existing / Verified). Lists:
   MetaMask eth-phishing-detect and ScamSniffer scam-database (see ARCHITECTURE.md §12x).
+- **Free-tools batch 2, built 2026-12-02 (checklist #5–#9):** address labels on address and transaction pages
+  (F-014 → Existing / Verified; free-form notes not included), Add Network / Add Token (X-03, new tool
+  `add-network`, token pages), ENS lookup in search and primary names on address pages (F-247, F-248 → Existing /
+  Verified), Contract Reader (F-186 → Existing / Verified, new tool `contract-reader`) and decoding with any verified
+  contract's ABI in the Transaction Decoder (F-024 → Existing / Verified), Batch Scanner Excel and JSON export (X-07).
+  See ARCHITECTURE.md §12y.

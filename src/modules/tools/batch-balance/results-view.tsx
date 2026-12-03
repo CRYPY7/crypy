@@ -29,8 +29,11 @@ import {
   rowUsd,
   summarize,
   toCsv,
+  toJson,
+  toXlsxRows,
   viewRows,
 } from "./results";
+import { buildXlsx } from "@/lib/export/xlsx";
 import type { ChainProgress } from "./progress";
 import type { BatchChain, BatchStrings } from "./widget";
 
@@ -219,22 +222,36 @@ export function ResultsView({
         ].join("\t"),
       ),
     ].join("\n");
-  const exportCsv = () => {
-    const csv = toCsv(
-      shown,
-      assets.map((a) => (a.key === "native" ? { ...a, symbol: s.table.native } : a)),
-      prices,
-      s.csv,
-      (key) => chainOf(key)?.name ?? key,
-      typeName,
-      (status) => s.status[status],
-    );
-    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const exportArgs = [
+    shown,
+    assets.map((a) => (a.key === "native" ? { ...a, symbol: s.table.native } : a)),
+    prices,
+    s.csv,
+    (key: string) => chainOf(key)?.name ?? key,
+    typeName,
+    (status: ScanRow["status"]) => s.status[status],
+  ] as const;
+  const download = (data: BlobPart, type: string, extension: string) => {
+    const url = URL.createObjectURL(new Blob([data], { type }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = `crypy-balances-${scannedAt.toISOString().slice(0, 16).replace(/[:T]/g, "-")}.csv`;
+    link.download = `crypy-balances-${scannedAt.toISOString().slice(0, 16).replace(/[:T]/g, "-")}.${extension}`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  // X-07: CSV (exact text), Excel (numbers you can add up) and JSON (exact amounts with raw integers and decimals).
+  const exportAs = (format: "csv" | "xlsx" | "json") => {
+    if (format === "csv") return download(toCsv(...exportArgs), "text/csv;charset=utf-8", "csv");
+    if (format === "xlsx") {
+      const rows = toXlsxRows(...exportArgs);
+      const widths = rows[0]!.map((_, i) => (i === 1 ? 46 : i === 0 ? 24 : 16));
+      return download(
+        buildXlsx(rows, { sheetName: "Balances", widths }) as BlobPart,
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "xlsx",
+      );
+    }
+    download(toJson(shown, assets, prices, scannedAt, summary.blocks), "application/json", "json");
   };
 
   const time = new Intl.DateTimeFormat(locale, { timeStyle: "short", timeZone: "UTC" }).format(scannedAt);
@@ -507,14 +524,7 @@ export function ResultsView({
               withBalance={withBalance}
               empty={emptyAddresses}
             />
-            <button
-              type="button"
-              onClick={exportCsv}
-              className="inline-flex h-9 items-center gap-2 rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
-            >
-              <Download className="size-4" aria-hidden="true" />
-              {s.export}
-            </button>
+            <ExportMenu s={s} onExport={exportAs} />
           </div>
         </div>
 
@@ -775,14 +785,7 @@ export function ResultsView({
             wide
           />
         </div>
-        <button
-          type="button"
-          onClick={exportCsv}
-          className="inline-flex h-11 flex-[1.6] items-center justify-center gap-2 rounded-xl bg-primary font-semibold text-primary-foreground"
-        >
-          <Download className="size-4" aria-hidden="true" />
-          {s.export}
-        </button>
+        <ExportMenu s={s} onExport={exportAs} wide />
       </div>
     </div>
   );
@@ -834,6 +837,51 @@ function TypeBadge({ type, s }: { type: AccountType | null; s: BatchStrings }) {
     >
       {s.types[type ?? "unknown"]}
     </span>
+  );
+}
+
+function ExportMenu({
+  s,
+  onExport,
+  wide = false,
+}: {
+  s: BatchStrings;
+  onExport: (format: "csv" | "xlsx" | "json") => void;
+  wide?: boolean;
+}) {
+  const item = "rounded-md px-3 py-2 text-start text-sm hover:bg-muted";
+  return (
+    <details className={cn("relative", wide && "flex-[1.6]")} data-testid="export-menu">
+      <summary
+        className={cn(
+          "inline-flex cursor-pointer list-none items-center justify-center gap-2 bg-primary font-semibold text-primary-foreground hover:bg-primary/90",
+          wide ? "h-11 w-full rounded-xl" : "h-9 rounded-lg px-3 text-sm",
+        )}
+      >
+        <Download className="size-4" aria-hidden="true" />
+        {s.export}
+      </summary>
+      <div
+        className={cn(
+          "absolute z-40 flex w-60 flex-col rounded-lg border bg-popover p-1 shadow-lg",
+          wide ? "end-0 bottom-full mb-1" : "end-0 mt-1",
+        )}
+      >
+        {(["xlsx", "csv", "json"] as const).map((format) => (
+          <button
+            key={format}
+            type="button"
+            className={item}
+            onClick={(event) => {
+              event.currentTarget.closest("details")?.removeAttribute("open");
+              onExport(format);
+            }}
+          >
+            {s.exportFormats[format]}
+          </button>
+        ))}
+      </div>
+    </details>
   );
 }
 

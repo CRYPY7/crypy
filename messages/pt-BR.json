@@ -60,25 +60,27 @@
     "developer": "Desenvolvedores"
   },
   "search": {
-    "label": "Pesquise um endereço de carteira, um contrato de token ou um hash de transação",
-    "placeholder": "Endereço 0x…, contrato de token ou hash de transação",
-    "compactPlaceholder": "Endereço, token ou hash de tx",
+    "label": "Pesquise um endereço de carteira, nome ENS, contrato de token ou hash de transação",
+    "placeholder": "Endereço 0x…, nome.eth, contrato de token ou hash de transação",
+    "compactPlaceholder": "Endereço, nome.eth, token ou hash",
     "submit": "Analisar",
     "detects": "Detecta automaticamente:",
     "types": {
       "address": "Endereço de carteira",
       "token": "Contrato de token",
-      "tx": "Hash de transação"
+      "tx": "Hash de transação",
+      "ens": "Nome ENS"
     },
     "result": {
-      "invalid": "Isso não parece um endereço nem um hash de transação. Endereços começam com 0x seguido de 40 caracteres; hashes de transação têm 64.",
-      "empty": "Primeiro cole um endereço ou um hash de transação.",
+      "invalid": "Isso não parece um endereço, nome ENS ou hash de transação. Endereços começam com 0x e têm 40 caracteres depois; hashes de transação têm 64; nomes ENS terminam em .eth.",
+      "empty": "Cole primeiro um endereço, nome ENS ou hash de transação.",
       "bad-checksum": "Este endereço não confere com o checksum, então provavelmente um caractere foi alterado ou digitado errado. Copie de novo da fonte original e nunca envie fundos para ele.",
       "not-found-tx": "Não encontramos esta transação em nenhuma rede compatível. Ela pode estar em outra rede ou ainda não ter sido transmitida.",
       "unavailable": "Não conseguimos acessar a blockchain agora. Tente de novo em um minuto.",
       "rate-limited": "Muitas pesquisas em pouco tempo. Espere um minuto e tente de novo.",
       "error": "Algo deu errado. Tente de novo.",
-      "choose": "Encontrado em mais de uma rede. Qual você quer abrir?"
+      "choose": "Encontrado em mais de uma rede. Qual você quer abrir?",
+      "ens-not-found": "{name} não aponta para nenhum endereço Ethereum. Confira a grafia: qualquer pessoa pode registrar um nome parecido."
     },
     "checking": "Verificando todas as redes compatíveis…",
     "partial": "Não foi possível verificar {chains} agora, então os resultados podem estar incompletos.",
@@ -707,7 +709,7 @@
         "Ethereum, BNB Chain, Base, Arbitrum e Polygon: a moeda nativa mais até 5 tokens",
         "Cada lote é lido no mesmo bloco, direto da rede",
         "Totais, valores em USD com preços da rede, ordenação e filtros",
-        "Exporte para CSV ou copie os endereços com ou sem saldo"
+        "Exporte para Excel, CSV ou JSON, ou copie os endereços com ou sem saldo"
       ],
       "howTo": [
         "Cole seus endereços, um por linha. Se quiser, coloque um rótulo depois de uma vírgula (0x…,Tesouraria) ou envie um arquivo CSV/TXT.",
@@ -737,7 +739,7 @@
         }
       ],
       "seoTitle": "Verificador de saldos em lote: 500 endereços | CRYPY",
-      "seoDescription": "Verifique saldos de moedas e tokens de até 500 endereços de uma vez na Ethereum, BNB Chain, Base, Arbitrum e Polygon e exporte para CSV."
+      "seoDescription": "Verifique saldos de moedas e tokens de até 500 endereços de uma vez na Ethereum, BNB Chain, Base, Arbitrum e Polygon e exporte para Excel ou CSV. Grátis."
     },
     "token-valuation": {
       "name": "Calculadora de oferta e avaliação de tokens",
@@ -1558,6 +1560,82 @@
       "seoTitle": "Verificador de segurança de sites cripto (phishing) | CRYPY",
       "seoDescription": "Verifique um site ou link cripto nas listas de phishing da MetaMask e da ScamSniffer e identifique domínios imitadores antes de conectar sua carteira.",
       "shortName": "Verificar site"
+    },
+    "add-network": {
+      "name": "Adicionar rede à carteira",
+      "question": "Como adiciono BNB Chain, Base ou Polygon à MetaMask?",
+      "description": "Adicione BNB Chain, Base, Arbitrum ou Polygon à MetaMask, Trust Wallet e outras carteiras com um clique, com o ID da chain, o RPC e o explorador corretos.",
+      "input": "Uma rede",
+      "cta": "Adicionar rede",
+      "features": [
+        "Um clique: sua carteira pede confirmação, nada é assinado",
+        "ID da chain, símbolo da moeda, RPC público e explorador oficial corretos",
+        "Funciona com MetaMask, Trust Wallet e outras carteiras EVM"
+      ],
+      "howTo": [
+        "Abra esta página no navegador da sua carteira ou conecte sua carteira.",
+        "Aperte “Adicionar … à carteira” na rede que você quer.",
+        "Confira os dados na carteira e confirme."
+      ],
+      "faq": [
+        {
+          "q": "É seguro apertar o botão?",
+          "a": "Sim. Ele só pede à sua carteira para adicionar ou selecionar uma rede; não pode assinar, enviar nem aprovar nada. Sua carteira mostra os dados e pede que você confirme."
+        },
+        {
+          "q": "Por que os dados do RPC importam?",
+          "a": "Sua carteira lê saldos e envia transações pelo endereço RPC da rede. Um RPC falso pode mostrar saldos falsos ou registrar quais endereços você usa, então só adicione redes de fontes em que você confia."
+        },
+        {
+          "q": "Como adiciono um token?",
+          "a": "Pesquise o endereço do contrato do token na CRYPY, leia a análise de segurança e aperte “Adicionar à carteira” na página do token. Tokens enviados por desconhecidos costumam ser golpes: você não precisa adicioná-los."
+        },
+        {
+          "q": "Nada acontece quando aperto o botão. Por quê?",
+          "a": "Nenhuma carteira foi encontrada na página. Abra a CRYPY no navegador do app da sua carteira, ou conecte a carteira pelo botão no topo, e aperte de novo. Algumas carteiras não aceitam adicionar redes assim: copie os dados à mão."
+        }
+      ],
+      "seoTitle": "Adicionar BNB Chain, Base e Polygon à MetaMask | CRYPY",
+      "seoDescription": "Adicione BNB Chain, Base, Arbitrum ou Polygon à MetaMask ou Trust Wallet com um clique, com o ID da chain, o RPC público e o explorador oficial corretos.",
+      "shortName": "Adicionar rede"
+    },
+    "contract-reader": {
+      "name": "Leitor de contratos",
+      "question": "O que este contrato inteligente diz agora?",
+      "description": "Leia qualquer contrato inteligente verificado na Ethereum, BNB Chain, Base, Arbitrum ou Polygon: dono, supply, taxas, saldos e todas as outras funções de leitura, sem carteira.",
+      "input": "Um endereço de contrato",
+      "cta": "Ler contrato",
+      "features": [
+        "Funções carregadas do código-fonte verificado do contrato no Sourcify",
+        "Proxies seguidos até o código que roda agora",
+        "Só leitura: sem carteira, nada é assinado ou enviado"
+      ],
+      "howTo": [
+        "Escolha a rede e cole o endereço do contrato.",
+        "Aperte “Carregar contrato”: as funções sem entradas são lidas na hora.",
+        "Preencha as entradas de qualquer outra função de leitura e aperte “Ler”."
+      ],
+      "faq": [
+        {
+          "q": "De onde vêm as funções?",
+          "a": "Do Sourcify, um serviço gratuito e aberto que confere o código-fonte publicado de um contrato com o código implantado na chain. Só contratos que batem (verificados) podem ser lidos aqui."
+        },
+        {
+          "q": "É seguro usar?",
+          "a": "Sim. A ferramenta só lê: cada chamada é um eth_call, que não pode mudar nada, e nenhuma carteira participa. As funções de escrita aparecem na lista, mas nunca são chamadas."
+        },
+        {
+          "q": "O que é um proxy?",
+          "a": "Um contrato que repassa cada chamada a outro contrato, a implementação, que o dono pode trocar. A CRYPY lê na chain a implementação atual e mostra as funções dela. Um contrato atualizável pode mudar as regras depois."
+        },
+        {
+          "q": "O contrato não está verificado. E agora?",
+          "a": "Sem código-fonte publicado, as funções não podem ser listadas. É motivo para mais cuidado: confira o token no Scanner de segurança de tokens antes de negociá-lo."
+        }
+      ],
+      "seoTitle": "Leitor de contratos inteligentes verificados | CRYPY",
+      "seoDescription": "Leia qualquer contrato inteligente verificado na Ethereum, BNB Chain, Base, Arbitrum ou Polygon: dono, supply, taxas e saldos. Só leitura, sem carteira.",
+      "shortName": "Leitor de contratos"
     }
   },
   "toolPage": {
@@ -1732,7 +1810,8 @@
       "unnamed": "Token sem nome",
       "linkWarningTitle": "O nome deste token contém um endereço da web",
       "linkWarning": "Tokens golpe muitas vezes colocam um site no nome para atrair as pessoas. Nunca visite links encontrados em nomes de tokens nem resgate tokens \"grátis\".",
-      "comingSoon": "As verificações de segurança completas deste token — honeypot, taxas, poderes do dono e holders — chegam no marco M5."
+      "comingSoon": "As verificações de segurança completas deste token — honeypot, taxas, poderes do dono e holders — chegam no marco M5.",
+      "readContract": "Ler contrato"
     },
     "tx": {
       "title": "Transação",
@@ -3161,6 +3240,27 @@
       },
       "whatNow": "Para desfazer uma delegação, use a opção da sua carteira para voltar a uma conta padrão. Só você pode fazer isso, pela sua carteira.",
       "whatNowDrainer": "Não envie moedas para este endereço: elas serão levadas. Passe o que sobrou para uma carteira nova com uma nova frase de recuperação e revogue as aprovações dela. Desfazer a delegação não adianta enquanto o ladrão tiver a chave."
+    },
+    "ens": {
+      "primary": "Nome ENS principal (definido pelo dono e conferido nos dois sentidos)"
+    },
+    "label": {
+      "add": "Adicionar seu rótulo",
+      "edit": "Editar rótulo",
+      "save": "Salvar",
+      "cancel": "Cancelar",
+      "remove": "Remover",
+      "inputLabel": "Seu rótulo para este endereço",
+      "placeholder": "Por exemplo: Minha Ledger, Depósito da exchange",
+      "local": "Salvo só neste navegador, no seu",
+      "book": "Catálogo de endereços",
+      "lookalike": "Atenção: este endereço parece “{label}” do seu catálogo de endereços, mas é outro endereço.",
+      "lookalikeText": "Os primeiros e últimos caracteres batem, os do meio não. Golpistas criam endereços assim para envenenar seu histórico. Nunca envie para ele por engano.",
+      "errors": {
+        "label": "Digite um rótulo primeiro.",
+        "full": "Seu catálogo de endereços está cheio (200 endereços). Remova um no catálogo primeiro.",
+        "invalid": "Este endereço não pode ser salvo."
+      }
     }
   },
   "wallet": {
@@ -3184,7 +3284,19 @@
     "close": "Fechar",
     "rejected": "A conexão foi cancelada na sua carteira.",
     "failed": "Não foi possível conectar. Tente de novo.",
-    "useMyWallet": "Usar minha carteira"
+    "useMyWallet": "Usar minha carteira",
+    "add": {
+      "network": "Adicionar {chain} à carteira",
+      "token": "Adicionar {symbol} à carteira",
+      "working": "Confira sua carteira…",
+      "networkAdded": "{chain} foi adicionada à sua carteira e selecionada.",
+      "networkAlready": "{chain} já está na sua carteira. Agora é a rede selecionada.",
+      "tokenAdded": "{symbol} agora aparece na sua carteira na {chain}.",
+      "rejected": "Você cancelou na carteira. Nada foi alterado.",
+      "unsupported": "Sua carteira não aceita este pedido. Adicione à mão com os dados mostrados aqui.",
+      "failed": "Sua carteira não respondeu. Tente de novo ou adicione à mão com os dados mostrados aqui.",
+      "connectFirst": "Nenhuma carteira de navegador encontrada nesta página. Conecte sua carteira e aperte o botão de novo."
+    }
   },
   "utilities": {
     "common": {
@@ -3347,7 +3459,27 @@
         "ownership-renounce": "Renúncia: depois disso, ninguém poderá usar as funções exclusivas do dono do contrato."
       },
       "heuristic": "Os alertas se baseiam na função e nos valores. Eles não verificam quem é o gastador.",
-      "ownAbi": "Decodificar com a ABI do próprio contrato"
+      "ownAbi": "Decodificar com a ABI do próprio contrato",
+      "verified": {
+        "title": "Decodificar com o código de um contrato verificado",
+        "intro": "Digite o contrato para o qual a transação foi enviada. As funções verificadas dele são carregadas do Sourcify, então qualquer uma pode ser decodificada, não só as conhecidas.",
+        "network": "Rede",
+        "address": "Endereço 0x… do contrato",
+        "load": "Carregar",
+        "loading": "Carregando…",
+        "loaded": "{name}: {count} funções carregadas.",
+        "decoded": "Decodificado com o código verificado de {name}",
+        "noMatch": "Esta chamada não é nenhuma das funções de {name}. É o contrato e a rede certos?",
+        "mismatch": "Uma função corresponde ao seletor, mas os dados não se encaixam nos parâmetros dela:",
+        "privacy": "Só o endereço do contrato é enviado à CRYPY. Os dados da chamada ficam no seu navegador.",
+        "errors": {
+          "address": "Digite o endereço de um contrato: 0x seguido de 40 caracteres.",
+          "no-code": "Não há contrato neste endereço nesta rede. Confira a rede, ou pode ser uma carteira.",
+          "not-verified": "O código-fonte deste contrato não está verificado no Sourcify, então as funções não podem ser mostradas. Código não verificado pede mais cuidado.",
+          "unavailable": "Não foi possível acessar o Sourcify ou a rede agora. Tente de novo em um minuto.",
+          "rate-limited": "Muitas solicitações em pouco tempo. Aguarde um minuto e tente de novo."
+        }
+      }
     },
     "balance-scanner": {
       "label": "Endereço de carteira",
@@ -3478,7 +3610,7 @@
       "copyWithBalance": "Copiar endereços com saldo",
       "copyEmpty": "Copiar endereços vazios",
       "copied": "Copiado",
-      "export": "Exportar CSV",
+      "export": "Exportar",
       "table": {
         "index": "#",
         "label": "Rótulo",
@@ -3585,6 +3717,11 @@
         "warning": "Serviços de nós públicos (como PublicNode, dRPC e o nó próprio de cada rede) verão seu endereço IP e as carteiras que você escaneia. A CRYPY não as vê. Se esses nós não conseguirem ler algumas carteiras, você pode concluí-las nos servidores da CRYPY com um clique.",
         "finishOnServer": "Concluir nos servidores da CRYPY",
         "scannedInBrowser": "escaneado no seu navegador"
+      },
+      "exportFormats": {
+        "xlsx": "Excel (.xlsx)",
+        "csv": "CSV",
+        "json": "JSON (valores exatos)"
       }
     },
     "token-security": {
@@ -4925,6 +5062,59 @@
         "too-long": "Esse link é longo demais.",
         "rateLimited": "Muitas verificações em pouco tempo. Espere um minuto e tente de novo.",
         "unavailable": "A verificação não pôde ser feita agora. Tente de novo em um minuto."
+      }
+    },
+    "addNetwork": {
+      "networkName": "Nome da rede",
+      "rpc": "URL do RPC",
+      "chainId": "ID da chain",
+      "symbol": "Símbolo da moeda",
+      "explorer": "Explorador de blocos",
+      "builtIn": "A Ethereum já vem em todas as carteiras: o botão só a seleciona.",
+      "safetyTitle": "Só adicione redes de fontes em que você confia",
+      "safety": "O endereço RPC de uma rede decide o que sua carteira mostra. Um falso pode mostrar saldos que você não tem, esconder transações e registrar seus endereços. Os dados acima são nós públicos gratuitos (PublicNode e os das próprias redes) e os exploradores oficiais. Sua carteira ainda pede que você confirme.",
+      "tokens": "Para adicionar um token, abra a página dele (pesquise o endereço do contrato) e aperte “Adicionar à carteira” lá, depois de ler a análise de segurança:",
+      "tokensLink": "Scanner de segurança de tokens"
+    },
+    "contractReader": {
+      "network": "Rede",
+      "address": "Endereço do contrato",
+      "addressPlaceholder": "Endereço 0x… do contrato",
+      "load": "Carregar contrato",
+      "loading": "Carregando…",
+      "example": "Teste um exemplo (USDC)",
+      "verified": "Código-fonte publicado e conferido com o código implantado.",
+      "verifiedExact": "Verificado no Sourcify (correspondência exata)",
+      "verifiedPartial": "Verificado no Sourcify",
+      "proxy": "Proxy: o código que roda é {name}",
+      "proxyUnverified": "O código da implementação não está verificado: só as funções do próprio proxy aparecem.",
+      "proxyImplementationOnly": "O proxy em si não está verificado; as funções vêm da implementação verificada para a qual ele aponta agora.",
+      "counts": "{read} funções de leitura, {write} funções de escrita.",
+      "readTitle": "Funções de leitura",
+      "noReads": "Este contrato não tem funções de leitura.",
+      "inputsTitle": "Entradas",
+      "read": "Ler",
+      "reading": "Lendo…",
+      "writeTitle": "Funções de escrita",
+      "writeNote": "Só para consulta. A CRYPY nunca envia transações por esta ferramenta; mudar o estado de um contrato exige sua carteira e a confirmação dela.",
+      "decodeLink": "Decodificar uma transação para este contrato →",
+      "sourcify": "Ver o código no Sourcify",
+      "noValue": "Nenhum valor retornado.",
+      "withDecimals": "{decimals} casas decimais",
+      "argHint": "Números em decimal ou hex 0x; listas e tuplas em JSON, por exemplo [\"0x…\", \"5\"].",
+      "results": {
+        "reverted": "O contrato recusou essas entradas (revert).",
+        "bad-args": "Uma entrada não corresponde ao tipo. Confira cada campo.",
+        "unknown-function": "Esta função não está no código verificado do contrato.",
+        "not-read": "Aqui só é possível chamar funções de leitura.",
+        "failed": "A rede não respondeu. Tente de novo."
+      },
+      "errors": {
+        "address": "Digite o endereço de um contrato: 0x seguido de 40 caracteres.",
+        "no-code": "Não há contrato neste endereço nesta rede. Confira a rede, ou pode ser uma carteira.",
+        "not-verified": "O código-fonte deste contrato não está verificado no Sourcify, então as funções não podem ser mostradas. Código não verificado pede mais cuidado.",
+        "unavailable": "Não foi possível acessar o Sourcify ou a rede agora. Tente de novo em um minuto.",
+        "rate-limited": "Muitas solicitações em pouco tempo. Aguarde um minuto e tente de novo."
       }
     }
   },

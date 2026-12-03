@@ -17,6 +17,7 @@ import { shortenId } from "@/lib/format/amount";
 import { localePath } from "@/lib/routes";
 import { pageAccess } from "@/server/page-guard";
 import { AddressQrButton } from "@/components/entity/address-qr";
+import { AddressIdentity } from "@/components/entity/address-identity";
 import { addressQrProps } from "@/components/entity/address-qr-props";
 import { cachedActivity, formatCursor } from "@/server/services/activity";
 import { chainScopeFor } from "@/server/services/chain-scope";
@@ -116,6 +117,7 @@ async function ActivityContent({
         idActions={<AddressQrButton address={result.address} {...qr} />}
         links={links}
       >
+        <AddressIdentity address={result.address} locale={locale} />
         <p className="max-w-3xl text-sm text-muted-foreground">{t("entity.activity.intro")}</p>
       </EntityHeader>
       <AddressTabs

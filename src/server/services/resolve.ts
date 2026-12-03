@@ -39,7 +39,11 @@ export type ResolveResult =
       overview: string;
       /** Chains that answered but where the address shows no activity. */
       inactive: ChainKey[];
+      /** The ENS name that was searched, when the address came from one (F-247). */
+      ens?: string;
     }
+  /** A well-formed `.eth` name that points to no Ethereum address. */
+  | { status: "ens-not-found"; name: string }
   | { status: "tx"; hash: string; found: TxLookup[]; unavailable: ChainKey[]; target: string | null; choices: Choice[] }
   | { status: "not-found"; kind: "tx"; unavailable: ChainKey[] }
   | { status: "unavailable"; unavailable: ChainKey[] };

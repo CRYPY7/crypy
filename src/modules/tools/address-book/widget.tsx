@@ -1,15 +1,13 @@
 "use client";
 
-import { useId, useMemo, useState, useSyncExternalStore } from "react";
+import { useId, useState } from "react";
 import { FieldError, LinkButton, Notice, Panel, fill, inputClass } from "../shared/ui";
+import { useBook, writeSaved } from "./store";
 import {
-  ADDRESS_BOOK_KEY,
-  type Book,
   MAX_ENTRIES,
   type Family,
   addEntry,
   checkAddress,
-  emptyBook,
   matchAddress,
   mergeBooks,
   parseBook,
@@ -46,44 +44,12 @@ export interface AddressBookStrings {
   local: string;
 }
 
-/** The book as a small external store over localStorage (all tabs in step; private mode keeps it for the visit). */
-const listeners = new Set<() => void>();
-let memoryCopy: string | null = null;
-function readSaved(): string | null {
-  try {
-    return window.localStorage.getItem(ADDRESS_BOOK_KEY) ?? memoryCopy;
-  } catch {
-    return memoryCopy;
-  }
-}
-function writeSaved(book: Book) {
-  memoryCopy = serializeBook(book);
-  try {
-    window.localStorage.setItem(ADDRESS_BOOK_KEY, memoryCopy);
-  } catch {
-    // Storage blocked or full: the in-memory copy keeps this visit working.
-  }
-  for (const listener of listeners) listener();
-}
-function subscribeSaved(listener: () => void) {
-  const onStorage = (event: StorageEvent) => {
-    if (event.key === ADDRESS_BOOK_KEY) listener();
-  };
-  listeners.add(listener);
-  window.addEventListener("storage", onStorage);
-  return () => {
-    listeners.delete(listener);
-    window.removeEventListener("storage", onStorage);
-  };
-}
-
 const button =
   "inline-flex h-10 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50";
 
 export function AddressBook({ strings }: { strings: AddressBookStrings }) {
   const id = useId();
-  const raw = useSyncExternalStore(subscribeSaved, readSaved, () => undefined);
-  const book = useMemo(() => (raw === undefined ? emptyBook : parseBook(raw)), [raw]);
+  const book = useBook();
   const [probe, setProbe] = useState("");
   const [address, setAddress] = useState("");
   const [label, setLabel] = useState("");

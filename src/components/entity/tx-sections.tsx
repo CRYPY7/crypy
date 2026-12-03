@@ -10,6 +10,7 @@ import { localePath, toolPath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import type { DecodeResult, DecodedValue } from "@/modules/tools/tx-decoder/decode";
 import { permissionGroups } from "@/lib/tx/actions";
+import { SavedLabel } from "./own-label";
 
 type T = Awaited<ReturnType<typeof getTranslations>>;
 
@@ -44,15 +45,18 @@ function functionName(call: DecodeResult | null): string | null {
 
 export function AddressLink({ address, locale, short = false }: { address: string; locale: Locale; short?: boolean }) {
   return (
-    <Link
-      href={localePath(locale, `/address/${address}`)}
-      prefetch={false}
-      className="technical text-sm text-primary hover:underline"
-      title={address}
-      dir="ltr"
-    >
-      {short ? shortenId(address) : address}
-    </Link>
+    <>
+      <Link
+        href={localePath(locale, `/address/${address}`)}
+        prefetch={false}
+        className="technical text-sm text-primary hover:underline"
+        title={address}
+        dir="ltr"
+      >
+        {short ? shortenId(address) : address}
+      </Link>
+      <SavedLabel address={address} />
+    </>
   );
 }
 

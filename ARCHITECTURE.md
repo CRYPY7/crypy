@@ -348,7 +348,10 @@ crypy/
 
 - No seed phrase / private key fields; no auto signing. The only transaction CRYPY ever prepares is a revoke (M6),
   built in the browser by `src/wallets/evm/revoke.ts` and signed only in the user's wallet (see §10b). The only
-  message CRYPY ever asks to sign is the sign-in message (M8, see §10c).
+  message CRYPY ever asks to sign is the sign-in message (M8, see §10c). The only other wallet requests are Add
+  Network / Add Token (X-03, §12y): `wallet_switchEthereumChain`, `wallet_addEthereumChain` (details from
+  `config/chains.ts` only) and `wallet_watchAsset`, each after a click and confirmed in the wallet; none can sign,
+  send or approve.
 - Secrets server-only (`src/server/*` imports `server-only`); only `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` public (domain-restricted to crypy.org + localhost in Reown).
 - CSP `connect-src` lists only the RPC hosts and WalletConnect/Reown services in use; add a host there when adding a provider the browser talks to.
 - Result pages that call providers are rate-limited per visitor (`page-guard.ts`), `noindex` and disallowed in robots.txt.
@@ -1050,6 +1053,35 @@ DEX decoders, per chain family:                      (one per DEX design)
 - **Signature Safety Checker:** `modules/tools/signature-decoder/decode.ts` adds `transaction` and `authorization`
   kinds, `safe-tx` typed data, SIWE domain vs the site entered, `verdictOf` (never "safe") and `addressesIn`
   (for the opt-in list check; only addresses are sent).
+
+## 12y. Free-tools batch 2 (2026-12-02)
+
+- **Labels (F-014):** `modules/tools/address-book/store.ts` (the localStorage store, shared), `book.ts` `labelOf` /
+  `setLabel`; `components/entity/own-label.tsx` (`OwnLabel` with look-alike warning, `SavedLabel` chip) used by
+  `components/entity/address-identity.tsx` in the headers of the three address pages and by `AddressLink`
+  (transaction pages). Nothing leaves the browser.
+- **ENS (F-247, F-248):** `server/services/ens.ts`: `ensAddressOf(name)` / `ensNameOf(address)` through viem's ENS
+  actions on Ethereum (`getEvmClient`, Universal Resolver `0xeeee…eeee`; the reverse answer is forward-verified by
+  the resolver, and a returned name must equal its ENSIP-15 normalized form). `lib/search/classify.ts` adds
+  `ens-name`; `services/lookups.ts` `resolveInput()` turns a name into its address before `cachedResolve` (new result
+  `ens-not-found`), used by `/api/v1/search/resolve` and `/search`.
+- **Add Network / Add Token (X-03):** `wallets/evm/wallet-add.ts` (pure: EIP-3085 parameters from `config/chains.ts`,
+  switch → 4902 → add, then EIP-747 `wallet_watchAsset`), `wallets/evm/wallet-add-runner.ts` (connected wallet's
+  provider), `wallets/add-to-wallet.tsx` (button: connected wallet, else the injected one, else the connect dialog).
+  None of these requests can sign or move funds (see §10). Tool `add-network` (server-rendered list + buttons).
+- **Contract Reader / verified ABI (F-186, F-024):** `lib/contracts/abi.ts` (pure: `cleanFunctions` keeps only
+  well-formed function entries — names, types and nesting checked, ≤ 400 functions, ≤ 32 params; canonical
+  signatures incl. tuples; `decodeWithAbi`; `parseArg` strict typed inputs; `outputFields` JSON-safe values).
+  `server/contracts/abi.ts` `contractAbi(chain, address)`: Sourcify v2 `fields=abi,proxyResolution,compilation.name`
+  (in-memory memo, 1 day / 1 h for not found, ≤ 4 MB answers) + EIP-1967 implementation slot read on-chain.
+  `GET /api/v1/contract/abi` (adds `no-code` via `getCode`) and `POST /api/v1/contract/read` (≤ 40 calls, ≤ 100 KB
+  body; only view/pure functions of the verified ABI, arguments parsed by type; `readContract` through the
+  provider rotation; revert ≠ outage). Both use the search limiter and record outcomes `contract-abi` /
+  `contract-read`. Tool `contract-reader` (Developer); `modules/tools/tx-decoder/verified-abi.tsx` in the
+  Transaction Decoder (sends only the contract address).
+- **Excel / JSON export (X-07):** `lib/export/xlsx.ts` (dependency-free one-sheet .xlsx: stored ZIP with CRC-32,
+  inline strings, bold frozen header, Normal style); `modules/tools/batch-balance/results.ts` `exportTable` (shared by
+  `toCsv`), `toXlsxRows`, `toJson`.
 
 ## 13. Performance budget
 

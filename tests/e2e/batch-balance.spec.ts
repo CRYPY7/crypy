@@ -33,11 +33,27 @@ test("scans both chains, each at its own block, and never sends labels", async (
   expect(eth).not.toBe(bsc);
   expect(bodies.length).toBeGreaterThanOrEqual(1);
   expect(bodies.join(" ")).not.toContain("Secret label");
-  // CSV is built in the browser.
-  const download = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Export CSV" }).filter({ visible: true }).first().click();
-  const file = await download;
-  expect(file.suggestedFilename()).toMatch(/^crypy-balances-.*\.csv$/);
+  // CSV, Excel and JSON are built in the browser (X-07).
+  const menu = page.getByTestId("export-menu").filter({ visible: true }).first();
+  for (const [option, extension] of [
+    ["CSV", "csv"],
+    ["Excel (.xlsx)", "xlsx"],
+    ["JSON (exact amounts)", "json"],
+  ] as const) {
+    await menu.locator("summary").click();
+    const download = page.waitForEvent("download");
+    await menu.getByRole("button", { name: option }).click();
+    const file = await download;
+    expect(file.suggestedFilename()).toMatch(new RegExp(`^crypy-balances-.*\\.${extension}$`));
+    if (extension === "json") {
+      const json = JSON.parse(await (await import("node:fs/promises")).readFile((await file.path())!, "utf8"));
+      expect(json.rows.map((r: { label: string }) => r.label)).toContain("Secret label");
+    }
+    if (extension === "xlsx") {
+      const bytes = await (await import("node:fs/promises")).readFile((await file.path())!);
+      expect(bytes.subarray(0, 2).toString()).toBe("PK");
+    }
+  }
 });
 
 test("a list typed before the page's code has loaded is kept", async ({ page }) => {

@@ -60,25 +60,27 @@
     "developer": "Developer"
   },
   "search": {
-    "label": "Search a wallet address, token contract or transaction hash",
-    "placeholder": "0x… address, token contract or transaction hash",
-    "compactPlaceholder": "Address, token or tx hash",
+    "label": "Search a wallet address, ENS name, token contract or transaction hash",
+    "placeholder": "0x… address, name.eth, token contract or transaction hash",
+    "compactPlaceholder": "Address, name.eth, token or tx hash",
     "submit": "Scan",
     "detects": "Detects automatically:",
     "types": {
       "address": "Wallet address",
       "token": "Token contract",
-      "tx": "Transaction hash"
+      "tx": "Transaction hash",
+      "ens": "ENS name"
     },
     "result": {
-      "invalid": "This doesn't look like an address or transaction hash. Addresses start with 0x and have 40 characters after it; transaction hashes have 64.",
-      "empty": "Paste an address or transaction hash first.",
+      "invalid": "This doesn't look like an address, ENS name or transaction hash. Addresses start with 0x and have 40 characters after it; transaction hashes have 64; ENS names end in .eth.",
+      "empty": "Paste an address, ENS name or transaction hash first.",
       "bad-checksum": "This address doesn't match its checksum, so a character was probably changed or mistyped. Copy it again from the original source, and never send funds to it.",
       "not-found-tx": "We couldn't find this transaction on any supported network. It may be on another network, or not broadcast yet.",
       "unavailable": "We couldn't reach the blockchain right now. Please try again in a minute.",
       "rate-limited": "Too many searches in a short time. Please wait a minute and try again.",
       "error": "Something went wrong. Please try again.",
-      "choose": "Found on more than one chain. Which one do you want to open?"
+      "choose": "Found on more than one chain. Which one do you want to open?",
+      "ens-not-found": "{name} doesn't point to any Ethereum address. Check the spelling; anyone can register a similar name."
     },
     "checking": "Checking every supported chain…",
     "partial": "{chains} couldn't be checked right now, so results may be incomplete.",
@@ -707,7 +709,7 @@
         "Ethereum, BNB Chain, Base, Arbitrum and Polygon, the native coin plus up to 5 tokens",
         "Every batch read at the same block, straight from the chain",
         "Totals, USD values from on-chain prices, sorting and filters",
-        "Export to CSV or copy the addresses with or without a balance"
+        "Export to Excel, CSV or JSON, or copy the addresses with or without a balance"
       ],
       "howTo": [
         "Paste your addresses, one per line. Add a label after a comma if you like (0x…,Treasury), or upload a CSV/TXT file.",
@@ -737,7 +739,7 @@
         }
       ],
       "seoTitle": "Batch Wallet Balance Checker: 500 Addresses | CRYPY",
-      "seoDescription": "Check coin and token balances for up to 500 addresses at once on Ethereum, BNB Chain, Base, Arbitrum and Polygon, then export to CSV. Free."
+      "seoDescription": "Check coin and token balances for up to 500 addresses at once on Ethereum, BNB Chain, Base, Arbitrum and Polygon, then export to Excel or CSV. Free."
     },
     "token-valuation": {
       "name": "Token Supply & Valuation Calculator",
@@ -1558,6 +1560,82 @@
       "seoTitle": "Crypto Website Safety Check: Phishing Site Checker | CRYPY",
       "seoDescription": "Check a crypto website or link against MetaMask's and ScamSniffer's phishing blocklists and spot look-alike domains, before you connect your wallet.",
       "shortName": "Site Check"
+    },
+    "add-network": {
+      "name": "Add Network to Wallet",
+      "question": "How do I add BNB Chain, Base or Polygon to MetaMask?",
+      "description": "Add BNB Chain, Base, Arbitrum or Polygon to MetaMask, Trust Wallet and other wallets in one click, with the correct chain ID, RPC and explorer.",
+      "input": "A network",
+      "cta": "Add network",
+      "features": [
+        "One click: your wallet asks you to confirm, nothing is signed",
+        "Correct chain ID, coin symbol, public RPC and official explorer",
+        "Works with MetaMask, Trust Wallet and other EVM wallets"
+      ],
+      "howTo": [
+        "Open this page in your wallet's browser, or connect your wallet.",
+        "Press “Add … to wallet” on the network you want.",
+        "Check the details in your wallet and confirm."
+      ],
+      "faq": [
+        {
+          "q": "Is it safe to press the button?",
+          "a": "Yes. It only asks your wallet to add or select a network; it can't sign, send or approve anything. Your wallet shows the details and asks you to confirm."
+        },
+        {
+          "q": "Why do the RPC details matter?",
+          "a": "Your wallet reads balances and sends transactions through the network's RPC address. A fake RPC can show false balances or record which addresses you use, so only add networks from sources you trust."
+        },
+        {
+          "q": "How do I add a token?",
+          "a": "Search the token's contract address on CRYPY, read its security check, then press “Add to wallet” on the token page. Tokens sent to you by strangers are often scams: you don't need to add them."
+        },
+        {
+          "q": "Nothing happens when I press the button. Why?",
+          "a": "No wallet was found on the page. Open CRYPY inside your wallet app's browser, or connect your wallet with the button at the top, then press it again. Some wallets don't support adding networks this way: copy the details by hand."
+        }
+      ],
+      "seoTitle": "Add BNB Chain, Base, Polygon to MetaMask | CRYPY",
+      "seoDescription": "Add BNB Chain, Base, Arbitrum or Polygon to MetaMask or Trust Wallet in one click, with the correct chain ID, public RPC and official explorer.",
+      "shortName": "Add Network"
+    },
+    "contract-reader": {
+      "name": "Contract Reader",
+      "question": "What does this smart contract say right now?",
+      "description": "Read any verified smart contract on Ethereum, BNB Chain, Base, Arbitrum or Polygon: owner, supply, fees, balances and every other read function, without a wallet.",
+      "input": "A contract address",
+      "cta": "Read contract",
+      "features": [
+        "Functions loaded from the contract's verified source on Sourcify",
+        "Proxies followed to the code that runs now",
+        "Read-only: no wallet, nothing signed or sent"
+      ],
+      "howTo": [
+        "Choose the network and paste the contract address.",
+        "Press “Load contract”: functions without inputs are read at once.",
+        "Fill in the inputs of any other read function and press “Read”."
+      ],
+      "faq": [
+        {
+          "q": "Where do the functions come from?",
+          "a": "From Sourcify, a free and open service that checks a contract's published source code against the code deployed on the chain. Only matching (verified) contracts can be read here."
+        },
+        {
+          "q": "Is it safe to use?",
+          "a": "Yes. The tool only reads: every call is an eth_call, which can't change anything, and no wallet is involved. Write functions are listed but never called."
+        },
+        {
+          "q": "What is a proxy?",
+          "a": "A contract that forwards every call to another contract, its implementation, which its owner can replace. CRYPY reads the current implementation from the chain and shows its functions. An upgradeable contract can change its rules later."
+        },
+        {
+          "q": "The contract isn't verified. What now?",
+          "a": "Without published source code the functions can't be listed. That's a reason for extra care: check the token with the Token Security Scanner before trading it."
+        }
+      ],
+      "seoTitle": "Smart Contract Reader: Read Any Verified Contract | CRYPY",
+      "seoDescription": "Read any verified smart contract on Ethereum, BNB Chain, Base, Arbitrum or Polygon: owner, supply, fees and balances. Read-only, no wallet needed.",
+      "shortName": "Contract Reader"
     }
   },
   "toolPage": {
@@ -1732,7 +1810,8 @@
       "unnamed": "Unnamed token",
       "linkWarningTitle": "This token's name contains a web address",
       "linkWarning": "Scam tokens often put a website in their name to lure people. Never visit links found in token names or claim \"free\" tokens.",
-      "comingSoon": "Full security checks for this token — honeypot, taxes, owner powers and holders — arrive in milestone M5."
+      "comingSoon": "Full security checks for this token — honeypot, taxes, owner powers and holders — arrive in milestone M5.",
+      "readContract": "Read contract"
     },
     "tx": {
       "title": "Transaction",
@@ -3161,6 +3240,27 @@
       },
       "whatNow": "To undo a delegation, use your wallet's option to switch back to a standard account. Only you can do it, from your wallet.",
       "whatNowDrainer": "Don't send coins to this address: they'll be swept away. Move anything left to a new wallet with a new recovery phrase, and revoke its approvals. Undoing the delegation doesn't help while the thief has the key."
+    },
+    "ens": {
+      "primary": "Primary ENS name (set by the owner, checked both ways)"
+    },
+    "label": {
+      "add": "Add your label",
+      "edit": "Edit label",
+      "save": "Save",
+      "cancel": "Cancel",
+      "remove": "Remove",
+      "inputLabel": "Your label for this address",
+      "placeholder": "For example: My Ledger, Exchange deposit",
+      "local": "Saved only in this browser, in your",
+      "book": "Address Book",
+      "lookalike": "Careful: this address looks like “{label}” in your Address Book, but it's a different address.",
+      "lookalikeText": "Its first and last characters match, the middle doesn't. Scammers make addresses like this to poison your history. Never send to it by mistake.",
+      "errors": {
+        "label": "Type a label first.",
+        "full": "Your Address Book is full (200 addresses). Remove one in the Address Book first.",
+        "invalid": "This address can't be saved."
+      }
     }
   },
   "wallet": {
@@ -3184,7 +3284,19 @@
     "close": "Close",
     "rejected": "Connection was cancelled in your wallet.",
     "failed": "Couldn't connect. Please try again.",
-    "useMyWallet": "Use my wallet"
+    "useMyWallet": "Use my wallet",
+    "add": {
+      "network": "Add {chain} to wallet",
+      "token": "Add {symbol} to wallet",
+      "working": "Check your wallet…",
+      "networkAdded": "{chain} was added to your wallet and selected.",
+      "networkAlready": "{chain} is already in your wallet. It's now the selected network.",
+      "tokenAdded": "{symbol} is now shown in your wallet on {chain}.",
+      "rejected": "You cancelled in your wallet. Nothing was changed.",
+      "unsupported": "Your wallet doesn't support this request. Add it by hand with the details shown here.",
+      "failed": "Your wallet didn't answer. Try again, or add it by hand with the details shown here.",
+      "connectFirst": "No browser wallet found on this page. Connect your wallet, then press the button again."
+    }
   },
   "utilities": {
     "common": {
@@ -3347,7 +3459,27 @@
         "ownership-renounce": "Renounce: nobody will be able to use the contract's owner-only functions afterwards."
       },
       "heuristic": "Warnings are based on the function and its values. They don't check who the spender is.",
-      "ownAbi": "Decode it with the contract’s own ABI"
+      "ownAbi": "Decode it with the contract’s own ABI",
+      "verified": {
+        "title": "Decode with a verified contract's code",
+        "intro": "Enter the contract the transaction was sent to. Its verified functions are loaded from Sourcify, so any of its functions can be decoded, not only the well-known ones.",
+        "network": "Network",
+        "address": "0x… contract address",
+        "load": "Load",
+        "loading": "Loading…",
+        "loaded": "{name}: {count} functions loaded.",
+        "decoded": "Decoded with the verified code of {name}",
+        "noMatch": "This call isn't one of {name}'s functions. Is it the right contract and network?",
+        "mismatch": "A function matches the selector, but the data doesn't fit its parameters:",
+        "privacy": "Only the contract address is sent to CRYPY. The call data stays in your browser.",
+        "errors": {
+          "address": "Enter a contract address: 0x followed by 40 characters.",
+          "no-code": "There's no contract at this address on this network. Check the network, or it may be a wallet.",
+          "not-verified": "This contract's source code isn't verified on Sourcify, so its functions can't be shown. Unverified code deserves extra care.",
+          "unavailable": "Sourcify or the network couldn't be reached right now. Please try again in a minute.",
+          "rate-limited": "Too many requests in a short time. Please wait a minute and try again."
+        }
+      }
     },
     "balance-scanner": {
       "label": "Wallet address",
@@ -3478,7 +3610,7 @@
       "copyWithBalance": "Copy addresses with a balance",
       "copyEmpty": "Copy empty addresses",
       "copied": "Copied",
-      "export": "Export CSV",
+      "export": "Export",
       "table": {
         "index": "#",
         "label": "Label",
@@ -3585,6 +3717,11 @@
         "warning": "Public node services (such as PublicNode, dRPC and each chain's own node) will see your IP address and the wallets you scan. CRYPY doesn't see them. If those nodes can't read some wallets, you can finish them on CRYPY's servers with one click.",
         "finishOnServer": "Finish them on CRYPY's servers",
         "scannedInBrowser": "scanned in your browser"
+      },
+      "exportFormats": {
+        "xlsx": "Excel (.xlsx)",
+        "csv": "CSV",
+        "json": "JSON (exact amounts)"
       }
     },
     "token-security": {
@@ -4926,6 +5063,59 @@
         "rateLimited": "Too many checks in a short time. Wait a minute and try again.",
         "unavailable": "The check couldn't run right now. Try again in a minute."
       }
+    },
+    "addNetwork": {
+      "networkName": "Network name",
+      "rpc": "RPC URL",
+      "chainId": "Chain ID",
+      "symbol": "Currency symbol",
+      "explorer": "Block explorer",
+      "builtIn": "Ethereum is built into every wallet: the button only selects it.",
+      "safetyTitle": "Only add networks from sources you trust",
+      "safety": "A network's RPC address decides what your wallet shows. A fake one can show balances you don't have, hide transactions and log your addresses. The details above are free public nodes (PublicNode and the networks' own) and the official explorers. Your wallet still asks you to confirm.",
+      "tokens": "To add a token, open its page (search its contract address) and press “Add to wallet” there, after reading its security check:",
+      "tokensLink": "Token Security Scanner"
+    },
+    "contractReader": {
+      "network": "Network",
+      "address": "Contract address",
+      "addressPlaceholder": "0x… contract address",
+      "load": "Load contract",
+      "loading": "Loading…",
+      "example": "Try an example (USDC)",
+      "verified": "Source code published and matched to the deployed code.",
+      "verifiedExact": "Verified on Sourcify (exact match)",
+      "verifiedPartial": "Verified on Sourcify",
+      "proxy": "Proxy: the code that runs is {name}",
+      "proxyUnverified": "The implementation's source isn't verified: only the proxy's own functions are shown.",
+      "proxyImplementationOnly": "The proxy itself isn't verified; its functions come from the verified implementation it points to now.",
+      "counts": "{read} read functions, {write} write functions.",
+      "readTitle": "Read functions",
+      "noReads": "This contract has no read functions.",
+      "inputsTitle": "Inputs",
+      "read": "Read",
+      "reading": "Reading…",
+      "writeTitle": "Write functions",
+      "writeNote": "Listed for reference only. CRYPY never sends transactions from this tool; changing a contract's state needs your wallet and its confirmation.",
+      "decodeLink": "Decode a transaction to this contract →",
+      "sourcify": "View source on Sourcify",
+      "noValue": "No value returned.",
+      "withDecimals": "{decimals} decimals",
+      "argHint": "Numbers in decimal or 0x hex; lists and tuples as JSON, for example [\"0x…\", \"5\"].",
+      "results": {
+        "reverted": "The contract refused these inputs (reverted).",
+        "bad-args": "An input doesn't match its type. Check each field.",
+        "unknown-function": "This function isn't in the contract's verified code.",
+        "not-read": "Only read functions can be called here.",
+        "failed": "The network didn't answer. Please try again."
+      },
+      "errors": {
+        "address": "Enter a contract address: 0x followed by 40 characters.",
+        "no-code": "There's no contract at this address on this network. Check the network, or it may be a wallet.",
+        "not-verified": "This contract's source code isn't verified on Sourcify, so its functions can't be shown. Unverified code deserves extra care.",
+        "unavailable": "Sourcify or the network couldn't be reached right now. Please try again in a minute.",
+        "rate-limited": "Too many requests in a short time. Please wait a minute and try again."
+      }
     }
   },
   "seo": {
@@ -5421,7 +5611,9 @@
         "site-check": "Website Safety Check",
         "address-flags": "Drainer address check",
         "account": "Sign-in, watchlist and alerts",
-        "pages": "Server errors (any page)"
+        "pages": "Server errors (any page)",
+        "contract-abi": "Contract code (Sourcify)",
+        "contract-read": "Contract Reader reads"
       }
     },
     "providerHealth": {

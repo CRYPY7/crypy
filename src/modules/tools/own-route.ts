@@ -36,4 +36,6 @@ export const ownRouteTools: readonly ToolId[] = [
   "nft-uri-decoder",
   "calldata-gas",
   "site-checker",
+  "add-network",
+  "contract-reader",
 ];

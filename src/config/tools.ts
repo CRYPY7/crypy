@@ -51,6 +51,8 @@ export const toolIds = [
   "nft-uri-decoder",
   "calldata-gas",
   "site-checker",
+  "add-network",
+  "contract-reader",
 ] as const;
 export type ToolId = (typeof toolIds)[number];
 
@@ -91,7 +93,9 @@ export type ToolIconName =
   | "git-compare"
   | "image"
   | "gauge"
-  | "globe";
+  | "globe"
+  | "network"
+  | "book-open-check";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -201,6 +205,15 @@ export const tools: readonly ToolDefinition[] = [
   { id: "nft-uri-decoder", category: "developer", icon: "image", status: "live", milestone: "U5", isNew: true },
   { id: "calldata-gas", category: "developer", icon: "gauge", status: "live", milestone: "U5", isNew: true },
   { id: "site-checker", category: "security", icon: "globe", status: "live", milestone: "U6", isNew: true },
+  { id: "add-network", category: "wallet", icon: "network", status: "live", milestone: "U7", isNew: true },
+  {
+    id: "contract-reader",
+    category: "developer",
+    icon: "book-open-check",
+    status: "live",
+    milestone: "U7",
+    isNew: true,
+  },
 ];
 
 export function getTool(id: string): ToolDefinition | undefined {

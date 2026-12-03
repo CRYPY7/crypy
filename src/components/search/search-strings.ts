@@ -19,6 +19,7 @@ export async function getSearchStrings(): Promise<SearchStrings> {
       empty: t("search.result.empty"),
       "bad-checksum": t("search.result.bad-checksum"),
       "not-found-tx": t("search.result.not-found-tx"),
+      "ens-not-found": t.raw("search.result.ens-not-found") as string,
       unavailable: t("search.result.unavailable"),
       "rate-limited": t("search.result.rate-limited"),
       error: t("search.result.error"),

@@ -13,6 +13,7 @@ import {
   decodeCallData,
   normaliseHex,
 } from "./decode";
+import { VerifiedAbi, type VerifiedAbiStrings } from "./verified-abi";
 
 export interface TxDecoderStrings {
   label: string;
@@ -43,6 +44,7 @@ export interface TxDecoderStrings {
   functions: Record<FunctionKey, string>;
   warnings: Record<WarningCode, string>;
   heuristic: string;
+  verified: VerifiedAbiStrings;
 }
 
 interface Context {
@@ -64,6 +66,7 @@ export function TxDecoder({
   searchPath,
   abiPath,
   knownCount,
+  chains,
 }: {
   strings: TxDecoderStrings;
   common: CommonStrings;
@@ -72,6 +75,7 @@ export function TxDecoder({
   searchPath: string;
   abiPath: string;
   knownCount: number;
+  chains: { key: string; name: string }[];
 }) {
   const id = useId();
   const [text, setText] = useState("");
@@ -118,6 +122,8 @@ export function TxDecoder({
           )}
         </div>
       )}
+
+      <VerifiedAbi data={normaliseHex(deferred)} strings={strings.verified} chains={chains} locale={locale} />
 
       <div className="mt-4 flex justify-end gap-4 border-t border-border pt-4">
         <LinkButton onClick={() => setText(EXAMPLE)}>{common.example}</LinkButton>

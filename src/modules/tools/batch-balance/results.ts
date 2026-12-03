@@ -182,15 +182,18 @@ export function plainAmount(raw: string, decimals: number): string {
   return fraction ? `${value / base}.${fraction}` : (value / base).toString();
 }
 
-export function toCsv(
+type ExportHeaders = { label: string; address: string; chain: string; type: string; value: string; status: string };
+
+/** The exported table: header and rows, amounts as exact plain decimals, value in USD (2 decimals) or "". */
+export function exportTable(
   rows: ScanRow[],
   assets: ScanAsset[],
   prices: ScanPrices,
-  headers: { label: string; address: string; chain: string; type: string; value: string; status: string },
+  headers: ExportHeaders,
   chainName: (key: string) => string,
   typeName: (type: AccountType | null) => string,
   statusName: (status: ScanRow["status"]) => string,
-): string {
+): { head: string[]; body: string[][] } {
   const head = [
     headers.label,
     headers.address,
@@ -200,7 +203,7 @@ export function toCsv(
     headers.value,
     headers.status,
   ];
-  const lines = rows.map((row) => {
+  const body = rows.map((row) => {
     const cells = assets.map((asset) => {
       const raw = row.balances[asset.key];
       const deployment = asset.chains[row.chain];
@@ -216,6 +219,67 @@ export function toCsv(
       statusName(row.status),
     ];
   });
+  return { head, body };
+}
+
+export function toCsv(...args: Parameters<typeof exportTable>): string {
+  const { head, body } = exportTable(...args);
   // A byte-order mark lets Excel open UTF-8 labels correctly.
-  return "﻿" + [head, ...lines].map((cells) => cells.map((c) => safeCell(String(c))).join(",")).join("\r\n");
+  return "\ufeff" + [head, ...body].map((cells) => cells.map((c) => safeCell(String(c))).join(",")).join("\r\n");
+}
+
+/**
+ * Rows for the Excel export (X-07): the same table, with amounts and values as numbers so they can be added up.
+ * Excel keeps 15 significant digits; the CSV and JSON files keep every digit.
+ */
+export function toXlsxRows(...args: Parameters<typeof exportTable>): (string | number | null)[][] {
+  const { head, body } = exportTable(...args);
+  const assetCount = args[1].length;
+  const numeric = (i: number) => i >= 4 && i < 4 + assetCount + 1;
+  return [head, ...body.map((cells) => cells.map((c, i) => (numeric(i) ? (c === "" ? null : Number(c)) : c)))];
+}
+
+/** The JSON export (X-07): exact amounts as decimal strings, raw integers and decimals, per address and chain. */
+export function toJson(
+  rows: ScanRow[],
+  assets: ScanAsset[],
+  prices: ScanPrices,
+  scannedAt: Date,
+  blocks: Record<string, string>,
+): string {
+  return JSON.stringify(
+    {
+      source: "CRYPY Batch Balance Scanner",
+      scannedAt: scannedAt.toISOString(),
+      blocks,
+      pricesUsd: "Estimated from on-chain DEX prices at scan time; null when no reliable price.",
+      rows: rows.map((row) => ({
+        label: row.entry.label,
+        address: row.entry.address,
+        chain: row.chain,
+        type: row.type,
+        status: row.status,
+        block: row.block,
+        balances: assets.flatMap((asset) => {
+          const raw = row.balances[asset.key];
+          const deployment = asset.chains[row.chain];
+          if (raw === undefined || !deployment) return [];
+          const usd = cellUsd(row, asset, prices);
+          return [
+            {
+              symbol: asset.symbol,
+              contract: deployment.address,
+              decimals: deployment.decimals,
+              raw,
+              amount: raw === null ? null : plainAmount(raw, deployment.decimals),
+              usd: usd === null ? null : Math.round(usd * 100) / 100,
+            },
+          ];
+        }),
+        valueUsd: row.status === "ok" ? Math.round(rowUsd(row, assets, prices) * 100) / 100 : null,
+      })),
+    },
+    null,
+    2,
+  );
 }

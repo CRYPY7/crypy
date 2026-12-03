@@ -10,6 +10,8 @@ import {
   safeCell,
   summarize,
   toCsv,
+  toJson,
+  toXlsxRows,
   viewRows,
 } from "@/modules/tools/batch-balance/results";
 
@@ -172,5 +174,43 @@ describe("results", () => {
     );
     expect(csv.startsWith("﻿Label,Address")).toBe(true);
     expect(csv).toContain(`"'=HYPERLINK(""x"")",${A},ethereum,wallet,1.5,2.5,3002.50,ok`);
+  });
+
+  it("Excel rows keep the same table with numbers, and JSON keeps exact amounts (X-07)", () => {
+    const headers = {
+      label: "Label",
+      address: "Address",
+      chain: "Chain",
+      type: "Type",
+      value: "Value",
+      status: "Status",
+    };
+    const xlsx = toXlsxRows(
+      rows,
+      [native, usdt],
+      prices,
+      headers,
+      (k) => k,
+      (t) => t ?? "",
+      (s) => s,
+    );
+    expect(xlsx[0]).toEqual(["Label", "Address", "Chain", "Type", native.symbol, usdt.symbol, "Value", "Status"]);
+    // Formula-like labels stay text in Excel (inline strings are never run).
+    expect(xlsx[1]).toEqual(['=HYPERLINK("x")', A, "ethereum", "wallet", 1.5, 2.5, 3002.5, "ok"]);
+    const failed = xlsx.find((r) => r[7] === "failed")!;
+    expect(failed[6]).toBeNull();
+
+    const json = JSON.parse(
+      toJson(rows, [native, usdt], prices, new Date("2026-12-02T10:00:00Z"), { ethereum: "100" }),
+    );
+    expect(json.scannedAt).toBe("2026-12-02T10:00:00.000Z");
+    const first = json.rows[0];
+    expect(first.address).toBe(A);
+    expect(first.balances.find((b: { symbol: string }) => b.symbol === usdt.symbol)).toMatchObject({
+      raw: "2500000",
+      amount: "2.5",
+      decimals: 6,
+    });
+    expect(first.valueUsd).toBe(3002.5);
   });
 });

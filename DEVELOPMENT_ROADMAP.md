@@ -29,7 +29,8 @@ owner). The Sheet is the source of truth for "later" and "don't make"; FEATURE_R
 
 ### Stage E — make first: free tools (now, in this order)
 
-#1–#4 ✅ built 2026-12-02 (wallet-safety batch 1, PROGRESS.md); next: #5–#9.
+#1–#4 ✅ built 2026-12-02 (wallet-safety batch 1); #5–#9 ✅ built 2026-12-02 (free-tools batch 2; PROGRESS.md).
+Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe wallet, lawyer review).
 
 1. **Signature Safety Checker** (X-01): paste a signature request; plain-words warning for Permit, Permit2,
    approve-all and marketplace orders (builds on the EIP-712 decoder).

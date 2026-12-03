@@ -60,25 +60,27 @@
     "developer": "开发者"
   },
   "search": {
-    "label": "搜索钱包地址、代币合约或交易哈希",
-    "placeholder": "0x… 地址、代币合约或交易哈希",
-    "compactPlaceholder": "地址、代币或交易哈希",
+    "label": "搜索钱包地址、ENS 名称、代币合约或交易哈希",
+    "placeholder": "0x… 地址、name.eth、代币合约或交易哈希",
+    "compactPlaceholder": "地址、name.eth、代币或交易哈希",
     "submit": "扫描",
     "detects": "自动识别：",
     "types": {
       "address": "钱包地址",
       "token": "代币合约",
-      "tx": "交易哈希"
+      "tx": "交易哈希",
+      "ens": "ENS 名称"
     },
     "result": {
-      "invalid": "这看起来不是地址或交易哈希。地址以 0x 开头，后面有 40 个字符；交易哈希有 64 个字符。",
-      "empty": "请先粘贴地址或交易哈希。",
+      "invalid": "这看起来不像地址、ENS 名称或交易哈希。地址以 0x 开头，后面有 40 个字符；交易哈希有 64 个；ENS 名称以 .eth 结尾。",
+      "empty": "请先粘贴地址、ENS 名称或交易哈希。",
       "bad-checksum": "此地址与其校验和不符，很可能有字符被改动或输错。请从原始来源重新复制，切勿向其转账。",
       "not-found-tx": "在所有支持的网络上都找不到这笔交易。它可能在其他网络上，或尚未广播。",
       "unavailable": "暂时无法连接区块链。请在一分钟后重试。",
       "rate-limited": "短时间内搜索次数过多。请等待一分钟后重试。",
       "error": "出了点问题。请重试。",
-      "choose": "在多条链上都找到了。您想打开哪一个？"
+      "choose": "在多条链上都找到了。您想打开哪一个？",
+      "ens-not-found": "{name} 没有指向任何以太坊地址。请检查拼写：任何人都可以注册相似的名称。"
     },
     "checking": "正在检查所有支持的链…",
     "partial": "暂时无法检查 {chains}，结果可能不完整。",
@@ -707,7 +709,7 @@
         "Ethereum、BNB Chain、Base、Arbitrum 和 Polygon：原生币加最多 5 个代币",
         "每批都在同一区块直接从链上读取",
         "总额、按链上价格计算的美元价值、排序和筛选",
-        "导出 CSV，或复制有余额或无余额的地址"
+        "导出为 Excel、CSV 或 JSON，或复制有余额或无余额的地址"
       ],
       "howTo": [
         "粘贴地址，每行一个。可以在逗号后加标签（0x…,金库），或上传 CSV/TXT 文件。",
@@ -737,7 +739,7 @@
         }
       ],
       "seoTitle": "批量钱包余额检查：500 个地址 | CRYPY",
-      "seoDescription": "一次检查最多 500 个地址在 Ethereum、BNB Chain、Base、Arbitrum 和 Polygon 上的原生币和代币余额，并导出 CSV。"
+      "seoDescription": "一次检查最多 500 个地址在 Ethereum、BNB Chain、Base、Arbitrum 和 Polygon 上的原生币和代币余额，并导出为 Excel 或 CSV。免费。"
     },
     "token-valuation": {
       "name": "代币供应量与估值计算器",
@@ -1558,6 +1560,82 @@
       "seoTitle": "加密网站安全检查：钓鱼网站检测 | CRYPY",
       "seoDescription": "用 MetaMask 和 ScamSniffer 的钓鱼黑名单检查加密网站或链接，并在连接钱包前识别仿冒域名。",
       "shortName": "网站检查"
+    },
+    "add-network": {
+      "name": "添加网络到钱包",
+      "question": "如何把 BNB Chain、Base 或 Polygon 添加到 MetaMask？",
+      "description": "一键把 BNB Chain、Base、Arbitrum 或 Polygon 添加到 MetaMask、Trust Wallet 等钱包，链 ID、RPC 和浏览器都准确无误。",
+      "input": "一个网络",
+      "cta": "添加网络",
+      "features": [
+        "一键完成：钱包会请你确认，不签署任何内容",
+        "准确的链 ID、货币符号、公共 RPC 和官方浏览器",
+        "支持 MetaMask、Trust Wallet 和其他 EVM 钱包"
+      ],
+      "howTo": [
+        "在钱包的内置浏览器中打开此页面，或连接你的钱包。",
+        "在需要的网络上按“将 … 添加到钱包”。",
+        "在钱包中核对信息并确认。"
+      ],
+      "faq": [
+        {
+          "q": "按这个按钮安全吗？",
+          "a": "安全。它只请求钱包添加或切换网络，无法签名、发送或授权任何东西。钱包会显示详细信息并请你确认。"
+        },
+        {
+          "q": "为什么 RPC 信息很重要？",
+          "a": "钱包通过网络的 RPC 地址读取余额并发送交易。虚假的 RPC 可能显示假余额或记录你使用的地址，所以只添加来自可信来源的网络。"
+        },
+        {
+          "q": "如何添加代币？",
+          "a": "在 CRYPY 搜索代币的合约地址，阅读安全检查，然后在代币页面按“添加到钱包”。陌生人发给你的代币多半是骗局，不需要添加。"
+        },
+        {
+          "q": "按了按钮没有反应，为什么？",
+          "a": "页面上没有找到钱包。请在钱包 App 的内置浏览器中打开 CRYPY，或用顶部按钮连接钱包，然后再按一次。有些钱包不支持用这种方式添加网络：请手动复制信息。"
+        }
+      ],
+      "seoTitle": "一键添加 BNB Chain、Base、Polygon 到 MetaMask | CRYPY",
+      "seoDescription": "一键把 BNB Chain、Base、Arbitrum 或 Polygon 添加到 MetaMask 或 Trust Wallet，链 ID、公共 RPC 和官方浏览器准确无误。",
+      "shortName": "添加网络"
+    },
+    "contract-reader": {
+      "name": "合约读取器",
+      "question": "这个智能合约现在显示什么？",
+      "description": "无需钱包即可读取 Ethereum、BNB Chain、Base、Arbitrum 或 Polygon 上任何已验证的智能合约：所有者、供应量、费用、余额以及其他所有读取函数。",
+      "input": "一个合约地址",
+      "cta": "读取合约",
+      "features": [
+        "函数来自合约在 Sourcify 上已验证的源代码",
+        "自动跟随代理合约到当前运行的代码",
+        "只读：无需钱包，不签名也不发送任何内容"
+      ],
+      "howTo": [
+        "选择网络并粘贴合约地址。",
+        "按“加载合约”：没有输入的函数会立即读取。",
+        "填写其他读取函数的输入，然后按“读取”。"
+      ],
+      "faq": [
+        {
+          "q": "函数从哪里来？",
+          "a": "来自 Sourcify，这是一个免费开放的服务，会把合约公开的源代码与链上部署的代码进行比对。只有匹配（已验证）的合约才能在这里读取。"
+        },
+        {
+          "q": "使用安全吗？",
+          "a": "安全。这个工具只读取：每次调用都是 eth_call，不会改变任何东西，也不涉及钱包。写入函数只会列出，从不调用。"
+        },
+        {
+          "q": "什么是代理合约？",
+          "a": "代理合约会把每次调用转发给另一个合约，即实现合约，所有者可以替换它。CRYPY 从链上读取当前的实现合约并显示它的函数。可升级的合约以后可能改变规则。"
+        },
+        {
+          "q": "合约没有验证，怎么办？",
+          "a": "没有公开源代码就无法列出函数。这本身就需要多加小心：交易前请先用代币安全扫描器检查该代币。"
+        }
+      ],
+      "seoTitle": "智能合约读取器：读取任何已验证合约 | CRYPY",
+      "seoDescription": "读取 Ethereum、BNB Chain、Base、Arbitrum 或 Polygon 上任何已验证的智能合约：所有者、供应量、费用和余额。只读，无需钱包。",
+      "shortName": "合约读取器"
     }
   },
   "toolPage": {
@@ -1732,7 +1810,8 @@
       "unnamed": "未命名代币",
       "linkWarningTitle": "此代币名称中包含网址",
       "linkWarning": "骗局代币常在名称中放网址来引诱人们。切勿访问代币名称中的链接，也不要领取\"免费\"代币。",
-      "comingSoon": "此代币的完整安全检查——貔貅、税费、所有者权限和持有者——将在里程碑 M5 推出。"
+      "comingSoon": "此代币的完整安全检查——貔貅、税费、所有者权限和持有者——将在里程碑 M5 推出。",
+      "readContract": "读取合约"
     },
     "tx": {
       "title": "交易",
@@ -3161,6 +3240,27 @@
       },
       "whatNow": "要撤销委托，请使用钱包里切换回标准账户的选项。只有你能在自己的钱包里操作。",
       "whatNowDrainer": "不要向这个地址转币：币会被转走。把剩余资产转到一个使用新助记词的新钱包，并撤销它的授权。只要盗贼还掌握私钥，撤销委托就没有用。"
+    },
+    "ens": {
+      "primary": "主 ENS 名称（由所有者设置，已双向核对）"
+    },
+    "label": {
+      "add": "添加你的标签",
+      "edit": "编辑标签",
+      "save": "保存",
+      "cancel": "取消",
+      "remove": "删除",
+      "inputLabel": "你给这个地址的标签",
+      "placeholder": "例如：我的 Ledger、交易所充值地址",
+      "local": "只保存在此浏览器中，位于你的",
+      "book": "地址簿",
+      "lookalike": "注意：这个地址看起来像你地址簿中的“{label}”，但它是另一个地址。",
+      "lookalikeText": "它的开头和结尾字符相同，中间却不同。骗子会制造这样的地址来污染你的交易记录。千万不要误转到这个地址。",
+      "errors": {
+        "label": "请先输入标签。",
+        "full": "你的地址簿已满（200 个地址）。请先在地址簿中删除一个。",
+        "invalid": "无法保存此地址。"
+      }
     }
   },
   "wallet": {
@@ -3184,7 +3284,19 @@
     "close": "关闭",
     "rejected": "已在钱包中取消连接。",
     "failed": "无法连接。请重试。",
-    "useMyWallet": "使用我的钱包"
+    "useMyWallet": "使用我的钱包",
+    "add": {
+      "network": "将 {chain} 添加到钱包",
+      "token": "将 {symbol} 添加到钱包",
+      "working": "请查看你的钱包…",
+      "networkAdded": "{chain} 已添加到你的钱包并被选中。",
+      "networkAlready": "{chain} 已在你的钱包中，现在已切换为当前网络。",
+      "tokenAdded": "{symbol} 现在会显示在你钱包的 {chain} 网络中。",
+      "rejected": "你在钱包中取消了，没有任何更改。",
+      "unsupported": "你的钱包不支持此请求。请使用这里显示的信息手动添加。",
+      "failed": "你的钱包没有响应。请重试，或使用这里显示的信息手动添加。",
+      "connectFirst": "此页面上没有找到浏览器钱包。请连接钱包，然后再按一次按钮。"
+    }
   },
   "utilities": {
     "common": {
@@ -3347,7 +3459,27 @@
         "ownership-renounce": "放弃所有权：此后任何人都无法使用合约的所有者专用函数。"
       },
       "heuristic": "警告基于函数和数值，不会检查使用方是谁。",
-      "ownAbi": "用合约自己的 ABI 解码"
+      "ownAbi": "用合约自己的 ABI 解码",
+      "verified": {
+        "title": "用已验证合约的代码解码",
+        "intro": "输入交易发送到的合约。它的已验证函数会从 Sourcify 加载，因此任何函数都能解码，而不仅是常见函数。",
+        "network": "网络",
+        "address": "0x… 合约地址",
+        "load": "加载",
+        "loading": "加载中…",
+        "loaded": "{name}：已加载 {count} 个函数。",
+        "decoded": "已使用 {name} 的已验证代码解码",
+        "noMatch": "这个调用不是 {name} 的任何函数。合约和网络正确吗？",
+        "mismatch": "有函数与选择器匹配，但数据与其参数不符：",
+        "privacy": "只有合约地址会发送给 CRYPY。调用数据保留在你的浏览器中。",
+        "errors": {
+          "address": "请输入合约地址：0x 后跟 40 个字符。",
+          "no-code": "该网络上这个地址没有合约。请检查网络，或者它可能是一个钱包。",
+          "not-verified": "这个合约的源代码未在 Sourcify 验证，因此无法显示其函数。未验证的代码需要格外小心。",
+          "unavailable": "暂时无法连接 Sourcify 或网络，请一分钟后重试。",
+          "rate-limited": "短时间内请求过多，请等一分钟再试。"
+        }
+      }
     },
     "balance-scanner": {
       "label": "钱包地址",
@@ -3478,7 +3610,7 @@
       "copyWithBalance": "复制有余额的地址",
       "copyEmpty": "复制空地址",
       "copied": "已复制",
-      "export": "导出 CSV",
+      "export": "导出",
       "table": {
         "index": "#",
         "label": "标签",
@@ -3585,6 +3717,11 @@
         "warning": "公共节点服务（如 PublicNode、dRPC 以及各链自己的节点）会看到你的 IP 地址和你扫描的钱包。CRYPY 看不到这些。如果这些节点无法读取某些钱包，你可以一键在 CRYPY 服务器上完成它们。",
         "finishOnServer": "在 CRYPY 服务器上完成",
         "scannedInBrowser": "在你的浏览器中扫描"
+      },
+      "exportFormats": {
+        "xlsx": "Excel（.xlsx）",
+        "csv": "CSV",
+        "json": "JSON（精确数量）"
       }
     },
     "token-security": {
@@ -4925,6 +5062,59 @@
         "too-long": "这个链接太长了。",
         "rateLimited": "短时间内检查次数过多。请等一分钟再试。",
         "unavailable": "暂时无法检查。请一分钟后再试。"
+      }
+    },
+    "addNetwork": {
+      "networkName": "网络名称",
+      "rpc": "RPC URL",
+      "chainId": "链 ID",
+      "symbol": "货币符号",
+      "explorer": "区块浏览器",
+      "builtIn": "每个钱包都内置了以太坊：按钮只会切换到它。",
+      "safetyTitle": "只添加来自可信来源的网络",
+      "safety": "网络的 RPC 地址决定你的钱包显示什么。虚假的 RPC 可能显示你并不拥有的余额、隐藏交易并记录你的地址。上面的信息来自免费的公共节点（PublicNode 和各网络官方节点）以及官方浏览器。你的钱包仍会请你确认。",
+      "tokens": "要添加代币，请打开它的页面（搜索合约地址），先阅读安全检查，再在那里按“添加到钱包”：",
+      "tokensLink": "代币安全扫描器"
+    },
+    "contractReader": {
+      "network": "网络",
+      "address": "合约地址",
+      "addressPlaceholder": "0x… 合约地址",
+      "load": "加载合约",
+      "loading": "加载中…",
+      "example": "试试示例（USDC）",
+      "verified": "源代码已公开，并与链上部署的代码一致。",
+      "verifiedExact": "已在 Sourcify 验证（完全匹配）",
+      "verifiedPartial": "已在 Sourcify 验证",
+      "proxy": "代理合约：实际运行的代码是 {name}",
+      "proxyUnverified": "实现合约的代码未验证：只显示代理合约自身的函数。",
+      "proxyImplementationOnly": "代理合约本身未验证；函数来自它当前指向的已验证实现合约。",
+      "counts": "{read} 个读取函数，{write} 个写入函数。",
+      "readTitle": "读取函数",
+      "noReads": "这个合约没有读取函数。",
+      "inputsTitle": "输入",
+      "read": "读取",
+      "reading": "读取中…",
+      "writeTitle": "写入函数",
+      "writeNote": "仅供参考。CRYPY 从不通过此工具发送交易；更改合约状态需要你的钱包并由你确认。",
+      "decodeLink": "解码发送到此合约的交易 →",
+      "sourcify": "在 Sourcify 查看源代码",
+      "noValue": "没有返回值。",
+      "withDecimals": "{decimals} 位小数",
+      "argHint": "数字可用十进制或 0x 十六进制；列表和元组用 JSON，例如 [\"0x…\", \"5\"]。",
+      "results": {
+        "reverted": "合约拒绝了这些输入（revert）。",
+        "bad-args": "有输入与其类型不符，请检查每个字段。",
+        "unknown-function": "这个函数不在合约的已验证代码中。",
+        "not-read": "这里只能调用读取函数。",
+        "failed": "网络没有响应，请重试。"
+      },
+      "errors": {
+        "address": "请输入合约地址：0x 后跟 40 个字符。",
+        "no-code": "该网络上这个地址没有合约。请检查网络，或者它可能是一个钱包。",
+        "not-verified": "这个合约的源代码未在 Sourcify 验证，因此无法显示其函数。未验证的代码需要格外小心。",
+        "unavailable": "暂时无法连接 Sourcify 或网络，请一分钟后重试。",
+        "rate-limited": "短时间内请求过多，请等一分钟再试。"
       }
     }
   },

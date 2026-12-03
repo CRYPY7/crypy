@@ -7,6 +7,7 @@ import { WALLET_FLAG_KEY, type WalletActions, type WalletState, type WalletStrin
 import { createWalletConfig } from "./config";
 import { previewRevoke, runRevoke } from "./revoke-runner";
 import { runSignIn } from "./sign-in-runner";
+import { runAddNetwork, runAddToken } from "./wallet-add-runner";
 import { WalletDialog } from "./wallet-dialog";
 
 const config = createWalletConfig();
@@ -22,13 +23,15 @@ interface RuntimeProps {
 }
 
 /**
- * The only wallet actions: revoke (M6) and sign-in (M8). Nothing runs until the person clicks Revoke or Sign in and
+ * The only wallet actions: revoke (M6), sign-in (M8) and add network/token (X-03). Nothing runs until the person clicks Revoke or Sign in and
  * confirms in their wallet.
  */
 const actions: WalletActions = {
   previewRevoke: (request) => previewRevoke(config, request),
   revoke: (request, onStep) => runRevoke(config, request, onStep),
   signIn: () => runSignIn(config),
+  addNetwork: (chainId) => runAddNetwork(config, chainId),
+  addToken: (chainId, token) => runAddToken(config, chainId, token),
 };
 
 /**

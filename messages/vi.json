@@ -60,25 +60,27 @@
     "developer": "Nhà phát triển"
   },
   "search": {
-    "label": "Tìm địa chỉ ví, hợp đồng token hoặc mã hash giao dịch",
-    "placeholder": "0x… địa chỉ, hợp đồng token hoặc hash giao dịch",
-    "compactPlaceholder": "Địa chỉ, token hoặc hash giao dịch",
+    "label": "Tìm địa chỉ ví, tên ENS, hợp đồng token hoặc mã hash giao dịch",
+    "placeholder": "Địa chỉ 0x…, tên.eth, hợp đồng token hoặc mã hash giao dịch",
+    "compactPlaceholder": "Địa chỉ, tên.eth, token hoặc hash",
     "submit": "Quét",
     "detects": "Tự động nhận diện:",
     "types": {
       "address": "Địa chỉ ví",
       "token": "Hợp đồng token",
-      "tx": "Hash giao dịch"
+      "tx": "Hash giao dịch",
+      "ens": "Tên ENS"
     },
     "result": {
-      "invalid": "Đây không giống địa chỉ hay hash giao dịch. Địa chỉ bắt đầu bằng 0x, theo sau là 40 ký tự; hash giao dịch có 64 ký tự.",
-      "empty": "Hãy dán một địa chỉ hoặc hash giao dịch trước.",
+      "invalid": "Đây không giống địa chỉ, tên ENS hay mã hash giao dịch. Địa chỉ bắt đầu bằng 0x và có 40 ký tự phía sau; mã hash giao dịch có 64 ký tự; tên ENS kết thúc bằng .eth.",
+      "empty": "Hãy dán địa chỉ, tên ENS hoặc mã hash giao dịch trước.",
       "bad-checksum": "Địa chỉ này không khớp với mã kiểm tra (checksum), nên rất có thể một ký tự đã bị đổi hoặc gõ sai. Hãy sao chép lại từ nguồn gốc và tuyệt đối không gửi tiền vào địa chỉ này.",
       "not-found-tx": "Chúng tôi không tìm thấy giao dịch này trên mạng nào được hỗ trợ. Có thể nó nằm trên mạng khác hoặc chưa được phát đi.",
       "unavailable": "Hiện không kết nối được với blockchain. Vui lòng thử lại sau một phút.",
       "rate-limited": "Tìm kiếm quá nhiều trong thời gian ngắn. Vui lòng đợi một phút rồi thử lại.",
       "error": "Đã xảy ra lỗi. Vui lòng thử lại.",
-      "choose": "Tìm thấy trên nhiều mạng. Bạn muốn mở mạng nào?"
+      "choose": "Tìm thấy trên nhiều mạng. Bạn muốn mở mạng nào?",
+      "ens-not-found": "{name} không trỏ đến địa chỉ Ethereum nào. Hãy kiểm tra chính tả: ai cũng có thể đăng ký một tên tương tự."
     },
     "checking": "Đang kiểm tra mọi mạng được hỗ trợ…",
     "partial": "Hiện chưa kiểm tra được {chains}, nên kết quả có thể chưa đầy đủ.",
@@ -707,7 +709,7 @@
         "Ethereum, BNB Chain, Base, Arbitrum và Polygon: coin gốc cộng tối đa 5 token",
         "Mỗi lô được đọc tại cùng một khối, trực tiếp từ mạng",
         "Tổng, giá trị USD theo giá on-chain, sắp xếp và bộ lọc",
-        "Xuất CSV hoặc sao chép các địa chỉ có hoặc không có số dư"
+        "Xuất ra Excel, CSV hoặc JSON, hoặc sao chép các địa chỉ có hoặc không có số dư"
       ],
       "howTo": [
         "Dán các địa chỉ, mỗi dòng một địa chỉ. Có thể thêm nhãn sau dấu phẩy (0x…,Quỹ) hoặc tải lên tệp CSV/TXT.",
@@ -737,7 +739,7 @@
         }
       ],
       "seoTitle": "Kiểm tra số dư ví hàng loạt: 500 địa chỉ | CRYPY",
-      "seoDescription": "Kiểm tra số dư coin và token của tối đa 500 địa chỉ cùng lúc trên Ethereum, BNB Chain, Base, Arbitrum và Polygon và xuất ra CSV."
+      "seoDescription": "Kiểm tra số dư coin và token của tối đa 500 địa chỉ cùng lúc trên Ethereum, BNB Chain, Base, Arbitrum và Polygon, rồi xuất ra Excel hoặc CSV. Miễn phí."
     },
     "token-valuation": {
       "name": "Máy tính nguồn cung và định giá token",
@@ -1558,6 +1560,82 @@
       "seoTitle": "Kiểm tra an toàn trang web crypto: phát hiện lừa đảo | CRYPY",
       "seoDescription": "Kiểm tra trang web hoặc liên kết crypto trong danh sách chặn lừa đảo của MetaMask và ScamSniffer, và phát hiện tên miền giả mạo trước khi kết nối ví.",
       "shortName": "Kiểm tra trang"
+    },
+    "add-network": {
+      "name": "Thêm mạng vào ví",
+      "question": "Làm sao thêm BNB Chain, Base hoặc Polygon vào MetaMask?",
+      "description": "Thêm BNB Chain, Base, Arbitrum hoặc Polygon vào MetaMask, Trust Wallet và các ví khác chỉ với một cú nhấp, với chain ID, RPC và trình khám phá chính xác.",
+      "input": "Một mạng",
+      "cta": "Thêm mạng",
+      "features": [
+        "Một cú nhấp: ví yêu cầu bạn xác nhận, không ký gì cả",
+        "Chain ID, ký hiệu tiền, RPC công khai và trình khám phá chính thức chính xác",
+        "Dùng được với MetaMask, Trust Wallet và các ví EVM khác"
+      ],
+      "howTo": [
+        "Mở trang này trong trình duyệt của ví, hoặc kết nối ví của bạn.",
+        "Bấm “Thêm … vào ví” ở mạng bạn muốn.",
+        "Kiểm tra thông tin trong ví rồi xác nhận."
+      ],
+      "faq": [
+        {
+          "q": "Bấm nút có an toàn không?",
+          "a": "Có. Nút chỉ yêu cầu ví thêm hoặc chọn một mạng; nó không thể ký, gửi hay phê duyệt bất cứ thứ gì. Ví sẽ hiển thị thông tin và yêu cầu bạn xác nhận."
+        },
+        {
+          "q": "Vì sao thông tin RPC quan trọng?",
+          "a": "Ví đọc số dư và gửi giao dịch qua địa chỉ RPC của mạng. RPC giả có thể hiển thị số dư sai hoặc ghi lại những địa chỉ bạn dùng, vì vậy chỉ thêm mạng từ nguồn bạn tin tưởng."
+        },
+        {
+          "q": "Làm sao thêm token?",
+          "a": "Tìm địa chỉ hợp đồng của token trên CRYPY, đọc phần kiểm tra bảo mật rồi bấm “Thêm vào ví” trên trang token. Token do người lạ gửi thường là lừa đảo: bạn không cần thêm chúng."
+        },
+        {
+          "q": "Bấm nút mà không có gì xảy ra. Tại sao?",
+          "a": "Không tìm thấy ví trên trang. Hãy mở CRYPY trong trình duyệt của ứng dụng ví, hoặc kết nối ví bằng nút ở trên cùng, rồi bấm lại. Một số ví không hỗ trợ thêm mạng theo cách này: hãy sao chép thông tin thủ công."
+        }
+      ],
+      "seoTitle": "Thêm BNB Chain, Base, Polygon vào MetaMask | CRYPY",
+      "seoDescription": "Thêm BNB Chain, Base, Arbitrum hoặc Polygon vào MetaMask hay Trust Wallet chỉ với một cú nhấp, với chain ID, RPC công khai và trình khám phá chính xác.",
+      "shortName": "Thêm mạng"
+    },
+    "contract-reader": {
+      "name": "Trình đọc hợp đồng",
+      "question": "Hợp đồng thông minh này đang cho biết điều gì?",
+      "description": "Đọc mọi hợp đồng thông minh đã xác minh trên Ethereum, BNB Chain, Base, Arbitrum hoặc Polygon: chủ sở hữu, nguồn cung, phí, số dư và mọi hàm đọc khác, không cần ví.",
+      "input": "Một địa chỉ hợp đồng",
+      "cta": "Đọc hợp đồng",
+      "features": [
+        "Các hàm được tải từ mã nguồn đã xác minh của hợp đồng trên Sourcify",
+        "Theo dõi proxy tới đúng mã đang chạy hiện tại",
+        "Chỉ đọc: không cần ví, không ký hay gửi gì cả"
+      ],
+      "howTo": [
+        "Chọn mạng và dán địa chỉ hợp đồng.",
+        "Bấm “Tải hợp đồng”: các hàm không có đầu vào được đọc ngay.",
+        "Điền đầu vào cho các hàm đọc khác rồi bấm “Đọc”."
+      ],
+      "faq": [
+        {
+          "q": "Các hàm lấy từ đâu?",
+          "a": "Từ Sourcify, một dịch vụ mở và miễn phí đối chiếu mã nguồn công bố của hợp đồng với mã đã triển khai trên chuỗi. Chỉ những hợp đồng khớp (đã xác minh) mới đọc được ở đây."
+        },
+        {
+          "q": "Dùng có an toàn không?",
+          "a": "Có. Công cụ chỉ đọc: mỗi lệnh gọi là một eth_call, không thể thay đổi gì, và không cần ví. Các hàm ghi chỉ được liệt kê, không bao giờ được gọi."
+        },
+        {
+          "q": "Proxy là gì?",
+          "a": "Là hợp đồng chuyển mọi lệnh gọi sang một hợp đồng khác, gọi là hợp đồng triển khai, mà chủ sở hữu có thể thay thế. CRYPY đọc hợp đồng triển khai hiện tại từ chuỗi và hiển thị các hàm của nó. Hợp đồng có thể nâng cấp có thể thay đổi quy tắc sau này."
+        },
+        {
+          "q": "Hợp đồng chưa được xác minh. Phải làm sao?",
+          "a": "Không có mã nguồn công bố thì không thể liệt kê các hàm. Đó là lý do để cẩn thận hơn: hãy kiểm tra token bằng Trình quét bảo mật token trước khi giao dịch."
+        }
+      ],
+      "seoTitle": "Trình đọc hợp đồng thông minh đã xác minh | CRYPY",
+      "seoDescription": "Đọc mọi hợp đồng thông minh đã xác minh trên Ethereum, BNB Chain, Base, Arbitrum hoặc Polygon: chủ sở hữu, nguồn cung, phí và số dư. Không cần ví.",
+      "shortName": "Đọc hợp đồng"
     }
   },
   "toolPage": {
@@ -1732,7 +1810,8 @@
       "unnamed": "Token chưa đặt tên",
       "linkWarningTitle": "Tên token này chứa địa chỉ web",
       "linkWarning": "Token lừa đảo thường đặt trang web trong tên để dụ người dùng. Đừng bao giờ truy cập liên kết trong tên token hay nhận token \"miễn phí\".",
-      "comingSoon": "Kiểm tra bảo mật đầy đủ cho token này — honeypot, thuế, quyền chủ sở hữu và người nắm giữ — sẽ có ở giai đoạn M5."
+      "comingSoon": "Kiểm tra bảo mật đầy đủ cho token này — honeypot, thuế, quyền chủ sở hữu và người nắm giữ — sẽ có ở giai đoạn M5.",
+      "readContract": "Đọc hợp đồng"
     },
     "tx": {
       "title": "Giao dịch",
@@ -3161,6 +3240,27 @@
       },
       "whatNow": "Để hủy ủy quyền, hãy dùng tùy chọn chuyển về tài khoản tiêu chuẩn trong ví. Chỉ bạn mới làm được, từ ví của mình.",
       "whatNowDrainer": "Đừng gửi coin tới địa chỉ này: chúng sẽ bị chuyển đi ngay. Chuyển mọi thứ còn lại sang ví mới với cụm từ khôi phục mới và thu hồi các quyền của ví cũ. Hủy ủy quyền vô ích khi kẻ trộm vẫn giữ khóa."
+    },
+    "ens": {
+      "primary": "Tên ENS chính (do chủ sở hữu đặt, đã kiểm tra cả hai chiều)"
+    },
+    "label": {
+      "add": "Thêm nhãn của bạn",
+      "edit": "Sửa nhãn",
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "remove": "Xóa",
+      "inputLabel": "Nhãn của bạn cho địa chỉ này",
+      "placeholder": "Ví dụ: Ledger của tôi, Địa chỉ nạp sàn",
+      "local": "Chỉ lưu trong trình duyệt này, trong",
+      "book": "Sổ địa chỉ",
+      "lookalike": "Cẩn thận: địa chỉ này trông giống “{label}” trong Sổ địa chỉ của bạn, nhưng là một địa chỉ khác.",
+      "lookalikeText": "Các ký tự đầu và cuối giống nhau, phần giữa thì khác. Kẻ lừa đảo tạo những địa chỉ như vậy để đầu độc lịch sử giao dịch của bạn. Đừng bao giờ gửi nhầm vào đó.",
+      "errors": {
+        "label": "Hãy nhập nhãn trước.",
+        "full": "Sổ địa chỉ của bạn đã đầy (200 địa chỉ). Hãy xóa bớt một địa chỉ trong Sổ địa chỉ trước.",
+        "invalid": "Không thể lưu địa chỉ này."
+      }
     }
   },
   "wallet": {
@@ -3184,7 +3284,19 @@
     "close": "Đóng",
     "rejected": "Kết nối đã bị hủy trong ví.",
     "failed": "Không kết nối được. Vui lòng thử lại.",
-    "useMyWallet": "Dùng ví của tôi"
+    "useMyWallet": "Dùng ví của tôi",
+    "add": {
+      "network": "Thêm {chain} vào ví",
+      "token": "Thêm {symbol} vào ví",
+      "working": "Hãy kiểm tra ví của bạn…",
+      "networkAdded": "Đã thêm {chain} vào ví của bạn và chọn mạng này.",
+      "networkAlready": "{chain} đã có trong ví của bạn. Giờ đây là mạng đang chọn.",
+      "tokenAdded": "{symbol} giờ đã hiển thị trong ví của bạn trên {chain}.",
+      "rejected": "Bạn đã hủy trong ví. Không có gì thay đổi.",
+      "unsupported": "Ví của bạn không hỗ trợ yêu cầu này. Hãy thêm thủ công bằng thông tin hiển thị ở đây.",
+      "failed": "Ví của bạn không phản hồi. Hãy thử lại hoặc thêm thủ công bằng thông tin hiển thị ở đây.",
+      "connectFirst": "Không tìm thấy ví trình duyệt trên trang này. Hãy kết nối ví rồi bấm nút lại."
+    }
   },
   "utilities": {
     "common": {
@@ -3347,7 +3459,27 @@
         "ownership-renounce": "Từ bỏ: sau đó không ai có thể dùng các hàm chỉ dành cho chủ của hợp đồng."
       },
       "heuristic": "Cảnh báo dựa trên hàm và giá trị. Chúng không kiểm tra bên chi tiêu là ai.",
-      "ownAbi": "Giải mã bằng ABI của chính hợp đồng"
+      "ownAbi": "Giải mã bằng ABI của chính hợp đồng",
+      "verified": {
+        "title": "Giải mã bằng mã của hợp đồng đã xác minh",
+        "intro": "Nhập hợp đồng mà giao dịch được gửi tới. Các hàm đã xác minh của hợp đồng được tải từ Sourcify, nên có thể giải mã bất kỳ hàm nào, không chỉ những hàm phổ biến.",
+        "network": "Mạng",
+        "address": "Địa chỉ hợp đồng 0x…",
+        "load": "Tải",
+        "loading": "Đang tải…",
+        "loaded": "{name}: đã tải {count} hàm.",
+        "decoded": "Đã giải mã bằng mã đã xác minh của {name}",
+        "noMatch": "Lệnh gọi này không phải là hàm nào của {name}. Hợp đồng và mạng có đúng không?",
+        "mismatch": "Có hàm khớp với selector, nhưng dữ liệu không khớp với tham số của hàm:",
+        "privacy": "Chỉ địa chỉ hợp đồng được gửi tới CRYPY. Dữ liệu lệnh gọi ở lại trong trình duyệt của bạn.",
+        "errors": {
+          "address": "Nhập địa chỉ hợp đồng: 0x và 40 ký tự phía sau.",
+          "no-code": "Không có hợp đồng nào ở địa chỉ này trên mạng này. Hãy kiểm tra mạng, hoặc đó có thể là một ví.",
+          "not-verified": "Mã nguồn của hợp đồng này chưa được xác minh trên Sourcify, nên không thể hiển thị các hàm. Mã chưa xác minh cần cẩn thận hơn.",
+          "unavailable": "Hiện không kết nối được Sourcify hoặc mạng. Vui lòng thử lại sau một phút.",
+          "rate-limited": "Quá nhiều yêu cầu trong thời gian ngắn. Vui lòng đợi một phút rồi thử lại."
+        }
+      }
     },
     "balance-scanner": {
       "label": "Địa chỉ ví",
@@ -3478,7 +3610,7 @@
       "copyWithBalance": "Sao chép địa chỉ có số dư",
       "copyEmpty": "Sao chép địa chỉ trống",
       "copied": "Đã sao chép",
-      "export": "Xuất CSV",
+      "export": "Xuất",
       "table": {
         "index": "#",
         "label": "Nhãn",
@@ -3585,6 +3717,11 @@
         "warning": "Các dịch vụ nút công khai (như PublicNode, dRPC và nút riêng của từng chuỗi) sẽ thấy địa chỉ IP của bạn và các ví bạn quét. CRYPY không thấy chúng. Nếu các nút đó không đọc được một số ví, bạn có thể hoàn tất chúng trên máy chủ CRYPY chỉ với một lần nhấp.",
         "finishOnServer": "Hoàn tất trên máy chủ CRYPY",
         "scannedInBrowser": "đã quét trong trình duyệt của bạn"
+      },
+      "exportFormats": {
+        "xlsx": "Excel (.xlsx)",
+        "csv": "CSV",
+        "json": "JSON (số lượng chính xác)"
       }
     },
     "token-security": {
@@ -4925,6 +5062,59 @@
         "too-long": "Liên kết quá dài.",
         "rateLimited": "Kiểm tra quá nhiều trong thời gian ngắn. Đợi một phút rồi thử lại.",
         "unavailable": "Hiện chưa kiểm tra được. Thử lại sau một phút."
+      }
+    },
+    "addNetwork": {
+      "networkName": "Tên mạng",
+      "rpc": "URL RPC",
+      "chainId": "Chain ID",
+      "symbol": "Ký hiệu tiền",
+      "explorer": "Trình khám phá khối",
+      "builtIn": "Ethereum có sẵn trong mọi ví: nút này chỉ chọn mạng đó.",
+      "safetyTitle": "Chỉ thêm mạng từ nguồn bạn tin tưởng",
+      "safety": "Địa chỉ RPC của một mạng quyết định ví của bạn hiển thị gì. RPC giả có thể hiển thị số dư bạn không có, ẩn giao dịch và ghi lại địa chỉ của bạn. Thông tin ở trên là các node công khai miễn phí (PublicNode và node của chính các mạng) cùng trình khám phá chính thức. Ví của bạn vẫn yêu cầu bạn xác nhận.",
+      "tokens": "Để thêm token, hãy mở trang của token (tìm địa chỉ hợp đồng), đọc phần kiểm tra bảo mật rồi bấm “Thêm vào ví” ở đó:",
+      "tokensLink": "Trình quét bảo mật token"
+    },
+    "contractReader": {
+      "network": "Mạng",
+      "address": "Địa chỉ hợp đồng",
+      "addressPlaceholder": "Địa chỉ hợp đồng 0x…",
+      "load": "Tải hợp đồng",
+      "loading": "Đang tải…",
+      "example": "Thử một ví dụ (USDC)",
+      "verified": "Mã nguồn đã được công bố và khớp với mã đã triển khai.",
+      "verifiedExact": "Đã xác minh trên Sourcify (khớp hoàn toàn)",
+      "verifiedPartial": "Đã xác minh trên Sourcify",
+      "proxy": "Proxy: mã đang chạy là {name}",
+      "proxyUnverified": "Mã của hợp đồng triển khai chưa được xác minh: chỉ hiển thị các hàm riêng của proxy.",
+      "proxyImplementationOnly": "Bản thân proxy chưa được xác minh; các hàm lấy từ hợp đồng triển khai đã xác minh mà nó đang trỏ tới.",
+      "counts": "{read} hàm đọc, {write} hàm ghi.",
+      "readTitle": "Hàm đọc",
+      "noReads": "Hợp đồng này không có hàm đọc.",
+      "inputsTitle": "Đầu vào",
+      "read": "Đọc",
+      "reading": "Đang đọc…",
+      "writeTitle": "Hàm ghi",
+      "writeNote": "Chỉ để tham khảo. CRYPY không bao giờ gửi giao dịch từ công cụ này; thay đổi trạng thái hợp đồng cần ví của bạn và sự xác nhận của bạn.",
+      "decodeLink": "Giải mã một giao dịch gửi tới hợp đồng này →",
+      "sourcify": "Xem mã nguồn trên Sourcify",
+      "noValue": "Không có giá trị trả về.",
+      "withDecimals": "{decimals} chữ số thập phân",
+      "argHint": "Số ở dạng thập phân hoặc hex 0x; danh sách và tuple ở dạng JSON, ví dụ [\"0x…\", \"5\"].",
+      "results": {
+        "reverted": "Hợp đồng từ chối các đầu vào này (revert).",
+        "bad-args": "Có đầu vào không khớp kiểu dữ liệu. Hãy kiểm tra từng ô.",
+        "unknown-function": "Hàm này không có trong mã đã xác minh của hợp đồng.",
+        "not-read": "Ở đây chỉ có thể gọi các hàm đọc.",
+        "failed": "Mạng không phản hồi. Vui lòng thử lại."
+      },
+      "errors": {
+        "address": "Nhập địa chỉ hợp đồng: 0x và 40 ký tự phía sau.",
+        "no-code": "Không có hợp đồng nào ở địa chỉ này trên mạng này. Hãy kiểm tra mạng, hoặc đó có thể là một ví.",
+        "not-verified": "Mã nguồn của hợp đồng này chưa được xác minh trên Sourcify, nên không thể hiển thị các hàm. Mã chưa xác minh cần cẩn thận hơn.",
+        "unavailable": "Hiện không kết nối được Sourcify hoặc mạng. Vui lòng thử lại sau một phút.",
+        "rate-limited": "Quá nhiều yêu cầu trong thời gian ngắn. Vui lòng đợi một phút rồi thử lại."
       }
     }
   },

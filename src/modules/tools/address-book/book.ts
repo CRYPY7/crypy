@@ -122,3 +122,36 @@ export function mergeBooks(a: Book, b: Book): Book {
   }
   return book;
 }
+
+/** The saved entry for exactly this address (labels on address pages, F-014). */
+export function labelOf(book: Book, address: string): Entry | null {
+  const checked = checkAddress(address);
+  if (checked.kind !== "ok") return null;
+  return book.entries.find((e) => same(e, checked)) ?? null;
+}
+
+/** Adds a label, or renames the saved one; an empty label removes the entry. */
+export function setLabel(
+  book: Book,
+  address: string,
+  label: string,
+  now = Date.now(),
+): { ok: true; book: Book } | { ok: false; error: "invalid" | "label" | "full" } {
+  const checked = checkAddress(address);
+  if (checked.kind !== "ok") return { ok: false, error: "invalid" };
+  const rest = book.entries.filter((e) => !same(e, checked));
+  if (!label.trim()) return { ok: true, book: { entries: rest } };
+  const clean = cleanLabel(label);
+  if (!clean) return { ok: false, error: "label" };
+  const existing = book.entries.find((e) => same(e, checked));
+  if (existing) {
+    return { ok: true, book: { entries: book.entries.map((e) => (e === existing ? { ...e, label: clean } : e)) } };
+  }
+  if (book.entries.length >= MAX_ENTRIES) return { ok: false, error: "full" };
+  return {
+    ok: true,
+    book: {
+      entries: [...book.entries, { address: checked.address, family: checked.family, label: clean, addedAt: now }],
+    },
+  };
+}

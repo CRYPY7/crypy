@@ -9,6 +9,8 @@ import type { AddressLookup, TxDetails } from "@/lib/chains/types";
 import { registry } from "@/server/chains/registry";
 import { evaluate } from "@/lib/security/evaluate";
 import type { SecurityReport } from "@/lib/security/types";
+import { isEnsName } from "@/lib/search/classify";
+import { ensAddressOf } from "./ens";
 import { type ResolveResult, resolveSearch } from "./resolve";
 
 /**
@@ -19,6 +21,23 @@ export async function cachedResolve(input: string): Promise<ResolveResult> {
   "use cache";
   cacheLife({ stale: 30, revalidate: 60, expire: 1800 });
   return resolveSearch(input, registry);
+}
+
+/**
+ * What the search box sends: an address, a transaction hash, or a `.eth` name (F-247), which is first turned into the
+ * address it points to on Ethereum and then looked up like a pasted address.
+ */
+export async function resolveInput(input: string): Promise<ResolveResult> {
+  const value = input.trim().slice(0, 200);
+  if (!isEnsName(value)) return cachedResolve(value);
+  const ens = await ensAddressOf(value).catch(() => null);
+  if (!ens) return { status: "unavailable", unavailable: ["ethereum"] };
+  if (ens.status === "invalid") return { status: "invalid" };
+  if (ens.status === "not-found") return { status: "ens-not-found", name: ens.name };
+  const result = await cachedResolve(ens.address);
+  if (result.status !== "address") return result;
+  // A name is about a wallet: open its page (all chains), not a token page.
+  return { ...result, ens: ens.name, target: result.target ?? result.overview };
 }
 
 /**

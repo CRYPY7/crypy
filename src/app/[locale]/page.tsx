@@ -95,6 +95,7 @@ export default async function HomePage() {
         <div className="mt-4 flex flex-wrap justify-center gap-2 text-sm text-muted-foreground">
           <span>{t("search.detects")}</span>
           <span className="rounded-full bg-muted px-2.5 text-foreground">{t("search.types.address")}</span>
+          <span className="rounded-full bg-muted px-2.5 text-foreground">{t("search.types.ens")}</span>
           <span className="rounded-full bg-muted px-2.5 text-foreground">{t("search.types.token")}</span>
           <span className="rounded-full bg-muted px-2.5 text-foreground">{t("search.types.tx")}</span>
         </div>
