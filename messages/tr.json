@@ -3727,7 +3727,8 @@
           "gave-up": "1 saat sonra denemeyi bıraktı",
           "cancelled": "Durduruldu"
         },
-        "whereBrowser": "Tarayıcınızda · bitene kadar bu sekmeyi açık tutun"
+        "whereBrowser": "Tarayıcınızda · bitene kadar bu sekmeyi açık tutun",
+        "silent": "CRYPY sunucusundan {seconds} sn'dir ilerleme yanıtı yok ({reason}). Denemeye devam ediyoruz; taramanız sunucuda sürüyor ve sayfayı yenilediğinizde yeniden bulunur."
       },
       "refused": {
         "busy": "CRYPY şu anda çok yoğun ve sıra dolu. Lütfen birkaç dakika sonra tekrar deneyin.",

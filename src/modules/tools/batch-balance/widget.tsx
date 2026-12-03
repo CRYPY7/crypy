@@ -79,7 +79,14 @@ interface JobView {
     row: { address: string; type: ScanRow["type"]; native: string | null; tokens: (string | null)[] };
   }[];
   seq: number;
+  /** More rows wait after `seq`: ask again at once. */
+  more?: boolean;
 }
+
+/** One progress request may take this long before it is asked again. */
+const POLL_TIMEOUT_MS = 20_000;
+/** Without an answer for this long, the page says it is still trying (and why). */
+const SILENT_MS = 15_000;
 
 type CreateResult =
   | { jobId: string; refused?: undefined; creditsUsed?: number }
@@ -141,6 +148,10 @@ export function BatchBalanceScanner({
     startsIn: number | null;
   }>({ id: "", status: "starting", position: null, startsIn: null });
   const [progress, setProgress] = useState<Record<string, ChainProgress>>({});
+  /** The list of the scan being shown (the editor's list may change with the plan's limits meanwhile). */
+  const [scanEntries, setScanEntries] = useState<Entry[]>([]);
+  /** Set while progress answers aren't arriving: for how long, and the last reason seen. */
+  const [silent, setSilent] = useState<{ seconds: number; reason: string } | null>(null);
   const [notice, setNotice] = useState<{ text: string; stopJob?: string; pro?: boolean } | null>(null);
   /** Where the scan runs: CRYPY's servers (default, private) or this browser (public nodes, always free). */
   const [mode, setMode] = useState<"server" | "browser">("server");
@@ -249,14 +260,25 @@ export function BatchBalanceScanner({
   const follow = useCallback(
     async (id: string, entries: Entry[], chainKeys: string[], scanAssets: ScanAsset[], at: Date) => {
       const run = (following.current += 1);
+      setScanEntries(entries);
+      setSilent(null);
       let misses = 0;
+      let lastAnswer = Date.now();
       for (;;) {
         if (following.current !== run) return;
         let view: JobView | null = null;
+        let reason = "";
+        let retryAfter = 0;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), POLL_TIMEOUT_MS);
         try {
-          const response = await fetch(`/api/v1/batch-scans/${id}?since=${seq.current}`);
+          const response = await fetch(`/api/v1/batch-scans/${id}?since=${seq.current}`, {
+            signal: controller.signal,
+            cache: "no-store",
+          });
           if (response.status === 404) {
             writeSaved(null);
+            setSilent(null);
             setScan({
               assets: scanAssets,
               entries,
@@ -269,15 +291,28 @@ export function BatchBalanceScanner({
             setPhase("done");
             return;
           }
-          const json = (await response.json()) as { ok: boolean; data?: JobView };
-          if (json.ok && json.data) view = json.data;
+          retryAfter = Number(response.headers.get("retry-after") ?? "0") || 0;
+          // A proxy in front of CRYPY (Cloudflare, nginx) may answer with a page instead of JSON.
+          const json = (await response.json().catch(() => null)) as {
+            ok: boolean;
+            data?: JobView;
+            error?: { code: string };
+          } | null;
+          if (json?.ok && json.data) view = json.data;
+          else reason = json?.error?.code ?? `HTTP ${response.status}`;
         } catch {
-          // Offline for a moment: keep asking. The scan carries on on the server.
+          reason = controller.signal.aborted ? "timeout" : "offline";
+        } finally {
+          clearTimeout(timer);
         }
         if (following.current !== run) return;
         if (view) {
           misses = 0;
+          lastAnswer = Date.now();
+          setSilent(null);
           apply(view, scanAssets);
+          // A large scan's rows come in steps: fetch the rest before waiting.
+          if (view.more) continue;
           if (view.status === "done" || view.status === "cancelled") {
             setScan({
               assets: scanAssets,
@@ -291,8 +326,12 @@ export function BatchBalanceScanner({
             setPhase("done");
             return;
           }
-        } else misses += 1;
-        await sleep(Math.min(10_000, POLL_MS * (1 + misses)));
+        } else {
+          misses += 1;
+          const quiet = Date.now() - lastAnswer;
+          if (quiet >= SILENT_MS) setSilent({ seconds: Math.round(quiet / 1000), reason });
+        }
+        await sleep(Math.max(retryAfter * 1000, Math.min(10_000, POLL_MS * (1 + misses))));
       }
     },
     [apply],
@@ -435,6 +474,8 @@ export function BatchBalanceScanner({
     browserRun.current = run;
     const at = new Date();
     prepare(entries, chainKeys, scanAssets);
+    setScanEntries(entries);
+    setSilent(null);
     setRunMode("browser");
     setJob({ id: "", status: "running", position: null, startsIn: null });
     setScan(null);
@@ -613,7 +654,8 @@ export function BatchBalanceScanner({
             s={s}
             locale={locale}
             chains={scanChains}
-            wallets={parsed.entries.length}
+            wallets={scanEntries.length}
+            silent={silent}
             assets={assetCount}
             status={job.status}
             position={job.position}
@@ -642,7 +684,7 @@ export function BatchBalanceScanner({
           rows={rows}
           assets={shownAssets}
           prices={prices}
-          entries={scan?.entries ?? parsed.entries}
+          entries={scan?.entries ?? scanEntries}
           scannedAt={scan?.at ?? new Date()}
           cancelled={scan?.cancelled ?? false}
           rateLimited={false}

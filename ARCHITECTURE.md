@@ -658,7 +658,9 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000   # production: https://crypy.org
   - Runs in the website process for now; moves to the worker service in S4.
 - API (`app/api/v1/batch-scans`):
   - `POST /` (same-site, `scanStartLimiter` 10/min; refusals are answers, not errors: `active`, `busy`, `too-many`, `daily-limit`);
-  - `GET /{id}?since=N` and `POST /{id}` with `{action}` (`scanPollLimiter` 300/min).
+  - `GET /{id}?since=N` and `POST /{id}` with `{action}` (`scanPollLimiter` 300/min). An answer carries at most
+    `MAX_VIEW_ROWS` (5,000) rows and `more: true` when others wait; the page asks again at once. The page's requests
+    time out after 20 s, and after 15 s without an answer it shows why (`run.silent`).
 
   The older `POST /api/v1/batch-balances` (one batch of 100) stays for retrying single rows and for the S1 audit. A multicall whose calls all failed now throws, so callers try another node.
 

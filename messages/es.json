@@ -3727,7 +3727,8 @@
           "gave-up": "Se dejó de intentar tras 1 hora",
           "cancelled": "Detenido"
         },
-        "whereBrowser": "En tu navegador · deja esta pestaña abierta hasta que termine"
+        "whereBrowser": "En tu navegador · deja esta pestaña abierta hasta que termine",
+        "silent": "Sin respuesta de progreso del servidor de CRYPY desde hace {seconds} s ({reason}). Seguimos intentándolo; tu escaneo sigue en el servidor y al recargar la página se vuelve a encontrar."
       },
       "refused": {
         "busy": "CRYPY está muy ocupado ahora y la fila está llena. Vuelve a intentarlo en unos minutos.",

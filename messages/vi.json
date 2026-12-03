@@ -3727,7 +3727,8 @@
           "gave-up": "Đã ngừng thử sau 1 giờ",
           "cancelled": "Đã dừng"
         },
-        "whereBrowser": "Trong trình duyệt của bạn · hãy để tab này mở cho đến khi xong"
+        "whereBrowser": "Trong trình duyệt của bạn · hãy để tab này mở cho đến khi xong",
+        "silent": "Chưa nhận được phản hồi tiến độ từ máy chủ CRYPY trong {seconds} giây ({reason}). Vẫn đang thử lại; lần quét của bạn vẫn chạy trên máy chủ và tải lại trang sẽ tìm thấy nó."
       },
       "refused": {
         "busy": "CRYPY hiện đang rất bận và hàng chờ đã đầy. Vui lòng thử lại sau vài phút.",

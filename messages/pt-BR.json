@@ -3727,7 +3727,8 @@
           "gave-up": "Parou de tentar após 1 hora",
           "cancelled": "Interrompido"
         },
-        "whereBrowser": "No seu navegador · deixe esta aba aberta até terminar"
+        "whereBrowser": "No seu navegador · deixe esta aba aberta até terminar",
+        "silent": "Sem resposta de progresso do servidor da CRYPY há {seconds} s ({reason}). Continuamos tentando; sua varredura segue no servidor e, ao recarregar a página, ela é encontrada de novo."
       },
       "refused": {
         "busy": "A CRYPY está muito ocupada agora e a fila está cheia. Tente de novo em alguns minutos.",

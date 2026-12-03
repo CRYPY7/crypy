@@ -94,8 +94,14 @@ export interface JobView {
   >;
   /** Rows read or corrected since `since` (in order); the page keeps the newest per chain and address. */
   rows: { chain: string; block: string; row: ScanRow }[];
+  /** The last change included; ask again with `since=seq`. */
   seq: number;
+  /** More rows are waiting after `seq` (an answer carries at most `MAX_VIEW_ROWS`). */
+  more: boolean;
 }
+
+/** Rows per progress answer: a large scan's rows arrive in steps the browser can take in (about 0.7 MB each). */
+export const MAX_VIEW_ROWS = 5_000;
 
 const KEEP_MS = 60 * 60_000;
 const QUEUE_ABANDON_MS = 30 * 60_000;
@@ -185,6 +191,16 @@ export class ScanManager {
     const startsIn =
       position === null ? null : Math.ceil((Math.ceil(position / this.limits.maxRunning) * average) / 5) * 5;
     const iso = (t: number | null) => (t === null ? null : new Date(t).toISOString());
+    // Changes are kept in seq order, so the first one after `since` is found by binary search.
+    let lo = 0;
+    let hi = job.changes.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (job.changes[mid]!.seq > since) hi = mid;
+      else lo = mid + 1;
+    }
+    const next = job.changes.slice(lo, lo + MAX_VIEW_ROWS);
+    const more = lo + next.length < job.changes.length;
     return {
       status: job.status,
       position,
@@ -199,8 +215,9 @@ export class ScanManager {
           { tokens: entry.tokens, notOnChain: entry.notOnChain, prices: entry.prices, ...entry.state },
         ]),
       ),
-      rows: job.changes.filter((c) => c.seq > since).map(({ chain, block, row }) => ({ chain, block, row })),
-      seq: job.seq,
+      rows: next.map(({ chain, block, row }) => ({ chain, block, row })),
+      seq: next.length > 0 ? next[next.length - 1]!.seq : job.seq,
+      more,
     };
   }
 

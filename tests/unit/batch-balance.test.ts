@@ -127,6 +127,14 @@ describe("results", () => {
     expect(sum.blocks).toEqual({ ethereum: "100", bsc: "200" });
     expect(isEmptyRow(rows[2]!)).toBe(true);
     expect(isEmptyRow(rows[3]!)).toBe(false); // failed is not "empty"
+    // While a scan runs, an address still being read on a chain isn't counted as empty yet.
+    const reading = [
+      row(B, "ethereum", { native: "0", usdt: "0" }),
+      row(B, "bsc", { native: null, usdt: null }, "pending"),
+    ];
+    expect(summarize(reading, [native, usdt], prices, 1)).toMatchObject({ empty: 0, withBalance: 0 });
+    const read = [reading[0]!, row(B, "bsc", { native: "0", usdt: "0" })];
+    expect(summarize(read, [native, usdt], prices, 1)).toMatchObject({ empty: 1 });
   });
 
   it("filters empty rows, by chain and by search, and sorts by value", () => {

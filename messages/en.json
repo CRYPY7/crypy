@@ -3727,7 +3727,8 @@
           "gave-up": "Stopped trying after 1 hour",
           "cancelled": "Stopped"
         },
-        "whereBrowser": "In your browser · keep this tab open until it finishes"
+        "whereBrowser": "In your browser · keep this tab open until it finishes",
+        "silent": "No progress answer from CRYPY's server for {seconds} s ({reason}). Still trying; your scan keeps running on the server, and refreshing the page finds it again."
       },
       "refused": {
         "busy": "CRYPY is very busy right now and the line is full. Please try again in a few minutes.",

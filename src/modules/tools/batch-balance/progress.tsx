@@ -38,6 +38,7 @@ export function ScanProgress({
   onResume,
   onCancel,
   where,
+  silent = null,
 }: {
   s: BatchStrings;
   locale: string;
@@ -54,6 +55,8 @@ export function ScanProgress({
   onCancel: () => void;
   /** Where it runs ("On CRYPY's servers…" or "In your browser…"). */
   where: string;
+  /** Progress answers aren't arriving: since when, and the last reason (a code or HTTP status). */
+  silent?: { seconds: number; reason: string } | null;
 }) {
   const number = new Intl.NumberFormat(locale);
   const total = chains.reduce((sum, c) => sum + wallets * (assets[c.key] ?? 1), 0);
@@ -95,6 +98,19 @@ export function ScanProgress({
           </button>
         </div>
       </div>
+
+      {silent && (
+        <p
+          role="status"
+          data-testid="scan-silent"
+          className="rounded-xl border border-high/40 bg-high/8 px-4 py-3 text-sm"
+        >
+          {fill(s.run.silent, {
+            seconds: number.format(silent.seconds),
+            reason: silent.reason,
+          })}
+        </p>
+      )}
 
       <section className="rounded-2xl border bg-card p-4 sm:p-5" aria-label={s.run.chains}>
         {status === "queued" ? (

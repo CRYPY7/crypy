@@ -87,11 +87,11 @@ export function summarize(rows: ScanRow[], assets: ScanAsset[], prices: ScanPric
   const blocks: Record<string, string> = {};
   for (const row of rows) {
     const key = row.entry.address.toLowerCase();
-    if (row.status === "failed") anyFailed.add(key);
+    if (row.status === "failed" || row.status === "pending") anyFailed.add(key);
     if (row.status === "ok" && !isEmptyRow(row)) withBalance.add(key);
     if (row.block && !blocks[row.chain]) blocks[row.chain] = row.block;
   }
-  // Empty = every check of the address succeeded and found nothing.
+  // Empty = every check of the address succeeded and found nothing (one still being read or failed isn't empty yet).
   const empty = new Set(
     rows
       .filter((r) => !withBalance.has(r.entry.address.toLowerCase()) && !anyFailed.has(r.entry.address.toLowerCase()))

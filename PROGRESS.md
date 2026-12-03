@@ -45,6 +45,33 @@ Last updated: 2026-12-03
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending  |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                          |
 
+## Fix: a large server scan looked stuck on "Starting…" (owner report 2026-12-03)
+
+Owner report (screenshot): a 4,519-wallet, 5-chain scan on credits stayed on "Starting… 0%" with the header
+"Scanning 1 wallets"; after a refresh the page found the scan again and showed it. What was found:
+
+- The header, the "with a balance" count and the progress totals used the **editor's** list, which is capped by the
+  plan's current limit. After the scan took the credits, that limit fell (to 1), so the page said "Scanning 1
+  wallets" and "0 / 1". They now use the scan's own list.
+- "Empty addresses" counted wallets not read yet (4,519 while nothing was read). An address is now empty only when
+  every chain was read and found nothing.
+- The page never applied a progress answer before the refresh. The server side was tested here with the same size
+  (4,519 wallets × 5 chains on credits: created in 47 ms, all 22,595 cells read in 6 s), so the progress requests
+  themselves weren't getting answers in the browser. The exact reason can't be seen from here (server and Cloudflare
+  logs are on the owner's side). Changes so it can't be silent again, and so the reason shows:
+  - each progress request gives up after 20 s and is asked again; answers that aren't JSON (a Cloudflare or nginx
+    page) are recognised, and `Retry-After` is honoured;
+  - after 15 s without an answer the page says so, with the reason ("timeout", "offline", "HTTP 429", an error
+    code), and that the scan keeps running on the server;
+  - a large scan's rows now arrive in steps of 5,000 (`MAX_VIEW_ROWS`, about 0.7 MB) instead of one answer of
+    several MB; the page asks for the rest at once (`more`).
+- Credits were charged correctly (the server tests the same case: free scan's 100 wallets, the rest on credits).
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: 774 passed, 79 skipped (new: rows in steps,
+none lost or repeated; an address still being read isn't empty). Build passed. Browser, full run: 390 passed, 20
+skipped, 0 failed (new: progress answers blocked with a 429 page → the notice names it and clears once answers
+return).
+
 ## Fix: large server scans couldn't start (owner report 2026-12-03)
 
 Owner report (screenshot): a 4,976-wallet list paid with credits showed "The scan couldn't be started. Please try

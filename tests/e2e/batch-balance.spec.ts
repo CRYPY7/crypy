@@ -210,3 +210,24 @@ test("the API refuses a list above the visitor's limit", async ({ request, baseU
   ).json();
   expect(big.data).toMatchObject({ refused: "plan-limit", tier: "visitor", maxWallets: 50 });
 });
+
+test("when progress answers stop arriving, the page says so and why, and keeps trying", async ({ page }) => {
+  test.setTimeout(60_000);
+  // A proxy in front of CRYPY answering progress requests with a page instead of JSON (e.g. a rate-limit block).
+  let blocked = 0;
+  await page.route("**/api/v1/batch-scans/*", (route) => {
+    if (route.request().method() !== "GET") return route.continue();
+    blocked += 1;
+    return route.fulfill({ status: 429, contentType: "text/html", body: "<html>Too many requests</html>" });
+  });
+  await page.goto("/en/tools/batch-balance");
+  await page.getByRole("textbox", { name: /Address list/ }).fill("0x0000000000000000000000000000000000000001");
+  await page.getByRole("button", { name: "Scan balances" }).click();
+  await expect(page.getByRole("heading", { name: "Scanning 1 wallets" })).toBeVisible();
+  await expect(page.getByTestId("scan-silent")).toContainText("(HTTP 429)", { timeout: 30_000 });
+  const before = blocked;
+  // Unblocked: the next answer clears the notice and the scan carries on.
+  await page.unroute("**/api/v1/batch-scans/*");
+  await expect(page.getByTestId("scan-silent")).toHaveCount(0, { timeout: 20_000 });
+  expect(before).toBeGreaterThan(1);
+});

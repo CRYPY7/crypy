@@ -1,7 +1,7 @@
 /** S2 Part A: scan jobs on the server — caps, line, daily allowance, pause, cancel, 1-hour retention. */
 import { describe, expect, it } from "vitest";
 import type { Reader } from "@/lib/batch-scan/engine";
-import { type CreateResult, type ScanDeps, ScanManager } from "@/server/batch-scan/jobs";
+import { type CreateResult, MAX_VIEW_ROWS, type ScanDeps, ScanManager } from "@/server/batch-scan/jobs";
 
 function jid(r: CreateResult): string {
   if (!("jobId" in r)) throw new Error(JSON.stringify(r));
@@ -72,6 +72,38 @@ describe("batch scan jobs", () => {
     expect(view.rows).toHaveLength(80);
     expect(m.view(id, view.seq)!.rows).toHaveLength(0);
     expect(finished).toEqual([true]);
+  });
+
+  it("sends a large scan's rows in steps the browser can take in, without losing or repeating any", async () => {
+    const fast: Reader = {
+      id: "f",
+      async read(list, tokens, block) {
+        return {
+          block: block ?? "7",
+          rows: list.map((address) => ({ address, type: "wallet", native: "0", tokens: tokens.map(() => "0") })),
+        };
+      },
+    };
+    const { m } = manager(
+      { maxWallets: 10_000, dailyWallets: 100_000 },
+      { readersFor: () => [fast, { ...fast, id: "f2" }] },
+    );
+    const id = jid(m.create("big", { chains: ["bsc", "base"], addresses: wallets(4_519), tokens: {} }));
+    await until(() => m.view(id)!.status === "done", 20_000);
+    const seen = new Set<string>();
+    let since = 0;
+    let answers = 0;
+    for (;;) {
+      const view = m.view(id, since)!;
+      answers += 1;
+      expect(view.rows.length).toBeLessThanOrEqual(MAX_VIEW_ROWS);
+      for (const r of view.rows) seen.add(`${r.chain}|${r.row.address}`);
+      since = view.seq;
+      if (!view.more) break;
+    }
+    expect(seen.size).toBe(9_038);
+    expect(answers).toBe(Math.ceil(9_038 / MAX_VIEW_ROWS));
+    expect(m.view(id, since)).toMatchObject({ rows: [], more: false });
   });
 
   it("puts scans in line beyond the running cap and refuses when the line is full", () => {
