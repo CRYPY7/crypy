@@ -3646,6 +3646,28 @@
       "unknownToken": "Token không xác định",
       "adding": "Đang thêm vào danh sách phía trên: danh sách đang được kiểm tra lại…",
       "nothingRead": "Lần này không đọc được gì nên không có lịch sử nào được hiển thị. Lần này không bị tính vào số lượt xem lịch sử hôm nay; hãy thử lại sau."
+    },
+    "risky": {
+      "title": "{count, plural, other {# địa chỉ trong lịch sử này nằm trong danh sách drainer hoặc lừa đảo}}",
+      "heuristic": "Phỏng đoán",
+      "intro": "Các danh sách công khai gọi những địa chỉ này là drainer hoặc lừa đảo. Khớp danh sách là cảnh báo từ nguồn bên ngoài, không phải bằng chứng.",
+      "kind": {
+        "sent-to": "{count, plural, other {Ví này đã gửi tới địa chỉ này # lần trên {chain}:}}",
+        "token": "{count, plural, other {Token {symbol} trên {chain} (# lần chuyển), hợp đồng:}}",
+        "received-from": "{count, plural, other {Ví này đã nhận từ địa chỉ này # lần trên {chain}:}}"
+      },
+      "source": {
+        "scamsniffer": "Danh sách ScamSniffer (công bố trễ 7 ngày)",
+        "crypy": "Danh sách drainer của CRYPY"
+      },
+      "last": "giao dịch gần nhất",
+      "more": "{count, plural, other {Còn # mục không hiển thị.}}",
+      "advice": "Đừng tương tác với các địa chỉ hoặc token này. Hãy kiểm tra cả các quyền của ví này:",
+      "adviceSent": "Ví này đã gửi tiền tới một địa chỉ trong danh sách. Hãy kiểm tra các quyền ngay và gỡ những quyền bạn không nhận ra:",
+      "approvalsLink": "thẻ Phê duyệt",
+      "scope": "Chỉ các lần chuyển đã tải trên trang này được kiểm tra.",
+      "none": "{count, plural, other {Không địa chỉ nào trong # địa chỉ của các lần chuyển hiển thị ở đây nằm trong danh sách drainer và lừa đảo chúng tôi kiểm tra.}} Điều đó không có nghĩa là chúng an toàn.",
+      "notLoaded": "Danh sách ScamSniffer hiện chưa được tải trên máy chủ này, nên chỉ danh sách riêng của CRYPY được kiểm tra."
     }
   },
   "wallet": {

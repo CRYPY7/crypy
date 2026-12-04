@@ -3646,6 +3646,28 @@
       "unknownToken": "Token desconocido",
       "adding": "Añadiéndolos a la lista de arriba: se está comprobando de nuevo…",
       "nothingRead": "Esta vez no se pudo leer nada, así que no se muestra ningún historial. No contó para los historiales de hoy; inténtalo más tarde."
+    },
+    "risky": {
+      "title": "{count, plural, one {# dirección de este historial está en una lista de drainers o estafas} other {# direcciones de este historial están en listas de drainers o estafas}}",
+      "heuristic": "Heurístico",
+      "intro": "Listas públicas señalan estas direcciones como drainers o estafas. Una coincidencia es un aviso de una fuente externa, no una prueba.",
+      "kind": {
+        "sent-to": "{count, plural, one {Esta wallet le envió una vez en {chain}:} other {Esta wallet le envió # veces en {chain}:}}",
+        "token": "{count, plural, one {Token {symbol} en {chain} (# transferencia), contrato:} other {Token {symbol} en {chain} (# transferencias), contrato:}}",
+        "received-from": "{count, plural, one {Esta wallet recibió de ella una vez en {chain}:} other {Esta wallet recibió de ella # veces en {chain}:}}"
+      },
+      "source": {
+        "scamsniffer": "Lista de ScamSniffer (publicada con 7 días de retraso)",
+        "crypy": "Lista de drainers de CRYPY"
+      },
+      "last": "última transacción",
+      "more": "{count, plural, one {# más sin mostrar.} other {# más sin mostrar.}}",
+      "advice": "No interactúes con estas direcciones ni tokens. Revisa también los permisos de esta wallet:",
+      "adviceSent": "Esta wallet envió fondos a una dirección de la lista. Revisa sus permisos ahora y quita los que no reconozcas:",
+      "approvalsLink": "pestaña Aprobaciones",
+      "scope": "Solo se comprobaron las transferencias cargadas en esta página.",
+      "none": "{count, plural, one {La # dirección de las transferencias mostradas no está en las listas de drainers y estafas que consultamos.} other {Ninguna de las # direcciones de las transferencias mostradas está en las listas de drainers y estafas que consultamos.}} Eso no significa que sean seguras.",
+      "notLoaded": "La lista de ScamSniffer no está cargada ahora en este servidor, así que solo se comprobó la lista propia de CRYPY."
     }
   },
   "wallet": {

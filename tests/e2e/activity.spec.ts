@@ -20,7 +20,12 @@ test("activity tab lists transfers newest first, with filters, export and an hon
   await expect(main.getByRole("button", { name: "Received" })).toBeVisible();
   // Either the full history (with a link to each transaction) or the recent-only notice.
   const history = main.getByText(/Full history isn't available right now/);
-  if (!(await history.isVisible())) await expect(main.getByText(/Showing/)).toBeVisible();
+  if (!(await history.isVisible())) {
+    await expect(main.getByText(/Showing/)).toBeVisible();
+    // F-049: the transfers shown were checked against the drainer / scam lists; a result is always stated.
+    await expect(main.getByTestId("risky-none").or(main.getByTestId("risky-contacts"))).toBeVisible();
+    await expect(main.getByText(/That doesn't mean they're safe|not proof/).first()).toBeVisible();
+  }
   await main.getByRole("button", { name: "NFTs" }).click();
   await expect(main.getByRole("button", { name: "NFTs" })).toHaveAttribute("aria-pressed", "true");
 });

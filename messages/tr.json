@@ -3646,6 +3646,28 @@
       "unknownToken": "Bilinmeyen token",
       "adding": "Yukarıdaki listeye ekleniyor: liste yeniden kontrol ediliyor…",
       "nothingRead": "Bu sefer hiçbir şey okunamadı, bu yüzden geçmiş gösterilmiyor. Bugünkü geçmiş hakkınızdan düşülmedi; daha sonra tekrar deneyin."
+    },
+    "risky": {
+      "title": "{count, plural, one {Bu geçmişteki # adres drainer veya dolandırıcılık listesinde} other {Bu geçmişteki # adres drainer veya dolandırıcılık listelerinde}}",
+      "heuristic": "Sezgisel",
+      "intro": "Herkese açık listeler bu adresleri drainer veya dolandırıcılık olarak gösteriyor. Listede eşleşme, dış bir kaynaktan gelen bir uyarıdır, kanıt değildir.",
+      "kind": {
+        "sent-to": "{count, plural, one {Bu cüzdan {chain} ağında bu adrese bir kez gönderdi:} other {Bu cüzdan {chain} ağında bu adrese # kez gönderdi:}}",
+        "token": "{count, plural, one {{chain} ağında {symbol} token'ı (# transfer), sözleşme:} other {{chain} ağında {symbol} token'ı (# transfer), sözleşme:}}",
+        "received-from": "{count, plural, one {Bu cüzdan {chain} ağında bu adresten bir kez aldı:} other {Bu cüzdan {chain} ağında bu adresten # kez aldı:}}"
+      },
+      "source": {
+        "scamsniffer": "ScamSniffer listesi (7 gün gecikmeyle yayımlanır)",
+        "crypy": "CRYPY'nin drainer listesi"
+      },
+      "last": "son işlem",
+      "more": "{count, plural, one {# tane daha gösterilmiyor.} other {# tane daha gösterilmiyor.}}",
+      "advice": "Bu adreslerle veya token'larla etkileşime girmeyin. Bu cüzdanın izinlerini de kontrol edin:",
+      "adviceSent": "Bu cüzdan listedeki bir adrese fon gönderdi. İzinlerini şimdi kontrol edin ve tanımadıklarınızı kaldırın:",
+      "approvalsLink": "Onaylar sekmesi",
+      "scope": "Yalnızca bu sayfada yüklenen transferler kontrol edildi.",
+      "none": "{count, plural, one {Gösterilen transferlerdeki # adres, kontrol ettiğimiz drainer ve dolandırıcılık listelerinde değil.} other {Gösterilen transferlerdeki # adresin hiçbiri kontrol ettiğimiz drainer ve dolandırıcılık listelerinde değil.}} Bu, güvenli oldukları anlamına gelmez.",
+      "notLoaded": "ScamSniffer listesi şu anda bu sunucuda yüklü değil; bu yüzden yalnızca CRYPY'nin kendi listesi kontrol edildi."
     }
   },
   "wallet": {

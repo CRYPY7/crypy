@@ -42,6 +42,7 @@ Last updated: 2026-12-04
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
 | Batch Scanner: balances at a past date or block (Pro)   | ✅ Built 2026-12-04: archive reads; owner check with a Pro account after the update                |
+| F-049 Risky contracts check                             | ✅ Built 2026-12-04: Activity tab card from drainer/scam lists, heuristic                          |
 | Transaction explainer part 2 (F-034, F-033)             | ✅ Built 2026-12-04: /tx app names, batch calls, risky calls flagged                               |
 | F-051 Suspicious transfer warnings (address poisoning)  | ✅ Built 2026-12-04: Activity, Portfolio activity, /tx warning, Watchlist alert; owner check live  |
 | Fixes: disconnect signs out, Pay without wallet         | ✅ Built 2026-12-04; token discovery error being diagnosed (see below)                             |
@@ -53,6 +54,34 @@ Last updated: 2026-12-04
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## F-049 Risky contracts check: approach (2026-12-04, owner's overnight list)
+
+- **What:** on the address Activity tab, a card listing addresses this wallet dealt with that public drainer and scam
+  lists name (ScamSniffer's address list and CRYPY's own drainer list, the same lists the Approvals tab and the
+  Signature Safety Checker use): money or tokens the wallet sent to them (most serious), transfers it received from
+  them, and tokens in its history whose contract is listed. Each row says which list, how many transfers, the last
+  one (linked) and that it is a heuristic from an outside list; nothing is ever called safe, and a wallet with no
+  match gets "none of the addresses on this page are on the lists we check", not a clean bill.
+- **Data:** only the transfers the Activity tab already read, checked against the lists already in the server's
+  memory (no extra network reads, no paid API). Approvals to listed contracts stay flagged on the Approvals tab
+  (existing F-054 rule); the card points there.
+- **Not in scope tonight:** "unverified or very new" contracts the wallet sent to (would need a code and creation read
+  per contact; the Approvals tab already rates unverified and new spenders), and an exploited-protocol list (no free
+  list with checked addresses was found; nothing is added until one is).
+
+**Built (2026-12-04):** `lib/activity/risky.ts` (pure: `contactsToCheck`, `riskyContacts`) and
+`components/entity/risky-contacts.tsx` on the Activity tab, using `addressFlags` (ScamSniffer + CRYPY's drainer list,
+already in memory). Payments to a listed address come first with "check your permissions now" and a link to the
+Approvals tab; listed token contracts and incoming transfers from listed addresses follow. With no match, one muted
+line says how many addresses were checked and that this doesn't mean they're safe; when ScamSniffer's list isn't
+loaded, the page says only CRYPY's own list was used. Texts `entity.risky.*` in 7 languages. Tests: new
+`tests/unit/risky-contacts.test.ts` (4); `tests/e2e/activity.spec.ts` checks the result line when transfers are
+shown. **Not done:** unverified / very new contacts and exploited-protocol lists (see approach). **Checks (owner's
+PC):** typecheck passed; lint passed; `pnpm test` 102 files passed, 2 failed, 20 skipped (892 passed, 2 failed) —
+the 2 were `db-disk.test.ts` and `market.test.ts` under full-suite load, both passed on re-run (7/7); build passed;
+Playwright activity + approvals: 18 passed (with live data the transfers branch depends on whether full history is
+available in the test run).
 
 ## Transaction explainer part 2: F-034 protocol action names + F-033 batch decoder (2026-12-04, owner chose)
 

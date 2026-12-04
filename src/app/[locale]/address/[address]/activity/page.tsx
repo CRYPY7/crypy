@@ -24,6 +24,9 @@ import { chainScopeFor } from "@/server/services/chain-scope";
 import { explorerLink, resolveAddressPage } from "@/server/services/lookups";
 import { observe } from "@/server/outcomes/record";
 import { classifyActivity } from "@/lib/outcomes/classify";
+import { RiskyContacts } from "@/components/entity/risky-contacts";
+import { contactsToCheck, riskyContacts } from "@/lib/activity/risky";
+import { addressFlags } from "@/server/security/lists";
 
 type Props = PageProps<"/[locale]/address/[address]/activity">;
 
@@ -96,6 +99,11 @@ async function ActivityContent({
       }
   }
 
+  // F-049: addresses in this history that public drainer / scam lists name (lists already in memory; no extra reads).
+  const toCheck = contactsToCheck(result.address, report.transfers);
+  const flags = toCheck.length > 0 ? await addressFlags(toCheck).catch(() => null) : null;
+  const risky = flags ? riskyContacts(result.address, report.transfers, flags.flagged) : [];
+
   const qr = await addressQrProps();
   return (
     <div className="flex flex-col gap-6">
@@ -127,6 +135,16 @@ async function ActivityContent({
         labels={t.raw("entity.tabs") as { label: string; overview: string; approvals: string; activity: string }}
       />
       <ChainScopeBar scope={scope} path={`${basePath}/activity`} />
+      {flags && (
+        <RiskyContacts
+          contacts={risky}
+          checked={toCheck.length}
+          listLoaded={flags.listAt !== null}
+          owner={result.address}
+          locale={locale}
+          t={t}
+        />
+      )}
       <ActivityView
         owner={result.address}
         initial={{

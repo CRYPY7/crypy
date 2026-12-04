@@ -79,6 +79,9 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
     2026-12-04): ✅ built 2026-12-04 — named swaps, lending, bridges and NFT trades from a checked registry, and the
     calls inside Multicall3 / multicall / Universal Router / Safe batches with risky calls flagged. Not yet: bridge
     destinations, Venus and Blur from their own events, Universal Router commands of PancakeSwap beyond the shared set.
+23. **Risky contracts check (F-049)** (owner's overnight list 2026-12-04): ✅ built 2026-12-04 — Activity tab card for
+    history addresses and tokens on drainer / scam lists. Not yet: unverified or very new contacts, exploited
+    protocols (needs a free list with checked addresses).
 
 ### Stage L — later
 

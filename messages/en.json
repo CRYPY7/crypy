@@ -3646,6 +3646,28 @@
       "unknownToken": "Unknown token",
       "adding": "Adding them to the list above: it is being checked again…",
       "nothingRead": "Nothing could be read this time, so no history is shown. It didn't count towards today's histories; try again later."
+    },
+    "risky": {
+      "title": "{count, plural, one {# address in this history is on a drainer or scam list} other {# addresses in this history are on drainer or scam lists}}",
+      "heuristic": "Heuristic",
+      "intro": "Public lists name these addresses as drainers or scams. A list match is a warning from an outside source, not proof.",
+      "kind": {
+        "sent-to": "{count, plural, one {This wallet sent to it once on {chain}:} other {This wallet sent to it # times on {chain}:}}",
+        "token": "{count, plural, one {Token {symbol} on {chain} (# transfer), contract:} other {Token {symbol} on {chain} (# transfers), contract:}}",
+        "received-from": "{count, plural, one {This wallet received from it once on {chain}:} other {This wallet received from it # times on {chain}:}}"
+      },
+      "source": {
+        "scamsniffer": "ScamSniffer list (published 7 days late)",
+        "crypy": "CRYPY's drainer list"
+      },
+      "last": "latest transaction",
+      "more": "{count, plural, one {# more not shown.} other {# more not shown.}}",
+      "advice": "Don't interact with these addresses or tokens. Check this wallet's permissions too:",
+      "adviceSent": "This wallet sent funds to a listed address. Check its permissions now and remove any you don't recognise:",
+      "approvalsLink": "Approvals tab",
+      "scope": "Only the transfers loaded on this page were checked.",
+      "none": "{count, plural, one {The # address in the transfers shown here isn't on the drainer and scam lists we check.} other {None of the # addresses in the transfers shown here are on the drainer and scam lists we check.}} That doesn't mean they're safe.",
+      "notLoaded": "ScamSniffer's list isn't loaded on this server right now, so only CRYPY's own list was checked."
     }
   },
   "wallet": {

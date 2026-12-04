@@ -1369,6 +1369,17 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
   Permit2. `cachedApprovals` is tagged `approvalsTag(owner)`; the status route calls `revalidateTag(tag, { expire: 0 })`
   once when the job is done.
 
+## 12zk. Risky contacts on the Activity tab (F-049, 2026-12-04)
+
+- `lib/activity/risky.ts` (pure): `contactsToCheck(owner, transfers)` (counterparties and token contracts, unique,
+  max 500) and `riskyContacts(owner, transfers, flagged)` → `RiskyContact[]` of kind `sent-to` (the wallet paid a
+  listed address), `token` (a listed token contract) or `received-from`, per network, with count and newest transfer.
+- The Activity page (`app/[locale]/address/[address]/activity/page.tsx`) calls `addressFlags` (§ wallet-safety lists:
+  ScamSniffer addresses + CRYPY's drainer contracts, in memory, no network) on the first page of transfers and renders
+  `RiskyContacts` above the list. Heuristic label; no match is stated as "not on the lists we check", never "safe".
+- Not covered: unverified or very new contracts among contacts (needs per-contact reads; approvals already rate
+  spenders this way) and exploited-protocol lists (no free list with checked addresses).
+
 ## 12zj. Transaction explainer part 2: protocol names and batch calls (F-034, F-033, 2026-12-04)
 
 - **Protocol registry (`config/protocols.ts`):** per network, address → `{ protocol, name, category }` with category

@@ -3646,6 +3646,28 @@
       "unknownToken": "未知代币",
       "adding": "正在添加到上方列表：列表正在重新检查…",
       "nothingRead": "这次未能读取任何数据，因此不显示历史记录。本次不计入今天的历史记录次数；请稍后再试。"
+    },
+    "risky": {
+      "title": "{count, plural, other {此历史中有 # 个地址在盗币或诈骗名单上}}",
+      "heuristic": "启发式",
+      "intro": "公开名单把这些地址标为盗币合约或诈骗。名单匹配是外部来源的警告，不是证据。",
+      "kind": {
+        "sent-to": "{count, plural, other {此钱包在 {chain} 上向它发送过 # 次：}}",
+        "token": "{count, plural, other {{chain} 上的代币 {symbol}（# 次转账），合约：}}",
+        "received-from": "{count, plural, other {此钱包在 {chain} 上从它收到过 # 次：}}"
+      },
+      "source": {
+        "scamsniffer": "ScamSniffer 名单（延迟 7 天发布）",
+        "crypy": "CRYPY 的盗币合约名单"
+      },
+      "last": "最近一笔交易",
+      "more": "{count, plural, other {还有 # 个未显示。}}",
+      "advice": "不要与这些地址或代币交互。也请检查此钱包的授权：",
+      "adviceSent": "此钱包曾向名单上的地址发送资金。请立即检查它的授权，移除你不认识的授权：",
+      "approvalsLink": "授权标签页",
+      "scope": "只检查了本页已加载的转账。",
+      "none": "{count, plural, other {本页所示转账中的 # 个地址都不在我们检查的盗币和诈骗名单上。}}这并不代表它们安全。",
+      "notLoaded": "此服务器目前没有加载 ScamSniffer 名单，因此只检查了 CRYPY 自己的名单。"
     }
   },
   "wallet": {
