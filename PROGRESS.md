@@ -82,7 +82,22 @@ same way on the last commit (4c916f5) without these changes: `http-agent.test.ts
 isn't reached). Build passed. Browser: approval-history, holder-snapshot and approvals specs 20/20 (desktop and
 mobile). The full browser suite wasn't rerun for this small fix.
 
-**Known issue:** the 3 unit failures above need their own look (probably the newer Node version on this PC).
+**The 3 unit failures, fixed the same day** (owner's choice: fix them first, then push):
+
+- `http-agent.test.ts`: the test was wrong, not the code. From Node 26 (undici 8) fetch's agent sits in
+  `undici.globalDispatcher.2` and `.1` holds undici's `Dispatcher1Wrapper` around it; `preferHttp1` already replaces
+  both (checked on Node 26.13.1: the agent's options become `allowH2: false`, fetch works). The test still expected an
+  `Agent` in `.1`; it now checks the newest slot holds the agent and an older one is the agent or the wrapper. The
+  production server runs Node 26 too (`scripts/server/setup.sh`, `NODE_MAJOR="26"`).
+- `batch-scan-plans.test.ts` (2 timeouts): a real bug. Cancelling a server scan waited for the network: the engine
+  waited for reads in flight (the server's RPC readers don't pass the cancel signal on to their requests) and the job
+  then waited for its price lookup (up to seconds with retries). Each cancel took about 0.5–0.6 s here, more on a slow
+  connection, and the tests cancel 4–5 scans in 5 s. Now `withTimeout` in `lib/batch-scan/engine.ts` stops waiting as
+  soon as the scan is cancelled, and `server/batch-scan/jobs.ts` no longer waits for prices after a cancel: a cancel
+  ends the job in about 30 ms. New tests (engine and jobs) fail on the old code.
+
+**Checks after these fixes:** typecheck, lint, Prettier (changed files), translation check clean. Unit: 849 passed,
+0 failed, 140 skipped. Build passed. Browser: batch-balance spec 26/26.
 
 ## Approval history feeds the Approvals list (2026-12-04)
 

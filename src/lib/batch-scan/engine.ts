@@ -132,17 +132,26 @@ export function defaultSleep(ms: number, signal: AbortSignal): Promise<void> {
   });
 }
 
+/**
+ * Runs one read with a time limit. A cancelled scan stops waiting at once: readers that don't pass the signal on to
+ * their requests (the server's RPC readers) would otherwise hold the cancel until their request ends, up to the limit.
+ */
 function withTimeout<T>(run: (signal: AbortSignal) => Promise<T>, ms: number, outer: AbortSignal): Promise<T> {
   const controller = new AbortController();
-  const stop = () => controller.abort();
-  outer.addEventListener("abort", stop);
+  let stop = () => controller.abort();
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<never>((_, reject) => {
     timer = setTimeout(() => {
       controller.abort();
       reject(new ReadError("timeout"));
     }, ms);
+    stop = () => {
+      controller.abort();
+      reject(new Error("cancelled"));
+    };
   });
+  if (outer.aborted) stop();
+  else outer.addEventListener("abort", stop);
   return Promise.race([run(controller.signal), timeout]).finally(() => {
     clearTimeout(timer);
     outer.removeEventListener("abort", stop);

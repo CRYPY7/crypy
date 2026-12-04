@@ -118,6 +118,13 @@ const emptyState = (total: number): ChainState => ({
   crossCheck: null,
 });
 
+/** Settles when the signal aborts (at once if it already has). */
+const aborted = (signal: AbortSignal) =>
+  new Promise<void>((resolve) => {
+    if (signal.aborted) resolve();
+    else signal.addEventListener("abort", () => resolve(), { once: true });
+  });
+
 export class ScanManager {
   private jobs = new Map<string, Job>();
   private queue: string[] = [];
@@ -298,7 +305,8 @@ export class ScanManager {
           },
           onState: (state) => (entry.state = state),
         });
-        await prices;
+        // A cancel doesn't wait for the price lookup (it can take seconds with its retries).
+        await Promise.race([prices, aborted(signal)]);
       }),
     );
     if (signal.aborted) {

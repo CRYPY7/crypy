@@ -157,6 +157,32 @@ describe("batch scan jobs", () => {
     expect(m.control(jobId, "resume")).toBe(false);
   });
 
+  it("a cancel ends the job at once, without waiting for a slow read or price lookup", async () => {
+    // Both ignore the signal and answer only after 5 s, as the server's RPC readers and price lookups can.
+    const late = <T>(value: T) => new Promise<T>((resolve) => setTimeout(() => resolve(value), 5_000));
+    const deaf: Reader = {
+      id: "deaf",
+      read: (list, tokens, block) =>
+        late({
+          block: block ?? "7",
+          rows: list.map((address) => ({
+            address,
+            type: "wallet" as const,
+            native: "1",
+            tokens: tokens.map(() => "2"),
+          })),
+        }),
+    };
+    const { m } = manager({}, { readersFor: () => [deaf], pricesFor: () => late({ native: 600 }) });
+    const jobId = jid(m.create("a", { chains: ["bsc"], addresses: wallets(5), tokens: {} }));
+    await until(() => m.view(jobId)!.status === "running");
+    await new Promise((r) => setTimeout(r, 50));
+    const start = Date.now();
+    m.control(jobId, "cancel");
+    await until(() => m.view(jobId)!.status === "cancelled", 1_000);
+    expect(Date.now() - start).toBeLessThan(1_000);
+  });
+
   it("deletes results 1 hour after the end and abandoned places in line after 30 minutes", async () => {
     const hang: Reader = {
       id: "h",

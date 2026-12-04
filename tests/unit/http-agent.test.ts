@@ -49,8 +49,14 @@ describe("outbound requests use HTTP/1.1", () => {
   });
 
   it("works with Node's real dispatcher, and fetch still works afterwards", async () => {
-    expect(await preferHttp1()).toMatch(/^http\/1\.1 \(undici\.globalDispatcher\.\d/);
-    expect((store[KEY] as object).constructor.name).toBe("Agent");
+    const answer = await preferHttp1();
+    expect(answer).toMatch(/^http\/1\.1 \(undici\.globalDispatcher\.\d/);
+    // The newest slot holds the agent fetch uses: ".1" before Node 26; from Node 26 (undici 8) ".2", with ".1" kept
+    // as undici's compatibility wrapper around it. Every slot found is replaced.
+    const slots = answer.slice("http/1.1 (".length, -1).split(", ");
+    const name = (slot: string) => (store[Symbol.for(slot)] as object).constructor.name;
+    expect(name(slots[0]!)).toBe("Agent");
+    for (const slot of slots.slice(1)) expect(name(slot)).toMatch(/^(Agent|Dispatcher1Wrapper)$/);
     expect(await (await fetch("data:text/plain,ok")).text()).toBe("ok");
   });
 

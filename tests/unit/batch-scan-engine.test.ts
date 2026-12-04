@@ -192,6 +192,32 @@ describe("batch scan engine", () => {
     expect(gaveUp.read).toBe(0);
   }, 20_000);
 
+  it("a cancel doesn't wait for a reader that ignores the signal", async () => {
+    const controller = new AbortController();
+    // Answers only after 5 s whatever the signal says (as the server's RPC readers do).
+    const deaf: Reader = {
+      id: "deaf",
+      read: (list) =>
+        new Promise<ChunkResult>((resolve) =>
+          setTimeout(() => resolve({ block: "1000", rows: list.map(truth) }), 5_000),
+        ),
+    };
+    const promise = scanChain({
+      readers: [deaf],
+      addresses,
+      tokens: TOKENS,
+      signal: controller.signal,
+      onRows: () => {},
+      requestTimeoutMs: 10_000,
+      crossCheck: false,
+    });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    const start = Date.now();
+    controller.abort();
+    expect((await promise).phase).toBe("cancelled");
+    expect(Date.now() - start).toBeLessThan(1_000);
+  });
+
   it("pauses without starting new chunks", async () => {
     let paused = true;
     const r = reader("p", honest);
