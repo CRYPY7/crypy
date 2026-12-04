@@ -52,6 +52,32 @@ Last updated: 2026-12-04
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
 
+## Portfolio activity (2026-12-04)
+
+Owner's choice. (The Activity tab of an address already merged all 8 networks with filters and CSV; the gap was
+several wallets at once.)
+
+- **"Recent activity" in Portfolio Tracker:** every transfer of all saved wallets on every network in one list,
+  newest first. Nothing is read until "Show activity" is pressed; each wallet is read through the same Activity API as
+  its own page (3 at a time), and the wallet list never leaves the browser except as those per-wallet requests.
+- **Moves between your own wallets** appear in both wallets' histories; they become one row, "Moved … Main →
+  Savings", with their own filter and count.
+- **Only complete rows are shown:** each network of each wallet returns its newest transfers with a cursor for older
+  ones, so the merged list is complete only back to the newest point where some wallet or network still has older
+  transfers unread. Rows older than that are held back (with a count and why) until "Load older" reads further; the
+  rows at the boundary itself wait too, since another transfer at that moment may not be read yet.
+- **Filters and export:** wallet, network, received / sent / between my wallets, search, hide likely spam (the
+  Activity tab's spam and address-poisoning rules, per wallet); CSV with wallet and label columns. Plan limits are the
+  Activity tab's (older pages, CSV with a free account).
+- **Texts:** in 7 languages.
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: 837 passed (new merge tests: own moves once,
+the sender's side kept, held-back rows and what to read next, older pages, spam). Build passed. Browser: the new
+Portfolio activity test and the Portfolio tests 8/8. Full run: 430 passed, 4 failed; reruns failed different
+live-node tests each time (transaction pages, the timestamp converter, ENS) with "couldn't reach the blockchain right
+now" from the free public nodes, which were refusing this workspace after a day of live tests. None of them use the
+changed code.
+
 ## Token Market & Charts, Stage 1 (2026-12-04)
 
 Owner's choice "Token Market & Charts" (M5.5, approved 2026-11-20).

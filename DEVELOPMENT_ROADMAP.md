@@ -66,10 +66,12 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
     holder at a block or date; count and top 50 free, full list and exports with Pro or 1 credit per 100 holders.
 18. **Token Market & Charts, Stage 1** (M5.5, owner's choice 2026-12-04): ✅ built 2026-12-04 — Market tab with pools,
     chart, trades and liquidity changes from Alchemy's transfer history of each pool (see M5.5 below).
+19. **Portfolio activity** (owner's choice 2026-12-04; "multichain activity" already existed per address): ✅ built
+    2026-12-04 — one feed for all Portfolio wallets on every network, own moves shown once, filters and CSV.
 
 ### Stage L — later
 
-The 156 "Later" rows of the checklist, among them: more EVM chains (R6), multichain activity, Token Market Stage 2 (long history),
+The 156 "Later" rows of the checklist, among them: more EVM chains (R6), Token Market Stage 2 (long history),
 full approval history and the indexer features,
 Tron and Solana, Urdu and Arabic, the Phase B contract tools (multisender, locks and vesting, safe token creator,
 liquidity and token managers, wallet migration) and the Phase C business products.

@@ -2,6 +2,7 @@
 
 import { lazy, Suspense } from "react";
 import { Panel } from "@/modules/tools/shared/ui";
+import type { PortfolioActivityStrings } from "./activity";
 
 export type PortfolioStrings = Record<string, string>;
 
@@ -13,6 +14,9 @@ export interface PortfolioProps {
   addressPrefix: string;
   /** e.g. "/en/token/" */
   tokenPrefix: string;
+  /** e.g. "/en/tx/" */
+  txPrefix: string;
+  activityStrings: PortfolioActivityStrings;
 }
 
 // The portfolio lives in this browser's storage, so there is nothing to render on the server: its code is loaded

@@ -1299,6 +1299,19 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
   visible) → `token-market-chart.tsx` (dynamic import of `lightweight-charts`, colours from the theme's CSS variables,
   follows theme switches).
 
+## 12zf. Portfolio activity (2026-12-04)
+
+- **Pure (`lib/portfolio/activity.ts`):** `mergeFeeds(feeds)` rates each wallet's transfers with `rateTransfers`
+  (spam, poisoning), marks `between` when the counterparty is another portfolio wallet and keys such moves by what they
+  moved (chain, hash, asset, amount, from, to) so both sides become one row, kept from the sender's side; the cut-off is
+  the newest "oldest time read" among (wallet, network) pairs with a cursor, and only rows strictly newer are returned
+  (`heldBack` counts the rest; `more` lists the cursors). `addOlderPage` appends a page once and updates the read
+  networks' cursors.
+- **UI (`modules/tools/portfolio/activity.tsx`):** below the holdings in the tracker; reads
+  `GET /api/v1/address/{a}/activity` per wallet (3 at a time) only on request; "Load older" sends each wallet its
+  networks' cursors (`chain:next,…`); filters, CSV (`csvCell`), plan limits `activityOlderPages` / `activityExport`.
+  Strings `utilities.portfolioActivity` (passed from `workspace.tsx` with `txPrefix`).
+
 ## 13. Performance budget
 
 Rules added in M9 (accessibility and speed):

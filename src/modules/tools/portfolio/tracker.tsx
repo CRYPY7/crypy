@@ -31,6 +31,7 @@ import {
   parsePortfolio,
   serializePortfolio,
 } from "@/lib/portfolio/storage";
+import { PortfolioActivity } from "./activity";
 import { cn } from "@/lib/utils";
 import { Panel, fill, inputClass } from "@/modules/tools/shared/ui";
 import { useWallet } from "@/wallets/wallet-root";
@@ -173,6 +174,8 @@ export default function PortfolioTracker({
   chainNames,
   addressPrefix,
   tokenPrefix,
+  txPrefix,
+  activityStrings,
 }: PortfolioProps) {
   const { state: wallet } = useWallet();
   // The saved portfolio, read from this browser (undefined on the server and before hydration).
@@ -883,6 +886,16 @@ export default function PortfolioTracker({
           </div>
         </Panel>
       )}
+
+      <PortfolioActivity
+        s={activityStrings}
+        wallets={data.wallets.map((w) => ({ address: w.address, label: w.label }))}
+        locale={locale}
+        chainNames={chainNames}
+        addressPrefix={addressPrefix}
+        txPrefix={txPrefix}
+        proHref={`/${locale}/pro`}
+      />
 
       <p className="text-xs text-muted-foreground">{s.privacyNote}</p>
       {addDialog}

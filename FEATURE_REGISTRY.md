@@ -76,6 +76,9 @@ make). The checklist decides the order; this registry keeps the catalog statuses
   `tx-preview`: simulates a pasted transaction request or signed raw transaction with `eth_simulateV1` on free public
   nodes (5 chains) and shows assets out and in, permissions granted, the contract called and danger signs. Linked
   from the Signature Safety Checker. See ARCHITECTURE.md §12zc.
+- **Portfolio activity, built 2026-12-04 (owner's choice):** one activity feed for all saved Portfolio wallets on every
+  network, moves between own wallets shown once, complete rows only, filters and CSV. No new feature ID. See
+  ARCHITECTURE.md §12zf.
 - **Token Market & Charts Stage 1, built 2026-12-04 (M5.5, owner's choice):** Market tab on token pages: pools,
   price and 24h figures, candlestick chart, recent trades and liquidity changes from each pool's token movements. No
   new feature ID. See ARCHITECTURE.md §12ze.

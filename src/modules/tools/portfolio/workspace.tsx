@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { liveChains } from "@/config/chains";
 import type { Locale } from "@/i18n/locales";
 import { localePath } from "@/lib/routes";
+import type { PortfolioActivityStrings } from "./activity";
 import { PortfolioTracker, type PortfolioStrings } from "./widget";
 
 /** Server wrapper: translated strings and chain names. The portfolio itself lives in the visitor's browser. */
@@ -17,6 +18,8 @@ export async function PortfolioWorkspace({ locale }: { locale: Locale }) {
       chainNames={chainNames}
       addressPrefix={`${localePath(locale, "/address")}/`}
       tokenPrefix={`${localePath(locale, "/token")}/`}
+      txPrefix={`${localePath(locale, "/tx")}/`}
+      activityStrings={t.raw("utilities.portfolioActivity") as PortfolioActivityStrings}
     />
   );
 }
