@@ -55,12 +55,20 @@ function boundaries(feeds: readonly WalletFeed[]) {
   return out;
 }
 
-export function mergeFeeds(feeds: readonly WalletFeed[]): MergedFeed {
+/**
+ * `book`: the visitor's address-book addresses, for the look-alike check (F-051). Every portfolio wallet counts as the
+ * person's own: look-alikes of any of them are flagged, and moves between them never are.
+ */
+export function mergeFeeds(feeds: readonly WalletFeed[], options: { book?: readonly string[] } = {}): MergedFeed {
   const own = new Set(feeds.map((f) => f.address.toLowerCase()));
+  const ownWallets = [...own];
   const byKey = new Map<string, FeedItem>();
   for (const feed of feeds) {
     const me = feed.address.toLowerCase();
-    const rated = rateTransfers(feed.address, feed.transfers, new Set(feed.hiddenTokens.map((a) => a.toLowerCase())));
+    const rated = rateTransfers(feed.address, feed.transfers, new Set(feed.hiddenTokens.map((a) => a.toLowerCase())), {
+      ownWallets,
+      book: options.book,
+    });
     for (const t of rated) {
       const other = counterparty(t);
       const between = t.direction !== "self" && own.has(other) && other !== me ? other : null;

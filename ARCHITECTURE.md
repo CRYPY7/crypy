@@ -1313,6 +1313,31 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
   networks' cursors (`chain:next,…`); filters, CSV (`csvCell`), plan limits `activityOlderPages` / `activityExport`.
   Strings `utilities.portfolioActivity` (passed from `workspace.tsx` with `txPrefix`).
 
+## 12zi. Suspicious transfer warnings (F-051, 2026-12-04)
+
+- **Rules (`lib/activity/suspicious.ts`, pure, browser-safe):** `findSuspicious(owner, transfers, { ownWallets, book })`
+  gives one `Suspicion` per transfer: `sent-to-lookalike` (a real payment to a poisoning address, or to a newer address
+  that imitates an older contact, a book entry or an own wallet; never hidden), `lookalike` (zero, dust or fake-token
+  transfer with an address matching the first and last 4 hex characters of an own wallet, a book entry or a real
+  contact), `fake-token` (`imitatedSymbol`: symbol normalized for look-alike letters, `$`, `₮`; protected symbols and
+  real contracts per network from `config/batch-assets.ts` and the known-contracts list, plus the network's coin
+  symbol; a symbol without a known real contract on that network is never called fake), `zero-value` and `dust`
+  (< `DUST_USD`). Legit cases skipped: moves between own wallets, zero or dust parts of a transaction in which the
+  wallet really moved value, known contracts, dust from real contacts. `rateTransfers` adds `suspicion` (and keeps
+  `poisoning` = the imitated address); `hideableSuspicion` = attempts only.
+- **UI:** `components/entity/suspicious-parts.tsx` (badge, explanation with 12+10 characters so the two addresses
+  differ visibly, summary card, the remembered "hide poisoning attempts" choice `crypy.hideSuspicious`) used by the
+  Activity tab and Portfolio activity; both pass the visitor's address book (EVM entries) from `useBook()`.
+  Transaction pages: `lib/tx/suspicious.ts` (`suspiciousTx`: zero-value-only transactions, flagged as third-party
+  when tokens left a wallet that didn't send it; dust batches to 3+ addresses; fake tokens; look-alike pairs) rendered
+  by `components/entity/tx-suspicious.tsx`, plus `tx-book-check.tsx` (browser only) for look-alikes of book entries.
+  Strings `entity.suspicious`.
+- **Alerts:** `rules.poisoning` (optional; `poisoningOn` falls back to the approvals choice for items saved before);
+  `rememberPeers` / `poisoningAlerts` in `lib/alerts/build.ts`, called by `scanChain` after the transfer alerts; the
+  checker also looks up who sent zero-value transfers out of watched wallets. Kind `poisoning`, one alert per wallet,
+  network and UTC day (`dedupeKey`), delivered through the usual quiet hours, mute and digest rules. Real contacts are
+  remembered per network in the worker's memory (30 days, 200 per wallet).
+
 ## 12zg. Approval history (2026-12-04)
 
 - **Pure (`lib/approvals/history.ts`):** `TOPICS`; `readApprovalLogs(logs, owner, base, permit2)` (ERC-20 Approval with 3

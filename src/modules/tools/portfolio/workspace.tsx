@@ -20,6 +20,7 @@ export async function PortfolioWorkspace({ locale }: { locale: Locale }) {
       tokenPrefix={`${localePath(locale, "/token")}/`}
       txPrefix={`${localePath(locale, "/tx")}/`}
       activityStrings={t.raw("utilities.portfolioActivity") as PortfolioActivityStrings}
+      suspiciousStrings={t.raw("entity.suspicious") as Record<string, string>}
     />
   );
 }

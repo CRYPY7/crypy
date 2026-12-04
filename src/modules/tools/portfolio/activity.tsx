@@ -11,6 +11,14 @@ import { formatUsd } from "@/lib/format/money";
 import { usePlan } from "@/lib/plans/use-plan";
 import { type FeedItem, type WalletFeed, addOlderPage, mergeFeeds } from "@/lib/portfolio/activity";
 import { cn } from "@/lib/utils";
+import {
+  SuspicionBadge,
+  SuspiciousCard,
+  type SuspiciousStrings,
+  suspicionText,
+  useHideSuspicious,
+} from "@/components/entity/suspicious-parts";
+import { useBook } from "../address-book/store";
 import { Panel, fill } from "../shared/ui";
 
 export type PortfolioActivityStrings = (typeof enMessages)["utilities"]["portfolioActivity"];
@@ -60,6 +68,7 @@ async function inTurns<T>(items: readonly T[], run: (item: T) => Promise<void>, 
  */
 export function PortfolioActivity({
   s,
+  suspicious: ss,
   wallets,
   locale,
   chainNames,
@@ -68,6 +77,8 @@ export function PortfolioActivity({
   proHref,
 }: {
   s: PortfolioActivityStrings;
+  /** entity.suspicious strings (F-051). */
+  suspicious: SuspiciousStrings;
   wallets: { address: string; label: string }[];
   locale: string;
   chainNames: Record<string, string>;
@@ -87,6 +98,8 @@ export function PortfolioActivity({
   const [chainFilter, setChainFilter] = useState("all");
   const [dir, setDir] = useState<Dir>("all");
   const [hideSpam, setHideSpam] = useState(true);
+  const [hideSuspicious, setHideSuspicious] = useHideSuspicious();
+  const book = useBook();
   const [query, setQuery] = useState("");
   const run = useRef(0);
 
@@ -132,7 +145,8 @@ export function PortfolioActivity({
     [states, wallets],
   );
   const failed = wallets.filter((w) => states?.[w.address.toLowerCase()]?.status === "error");
-  const merged = useMemo(() => mergeFeeds(feeds), [feeds]);
+  const bookAddresses = useMemo(() => book.entries.filter((e) => e.family === "evm").map((e) => e.address), [book]);
+  const merged = useMemo(() => mergeFeeds(feeds, { book: bookAddresses }), [feeds, bookAddresses]);
 
   const loadOlder = async () => {
     if (older.busy || older.pages >= plan.limits.activityOlderPages) return;
@@ -167,7 +181,8 @@ export function PortfolioActivity({
   };
 
   const shown = merged.items.filter((t) => {
-    if (hideSpam && t.spam && !t.poisoning) return false;
+    if (hideSpam && t.spam && !t.suspicion) return false;
+    if (hideSuspicious && t.suspicion?.attempt) return false;
     if (walletFilter !== "all" && t.wallet !== walletFilter && t.between !== walletFilter) return false;
     if (chainFilter !== "all" && t.chain !== chainFilter) return false;
     if (dir === "between" && !t.between) return false;
@@ -179,7 +194,8 @@ export function PortfolioActivity({
     }
     return true;
   });
-  const spamCount = merged.items.filter((t) => t.spam && !t.poisoning).length;
+  const spamCount = merged.items.filter((t) => t.spam && !t.suspicion).length;
+  const attemptCount = merged.items.filter((t) => t.suspicion?.attempt).length;
   const chainsSeen = [...new Set(feeds.flatMap((f) => f.chains.map((c) => c.chain)))];
   const recentOnly = chainsSeen.filter((c) =>
     feeds.some((f) => f.chains.find((x) => x.chain === c)?.source === "recent"),
@@ -387,7 +403,20 @@ export function PortfolioActivity({
               <input type="checkbox" checked={hideSpam} onChange={(e) => setHideSpam(e.target.checked)} />
               {fill(s.hideSpam, { count: spamCount })}
             </label>
+            {attemptCount > 0 && (
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={hideSuspicious}
+                  onChange={(e) => setHideSuspicious(e.target.checked)}
+                  data-testid="hide-suspicious"
+                />
+                {fill(ss.hide!, { count: attemptCount })}
+              </label>
+            )}
           </div>
+
+          <SuspiciousCard items={merged.items} s={ss} more={merged.more.length > 0} />
 
           {merged.items.length === 0 && merged.heldBack === 0 ? (
             <p className="text-sm text-muted-foreground">{s.noTransfers}</p>
@@ -425,7 +454,8 @@ export function PortfolioActivity({
                           {formatUsd(t.valueNowUsd, locale)}
                         </span>
                       )}
-                      {t.spam && !t.poisoning && (
+                      {t.suspicion && <SuspicionBadge suspicion={t.suspicion} s={ss} />}
+                      {t.spam && !t.suspicion && (
                         <span className="rounded-full bg-muted px-2 py-0.5 text-xs">{s.spam}</span>
                       )}
                       <span className="ms-auto flex items-center gap-2 text-xs text-muted-foreground">
@@ -460,10 +490,15 @@ export function PortfolioActivity({
                         </>
                       )}
                     </p>
-                    {t.poisoning && (
-                      <p className="flex items-center gap-1.5 text-xs text-critical">
-                        <TriangleAlert className="size-3.5" aria-hidden="true" />
-                        {fill(s.poisoning, { address: shortenId(t.poisoning) })}
+                    {t.suspicion && (
+                      <p
+                        className={cn(
+                          "flex items-start gap-1.5 text-xs",
+                          t.suspicion.attempt ? "text-high" : "text-critical",
+                        )}
+                      >
+                        <TriangleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+                        {suspicionText(t, ss)}
                       </p>
                     )}
                   </li>

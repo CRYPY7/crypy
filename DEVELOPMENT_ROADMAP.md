@@ -70,6 +70,11 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
     2026-12-04 — one feed for all Portfolio wallets on every network, own moves shown once, filters and CSV.
 20. **Approval history** (owner's choice 2026-12-04): ✅ built 2026-12-04 — every permission a wallet gave, from the
     receipts of its own transactions (listed by Alchemy's Transfers API), with timelines and today's status.
+21. **Suspicious transfer warnings (F-051, address poisoning and dust)** (owner approved 2026-12-04): ✅ built
+    2026-12-04 — look-alike, zero-value, dust and fake-token transfers flagged (heuristic) in the Activity tab and
+    Portfolio activity with a summary card and "hide attempts", a warning on `/tx` pages, and a Watchlist alert type.
+    No extra API calls. Not yet: a card on the address Overview (it would need an activity read there), and the
+    checker's memory of each wallet's real contacts is kept in the worker's memory only (lost on restart).
 
 ### Stage L — later
 

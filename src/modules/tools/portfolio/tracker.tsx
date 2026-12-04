@@ -176,6 +176,7 @@ export default function PortfolioTracker({
   tokenPrefix,
   txPrefix,
   activityStrings,
+  suspiciousStrings,
 }: PortfolioProps) {
   const { state: wallet } = useWallet();
   // The saved portfolio, read from this browser (undefined on the server and before hydration).
@@ -889,6 +890,7 @@ export default function PortfolioTracker({
 
       <PortfolioActivity
         s={activityStrings}
+        suspicious={suspiciousStrings}
         wallets={data.wallets.map((w) => ({ address: w.address, label: w.label }))}
         locale={locale}
         chainNames={chainNames}

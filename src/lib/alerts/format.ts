@@ -4,7 +4,8 @@
  * Every message links only to CRYPY's own pages and never asks to connect a wallet or sign anything, so a fake
  * "CRYPY" bot asking for either is easy to spot (said on the page too).
  */
-export type AlertKind = "sent" | "received" | "moved" | "approval" | "value-drop" | "security" | "liquidity";
+export type AlertKind =
+  "sent" | "received" | "moved" | "approval" | "value-drop" | "security" | "liquidity" | "poisoning";
 export type AlertSeverity = "info" | "good" | "warn" | "danger";
 
 export interface AlertDetails {
@@ -39,6 +40,7 @@ const ICON: Record<AlertKind, string> = {
   "value-drop": "📉",
   security: "⚠️",
   liquidity: "⚠️",
+  poisoning: "🚩",
 };
 
 export function escapeHtml(text: string): string {

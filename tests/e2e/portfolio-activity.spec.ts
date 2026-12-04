@@ -125,3 +125,68 @@ test("Portfolio activity merges wallets on request, shows own moves once and loa
   await expect(rows).toHaveCount(1);
   await expect(rows.first()).toContainText("BNB");
 });
+
+test("Portfolio activity warns about address poisoning, explains it and can hide the attempts (F-051)", async ({
+  page,
+}) => {
+  const FRIEND = "0x1111222233334444555566667777888899990000";
+  const FAKE_FRIEND = "0x1111aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa0000";
+  const USDT = "0xdAC17F958D2ee523a2206206994597C13D831ec7";
+  const usdt = { address: USDT, symbol: "USDT", decimals: 6, tokenId: null };
+  await page.route("**/api/v1/address/*/portfolio*", (route) => route.fulfill({ status: 503, json: { ok: false } }));
+  await page.route("**/api/v1/address/*/activity*", (route) =>
+    route.fulfill({
+      json: answer(
+        MAIN,
+        [
+          transfer(90, {
+            direction: "out",
+            from: MAIN,
+            to: FRIEND,
+            asset: usdt,
+            amount: "500000000",
+            valueNowUsd: 500,
+          }),
+          // The scammer's zero-value transferFrom right after, to an address that starts and ends like FRIEND.
+          transfer(91, { direction: "out", from: MAIN, to: FAKE_FRIEND, asset: usdt, amount: "0", valueNowUsd: 0 }),
+          // A fake "USDT" from an unknown contract.
+          transfer(92, {
+            asset: { address: "0x" + "f1".repeat(20), symbol: "USDT", decimals: 6, tokenId: null },
+            amount: "500000000",
+            valueNowUsd: null,
+          }),
+        ],
+        [chain("ethereum", null)],
+      ),
+    }),
+  );
+  await page.goto("/en/tools/portfolio");
+  await page.evaluate(
+    (a) =>
+      localStorage.setItem(
+        "crypy.portfolio",
+        JSON.stringify({ v: 1, wallets: [{ address: a, label: "Main", addedAt: 1 }] }),
+      ),
+    MAIN,
+  );
+  await page.reload();
+  const section = page.getByTestId("portfolio-activity");
+  await section.getByTestId("activity-start").click();
+  const rows = section.getByTestId("activity-row");
+  await expect(rows).toHaveCount(3);
+
+  const card = section.getByTestId("suspicious-card");
+  await expect(card).toContainText("Suspicious transfers found: 2");
+  await expect(card).toContainText("Never copy addresses from your history");
+  await expect(rows.nth(0)).toContainText("Fake token · Heuristic");
+  await expect(rows.nth(0)).toContainText("isn't the real USDT contract");
+  await expect(rows.nth(1)).toContainText("Possible address poisoning · Heuristic");
+  await expect(rows.nth(1)).toContainText("0x1111aaaaaa…aaaaaa0000 starts and ends like 0x1111222233…8899990000");
+  await expect(rows.nth(2)).not.toContainText("Heuristic");
+
+  // Hiding the attempts keeps the real payment; the choice is remembered in this browser.
+  await section.getByTestId("hide-suspicious").check();
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first()).toContainText("Sent 500 USDT");
+  expect(await page.evaluate(() => localStorage.getItem("crypy.hideSuspicious"))).toBe("1");
+});

@@ -1,5 +1,6 @@
+import { DUST_USD, imitatedSymbol, looksAlike } from "@/lib/activity/suspicious";
 import { formatAmount, shortenId } from "@/lib/format/amount";
-import type { AddressRules } from "@/lib/watchlist/rules";
+import { type AddressRules, poisoningOn } from "@/lib/watchlist/rules";
 import type { AlertDetails, AlertKind, AlertSeverity } from "./format";
 
 /**
@@ -54,6 +55,8 @@ export interface PricedMovement {
   /** Who sent the transaction, when the checker looked it up. */
   txFrom: string | null;
   tokenId?: bigint | null;
+  /** Token contract (lower case); null or missing for the coin. */
+  token?: string | null;
 }
 
 const fmtUsd = (usd: number) =>
@@ -154,6 +157,123 @@ export function transferAlerts(
     });
   }
   return drafts;
+}
+
+// ---- Address poisoning attempts (F-051) ----------------------------------------------------------------------------
+
+/** Addresses each watched wallet really dealt with lately (lower case → last seen, ms), kept by the checker. */
+export type PeerMemory = Map<string, Map<string, number>>;
+/** How long a real counterparty is remembered, and how many per wallet. */
+export const PEER_DAYS = 30;
+export const MAX_PEERS = 200;
+
+const isGenuine = (m: PricedMovement, chain: string) =>
+  m.standard !== "nft" &&
+  m.amount !== null &&
+  m.amount > 0n &&
+  (m.standard === "coin" || m.usd !== null) &&
+  (m.usd === null || m.usd >= DUST_USD) &&
+  !(m.standard === "erc20" && imitatedSymbol(chain, m.token ?? null, m.symbol));
+
+/** Remembers the real counterparties of watched wallets in these movements (before checking for look-alikes). */
+export function rememberPeers(
+  memory: PeerMemory,
+  chain: string,
+  movements: PricedMovement[],
+  watched: ReadonlySet<string>,
+  now: number,
+): void {
+  for (const m of movements) {
+    if (!isGenuine(m, chain)) continue;
+    for (const [me, other] of [
+      [m.from, m.to],
+      [m.to, m.from],
+    ] as const) {
+      if (!watched.has(me) || me === other) continue;
+      const peers = memory.get(me) ?? new Map<string, number>();
+      peers.set(other, now);
+      for (const [peer, at] of peers) if (at < now - PEER_DAYS * 86_400_000) peers.delete(peer);
+      while (peers.size > MAX_PEERS) peers.delete(peers.keys().next().value!);
+      memory.set(me, peers);
+    }
+  }
+}
+
+/**
+ * Poisoning attempts on watched wallets: a zero-value, dust or fake-token transfer that is not part of a real
+ * operation of the wallet, from or to an address that looks like the wallet or one it really dealt with, or any
+ * zero-value transfer "from" the wallet that it didn't send itself, or a fake copy of a well-known token received.
+ * One alert per wallet, network and day (scammers send many), only where the person's poisoning choice is on.
+ */
+export function poisoningAlerts(
+  chain: ChainInfo,
+  movements: PricedMovement[],
+  targets: Map<string, WatchTarget[]>,
+  memory: PeerMemory,
+  now: number,
+): AlertDraft[] {
+  const realTx = new Set<string>();
+  for (const m of movements)
+    if (m.txHash && isGenuine(m, chain.key)) for (const a of [m.from, m.to]) realTx.add(`${a}|${m.txHash}`);
+  const found = new Map<string, { target: WatchTarget; reasons: string[]; hash: string | null }>();
+  for (const m of movements) {
+    if (m.standard === "nft") continue;
+    const zero = m.amount === 0n;
+    const fake = m.standard === "erc20" ? imitatedSymbol(chain.key, m.token ?? null, m.symbol) : null;
+    const dust = m.amount !== null && m.amount > 0n && m.usd !== null && m.usd < DUST_USD;
+    if (!zero && !dust && !fake) continue;
+    for (const [me, other, direction] of [
+      [m.from, m.to, "out"],
+      [m.to, m.from, "in"],
+    ] as const) {
+      if (me === other) continue;
+      for (const target of targets.get(me) ?? []) {
+        if (!poisoningOn(target.rules)) continue;
+        // The person's other watched wallets are theirs: moves between them are never an attempt.
+        if ((targets.get(other) ?? []).some((t) => t.userId === target.userId)) continue;
+        if (m.txHash && realTx.has(`${me}|${m.txHash}`)) continue;
+        const imitated = looksAlike(other, me)
+          ? me
+          : ([...(memory.get(me)?.keys() ?? [])].find((peer) => looksAlike(other, peer)) ?? null);
+        let reason: string | null = null;
+        if (imitated)
+          reason = `${shortenId(other, 12, 10)} looks like ${imitated === me ? "this wallet" : shortenId(imitated, 12, 10)} (same start and end) and sent a ${zero ? "zero-value" : fake ? `fake ${fake}` : "tiny"} transfer.`;
+        else if (direction === "in" && fake)
+          reason = `Received a fake ${fake} (${m.symbol}) from ${shortenId(other)}: not the real token contract.`;
+        else if (zero && direction === "out" && m.txFrom !== null && m.txFrom !== me)
+          reason = `0 ${m.symbol} was moved "from" this wallet to ${shortenId(other)} by someone else: no permission is needed for that.`;
+        else if (zero && direction === "in") reason = `Received 0 ${m.symbol} from ${shortenId(other)}.`;
+        if (!reason) continue;
+        const key = target.itemId;
+        const entry = found.get(key) ?? { target, reasons: [], hash: m.txHash };
+        if (!entry.reasons.includes(reason)) entry.reasons.push(reason);
+        found.set(key, entry);
+      }
+    }
+  }
+  const day = new Date(now).toISOString().slice(0, 10);
+  return [...found.values()].map(({ target, reasons, hash }) => {
+    const name = nameOf(target);
+    return {
+      userId: target.userId,
+      itemId: target.itemId,
+      kind: "poisoning",
+      severity: "warn",
+      chain: chain.key,
+      title: `Possible address poisoning on ${name}`,
+      details: {
+        summary: `Look-alike, zero-value or fake-token transfer · ${chain.name}`,
+        lines: [
+          ...reasons.slice(0, 3),
+          "Scammers do this so you copy their address from your history. Never copy addresses from your history: use your address book or the address from its source. (Heuristic warning.)",
+          "Nothing was taken from your wallet by this.",
+        ],
+        path: hash ? `/tx/${hash}?chain=${chain.key}` : `/address/${target.address}/activity`,
+        muteItemId: target.itemId,
+      },
+      dedupeKey: `poison:${chain.key}:${day}:${target.itemId}`,
+    } satisfies AlertDraft;
+  });
 }
 
 /** A new permission, already confirmed on-chain by the checker. */

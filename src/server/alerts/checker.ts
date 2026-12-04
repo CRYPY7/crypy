@@ -9,6 +9,7 @@ import {
   type ChainInfo,
   type ConfirmedApproval,
   type LiquiditySnapshot,
+  type PeerMemory,
   type PricedMovement,
   type SecuritySnapshot,
   type ValuePoint,
@@ -16,6 +17,8 @@ import {
   addValuePoint,
   approvalAlerts,
   liquidityChanges,
+  poisoningAlerts,
+  rememberPeers,
   securityChanges,
   tokenAlert,
   transferAlerts,
@@ -106,13 +109,16 @@ interface ChainMemory {
   step: bigint;
   /** Last coin balance seen per watched wallet, and the block it was read at. */
   coin: Map<string, { balance: bigint; block: bigint }>;
+  /** Real counterparties of watched wallets lately, for the poisoning look-alike check (F-051; lost on restart). */
+  peers: PeerMemory;
 }
 const memoryKey = Symbol.for("crypy.alertChecker");
 const memory = ((globalThis as typeof globalThis & { [memoryKey]?: Map<string, ChainMemory> })[memoryKey] ??=
   new Map());
 function chainMemory(chain: string): ChainMemory {
   let m = memory.get(chain);
-  if (!m) memory.set(chain, (m = { step: MAX_STEP, coin: new Map() }));
+  if (!m) memory.set(chain, (m = { step: MAX_STEP, coin: new Map(), peers: new Map() }));
+  m.peers ??= new Map();
   return m;
 }
 
@@ -355,7 +361,8 @@ export async function scanChain(chain: ChainConfig, watched: Watched, db: Db): P
   const needSender = new Set<string>();
   for (const m of movements) {
     const priced = m.standard === "erc20" && prices?.tokens.has(m.token);
-    if (!priced && watched.addresses.has(m.from)) needSender.add(m.txHash);
+    // Zero-value transfers "from" a watched wallet: did it send them itself (poisoning check, F-051)?
+    if ((!priced || m.amount === 0n) && watched.addresses.has(m.from)) needSender.add(m.txHash);
   }
   for (const a of approvals) if (a.kind === "nft-all") needSender.add(a.txHash);
   const senders = new Map<string, string>();
@@ -380,6 +387,7 @@ export async function scanChain(chain: ChainConfig, watched: Watched, db: Db): P
         usd: m.standard === "erc20" && d ? usdOf(m.token, m.amount, d.decimals) : null,
         txFrom: senders.get(m.txHash) ?? null,
         tokenId: m.tokenId,
+        token: m.standard === "erc20" ? m.token : null,
       } satisfies PricedMovement;
     }),
     ...coinMoves.map((c) => ({
@@ -396,6 +404,9 @@ export async function scanChain(chain: ChainConfig, watched: Watched, db: Db): P
         `${approvals.length} approvals, ${coinMoves.length} coin changes, ${prices?.tokens.size ?? 0} prices`,
     );
   drafts.push(...transferAlerts(info, priced, watched.addresses, (a) => knownContract(chain.key, a)?.name ?? null));
+  // Poisoning attempts (F-051): real counterparties are remembered first, so a look-alike in the same round counts.
+  rememberPeers(mem.peers, chain.key, priced, new Set(addresses), Date.now());
+  drafts.push(...poisoningAlerts(info, priced, watched.addresses, mem.peers, Date.now()));
   drafts.push(
     ...approvalAlerts(
       info,

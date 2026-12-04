@@ -17,6 +17,8 @@ export interface PortfolioProps {
   /** e.g. "/en/tx/" */
   txPrefix: string;
   activityStrings: PortfolioActivityStrings;
+  /** entity.suspicious (F-051). */
+  suspiciousStrings: Record<string, string>;
 }
 
 // The portfolio lives in this browser's storage, so there is nothing to render on the server: its code is loaded

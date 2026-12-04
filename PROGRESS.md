@@ -42,6 +42,7 @@ Last updated: 2026-12-04
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
 | Batch Scanner: balances at a past date or block (Pro)   | ✅ Built 2026-12-04: archive reads; owner check with a Pro account after the update                |
+| F-051 Suspicious transfer warnings (address poisoning)  | ✅ Built 2026-12-04: Activity, Portfolio activity, /tx warning, Watchlist alert; owner check live  |
 | Fixes: disconnect signs out, Pay without wallet         | ✅ Built 2026-12-04; token discovery error being diagnosed (see below)                             |
 | Batch Scanner extras (gas, ENS, token discovery)        | ✅ Built 2026-12-04: after a scan; discovery needs Alchemy (server check by the owner)             |
 | Transaction Preview (simulate before signing)           | ✅ Built 2026-12-03: new tool `tx-preview`, 5 chains, free public nodes                            |
@@ -51,6 +52,61 @@ Last updated: 2026-12-04
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## F-051 Suspicious transfer warnings: usefulness and approach (2026-12-04, owner approved)
+
+**Why it helps:** address poisoning is one of the most common ways people lose large amounts today. A scammer
+watches a wallet's transfers, then puts a look-alike address into its history (a zero-value `transferFrom`, a tiny
+"dust" payment, or a fake USDT/USDC), hoping the person copies it next time. CRYPY already reads every transfer the
+check needs (Activity tab, Portfolio activity, transaction page, the Watchlist checker), so the warnings cost no
+extra API calls.
+
+**Approach (all heuristic, never a "safe" verdict):**
+
+- One pure, browser-safe rule set (`lib/activity/suspicious.ts`) used by the Activity tab, Portfolio activity, the
+  transaction page and the Telegram checker: look-alike addresses (same first and last 4 hex characters as the wallet,
+  its other Portfolio wallets, an address it really transacted with, or an address-book entry, but a different
+  address), zero-value token transfers that are not part of a real operation, dust from unknown senders, and tokens
+  copying a well-known symbol (USDT, USDC…) from a contract that is not the real one on that network (CRYPY's
+  checked token list). Payments the wallet really made to a look-alike are flagged as the most serious case.
+- Rows get a warning badge and a plain explanation ("never copy addresses from your history"); the Activity tab gets
+  a summary card; attempts can be hidden (real payments to a look-alike never are); `/tx` pages warn about such
+  transfers; Watchlist wallets get a "poisoning attempts" alert (on by default for own wallets, at most one a day per
+  wallet and network, through the existing quiet hours and limits).
+
+**Built (2026-12-04):**
+
+- Rules: `lib/activity/suspicious.ts` (wallet history) and `lib/tx/suspicious.ts` (one transaction); details in
+  ARCHITECTURE.md §12zi. Legit cases that stay unflagged: moves between own wallets, zero or dust parts of a
+  transaction that really moved value (swaps, claims), known contracts, dust from addresses the wallet really dealt
+  with, coins sent with 0 value, tokens CRYPY has no real-contract list for.
+- Activity tab and Portfolio activity: warning badge and explanation on each row (the two addresses shown with 12+10
+  characters so the difference is visible), a summary card above the list, "Hide poisoning attempts (n)" remembered
+  in this browser (payments that really went to a look-alike are never hidden). Saved address-book entries count as
+  addresses to protect. Zero-value incoming tokens now show as suspicious instead of plain spam.
+- Transaction pages: a warning box for zero-value-only transactions (marked as "someone else's wallet" when tokens
+  left a wallet that didn't send it), dust batches, fake tokens and look-alike pairs, plus a browser-only check of
+  the addresses against the visitor's address book.
+- Watchlist: new choice "Address poisoning attempts" (on for own wallets, off for others; items saved before follow
+  their approvals choice). The checker sends at most one alert per wallet, network and day; quiet hours, mute and
+  the digest apply as for every alert. Texts in `entity.suspicious` and `utilities.watchlist.rulePoisoning*` in en,
+  es, pt-BR, ru, tr, vi, zh-CN.
+- **Not done:** a summary card on the address Overview tab (it would need an activity read there; the card is on the
+  Activity tab); the checker remembers each wallet's real contacts in the worker's memory only (lost on restart), so
+  look-alikes of contacts older than the worker's uptime are caught by the zero-value and fake-token rules only; no
+  e2e test for the Activity tab or /tx warning (both are server-rendered from live data and can't be mocked with
+  `page.route`), they are covered by unit tests.
+- Tests: new `tests/unit/suspicious.test.ts` (case differences, own wallets, address book, legit zero-value
+  operations, dust, fake tokens, payments to look-alikes, the portfolio feed, the transaction rules and the alert
+  rules incl. defaults, dedupe and legit cases); new e2e test in `tests/e2e/portfolio-activity.spec.ts` (badges,
+  card, explanation, hide choice).
+- **Checks (2026-12-04, owner's PC):** `pnpm typecheck` passed; `pnpm lint` passed (0 problems); `pnpm test`: 104
+  files passed, 20 skipped; 885 tests passed, 140 skipped (includes the Redis session's tests, which were in the folder
+  at the time); `pnpm build` passed; Playwright (portfolio-activity, activity, tx, watchlist, portfolio, foundation,
+  languages): 102 passed, 2 skipped, 2 failed. The 2 failures are `portfolio.spec.ts` "two wallets…" ("Top holdings"
+  not shown: the live balance reads hadn't finished) and, in the first run, the B-034 safety-badge test (GoPlus
+  busy). The "two wallets" test fails the same way on the commit before this work (e4662b2, checked in a separate
+  copy), so it isn't caused by F-051; B-034 passed on re-run.
 
 ## Fix: approval history and Holder Snapshot stopped by the background allowance (2026-12-04)
 

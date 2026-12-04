@@ -20,7 +20,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } fr
 import { checkWalletInput, cleanLabel } from "@/lib/portfolio/input";
 import { PORTFOLIO_KEY, type SavedWallet, parsePortfolio } from "@/lib/portfolio/storage";
 import { cn } from "@/lib/utils";
-import { type AddressRules, type TokenRules, type WatchItem } from "@/lib/watchlist/rules";
+import { type AddressRules, type TokenRules, type WatchItem, poisoningOn } from "@/lib/watchlist/rules";
 import { LIMITS } from "@/lib/plans/plans";
 import { usePlan } from "@/lib/plans/use-plan";
 import { Panel, fill, inputClass } from "@/modules/tools/shared/ui";
@@ -616,6 +616,12 @@ function AddressRulesEditor({
         hint={fill(s.ruleDropHint!, { percent: rules.valueDrop.percent })}
         checked={rules.valueDrop.on}
         onChange={(on) => onChange({ ...rules, valueDrop: { ...rules.valueDrop, on } })}
+      />
+      <RuleSwitch
+        label={s.rulePoisoning!}
+        hint={s.rulePoisoningHint!}
+        checked={poisoningOn(rules)}
+        onChange={(on) => onChange({ ...rules, poisoning: { on } })}
       />
     </div>
   );

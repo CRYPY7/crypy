@@ -96,5 +96,9 @@ make). The checklist decides the order; this registry keeps the catalog statuses
 - **Batch Scanner extras, built 2026-12-04 (owner's choice, Batch Scanner Part B):** wallets that can't pay gas, ENS
   names for the scanned wallets, and "find other tokens these wallets hold" with "Add to scan" (plan limits per search
   and per day). See ARCHITECTURE.md §12d.
+- **Suspicious transfer warnings, built 2026-12-04 (F-051 → Existing / Verified, owner approved):** address
+  poisoning (look-alike addresses), zero-value, dust and fake-token transfers flagged as heuristics in the Activity
+  tab, Portfolio activity and on transaction pages, with "hide attempts" and a Watchlist alert type. See
+  ARCHITECTURE.md §12zi.
 - **Balances at a past date or block, built 2026-12-04 (Batch Scanner Part B, Pro):** server scans read every row at
   the last block before a chosen UTC time (each network) or at a given block (one network), from archive nodes.

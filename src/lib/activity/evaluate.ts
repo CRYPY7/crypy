@@ -2,49 +2,39 @@
  * Activity rules (pure, unit-tested, the same for every chain family):
  *  - spam: tokens the balance view hides as spam, link or bait words in the symbol, and zero-value incoming token
  *    transfers (a common spam pattern);
- *  - address poisoning (heuristic): a zero or dust transfer whose other side starts and ends like the wallet itself
- *    or like an address the wallet sent to, so a careless copy from the history would send funds to a scammer;
+ *  - suspicious transfers (F-051, heuristic; rules in ./suspicious.ts): address poisoning, payments to a look-alike,
+ *    zero-value transfers, dust from unknown senders and fake copies of well-known tokens;
  *  - grouping: transfers of one transaction shown together; something out and something else in reads as a swap
  *    (an interpretation, labelled as such).
  */
 import { looksLikeLink } from "@/lib/chains/sanitize";
+import { type Suspicion, type SuspicionOptions, findSuspicious } from "./suspicious";
 import type { Transfer } from "./types";
 
+export { DUST_USD, looksAlike } from "./suspicious";
+export type { Suspicion, SuspicionKind } from "./suspicious";
+
 const BAIT = /\b(claim|reward|rewards|airdrop|visit|voucher|bonus|gift|free|access|redeem)\b|\$\s?\d/i;
-/** Below this many dollars a transfer counts as "dust" for the poisoning check. */
-export const DUST_USD = 0.01;
 
 export type SpamFlag = "hidden-token" | "link-in-name" | "bait-words" | "zero-value";
 
 export interface RatedTransfer extends Transfer {
   spam: SpamFlag | null;
-  /** The look-alike address this transfer imitates, when it looks like address poisoning. */
+  /** Suspicious transfer warning (F-051, heuristic): address poisoning, zero-value, dust or a fake token. */
+  suspicion: Suspicion | null;
+  /** The look-alike address this transfer imitates (poisoning and payments to a look-alike); null otherwise. */
   poisoning: string | null;
 }
 
-/** Same first 4 and last 4 hex characters, but a different address. */
-export function looksAlike(a: string, b: string): boolean {
-  const x = a.toLowerCase();
-  const y = b.toLowerCase();
-  return x !== y && x.slice(2, 6) === y.slice(2, 6) && x.slice(-4) === y.slice(-4);
-}
-
-const counterparty = (t: Transfer) => (t.direction === "in" ? t.from : t.to);
 const isZero = (t: Transfer) => t.amount !== null && /^0*$/.test(t.amount);
-const isDust = (t: Transfer) => isZero(t) || (t.valueNowUsd !== null && t.valueNowUsd < DUST_USD);
 
 export function rateTransfers(
   owner: string,
   list: Transfer[],
   hiddenTokens: ReadonlySet<string> = new Set(),
+  options: SuspicionOptions = {},
 ): RatedTransfer[] {
-  const me = owner.toLowerCase();
-  // Addresses the wallet really paid (non-zero), which scammers imitate.
-  const paid = new Set(list.filter((t) => t.direction === "out" && !isZero(t)).map((t) => t.to.toLowerCase()));
-  const targets = [me, ...paid];
-  return list.map((t) => {
-    const other = counterparty(t).toLowerCase();
-    const imitated = isDust(t) && !paid.has(other) ? targets.find((target) => looksAlike(other, target)) : undefined;
+  const withSpam = list.map((t) => {
     let spam: SpamFlag | null = null;
     if (t.kind !== "coin") {
       const symbol = t.asset.symbol;
@@ -53,9 +43,17 @@ export function rateTransfers(
       else if (BAIT.test(symbol)) spam = "bait-words";
       else if (t.kind === "token" && t.direction === "in" && isZero(t)) spam = "zero-value";
     }
-    return { ...t, spam, poisoning: imitated ?? null };
+    return { ...t, spam };
+  });
+  const found = findSuspicious(owner, withSpam, options);
+  return withSpam.map((t, i) => {
+    const suspicion = found[i] ?? null;
+    return { ...t, suspicion, poisoning: suspicion?.imitates ?? null };
   });
 }
+
+/** Rows a "hide suspicious" choice removes: poisoning attempts only, never a real payment to a look-alike. */
+export const hideableSuspicion = (t: Pick<RatedTransfer, "suspicion">) => t.suspicion?.attempt === true;
 
 export interface TransactionGroup {
   key: string;

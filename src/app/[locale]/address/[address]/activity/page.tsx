@@ -141,6 +141,7 @@ async function ActivityContent({
         hiddenTokens={report.hiddenTokens}
         names={names}
         strings={t.raw("entity.activity.ui") as ActivityStrings}
+        suspicious={t.raw("entity.suspicious") as Record<string, string>}
         locale={locale}
         chains={active.map((c) => ({
           key: c.key,

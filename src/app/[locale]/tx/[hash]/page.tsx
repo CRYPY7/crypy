@@ -27,6 +27,7 @@ import {
   headlineText,
   summaryText,
 } from "@/components/entity/tx-story";
+import { TxSuspicious } from "@/components/entity/tx-suspicious";
 import { StoryActions, StoryParties, StoryPermissions, StoryRoute, showsRoute } from "@/components/entity/tx-intel";
 import { siteUrl } from "@/config/env";
 import { interpret } from "@/lib/tx/interpret";
@@ -209,6 +210,8 @@ async function TxContent({ params, searchParams }: Props) {
           )}
         </div>
       </div>
+
+      <TxSuspicious tx={tx} chainName={chainName} t={t} />
 
       <div className="tx-simple flex flex-col gap-4">
         <StoryHeadline {...ctx} />

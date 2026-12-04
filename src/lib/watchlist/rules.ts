@@ -19,6 +19,8 @@ export const addressRulesSchema = z.strictObject({
   received: amount,
   approvals: z.strictObject({ on: z.boolean() }),
   valueDrop: z.strictObject({ on: z.boolean(), percent: z.number().int().min(5).max(90) }),
+  /** Address poisoning attempts (F-051). Missing on items saved before it existed: see poisoningOn. */
+  poisoning: z.strictObject({ on: z.boolean() }).optional(),
 });
 
 export const tokenRulesSchema = z.strictObject({
@@ -35,6 +37,7 @@ export const ownWalletDefaults: AddressRules = {
   received: { on: true, minUsd: 100 },
   approvals: { on: true },
   valueDrop: { on: false, percent: 20 },
+  poisoning: { on: true },
 };
 
 /** Someone else's wallet: big moves only. */
@@ -43,7 +46,14 @@ export const watchOnlyDefaults: AddressRules = {
   received: { on: true, minUsd: 1000 },
   approvals: { on: false },
   valueDrop: { on: false, percent: 20 },
+  poisoning: { on: false },
 };
+
+/**
+ * Are poisoning alerts on? Items saved before the choice existed follow their approvals choice, which is on by default
+ * for the person's own wallet and off for others' (the same split as the new defaults).
+ */
+export const poisoningOn = (rules: AddressRules) => rules.poisoning?.on ?? rules.approvals.on;
 
 export const tokenDefaults: TokenRules = { security: { on: true }, liquidity: { on: true } };
 

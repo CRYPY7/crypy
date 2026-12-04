@@ -26,7 +26,16 @@ import type { ChainActivity, Transfer } from "@/lib/activity/types";
 import { formatAmount, shortenId } from "@/lib/format/amount";
 import { formatUsd } from "@/lib/format/money";
 import { cn } from "@/lib/utils";
+import { useBook } from "@/modules/tools/address-book/store";
 import { CheckingNotice, NotCheckedNotice, SavedNotice } from "./freshness";
+import {
+  SuspicionBadge,
+  SuspiciousCard,
+  type SuspiciousStrings,
+  strongest,
+  suspicionText,
+  useHideSuspicious,
+} from "./suspicious-parts";
 import { type ApprovalsChainInfo as ChainInfo, fill } from "./approvals-shared";
 
 export type ActivityStrings = Record<string, string>;
@@ -49,6 +58,8 @@ interface Props {
   /** Names from CRYPY's list of known contracts, lower-case address → name (per chain key). */
   names: Record<string, Record<string, string>>;
   strings: ActivityStrings;
+  /** entity.suspicious strings (F-051). */
+  suspicious: SuspiciousStrings;
   locale: string;
   chains: ChainInfo[];
   paths: { address: string; token: string; tx: string };
@@ -58,7 +69,18 @@ type Dir = "all" | "in" | "out";
 type Kind = "all" | "coin" | "token" | "nft";
 type Range = "all" | "1" | "7" | "30";
 
-export function ActivityView({ owner, initial, hiddenTokens, names, strings: s, locale, chains, paths, fresh }: Props) {
+export function ActivityView({
+  owner,
+  initial,
+  hiddenTokens,
+  names,
+  strings: s,
+  suspicious: ss,
+  locale,
+  chains,
+  paths,
+  fresh,
+}: Props) {
   const router = useRouter();
   const [refreshing, startRefresh] = useTransition();
   const [transfers, setTransfers] = useState<Transfer[]>(initial.transfers);
@@ -73,14 +95,22 @@ export function ActivityView({ owner, initial, hiddenTokens, names, strings: s, 
   const [query, setQuery] = useState("");
   const [hideSpam, setHideSpam] = useState(true);
 
+  const [hideSuspicious, setHideSuspicious] = useHideSuspicious();
+  const book = useBook();
+  const bookAddresses = useMemo(() => book.entries.filter((e) => e.family === "evm").map((e) => e.address), [book]);
   const hidden = useMemo(() => new Set(hiddenTokens), [hiddenTokens]);
-  const rated = useMemo(() => rateTransfers(owner, transfers, hidden), [owner, transfers, hidden]);
+  const rated = useMemo(
+    () => rateTransfers(owner, transfers, hidden, { book: bookAddresses }),
+    [owner, transfers, hidden, bookAddresses],
+  );
   const chainInfo = (key: string) => chains.find((c) => c.key === key);
-  const spamCount = rated.filter((t) => t.spam && !t.poisoning).length;
+  const spamCount = rated.filter((t) => t.spam && !t.suspicion).length;
+  const attemptCount = rated.filter((t) => t.suspicion?.attempt).length;
 
   const nowSec = initial.checkedAt / 1000;
   const shown = rated.filter((t) => {
-    if (hideSpam && t.spam && !t.poisoning) return false;
+    if (hideSpam && t.spam && !t.suspicion) return false;
+    if (hideSuspicious && t.suspicion?.attempt) return false;
     if (dir !== "all" && t.direction !== dir && t.direction !== "self") return false;
     if (kind !== "all" && t.kind !== kind) return false;
     if (chainFilter !== "all" && t.chain !== chainFilter) return false;
@@ -239,6 +269,8 @@ export function ActivityView({ owner, initial, hiddenTokens, names, strings: s, 
         />
       ))}
 
+      <SuspiciousCard items={rated} s={ss} more={next !== null} />
+
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label={s.statLast!} value={times.length ? ago(Math.max(...times)) : "—"} />
         <Stat
@@ -340,6 +372,18 @@ export function ActivityView({ owner, initial, hiddenTokens, names, strings: s, 
             />
             {fill(s.hideSpam!, { count: spamCount })}
           </label>
+          {attemptCount > 0 && (
+            <label className="flex items-center gap-2 text-sm text-muted-foreground">
+              <input
+                type="checkbox"
+                checked={hideSuspicious}
+                onChange={(e) => setHideSuspicious(e.target.checked)}
+                className="size-4"
+                data-testid="hide-suspicious"
+              />
+              {fill(ss.hide!, { count: attemptCount })}
+            </label>
+          )}
         </div>
 
         {groups.length === 0 ? (
@@ -359,6 +403,7 @@ export function ActivityView({ owner, initial, hiddenTokens, names, strings: s, 
                       key={g.key}
                       group={g}
                       s={s}
+                      ss={ss}
                       locale={locale}
                       chain={chainInfo(g.chain)}
                       names={names[g.chain] ?? {}}
@@ -453,6 +498,7 @@ const amountText = (t: RatedTransfer, locale: string) => {
 function Row({
   group,
   s,
+  ss,
   locale,
   chain,
   names,
@@ -461,6 +507,7 @@ function Row({
 }: {
   group: TransactionGroup;
   s: ActivityStrings;
+  ss: SuspiciousStrings;
   locale: string;
   chain: ChainInfo | undefined;
   names: Record<string, string>;
@@ -469,7 +516,7 @@ function Row({
 }) {
   const ts = group.transfers;
   const lead = ts[0]!;
-  const poisoned = ts.find((t) => t.poisoning);
+  const poisoned = strongest(ts.filter((t) => t.suspicion));
   const outs = ts.filter((t) => t.direction === "out");
   const ins = ts.filter((t) => t.direction === "in");
   const fmt = (t: RatedTransfer) => `${amountText(t, locale)} ${t.asset.symbol}`;
@@ -516,7 +563,13 @@ function Row({
   }[icon];
 
   return (
-    <li className={cn("flex flex-col gap-2 border-t px-1 py-3", poisoned && "rounded-lg bg-high/8 px-3")}>
+    <li
+      className={cn(
+        "flex flex-col gap-2 border-t px-1 py-3",
+        poisoned && (poisoned.suspicion!.attempt ? "rounded-lg bg-high/8 px-3" : "rounded-lg bg-critical/8 px-3"),
+      )}
+      data-suspicious={poisoned?.suspicion?.kind}
+    >
       <div className="grid grid-cols-[auto_1fr_auto] items-start gap-3">
         <span aria-hidden="true" className={cn("flex size-9 items-center justify-center rounded-lg", tone)}>
           <Icon className="size-4" />
@@ -529,9 +582,7 @@ function Row({
                 {s.interpretation}
               </span>
             )}
-            {poisoned && (
-              <span className="rounded-md bg-high/14 px-1.5 py-0.5 text-xs font-semibold text-high">{s.heuristic}</span>
-            )}
+            {poisoned && <SuspicionBadge suspicion={poisoned.suspicion!} s={ss} />}
           </span>
           <span className="text-xs text-muted-foreground">
             {sub} · {lead.direction === "in" ? s.from : s.to}{" "}
@@ -556,11 +607,8 @@ function Row({
         </div>
       </div>
       {poisoned && (
-        <p className="ps-14 text-xs text-high">
-          {fill(s.poisoning!, {
-            sender: shortenId(poisoned.direction === "in" ? poisoned.from : poisoned.to),
-            lookalike: shortenId(poisoned.poisoning!),
-          })}
+        <p className={cn("ps-14 text-xs", poisoned.suspicion!.attempt ? "text-high" : "text-critical")}>
+          {suspicionText(poisoned, ss)}
         </p>
       )}
       {ts.length > 1 && !poisoned && (
