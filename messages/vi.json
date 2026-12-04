@@ -176,11 +176,11 @@
         },
         {
           "q": "Những mạng và sàn nào được hỗ trợ?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea. Phép thử giao dịch dùng các sàn chính trên mỗi mạng với pool v2 và v3 (Uniswap, PancakeSwap, SushiSwap, Biswap, QuickSwap, Trader Joe và Pangolin tùy mạng); thanh khoản được đọc từ chính các sàn này và thêm vài sàn trên BNB Chain."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea. Phép thử giao dịch dùng các sàn chính trên mỗi mạng với pool v2 và v3 (Uniswap, PancakeSwap, SushiSwap, Biswap, QuickSwap, Trader Joe, Pangolin, Velodrome, Aerodrome, Etherex, Nile và Lynex tùy mạng); thanh khoản được đọc từ chính các sàn này và thêm vài sàn trên BNB Chain."
         }
       ],
       "seoTitle": "Quét token: honeypot, thuế và rug pull | CRYPY",
-      "seoDescription": "Kiểm tra miễn phí token có phải lừa đảo: CRYPY mô phỏng mua và bán để tìm honeypot và thuế, đồng thời kiểm tra chủ sở hữu và thanh khoản trên 5 mạng."
+      "seoDescription": "Kiểm tra miễn phí token có phải lừa đảo: CRYPY mô phỏng mua và bán để tìm honeypot và thuế, đồng thời kiểm tra chủ sở hữu và thanh khoản trên 8 mạng."
     },
     "approval-checker": {
       "name": "Kiểm tra phê duyệt",
@@ -404,7 +404,7 @@
         }
       ],
       "seoTitle": "Kiểm tra giao dịch: trạng thái và chi tiết | CRYPY",
-      "seoDescription": "Dán hash giao dịch để xem nó có thành công không, đã chuyển gì, tốn bao nhiêu và vì sao thất bại, bằng lời dễ hiểu. Hoạt động trên 5 mạng."
+      "seoDescription": "Dán hash giao dịch để xem nó có thành công không, đã chuyển gì, tốn bao nhiêu và vì sao thất bại, bằng lời dễ hiểu. Hoạt động trên 8 mạng."
     },
     "gas-tracker": {
       "name": "Theo dõi gas",

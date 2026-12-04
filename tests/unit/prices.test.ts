@@ -26,7 +26,7 @@ describe("on-chain price maths", () => {
   it("uses the deepest pool and ignores pools below the minimum depth", () => {
     const usdc = { address: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", decimals: 6, role: "stable" as const };
     const token = { address: "0x1111111111111111111111111111111111111111", decimals: 18 };
-    const dex = { name: "Test DEX", protocol: "v2" as const, factory: "0x0" };
+    const dex = { name: "Test DEX", design: "v2" as const, factory: "0x0" };
     const quoteUsd = new Map([[usdc.address.toLowerCase(), 1]]);
     const prices = bestPrices(
       [

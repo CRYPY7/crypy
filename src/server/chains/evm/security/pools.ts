@@ -1,16 +1,22 @@
 import "server-only";
 import { type PublicClient, getAddress, parseAbi } from "viem";
 import type { ChainKey } from "@/config/chains";
-import { type DexDeployment, dexDeployments, pairTokens } from "./dex-registry";
+import { isConcentrated, poolQueries } from "../pool-lookup";
+import { type DexDeployment, designOf, dexDeployments, isPairProtocol, pairTokens } from "./dex-registry";
 
 const ZERO = "0x0000000000000000000000000000000000000000";
 const v2FactoryAbi = parseAbi(["function getPair(address, address) view returns (address)"]);
-const v3FactoryAbi = parseAbi(["function getPool(address, address, uint24) view returns (address)"]);
 const pairAbi = parseAbi([
   "function getReserves() view returns (uint112, uint112, uint32)",
   "function token0() view returns (address)",
   "function totalSupply() view returns (uint256)",
   "function balanceOf(address) view returns (uint256)",
+]);
+/** Solidly pairs return their reserves as three uint256 values. */
+const solidlyPairAbi = parseAbi([
+  "function getReserves() view returns (uint256, uint256, uint256)",
+  "function token0() view returns (address)",
+  "function totalSupply() view returns (uint256)",
 ]);
 
 export interface FoundPool {
@@ -24,36 +30,19 @@ export interface FoundPool {
 /** Round 1: ask every registered factory for the token's pools against each pair token. */
 export async function findPools(client: PublicClient, chain: ChainKey, token: string): Promise<FoundPool[]> {
   const t = getAddress(token);
-  const queries: { dex: DexDeployment; quote: FoundPool["quote"]; fee: number | null }[] = [];
+  const queries: { dex: DexDeployment; quote: FoundPool["quote"]; fee: number | null; call: unknown }[] = [];
   for (const dex of dexDeployments[chain] ?? []) {
     for (const quote of pairTokens(chain)) {
       if (quote.address.toLowerCase() === t.toLowerCase()) continue;
-      if (dex.protocol === "uniswap-v2") queries.push({ dex, quote, fee: null });
-      else for (const fee of dex.fees ?? []) queries.push({ dex, quote, fee });
+      const source = { ...dex, design: designOf(dex.protocol) };
+      for (const q of poolQueries(source, t, quote.address)) queries.push({ dex, quote, fee: q.variant, call: q.call });
     }
   }
-  const results = await client.multicall({
-    allowFailure: true,
-    contracts: queries.map(({ dex, quote, fee }) =>
-      dex.protocol === "uniswap-v2"
-        ? {
-            address: getAddress(dex.factory),
-            abi: v2FactoryAbi,
-            functionName: "getPair" as const,
-            args: [t, getAddress(quote.address)] as const,
-          }
-        : {
-            address: getAddress(dex.factory),
-            abi: v3FactoryAbi,
-            functionName: "getPool" as const,
-            args: [t, getAddress(quote.address), fee!] as const,
-          },
-    ),
-  });
-  return queries.flatMap((q, i) => {
-    const r = results[i];
+  const results = await client.multicall({ allowFailure: true, contracts: queries.map((q) => q.call) as never[] });
+  return queries.flatMap(({ dex, quote, fee }, i) => {
+    const r = results[i] as { status: string; result?: unknown } | undefined;
     const address = r?.status === "success" ? String(r.result) : ZERO;
-    return address.toLowerCase() === ZERO ? [] : [{ ...q, address: getAddress(address) }];
+    return address.toLowerCase() === ZERO ? [] : [{ dex, quote, fee, address: getAddress(address) }];
   });
 }
 
@@ -72,17 +61,17 @@ export async function readPools(client: PublicClient, token: string, pools: Foun
   if (pools.length === 0) return [];
   type Read = {
     address: `0x${string}`;
-    abi: typeof pairAbi;
+    abi: typeof pairAbi | typeof solidlyPairAbi;
     functionName: "getReserves" | "token0" | "totalSupply" | "balanceOf";
     args?: readonly [`0x${string}`];
   };
   const contracts = pools.flatMap((p): Read[] =>
-    p.dex.protocol === "uniswap-v2"
-      ? [
-          { address: getAddress(p.address), abi: pairAbi, functionName: "getReserves" as const },
-          { address: getAddress(p.address), abi: pairAbi, functionName: "token0" as const },
-          { address: getAddress(p.address), abi: pairAbi, functionName: "totalSupply" as const },
-        ]
+    isPairProtocol(p.dex.protocol)
+      ? (["getReserves", "token0", "totalSupply"] as const).map((functionName) => ({
+          address: getAddress(p.address),
+          abi: p.dex.protocol === "solidly" ? solidlyPairAbi : pairAbi,
+          functionName,
+        }))
       : [
           // Same balanceOf signature as an ERC-20, so one ABI covers both pool kinds.
           {
@@ -99,19 +88,19 @@ export async function readPools(client: PublicClient, token: string, pools: Foun
           },
         ],
   );
-  const results = await client.multicall({ allowFailure: true, contracts });
+  const results = await client.multicall({ allowFailure: true, contracts: contracts as never[] });
   let i = 0;
   const value = () => {
-    const r = results[i++];
+    const r = results[i++] as { status: string; result?: unknown } | undefined;
     return r?.status === "success" ? r.result : null;
   };
   return pools.map((pool) => {
-    if (pool.dex.protocol !== "uniswap-v2") {
+    if (isConcentrated(designOf(pool.dex.protocol))) {
       const quoteReserve = (value() as bigint | null) ?? 0n;
       const tokenReserve = (value() as bigint | null) ?? 0n;
       return { pool, quoteReserve, tokenReserve, lpSupply: null };
     }
-    const reserves = value() as readonly [bigint, bigint, number] | null;
+    const reserves = value() as readonly [bigint, bigint, unknown] | null;
     const token0 = value() as string | null;
     const supply = value() as bigint | null;
     const tokenIs0 = token0?.toLowerCase() === token.toLowerCase();

@@ -3,6 +3,7 @@ import { type PublicClient, getAddress, parseAbi, parseAbiItem } from "viem";
 import type { ChainKey } from "@/config/chains";
 import type { LpHolder, LpHolderKind, PoolHolders } from "@/lib/security/types";
 import { accountTypes } from "../batch";
+import { isPairProtocol } from "./dex-registry";
 import { teamFinanceLocks, uncxV3Locks } from "./locker-index";
 import {
   type LockerDeployment,
@@ -493,7 +494,7 @@ export async function readPoolHolders(
   const factories = [
     ...new Map(
       readings
-        .filter((r) => r.pool.dex.protocol === "uniswap-v2")
+        .filter((r) => isPairProtocol(r.pool.dex.protocol))
         .map((r) => [r.pool.dex.factory.toLowerCase(), r.pool.dex.name]),
     ),
   ];
@@ -508,7 +509,7 @@ export async function readPoolHolders(
     const r = feeTo[i];
     if (r?.status === "success" && !/^0x0{40}$/i.test(r.result)) ctx.feeCollectors!.set(r.result.toLowerCase(), name);
   });
-  const v2 = readings.filter((r) => r.pool.dex.protocol === "uniswap-v2" && r.lpSupply && r.lpSupply > 0n);
+  const v2 = readings.filter((r) => isPairProtocol(r.pool.dex.protocol) && r.lpSupply && r.lpSupply > 0n);
   const v3 = readings.filter((r) => r.pool.dex.protocol === "uniswap-v3" && r.quoteReserve + r.tokenReserve > 0n);
   const [v2Map, v3List] = await Promise.all([
     v2Holders(client, ctx, v2, poolSet).catch(() => new Map<string, PoolHolders>()),

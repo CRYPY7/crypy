@@ -52,6 +52,38 @@ Last updated: 2026-12-04
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
 
+## Finishing the new networks: payments, lockers, more exchange designs (2026-12-04)
+
+Owner's choice "Finish the new networks".
+
+- **Payments:** CRYPY Pro, scan credits and batch-revoke fees are now accepted on Optimism (5 confirmations),
+  Avalanche (3) and Linea (5), in the coin and USDT/USDC (16 stablecoin options in all). Recent-state reads for the
+  batch-revoke fee check were tested on each chain's nodes.
+- **Lockers:** UNCX Uniswap v2 and v3 lockers on Optimism and Avalanche, UNCX's older Trader Joe and Pangolin lockers
+  and Team Finance on Avalanche (addresses from UNCX's repositories; code compared with the deployments already in
+  use; read methods checked by the liquidity live test). Linea has no UNCX, Team Finance or PinkLock deployment, so
+  locked liquidity there still shows as held by a contract.
+- **New exchange designs** (`server/chains/evm/pool-lookup.ts`, shared by prices and token security):
+  Solidly-style volatile pairs (Velodrome, Aerodrome, Etherex legacy, Lynex legacy), concentrated pools keyed by tick
+  spacing (Velodrome and Aerodrome Slipstream, Etherex), Nile's fee-tier pools and Algebra pools (Lynex). Prices now
+  found for VELO on Optimism and, on Linea, ETH, WBTC, wstETH, weETH and ezETH (before: none). Base gains Aerodrome as
+  a deeper source for AERO, cbETH and wstETH. Linea's ETH is now priced on Linea (Etherex); the Ethereum fallback
+  stays for when its pools thin out.
+- **Trade test contract:** a Solidly-pair branch (the pair is called directly: quote, send, swap what arrived, so a
+  transfer fee shows as tax) and the `algebraSwapCallback` and `ramsesV2SwapCallback` names (Lynex, Nile). Rebuilt
+  with solc 0.8.28; the local EVM check now also measures a 1% fee token on a Solidly pair (buy, transfer and sell
+  all 1%). Every design was run alone on real pools (live test).
+- **Texts:** the exchange list in the Token Security FAQ (7 languages); the two last "5 EVM chains" descriptions now
+  say 8.
+- **Not yet:** LP positions of the new concentrated designs aren't read (holders show as not found); LFJ Liquidity
+  Book on Avalanche (its WAVAX–USDC pools hold under $6k today; prices come from Trader Joe and Uniswap); SyncSwap on
+  Linea (another pool design); a second Aerodrome Slipstream factory seen on-chain wasn't confirmed as official.
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: 819 passed + 1 timing test that passed on its
+own rerun. Live: 100 passed (chains, new chains incl. every design alone, security, liquidity, prices, transactions).
+Local EVM trade-test check: 8/8. Build passed. Browser: 423 passed, 1 Tx Preview input test failed once on mobile
+and passed 12/12 on rerun (page unchanged).
+
 ## More networks: Optimism, Avalanche and Linea (2026-12-04)
 
 Owner's choice "More networks". Every tool now covers 8 EVM chains. Everything below was checked against real nodes

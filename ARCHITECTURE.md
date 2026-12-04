@@ -800,6 +800,13 @@ DEX decoders, per chain family:                      (one per DEX design)
 - Capabilities decide where each tool appears: Base, Arbitrum, Polygon, Optimism, Avalanche and Linea have every
   capability, including `tokenSecurity`, except `simulate` (Transaction Preview, `eth_simulateV1`), which Avalanche's
   free nodes don't answer.
+- Exchange designs (`server/chains/evm/pool-lookup.ts`): v2, solidly (volatile pairs only; `getPool` or `getPair`
+  lookup), v3 (fee tiers), cl (tick spacings) and algebra (`poolByPair`). `poolQueries` gives the factory calls,
+  `priceCall` the sqrtPriceX96 read (first value of `slot0()` / `globalState()` only, since forks differ after it).
+  The price engine (`dex.ts` `design`) and token security (`dex-registry.ts` `protocol`: uniswap-v2, uniswap-v3,
+  solidly, cl, algebra; `designOf`, `isPairProtocol`) share it. Trade test kinds: v2 router 0, any concentrated pool
+  1 (callbacks uniswapV3 / pancakeV3 / algebra / ramsesV2), Solidly pair 2. Positions are read only for pools whose
+  registry entry has a `positionManager` (Uniswap-style NPMs); transactions verify v2/v3 pools only (`poolFactories`).
 - `nativePriceFrom`: a chain whose coin is another chain's coin (Linea's ETH) and whose own pools are too thin takes
   the coin's latest price from that chain (cached a minute, labelled with the source chain).
 - Old block headers: some free nodes answer "no such block" for history they don't keep (Optimism before Bedrock,

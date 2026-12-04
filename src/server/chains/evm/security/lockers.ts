@@ -126,10 +126,36 @@ export const lockers: Record<ChainKey, LockerDeployment[]> = {
     uncxUniV2("0x939d71ADe0Bf94d3F8cf578413bF2a2f248BF58b"),
     uncxV3("0x40f6301edb774e8B22ADC874f6cb17242BaEB8c4"),
   ],
-  // No lockers listed yet: their official addresses on these chains weren't confirmed (2026-12-04). Locked liquidity
-  // there shows as held by a contract, never as locked.
-  optimism: [],
-  avalanche: [],
+  // Optimism and Avalanche (2026-12-04): addresses from UNCX's repositories; the Uniswap v2 lockers carry the same code
+  // as Arbitrum's, the v3 lockers the same size and read methods. Team Finance's Avalanche address holds the same proxy
+  // as Ethereum's. Linea: no UNCX, Team Finance or PinkLock deployment found, so locked liquidity there shows as held
+  // by a contract, never as locked.
+  optimism: [
+    uncxUniV2("0x5923c3911d9424F7725CAd33Ed176A6b885484D6"),
+    uncxV3("0x1cE6d27F7e5494573684436d99574e8288eBBD2D"),
+  ],
+  avalanche: [
+    uncxUniV2("0x07DD74C2dF2bC4eB04cf8eDb2F695AA79Ba590Eb"),
+    {
+      address: "0xa9f6AEfA5d56db1205f36c34E6482A6d4979b3bb",
+      name: "UNCX (Trader Joe locker)",
+      upgradeable: false,
+      kind: "uncx-v2",
+    },
+    {
+      address: "0xb2b13B648E956B42b1d8c5B2476D87B9CBf48076",
+      name: "UNCX (Pangolin locker)",
+      upgradeable: false,
+      kind: "uncx-v2",
+    },
+    uncxV3("0x625e1b2e78DC5b978237f9c29DE2910062D80a05"),
+    {
+      address: "0xE2fE530C047f2d85298b07D9333C05737f1435fB",
+      name: "Team Finance",
+      upgradeable: true,
+      kind: "team-finance",
+    },
+  ],
   linea: [],
 };
 

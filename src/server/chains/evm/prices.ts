@@ -1,7 +1,8 @@
 import "server-only";
-import { type Hex, type PublicClient, erc20Abi, getAddress, parseAbi, zeroAddress } from "viem";
+import { type Hex, type PublicClient, erc20Abi, getAddress, zeroAddress } from "viem";
 import { type ChainConfig, getChain } from "@/config/chains";
 import { type ChainDex, type DexConfig, type QuoteToken, chainDex } from "./dex";
+import { isConcentrated, poolQueries, priceCall } from "./pool-lookup";
 
 /**
  * CRYPY's own price engine (zero-API-cost rule): USD prices read from DEX pools on-chain.
@@ -17,12 +18,6 @@ import { type ChainDex, type DexConfig, type QuoteToken, chainDex } from "./dex"
 export const MIN_DEPTH_USD = 5_000;
 /** Calldata bytes per multicall request (a few hundred calls each). */
 const MULTICALL_BYTES = 24_000;
-
-const v2FactoryAbi = parseAbi(["function getPair(address,address) view returns (address)"]);
-const v3FactoryAbi = parseAbi(["function getPool(address,address,uint24) view returns (address)"]);
-const v3PoolAbi = parseAbi([
-  "function slot0() view returns (uint160 sqrtPriceX96, int24 tick, uint16 observationIndex, uint16 observationCardinality, uint16 observationCardinalityNext, uint8 feeProtocol, bool unlocked)",
-]);
 
 export interface PriceQuote {
   usd: number;
@@ -46,6 +41,8 @@ interface Candidate {
   token: PricedToken;
   quote: QuoteToken;
   dex: DexConfig;
+  /** The factory call that finds this pool (one per fee tier or tick spacing). */
+  call: ReturnType<typeof poolQueries>[number]["call"];
   pool?: Hex;
 }
 
@@ -82,8 +79,7 @@ function candidatesFor(tokens: PricedToken[], config: ChainDex): Candidate[] {
     for (const quote of config.quotes) {
       if (quote.address.toLowerCase() === token.address.toLowerCase()) continue;
       for (const dex of config.dexes) {
-        if (dex.protocol === "v2") out.push({ token, quote, dex });
-        else for (const fee of dex.fees ?? []) out.push({ token, quote, dex: { ...dex, fees: [fee] } });
+        for (const q of poolQueries(dex, token.address, quote.address)) out.push({ token, quote, dex, call: q.call });
       }
     }
   }
@@ -99,24 +95,10 @@ async function discoverPools(
     blockNumber,
     allowFailure: true,
     batchSize: MULTICALL_BYTES,
-    contracts: candidates.map((c) =>
-      c.dex.protocol === "v2"
-        ? {
-            address: c.dex.factory as Hex,
-            abi: v2FactoryAbi,
-            functionName: "getPair" as const,
-            args: [c.token.address as Hex, c.quote.address as Hex] as const,
-          }
-        : {
-            address: c.dex.factory as Hex,
-            abi: v3FactoryAbi,
-            functionName: "getPool" as const,
-            args: [c.token.address as Hex, c.quote.address as Hex, c.dex.fees![0]!] as const,
-          },
-    ),
+    contracts: candidates.map((c) => c.call) as never[],
   });
   return candidates.flatMap((c, i) => {
-    const r = results[i];
+    const r = results[i] as { status: string; result?: unknown } | undefined;
     return r?.status === "success" && r.result !== zeroAddress ? [{ ...c, pool: r.result as Hex }] : [];
   });
 }
@@ -126,9 +108,14 @@ async function readPools(client: PublicClient, pools: Candidate[], blockNumber?:
   const calls = pools.flatMap((c) => [
     // Quote-side balance: the liquidity depth measure for both pool types.
     { address: c.quote.address as Hex, abi: erc20Abi, functionName: "balanceOf" as const, args: [c.pool!] as const },
-    c.dex.protocol === "v2"
-      ? { address: c.token.address as Hex, abi: erc20Abi, functionName: "balanceOf" as const, args: [c.pool!] as const }
-      : { address: c.pool!, abi: v3PoolAbi, functionName: "slot0" as const },
+    isConcentrated(c.dex.design)
+      ? priceCall(c.dex.design, c.pool!)
+      : {
+          address: c.token.address as Hex,
+          abi: erc20Abi,
+          functionName: "balanceOf" as const,
+          args: [c.pool!] as const,
+        },
   ]);
   const results = await client.multicall({
     blockNumber,
@@ -141,16 +128,9 @@ async function readPools(client: PublicClient, pools: Candidate[], blockNumber?:
     const second = results[i * 2 + 1];
     if (quoteBal?.status !== "success" || second?.status !== "success") return [];
     const quoteBalance = quoteBal.result as bigint;
-    const price =
-      c.dex.protocol === "v2"
-        ? v2Price(second.result as bigint, quoteBalance, c.token.decimals, c.quote.decimals)
-        : v3Price(
-            (second.result as readonly [bigint, ...unknown[]])[0],
-            c.token.address,
-            c.quote.address,
-            c.token.decimals,
-            c.quote.decimals,
-          );
+    const price = !isConcentrated(c.dex.design)
+      ? v2Price(second.result as bigint, quoteBalance, c.token.decimals, c.quote.decimals)
+      : v3Price(second.result as bigint, c.token.address, c.quote.address, c.token.decimals, c.quote.decimals);
     if (price === null) return [];
     return [{ candidate: c, priceInQuote: price, quoteAmount: Number(quoteBalance) / 10 ** c.quote.decimals }];
   });
@@ -158,7 +138,7 @@ async function readPools(client: PublicClient, pools: Candidate[], blockNumber?:
 
 /** Picks, per token, the pool with the deepest quote side (in USD) above the minimum. */
 export function bestPrices(
-  readings: { candidate: Candidate; priceInQuote: number; quoteAmount: number }[],
+  readings: { candidate: Pick<Candidate, "token" | "quote" | "dex">; priceInQuote: number; quoteAmount: number }[],
   quoteUsd: Map<string, number>,
 ): Map<string, PriceQuote> {
   const best = new Map<string, PriceQuote>();

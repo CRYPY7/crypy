@@ -176,11 +176,11 @@
         },
         {
           "q": "覆盖哪些网络和交易所？",
-          "a": "Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea。买卖测试使用每条链上的主要交易所，包括 v2 和 v3 池子（视链而定，有 Uniswap、PancakeSwap、SushiSwap、Biswap、QuickSwap、Trader Joe 和 Pangolin）；流动性从这些交易所读取，BNB Chain 上还会读取另外几家。"
+          "a": "Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea。买卖测试使用每条链上的主要交易所，包括 v2 和 v3 池子（视链而定，有 Uniswap、PancakeSwap、SushiSwap、Biswap、QuickSwap、Trader Joe、Pangolin、Velodrome、Aerodrome、Etherex、Nile 和 Lynex）；流动性从这些交易所读取，BNB Chain 上还会读取另外几家。"
         }
       ],
       "seoTitle": "代币扫描：貔貅盘、税费与跑路检测 | CRYPY",
-      "seoDescription": "免费检查代币是否是骗局：CRYPY 模拟买入和卖出，找出貔貅盘和税费，并在 5 条链上检查所有者和流动性。"
+      "seoDescription": "免费检查代币是否是骗局：CRYPY 模拟买入和卖出，找出貔貅盘和税费，并在 8 条链上检查所有者和流动性。"
     },
     "approval-checker": {
       "name": "授权检查",
@@ -404,7 +404,7 @@
         }
       ],
       "seoTitle": "交易检查：交易状态与详情 | CRYPY",
-      "seoDescription": "粘贴交易哈希，用通俗的话查看是否成功、转移了什么、花了多少以及失败原因。支持 5 条链。"
+      "seoDescription": "粘贴交易哈希，用通俗的话查看是否成功、转移了什么、花了多少以及失败原因。支持 8 条链。"
     },
     "gas-tracker": {
       "name": "Gas 追踪器",

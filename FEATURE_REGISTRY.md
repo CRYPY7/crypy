@@ -79,6 +79,8 @@ make). The checklist decides the order; this registry keeps the catalog statuses
 - **More networks, built 2026-12-04 (owner's choice "More networks"):** Optimism, Avalanche (C-Chain) and Linea
   added to every tool (no new feature ID: chain support of existing tools). Transaction Preview isn't offered on
   Avalanche (free nodes don't simulate); payments stay on the earlier 5 chains. See PROGRESS.md.
+- **New networks finished, 2026-12-04:** payments on Optimism, Avalanche and Linea; lockers on Optimism and Avalanche;
+  Velodrome, Aerodrome, Etherex, Nile and Lynex pools for prices and the trade test (no new feature ID).
 - **Batch Scanner extras, built 2026-12-04 (owner's choice, Batch Scanner Part B):** wallets that can't pay gas, ENS
   names for the scanned wallets, and "find other tokens these wallets hold" with "Add to scan" (plan limits per search
   and per day). See ARCHITECTURE.md §12d.

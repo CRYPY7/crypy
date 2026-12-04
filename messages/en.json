@@ -176,11 +176,11 @@
         },
         {
           "q": "Which chains and exchanges are covered?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea. The trade test uses each chain's main exchanges, v2 and v3 pools (Uniswap, PancakeSwap, SushiSwap, Biswap, QuickSwap, Trader Joe and Pangolin, depending on the chain); liquidity is read from the same exchanges and a few more on BNB Chain."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea. The trade test uses each chain's main exchanges, v2 and v3 pools (Uniswap, PancakeSwap, SushiSwap, Biswap, QuickSwap, Trader Joe, Pangolin, Velodrome, Aerodrome, Etherex, Nile and Lynex, depending on the chain); liquidity is read from the same exchanges and a few more on BNB Chain."
         }
       ],
       "seoTitle": "Token Security Scanner: Honeypot, Tax & Rug Check | CRYPY",
-      "seoDescription": "Free token scam check: CRYPY test-trades a token to find honeypots and buy or sell taxes, then checks owner powers and liquidity locks on 5 EVM chains."
+      "seoDescription": "Free token scam check: CRYPY test-trades a token to find honeypots and buy or sell taxes, then checks owner powers and liquidity locks on 8 EVM chains."
     },
     "approval-checker": {
       "name": "Approval Checker",
@@ -404,7 +404,7 @@
         }
       ],
       "seoTitle": "Transaction Hash Checker: Status & Details | CRYPY",
-      "seoDescription": "Paste a transaction hash to see if it went through, what moved, what it cost and why it failed, in plain English. Works on 5 EVM chains."
+      "seoDescription": "Paste a transaction hash to see if it went through, what moved, what it cost and why it failed, in plain English. Works on 8 EVM chains."
     },
     "gas-tracker": {
       "name": "Gas Tracker",

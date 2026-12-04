@@ -1,6 +1,7 @@
 import "server-only";
 import type { ChainKey } from "@/config/chains";
 import { chainDex } from "../dex";
+import type { PoolDesign } from "../pool-lookup";
 
 /**
  * Exchanges used by token security (pool discovery, liquidity and the trade test), per chain.
@@ -11,7 +12,13 @@ import { chainDex } from "../dex";
  *    trade simulator registered for that protocol in pools.ts / trade.ts.
  * Every router was checked on-chain on 2026-11-20: factory() and WETH() match (tests/unit/security-live.test.ts).
  */
-export type DexProtocol = "uniswap-v2" | "uniswap-v3";
+export type DexProtocol = "uniswap-v2" | "uniswap-v3" | "solidly" | "cl" | "algebra";
+
+/** The pool-lookup design behind each protocol (see ../pool-lookup.ts). */
+export const designOf = (protocol: DexProtocol): PoolDesign =>
+  protocol === "uniswap-v2" ? "v2" : protocol === "uniswap-v3" ? "v3" : protocol;
+/** Pools with an ERC-20 LP token and reserves (v2 and Solidly) rather than positions. */
+export const isPairProtocol = (protocol: DexProtocol) => protocol === "uniswap-v2" || protocol === "solidly";
 
 export interface DexDeployment {
   name: string;
@@ -21,6 +28,10 @@ export interface DexDeployment {
   router?: string;
   /** v3 fee tiers to look for. */
   fees?: number[];
+  /** cl: tick spacings to look for. */
+  tickSpacings?: number[];
+  /** solidly: the factory's lookup function (default getPool). */
+  solidlyLookup?: "getPool" | "getPair";
   /** v3: the position manager whose NFTs hold the pool's positions (its factory() is checked in the live test). */
   positionManager?: string;
   /** Found through a lead, not in this registry. */
@@ -125,6 +136,15 @@ export const dexDeployments: Record<ChainKey, DexDeployment[]> = {
       fees: [100, 500, 2500, 10000],
       positionManager: "0x46A15B0b27311cedF172AB29E4f4766fbE7F4364",
     },
+    // Aerodrome (2026-12-04): pairs and Slipstream pools are called directly by the trade test (no router needed).
+    // Their positions aren't read yet, so holders show as not found.
+    { name: "Aerodrome", protocol: "solidly", factory: "0x420DD381b31aEf6683db6B902084cB0FFECe40Da" },
+    {
+      name: "Aerodrome Slipstream",
+      protocol: "cl",
+      factory: "0x5e7BB104d84c7CB9B682AaC2F3d509f5F406809A",
+      tickSpacings: [1, 10, 50, 100, 200, 2000],
+    },
   ],
   arbitrum: [
     {
@@ -196,6 +216,13 @@ export const dexDeployments: Record<ChainKey, DexDeployment[]> = {
       fees: [100, 500, 3000, 10000],
       positionManager: "0xC36442b4a4522E871399CD717aBDD847Ab11FE88",
     },
+    { name: "Velodrome", protocol: "solidly", factory: "0xF1046053aa5682b4F9a81b5481394DA16BE5FF5a" },
+    {
+      name: "Velodrome Slipstream",
+      protocol: "cl",
+      factory: "0xCc0bDDB707055e04e497aB22a59c2aF4391cd12F",
+      tickSpacings: [1, 10, 50, 100, 200, 2000],
+    },
   ],
   avalanche: [
     // Trader Joe and Pangolin routers name the wrapped coin WAVAX() instead of WETH(); the trade test doesn't read it.
@@ -251,6 +278,31 @@ export const dexDeployments: Record<ChainKey, DexDeployment[]> = {
       factory: "0x31FAfd4889FA1269F7a13A66eE0fB458f27D72A9",
       fees: [100, 500, 3000, 10000],
       positionManager: "0x4615C383F85D0a2BbED973d83ccecf5CB7121463",
+    },
+    {
+      name: "Etherex",
+      protocol: "cl",
+      factory: "0xAe334f70A7FC44FCC2df9e6A37BC032497Cf80f1",
+      tickSpacings: [1, 5, 10, 50, 100, 200],
+    },
+    {
+      name: "Nile",
+      protocol: "uniswap-v3",
+      factory: "0xAAA32926fcE6bE95ea2c51cB4Fcb60836D320C42",
+      fees: [100, 250, 500, 3000, 10000],
+    },
+    { name: "Lynex", protocol: "algebra", factory: "0x622b2c98123D303ae067DB4925CD6282B3A08D0F" },
+    {
+      name: "Etherex legacy",
+      protocol: "solidly",
+      factory: "0xC0b920f6f1d6122B8187c031554dc8194F644592",
+      solidlyLookup: "getPair",
+    },
+    {
+      name: "Lynex legacy",
+      protocol: "solidly",
+      factory: "0xBc7695Fd00E3b32D08124b7a4287493aEE99f9ee",
+      solidlyLookup: "getPair",
     },
   ],
 };

@@ -346,7 +346,7 @@ export function ProCheckout({
   const txLink = (p: Payment) => (p.txHash && optionOf(p)?.explorer ? `${optionOf(p)!.explorer}/tx/${p.txHash}` : null);
   const coinIcon = (o: Option) =>
     o.coin === "native" ? (
-      <ChainIcon chain={o.chain === "bsc" || o.chain === "polygon" ? o.chain : "ethereum"} size={20} />
+      <ChainIcon chain={o.symbol === "ETH" ? "ethereum" : o.chain} size={20} />
     ) : (
       // eslint-disable-next-line @next/next/no-img-element
       <img src={`/coins/${o.coin}.svg`} width={20} height={20} alt="" aria-hidden="true" className="shrink-0" />

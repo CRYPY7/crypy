@@ -176,11 +176,11 @@
         },
         {
           "q": "¿Qué cadenas y exchanges cubre?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea. La prueba de compraventa usa los exchanges principales de cada cadena, con pools v2 y v3 (Uniswap, PancakeSwap, SushiSwap, Biswap, QuickSwap, Trader Joe y Pangolin, según la cadena); la liquidez se lee de esos mismos exchanges y de algunos más en BNB Chain."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea. La prueba de compraventa usa los exchanges principales de cada cadena, con pools v2 y v3 (Uniswap, PancakeSwap, SushiSwap, Biswap, QuickSwap, Trader Joe, Pangolin, Velodrome, Aerodrome, Etherex, Nile y Lynex, según la cadena); la liquidez se lee de esos mismos exchanges y de algunos más en BNB Chain."
         }
       ],
       "seoTitle": "Escáner de tokens: honeypot, impuestos y rug pull | CRYPY",
-      "seoDescription": "Revisa gratis si un token es estafa: CRYPY simula una compraventa para detectar honeypots e impuestos, y revisa al dueño y la liquidez en 5 cadenas."
+      "seoDescription": "Revisa gratis si un token es estafa: CRYPY simula una compraventa para detectar honeypots e impuestos, y revisa al dueño y la liquidez en 8 cadenas."
     },
     "approval-checker": {
       "name": "Verificador de aprobaciones",
@@ -404,7 +404,7 @@
         }
       ],
       "seoTitle": "Verificador de transacciones: estado y detalles | CRYPY",
-      "seoDescription": "Pega un hash de transacción para ver si se completó, qué se movió, cuánto costó y por qué falló, en palabras simples. Funciona en 5 cadenas EVM."
+      "seoDescription": "Pega un hash de transacción para ver si se completó, qué se movió, cuánto costó y por qué falló, en palabras simples. Funciona en 8 cadenas EVM."
     },
     "gas-tracker": {
       "name": "Rastreador de gas",

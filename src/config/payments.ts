@@ -30,6 +30,10 @@ export const PAY_CONFIRMATIONS: Partial<Record<ChainKey, number>> = {
   base: 5,
   arbitrum: 5,
   polygon: 30,
+  // Added 2026-12-04 with the new networks. Avalanche blocks are final once accepted; a small margin anyway.
+  optimism: 5,
+  avalanche: 3,
+  linea: 5,
 };
 
 export const payOptions: readonly PayOption[] = chains

@@ -232,7 +232,11 @@ function PoolSection({
             {fee}
           </span>
           <span className="block text-xs text-muted-foreground">
-            {t(h?.kind === "positions" || pool.protocol === "uniswap-v3" ? `${K}.kindPositions` : `${K}.kindLp`)}
+            {t(
+              h?.kind === "positions" || ["uniswap-v3", "cl", "algebra"].includes(pool.protocol)
+                ? `${K}.kindPositions`
+                : `${K}.kindLp`,
+            )}
             {h ? ` · ${t(`${K}.foundShare`, { share: pct(h.found) })}` : ""}
             {!pool.listed ? ` · ${t(`${K}.unlisted`)}` : ""}
           </span>

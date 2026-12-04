@@ -9,9 +9,11 @@ import { FAILED_AT, KIND, RUNTIME, TESTER, TEST_RECEIVER, tradeTestAbi } from ".
 
 /**
  * Trade test: buy, transfer and sell inside one read-only eth_call (state override: test code and a test balance at a
- * throwaway address). Nothing is ever sent. One contract (CrypyTradeTestV3) handles both exchange designs:
+ * throwaway address). Nothing is ever sent. One contract (CrypyTradeTestV3) handles every exchange design:
  *   - uniswap-v2: through the pool's router;
- *   - uniswap-v3: the pool is called directly, so every v3 fork works without its router.
+ *   - uniswap-v3, cl, algebra: the pool is called directly, so every concentrated-liquidity fork works without its
+ *     router (Slipstream, Etherex, Nile, Lynex…);
+ *   - solidly: the pair is called directly (Velodrome, Aerodrome and their forks).
  * Pools paired with a stablecoin are tested by first swapping the native coin to that stablecoin through the chain's
  * main v2 exchange ("hop"). A new exchange design needs its own branch in the contract and an entry in KIND.
  */
@@ -121,7 +123,7 @@ export async function runTradeTest(
   const hop = (dexDeployments[chain] ?? []).find((d) => d.router && !d.unlisted)?.router ?? null;
   const supported = (r: PoolReading) =>
     !r.pool.dex.unlisted &&
-    (r.pool.dex.protocol === "uniswap-v2" ? !!r.pool.dex.router : r.pool.dex.protocol === "uniswap-v3") &&
+    (r.pool.dex.protocol === "uniswap-v2" ? !!r.pool.dex.router : true) &&
     (r.pool.quote.role === "wrapped-native" || (r.pool.quote.role === "stable" && hop !== null));
   const valued = readings
     .filter(supported)

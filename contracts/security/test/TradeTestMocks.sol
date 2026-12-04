@@ -31,3 +31,20 @@ contract MockV3Pool {
         require(IT(tin).balanceOf(address(this)) >= before + amt, "IIA");
     }
 }
+/// Solidly-style volatile pair at 1:1 with no swap fee: quotes, then pays out what was asked once the reserves allow it.
+contract MockSolidlyPair {
+    address public token0; address public token1;
+    uint256 internal r0; uint256 internal r1;
+    function init(address a, address b) external { token0 = a; token1 = b; }
+    function sync() external { r0 = IT(token0).balanceOf(address(this)); r1 = IT(token1).balanceOf(address(this)); }
+    function getReserves() external view returns (uint256, uint256, uint256) { return (r0, r1, 0); }
+    function getAmountOut(uint256 amountIn, address) external pure returns (uint256) { return amountIn; }
+    function swap(uint256 a0Out, uint256 a1Out, address to, bytes calldata) external {
+        if (a0Out > 0) IT(token0).transfer(to, a0Out);
+        if (a1Out > 0) IT(token1).transfer(to, a1Out);
+        uint256 b0 = IT(token0).balanceOf(address(this)); uint256 b1 = IT(token1).balanceOf(address(this));
+        // Constant sum at 1:1: what came in must cover what went out.
+        require(b0 + b1 >= r0 + r1, "K");
+        r0 = b0; r1 = b1;
+    }
+}

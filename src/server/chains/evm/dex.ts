@@ -1,5 +1,6 @@
 import "server-only";
 import type { ChainKey } from "@/config/chains";
+import type { PoolSource } from "./pool-lookup";
 
 /**
  * DEX settings used by the on-chain price engine (and later by the Market tab, M5.5).
@@ -12,12 +13,9 @@ export interface QuoteToken {
   role: "stable" | "wrapped-native";
 }
 
-export interface DexConfig {
+/** One exchange the price engine reads: its design and factory (see pool-lookup.ts). */
+export interface DexConfig extends PoolSource {
   name: string;
-  protocol: "v2" | "v3";
-  factory: string;
-  /** v3 fee tiers to check (hundredths of a basis point). */
-  fees?: number[];
 }
 
 export interface ChainDex {
@@ -33,10 +31,10 @@ export const chainDex: Record<ChainKey, ChainDex> = {
       { address: "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2", decimals: 18, role: "wrapped-native" }, // WETH
     ],
     dexes: [
-      { name: "Uniswap v2", protocol: "v2", factory: "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f" },
+      { name: "Uniswap v2", design: "v2", factory: "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f" },
       {
         name: "Uniswap v3",
-        protocol: "v3",
+        design: "v3",
         factory: "0x1F98431c8aD98523631AE4a59f267346ea31F984",
         fees: [500, 3000, 10000],
       },
@@ -49,10 +47,10 @@ export const chainDex: Record<ChainKey, ChainDex> = {
       { address: "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c", decimals: 18, role: "wrapped-native" }, // WBNB
     ],
     dexes: [
-      { name: "PancakeSwap v2", protocol: "v2", factory: "0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73" },
+      { name: "PancakeSwap v2", design: "v2", factory: "0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73" },
       {
         name: "PancakeSwap v3",
-        protocol: "v3",
+        design: "v3",
         factory: "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
         fees: [100, 500, 2500, 10000],
       },
@@ -68,16 +66,25 @@ export const chainDex: Record<ChainKey, ChainDex> = {
     dexes: [
       {
         name: "Uniswap v3",
-        protocol: "v3",
+        design: "v3",
         factory: "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
         fees: [100, 500, 3000, 10000],
       },
-      { name: "Uniswap v2", protocol: "v2", factory: "0x8909Dc15e40173Ff4699343b6eB8132c65e18eC6" },
+      { name: "Uniswap v2", design: "v2", factory: "0x8909Dc15e40173Ff4699343b6eB8132c65e18eC6" },
       {
         name: "PancakeSwap v3",
-        protocol: "v3",
+        design: "v3",
         factory: "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
         fees: [100, 500, 2500, 10000],
+      },
+      // Aerodrome (2026-12-04): its v2 factory lists a WETH–USDC pool with $310k of USDC, its Slipstream factory one
+      // with $165k (tick spacing 100).
+      { name: "Aerodrome", design: "solidly", factory: "0x420DD381b31aEf6683db6B902084cB0FFECe40Da" },
+      {
+        name: "Aerodrome Slipstream",
+        design: "cl",
+        factory: "0x5e7BB104d84c7CB9B682AaC2F3d509f5F406809A",
+        tickSpacings: [1, 10, 50, 100, 200, 2000],
       },
     ],
   },
@@ -90,11 +97,11 @@ export const chainDex: Record<ChainKey, ChainDex> = {
     dexes: [
       {
         name: "Uniswap v3",
-        protocol: "v3",
+        design: "v3",
         factory: "0x1F98431c8aD98523631AE4a59f267346ea31F984",
         fees: [100, 500, 3000, 10000],
       },
-      { name: "SushiSwap", protocol: "v2", factory: "0xc35DADB65012eC5796536bD9864eD8773aBc74C4" },
+      { name: "SushiSwap", design: "v2", factory: "0xc35DADB65012eC5796536bD9864eD8773aBc74C4" },
     ],
   },
   polygon: {
@@ -106,11 +113,11 @@ export const chainDex: Record<ChainKey, ChainDex> = {
     dexes: [
       {
         name: "Uniswap v3",
-        protocol: "v3",
+        design: "v3",
         factory: "0x1F98431c8aD98523631AE4a59f267346ea31F984",
         fees: [100, 500, 3000, 10000],
       },
-      { name: "QuickSwap", protocol: "v2", factory: "0x5757371414417b8C6CAad45bAeF941aBc7d3Ab32" },
+      { name: "QuickSwap", design: "v2", factory: "0x5757371414417b8C6CAad45bAeF941aBc7d3Ab32" },
     ],
   },
   // Optimism, Avalanche, Linea: factories checked on-chain 2026-12-04 (each lists a wrapped-native–USDC pool).
@@ -123,11 +130,19 @@ export const chainDex: Record<ChainKey, ChainDex> = {
     dexes: [
       {
         name: "Uniswap v3",
-        protocol: "v3",
+        design: "v3",
         factory: "0x1F98431c8aD98523631AE4a59f267346ea31F984",
         fees: [100, 500, 3000, 10000],
       },
-      { name: "Uniswap v2", protocol: "v2", factory: "0x0c3c1c532F1e39EdF36BE9Fe0bE1410313E074Bf" },
+      { name: "Uniswap v2", design: "v2", factory: "0x0c3c1c532F1e39EdF36BE9Fe0bE1410313E074Bf" },
+      // Velodrome v2 and Slipstream (checked 2026-12-04: both list WETH–USDC pools; VELO trades only there).
+      { name: "Velodrome", design: "solidly", factory: "0xF1046053aa5682b4F9a81b5481394DA16BE5FF5a" },
+      {
+        name: "Velodrome Slipstream",
+        design: "cl",
+        factory: "0xCc0bDDB707055e04e497aB22a59c2aF4391cd12F",
+        tickSpacings: [1, 10, 50, 100, 200, 2000],
+      },
     ],
   },
   avalanche: {
@@ -137,14 +152,14 @@ export const chainDex: Record<ChainKey, ChainDex> = {
       { address: "0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7", decimals: 18, role: "wrapped-native" }, // WAVAX
     ],
     dexes: [
-      { name: "Trader Joe", protocol: "v2", factory: "0x9Ad6C38BE94206cA50bb0d90783181662f0Cfa10" },
+      { name: "Trader Joe", design: "v2", factory: "0x9Ad6C38BE94206cA50bb0d90783181662f0Cfa10" },
       {
         name: "Uniswap v3",
-        protocol: "v3",
+        design: "v3",
         factory: "0x740b1c1de25031C31FF4fC9A62f554A55cdC1baD",
         fees: [100, 500, 3000, 10000],
       },
-      { name: "Pangolin", protocol: "v2", factory: "0xefa94DE7a4656D787667C749f7E1223D71E9FD88" },
+      { name: "Pangolin", design: "v2", factory: "0xefa94DE7a4656D787667C749f7E1223D71E9FD88" },
     ],
   },
   linea: {
@@ -156,17 +171,44 @@ export const chainDex: Record<ChainKey, ChainDex> = {
     dexes: [
       {
         name: "PancakeSwap v3",
-        protocol: "v3",
+        design: "v3",
         factory: "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
         fees: [100, 500, 2500, 10000],
       },
       {
         name: "Uniswap v3",
-        protocol: "v3",
+        design: "v3",
         factory: "0x31FAfd4889FA1269F7a13A66eE0fB458f27D72A9",
         fees: [100, 500, 3000, 10000],
       },
-      { name: "PancakeSwap v2", protocol: "v2", factory: "0x02a84c1b3BBD7401a5f7fa98a384EBC70bB5749E" },
+      { name: "PancakeSwap v2", design: "v2", factory: "0x02a84c1b3BBD7401a5f7fa98a384EBC70bB5749E" },
+      // Linea's own exchanges hold most of its liquidity (checked 2026-12-04 on each pool's factory()): Etherex CL,
+      // Nile CL (fee tiers), Lynex (Algebra) and the Etherex and Lynex legacy (Solidly) pairs.
+      {
+        name: "Etherex",
+        design: "cl",
+        factory: "0xAe334f70A7FC44FCC2df9e6A37BC032497Cf80f1",
+        tickSpacings: [1, 5, 10, 50, 100, 200],
+      },
+      {
+        name: "Nile",
+        design: "v3",
+        factory: "0xAAA32926fcE6bE95ea2c51cB4Fcb60836D320C42",
+        fees: [100, 250, 500, 3000, 10000],
+      },
+      { name: "Lynex", design: "algebra", factory: "0x622b2c98123D303ae067DB4925CD6282B3A08D0F" },
+      {
+        name: "Etherex legacy",
+        design: "solidly",
+        factory: "0xC0b920f6f1d6122B8187c031554dc8194F644592",
+        solidlyLookup: "getPair",
+      },
+      {
+        name: "Lynex legacy",
+        design: "solidly",
+        factory: "0xBc7695Fd00E3b32D08124b7a4287493aEE99f9ee",
+        solidlyLookup: "getPair",
+      },
     ],
   },
 };
@@ -176,37 +218,44 @@ export const chainDex: Record<ChainKey, ChainDex> = {
  * A pool counts as verified only when one of these factories lists it (getPair / getPool), because any contract can
  * claim a factory. All addresses were checked on-chain on 2026-11-20 (allPairsLength / owner answered).
  */
+/** v2 and v3 factories of the price engine's exchanges (other designs aren't verified in transactions yet). */
+function txFactories(chain: ChainKey): { name: string; protocol: "v2" | "v3"; factory: string }[] {
+  return chainDex[chain].dexes.flatMap((d) =>
+    d.design === "v2" || d.design === "v3" ? [{ name: d.name, protocol: d.design, factory: d.factory }] : [],
+  );
+}
+
 export const poolFactories: Record<ChainKey, { name: string; protocol: "v2" | "v3"; factory: string }[]> = {
   ethereum: [
-    ...chainDex.ethereum.dexes.map(({ name, protocol, factory }) => ({ name, protocol, factory })),
+    ...txFactories("ethereum"),
     { name: "SushiSwap", protocol: "v2", factory: "0xC0AEe478e3658e2610c5F7A4A2E1777cE9e4f2Ac" },
     { name: "PancakeSwap v2", protocol: "v2", factory: "0x1097053Fd2ea711dad45caCcc45EfF7548fCB362" },
     { name: "PancakeSwap v3", protocol: "v3", factory: "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865" },
   ],
   bsc: [
-    ...chainDex.bsc.dexes.map(({ name, protocol, factory }) => ({ name, protocol, factory })),
+    ...txFactories("bsc"),
     { name: "Uniswap v2", protocol: "v2", factory: "0x8909Dc15e40173Ff4699343b6eB8132c65e18eC6" },
     { name: "Uniswap v3", protocol: "v3", factory: "0xdB1d10011AD0Ff90774D0C6Bb92e5C5c8b4461F7" },
     { name: "Biswap", protocol: "v2", factory: "0x858E3312ed3A876947EA49d572A7C42DE08af7EE" },
   ],
-  base: [...chainDex.base.dexes.map(({ name, protocol, factory }) => ({ name, protocol, factory }))],
+  base: [...txFactories("base")],
   arbitrum: [
-    ...chainDex.arbitrum.dexes.map(({ name, protocol, factory }) => ({ name, protocol, factory })),
+    ...txFactories("arbitrum"),
     { name: "Uniswap v2", protocol: "v2", factory: "0xf1D7CC64Fb4452F05c498126312eBE29f30Fbcf9" },
     { name: "PancakeSwap v3", protocol: "v3", factory: "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865" },
   ],
   polygon: [
-    ...chainDex.polygon.dexes.map(({ name, protocol, factory }) => ({ name, protocol, factory })),
+    ...txFactories("polygon"),
     { name: "SushiSwap", protocol: "v2", factory: "0xc35DADB65012eC5796536bD9864eD8773aBc74C4" },
     { name: "Uniswap v2", protocol: "v2", factory: "0x9e5A52f57b3038F1B8EeE45F28b3C1967e22799C" },
   ],
-  optimism: [...chainDex.optimism.dexes.map(({ name, protocol, factory }) => ({ name, protocol, factory }))],
+  optimism: [...txFactories("optimism")],
   avalanche: [
-    ...chainDex.avalanche.dexes.map(({ name, protocol, factory }) => ({ name, protocol, factory })),
+    ...txFactories("avalanche"),
     { name: "Uniswap v2", protocol: "v2", factory: "0x9e5A52f57b3038F1B8EeE45F28b3C1967e22799C" },
   ],
   linea: [
-    ...chainDex.linea.dexes.map(({ name, protocol, factory }) => ({ name, protocol, factory })),
+    ...txFactories("linea"),
     { name: "SushiSwap", protocol: "v2", factory: "0xFbc12984689e5f15626Bad03Ad60160Fe98B303C" },
   ],
 };

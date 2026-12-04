@@ -176,11 +176,11 @@
         },
         {
           "q": "Hangi ağlar ve borsalar kapsanıyor?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea. Alım-satım testi her ağdaki ana borsaları v2 ve v3 havuzlarıyla kullanır (ağa göre Uniswap, PancakeSwap, SushiSwap, Biswap, QuickSwap, Trader Joe ve Pangolin); likidite bu borsalardan ve BNB Chain'de birkaç borsadan daha okunur."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea. Alım-satım testi her ağdaki ana borsaları v2 ve v3 havuzlarıyla kullanır (ağa göre Uniswap, PancakeSwap, SushiSwap, Biswap, QuickSwap, Trader Joe, Pangolin, Velodrome, Aerodrome, Etherex, Nile ve Lynex); likidite bu borsalardan ve BNB Chain'de birkaç borsadan daha okunur."
         }
       ],
       "seoTitle": "Token Tarayıcı: Honeypot, Vergi ve Rug Pull | CRYPY",
-      "seoDescription": "Token dolandırıcılık mı? Ücretsiz kontrol edin: CRYPY alım ve satış simüle ederek honeypot ve vergileri bulur, 5 ağda sahip ve likiditeyi inceler."
+      "seoDescription": "Token dolandırıcılık mı? Ücretsiz kontrol edin: CRYPY alım ve satış simüle ederek honeypot ve vergileri bulur, 8 ağda sahip ve likiditeyi inceler."
     },
     "approval-checker": {
       "name": "Onay Kontrolü",
@@ -404,7 +404,7 @@
         }
       ],
       "seoTitle": "İşlem Kontrolü: İşlem Durumu ve Ayrıntılar | CRYPY",
-      "seoDescription": "Bir işlem hash'i yapıştırın; geçip geçmediğini, neyin taşındığını, maliyetini ve neden başarısız olduğunu sade bir dille görün. 5 ağda çalışır."
+      "seoDescription": "Bir işlem hash'i yapıştırın; geçip geçmediğini, neyin taşındığını, maliyetini ve neden başarısız olduğunu sade bir dille görün. 8 ağda çalışır."
     },
     "gas-tracker": {
       "name": "Gas Takipçisi",

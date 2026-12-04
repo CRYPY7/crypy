@@ -140,11 +140,12 @@ describe("the payment a wallet is asked to make", () => {
     expect(() => buildPayment({ ...base, chain: "solana", amountRaw: "1" })).toThrow();
   });
 
-  it("is offered on the five networks, in the coin and USDT/USDC", () => {
+  it("is offered on the eight networks, in the coin and USDT/USDC", () => {
     expect(new Set(payOptions.map((o) => o.chain))).toEqual(
-      new Set(["ethereum", "bsc", "base", "arbitrum", "polygon"]),
+      new Set(["ethereum", "bsc", "base", "arbitrum", "polygon", "optimism", "avalanche", "linea"]),
     );
-    expect(payOptions.filter((o) => o.coin === "native")).toHaveLength(5);
+    expect(payOptions.filter((o) => o.coin === "native")).toHaveLength(8);
+    expect(payOptions.filter((o) => o.stable)).toHaveLength(16);
     for (const o of payOptions) expect(o.stable).toBe(o.coin !== "native");
   });
 });
