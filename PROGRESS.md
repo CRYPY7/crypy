@@ -79,6 +79,11 @@ on 2026-12-04 (no paid service):
 - **Fixes found on the way:** a date → block search failed on Optimism and Avalanche because some free nodes answer
   "no such block" for old blocks: those blocks are now asked of each node in turn. A batch read at a block from before
   Multicall3 existed now moves to the latest block (or, for a past-date scan, to another node) instead of failing.
+- **Batch Scanner layout (owner report, same day):** with 8 networks the Chains and Assets panels outgrew the address
+  list. Chains now sit beside the list in one column (both cards end level), Assets has its own full-width row, each
+  token's contracts show as compact chips (decimals once when equal), the coin line lists each symbol once, and pick
+  labels say "7 of 8 networks" instead of naming one chain wrongly. Checks: all unit tests, build, browser suite
+  423 passed + 1 slow live ENS look-up that passed on rerun.
 - **Not on the new chains yet:** payments (CRYPY Pro checkout stays on the 5 earlier chains), internal transfers in
   Activity, lockers. Alchemy's transfer history and wallet discovery on the new networks are used when the key allows
   them; otherwise the pages fall back to the chain's own recent data, as on the other chains.

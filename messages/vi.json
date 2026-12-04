@@ -3652,6 +3652,7 @@
       "alwaysIncluded": "Luôn bao gồm",
       "notOnChain": "không phải token trên {chain} (bỏ qua ở đó)",
       "onlyOn": "Chỉ trên {chain}",
+      "onSome": "{count}/{total} mạng",
       "remove": "Bỏ {symbol}",
       "addPlaceholder": "Dán hợp đồng token",
       "add": "Thêm",

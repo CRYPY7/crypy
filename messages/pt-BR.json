@@ -3652,6 +3652,7 @@
       "alwaysIncluded": "Sempre incluída",
       "notOnChain": "não é um token na {chain} (ignorado lá)",
       "onlyOn": "Só na {chain}",
+      "onSome": "{count} de {total} redes",
       "remove": "Remover {symbol}",
       "addPlaceholder": "Cole um contrato de token",
       "add": "Adicionar",

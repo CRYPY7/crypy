@@ -3652,6 +3652,7 @@
       "alwaysIncluded": "始终包含",
       "notOnChain": "在 {chain} 上不是代币（在那里跳过）",
       "onlyOn": "仅在 {chain}",
+      "onSome": "{total} 个网络中的 {count} 个",
       "remove": "移除 {symbol}",
       "addPlaceholder": "粘贴代币合约",
       "add": "添加",

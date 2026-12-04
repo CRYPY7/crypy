@@ -3652,6 +3652,7 @@
       "alwaysIncluded": "Always included",
       "notOnChain": "not a token on {chain} (skipped there)",
       "onlyOn": "{chain} only",
+      "onSome": "{count} of {total} networks",
       "remove": "Remove {symbol}",
       "addPlaceholder": "Paste a token contract",
       "add": "Add",

@@ -3652,6 +3652,7 @@
       "alwaysIncluded": "Всегда включена",
       "notOnChain": "не токен в {chain} (там пропускается)",
       "onlyOn": "Только в {chain}",
+      "onSome": "{count} из {total} сетей",
       "remove": "Удалить {symbol}",
       "addPlaceholder": "Вставьте контракт токена",
       "add": "Добавить",

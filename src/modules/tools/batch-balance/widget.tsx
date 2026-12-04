@@ -826,8 +826,8 @@ export function BatchBalanceScanner({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid items-start gap-4 lg:grid-cols-[1.4fr_1fr]">
-        <Step n={1} title={s.steps.addresses} hint={s.addressesHint}>
+      <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
+        <Step n={1} title={s.steps.addresses} hint={s.addressesHint} className="flex flex-col">
           <AddressEditor
             s={s}
             text={text}
@@ -838,46 +838,45 @@ export function BatchBalanceScanner({
             locale={locale}
           />
         </Step>
-        <div className="flex flex-col gap-4">
-          <Step n={2} title={s.steps.chains} hint={s.chainsHint}>
-            <div className="grid grid-cols-2 gap-3">
-              {chains.map((chain) => {
-                const on = selected.includes(chain.key);
-                return (
-                  <button
-                    key={chain.key}
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() =>
-                      setSelected((list) => (on ? list.filter((k) => k !== chain.key) : [...list, chain.key]))
-                    }
-                    className={cn(
-                      "flex h-12 items-center gap-2.5 rounded-xl border px-3 text-sm font-medium transition-colors focus-visible:ring-3 focus-visible:ring-ring/25 focus-visible:outline-none",
-                      on ? "border-primary bg-primary/8" : "hover:border-primary/60",
-                    )}
-                  >
-                    <ChainIcon chain={chain.key} size={22} />
-                    {chain.name}
-                    {on && <Check className="ms-auto size-4 text-primary" aria-hidden="true" />}
-                  </button>
-                );
-              })}
-            </div>
-            <p className="mt-3 text-xs text-muted-foreground">{s.chainsMore}</p>
-          </Step>
-          <Step n={3} title={s.steps.assets} hint={s.assetsHint}>
-            <AssetPicker
-              s={s}
-              chains={chains}
-              selected={activeChains}
-              tokens={tokens}
-              setTokens={setTokens}
-              knownAssets={knownAssets}
-            />
-          </Step>
-        </div>
+        <Step n={2} title={s.steps.chains} hint={s.chainsHint} className="flex flex-col">
+          {/* One column beside the address list on wide screens, so both cards end at the same height. */}
+          <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
+            {chains.map((chain) => {
+              const on = selected.includes(chain.key);
+              return (
+                <button
+                  key={chain.key}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() =>
+                    setSelected((list) => (on ? list.filter((k) => k !== chain.key) : [...list, chain.key]))
+                  }
+                  className={cn(
+                    "flex h-10 min-w-0 items-center gap-2 rounded-xl border px-3 text-sm font-medium transition-colors focus-visible:ring-3 focus-visible:ring-ring/25 focus-visible:outline-none",
+                    on ? "border-primary bg-primary/8" : "hover:border-primary/60",
+                  )}
+                >
+                  <ChainIcon chain={chain.key} size={20} />
+                  <span className="truncate">{chain.name}</span>
+                  {on && <Check className="ms-auto size-4 text-primary" aria-hidden="true" />}
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground lg:mt-auto lg:pt-3">{s.chainsMore}</p>
+        </Step>
       </div>
 
+      <Step n={3} title={s.steps.assets} hint={s.assetsHint}>
+        <AssetPicker
+          s={s}
+          chains={chains}
+          selected={activeChains}
+          tokens={tokens}
+          setTokens={setTokens}
+          knownAssets={knownAssets}
+        />
+      </Step>
       <fieldset className="flex flex-col gap-3">
         <legend className="mb-3 font-semibold">{s.mode.title}</legend>
         <div className="grid gap-3 md:grid-cols-2">
@@ -1094,9 +1093,21 @@ export function BatchBalanceScanner({
   );
 }
 
-function Step({ n, title, hint, children }: { n: number; title: string; hint: string; children: React.ReactNode }) {
+function Step({
+  n,
+  title,
+  hint,
+  className,
+  children,
+}: {
+  n: number;
+  title: string;
+  hint: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <section className="rounded-2xl border bg-card p-4 sm:p-5" aria-label={title}>
+    <section className={cn("rounded-2xl border bg-card p-4 sm:p-5", className)} aria-label={title}>
       <div className="mb-3 flex items-center gap-2.5">
         <span className="flex size-6 items-center justify-center rounded-full bg-primary/15 text-xs font-semibold text-primary">
           {n}
@@ -1106,6 +1117,38 @@ function Step({ n, title, hint, children }: { n: number; title: string; hint: st
       </div>
       {children}
     </section>
+  );
+}
+
+/** One chip per selected network: the contract (shortened), with decimals once when they are the same everywhere. */
+function TokenDeployments({ s, token, chains }: { s: BatchStrings; token: ScanAsset; chains: BatchChain[] }) {
+  const on = chains.flatMap((c) => (token.chains[c.key] ? [{ chain: c, d: token.chains[c.key]! }] : []));
+  const missing = chains.filter((c) => !token.chains[c.key]);
+  const decimals = new Set(on.map((x) => x.d.decimals));
+  const same = decimals.size === 1;
+  return (
+    <div className="mt-1 flex flex-col gap-1 text-xs text-muted-foreground">
+      <ul className="flex flex-wrap gap-1">
+        {on.map(({ chain, d }) => (
+          <li
+            key={chain.key}
+            title={`${chain.name} ${d.address}`}
+            className="inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5"
+          >
+            <ChainIcon chain={chain.key} size={14} />
+            <span className="sr-only">{chain.name}</span>
+            <span className="technical" dir="ltr">
+              {d.address.slice(0, 6)}…{d.address.slice(-4)}
+            </span>
+            {!same && <span>· {fill(s.decimals, { decimals: d.decimals })}</span>}
+          </li>
+        ))}
+      </ul>
+      {same && on.length > 0 && <p>{fill(s.decimals, { decimals: [...decimals][0]! })}</p>}
+      {missing.map((c) => (
+        <p key={c.key}>{fill(s.notOnChain, { chain: c.name })}</p>
+      ))}
+    </div>
   );
 }
 
@@ -1183,7 +1226,7 @@ function AssetPicker({
   return (
     <div className="flex flex-col gap-2.5">
       <div className="flex items-center gap-3 rounded-xl border px-3 py-2.5">
-        <span className="flex -space-x-1.5">
+        <span className="hidden shrink-0 -space-x-1.5 sm:flex">
           {selected.map((c) => (
             <ChainIcon key={c.key} chain={c.key} size={20} className="ring-2 ring-card" />
           ))}
@@ -1191,11 +1234,13 @@ function AssetPicker({
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold">
             {s.nativeCoin}{" "}
-            <span className="font-normal text-muted-foreground">{selected.map((c) => c.nativeSymbol).join(" · ")}</span>
+            <span className="font-normal text-muted-foreground">
+              {[...new Set(selected.map((c) => c.nativeSymbol))].join(" · ")}
+            </span>
           </p>
-          <p className="truncate text-xs text-muted-foreground">{selected.map((c) => c.name).join(" · ")}</p>
+          <p className="text-xs text-muted-foreground">{selected.map((c) => c.name).join(" · ")}</p>
         </div>
-        <span className="text-xs text-muted-foreground">{s.alwaysIncluded}</span>
+        <span className="shrink-0 text-xs text-muted-foreground">{s.alwaysIncluded}</span>
       </div>
       {tokens.map((token) => (
         <div key={token.key} className="flex items-start gap-3 rounded-xl border px-3 py-2.5">
@@ -1205,17 +1250,7 @@ function AssetPicker({
               <bdi className="font-semibold">{token.symbol}</bdi>{" "}
               <bdi className="text-muted-foreground">{token.name}</bdi>
             </p>
-            <p className="text-xs text-muted-foreground">
-              {chains
-                .filter((c) => selected.some((x) => x.key === c.key))
-                .map((c) => {
-                  const d = token.chains[c.key];
-                  return d
-                    ? `${c.name} ${d.address.slice(0, 6)}…${d.address.slice(-4)} · ${fill(s.decimals, { decimals: d.decimals })}`
-                    : fill(s.notOnChain, { chain: c.name });
-                })
-                .join(" · ")}
-            </p>
+            <TokenDeployments s={s} token={token} chains={selected} />
           </div>
           <button
             type="button"
@@ -1266,11 +1301,19 @@ function AssetPicker({
                   className="rounded-full border px-2 py-0.5 text-foreground hover:border-primary"
                 >
                   {def.symbol}
-                  {selected.length > 1 && !selected.every((c) => def.chains[c.key]) && (
-                    <span className="ms-1 text-muted-foreground">
-                      ({fill(s.onlyOn, { chain: chainName(Object.keys(def.chains)[0]!) })})
-                    </span>
-                  )}
+                  {(() => {
+                    const on = selected.filter((c) => def.chains[c.key]);
+                    if (selected.length < 2 || on.length === selected.length) return null;
+                    return (
+                      <span className="ms-1 text-muted-foreground">
+                        (
+                        {on.length === 1
+                          ? fill(s.onlyOn, { chain: chainName(on[0]!.key) })
+                          : fill(s.onSome, { count: on.length, total: selected.length })}
+                        )
+                      </span>
+                    );
+                  })()}
                 </button>
               ))}
             </p>

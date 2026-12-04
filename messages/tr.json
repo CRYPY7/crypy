@@ -3652,6 +3652,7 @@
       "alwaysIncluded": "Her zaman dahil",
       "notOnChain": "{chain} ağında token değil (orada atlanır)",
       "onlyOn": "Yalnızca {chain}",
+      "onSome": "{total} ağdan {count}",
       "remove": "{symbol} kaldır",
       "addPlaceholder": "Bir token kontratı yapıştırın",
       "add": "Ekle",
