@@ -1262,8 +1262,9 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
 - **Replay (pure, browser-safe):** `lib/holder-snapshot/replay.ts`: `applyTransfers` (mints from and burns to the zero
   address aren't holders), `rankHolders` (largest first, ties by address), `shareOf`, `summarize`, `unlockCredits`
   (1 per 100 holders, at least 1), `PREVIEW_ROWS` 50.
-- **Jobs (server):** `server/holder-snapshot/service.ts`, in memory (`globalThis.__crypyHolderSnapshots`), run with
-  `runInBackground`; 2 running, 10 queued, kept 1 h; "now" jobs of the same token shared for 10 min. Steps: token
+- **Jobs (server):** `server/holder-snapshot/service.ts`, in memory (`globalThis.__crypyHolderSnapshots`), run as visitor work (not
+  `runInBackground`, which would limit it to the background share of the Alchemy allowance); 2 running, 10 queued,
+  kept 1 h; "now" jobs of the same token shared for 10 min. Steps: token
   details and `totalSupply` (latest node when the block is ≤ 100 behind the head, else `archiveClient`) → transfer
   pages from `alchemy_getAssetTransfers` up to the block (`parseTransfer` keeps only the token's well-formed rows;
   over 150 pages = `too-many`) → `balanceOf` multicall at the block for the 5,000 largest (corrections marked) →
@@ -1320,8 +1321,11 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
   `buildHistories` (per chain + kind + token + spender, oldest first: granted / raised / lowered / revoked / permit; a
   lower allowance in a transaction the wallet didn't send counts as a spend, not a step); `statusOf` (active, used-up,
   revoked, expired for Permit2, unknown). Answer types `ChainHistory`, `HistoryRow`.
-- **Server (`server/approval-history/service.ts`):** jobs in memory (`MAX_RUNNING` 2, `MAX_QUEUED` 10, `KEEP_MS` 1 h,
-  shared 10 min per wallet + networks). Per network, one after another: `alchemy_getAssetTransfers` (`external`,
+  `lib/approvals/history-state.ts`: `nothingRead` (every network failed, paused or unavailable), used by the page
+  (each network's reason and `nothingRead` instead of an empty history) and the server (refund, not shared).
+- **Server (`server/approval-history/service.ts`):** jobs in memory, run as visitor work like Holder Snapshot
+  (`MAX_RUNNING` 2, `MAX_QUEUED` 10, `KEEP_MS` 1 h, shared 10 min per wallet + networks unless nothing was read). The
+  page sends its scanned networks (`chains`). Per network, one after another: `alchemy_getAssetTransfers` (`external`,
   `excludeZeroValue: false`, 3 pages; and `erc20/erc721/erc1155` from the wallet, 2 pages) → transaction refs (`txRefs`,
   own transactions win) → `eth_getTransactionReceipt` through `getEvmClient` (8 at a time, newest 3,000) → decode →
   histories → one multicall of today's allowances (`allowance`, `isApprovedForAll`, `getApproved(id)`, Permit2

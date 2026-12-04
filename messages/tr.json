@@ -3519,7 +3519,8 @@
       "notSeen": "Gösterilmez: imzalanıp hiç kullanılmamış izinler (biri kullanana kadar zincirde iz bırakmazlar). Bulunan her iznin bugünkü durumu zincirden okunur.",
       "again": "Tekrar oku",
       "unknownToken": "Bilinmeyen token",
-      "adding": "Yukarıdaki listeye ekleniyor: liste yeniden kontrol ediliyor…"
+      "adding": "Yukarıdaki listeye ekleniyor: liste yeniden kontrol ediliyor…",
+      "nothingRead": "Bu sefer hiçbir şey okunamadı, bu yüzden geçmiş gösterilmiyor. Bugünkü geçmiş hakkınızdan düşülmedi; daha sonra tekrar deneyin."
     }
   },
   "wallet": {

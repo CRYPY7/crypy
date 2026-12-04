@@ -3519,7 +3519,8 @@
       "notSeen": "Não aparecem: permissões assinadas e nunca usadas (não deixam rastro na rede até alguém usá-las). O status de hoje é lido na rede para cada permissão encontrada.",
       "again": "Ler de novo",
       "unknownToken": "Token desconhecido",
-      "adding": "Adicionando-as à lista acima: ela está sendo verificada de novo…"
+      "adding": "Adicionando-as à lista acima: ela está sendo verificada de novo…",
+      "nothingRead": "Nada pôde ser lido desta vez, então nenhum histórico é mostrado. Isso não contou para os históricos de hoje; tente novamente mais tarde."
     }
   },
   "wallet": {

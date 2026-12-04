@@ -3,7 +3,8 @@ import { expect, test } from "@playwright/test";
 /**
  * Approval history on the Approvals tab, with fixed history answers (page.route): started on request, followed while
  * networks are read, then every permission with its status, timeline and filters; an active one the list above
- * doesn't show is pointed out. The rest of the page is read live, as in approvals.spec.ts.
+ * doesn't show is pointed out; only the networks the page scanned are asked for; when nothing could be read, each
+ * network's reason is shown instead of an empty history. The rest of the page is read live, as in approvals.spec.ts.
  */
 const OWNER = "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045";
 const ID = "0123456789abcdef0123456789abcdef";
@@ -110,13 +111,17 @@ test("Approval history reads on request and shows every permission with its stat
     });
   });
 
-  await page.goto(`/en/address/${OWNER}/approvals`);
+  await page.goto(`/en/address/${OWNER}/approvals?chains=bsc,ethereum`);
   const section = page.getByTestId("approval-history");
   await expect(section).toBeVisible({ timeout: 90_000 });
   await section.getByTestId("history-start").click();
   await expect(section.getByTestId("history-progress")).toContainText("Ethereum: reading transactions…");
   await expect(section.getByTestId("history-row")).toHaveCount(3, { timeout: 15_000 });
-  expect(started).toEqual([{ address: OWNER }]);
+  // Only the networks the page scanned are read.
+  expect(started).toHaveLength(1);
+  const sent = started[0] as { address: string; chains: string[] };
+  expect(sent.address).toBe(OWNER);
+  expect([...sent.chains].sort()).toEqual(["bsc", "ethereum"]);
 
   // Active first; the drainer approval isn't in the list above (that list comes from other sources).
   const first = section.getByTestId("history-row").first();
@@ -139,4 +144,48 @@ test("Approval history reads on request and shows every permission with its stat
   await expect(section.getByTestId("history-row")).toContainText("All NFTs of a collection");
   await expect(section).toContainText("Ethereum: older transactions weren't read");
   await expect(section).toContainText("BNB Chain: all 12 transactions read.");
+});
+
+test("Approval history says when nothing could be read instead of showing an empty history", async ({ page }) => {
+  test.setTimeout(120_000);
+  const started: unknown[] = [];
+  await page.route("**/api/v1/approval-history", async (route) => {
+    started.push(route.request().postDataJSON());
+    await route.fulfill({ json: { ok: true, data: { id: ID, shared: false }, meta: { sources: [] } } });
+  });
+  await page.route(`**/api/v1/approval-history/${ID}`, (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        data: {
+          id: ID,
+          status: "done",
+          chains: [
+            { chain: "ethereum", state: "budget", transactions: 0, older: false, from: null, rows: [] },
+            { chain: "bsc", state: "failed", transactions: 0, older: false, from: null, rows: [] },
+          ],
+        },
+        meta: { sources: [] },
+      },
+    }),
+  );
+
+  await page.goto(`/en/address/${OWNER}/approvals?chains=bsc,ethereum`);
+  const section = page.getByTestId("approval-history");
+  await expect(section).toBeVisible({ timeout: 90_000 });
+  await section.getByTestId("history-start").click();
+  await expect(section.getByTestId("history-nothing-read")).toContainText(
+    "Nothing could be read this time, so no history is shown.",
+    { timeout: 15_000 },
+  );
+  const reasons = section.getByTestId("history-unread");
+  await expect(reasons).toContainText("Ethereum: paused until 00:00 UTC");
+  await expect(reasons).toContainText("BNB Chain: couldn't be read");
+  // No zero counts, no "nothing found", no filters.
+  await expect(section).not.toContainText("No permission changes were found");
+  await expect(section.getByLabel("Status")).toHaveCount(0);
+  await expect(section.getByTestId("history-row")).toHaveCount(0);
+  // "Read again" is offered and starts a new read.
+  await section.getByTestId("history-start").click();
+  await expect.poll(() => started.length).toBe(2);
 });

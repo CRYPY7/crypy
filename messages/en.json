@@ -3519,7 +3519,8 @@
       "notSeen": "Not shown: permits signed but never used (they leave no trace on-chain until someone uses them). Today's status is read on-chain for every permission found.",
       "again": "Read again",
       "unknownToken": "Unknown token",
-      "adding": "Adding them to the list above: it is being checked again…"
+      "adding": "Adding them to the list above: it is being checked again…",
+      "nothingRead": "Nothing could be read this time, so no history is shown. It didn't count towards today's histories; try again later."
     }
   },
   "wallet": {

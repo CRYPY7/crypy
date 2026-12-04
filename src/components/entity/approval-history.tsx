@@ -10,6 +10,7 @@ import { formatAmount, shortenId } from "@/lib/format/amount";
 import { usePlan } from "@/lib/plans/use-plan";
 import { cn } from "@/lib/utils";
 import type { ChainHistory, HistoryRow } from "@/lib/approvals/history";
+import { nothingRead } from "@/lib/approvals/history-state";
 
 export type ApprovalHistoryStrings = (typeof enMessages)["entity"]["approvalHistory"];
 
@@ -32,11 +33,12 @@ const keyOf = (r: { chain: string; kind: string; token: string; spender: string 
 /**
  * Approval history on the Approvals tab: started on request (a background job on the server), then every permission
  * the wallet gave with its timeline and today's status. `listed` holds the approvals the list above shows, so active
- * permissions it misses can be pointed out.
+ * permissions it misses can be pointed out. `chains` are the networks the page scanned: only those are read.
  */
 export function ApprovalHistory({
   s,
   address,
+  chains,
   locale,
   chainNames,
   listed,
@@ -46,6 +48,7 @@ export function ApprovalHistory({
 }: {
   s: ApprovalHistoryStrings;
   address: string;
+  chains: string[];
   locale: string;
   chainNames: Record<string, string>;
   listed: string[];
@@ -102,7 +105,7 @@ export function ApprovalHistory({
       const response = await fetch("/api/v1/approval-history", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ address }),
+        body: JSON.stringify({ address, chains }),
       });
       const json = (await response.json()) as {
         ok: boolean;
@@ -148,6 +151,7 @@ export function ApprovalHistory({
     router.refresh();
   }, [needsRefresh, doneId, router]);
   const adding = doneId !== null && refreshedFor === doneId;
+  const unread = view.kind === "done" && nothingRead(view.chains);
 
   const shown = rows.filter((r) => {
     if (status !== "all" && r.status !== status) return false;
@@ -219,7 +223,23 @@ export function ApprovalHistory({
         </ul>
       )}
 
-      {view.kind === "done" && (
+      {view.kind === "done" && unread && (
+        <div className="flex flex-col gap-2 rounded-xl border border-high/40 bg-high/10 p-3 text-sm" role="alert">
+          <ul className="flex flex-col gap-1" data-testid="history-unread">
+            {view.chains.map((c) => (
+              <li key={c.chain} className="flex items-center gap-2">
+                <ChainIcon chain={c.chain} size={16} />
+                {fill(s.progress, { chain: chainNames[c.chain] ?? c.chain, state: s.states[c.state] })}
+              </li>
+            ))}
+          </ul>
+          <p className="font-medium" data-testid="history-nothing-read">
+            {s.nothingRead}
+          </p>
+        </div>
+      )}
+
+      {view.kind === "done" && !unread && (
         <>
           <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {(

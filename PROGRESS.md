@@ -52,6 +52,38 @@ Last updated: 2026-12-04
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
 
+## Fix: approval history and Holder Snapshot stopped by the background allowance (2026-12-04)
+
+Found by the owner: on crypy.org every network of an approval history said "paused until 00:00 UTC". Checked on the
+live site: Market (visitor work) read Alchemy fresh at the same moment, while Holder Snapshot was refused "budget".
+Both jobs ran inside `runInBackground`, so they could use only the background share of the day's Alchemy allowance
+(`ALCHEMY_BACKGROUND_SHARE`), which the server's own jobs had used up.
+
+- **Fixed:** both jobs are visitor work now (`runJob` started directly instead of inside `runInBackground`; Holder
+  Snapshot's availability check too). They are started by a person and capped per person per day.
+- **Approval history reads the page's networks** (the chain choice, e.g. "Used (4)"): the page sends its scanned
+  networks (`chains`) and the service reads only those, not all eight.
+- **When nothing could be read** on any network (failed, paused or not available), the section shows each network's
+  reason and the new `nothingRead` message instead of zero counts and "No permission changes were found". The day's
+  use is refunded, and such a job is no longer shared for 10 minutes, so "Read again" really reads again. The check is
+  one browser-safe helper, `nothingRead` in `lib/approvals/history-state.ts`, used by the page and the server.
+- **Texts:** `entity.approvalHistory.nothingRead` in the 7 languages that have this section (en, es, pt-BR, ru, tr,
+  vi, zh-CN).
+- **Tests:** new `tests/unit/visitor-jobs.test.ts` (the history's budget checks don't run as background work and it
+  reads only the networks asked for; Holder Snapshot's availability check uses the visitor budget; a nothing-read
+  history is refunded once and not shared, one that read something is shared). It fails against the old
+  `runInBackground` code. The approval-history e2e test now checks that the page's networks are sent, and a new e2e
+  test checks the nothing-read message, the per-network reasons and that "Read again" starts a new read.
+
+**Checks (run 2026-12-04 on the owner's PC, Node 26.13.1):** typecheck, lint, Prettier (changed files) and the
+translation check clean. Unit: 844 passed, 3 failed, 140 skipped. The 3 failures are not from this fix: they fail the
+same way on the last commit (4c916f5) without these changes: `http-agent.test.ts` (Node's dispatcher is now
+`Dispatcher1Wrapper`, not `Agent`) and two in `batch-scan-plans.test.ts` (time out at 5 s; the daily-scans refusal
+isn't reached). Build passed. Browser: approval-history, holder-snapshot and approvals specs 20/20 (desktop and
+mobile). The full browser suite wasn't rerun for this small fix.
+
+**Known issue:** the 3 unit failures above need their own look (probably the newer Node version on this PC).
+
 ## Approval history feeds the Approvals list (2026-12-04)
 
 Owner's go on the suggested next step.

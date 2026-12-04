@@ -3519,7 +3519,8 @@
       "notSeen": "Không hiện: các quyền đã ký nhưng chưa từng được dùng (chúng không để lại dấu vết trên chuỗi cho đến khi có người dùng). Trạng thái hôm nay của mỗi quyền tìm thấy được đọc trên chuỗi.",
       "again": "Đọc lại",
       "unknownToken": "Token không xác định",
-      "adding": "Đang thêm vào danh sách phía trên: danh sách đang được kiểm tra lại…"
+      "adding": "Đang thêm vào danh sách phía trên: danh sách đang được kiểm tra lại…",
+      "nothingRead": "Lần này không đọc được gì nên không có lịch sử nào được hiển thị. Lần này không bị tính vào số lượt xem lịch sử hôm nay; hãy thử lại sau."
     }
   },
   "wallet": {

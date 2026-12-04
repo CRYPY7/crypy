@@ -140,6 +140,7 @@ async function ApprovalsContent({
       <ApprovalHistory
         s={t.raw("entity.approvalHistory") as ApprovalHistoryStrings}
         address={result.address}
+        chains={scope.scan}
         locale={locale}
         chainNames={Object.fromEntries(liveChains.map((c) => [c.key, t(`chains.${c.key}`)]))}
         listed={report.chains.flatMap((c) =>

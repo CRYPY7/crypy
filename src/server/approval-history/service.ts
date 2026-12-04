@@ -12,8 +12,8 @@ import {
   readApprovalLogs,
   statusOf,
 } from "@/lib/approvals/history";
+import { nothingRead } from "@/lib/approvals/history-state";
 import { classifyApprovalHistory } from "@/lib/outcomes/classify";
-import { runInBackground } from "@/server/background";
 import { noteAlchemyLimited, waitForAlchemy } from "@/server/chains/evm/alchemy-pace";
 import {
   BudgetExhaustedError,
@@ -42,7 +42,10 @@ import { addressFlags } from "@/server/security/lists";
  *      Approval / ApprovalForAll / Permit2 events (lib/approvals/history.ts);
  *   4. today's allowance of every (token, spender) found, read on-chain in one multicall.
  * Not seen: permits signed but never used, and anything older than the pages read (said on the page).
- * Jobs live in memory for an hour and are never linked to who asked beyond their own session.
+ * Jobs live in memory for an hour and are never linked to who asked beyond their own session. They read only the networks
+ * the page scanned and run as visitor work (a person started them and they are capped per person per day), not
+ * `runInBackground`: the background share of the day's Alchemy allowance is used up by the server's own jobs, which
+ * paused every network on 2026-12-04.
  */
 const SENT_PAGES = 3;
 const OUT_PAGES = 2;
@@ -100,11 +103,18 @@ export function activeHistoryOf(subject: string): string | null {
   return null;
 }
 
-/** The same wallet and networks read in the last 10 minutes (or still running): shared, not read again. */
+/**
+ * The same wallet and networks read in the last 10 minutes (or still running): shared, not read again. A finished job
+ * that read nothing on any network is never shared, so "Read again" really reads again.
+ */
 export function existingHistory(owner: string, chains: readonly string[]): string | null {
   prune();
   const key = `${owner.toLowerCase()}:${[...chains].sort().join(",")}`;
-  for (const job of jobs.values()) if (job.key === key && Date.now() - job.createdAt < SHARE_MS) return job.id;
+  for (const job of jobs.values()) {
+    if (job.key !== key || Date.now() - job.createdAt >= SHARE_MS) continue;
+    if (job.status === "done" && nothingRead(job.chains)) continue;
+    return job.id;
+  }
   return null;
 }
 
@@ -120,7 +130,7 @@ export function historyFor(id: string, subject: string): Job | null {
 /** When nothing could be read on any network (CRYPY's side), the day's use is given back once. */
 export function claimHistoryRefund(job: Job, subject: string): boolean {
   if (job.status !== "done" || !job.charged.has(subject)) return false;
-  if (!job.chains.every((c) => c.state === "failed" || c.state === "budget" || c.state === "unavailable")) return false;
+  if (!nothingRead(job.chains)) return false;
   job.charged.delete(subject);
   return true;
 }
@@ -156,7 +166,8 @@ function pump() {
     .filter((j) => j.status === "queued")
     .slice(0, Math.max(0, MAX_RUNNING - running))) {
     job.status = "running";
-    void runInBackground(() => runJob(job)).finally(pump);
+    // Visitor work: a person started it (see the note at the top).
+    void runJob(job).finally(pump);
   }
 }
 

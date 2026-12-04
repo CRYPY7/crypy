@@ -22,7 +22,8 @@ const body = z.object({
 
 /**
  * POST /api/v1/approval-history {address, chains?} — starts reading a wallet's approval history on the networks
- * asked (default: every network where it can be read) and answers {id}. Refusals are answers: "unavailable" (no
+ * asked (the page sends the networks it scanned; without `chains`, every network where it can be read) and answers
+ * {id}. Refusals are answers: "unavailable" (no
  * network here can read it), "active" (one at a time, with its id), "daily" (plan limit `approvalHistoriesPerDay`),
  * "busy". The same wallet and networks read in the last 10 minutes are shared without using a daily read.
  */

@@ -14,7 +14,6 @@ import {
   shareOf,
   summarize,
 } from "@/lib/holder-snapshot/replay";
-import { runInBackground } from "@/server/background";
 import { noteAlchemyLimited, waitForAlchemy } from "@/server/chains/evm/alchemy-pace";
 import {
   BudgetExhaustedError,
@@ -39,8 +38,9 @@ import { redactKeys } from "@/server/redact";
  * Holder snapshot jobs (Revenue Phase A, owner decision 2026-12-04).
  *
  * A snapshot replays the token's whole Transfer history up to one block from Alchemy's Transfers API (free nodes can't
- * search that far back): 1,000 transfers a page, 120 units each, read as background work so visitors' pages keep
- * their share of the daily allowance. The largest holders' balances are then read from the token itself at the same
+ * search that far back): 1,000 transfers a page, 120 units each. Jobs run as visitor work (a person started them and
+ * they are capped per person per day), not `runInBackground`: the background share of the daily allowance is used up
+ * by the server's own jobs, which refused every snapshot ("budget") on 2026-12-04. The largest holders' balances are then read from the token itself at the same
  * block (balanceOf); where they differ from the history (rebasing or reflection tokens) the token's own figure wins
  * and the row says so. Holder types (wallet / contract) and labels (burn address, liquidity pool, lock contract, the
  * token itself, known contracts) are added for the largest holders.
@@ -121,7 +121,7 @@ function prune(now = Date.now()) {
 export function snapshotAvailability(chain: ChainConfig): "ok" | "unavailable" | "budget" {
   const provider = alchemyProvider(chain);
   if (!provider) return "unavailable";
-  return runInBackground(() => budgetExhausted(provider)) ? "budget" : "ok";
+  return budgetExhausted(provider) ? "budget" : "ok";
 }
 
 /** A running or queued job of this subject, if any (one at a time per person). */
@@ -217,7 +217,7 @@ function pump() {
   const next = [...jobs.values()].filter((j) => j.status === "queued").slice(0, Math.max(0, MAX_RUNNING - running));
   for (const job of next) {
     job.status = "running";
-    void runInBackground(() => runJob(job)).finally(pump);
+    void runJob(job).finally(pump);
   }
 }
 

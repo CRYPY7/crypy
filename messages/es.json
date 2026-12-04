@@ -3519,7 +3519,8 @@
       "notSeen": "No se muestran: permisos firmados que nunca se usaron (no dejan rastro en la cadena hasta que alguien los usa). El estado de hoy se lee en la cadena para cada permiso encontrado.",
       "again": "Leer de nuevo",
       "unknownToken": "Token desconocido",
-      "adding": "Añadiéndolos a la lista de arriba: se está comprobando de nuevo…"
+      "adding": "Añadiéndolos a la lista de arriba: se está comprobando de nuevo…",
+      "nothingRead": "Esta vez no se pudo leer nada, así que no se muestra ningún historial. No contó para los historiales de hoy; inténtalo más tarde."
     }
   },
   "wallet": {
