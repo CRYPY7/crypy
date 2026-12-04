@@ -3388,6 +3388,63 @@
         "full": "Your Address Book is full (200 addresses). Remove one in the Address Book first.",
         "invalid": "This address can't be saved."
       }
+    },
+    "tokenMarket": {
+      "metaTitle": "{symbol} market on {chain}",
+      "loading": "Reading the pools and recent trades…",
+      "unavailable": {
+        "no-provider": "Trade history isn't available on this network on this server.",
+        "budget": "Trade history is paused until 00:00 UTC: today's data allowance is used up. Pools and security checks still work.",
+        "error": "The trade history couldn't be read just now. Try again in a minute."
+      },
+      "retry": "Try again",
+      "noPools": "CRYPY found no pool for this token on the exchanges it reads on {chain}. It may trade elsewhere (another exchange or pool design) or not at all.",
+      "pool": "Pool",
+      "poolOption": "{dex} · {pair}{fee} · {liquidity}",
+      "noLiquidityValue": "value unknown",
+      "timeframe": "Candle size",
+      "price": "Price",
+      "priceQuote": "{price} {quote}",
+      "change": "24h change",
+      "volume": "24h volume",
+      "trades": "24h trades",
+      "buysSells": "{buys} buys · {sells} sells",
+      "liquidity": "Liquidity (all pools)",
+      "notEnough": "Not enough history",
+      "chartTitle": "Price in {quote}",
+      "usdNote": "USD figures use today's {quote} price, not the price at the time of each trade.",
+      "noTrades": "No trades in the history read from this pool.",
+      "recentTrades": "Recent trades",
+      "table": {
+        "time": "Time",
+        "side": "Type",
+        "amount": "Amount",
+        "value": "Value",
+        "price": "Price",
+        "party": "Address",
+        "tx": "Transaction"
+      },
+      "buy": "Buy",
+      "sell": "Sell",
+      "viewTx": "View",
+      "liquidityChanges": "Liquidity added and removed",
+      "add": "Added",
+      "remove": "Removed",
+      "noLiquidityChanges": "No liquidity was added or removed in the history read.",
+      "coverageComplete": "The pool's whole history was read: {count} token movements since {date}.",
+      "coveragePartial": "The {count} most recent token movements were read, back to {date}. Older trades aren't shown.",
+      "stale": "Showing the reading from {time}; newer trades couldn't be read just now.",
+      "live": "Updates every 15 seconds while this page is open.",
+      "partyNote": "Address: who received the token (buys) or sent it (sells). For trades through a router or aggregator this can be the router, not the wallet.",
+      "method": "Trades are worked out from the token movements into and out of the pool, transaction by transaction. Transfers that aren't a buy or a sell (fees collected, tokens sent to the pool) are left out.",
+      "warnings": {
+        "low-liquidity": "Low liquidity: all pools CRYPY found hold under $10,000. Prices can move a lot on small trades, and selling may be hard.",
+        "new-pool": "New pool: its first token movement was less than 3 days ago.",
+        "one-pool": "Almost all liquidity is in one pool. If it is removed, the token may become hard to sell.",
+        "no-pools": "No pools found."
+      },
+      "securityLink": "See this token's security checks",
+      "notSafe": "Trading activity says nothing about whether a token is safe. Check its security before buying."
     }
   },
   "wallet": {

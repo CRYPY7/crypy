@@ -31,6 +31,7 @@ export type OutcomeTool =
   | "batch-ens"
   | "batch-discover"
   | "holder-snapshot"
+  | "token-market"
   | "account"
   | "pages";
 
@@ -56,6 +57,7 @@ export const OUTCOME_TOOLS: readonly OutcomeTool[] = [
   "batch-ens",
   "batch-discover",
   "holder-snapshot",
+  "token-market",
   "account",
   "pages",
 ];
@@ -157,12 +159,14 @@ export function toolForRoute(routePath: string): OutcomeTool | null {
     [/^\/address\/\[address\]\/approvals/, "approvals"],
     [/^\/address\/\[address\]\/activity/, "activity"],
     [/^\/address\/\[address\]/, "balances"],
+    [/^\/token\/\[chain\]\/\[address\]\/market/, "token-market"],
     [/^\/token\//, "token-security"],
     [/^\/tx\//, "transaction"],
     [/^\/search/, "search"],
     [/^\/api\/v1\/address\/\[address\]\/approvals/, "approvals"],
     [/^\/api\/v1\/address\/\[address\]\/activity/, "activity"],
     [/^\/api\/v1\/address\/\[address\]\/portfolio/, "portfolio"],
+    [/^\/api\/v1\/token\/\[chain\]\/\[address\]\/market/, "token-market"],
     [/^\/api\/v1\/token\//, "token-security"],
     [/^\/api\/v1\/tx\//, "transaction"],
     [/^\/api\/v1\/gas/, "gas"],
@@ -209,6 +213,17 @@ export function classifyDiscovery(r: { failed: number }): Classified {
 /** A holder snapshot that finished: partial when balances couldn't be checked against the token at the block. */
 export function classifySnapshot(r: { checked: boolean; corrected: number }): Classified {
   return partialOrFull([...(r.checked ? [] : ["not-checked"]), ...(r.corrected > 0 ? ["history-differs"] : [])]);
+}
+
+export function classifyMarket(r: {
+  warnings: string[];
+  coverage: { complete: boolean; stale: boolean };
+  pools: unknown[];
+}): Classified {
+  return partialOrFull([
+    ...(r.coverage.stale ? ["history not refreshed"] : []),
+    ...(r.pools.length === 0 ? ["no pools found"] : []),
+  ]);
 }
 
 export function classifyLists(r: { missing: string[] }): Classified {

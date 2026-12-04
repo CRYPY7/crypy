@@ -3388,6 +3388,63 @@
         "full": "Adres Defteriniz dolu (200 adres). Önce Adres Defterinden birini kaldırın.",
         "invalid": "Bu adres kaydedilemez."
       }
+    },
+    "tokenMarket": {
+      "metaTitle": "{chain} üzerinde {symbol} piyasası",
+      "loading": "Havuzlar ve son işlemler okunuyor…",
+      "unavailable": {
+        "no-provider": "İşlem geçmişi bu sunucuda bu ağ için kullanılamıyor.",
+        "budget": "İşlem geçmişi 00:00 UTC'ye kadar duraklatıldı: bugünün veri kotası doldu. Havuzlar ve güvenlik kontrolleri çalışmaya devam ediyor.",
+        "error": "İşlem geçmişi şu anda okunamadı. Bir dakika sonra tekrar deneyin."
+      },
+      "retry": "Tekrar dene",
+      "noPools": "CRYPY, {chain} üzerinde okuduğu borsalarda bu token için havuz bulamadı. Başka bir yerde (başka bir borsa veya havuz tasarımı) işlem görüyor olabilir ya da hiç görmüyor olabilir.",
+      "pool": "Havuz",
+      "poolOption": "{dex} · {pair}{fee} · {liquidity}",
+      "noLiquidityValue": "değer bilinmiyor",
+      "timeframe": "Mum boyutu",
+      "price": "Fiyat",
+      "priceQuote": "{price} {quote}",
+      "change": "24 saatlik değişim",
+      "volume": "24 saatlik hacim",
+      "trades": "24 saatlik işlemler",
+      "buysSells": "{buys} alım · {sells} satım",
+      "liquidity": "Likidite (tüm havuzlar)",
+      "notEnough": "Yeterli geçmiş yok",
+      "chartTitle": "{quote} cinsinden fiyat",
+      "usdNote": "USD değerleri, her işlemin anındaki değil, bugünkü {quote} fiyatını kullanır.",
+      "noTrades": "Bu havuzdan okunan geçmişte işlem yok.",
+      "recentTrades": "Son işlemler",
+      "table": {
+        "time": "Zaman",
+        "side": "Tür",
+        "amount": "Miktar",
+        "value": "Değer",
+        "price": "Fiyat",
+        "party": "Adres",
+        "tx": "İşlem"
+      },
+      "buy": "Alım",
+      "sell": "Satım",
+      "viewTx": "Gör",
+      "liquidityChanges": "Eklenen ve çekilen likidite",
+      "add": "Eklendi",
+      "remove": "Çekildi",
+      "noLiquidityChanges": "Okunan geçmişte likidite eklenmedi veya çekilmedi.",
+      "coverageComplete": "Havuzun tüm geçmişi okundu: {date} tarihinden bu yana {count} token hareketi.",
+      "coveragePartial": "En son {count} token hareketi okundu, {date} tarihine kadar. Daha eski işlemler gösterilmiyor.",
+      "stale": "{time} tarihli okuma gösteriliyor; daha yeni işlemler şu anda okunamadı.",
+      "live": "Bu sayfa açıkken her 15 saniyede bir güncellenir.",
+      "partyNote": "Adres: token'ı alan (alımlar) veya gönderen (satımlar). Bir router veya toplayıcı üzerinden yapılan işlemlerde bu, cüzdan değil router olabilir.",
+      "method": "İşlemler, havuza giren ve çıkan token hareketlerinden, işlem işlem hesaplanır. Alım veya satım olmayan transferler (toplanan ücretler, havuza gönderilen token'lar) dahil edilmez.",
+      "warnings": {
+        "low-liquidity": "Düşük likidite: CRYPY'nin bulduğu tüm havuzlarda 10.000 $'ın altında var. Küçük işlemlerde fiyat çok oynayabilir ve satmak zor olabilir.",
+        "new-pool": "Yeni havuz: ilk token hareketi 3 günden kısa süre önceydi.",
+        "one-pool": "Likiditenin neredeyse tamamı tek bir havuzda. Bu çekilirse token'ı satmak zorlaşabilir.",
+        "no-pools": "Havuz bulunamadı."
+      },
+      "securityLink": "Bu token'ın güvenlik kontrollerini gör",
+      "notSafe": "İşlem hareketleri bir token'ın güvenli olup olmadığı hakkında hiçbir şey söylemez. Almadan önce güvenliğini kontrol edin."
     }
   },
   "wallet": {

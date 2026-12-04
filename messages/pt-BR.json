@@ -3388,6 +3388,63 @@
         "full": "Seu catálogo de endereços está cheio (200 endereços). Remova um no catálogo primeiro.",
         "invalid": "Este endereço não pode ser salvo."
       }
+    },
+    "tokenMarket": {
+      "metaTitle": "Mercado de {symbol} na {chain}",
+      "loading": "Lendo os pools e as negociações recentes…",
+      "unavailable": {
+        "no-provider": "O histórico de negociações não está disponível nesta rede neste servidor.",
+        "budget": "O histórico de negociações está pausado até 00:00 UTC: a cota de dados de hoje acabou. Os pools e as verificações de segurança continuam funcionando.",
+        "error": "Não foi possível ler o histórico de negociações agora. Tente de novo em um minuto."
+      },
+      "retry": "Tentar de novo",
+      "noPools": "O CRYPY não encontrou nenhum pool deste token nas exchanges que lê na {chain}. Ele pode ser negociado em outro lugar (outra exchange ou tipo de pool) ou não ser negociado.",
+      "pool": "Pool",
+      "poolOption": "{dex} · {pair}{fee} · {liquidity}",
+      "noLiquidityValue": "valor desconhecido",
+      "timeframe": "Tamanho do candle",
+      "price": "Preço",
+      "priceQuote": "{price} {quote}",
+      "change": "Variação 24 h",
+      "volume": "Volume 24 h",
+      "trades": "Negociações 24 h",
+      "buysSells": "{buys} compras · {sells} vendas",
+      "liquidity": "Liquidez (todos os pools)",
+      "notEnough": "Histórico insuficiente",
+      "chartTitle": "Preço em {quote}",
+      "usdNote": "Os valores em USD usam o preço atual de {quote}, não o do momento de cada negociação.",
+      "noTrades": "Nenhuma negociação no histórico lido deste pool.",
+      "recentTrades": "Negociações recentes",
+      "table": {
+        "time": "Horário",
+        "side": "Tipo",
+        "amount": "Quantidade",
+        "value": "Valor",
+        "price": "Preço",
+        "party": "Endereço",
+        "tx": "Transação"
+      },
+      "buy": "Compra",
+      "sell": "Venda",
+      "viewTx": "Ver",
+      "liquidityChanges": "Liquidez adicionada e removida",
+      "add": "Adicionada",
+      "remove": "Removida",
+      "noLiquidityChanges": "Nenhuma liquidez foi adicionada ou removida no histórico lido.",
+      "coverageComplete": "Todo o histórico do pool foi lido: {count} movimentações de tokens desde {date}.",
+      "coveragePartial": "As {count} movimentações de tokens mais recentes foram lidas, até {date}. Negociações anteriores não são mostradas.",
+      "stale": "Mostrando a leitura de {time}; negociações mais novas não puderam ser lidas agora.",
+      "live": "Atualiza a cada 15 segundos enquanto esta página está aberta.",
+      "partyNote": "Endereço: quem recebeu o token (compras) ou o enviou (vendas). Em negociações por um roteador ou agregador, pode ser o roteador, e não a carteira.",
+      "method": "As negociações são calculadas a partir das movimentações de tokens que entram e saem do pool, transação por transação. Transferências que não são compra nem venda (taxas coletadas, tokens enviados ao pool) são deixadas de fora.",
+      "warnings": {
+        "low-liquidity": "Liquidez baixa: todos os pools que o CRYPY encontrou têm menos de US$ 10.000. O preço pode mudar muito com negociações pequenas, e vender pode ser difícil.",
+        "new-pool": "Pool novo: sua primeira movimentação de tokens foi há menos de 3 dias.",
+        "one-pool": "Quase toda a liquidez está em um único pool. Se ela for removida, o token pode ficar difícil de vender.",
+        "no-pools": "Nenhum pool encontrado."
+      },
+      "securityLink": "Ver as verificações de segurança deste token",
+      "notSafe": "A atividade de negociação não diz nada sobre se um token é seguro. Verifique a segurança dele antes de comprar."
     }
   },
   "wallet": {

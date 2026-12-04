@@ -3388,6 +3388,63 @@
         "full": "你的地址簿已满（200 个地址）。请先在地址簿中删除一个。",
         "invalid": "无法保存此地址。"
       }
+    },
+    "tokenMarket": {
+      "metaTitle": "{chain} 上的 {symbol} 市场",
+      "loading": "正在读取流动性池和最近的交易…",
+      "unavailable": {
+        "no-provider": "此服务器上该网络的交易历史不可用。",
+        "budget": "交易历史已暂停至 UTC 00:00：今天的数据额度已用完。流动性池和安全检查仍可使用。",
+        "error": "暂时无法读取交易历史。请一分钟后重试。"
+      },
+      "retry": "重试",
+      "noPools": "CRYPY 在 {chain} 上它读取的交易所中没有找到该代币的流动性池。它可能在别处交易（其他交易所或池设计），也可能没有交易。",
+      "pool": "流动性池",
+      "poolOption": "{dex} · {pair}{fee} · {liquidity}",
+      "noLiquidityValue": "价值未知",
+      "timeframe": "K 线周期",
+      "price": "价格",
+      "priceQuote": "{price} {quote}",
+      "change": "24 小时涨跌",
+      "volume": "24 小时成交量",
+      "trades": "24 小时交易数",
+      "buysSells": "{buys} 笔买入 · {sells} 笔卖出",
+      "liquidity": "流动性（所有池）",
+      "notEnough": "历史不足",
+      "chartTitle": "以 {quote} 计价",
+      "usdNote": "美元数值使用今天的 {quote} 价格，而不是每笔交易发生时的价格。",
+      "noTrades": "从该池读取的历史中没有交易。",
+      "recentTrades": "最近交易",
+      "table": {
+        "time": "时间",
+        "side": "类型",
+        "amount": "数量",
+        "value": "价值",
+        "price": "价格",
+        "party": "地址",
+        "tx": "交易"
+      },
+      "buy": "买入",
+      "sell": "卖出",
+      "viewTx": "查看",
+      "liquidityChanges": "添加和移除的流动性",
+      "add": "已添加",
+      "remove": "已移除",
+      "noLiquidityChanges": "读取的历史中没有添加或移除流动性。",
+      "coverageComplete": "已读取该池的全部历史：自 {date} 以来共 {count} 次代币转移。",
+      "coveragePartial": "已读取最近的 {count} 次代币转移，最早到 {date}。更早的交易未显示。",
+      "stale": "显示的是 {time} 的读取结果；暂时无法读取更新的交易。",
+      "live": "页面打开时每 15 秒更新一次。",
+      "partyNote": "地址：收到代币的一方（买入）或发出代币的一方（卖出）。通过路由或聚合器的交易，这里可能是路由合约，而不是钱包。",
+      "method": "交易是根据进出该池的代币转移逐笔交易计算出来的。既不是买入也不是卖出的转账（收取的手续费、直接转入池的代币）不计入。",
+      "warnings": {
+        "low-liquidity": "流动性低：CRYPY 找到的所有池合计不足 10,000 美元。小额交易也可能使价格大幅波动，卖出可能很困难。",
+        "new-pool": "新池：它的第一次代币转移发生在不到 3 天前。",
+        "one-pool": "几乎所有流动性都在一个池中。如果它被移除，该代币可能很难卖出。",
+        "no-pools": "未找到流动性池。"
+      },
+      "securityLink": "查看该代币的安全检查",
+      "notSafe": "交易活动并不能说明代币是否安全。购买前请先检查其安全性。"
     }
   },
   "wallet": {

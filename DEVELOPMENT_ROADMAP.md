@@ -64,11 +64,13 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
     dRPC), every row at one block per network. Batch Scanner Part B is complete.
 17. **Holder Snapshot** (taken early from the Later list, owner's choice 2026-12-04): ✅ built 2026-12-04 — every
     holder at a block or date; count and top 50 free, full list and exports with Pro or 1 credit per 100 holders.
+18. **Token Market & Charts, Stage 1** (M5.5, owner's choice 2026-12-04): ✅ built 2026-12-04 — Market tab with pools,
+    chart, trades and liquidity changes from Alchemy's transfer history of each pool (see M5.5 below).
 
 ### Stage L — later
 
-The 156 "Later" rows of the checklist, among them: more EVM chains (R6), multichain activity, Token Market &
-Charts, full approval history and the indexer features,
+The 156 "Later" rows of the checklist, among them: more EVM chains (R6), multichain activity, Token Market Stage 2 (long history),
+full approval history and the indexer features,
 Tron and Solana, Urdu and Arabic, the Phase B contract tools (multisender, locks and vesting, safe token creator,
 liquidity and token managers, wallet migration) and the Phase C business products.
 
@@ -407,7 +409,11 @@ exchanges and lock contracts as config entries.
 
 **Done when:** known-safe and known-scam reference tokens on both chains produce correct, attributed signals.
 
-## M5.5 — Token · Market & Charts (approved 2026-11-20)
+## M5.5 — Token · Market & Charts (approved 2026-11-20) — Stage 1 🟡 built 2026-12-04
+
+Built differently from the plan below in one point: trades come from each pool's token movements (Alchemy Transfers
+API, newest first) rather than from `Swap` logs, because free nodes only search a few hundred blocks of logs at a
+time. Not yet: Uniswap v4, Curve, Balancer and other designs; USD at the time of each trade; Stage 2.
 
 A **Market** tab on the token page, built from CRYPY's own on-chain data (no paid data API).
 

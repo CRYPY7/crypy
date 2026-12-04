@@ -52,6 +52,41 @@ Last updated: 2026-12-04
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
 
+## Token Market & Charts, Stage 1 (2026-12-04)
+
+Owner's choice "Token Market & Charts" (M5.5, approved 2026-11-20).
+
+- **Market tab on every token page** (/token/<chain>/<address>/market; the Security tab is unchanged and the tabs
+  are now links): the token's pools on the exchanges CRYPY reads (up to 8, by value), price, 24h change, volume and
+  trades (buys and sells), total liquidity, a candlestick chart with volume (1m, 5m, 15m, 1h, 4h, 1d; TradingView
+  Lightweight Charts, Apache-2.0, attribution logo kept, loaded only on this tab), the 100 most recent trades with
+  links to the address and transaction, and liquidity added and removed. Updates every 15 seconds while open.
+- **Where the trades come from:** each pool's token movements in Alchemy's Transfers API (into and out of the pool,
+  both tokens, newest first, up to 3 pages each way or 7 days), grouped per transaction: token out + paired token in
+  = buy, the reverse = sell, both in or out = liquidity added or removed; anything else is left out. Free nodes only
+  search a few hundred blocks of swap events at a time, so they can't give days of history. A pool's history is read
+  once, kept in server memory (10 minutes after the last viewer) and topped up with new blocks only, shared by
+  everyone looking at it.
+- **Honest labels:** how much history was read ("whole history" or "the N most recent movements, back to <date>"),
+  24h figures only when the history reaches back 24 hours, USD at today's price of the paired coin (stated), an
+  older reading marked when a refresh fails, warnings for low liquidity (< $10,000), new pools (< 3 days) and
+  liquidity almost all in one pool, and a reminder that trading activity says nothing about safety. No buy or swap
+  buttons.
+- **Texts:** in 7 languages.
+- **Not yet:** pool designs CRYPY doesn't read (Uniswap v4, Curve, Balancer, LFJ, SyncSwap); trades routed through a
+  pool that holds no tokens itself (v4 singleton); long history (Stage 2 indexer); the paired coin's price at the time
+  of each trade. A run with a real Alchemy key wasn't possible here (no key in this workspace); the trade logic was
+  checked against real pools instead (below).
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: new market tests (trades, liquidity, netting,
+cut-off blocks, candles, 24h figures, transfer parsing) pass. Live, on free nodes: a Uniswap v2 WETH/USDC pool on
+Ethereum and a PancakeSwap v3 CAKE/USDT pool on BNB Chain, their real Transfer logs turned into trades by the same code
+and compared with the pools' own Swap events: every swap transaction became exactly one trade in the right direction,
+and no trade lacked a swap. Full unit run: 832 passed (with a 30 s time limit; at the default 5 s some database tests time out on this 2-core
+machine when the browser suite runs at the same time). Build passed. Browser: 430 passed and 2 failed in the full run
+(452 tests incl. the 4 new ones): the Transaction Preview input test on desktop and mobile, while unit tests ran on
+the same machine; it passed 6/6 when rerun alone (page unchanged). The new Market tests and Token Security 12/12.
+
 ## Holder Snapshot (2026-12-04)
 
 Owner's choice "Holder snapshot", with access "Preview free, full list paid".

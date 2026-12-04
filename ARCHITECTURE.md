@@ -1277,6 +1277,28 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
 - **Page:** `modules/tools/holder-snapshot/widget.tsx` (form, polling, summary, locked banner, table with "wallets
   only" and address filter, exports built in the browser with `buildXlsx` and `safeCell`).
 
+## 12ze. Token Market, Stage 1 (M5.5, 2026-12-04)
+
+- **Pure (`lib/market/trades.ts`):** `PoolFlow` (one transfer into or out of a pool), `readFlows` (per transaction:
+  net token and paired-token change → buy / sell / liquidity add / remove; repeats by id and blocks at or before a
+  cut-off dropped), `buildCandles` (open = previous close, empty periods skipped), `statsFor` (24h last, change,
+  volume, buys, sells; change only with a price from before the period or a complete history), `TIMEFRAMES`, `units`.
+  `lib/market/answer.ts`: the API's answer type.
+- **Server (`server/market/service.ts`):** pools = `findPools` + `readPools` + `poolUsd` (top 8 by value, empty
+  pools dropped; cached 60 s); history per pool from `alchemy_getAssetTransfers` (`contractAddresses` = token and paired
+  token, `toAddress` / `fromAddress` = pool, `withMetadata`, desc, ≤ 3 pages each way or 7 days); when a direction was
+  cut short, its oldest block is the cut-off (that block may be half read). Kept in memory per pool (≤ 60 pools, 10
+  min idle, ≤ 12,000 flows), topped up after 15 s with one asc page per direction from the newest block (more than a
+  page → read again); one read at a time per pool; a failed refresh serves the older copy (`stale`). `parsePoolTransfer`
+  validates every field of Alchemy's answer. No Alchemy → `no-provider`; allowance used up → `budget`.
+- **API:** `GET /api/v1/token/{chain}/{address}/market?pool=&tf=` (`sharedCacheLimiter`, outcome tool `token-market`,
+  `classifyMarket`): pools, chosen pool, `quoteUsd`, candles for `tf`, 100 trades, 20 liquidity changes, 24h stats,
+  coverage, warnings.
+- **Page:** `components/entity/token-page.tsx` (shared header; tabs are links), routes `/token/[chain]/[address]` and
+  `/token/[chain]/[address]/market`; `token-market-section.tsx` (strings) → `token-market.tsx` (client, polls 15 s while
+  visible) → `token-market-chart.tsx` (dynamic import of `lightweight-charts`, colours from the theme's CSS variables,
+  follows theme switches).
+
 ## 13. Performance budget
 
 Rules added in M9 (accessibility and speed):

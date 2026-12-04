@@ -1,0 +1,135 @@
+import { expect, test } from "@playwright/test";
+
+/**
+ * Token Market tab with a fixed API answer (page.route): tabs, pool and candle-size requests, figures, chart, trades,
+ * liquidity changes and warnings. The token header itself is read live, as on the Security tab.
+ */
+const CAKE = "0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82";
+const POOL_A = "0x7f51c8AaA6B0599aBd16674e2b17FEc7a9f674A1";
+const POOL_B = "0x133B3D95bAD5405d14d53473671200e9342896BF";
+const USDT = "0x55d398326f99059fF775485246999027B3197955";
+const WBNB = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c";
+const WALLET = "0x" + "d".repeat(40);
+const E18 = 10n ** 18n;
+const now = Math.floor(Date.now() / 1000);
+const hash = (n: number) => "0x" + n.toString(16).padStart(64, "0");
+
+const answer = (pool: string, tf: string) => ({
+  ok: true,
+  data: {
+    token: { address: CAKE, symbol: "CAKE", name: "PancakeSwap Token", decimals: 18 },
+    pools: [
+      {
+        address: POOL_A,
+        dex: "PancakeSwap v3",
+        fee: 2500,
+        quote: { address: USDT, symbol: "USDT", decimals: 18, role: "stable" },
+        liquidityUsd: 760_000,
+      },
+      {
+        address: POOL_B,
+        dex: "PancakeSwap v3",
+        fee: 2500,
+        quote: { address: WBNB, symbol: "WBNB", decimals: 18, role: "wrapped-native" },
+        liquidityUsd: 2_000,
+      },
+    ],
+    pool,
+    quoteUsd: pool === POOL_A ? 1 : 600,
+    timeframe: tf,
+    candles: [
+      { time: now - 3 * 900 - (now % 900), open: 2.0, high: 2.1, low: 1.95, close: 2.05, volume: 1500, trades: 3 },
+      { time: now - 2 * 900 - (now % 900), open: 2.05, high: 2.2, low: 2.0, close: 2.1, volume: 900, trades: 2 },
+      { time: now - (now % 900), open: 2.1, high: 2.1, low: 1.9, close: 1.92, volume: 2400, trades: 4 },
+    ],
+    trades: [
+      {
+        hash: hash(1),
+        block: 100,
+        time: now - 30,
+        side: "sell",
+        base: String(100n * E18),
+        quote: String(192n * E18),
+        price: 1.92,
+        party: WALLET,
+      },
+      {
+        hash: hash(2),
+        block: 99,
+        time: now - 600,
+        side: "buy",
+        base: String(50n * E18),
+        quote: String(105n * E18),
+        price: 2.1,
+        party: WALLET,
+      },
+    ],
+    liquidity: [
+      {
+        hash: hash(3),
+        block: 98,
+        time: now - 900,
+        kind: "remove",
+        base: String(10n * E18),
+        quote: String(20n * E18),
+        party: WALLET,
+      },
+    ],
+    stats: { last: 1.92, change: -0.04, volume: 4800, buys: 5, sells: 4, covered: 172_800 },
+    coverage: { from: now - 172_800, complete: false, transfers: 6000, stale: false, readAt: Date.now() },
+    warnings: ["one-pool"],
+  },
+  meta: { sources: [], fetchedAt: new Date().toISOString() },
+});
+
+test("Market tab shows pools, figures, chart and trades, and asks again for another pool or candle size", async ({
+  page,
+}) => {
+  const asked: { pool: string | null; tf: string | null }[] = [];
+  await page.route(`**/api/v1/token/bsc/${CAKE}/market*`, async (route) => {
+    const url = new URL(route.request().url());
+    const pool = url.searchParams.get("pool");
+    const tf = url.searchParams.get("tf");
+    asked.push({ pool, tf });
+    await route.fulfill({ json: answer(pool ?? POOL_A, tf ?? "15m") });
+  });
+  await page.goto(`/en/token/bsc/${CAKE}`);
+  await page.getByRole("navigation", { name: "Token sections" }).getByRole("link", { name: "Market" }).click();
+  await expect(page).toHaveURL(new RegExp(`/en/token/bsc/${CAKE}/market$`));
+  const market = page.getByTestId("token-market");
+  await expect(market).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("navigation", { name: "Token sections" }).getByText("Market")).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  await expect(market).toContainText("$1.92");
+  await expect(market).toContainText("-4%");
+  await expect(market).toContainText("5 buys · 4 sells");
+  await expect(page.getByTestId("market-warning")).toContainText("Almost all liquidity is in one pool");
+  await expect(page.getByTestId("market-chart").locator("canvas").first()).toBeVisible();
+  await expect(page.getByTestId("market-trade")).toHaveCount(2);
+  await expect(page.getByTestId("market-trade").first()).toContainText("Sell");
+  await expect(market).toContainText("The 6,000 most recent token movements were read");
+  await expect(market).toContainText("Removed");
+  expect(asked[0]).toEqual({ pool: null, tf: "15m" });
+
+  await page.getByRole("button", { name: "1h" }).click();
+  await expect.poll(() => asked.at(-1)).toEqual({ pool: null, tf: "1h" });
+  await expect(page.getByRole("button", { name: "1h" })).toHaveAttribute("aria-pressed", "true");
+
+  await page.getByTestId("market-pool").selectOption(POOL_B);
+  await expect.poll(() => asked.at(-1)).toEqual({ pool: POOL_B, tf: "1h" });
+  await expect(market).toContainText("USD figures use today's WBNB price");
+});
+
+test("Market tab explains when trade history can't be read", async ({ page }) => {
+  await page.route(`**/api/v1/token/bsc/${CAKE}/market*`, (route) =>
+    route.fulfill({ json: { ok: true, data: { unavailable: "budget" }, meta: { sources: [] } } }),
+  );
+  await page.goto(`/en/token/bsc/${CAKE}/market`);
+  await expect(page.getByTestId("market-unavailable")).toContainText("paused until 00:00 UTC", { timeout: 30_000 });
+  await expect(page.getByTestId("market-unavailable").getByRole("link")).toHaveAttribute(
+    "href",
+    `/en/token/bsc/${CAKE}`,
+  );
+});

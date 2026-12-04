@@ -3388,6 +3388,63 @@
         "full": "Sổ địa chỉ của bạn đã đầy (200 địa chỉ). Hãy xóa bớt một địa chỉ trong Sổ địa chỉ trước.",
         "invalid": "Không thể lưu địa chỉ này."
       }
+    },
+    "tokenMarket": {
+      "metaTitle": "Thị trường {symbol} trên {chain}",
+      "loading": "Đang đọc các pool và giao dịch gần đây…",
+      "unavailable": {
+        "no-provider": "Lịch sử giao dịch không có sẵn trên mạng này ở máy chủ này.",
+        "budget": "Lịch sử giao dịch tạm dừng đến 00:00 UTC: hạn mức dữ liệu hôm nay đã hết. Pool và kiểm tra bảo mật vẫn hoạt động.",
+        "error": "Hiện không đọc được lịch sử giao dịch. Hãy thử lại sau một phút."
+      },
+      "retry": "Thử lại",
+      "noPools": "CRYPY không tìm thấy pool nào của token này trên các sàn mà nó đọc trên {chain}. Token có thể được giao dịch ở nơi khác (sàn hoặc loại pool khác) hoặc không được giao dịch.",
+      "pool": "Pool",
+      "poolOption": "{dex} · {pair}{fee} · {liquidity}",
+      "noLiquidityValue": "chưa rõ giá trị",
+      "timeframe": "Khung nến",
+      "price": "Giá",
+      "priceQuote": "{price} {quote}",
+      "change": "Thay đổi 24 giờ",
+      "volume": "Khối lượng 24 giờ",
+      "trades": "Giao dịch 24 giờ",
+      "buysSells": "{buys} lệnh mua · {sells} lệnh bán",
+      "liquidity": "Thanh khoản (mọi pool)",
+      "notEnough": "Chưa đủ lịch sử",
+      "chartTitle": "Giá theo {quote}",
+      "usdNote": "Số liệu USD dùng giá {quote} hôm nay, không phải giá tại thời điểm từng giao dịch.",
+      "noTrades": "Không có giao dịch trong lịch sử đã đọc của pool này.",
+      "recentTrades": "Giao dịch gần đây",
+      "table": {
+        "time": "Thời gian",
+        "side": "Loại",
+        "amount": "Số lượng",
+        "value": "Giá trị",
+        "price": "Giá",
+        "party": "Địa chỉ",
+        "tx": "Giao dịch"
+      },
+      "buy": "Mua",
+      "sell": "Bán",
+      "viewTx": "Xem",
+      "liquidityChanges": "Thanh khoản được thêm và rút",
+      "add": "Đã thêm",
+      "remove": "Đã rút",
+      "noLiquidityChanges": "Không có thanh khoản nào được thêm hoặc rút trong lịch sử đã đọc.",
+      "coverageComplete": "Đã đọc toàn bộ lịch sử của pool: {count} lần chuyển token kể từ {date}.",
+      "coveragePartial": "Đã đọc {count} lần chuyển token gần nhất, đến {date}. Các giao dịch cũ hơn không được hiển thị.",
+      "stale": "Đang hiển thị dữ liệu lúc {time}; hiện chưa đọc được các giao dịch mới hơn.",
+      "live": "Cập nhật mỗi 15 giây khi trang này đang mở.",
+      "partyNote": "Địa chỉ: bên nhận token (lệnh mua) hoặc bên gửi token (lệnh bán). Với giao dịch qua router hoặc bộ tổng hợp, đây có thể là router chứ không phải ví.",
+      "method": "Giao dịch được tính từ các lần token chuyển vào và ra khỏi pool, theo từng giao dịch. Các lần chuyển không phải mua hay bán (phí được thu, token gửi thẳng vào pool) không được tính.",
+      "warnings": {
+        "low-liquidity": "Thanh khoản thấp: mọi pool CRYPY tìm thấy chứa dưới 10.000 $. Giá có thể biến động mạnh với giao dịch nhỏ và có thể khó bán.",
+        "new-pool": "Pool mới: lần chuyển token đầu tiên cách đây chưa đến 3 ngày.",
+        "one-pool": "Gần như toàn bộ thanh khoản nằm trong một pool. Nếu bị rút, token có thể khó bán.",
+        "no-pools": "Không tìm thấy pool."
+      },
+      "securityLink": "Xem các kiểm tra bảo mật của token này",
+      "notSafe": "Hoạt động giao dịch không cho biết token có an toàn hay không. Hãy kiểm tra bảo mật trước khi mua."
     }
   },
   "wallet": {
