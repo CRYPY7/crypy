@@ -62,11 +62,13 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
     ENS names, token discovery with "Add to scan".
 16. **Balances at a past date or block** (Batch Scanner Part B, Pro): ✅ built 2026-12-04 — archive reads (Alchemy,
     dRPC), every row at one block per network. Batch Scanner Part B is complete.
+17. **Holder Snapshot** (taken early from the Later list, owner's choice 2026-12-04): ✅ built 2026-12-04 — every
+    holder at a block or date; count and top 50 free, full list and exports with Pro or 1 credit per 100 holders.
 
 ### Stage L — later
 
 The 156 "Later" rows of the checklist, among them: more EVM chains (R6), multichain activity, Token Market &
-Charts, full approval history and the indexer features, Batch Scanner Part B, holder snapshot,
+Charts, full approval history and the indexer features,
 Tron and Solana, Urdu and Arabic, the Phase B contract tools (multisender, locks and vesting, safe token creator,
 liquidity and token managers, wallet migration) and the Phase C business products.
 

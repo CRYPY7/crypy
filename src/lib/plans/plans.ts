@@ -36,6 +36,10 @@ export interface Limits {
   discoveriesPerDay: number;
   /** Server scans of balances at a past date or block (archive reads). */
   pastScans: boolean;
+  /** Holder snapshots started per UTC day (each reads a token's whole transfer history). */
+  snapshotsPerDay: number;
+  /** Full holder lists without spending credits (others see the 50 largest holders, or unlock with credits). */
+  fullHolderLists: boolean;
 }
 
 export const LIMITS: Record<Tier, Limits> = {
@@ -53,6 +57,8 @@ export const LIMITS: Record<Tier, Limits> = {
     discoverWallets: 25,
     discoveriesPerDay: 3,
     pastScans: false,
+    snapshotsPerDay: 2,
+    fullHolderLists: false,
   },
   free: {
     serverScanWallets: 100,
@@ -68,6 +74,8 @@ export const LIMITS: Record<Tier, Limits> = {
     discoverWallets: 100,
     discoveriesPerDay: 10,
     pastScans: false,
+    snapshotsPerDay: 5,
+    fullHolderLists: false,
   },
   pro: {
     serverScanWallets: 10_000,
@@ -83,6 +91,8 @@ export const LIMITS: Record<Tier, Limits> = {
     discoverWallets: 500,
     discoveriesPerDay: 50,
     pastScans: true,
+    snapshotsPerDay: 10,
+    fullHolderLists: true,
   },
 };
 

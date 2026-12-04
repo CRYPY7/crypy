@@ -1684,6 +1684,48 @@
       "seoTitle": "Transaction Preview: Simulate Before You Sign | CRYPY",
       "seoDescription": "Simulate an Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism or Linea transaction before signing: tokens out and in, approvals and danger signs.",
       "shortName": "Tx Preview"
+    },
+    "holder-snapshot": {
+      "name": "Holder Snapshot",
+      "shortName": "Holder Snapshot",
+      "question": "Who held this token at a given moment?",
+      "description": "Every holder of a token at a block or date you choose, worked out from its full transfer history and checked against the token itself. See the count and the largest holders for free; the full list with CRYPY Pro or scan credits.",
+      "input": "A token contract address",
+      "cta": "Take a snapshot",
+      "features": [
+        "Every holder at the latest block, a past date or a block number",
+        "Largest balances checked against the token itself; contracts, pools, lock contracts and burn addresses marked",
+        "Holder count and the 50 largest free; full list and CSV, Excel and JSON with Pro or scan credits"
+      ],
+      "howTo": [
+        "Pick the network and paste the token's contract address.",
+        "Choose the moment: now, a date and time in UTC, or a block number, then take the snapshot.",
+        "Read the holder count and the largest holders, filter out contracts and pools, and export the full list if you need it."
+      ],
+      "faq": [
+        {
+          "q": "How is the snapshot made?",
+          "a": "CRYPY reads every transfer of the token from its creation up to the chosen block, adds up each address's balance, then checks the largest balances against the token's own balanceOf at that block. Where they differ (rebasing or reflection tokens), the token's figure is shown and marked."
+        },
+        {
+          "q": "What does it cost?",
+          "a": "Seeing the holder count and the 50 largest holders is free (2 snapshots a day without an account, 5 with a free wallet sign-in, 10 with Pro). The full list and its exports are included in CRYPY Pro, or cost 1 scan credit per 100 holders."
+        },
+        {
+          "q": "Which tokens work?",
+          "a": "ERC-20 tokens with up to 150,000 transfers, on the networks where CRYPY can read full transfer histories. Very busy tokens such as major stablecoins have far more transfers and can't be snapshotted this way."
+        },
+        {
+          "q": "Can I use it for an airdrop list?",
+          "a": "Yes. Hide contracts and labelled addresses (liquidity pools, lock contracts, burn addresses, the token itself) to keep wallets only, then export. Check the list yourself before you send anything: CRYPY marks what it can identify, not every contract's purpose."
+        },
+        {
+          "q": "Is my search stored?",
+          "a": "No. Snapshots are kept in the server's memory for an hour so the same snapshot can be opened again, and are never linked to who asked. The data is public blockchain data."
+        }
+      ],
+      "seoTitle": "Token Holder Snapshot: Every Holder at Any Block | CRYPY",
+      "seoDescription": "Get every holder of a token at a block or date, checked on-chain: holder count and top 50 free, full list and CSV with Pro. Ethereum, BNB Chain and more."
     }
   },
   "toolPage": {
@@ -5417,6 +5459,103 @@
         "rateLimited": "Too many previews in a short time. Wait a minute and try again.",
         "unavailable": "The simulation couldn't be run right now. Try again in a moment."
       }
+    },
+    "holderSnapshot": {
+      "network": "Network",
+      "token": "Token contract",
+      "tokenPlaceholder": "0x… token address",
+      "at": "Holders at",
+      "now": "Now (latest block)",
+      "date": "A date and time (UTC)",
+      "block": "A block number",
+      "dateLabel": "Date and time (UTC)",
+      "blockLabel": "Block number",
+      "start": "Take snapshot",
+      "starting": "Starting…",
+      "perDay": "{count} snapshots a day on your plan. Each one reads the token's whole transfer history (up to 150,000 transfers).",
+      "queued": "Waiting for a free slot…",
+      "running": "Reading the token's transfer history… {transfers} transfers so far",
+      "finishing": "Checking the largest balances against the token…",
+      "errors": {
+        "token": "Enter a token contract address: 0x followed by 40 letters and numbers.",
+        "dateMissing": "Choose a date and time.",
+        "blockMissing": "Enter a block number.",
+        "too-many": "This token has more than 150,000 transfers, too many for a snapshot. This snapshot wasn't counted.",
+        "budget": "Snapshots are paused until 00:00 UTC: today's data allowance is used up. This snapshot wasn't counted.",
+        "unavailable": "Snapshots aren't available on this network right now. This snapshot wasn't counted.",
+        "not-token": "This address isn't an ERC-20 token on this network.",
+        "error": "The snapshot couldn't be finished. It wasn't counted; try again in a few minutes.",
+        "daily": "You've used today's {perDay} snapshots. More from {time} UTC, or more a day with CRYPY Pro.",
+        "future": "That date or block hasn't happened yet, or is too recent. Pick an earlier one.",
+        "busy": "Many snapshots are running right now. Try again in a few minutes.",
+        "network": "Couldn't reach CRYPY. Check your connection and try again.",
+        "lost": "This snapshot is no longer available (it was kept for an hour, or the server restarted). Take it again."
+      },
+      "active": "You already have a snapshot running. Showing it.",
+      "title": "{symbol} on {chain} at block {block}",
+      "summary": {
+        "holders": "Holders",
+        "top10": "Top 10 hold",
+        "top50": "Top 50 hold",
+        "supply": "Total supply"
+      },
+      "checked": "The {count} largest balances were checked against the token itself at this block.",
+      "notChecked": "Balances come from the transfer history only: no node CRYPY can reach kept this block's state to check them.",
+      "corrected": "{count} balances didn't follow the transfer history (a rebasing or reflection token). The token's own figure is shown and marked.",
+      "shared": "This snapshot was already taken a moment ago, so it didn't use one of yours.",
+      "locked": {
+        "title": "Showing the 50 largest of {holders} holders",
+        "pro": "The full list and its exports are included in CRYPY Pro.",
+        "credits": "Unlock the full list for {credits} scan credits (1 per 100 holders).",
+        "unlock": "Unlock for {credits} credits",
+        "signIn": "Sign in with your wallet to unlock",
+        "buy": "Get scan credits or Pro",
+        "have": "You have {have} credits.",
+        "notEnough": "You need {needed} credits and have {have}.",
+        "unlocking": "Unlocking…",
+        "failed": "Couldn't unlock right now. No credits were taken; try again."
+      },
+      "table": {
+        "rank": "#",
+        "address": "Address",
+        "balance": "Balance",
+        "share": "Share",
+        "type": "Type"
+      },
+      "types": {
+        "wallet": "Wallet",
+        "delegated": "Wallet (EIP-7702)",
+        "contract": "Contract"
+      },
+      "labels": {
+        "burn": "Burn address",
+        "pool": "Liquidity pool",
+        "locker": "Lock contract",
+        "token": "The token itself",
+        "known": "Known contract"
+      },
+      "correctedMark": "Read from the token (differs from its transfers)",
+      "hideContracts": "Wallets only (hide contracts, pools, lock contracts and burn addresses)",
+      "search": "Find an address",
+      "showing": "Showing {shown} of {total}",
+      "more": "Show more",
+      "export": {
+        "csv": "CSV",
+        "excel": "Excel",
+        "json": "JSON",
+        "loading": "Preparing {done} of {total}…",
+        "failed": "The export couldn't be prepared. Try again."
+      },
+      "csv": {
+        "rank": "Rank",
+        "address": "Address",
+        "balance": "Balance",
+        "share": "Share of supply",
+        "type": "Type",
+        "label": "Label"
+      },
+      "again": "New snapshot",
+      "untyped": "Not checked"
     }
   },
   "seo": {
@@ -6065,7 +6204,9 @@
       "savedLists": "Saved lists with weekly re-scans and alerts",
       "discoverWallets": "Wallets looked through per token search",
       "discoveriesPerDay": "Token searches a day",
-      "pastScans": "Balances at a past date or block"
+      "pastScans": "Balances at a past date or block",
+      "snapshotsPerDay": "Holder snapshots a day",
+      "fullHolderLists": "Full holder lists and exports"
     },
     "yes": "Included",
     "no": "Not included",
@@ -6306,7 +6447,8 @@
       "kinds": {
         "server-scan": "Batch scan on CRYPY's servers",
         "batch-revoke": "Batch revoke",
-        "saved-scan": "Saved list scan"
+        "saved-scan": "Saved list scan",
+        "holder-snapshot": "Holder snapshot (full list)"
       },
       "size": "{wallets} wallets × {chains} chains",
       "freeScan": "1 free scan",

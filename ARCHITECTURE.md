@@ -1257,6 +1257,26 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
 - Not covered: contract deployments (no `to`), EIP-7702 authorizations (simulation can't apply them), signatures
   (Signature Safety Checker), multi-transaction bundles.
 
+## 12zd. Holder Snapshot (2026-12-04)
+
+- **Replay (pure, browser-safe):** `lib/holder-snapshot/replay.ts`: `applyTransfers` (mints from and burns to the zero
+  address aren't holders), `rankHolders` (largest first, ties by address), `shareOf`, `summarize`, `unlockCredits`
+  (1 per 100 holders, at least 1), `PREVIEW_ROWS` 50.
+- **Jobs (server):** `server/holder-snapshot/service.ts`, in memory (`globalThis.__crypyHolderSnapshots`), run with
+  `runInBackground`; 2 running, 10 queued, kept 1 h; "now" jobs of the same token shared for 10 min. Steps: token
+  details and `totalSupply` (latest node when the block is ≤ 100 behind the head, else `archiveClient`) → transfer
+  pages from `alchemy_getAssetTransfers` up to the block (`parseTransfer` keeps only the token's well-formed rows;
+  over 150 pages = `too-many`) → `balanceOf` multicall at the block for the 5,000 largest (corrections marked) →
+  labels (`findPools`, lockers, burn and known contracts) and `accountTypes` for the 1,000 largest. Outcome tool
+  `holder-snapshot` (`classifySnapshot`).
+- **API:** `POST /api/v1/holder-snapshots` {chain, token, at?: {time} | {block}} → id, or a refusal (`budget`,
+  `unavailable`, `active`, `future`, `daily`, `busy`); `takeUse(…, "holder-snapshot", snapshotsPerDay)`.
+  `GET /api/v1/holder-snapshots/{id}?offset&limit` → progress, failure (the day's use returned once) or the result:
+  rows paged ≤ 2,000 when unlocked (Pro `fullHolderLists` or unlocked by this person), else the top 50.
+  `POST /api/v1/holder-snapshots/{id}` {action: "unlock"} → `takeScanCredits` + `recordUsage` kind `holder-snapshot`.
+- **Page:** `modules/tools/holder-snapshot/widget.tsx` (form, polling, summary, locked banner, table with "wallets
+  only" and address filter, exports built in the browser with `buildXlsx` and `safeCell`).
+
 ## 13. Performance budget
 
 Rules added in M9 (accessibility and speed):

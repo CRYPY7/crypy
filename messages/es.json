@@ -1684,6 +1684,48 @@
       "seoTitle": "Vista previa de transacciones: simula antes de firmar",
       "seoDescription": "Simula una transacción en Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism o Linea antes de firmar: tokens que salen y entran, aprobaciones y peligros.",
       "shortName": "Vista previa tx"
+    },
+    "holder-snapshot": {
+      "name": "Instantánea de holders",
+      "shortName": "Instantánea de holders",
+      "question": "¿Quién tenía este token en un momento dado?",
+      "description": "Todos los holders de un token en el bloque o la fecha que elijas, calculados a partir de su historial completo de transferencias y comprobados contra el propio token. Ve el número y los mayores holders gratis; la lista completa con CRYPY Pro o créditos de escaneo.",
+      "input": "La dirección del contrato de un token",
+      "cta": "Tomar una instantánea",
+      "features": [
+        "Todos los holders en el último bloque, una fecha pasada o un número de bloque",
+        "Los mayores saldos comprobados contra el propio token; contratos, pools, contratos de bloqueo y direcciones de quema marcados",
+        "Número de holders y los 50 mayores gratis; lista completa y CSV, Excel y JSON con Pro o créditos de escaneo"
+      ],
+      "howTo": [
+        "Elige la red y pega la dirección del contrato del token.",
+        "Elige el momento: ahora, una fecha y hora en UTC o un número de bloque, y toma la instantánea.",
+        "Lee el número de holders y los mayores, filtra contratos y pools, y exporta la lista completa si la necesitas."
+      ],
+      "faq": [
+        {
+          "q": "¿Cómo se hace la instantánea?",
+          "a": "CRYPY lee cada transferencia del token desde su creación hasta el bloque elegido, suma el saldo de cada dirección y luego comprueba los mayores saldos contra el balanceOf del propio token en ese bloque. Si difieren (tokens con rebase o reflexión), se muestra la cifra del token, marcada."
+        },
+        {
+          "q": "¿Cuánto cuesta?",
+          "a": "Ver el número de holders y los 50 mayores es gratis (2 instantáneas al día sin cuenta, 5 con un inicio de sesión gratuito con tu wallet, 10 con Pro). La lista completa y sus exportaciones están incluidas en CRYPY Pro, o cuestan 1 crédito de escaneo por cada 100 holders."
+        },
+        {
+          "q": "¿Qué tokens funcionan?",
+          "a": "Tokens ERC-20 con hasta 150.000 transferencias, en las redes donde CRYPY puede leer historiales completos de transferencias. Tokens muy activos, como las grandes stablecoins, tienen muchas más transferencias y no se pueden capturar así."
+        },
+        {
+          "q": "¿Puedo usarla para una lista de airdrop?",
+          "a": "Sí. Oculta los contratos y las direcciones etiquetadas (pools de liquidez, contratos de bloqueo, direcciones de quema, el propio token) para quedarte solo con wallets, y exporta. Revisa la lista tú mismo antes de enviar nada: CRYPY marca lo que puede identificar, no el propósito de cada contrato."
+        },
+        {
+          "q": "¿Se guarda mi búsqueda?",
+          "a": "No. Las instantáneas se guardan en la memoria del servidor durante una hora para poder abrirlas de nuevo, y nunca se vinculan a quien las pidió. Los datos son datos públicos de la blockchain."
+        }
+      ],
+      "seoTitle": "Instantánea de holders de un token en cualquier bloque",
+      "seoDescription": "Obtén todos los holders de un token en un bloque o fecha, comprobados on-chain: número y top 50 gratis, lista completa y CSV con Pro. Ethereum, BNB Chain y más."
     }
   },
   "toolPage": {
@@ -5417,6 +5459,103 @@
         "rateLimited": "Demasiadas vistas previas en poco tiempo. Espera un minuto y vuelve a intentarlo.",
         "unavailable": "Ahora mismo no se pudo hacer la simulación. Inténtalo de nuevo en un momento."
       }
+    },
+    "holderSnapshot": {
+      "network": "Red",
+      "token": "Contrato del token",
+      "tokenPlaceholder": "0x… dirección del token",
+      "at": "Holders en",
+      "now": "Ahora (último bloque)",
+      "date": "Una fecha y hora (UTC)",
+      "block": "Un número de bloque",
+      "dateLabel": "Fecha y hora (UTC)",
+      "blockLabel": "Número de bloque",
+      "start": "Tomar instantánea",
+      "starting": "Iniciando…",
+      "perDay": "{count} instantáneas al día en tu plan. Cada una lee todo el historial de transferencias del token (hasta 150.000 transferencias).",
+      "queued": "Esperando un hueco libre…",
+      "running": "Leyendo el historial de transferencias del token… {transfers} transferencias por ahora",
+      "finishing": "Comprobando los mayores saldos contra el token…",
+      "errors": {
+        "token": "Introduce la dirección del contrato de un token: 0x seguido de 40 letras y números.",
+        "dateMissing": "Elige una fecha y hora.",
+        "blockMissing": "Introduce un número de bloque.",
+        "too-many": "Este token tiene más de 150.000 transferencias, demasiadas para una instantánea. Esta instantánea no se contó.",
+        "budget": "Las instantáneas están en pausa hasta las 00:00 UTC: se agotó la cuota de datos de hoy. Esta instantánea no se contó.",
+        "unavailable": "Las instantáneas no están disponibles en esta red ahora mismo. Esta instantánea no se contó.",
+        "not-token": "Esta dirección no es un token ERC-20 en esta red.",
+        "error": "No se pudo terminar la instantánea. No se contó; inténtalo de nuevo en unos minutos.",
+        "daily": "Ya usaste las {perDay} instantáneas de hoy. Más a partir de las {time} UTC, o más al día con CRYPY Pro.",
+        "future": "Esa fecha o bloque aún no ha llegado o es demasiado reciente. Elige uno anterior.",
+        "busy": "Hay muchas instantáneas en curso. Inténtalo de nuevo en unos minutos.",
+        "network": "No se pudo conectar con CRYPY. Revisa tu conexión e inténtalo de nuevo.",
+        "lost": "Esta instantánea ya no está disponible (se guardaba una hora o el servidor se reinició). Tómala de nuevo."
+      },
+      "active": "Ya tienes una instantánea en curso. Se muestra esa.",
+      "title": "{symbol} en {chain} en el bloque {block}",
+      "summary": {
+        "holders": "Holders",
+        "top10": "El top 10 tiene",
+        "top50": "El top 50 tiene",
+        "supply": "Suministro total"
+      },
+      "checked": "Los {count} mayores saldos se comprobaron contra el propio token en este bloque.",
+      "notChecked": "Los saldos provienen solo del historial de transferencias: ningún nodo al que CRYPY puede acceder guardaba el estado de este bloque para comprobarlos.",
+      "corrected": "{count} saldos no seguían el historial de transferencias (un token con rebase o reflexión). Se muestra la cifra del propio token, marcada.",
+      "shared": "Esta instantánea ya se había tomado hace un momento, así que no usó una de las tuyas.",
+      "locked": {
+        "title": "Se muestran los 50 mayores de {holders} holders",
+        "pro": "La lista completa y sus exportaciones están incluidas en CRYPY Pro.",
+        "credits": "Desbloquea la lista completa por {credits} créditos de escaneo (1 por cada 100 holders).",
+        "unlock": "Desbloquear por {credits} créditos",
+        "signIn": "Inicia sesión con tu wallet para desbloquear",
+        "buy": "Consigue créditos de escaneo o Pro",
+        "have": "Tienes {have} créditos.",
+        "notEnough": "Necesitas {needed} créditos y tienes {have}.",
+        "unlocking": "Desbloqueando…",
+        "failed": "No se pudo desbloquear ahora. No se tomaron créditos; inténtalo de nuevo."
+      },
+      "table": {
+        "rank": "#",
+        "address": "Dirección",
+        "balance": "Saldo",
+        "share": "Porcentaje",
+        "type": "Tipo"
+      },
+      "types": {
+        "wallet": "Wallet",
+        "delegated": "Wallet (EIP-7702)",
+        "contract": "Contrato"
+      },
+      "labels": {
+        "burn": "Dirección de quema",
+        "pool": "Pool de liquidez",
+        "locker": "Contrato de bloqueo",
+        "token": "El propio token",
+        "known": "Contrato conocido"
+      },
+      "correctedMark": "Leído del token (difiere de sus transferencias)",
+      "hideContracts": "Solo wallets (ocultar contratos, pools, contratos de bloqueo y direcciones de quema)",
+      "search": "Buscar una dirección",
+      "showing": "Mostrando {shown} de {total}",
+      "more": "Mostrar más",
+      "export": {
+        "csv": "CSV",
+        "excel": "Excel",
+        "json": "JSON",
+        "loading": "Preparando {done} de {total}…",
+        "failed": "No se pudo preparar la exportación. Inténtalo de nuevo."
+      },
+      "csv": {
+        "rank": "Posición",
+        "address": "Dirección",
+        "balance": "Saldo",
+        "share": "Porcentaje del suministro",
+        "type": "Tipo",
+        "label": "Etiqueta"
+      },
+      "again": "Nueva instantánea",
+      "untyped": "No comprobado"
     }
   },
   "seo": {
@@ -5815,7 +5954,9 @@
       "savedLists": "Listas guardadas con escaneos semanales y alertas",
       "discoverWallets": "Billeteras revisadas por búsqueda de tokens",
       "discoveriesPerDay": "Búsquedas de tokens al día",
-      "pastScans": "Saldos en una fecha o bloque pasados"
+      "pastScans": "Saldos en una fecha o bloque pasados",
+      "snapshotsPerDay": "Instantáneas de holders al día",
+      "fullHolderLists": "Listas completas de holders y exportaciones"
     },
     "yes": "Incluido",
     "no": "No incluido",
@@ -6056,7 +6197,8 @@
       "kinds": {
         "server-scan": "Escaneo en lote en los servidores de CRYPY",
         "batch-revoke": "Revocación en lote",
-        "saved-scan": "Escaneo de lista guardada"
+        "saved-scan": "Escaneo de lista guardada",
+        "holder-snapshot": "Instantánea de holders (lista completa)"
       },
       "size": "{wallets} billeteras × {chains} cadenas",
       "freeScan": "1 escaneo gratis",

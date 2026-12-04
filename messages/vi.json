@@ -1684,6 +1684,48 @@
       "seoTitle": "Xem trước giao dịch: mô phỏng trước khi ký | CRYPY",
       "seoDescription": "Mô phỏng giao dịch Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism hoặc Linea trước khi ký: token ra và vào, phê duyệt được cấp và dấu hiệu nguy hiểm.",
       "shortName": "Xem trước tx"
+    },
+    "holder-snapshot": {
+      "name": "Ảnh chụp người nắm giữ",
+      "shortName": "Ảnh chụp holder",
+      "question": "Ai đã nắm giữ token này tại một thời điểm?",
+      "description": "Mọi người nắm giữ một token tại block hoặc ngày bạn chọn, được tính từ toàn bộ lịch sử chuyển khoản và đối chiếu với chính token. Xem số lượng và những người nắm giữ lớn nhất miễn phí; danh sách đầy đủ với CRYPY Pro hoặc tín dụng quét.",
+      "input": "Địa chỉ hợp đồng của token",
+      "cta": "Chụp ảnh",
+      "features": [
+        "Mọi người nắm giữ tại block mới nhất, một ngày trong quá khứ hoặc một số block",
+        "Các số dư lớn nhất được đối chiếu với chính token; hợp đồng, pool, hợp đồng khóa và địa chỉ đốt được đánh dấu",
+        "Số người nắm giữ và top 50 miễn phí; danh sách đầy đủ cùng CSV, Excel và JSON với Pro hoặc tín dụng quét"
+      ],
+      "howTo": [
+        "Chọn mạng và dán địa chỉ hợp đồng của token.",
+        "Chọn thời điểm: bây giờ, một ngày giờ theo UTC hoặc một số block, rồi chụp ảnh.",
+        "Xem số người nắm giữ và những người lớn nhất, lọc bỏ hợp đồng và pool, rồi xuất danh sách đầy đủ nếu cần."
+      ],
+      "faq": [
+        {
+          "q": "Ảnh chụp được tạo thế nào?",
+          "a": "CRYPY đọc mọi giao dịch chuyển của token từ khi tạo đến block đã chọn, cộng số dư của từng địa chỉ, rồi đối chiếu các số dư lớn nhất với balanceOf của chính token tại block đó. Khi chúng khác nhau (token rebase hoặc reflection), con số của token được hiển thị và đánh dấu."
+        },
+        {
+          "q": "Chi phí bao nhiêu?",
+          "a": "Xem số người nắm giữ và 50 người lớn nhất là miễn phí (2 ảnh chụp mỗi ngày khi không có tài khoản, 5 khi đăng nhập ví miễn phí, 10 với Pro). Danh sách đầy đủ và các bản xuất có trong CRYPY Pro, hoặc tốn 1 tín dụng quét cho mỗi 100 người nắm giữ."
+        },
+        {
+          "q": "Token nào dùng được?",
+          "a": "Token ERC-20 có tối đa 150.000 giao dịch chuyển, trên các mạng mà CRYPY đọc được toàn bộ lịch sử chuyển khoản. Các token rất sôi động như những stablecoin lớn có nhiều giao dịch hơn rất nhiều và không thể chụp theo cách này."
+        },
+        {
+          "q": "Tôi có thể dùng cho danh sách airdrop không?",
+          "a": "Có. Ẩn hợp đồng và các địa chỉ có nhãn (pool thanh khoản, hợp đồng khóa, địa chỉ đốt, chính token) để chỉ giữ ví, rồi xuất. Hãy tự kiểm tra danh sách trước khi gửi bất cứ thứ gì: CRYPY đánh dấu những gì nó nhận ra, không phải mục đích của mọi hợp đồng."
+        },
+        {
+          "q": "Tìm kiếm của tôi có được lưu không?",
+          "a": "Không. Ảnh chụp được giữ trong bộ nhớ máy chủ một giờ để có thể mở lại và không bao giờ gắn với người yêu cầu. Dữ liệu là dữ liệu blockchain công khai."
+        }
+      ],
+      "seoTitle": "Ảnh chụp người nắm giữ token tại bất kỳ block nào | CRYPY",
+      "seoDescription": "Mọi holder của token tại một block hoặc ngày, đối chiếu on-chain: số lượng và top 50 miễn phí, danh sách đầy đủ và CSV với Pro. Ethereum, BNB Chain và hơn nữa."
     }
   },
   "toolPage": {
@@ -5417,6 +5459,103 @@
         "rateLimited": "Quá nhiều lần xem trước trong thời gian ngắn. Đợi một phút rồi thử lại.",
         "unavailable": "Hiện chưa chạy được mô phỏng. Hãy thử lại sau giây lát."
       }
+    },
+    "holderSnapshot": {
+      "network": "Mạng",
+      "token": "Hợp đồng token",
+      "tokenPlaceholder": "0x… địa chỉ token",
+      "at": "Người nắm giữ tại",
+      "now": "Bây giờ (block mới nhất)",
+      "date": "Một ngày giờ (UTC)",
+      "block": "Một số block",
+      "dateLabel": "Ngày giờ (UTC)",
+      "blockLabel": "Số block",
+      "start": "Chụp ảnh",
+      "starting": "Đang bắt đầu…",
+      "perDay": "{count} ảnh chụp mỗi ngày với gói của bạn. Mỗi lần đọc toàn bộ lịch sử chuyển khoản của token (tối đa 150.000 giao dịch).",
+      "queued": "Đang chờ chỗ trống…",
+      "running": "Đang đọc lịch sử chuyển khoản của token… đã có {transfers} giao dịch",
+      "finishing": "Đang đối chiếu các số dư lớn nhất với token…",
+      "errors": {
+        "token": "Nhập địa chỉ hợp đồng token: 0x và 40 chữ cái và số.",
+        "dateMissing": "Chọn ngày và giờ.",
+        "blockMissing": "Nhập số block.",
+        "too-many": "Token này có hơn 150.000 giao dịch chuyển, quá nhiều để chụp. Lần chụp này không bị tính.",
+        "budget": "Ảnh chụp tạm dừng đến 00:00 UTC: hạn mức dữ liệu hôm nay đã hết. Lần chụp này không bị tính.",
+        "unavailable": "Hiện không thể chụp trên mạng này. Lần chụp này không bị tính.",
+        "not-token": "Địa chỉ này không phải token ERC-20 trên mạng này.",
+        "error": "Không thể hoàn tất ảnh chụp. Lần này không bị tính; hãy thử lại sau vài phút.",
+        "daily": "Bạn đã dùng hết {perDay} ảnh chụp hôm nay. Có thêm từ {time} UTC, hoặc nhiều hơn mỗi ngày với CRYPY Pro.",
+        "future": "Ngày hoặc block đó chưa đến hoặc quá gần hiện tại. Hãy chọn thời điểm sớm hơn.",
+        "busy": "Hiện có nhiều ảnh chụp đang chạy. Hãy thử lại sau vài phút.",
+        "network": "Không thể kết nối CRYPY. Kiểm tra kết nối và thử lại.",
+        "lost": "Ảnh chụp này không còn nữa (chỉ được giữ một giờ, hoặc máy chủ đã khởi động lại). Hãy chụp lại."
+      },
+      "active": "Bạn đã có một ảnh chụp đang chạy. Đang hiển thị nó.",
+      "title": "{symbol} trên {chain} tại block {block}",
+      "summary": {
+        "holders": "Người nắm giữ",
+        "top10": "Top 10 nắm",
+        "top50": "Top 50 nắm",
+        "supply": "Tổng cung"
+      },
+      "checked": "{count} số dư lớn nhất đã được đối chiếu với chính token tại block này.",
+      "notChecked": "Số dư chỉ lấy từ lịch sử chuyển khoản: không node nào CRYPY truy cập được còn lưu trạng thái của block này để đối chiếu.",
+      "corrected": "{count} số dư không khớp với lịch sử chuyển khoản (token rebase hoặc reflection). Con số của chính token được hiển thị và đánh dấu.",
+      "shared": "Ảnh chụp này vừa được tạo cách đây ít phút nên không dùng lượt của bạn.",
+      "locked": {
+        "title": "Đang hiển thị 50 người lớn nhất trong {holders} người nắm giữ",
+        "pro": "Danh sách đầy đủ và các bản xuất có trong CRYPY Pro.",
+        "credits": "Mở khóa danh sách đầy đủ với {credits} tín dụng quét (1 cho mỗi 100 người nắm giữ).",
+        "unlock": "Mở khóa với {credits} tín dụng",
+        "signIn": "Đăng nhập bằng ví để mở khóa",
+        "buy": "Mua tín dụng quét hoặc Pro",
+        "have": "Bạn có {have} tín dụng.",
+        "notEnough": "Bạn cần {needed} tín dụng và đang có {have}.",
+        "unlocking": "Đang mở khóa…",
+        "failed": "Chưa thể mở khóa lúc này. Không có tín dụng nào bị trừ; hãy thử lại."
+      },
+      "table": {
+        "rank": "#",
+        "address": "Địa chỉ",
+        "balance": "Số dư",
+        "share": "Tỷ lệ",
+        "type": "Loại"
+      },
+      "types": {
+        "wallet": "Ví",
+        "delegated": "Ví (EIP-7702)",
+        "contract": "Hợp đồng"
+      },
+      "labels": {
+        "burn": "Địa chỉ đốt",
+        "pool": "Pool thanh khoản",
+        "locker": "Hợp đồng khóa",
+        "token": "Chính token",
+        "known": "Hợp đồng đã biết"
+      },
+      "correctedMark": "Đọc từ token (khác với lịch sử chuyển)",
+      "hideContracts": "Chỉ ví (ẩn hợp đồng, pool, hợp đồng khóa và địa chỉ đốt)",
+      "search": "Tìm một địa chỉ",
+      "showing": "Đang hiển thị {shown} / {total}",
+      "more": "Xem thêm",
+      "export": {
+        "csv": "CSV",
+        "excel": "Excel",
+        "json": "JSON",
+        "loading": "Đang chuẩn bị {done} / {total}…",
+        "failed": "Không thể chuẩn bị bản xuất. Hãy thử lại."
+      },
+      "csv": {
+        "rank": "Hạng",
+        "address": "Địa chỉ",
+        "balance": "Số dư",
+        "share": "Tỷ lệ tổng cung",
+        "type": "Loại",
+        "label": "Nhãn"
+      },
+      "again": "Ảnh chụp mới",
+      "untyped": "Chưa kiểm tra"
     }
   },
   "seo": {
@@ -5815,7 +5954,9 @@
       "savedLists": "Danh sách đã lưu, quét lại hằng tuần và có cảnh báo",
       "discoverWallets": "Số ví được xem mỗi lượt tìm token",
       "discoveriesPerDay": "Lượt tìm token mỗi ngày",
-      "pastScans": "Số dư tại một ngày hoặc khối trong quá khứ"
+      "pastScans": "Số dư tại một ngày hoặc khối trong quá khứ",
+      "snapshotsPerDay": "Ảnh chụp người nắm giữ mỗi ngày",
+      "fullHolderLists": "Danh sách người nắm giữ đầy đủ và bản xuất"
     },
     "yes": "Có",
     "no": "Không có",
@@ -6056,7 +6197,8 @@
       "kinds": {
         "server-scan": "Quét hàng loạt trên máy chủ của CRYPY",
         "batch-revoke": "Thu hồi hàng loạt",
-        "saved-scan": "Quét danh sách đã lưu"
+        "saved-scan": "Quét danh sách đã lưu",
+        "holder-snapshot": "Ảnh chụp người nắm giữ (danh sách đầy đủ)"
       },
       "size": "{wallets} ví × {chains} mạng",
       "freeScan": "1 lượt quét miễn phí",

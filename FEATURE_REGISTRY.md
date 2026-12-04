@@ -76,6 +76,9 @@ make). The checklist decides the order; this registry keeps the catalog statuses
   `tx-preview`: simulates a pasted transaction request or signed raw transaction with `eth_simulateV1` on free public
   nodes (5 chains) and shows assets out and in, permissions granted, the contract called and danger signs. Linked
   from the Signature Safety Checker. See ARCHITECTURE.md §12zc.
+- **Holder Snapshot, built 2026-12-04 (owner's choice from the Later list; paid: preview free, full list Pro or
+  credits):** new tool `holder-snapshot`: every holder of a token at a block or date from its full transfer history,
+  checked with `balanceOf`, labelled, exportable. No new feature ID was assigned. See ARCHITECTURE.md §12zd.
 - **More networks, built 2026-12-04 (owner's choice "More networks"):** Optimism, Avalanche (C-Chain) and Linea
   added to every tool (no new feature ID: chain support of existing tools). Transaction Preview isn't offered on
   Avalanche (free nodes don't simulate); payments stay on the earlier 5 chains. See PROGRESS.md.

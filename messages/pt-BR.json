@@ -1684,6 +1684,48 @@
       "seoTitle": "Prévia de transações: simule antes de assinar | CRYPY",
       "seoDescription": "Simule uma transação na Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism ou Linea antes de assinar: tokens que saem e entram, aprovações e perigos.",
       "shortName": "Prévia de tx"
+    },
+    "holder-snapshot": {
+      "name": "Snapshot de holders",
+      "shortName": "Snapshot de holders",
+      "question": "Quem tinha este token em um determinado momento?",
+      "description": "Todos os holders de um token no bloco ou na data que você escolher, calculados a partir do histórico completo de transferências e conferidos com o próprio token. Veja a contagem e os maiores holders grátis; a lista completa com o CRYPY Pro ou créditos de varredura.",
+      "input": "O endereço do contrato de um token",
+      "cta": "Tirar um snapshot",
+      "features": [
+        "Todos os holders no bloco mais recente, em uma data passada ou em um número de bloco",
+        "Maiores saldos conferidos com o próprio token; contratos, pools, contratos de bloqueio e endereços de queima marcados",
+        "Contagem de holders e os 50 maiores grátis; lista completa e CSV, Excel e JSON com Pro ou créditos de varredura"
+      ],
+      "howTo": [
+        "Escolha a rede e cole o endereço do contrato do token.",
+        "Escolha o momento: agora, uma data e hora em UTC ou um número de bloco, e tire o snapshot.",
+        "Veja a contagem de holders e os maiores, filtre contratos e pools e exporte a lista completa se precisar."
+      ],
+      "faq": [
+        {
+          "q": "Como o snapshot é feito?",
+          "a": "O CRYPY lê cada transferência do token desde a criação até o bloco escolhido, soma o saldo de cada endereço e depois confere os maiores saldos com o balanceOf do próprio token nesse bloco. Quando diferem (tokens com rebase ou reflexão), o valor do token é exibido e marcado."
+        },
+        {
+          "q": "Quanto custa?",
+          "a": "Ver a contagem de holders e os 50 maiores é grátis (2 snapshots por dia sem conta, 5 com login gratuito pela carteira, 10 com Pro). A lista completa e as exportações estão incluídas no CRYPY Pro, ou custam 1 crédito de varredura a cada 100 holders."
+        },
+        {
+          "q": "Quais tokens funcionam?",
+          "a": "Tokens ERC-20 com até 150.000 transferências, nas redes em que o CRYPY consegue ler históricos completos de transferências. Tokens muito movimentados, como as grandes stablecoins, têm muito mais transferências e não podem ser capturados assim."
+        },
+        {
+          "q": "Posso usar para uma lista de airdrop?",
+          "a": "Sim. Oculte contratos e endereços identificados (pools de liquidez, contratos de bloqueio, endereços de queima, o próprio token) para manter só carteiras e exporte. Confira a lista você mesmo antes de enviar qualquer coisa: o CRYPY marca o que consegue identificar, não a finalidade de cada contrato."
+        },
+        {
+          "q": "Minha pesquisa fica salva?",
+          "a": "Não. Os snapshots ficam na memória do servidor por uma hora para poderem ser abertos de novo e nunca são ligados a quem pediu. Os dados são dados públicos da blockchain."
+        }
+      ],
+      "seoTitle": "Snapshot de holders: todos os holders em qualquer bloco",
+      "seoDescription": "Veja todos os holders de um token em um bloco ou data, conferidos on-chain: contagem e top 50 grátis, lista completa e CSV com Pro. Ethereum, BNB Chain e mais."
     }
   },
   "toolPage": {
@@ -5417,6 +5459,103 @@
         "rateLimited": "Muitas prévias em pouco tempo. Espere um minuto e tente de novo.",
         "unavailable": "Não foi possível fazer a simulação agora. Tente de novo em instantes."
       }
+    },
+    "holderSnapshot": {
+      "network": "Rede",
+      "token": "Contrato do token",
+      "tokenPlaceholder": "0x… endereço do token",
+      "at": "Holders em",
+      "now": "Agora (bloco mais recente)",
+      "date": "Uma data e hora (UTC)",
+      "block": "Um número de bloco",
+      "dateLabel": "Data e hora (UTC)",
+      "blockLabel": "Número do bloco",
+      "start": "Tirar snapshot",
+      "starting": "Iniciando…",
+      "perDay": "{count} snapshots por dia no seu plano. Cada um lê todo o histórico de transferências do token (até 150.000 transferências).",
+      "queued": "Aguardando uma vaga…",
+      "running": "Lendo o histórico de transferências do token… {transfers} transferências até agora",
+      "finishing": "Conferindo os maiores saldos com o token…",
+      "errors": {
+        "token": "Digite o endereço do contrato de um token: 0x seguido de 40 letras e números.",
+        "dateMissing": "Escolha uma data e hora.",
+        "blockMissing": "Digite um número de bloco.",
+        "too-many": "Este token tem mais de 150.000 transferências, demais para um snapshot. Este snapshot não foi contado.",
+        "budget": "Os snapshots estão pausados até 00:00 UTC: a cota de dados de hoje acabou. Este snapshot não foi contado.",
+        "unavailable": "Snapshots não estão disponíveis nesta rede agora. Este snapshot não foi contado.",
+        "not-token": "Este endereço não é um token ERC-20 nesta rede.",
+        "error": "Não foi possível concluir o snapshot. Ele não foi contado; tente de novo em alguns minutos.",
+        "daily": "Você usou os {perDay} snapshots de hoje. Mais a partir das {time} UTC, ou mais por dia com o CRYPY Pro.",
+        "future": "Essa data ou bloco ainda não chegou ou é recente demais. Escolha um anterior.",
+        "busy": "Muitos snapshots estão em andamento agora. Tente de novo em alguns minutos.",
+        "network": "Não foi possível conectar ao CRYPY. Verifique sua conexão e tente de novo.",
+        "lost": "Este snapshot não está mais disponível (ele ficava guardado por uma hora, ou o servidor reiniciou). Tire de novo."
+      },
+      "active": "Você já tem um snapshot em andamento. Mostrando ele.",
+      "title": "{symbol} na {chain} no bloco {block}",
+      "summary": {
+        "holders": "Holders",
+        "top10": "Top 10 detém",
+        "top50": "Top 50 detém",
+        "supply": "Oferta total"
+      },
+      "checked": "Os {count} maiores saldos foram conferidos com o próprio token neste bloco.",
+      "notChecked": "Os saldos vêm só do histórico de transferências: nenhum nó que o CRYPY acessa guardava o estado deste bloco para conferi-los.",
+      "corrected": "{count} saldos não seguiam o histórico de transferências (token com rebase ou reflexão). O valor do próprio token é exibido e marcado.",
+      "shared": "Este snapshot já tinha sido tirado há pouco, então não usou um dos seus.",
+      "locked": {
+        "title": "Mostrando os 50 maiores de {holders} holders",
+        "pro": "A lista completa e as exportações estão incluídas no CRYPY Pro.",
+        "credits": "Desbloqueie a lista completa por {credits} créditos de varredura (1 a cada 100 holders).",
+        "unlock": "Desbloquear por {credits} créditos",
+        "signIn": "Entre com sua carteira para desbloquear",
+        "buy": "Obter créditos de varredura ou Pro",
+        "have": "Você tem {have} créditos.",
+        "notEnough": "Você precisa de {needed} créditos e tem {have}.",
+        "unlocking": "Desbloqueando…",
+        "failed": "Não foi possível desbloquear agora. Nenhum crédito foi usado; tente de novo."
+      },
+      "table": {
+        "rank": "#",
+        "address": "Endereço",
+        "balance": "Saldo",
+        "share": "Participação",
+        "type": "Tipo"
+      },
+      "types": {
+        "wallet": "Carteira",
+        "delegated": "Carteira (EIP-7702)",
+        "contract": "Contrato"
+      },
+      "labels": {
+        "burn": "Endereço de queima",
+        "pool": "Pool de liquidez",
+        "locker": "Contrato de bloqueio",
+        "token": "O próprio token",
+        "known": "Contrato conhecido"
+      },
+      "correctedMark": "Lido do token (difere das transferências)",
+      "hideContracts": "Só carteiras (ocultar contratos, pools, contratos de bloqueio e endereços de queima)",
+      "search": "Encontrar um endereço",
+      "showing": "Mostrando {shown} de {total}",
+      "more": "Mostrar mais",
+      "export": {
+        "csv": "CSV",
+        "excel": "Excel",
+        "json": "JSON",
+        "loading": "Preparando {done} de {total}…",
+        "failed": "Não foi possível preparar a exportação. Tente de novo."
+      },
+      "csv": {
+        "rank": "Posição",
+        "address": "Endereço",
+        "balance": "Saldo",
+        "share": "Participação na oferta",
+        "type": "Tipo",
+        "label": "Rótulo"
+      },
+      "again": "Novo snapshot",
+      "untyped": "Não verificado"
     }
   },
   "seo": {
@@ -5815,7 +5954,9 @@
       "savedLists": "Listas salvas com varreduras semanais e alertas",
       "discoverWallets": "Carteiras analisadas por busca de tokens",
       "discoveriesPerDay": "Buscas de tokens por dia",
-      "pastScans": "Saldos em uma data ou bloco passados"
+      "pastScans": "Saldos em uma data ou bloco passados",
+      "snapshotsPerDay": "Snapshots de holders por dia",
+      "fullHolderLists": "Listas completas de holders e exportações"
     },
     "yes": "Incluído",
     "no": "Não incluído",
@@ -6056,7 +6197,8 @@
       "kinds": {
         "server-scan": "Escaneamento em lote nos servidores da CRYPY",
         "batch-revoke": "Revogação em lote",
-        "saved-scan": "Varredura de lista salva"
+        "saved-scan": "Varredura de lista salva",
+        "holder-snapshot": "Snapshot de holders (lista completa)"
       },
       "size": "{wallets} carteiras × {chains} redes",
       "freeScan": "1 escaneamento grátis",

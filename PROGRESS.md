@@ -52,6 +52,36 @@ Last updated: 2026-12-04
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
 
+## Holder Snapshot (2026-12-04)
+
+Owner's choice "Holder snapshot", with access "Preview free, full list paid".
+
+- **New tool `holder-snapshot`** (/tools/holder-snapshot): every holder of an ERC-20 token at the latest block, the
+  last block before a UTC date and time, or a block number. The server reads the token's whole transfer history
+  (Alchemy `alchemy_getAssetTransfers`, 1,000 a page, up to 150 pages = 150,000 transfers), adds up balances, then
+  checks the 5,000 largest against the token's own `balanceOf` at that block. Where they differ (rebasing or
+  reflection tokens) the token's figure is shown and marked. The 1,000 largest get a type (wallet, EIP-7702 wallet,
+  contract) and labels: the token itself, its liquidity pools, lock contracts, burn addresses, known contracts.
+- **Access:** everyone sees the holder count, top-10/top-50 shares, supply and the 50 largest holders. The full list,
+  its filters past 50 and CSV/Excel/JSON exports are included in Pro, or unlocked per snapshot for 1 scan credit per
+  100 holders (signed-in people). Snapshots a day: 2 without an account, 5 signed in, 10 with Pro. A snapshot that
+  fails for CRYPY's reasons (allowance used up, node error, too many transfers) gives the day's use back; the same
+  "now" snapshot asked for within 10 minutes is shared and doesn't use one.
+- **Jobs:** in server memory, at most 2 running and 10 waiting, one per person at a time, kept for an hour, never
+  linked to who asked. The page follows the job (id in session storage, so a reload picks it up).
+- **Texts:** tool page, FAQ, widget, Pro page rows and usage name in 7 languages.
+- **Sidebar:** rows 0.5 px tighter so all tools still fit a 1440×900 window.
+- **Not yet:** only networks with an Alchemy transfers API (the 8 live ones where a key is set); tokens over 150,000
+  transfers (major stablecoins) are refused; the live run with a real key wasn't possible here (no key in this
+  workspace), so the first real snapshot should be checked on the server.
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: new holder-snapshot tests pass (replay, ranking,
+shares, unlock cost, plan limits, transfer parsing); full run 820 passed, 6 timed out at 5 s on this 2-core machine
+and all passed when rerun alone (none touch this tool). Build passed. Browser: 426 passed and 2 failed in the full run (448 tests incl. the 4 new
+ones): the desktop sidebar overflowed by 10 px with the 7th wallet tool (fixed: rows 0.5 px tighter), and the Tx
+Preview hand-over test, which passed on rerun (page unchanged). After the fix and a new build: layout, Tx Preview and
+Holder Snapshot specs 24/24.
+
 ## Finishing the new networks: payments, lockers, more exchange designs (2026-12-04)
 
 Owner's choice "Finish the new networks".

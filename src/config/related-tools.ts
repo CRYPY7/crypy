@@ -39,4 +39,5 @@ export const relatedTools: Record<ToolId, readonly [ToolId, ToolId, ToolId]> = {
   "add-network": ["site-checker", "token-security", "gas-tracker"],
   "contract-reader": ["tx-decoder", "abi-encoder", "token-security"],
   "tx-preview": ["signature-decoder", "approval-checker", "tx-decoder"],
+  "holder-snapshot": ["token-security", "batch-balance", "contract-reader"],
 };

@@ -30,6 +30,7 @@ export type OutcomeTool =
   | "tx-preview"
   | "batch-ens"
   | "batch-discover"
+  | "holder-snapshot"
   | "account"
   | "pages";
 
@@ -54,6 +55,7 @@ export const OUTCOME_TOOLS: readonly OutcomeTool[] = [
   "tx-preview",
   "batch-ens",
   "batch-discover",
+  "holder-snapshot",
   "account",
   "pages",
 ];
@@ -202,6 +204,11 @@ export function classifyPreview(r: { listsMissing: boolean }): Classified {
 /** Batch Scanner token discovery: partial when some wallets' token lists couldn't be read. */
 export function classifyDiscovery(r: { failed: number }): Classified {
   return partialOrFull(r.failed > 0 ? ["wallets-unread"] : []);
+}
+
+/** A holder snapshot that finished: partial when balances couldn't be checked against the token at the block. */
+export function classifySnapshot(r: { checked: boolean; corrected: number }): Classified {
+  return partialOrFull([...(r.checked ? [] : ["not-checked"]), ...(r.corrected > 0 ? ["history-differs"] : [])]);
 }
 
 export function classifyLists(r: { missing: string[] }): Classified {

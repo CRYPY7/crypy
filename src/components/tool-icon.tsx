@@ -21,6 +21,7 @@ import {
   Network,
   BookOpenCheck,
   ScanEye,
+  Users,
   Image,
   FileSignature,
   Hash,
@@ -80,6 +81,7 @@ const icons = {
   network: Network,
   "book-open-check": BookOpenCheck,
   "scan-eye": ScanEye,
+  users: Users,
 } satisfies Record<ToolIconName, React.ComponentType<LucideProps>>;
 
 /** Server-rendered tool icon. Decorative: the tool name is always shown as text. */

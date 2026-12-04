@@ -1684,6 +1684,48 @@
       "seoTitle": "İşlem Önizleme: İmzalamadan Önce Simüle Edin | CRYPY",
       "seoDescription": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism veya Linea işlemini imzalamadan simüle edin: çıkan ve giren tokenlar, onaylar ve tehlike işaretleri.",
       "shortName": "İşlem Önizleme"
+    },
+    "holder-snapshot": {
+      "name": "Sahip Anlık Görüntüsü",
+      "shortName": "Sahip Anlık Görüntüsü",
+      "question": "Bu token'ı belirli bir anda kimler tutuyordu?",
+      "description": "Seçtiğiniz blok veya tarihte bir token'ın tüm sahipleri; tam transfer geçmişinden hesaplanır ve token'ın kendisiyle kontrol edilir. Sahip sayısını ve en büyük sahipleri ücretsiz görün; tam liste CRYPY Pro veya tarama kredileriyle.",
+      "input": "Bir token sözleşme adresi",
+      "cta": "Anlık görüntü al",
+      "features": [
+        "Son blokta, geçmiş bir tarihte veya bir blok numarasında tüm sahipler",
+        "En büyük bakiyeler token'ın kendisiyle kontrol edilir; sözleşmeler, havuzlar, kilit sözleşmeleri ve yakım adresleri işaretlenir",
+        "Sahip sayısı ve en büyük 50 ücretsiz; tam liste ile CSV, Excel ve JSON Pro veya tarama kredileriyle"
+      ],
+      "howTo": [
+        "Ağı seçin ve token'ın sözleşme adresini yapıştırın.",
+        "Anı seçin: şimdi, UTC'de bir tarih ve saat veya bir blok numarası; ardından anlık görüntüyü alın.",
+        "Sahip sayısını ve en büyük sahipleri okuyun, sözleşmeleri ve havuzları filtreleyin, gerekirse tam listeyi dışa aktarın."
+      ],
+      "faq": [
+        {
+          "q": "Anlık görüntü nasıl oluşturulur?",
+          "a": "CRYPY, token'ın oluşturulduğu andan seçilen bloğa kadar her transferini okur, her adresin bakiyesini toplar, ardından en büyük bakiyeleri o bloktaki token'ın kendi balanceOf değeriyle kontrol eder. Farklı olduklarında (rebase veya yansıma token'ları) token'ın değeri gösterilir ve işaretlenir."
+        },
+        {
+          "q": "Ücreti nedir?",
+          "a": "Sahip sayısını ve en büyük 50 sahibi görmek ücretsizdir (hesapsız günde 2, ücretsiz cüzdan girişiyle 5, Pro ile 10 anlık görüntü). Tam liste ve dışa aktarımları CRYPY Pro'ya dahildir ya da her 100 sahip için 1 tarama kredisi tutar."
+        },
+        {
+          "q": "Hangi token'lar çalışır?",
+          "a": "CRYPY'nin tam transfer geçmişlerini okuyabildiği ağlarda, en fazla 150.000 transferi olan ERC-20 token'ları. Büyük stablecoin'ler gibi çok yoğun token'ların çok daha fazla transferi vardır ve bu yolla görüntülenemez."
+        },
+        {
+          "q": "Airdrop listesi için kullanabilir miyim?",
+          "a": "Evet. Yalnızca cüzdanları tutmak için sözleşmeleri ve etiketli adresleri (likidite havuzları, kilit sözleşmeleri, yakım adresleri, token'ın kendisi) gizleyin, sonra dışa aktarın. Bir şey göndermeden önce listeyi kendiniz kontrol edin: CRYPY her sözleşmenin amacını değil, tanıyabildiklerini işaretler."
+        },
+        {
+          "q": "Aramam saklanıyor mu?",
+          "a": "Hayır. Anlık görüntüler tekrar açılabilmeleri için bir saat boyunca sunucu belleğinde tutulur ve isteyen kişiyle asla ilişkilendirilmez. Veriler herkese açık blok zinciri verileridir."
+        }
+      ],
+      "seoTitle": "Token Sahip Anlık Görüntüsü: Her Blokta Tüm Sahipler",
+      "seoDescription": "Bir token'ın bir blok veya tarihteki tüm sahipleri, zincirde doğrulanmış: sayı ve ilk 50 ücretsiz, tam liste ve CSV Pro ile. Ethereum, BNB Chain ve dahası."
     }
   },
   "toolPage": {
@@ -5417,6 +5459,103 @@
         "rateLimited": "Kısa sürede çok fazla önizleme. Bir dakika bekleyip tekrar deneyin.",
         "unavailable": "Simülasyon şu anda yapılamadı. Biraz sonra tekrar deneyin."
       }
+    },
+    "holderSnapshot": {
+      "network": "Ağ",
+      "token": "Token sözleşmesi",
+      "tokenPlaceholder": "0x… token adresi",
+      "at": "Sahipler şu anda",
+      "now": "Şimdi (son blok)",
+      "date": "Bir tarih ve saat (UTC)",
+      "block": "Bir blok numarası",
+      "dateLabel": "Tarih ve saat (UTC)",
+      "blockLabel": "Blok numarası",
+      "start": "Anlık görüntü al",
+      "starting": "Başlatılıyor…",
+      "perDay": "Planınızda günde {count} anlık görüntü. Her biri token'ın tüm transfer geçmişini okur (en fazla 150.000 transfer).",
+      "queued": "Boş bir yer bekleniyor…",
+      "running": "Token'ın transfer geçmişi okunuyor… şu ana kadar {transfers} transfer",
+      "finishing": "En büyük bakiyeler token'la kontrol ediliyor…",
+      "errors": {
+        "token": "Bir token sözleşme adresi girin: 0x ve ardından 40 harf ve rakam.",
+        "dateMissing": "Bir tarih ve saat seçin.",
+        "blockMissing": "Bir blok numarası girin.",
+        "too-many": "Bu token'ın 150.000'den fazla transferi var; anlık görüntü için çok fazla. Bu anlık görüntü sayılmadı.",
+        "budget": "Anlık görüntüler 00:00 UTC'ye kadar duraklatıldı: bugünün veri kotası doldu. Bu anlık görüntü sayılmadı.",
+        "unavailable": "Anlık görüntüler şu anda bu ağda kullanılamıyor. Bu anlık görüntü sayılmadı.",
+        "not-token": "Bu adres bu ağda bir ERC-20 token'ı değil.",
+        "error": "Anlık görüntü tamamlanamadı. Sayılmadı; birkaç dakika sonra tekrar deneyin.",
+        "daily": "Bugünün {perDay} anlık görüntüsünü kullandınız. {time} UTC'den itibaren daha fazlası veya CRYPY Pro ile günde daha fazlası.",
+        "future": "O tarih veya blok henüz gelmedi ya da çok yeni. Daha önceki birini seçin.",
+        "busy": "Şu anda çok sayıda anlık görüntü çalışıyor. Birkaç dakika sonra tekrar deneyin.",
+        "network": "CRYPY'ye ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
+        "lost": "Bu anlık görüntü artık mevcut değil (bir saat saklanıyordu veya sunucu yeniden başladı). Tekrar alın."
+      },
+      "active": "Zaten çalışan bir anlık görüntünüz var. O gösteriliyor.",
+      "title": "{chain} üzerinde {symbol}, blok {block}",
+      "summary": {
+        "holders": "Sahipler",
+        "top10": "İlk 10'un payı",
+        "top50": "İlk 50'nin payı",
+        "supply": "Toplam arz"
+      },
+      "checked": "En büyük {count} bakiye bu blokta token'ın kendisiyle kontrol edildi.",
+      "notChecked": "Bakiyeler yalnızca transfer geçmişinden geliyor: CRYPY'nin erişebildiği hiçbir düğüm bunları kontrol etmek için bu bloğun durumunu saklamıyordu.",
+      "corrected": "{count} bakiye transfer geçmişine uymuyordu (rebase veya yansıma token'ı). Token'ın kendi değeri gösterilir ve işaretlenir.",
+      "shared": "Bu anlık görüntü biraz önce zaten alınmıştı, bu yüzden haklarınızdan birini kullanmadı.",
+      "locked": {
+        "title": "{holders} sahipten en büyük 50'si gösteriliyor",
+        "pro": "Tam liste ve dışa aktarımları CRYPY Pro'ya dahildir.",
+        "credits": "Tam listeyi {credits} tarama kredisiyle açın (her 100 sahip için 1).",
+        "unlock": "{credits} krediyle aç",
+        "signIn": "Açmak için cüzdanınızla giriş yapın",
+        "buy": "Tarama kredisi veya Pro alın",
+        "have": "{have} krediniz var.",
+        "notEnough": "{needed} krediye ihtiyacınız var, {have} krediniz var.",
+        "unlocking": "Açılıyor…",
+        "failed": "Şu anda açılamadı. Kredi alınmadı; tekrar deneyin."
+      },
+      "table": {
+        "rank": "#",
+        "address": "Adres",
+        "balance": "Bakiye",
+        "share": "Pay",
+        "type": "Tür"
+      },
+      "types": {
+        "wallet": "Cüzdan",
+        "delegated": "Cüzdan (EIP-7702)",
+        "contract": "Sözleşme"
+      },
+      "labels": {
+        "burn": "Yakım adresi",
+        "pool": "Likidite havuzu",
+        "locker": "Kilit sözleşmesi",
+        "token": "Token'ın kendisi",
+        "known": "Bilinen sözleşme"
+      },
+      "correctedMark": "Token'dan okundu (transferlerinden farklı)",
+      "hideContracts": "Yalnızca cüzdanlar (sözleşmeleri, havuzları, kilit sözleşmelerini ve yakım adreslerini gizle)",
+      "search": "Bir adres bul",
+      "showing": "{total} içinden {shown} gösteriliyor",
+      "more": "Daha fazla göster",
+      "export": {
+        "csv": "CSV",
+        "excel": "Excel",
+        "json": "JSON",
+        "loading": "{total} içinden {done} hazırlanıyor…",
+        "failed": "Dışa aktarım hazırlanamadı. Tekrar deneyin."
+      },
+      "csv": {
+        "rank": "Sıra",
+        "address": "Adres",
+        "balance": "Bakiye",
+        "share": "Arz payı",
+        "type": "Tür",
+        "label": "Etiket"
+      },
+      "again": "Yeni anlık görüntü",
+      "untyped": "Kontrol edilmedi"
     }
   },
   "seo": {
@@ -5815,7 +5954,9 @@
       "savedLists": "Haftalık yeniden tarama ve uyarılı kayıtlı listeler",
       "discoverWallets": "Token araması başına incelenen cüzdan",
       "discoveriesPerDay": "Günlük token araması",
-      "pastScans": "Geçmiş bir tarih veya bloktaki bakiyeler"
+      "pastScans": "Geçmiş bir tarih veya bloktaki bakiyeler",
+      "snapshotsPerDay": "Günlük sahip anlık görüntüsü",
+      "fullHolderLists": "Tam sahip listeleri ve dışa aktarımlar"
     },
     "yes": "Dahil",
     "no": "Dahil değil",
@@ -6056,7 +6197,8 @@
       "kinds": {
         "server-scan": "CRYPY sunucularında toplu tarama",
         "batch-revoke": "Toplu iptal",
-        "saved-scan": "Kayıtlı liste taraması"
+        "saved-scan": "Kayıtlı liste taraması",
+        "holder-snapshot": "Sahip anlık görüntüsü (tam liste)"
       },
       "size": "{wallets} cüzdan × {chains} ağ",
       "freeScan": "1 ücretsiz tarama",
