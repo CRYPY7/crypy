@@ -3445,6 +3445,80 @@
       },
       "securityLink": "See this token's security checks",
       "notSafe": "Trading activity says nothing about whether a token is safe. Check its security before buying."
+    },
+    "approvalHistory": {
+      "title": "Approval history",
+      "intro": "Every permission this wallet gave, including ones since revoked or used up, with dates. Read from the receipts of its transactions on request.",
+      "start": "Show approval history",
+      "perDay": "{count} histories a day on your plan; the same wallet within 10 minutes is free.",
+      "progress": "{chain}: {state}",
+      "states": {
+        "queued": "waiting",
+        "running": "reading transactions…",
+        "ok": "done",
+        "partial": "done (partly)",
+        "unavailable": "not available here",
+        "budget": "paused until 00:00 UTC (today's data allowance is used up)",
+        "failed": "couldn't be read"
+      },
+      "errors": {
+        "unavailable": "Approval history isn't available on this server.",
+        "daily": "You've used today's {perDay} approval histories. More from {time} UTC, or more with CRYPY Pro.",
+        "busy": "Many histories are being read right now. Try again in a few minutes.",
+        "network": "Couldn't reach CRYPY. Check your connection and try again.",
+        "lost": "This history is no longer available (kept for an hour). Read it again."
+      },
+      "summary": {
+        "grants": "Permissions found",
+        "active": "Still active",
+        "revoked": "Revoked",
+        "usedUp": "Used up or expired"
+      },
+      "missedTitle": "{count} active permissions the list above doesn't show",
+      "missedBody": "The list above finds approvals from outside lists, common apps and the last few hours of events; this history reads every transaction instead. Revoke these from the wallet or a revoke tool (the token and spender are shown below).",
+      "filterStatus": "Status",
+      "all": "All",
+      "status": {
+        "active": "Active",
+        "used-up": "Used up",
+        "revoked": "Revoked",
+        "expired": "Expired",
+        "unknown": "Couldn't check"
+      },
+      "allNetworks": "All networks",
+      "search": "Search token or spender",
+      "kinds": {
+        "token": "Token allowance",
+        "nft-all": "All NFTs of a collection",
+        "nft-one": "One NFT",
+        "permit2": "Permit2 allowance"
+      },
+      "now": "Now: {amount}",
+      "unlimited": "unlimited",
+      "approvedAll": "all items",
+      "notNow": "none",
+      "notInList": "Not in the list above",
+      "flagged": "On a drainer list",
+      "steps": {
+        "granted": "Approved",
+        "raised": "Raised",
+        "lowered": "Lowered",
+        "revoked": "Revoked",
+        "permit": "Approved by signature",
+        "spent": "Spent"
+      },
+      "itemId": "item #{id}",
+      "spends": "Uses by the spender: {count} (last {date})",
+      "spendsNoDate": "Uses by the spender: {count}",
+      "viewTx": "View",
+      "history": "Timeline",
+      "empty": "No permission changes were found in the transactions read.",
+      "noMatch": "Nothing matches.",
+      "coverageAll": "{chain}: all {count} transactions read.",
+      "older": "{chain}: older transactions weren't read (the newest 3,000 per network are). Permissions given before {date} may be missing.",
+      "notSeen": "Not shown: permits signed but never used (they leave no trace on-chain until someone uses them). Today's status is read on-chain for every permission found.",
+      "again": "Read again",
+      "unknownToken": "Unknown token"
     }
   },
   "wallet": {
@@ -5612,7 +5686,8 @@
         "label": "Label"
       },
       "again": "New snapshot",
-      "untyped": "Not checked"
+      "untyped": "Not checked",
+      "missing": "{amount} ({share} of the supply) isn't held by anyone in this list. Some tokens create or move coins without the standard Transfer event, so the addresses holding them don't appear in the transfer history and may be missing here."
     },
     "portfolioActivity": {
       "title": "Recent activity",

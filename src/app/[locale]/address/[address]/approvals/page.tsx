@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { AddressTabs } from "@/components/entity/address-tabs";
 import type { ApprovalsStrings } from "@/components/entity/approvals-shared";
 import { ApprovalsView } from "@/components/entity/approvals-view";
+import { ApprovalHistory, type ApprovalHistoryStrings } from "@/components/entity/approval-history";
 import { DelegationNotices } from "@/components/entity/delegation";
 import { ChainScopeBar } from "@/components/entity/chain-scope";
 import { EntityHeader, EntitySkeleton, Notice } from "@/components/entity/entity-parts";
@@ -135,6 +136,20 @@ async function ApprovalsContent({
         tokenPath={localePath(locale, "/token")}
         addressPath={localePath(locale, "/address")}
         fresh={t.raw("entity.freshness") as Record<string, string>}
+      />
+      <ApprovalHistory
+        s={t.raw("entity.approvalHistory") as ApprovalHistoryStrings}
+        address={result.address}
+        locale={locale}
+        chainNames={Object.fromEntries(liveChains.map((c) => [c.key, t(`chains.${c.key}`)]))}
+        listed={report.chains.flatMap((c) =>
+          c.approvals.map(
+            (a) => `${c.chain}:${a.kind}:${a.token.address.toLowerCase()}:${a.spender.address.toLowerCase()}`,
+          ),
+        )}
+        tokenPath={localePath(locale, "/token")}
+        addressPath={localePath(locale, "/address")}
+        txPath={localePath(locale, "/tx")}
       />
     </div>
   );

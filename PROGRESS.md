@@ -52,6 +52,52 @@ Last updated: 2026-12-04
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
 
+## Approval history (2026-12-04)
+
+Owner's choice. Deferred since M6 ("needs the Stage 2 indexer"): no free provider can search a wallet's Approval events
+across all history (Alchemy's free plan: 10 blocks a search, dRPC 100).
+
+- **How, at zero cost:** a probe (2026-12-04, Alchemy's public `docs-demo` key from the built-in browser) showed that
+  Alchemy's Transfers API with category `external` and `excludeZeroValue: false` lists zero-value contract calls (82
+  of Vitalik's latest 100 transactions), so every transaction a wallet sent can be listed. Per network: those
+  transactions (newest 3,000), plus transactions in which its tokens or NFTs left it without it sending them (signed
+  permits used by others, allowances spent); their receipts read from the free nodes in the normal rotation (no
+  Alchemy units); every ERC-20 Approval, ApprovalForAll, single-NFT Approval and Permit2 Approval / Permit / Lockdown
+  of the wallet decoded; a timeline per (token, spender): approved, raised, lowered, revoked, approved by signature,
+  and uses by the spender counted; today's allowance read on-chain in one multicall: active, used up, revoked,
+  expired.
+- **On the Approvals tab**, under the current list, on request: a background job (like Holder Snapshot; 2 at a time,
+  10 waiting, kept an hour, the same wallet shared for 10 minutes). Summary, filters (status, network, search),
+  timelines with transaction links, drainer-list flags, and **active permissions the list above doesn't show** pointed
+  out (that list comes from outside lists, common apps and the last few hours of events).
+- **Free for everyone** (basic safety): 3 histories a day without an account, 10 signed in, 30 with Pro; a day's use
+  is given back when no network could be read.
+- **Not shown (said on the page):** permits signed but never used; transactions older than the newest 3,000 per
+  network.
+- **Texts:** in 7 languages.
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: 841 passed (new: decoding of every event kind
+incl. Permit2 Lockdown and malformed logs, timelines, spends, statuses). Live, on free nodes: real USDT Approval events
+on Ethereum and BNB Chain re-found in their transactions' receipts by the decoder, every field matching. Build passed.
+Browser: the new test 2/2; full run 432 passed and 4 failed: transaction pages and the timestamp converter showing
+"couldn't reach the blockchain right now" (free public nodes refusing this workspace again) and the Transaction Preview
+hand-over, which passed when rerun with the Approvals tests (18/18).
+
+## Live check of today's features, and a Holder Snapshot fix (2026-12-04)
+
+Checked on crypy.org after the owner published (built-in browser, the site's own API):
+
+- **Token Market:** CAKE on BNB Chain: 8 pools found, the deepest (PancakeSwap v2 CAKE/WBNB) chosen, 6,000 transfers
+  covering about 37 hours, 1,055 trades in 24 hours, price 0.00282 WBNB. The newest trade (0.52 WBNB in, 184.18 CAKE
+  out) matches CRYPY's own reading of that transaction; its address is the receiving contract (a trading bot), as the
+  page notes say.
+- **Holder Snapshot:** FLX (Reflexer) on Ethereum at block 26,558,521: 75,822 transfers, 3,750 holders, every balance
+  matched the token's `balanceOf`, the Uniswap v2 pool labelled.
+- **Found:** the holders add up to 882,435 FLX of a 957,122 supply. FLX is a DSToken, whose `mint` emits `Mint`, not
+  `Transfer`; whoever received minted tokens and never moved them can't be seen in a transfer history. **Fixed:** the
+  result now says how much of the supply the list doesn't account for (when over 0.1%) and why (7 languages; browser
+  test updated, 4/4).
+
 ## Portfolio activity (2026-12-04)
 
 Owner's choice. (The Activity tab of an address already merged all 8 networks with filters and CSV; the gap was

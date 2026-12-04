@@ -3445,6 +3445,80 @@
       },
       "securityLink": "Bu token'ın güvenlik kontrollerini gör",
       "notSafe": "İşlem hareketleri bir token'ın güvenli olup olmadığı hakkında hiçbir şey söylemez. Almadan önce güvenliğini kontrol edin."
+    },
+    "approvalHistory": {
+      "title": "Onay geçmişi",
+      "intro": "Bu cüzdanın verdiği tüm izinler, sonradan iptal edilen veya tükenenler dahil, tarihleriyle. İstediğinizde işlemlerinin makbuzlarından okunur.",
+      "start": "Onay geçmişini göster",
+      "perDay": "Planınızda günde {count} geçmiş; aynı cüzdan 10 dakika içinde ücretsiz.",
+      "progress": "{chain}: {state}",
+      "states": {
+        "queued": "bekliyor",
+        "running": "işlemler okunuyor…",
+        "ok": "tamam",
+        "partial": "tamam (kısmen)",
+        "unavailable": "burada kullanılamıyor",
+        "budget": "00:00 UTC'ye kadar duraklatıldı (bugünün veri kotası doldu)",
+        "failed": "okunamadı"
+      },
+      "errors": {
+        "unavailable": "Onay geçmişi bu sunucuda kullanılamıyor.",
+        "daily": "Bugünün {perDay} onay geçmişini kullandınız. {time} UTC'den itibaren daha fazlası veya CRYPY Pro ile daha fazlası.",
+        "busy": "Şu anda çok sayıda geçmiş okunuyor. Birkaç dakika sonra tekrar deneyin.",
+        "network": "CRYPY'ye ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
+        "lost": "Bu geçmiş artık mevcut değil (bir saat saklanır). Tekrar okuyun."
+      },
+      "summary": {
+        "grants": "Bulunan izinler",
+        "active": "Hâlâ etkin",
+        "revoked": "İptal edildi",
+        "usedUp": "Tükendi veya süresi doldu"
+      },
+      "missedTitle": "Yukarıdaki listenin göstermediği {count} etkin izin",
+      "missedBody": "Yukarıdaki liste onayları dış listelerden, yaygın uygulamalardan ve son birkaç saatin olaylarından bulur; bu geçmiş ise her işlemi okur. Bunları cüzdandan veya bir iptal aracından iptal edin (token ve harcayıcı aşağıda gösterilir).",
+      "filterStatus": "Durum",
+      "all": "Tümü",
+      "status": {
+        "active": "Etkin",
+        "used-up": "Tükendi",
+        "revoked": "İptal edildi",
+        "expired": "Süresi doldu",
+        "unknown": "Kontrol edilemedi"
+      },
+      "allNetworks": "Tüm ağlar",
+      "search": "Token veya harcayıcı ara",
+      "kinds": {
+        "token": "Token izni",
+        "nft-all": "Bir koleksiyonun tüm NFT'leri",
+        "nft-one": "Tek NFT",
+        "permit2": "Permit2 izni"
+      },
+      "now": "Şimdi: {amount}",
+      "unlimited": "sınırsız",
+      "approvedAll": "tüm öğeler",
+      "notNow": "yok",
+      "notInList": "Yukarıdaki listede yok",
+      "flagged": "Bir drainer listesinde",
+      "steps": {
+        "granted": "Onaylandı",
+        "raised": "Artırıldı",
+        "lowered": "Azaltıldı",
+        "revoked": "İptal edildi",
+        "permit": "İmzayla onaylandı",
+        "spent": "Harcandı"
+      },
+      "itemId": "öğe #{id}",
+      "spends": "Harcayıcının kullanımları: {count} (son {date})",
+      "spendsNoDate": "Harcayıcının kullanımları: {count}",
+      "viewTx": "Gör",
+      "history": "Zaman çizelgesi",
+      "empty": "Okunan işlemlerde izin değişikliği bulunamadı.",
+      "noMatch": "Eşleşen yok.",
+      "coverageAll": "{chain}: {count} işlemin tamamı okundu.",
+      "older": "{chain}: daha eski işlemler okunmadı (ağ başına en yeni 3.000 okunur). {date} öncesinde verilen izinler eksik olabilir.",
+      "notSeen": "Gösterilmez: imzalanıp hiç kullanılmamış izinler (biri kullanana kadar zincirde iz bırakmazlar). Bulunan her iznin bugünkü durumu zincirden okunur.",
+      "again": "Tekrar oku",
+      "unknownToken": "Bilinmeyen token"
     }
   },
   "wallet": {
@@ -5612,7 +5686,8 @@
         "label": "Etiket"
       },
       "again": "Yeni anlık görüntü",
-      "untyped": "Kontrol edilmedi"
+      "untyped": "Kontrol edilmedi",
+      "missing": "{amount} (arzın {share} kadarı) bu listedeki kimsede değil. Bazı token'lar standart Transfer olayı olmadan coin oluşturur veya taşır; bu yüzden onları tutan adresler transfer geçmişinde görünmez ve burada eksik olabilir."
     },
     "portfolioActivity": {
       "title": "Son hareketler",

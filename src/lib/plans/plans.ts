@@ -38,6 +38,8 @@ export interface Limits {
   pastScans: boolean;
   /** Holder snapshots started per UTC day (each reads a token's whole transfer history). */
   snapshotsPerDay: number;
+  /** Approval histories a day (free for everyone: basic safety). */
+  approvalHistoriesPerDay: number;
   /** Full holder lists without spending credits (others see the 50 largest holders, or unlock with credits). */
   fullHolderLists: boolean;
 }
@@ -58,6 +60,7 @@ export const LIMITS: Record<Tier, Limits> = {
     discoveriesPerDay: 3,
     pastScans: false,
     snapshotsPerDay: 2,
+    approvalHistoriesPerDay: 3,
     fullHolderLists: false,
   },
   free: {
@@ -75,6 +78,7 @@ export const LIMITS: Record<Tier, Limits> = {
     discoveriesPerDay: 10,
     pastScans: false,
     snapshotsPerDay: 5,
+    approvalHistoriesPerDay: 10,
     fullHolderLists: false,
   },
   pro: {
@@ -92,6 +96,7 @@ export const LIMITS: Record<Tier, Limits> = {
     discoveriesPerDay: 50,
     pastScans: true,
     snapshotsPerDay: 10,
+    approvalHistoriesPerDay: 30,
     fullHolderLists: true,
   },
 };

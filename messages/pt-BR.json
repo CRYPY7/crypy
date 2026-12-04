@@ -3445,6 +3445,80 @@
       },
       "securityLink": "Ver as verificações de segurança deste token",
       "notSafe": "A atividade de negociação não diz nada sobre se um token é seguro. Verifique a segurança dele antes de comprar."
+    },
+    "approvalHistory": {
+      "title": "Histórico de aprovações",
+      "intro": "Todas as permissões que esta carteira deu, inclusive as já revogadas ou esgotadas, com datas. Lido dos recibos das suas transações quando você pede.",
+      "start": "Mostrar histórico de aprovações",
+      "perDay": "{count} históricos por dia no seu plano; a mesma carteira em até 10 minutos é grátis.",
+      "progress": "{chain}: {state}",
+      "states": {
+        "queued": "aguardando",
+        "running": "lendo transações…",
+        "ok": "pronto",
+        "partial": "pronto (em parte)",
+        "unavailable": "não disponível aqui",
+        "budget": "pausado até 00:00 UTC (a cota de dados de hoje acabou)",
+        "failed": "não foi possível ler"
+      },
+      "errors": {
+        "unavailable": "O histórico de aprovações não está disponível neste servidor.",
+        "daily": "Você usou os {perDay} históricos de aprovações de hoje. Mais a partir das {time} UTC, ou mais com o CRYPY Pro.",
+        "busy": "Muitos históricos estão sendo lidos agora. Tente em alguns minutos.",
+        "network": "Não foi possível conectar ao CRYPY. Verifique sua conexão e tente de novo.",
+        "lost": "Este histórico não está mais disponível (fica guardado por uma hora). Leia de novo."
+      },
+      "summary": {
+        "grants": "Permissões encontradas",
+        "active": "Ainda ativas",
+        "revoked": "Revogadas",
+        "usedUp": "Esgotadas ou expiradas"
+      },
+      "missedTitle": "{count} permissões ativas que a lista acima não mostra",
+      "missedBody": "A lista acima encontra aprovações em listas externas, apps comuns e nas últimas horas de eventos; este histórico lê cada transação. Revogue-as pela carteira ou por uma ferramenta de revogação (o token e o gastador aparecem abaixo).",
+      "filterStatus": "Status",
+      "all": "Todas",
+      "status": {
+        "active": "Ativa",
+        "used-up": "Esgotada",
+        "revoked": "Revogada",
+        "expired": "Expirada",
+        "unknown": "Não verificada"
+      },
+      "allNetworks": "Todas as redes",
+      "search": "Buscar token ou gastador",
+      "kinds": {
+        "token": "Permissão de token",
+        "nft-all": "Todos os NFTs de uma coleção",
+        "nft-one": "Um NFT",
+        "permit2": "Permissão do Permit2"
+      },
+      "now": "Agora: {amount}",
+      "unlimited": "ilimitada",
+      "approvedAll": "todos os itens",
+      "notNow": "nenhuma",
+      "notInList": "Não está na lista acima",
+      "flagged": "Em uma lista de drainers",
+      "steps": {
+        "granted": "Aprovada",
+        "raised": "Aumentada",
+        "lowered": "Reduzida",
+        "revoked": "Revogada",
+        "permit": "Aprovada por assinatura",
+        "spent": "Gasta"
+      },
+      "itemId": "item #{id}",
+      "spends": "Usos pelo gastador: {count} (último {date})",
+      "spendsNoDate": "Usos pelo gastador: {count}",
+      "viewTx": "Ver",
+      "history": "Linha do tempo",
+      "empty": "Nenhuma mudança de permissão foi encontrada nas transações lidas.",
+      "noMatch": "Nada corresponde.",
+      "coverageAll": "{chain}: todas as {count} transações foram lidas.",
+      "older": "{chain}: transações mais antigas não foram lidas (as 3.000 mais recentes por rede são). Permissões dadas antes de {date} podem estar faltando.",
+      "notSeen": "Não aparecem: permissões assinadas e nunca usadas (não deixam rastro na rede até alguém usá-las). O status de hoje é lido na rede para cada permissão encontrada.",
+      "again": "Ler de novo",
+      "unknownToken": "Token desconhecido"
     }
   },
   "wallet": {
@@ -5612,7 +5686,8 @@
         "label": "Rótulo"
       },
       "again": "Novo snapshot",
-      "untyped": "Não verificado"
+      "untyped": "Não verificado",
+      "missing": "{amount} ({share} da oferta) não está com ninguém desta lista. Alguns tokens criam ou movem moedas sem o evento Transfer padrão, então os endereços que as têm não aparecem no histórico de transferências e podem estar faltando aqui."
     },
     "portfolioActivity": {
       "title": "Atividade recente",

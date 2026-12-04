@@ -3445,6 +3445,80 @@
       },
       "securityLink": "Xem các kiểm tra bảo mật của token này",
       "notSafe": "Hoạt động giao dịch không cho biết token có an toàn hay không. Hãy kiểm tra bảo mật trước khi mua."
+    },
+    "approvalHistory": {
+      "title": "Lịch sử phê duyệt",
+      "intro": "Mọi quyền mà ví này đã cấp, kể cả quyền đã thu hồi hoặc đã dùng hết, kèm ngày giờ. Đọc từ biên nhận các giao dịch của ví khi bạn yêu cầu.",
+      "start": "Hiện lịch sử phê duyệt",
+      "perDay": "{count} lần mỗi ngày với gói của bạn; cùng một ví trong 10 phút thì miễn phí.",
+      "progress": "{chain}: {state}",
+      "states": {
+        "queued": "đang chờ",
+        "running": "đang đọc giao dịch…",
+        "ok": "xong",
+        "partial": "xong (một phần)",
+        "unavailable": "không có ở đây",
+        "budget": "tạm dừng đến 00:00 UTC (hạn mức dữ liệu hôm nay đã hết)",
+        "failed": "không đọc được"
+      },
+      "errors": {
+        "unavailable": "Lịch sử phê duyệt không có trên máy chủ này.",
+        "daily": "Bạn đã dùng hết {perDay} lần đọc lịch sử phê duyệt hôm nay. Có thêm từ {time} UTC, hoặc nhiều hơn với CRYPY Pro.",
+        "busy": "Hiện có nhiều lịch sử đang được đọc. Hãy thử lại sau vài phút.",
+        "network": "Không thể kết nối CRYPY. Kiểm tra kết nối và thử lại.",
+        "lost": "Lịch sử này không còn nữa (chỉ giữ một giờ). Hãy đọc lại."
+      },
+      "summary": {
+        "grants": "Quyền tìm thấy",
+        "active": "Vẫn hiệu lực",
+        "revoked": "Đã thu hồi",
+        "usedUp": "Đã dùng hết hoặc hết hạn"
+      },
+      "missedTitle": "{count} quyền đang hiệu lực mà danh sách phía trên không hiện",
+      "missedBody": "Danh sách phía trên tìm phê duyệt từ các danh sách bên ngoài, ứng dụng phổ biến và sự kiện vài giờ gần nhất; lịch sử này đọc từng giao dịch. Hãy thu hồi chúng trong ví hoặc công cụ thu hồi (token và bên được cấp quyền hiện bên dưới).",
+      "filterStatus": "Trạng thái",
+      "all": "Tất cả",
+      "status": {
+        "active": "Hiệu lực",
+        "used-up": "Đã dùng hết",
+        "revoked": "Đã thu hồi",
+        "expired": "Hết hạn",
+        "unknown": "Chưa kiểm tra được"
+      },
+      "allNetworks": "Mọi mạng",
+      "search": "Tìm token hoặc bên được cấp quyền",
+      "kinds": {
+        "token": "Quyền dùng token",
+        "nft-all": "Mọi NFT của một bộ sưu tập",
+        "nft-one": "Một NFT",
+        "permit2": "Quyền Permit2"
+      },
+      "now": "Hiện tại: {amount}",
+      "unlimited": "không giới hạn",
+      "approvedAll": "mọi vật phẩm",
+      "notNow": "không có",
+      "notInList": "Không có trong danh sách phía trên",
+      "flagged": "Có trong danh sách drainer",
+      "steps": {
+        "granted": "Đã cấp",
+        "raised": "Đã tăng",
+        "lowered": "Đã giảm",
+        "revoked": "Đã thu hồi",
+        "permit": "Cấp bằng chữ ký",
+        "spent": "Đã dùng"
+      },
+      "itemId": "vật phẩm #{id}",
+      "spends": "Số lần bên được cấp quyền sử dụng: {count} (gần nhất {date})",
+      "spendsNoDate": "Số lần bên được cấp quyền sử dụng: {count}",
+      "viewTx": "Xem",
+      "history": "Dòng thời gian",
+      "empty": "Không tìm thấy thay đổi quyền nào trong các giao dịch đã đọc.",
+      "noMatch": "Không có kết quả phù hợp.",
+      "coverageAll": "{chain}: đã đọc toàn bộ {count} giao dịch.",
+      "older": "{chain}: chưa đọc các giao dịch cũ hơn (mỗi mạng đọc 3.000 giao dịch mới nhất). Có thể thiếu các quyền được cấp trước {date}.",
+      "notSeen": "Không hiện: các quyền đã ký nhưng chưa từng được dùng (chúng không để lại dấu vết trên chuỗi cho đến khi có người dùng). Trạng thái hôm nay của mỗi quyền tìm thấy được đọc trên chuỗi.",
+      "again": "Đọc lại",
+      "unknownToken": "Token không xác định"
     }
   },
   "wallet": {
@@ -5612,7 +5686,8 @@
         "label": "Nhãn"
       },
       "again": "Ảnh chụp mới",
-      "untyped": "Chưa kiểm tra"
+      "untyped": "Chưa kiểm tra",
+      "missing": "{amount} ({share} tổng cung) không thuộc về ai trong danh sách này. Một số token tạo hoặc chuyển coin mà không phát sự kiện Transfer chuẩn, nên các địa chỉ đang giữ chúng không xuất hiện trong lịch sử chuyển và có thể bị thiếu ở đây."
     },
     "portfolioActivity": {
       "title": "Hoạt động gần đây",

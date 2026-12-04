@@ -68,6 +68,8 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
     chart, trades and liquidity changes from Alchemy's transfer history of each pool (see M5.5 below).
 19. **Portfolio activity** (owner's choice 2026-12-04; "multichain activity" already existed per address): ✅ built
     2026-12-04 — one feed for all Portfolio wallets on every network, own moves shown once, filters and CSV.
+20. **Approval history** (owner's choice 2026-12-04): ✅ built 2026-12-04 — every permission a wallet gave, from the
+    receipts of its own transactions (listed by Alchemy's Transfers API), with timelines and today's status.
 
 ### Stage L — later
 
@@ -370,7 +372,7 @@ mistyped lines are caught; CSV opens correctly in Excel and Google Sheets; page 
 | M5 Token Security             | Contract age and creator                                                                                                                                                                                                                                         | M5.5 Stage 2 indexer                      |
 | M5 Token Security             | Source verification on block explorers (today Sourcify only). Etherscan's free plan forbids commercial use; options: (a) keep Sourcify only, (b) Etherscan's paid commercial plan once revenue allows, (c) another free source if its terms allow commercial use | Owner decision                            |
 | M5 Token Security             | More lockers: GemPad, Mudra, DXLock personal lockers (official addresses and read methods to be confirmed)                                                                                                                                                       | When addresses are confirmed              |
-| M6 Approvals                  | Complete approval history (every Approval event a wallet ever emitted; free nodes search only recent blocks, so approvals that GoPlus doesn't list and that aren't on a token the wallet holds may be missing)                                                   | M5.5 Stage 2 indexer                      |
+| M6 Approvals                  | Complete approval history: ✅ built 2026-12-04 as its own section (newest 3,000 transactions per network). Still open: feeding what it finds into the main list automatically                                                                                    | Next approvals work                       |
 | M6 Approvals                  | "New contract" reason when GoPlus doesn't know the spender's creation time (needs CRYPY's own contract-age data)                                                                                                                                                 | M5.5 Stage 2 indexer                      |
 | M6 Approvals                  | Single-item NFT approvals (`approve(tokenId)`) and Permit2 signed permits not yet used on-chain                                                                                                                                                                  | M7                                        |
 | M6 Approvals                  | Revoke tested on a testnet (needs testnet support in the chain registry); mainnet revoke tested only with a rejected wallet request in browser tests                                                                                                             | M7 (testnets) / owner check               |

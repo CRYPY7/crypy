@@ -1312,6 +1312,27 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
   networks' cursors (`chain:next,…`); filters, CSV (`csvCell`), plan limits `activityOlderPages` / `activityExport`.
   Strings `utilities.portfolioActivity` (passed from `workspace.tsx` with `txPrefix`).
 
+## 12zg. Approval history (2026-12-04)
+
+- **Pure (`lib/approvals/history.ts`):** `TOPICS`; `readApprovalLogs(logs, owner, base, permit2)` (ERC-20 Approval with 3
+  topics, ERC-721 single-item Approval with 4, ApprovalForAll, Permit2 Approval / Permit with the token in topic 2 and
+  amount + expiration in data, Permit2 Lockdown with token and spender in data; only the owner's; malformed skipped);
+  `buildHistories` (per chain + kind + token + spender, oldest first: granted / raised / lowered / revoked / permit; a
+  lower allowance in a transaction the wallet didn't send counts as a spend, not a step); `statusOf` (active, used-up,
+  revoked, expired for Permit2, unknown). Answer types `ChainHistory`, `HistoryRow`.
+- **Server (`server/approval-history/service.ts`):** jobs in memory (`MAX_RUNNING` 2, `MAX_QUEUED` 10, `KEEP_MS` 1 h,
+  shared 10 min per wallet + networks). Per network, one after another: `alchemy_getAssetTransfers` (`external`,
+  `excludeZeroValue: false`, 3 pages; and `erc20/erc721/erc1155` from the wallet, 2 pages) → transaction refs (`txRefs`,
+  own transactions win) → `eth_getTransactionReceipt` through `getEvmClient` (8 at a time, newest 3,000) → decode →
+  histories → one multicall of today's allowances (`allowance`, `isApprovedForAll`, `getApproved(id)`, Permit2
+  `allowance`) → token details, known names, `addressFlags`. States per network: ok, partial (older not read or some
+  receipts failed), unavailable (no Alchemy), budget, failed. Outcome tool `approval-history`.
+- **API:** `POST /api/v1/approval-history {address, chains?}` (same origin, `scanStartLimiter`, `takeUse` with
+  `approvalHistoriesPerDay`; refusals `unavailable`, `active`, `daily`, `busy`), `GET /api/v1/approval-history/{id}`
+  (`scanPollLimiter`; gives the day's use back once when no network could be read).
+- **Page:** `components/entity/approval-history.tsx` on `/address/[address]/approvals` with `listed` = the report's
+  (chain, kind, token, spender) keys, to mark active permissions the list doesn't show.
+
 ## 13. Performance budget
 
 Rules added in M9 (accessibility and speed):

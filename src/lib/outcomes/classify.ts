@@ -32,6 +32,7 @@ export type OutcomeTool =
   | "batch-discover"
   | "holder-snapshot"
   | "token-market"
+  | "approval-history"
   | "account"
   | "pages";
 
@@ -58,6 +59,7 @@ export const OUTCOME_TOOLS: readonly OutcomeTool[] = [
   "batch-discover",
   "holder-snapshot",
   "token-market",
+  "approval-history",
   "account",
   "pages",
 ];
@@ -223,6 +225,15 @@ export function classifyMarket(r: {
   return partialOrFull([
     ...(r.coverage.stale ? ["history not refreshed"] : []),
     ...(r.pools.length === 0 ? ["no pools found"] : []),
+  ]);
+}
+
+export function classifyApprovalHistory(chains: { chain: string; state: string }[]): Classified {
+  const bad = chains.filter((c) => c.state === "failed" || c.state === "budget");
+  if (chains.length > 0 && bad.length === chains.length) return { outcome: "error", reasons: ["no network read"] };
+  return partialOrFull([
+    ...bad.map((c) => `${c.chain} ${c.state}`),
+    ...chains.filter((c) => c.state === "partial").map((c) => `${c.chain} partial`),
   ]);
 }
 

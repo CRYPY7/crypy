@@ -434,6 +434,15 @@ function SnapshotResult({
   };
 
   const { summary } = data;
+  // Tokens created or moved without a standard Transfer event never show in a transfer history, so their holders
+  // can be missing from the list: say how much of the supply the list doesn't account for (over 0.1%).
+  const missing = (() => {
+    if (summary.totalSupply === null) return null;
+    const supply = BigInt(summary.totalSupply);
+    const gap = supply - BigInt(summary.held);
+    if (supply <= 0n || gap * 1000n <= supply) return null;
+    return { amount: gap.toString(), share: Number((gap * 1_000_000n) / supply) / 1_000_000 };
+  })();
   const cards: [string, string][] = [
     [s.summary.holders, number.format(summary.holders)],
     [s.summary.top10, summary.top10 === null ? "—" : percent.format(summary.top10)],
@@ -472,6 +481,14 @@ function SnapshotResult({
             </div>
           ))}
         </dl>
+        {missing && (
+          <p className="rounded-xl border border-high/40 bg-high/10 px-3 py-2 text-sm" data-testid="snapshot-missing">
+            {fill(s.missing, {
+              amount: `${formatAmount(missing.amount, decimals, locale, 2)} ${symbol ?? ""}`.trim(),
+              share: percent.format(missing.share),
+            })}
+          </p>
+        )}
         <ul className="flex flex-col gap-1 text-xs text-muted-foreground">
           <li>{data.checked ? fill(s.checked, { count: number.format(summary.verified) }) : s.notChecked}</li>
           {summary.corrected > 0 && <li>{fill(s.corrected, { count: number.format(summary.corrected) })}</li>}

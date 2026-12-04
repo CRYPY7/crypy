@@ -83,6 +83,8 @@ test("Holder Snapshot follows a job, shows the free preview and unlocks the full
   await expect(result).toContainText("PEPE on Ethereum at block 21,000,000", { timeout: 10_000 });
   expect(started).toEqual([{ chain: "ethereum", token: TOKEN }]);
   await expect(result.getByTestId("holder-row")).toHaveCount(50);
+  // The fixed answer's holders hold far less than the supply: the page says so.
+  await expect(page.getByTestId("snapshot-missing")).toContainText("isn't held by anyone in this list");
   await expect(result).toContainText("Liquidity pool: Uniswap v2");
   await expect(page.getByTestId("snapshot-locked")).toContainText("Showing the 50 largest of 120 holders");
   await expect(page.getByTestId("snapshot-export")).toHaveCount(0);
