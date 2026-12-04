@@ -321,6 +321,13 @@ test("after a scan: wallets that can't pay gas, ENS names and other tokens they 
   await discovery.getByRole("button", { name: "Add to scan" }).click();
   await expect(discovery).toContainText("In the scan");
   await expect(discovery).toContainText("1 tokens added. Scan again");
+  // When CRYPY's daily allowance at its token index is used up, the search stops with a clear reason.
+  await page.unroute("**/api/v1/batch-discover");
+  await page.route("**/api/v1/batch-discover", (route) =>
+    route.fulfill({ json: { ok: true, data: { refused: "budget", resetsAt: "2026-12-05T00:00:00.000Z" } } }),
+  );
+  await discovery.getByRole("button", { name: "Find tokens" }).click();
+  await expect(discovery.getByRole("alert")).toContainText("paused until 00:00 UTC. This search wasn't counted.");
   // Only the scanned wallets' addresses are sent, never their labels.
   expect(JSON.stringify(discoverBodies)).not.toContain("Hot");
 });

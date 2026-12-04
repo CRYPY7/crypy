@@ -3891,7 +3891,8 @@
             "unavailable": "La búsqueda de tokens no está disponible ahora mismo en estas redes.",
             "gone": "Esta búsqueda terminó (CRYPY se actualizó o tardó más de 30 minutos). Iníciala de nuevo.",
             "error": "Ahora mismo no se pudo hacer la búsqueda de tokens. Inténtalo de nuevo en un momento.",
-            "rateLimited": "Demasiadas solicitudes en poco tiempo. Espera un minuto y vuelve a intentarlo."
+            "rateLimited": "Demasiadas solicitudes en poco tiempo. Espera un minuto y vuelve a intentarlo.",
+            "budget": "La asignación diaria de CRYPY en su índice de tokens (Alchemy) se agotó, así que la búsqueda de tokens está en pausa hasta las 00:00 UTC. Esta búsqueda no se contó."
           },
           "seePro": "Ver Pro",
           "privacy": "Las direcciones se envían al servidor de CRYPY y a Alchemy para buscar sus tokens. No se guardan.",

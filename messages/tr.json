@@ -3891,7 +3891,8 @@
             "unavailable": "Token bulma bu ağlarda şu anda kullanılamıyor.",
             "gone": "Bu arama sona erdi (CRYPY güncellendi ya da 30 dakikayı aştı). Yeniden başlatın.",
             "error": "Token bulma şu anda yapılamadı. Biraz sonra tekrar deneyin.",
-            "rateLimited": "Kısa sürede çok fazla istek. Bir dakika bekleyip tekrar deneyin."
+            "rateLimited": "Kısa sürede çok fazla istek. Bir dakika bekleyip tekrar deneyin.",
+            "budget": "CRYPY'nin token dizinindeki (Alchemy) günlük kotası doldu, bu yüzden token bulma 00:00 UTC'ye kadar duraklatıldı. Bu arama sayılmadı."
           },
           "seePro": "Pro'yu gör",
           "privacy": "Cüzdan adresleri tokenlarını bulmak için CRYPY'nin sunucusuna ve Alchemy'ye gönderilir. Saklanmaz.",

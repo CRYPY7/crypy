@@ -3891,7 +3891,8 @@
             "unavailable": "Token discovery isn't available on these networks right now.",
             "gone": "This search ended (CRYPY was updated or it took over 30 minutes). Start it again.",
             "error": "Token discovery couldn't be run right now. Try again in a moment.",
-            "rateLimited": "Too many requests in a short time. Wait a minute and try again."
+            "rateLimited": "Too many requests in a short time. Wait a minute and try again.",
+            "budget": "CRYPY's daily allowance at its token index (Alchemy) is used up, so token discovery is paused until 00:00 UTC. This search wasn't counted."
           },
           "seePro": "See Pro",
           "privacy": "The wallet addresses are sent to CRYPY's server and Alchemy to look up their tokens. They aren't stored.",

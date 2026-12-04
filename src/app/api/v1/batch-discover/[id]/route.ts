@@ -4,7 +4,10 @@ import { classifyDiscovery } from "@/lib/outcomes/classify";
 import { DISCOVER_CHUNK, DISCOVER_PRICED } from "@/modules/tools/batch-balance/extras";
 import { sameOrigin } from "@/server/auth/request";
 import {
+  DiscoveryBudgetSpent,
   DiscoveryUnavailable,
+  claimRefund,
+  giveBackToRun,
   discoverChunk,
   discoveredPrices,
   hasRun,
@@ -14,7 +17,8 @@ import { readBodyJson } from "@/server/http/body";
 import { redactKeys } from "@/server/redact";
 import { fail, ok } from "@/server/http/response";
 import { observe } from "@/server/outcomes/record";
-import { requestAccess } from "@/server/plans/access";
+import { nextUtcMidnight } from "@/lib/plans/plans";
+import { requestAccess, returnUse } from "@/server/plans/access";
 import { bulkLookupLimiter, clientKey } from "@/server/rate-limit";
 
 const address = z.string().regex(/^0x[0-9a-fA-F]{40}$/);
@@ -55,8 +59,19 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     const wallets = [...new Set(input.addresses.map((a) => a.toLowerCase()))];
     const check = takeFromRun(id, access.subject, input.chain, wallets.length);
     if (check !== "ok") return ok({ refused: check }, { sources: [] });
-    const chunk = await observe("batch-discover", () => discoverChunk(input.chain, wallets), classifyDiscovery);
-    return ok(chunk, { sources: ["alchemy", "rpc"] });
+    try {
+      const chunk = await observe("batch-discover", () => discoverChunk(input.chain, wallets), classifyDiscovery);
+      return ok(chunk, { sources: ["alchemy", "rpc"] });
+    } catch (error) {
+      // Nothing was read: the run keeps these wallets for another try.
+      giveBackToRun(id, wallets.length);
+      if (error instanceof DiscoveryBudgetSpent) {
+        // Alchemy's allowance for today is used up: the day's search is given back once.
+        if (claimRefund(id)) await returnUse(access.subject, "token-discovery").catch(() => {});
+        return ok({ refused: "budget" as const, resetsAt: nextUtcMidnight().toISOString() }, { sources: [] });
+      }
+      throw error;
+    }
   } catch (error) {
     if (!(error instanceof DiscoveryUnavailable))
       console.error(

@@ -141,3 +141,16 @@ describe("discovery runs", () => {
     expect(takeFromRun("0".repeat(32), "v:me", "bsc", 1, 1_000)).toBe("gone");
   });
 });
+
+describe("discovery runs give back what failed", () => {
+  it("returns look-ups and the day's search once", async () => {
+    const { startRun, takeFromRun, giveBackToRun, claimRefund } = await import("@/server/batch-scan/discover");
+    const id = startRun("v:x", ["ethereum"], 2, 1_000);
+    expect(takeFromRun(id, "v:x", "ethereum", 2, 1_000)).toBe("ok");
+    expect(takeFromRun(id, "v:x", "ethereum", 1, 1_000)).toBe("spent");
+    giveBackToRun(id, 2);
+    expect(takeFromRun(id, "v:x", "ethereum", 2, 1_000)).toBe("ok");
+    expect(claimRefund(id)).toBe(true);
+    expect(claimRefund(id)).toBe(false);
+  });
+});

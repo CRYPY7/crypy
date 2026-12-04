@@ -52,6 +52,26 @@ Last updated: 2026-12-03
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
 
+## Fix: Alchemy units over-counted; token discovery when the allowance is used up (2026-12-04)
+
+Found from the owner's server log (`BudgetExhaustedError: Daily budget used up for alchemy`), /admin (928,426 of
+923,142 units today) and Alchemy's dashboard (about 1.26M units this month in total, about 345k forecast for today).
+
+- **Cause:** CRYPY counted the Portfolio API's "Token Balances By Wallet" call (wallet chain discovery on address
+  pages, R2) at 1,000 units; Alchemy's table says 200. With about 725 such calls today, CRYPY counted about 580k units
+  that Alchemy never charged, so it stopped using Alchemy for the day while about two-thirds of the real allowance was
+  left. Now 200, and the table also lists eth_simulateV1 (40), eth_feeHistory (10), alchemy_getTokenMetadata (10) and
+  the common 20-unit methods (checked against Alchemy's published table 2026-12-04).
+- **Token discovery:** a run isn't started (and the day's search isn't counted) when Alchemy's allowance is used up;
+  a run that hits it stops with "paused until 00:00 UTC. This search wasn't counted." and gives the search back
+  once; a failed chunk gives its wallets back to the run, so retries don't end it as "ended" (what the owner saw).
+- **Owner step:** today's counter in the database still holds the old, too-high number. After the update, set it to
+  Alchemy's figure (see the reply on 2026-12-04); from then on the processes add their own counts to it.
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: 817 passed, 85 skipped (new: Alchemy unit
+costs, run give-backs). Build passed. Browser, full run: 424 passed, 20 skipped, 0 failed (new: the discovery
+"allowance used up" message).
+
 ## Batch Scanner: balances at a past date or block (Part B, 2026-12-04)
 
 Owner: "build next" (away; the last open Batch Scanner Part B item was taken).

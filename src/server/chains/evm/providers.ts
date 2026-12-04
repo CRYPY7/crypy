@@ -44,12 +44,20 @@ const ALCHEMY_CU: Record<string, number> = {
   eth_chainId: 0,
   eth_call: 26,
   eth_getLogs: 60,
+  eth_getBalance: 20,
+  eth_getCode: 20,
+  eth_getBlockByNumber: 20,
+  eth_getTransactionReceipt: 20,
+  eth_getTransactionByHash: 20,
+  eth_feeHistory: 10,
+  eth_simulateV1: 40,
   alchemy_getTokenBalances: 20,
+  alchemy_getTokenMetadata: 10,
   alchemy_getAssetTransfers: 120,
-  // R2 discovery, "Token Balances By Wallet" (balances only, no metadata): counted high (the related "Tokens By Wallet"
-  // cost 360–920 per request on the owner's dashboard, 2026-11-26) until the dashboard shows its real cost (method
-  // "data/assets/tokens/balances/by-address").
-  portfolio_balancesByAddress: 1_000,
+  // R2 discovery, Portfolio API "Token Balances By Wallet" (data/assets/tokens/balances/by-address): 200 per Alchemy's
+  // table (checked 2026-12-04). It was counted at 1,000 until then, which made CRYPY think today's allowance was used
+  // up while Alchemy's dashboard showed about a third of it (owner's screenshots, 2026-12-04).
+  portfolio_balancesByAddress: 200,
 };
 const DEFAULT_CU = 20;
 

@@ -5,7 +5,7 @@ import { spamReason } from "@/lib/portfolio/holdings";
 import type { DiscoverChunk } from "@/modules/tools/batch-balance/extras";
 import { listTokensFromAlchemy } from "@/server/chains/evm/balances";
 import { getOnchainPrices } from "@/server/chains/evm/prices";
-import { getEvmClient, providersFor } from "@/server/chains/evm/providers";
+import { BudgetExhaustedError, budgetExhausted, getEvmClient, providersFor } from "@/server/chains/evm/providers";
 import { evmTokenDetails } from "@/server/chains/evm/token-details";
 import { redactKeys } from "@/server/redact";
 
@@ -39,12 +39,26 @@ interface Run {
   /** Wallet × chain look-ups still allowed. */
   left: number;
   until: number;
+  /** The day's search was given back (Alchemy's allowance ran out during the run). */
+  refunded?: boolean;
 }
 
 const holder = globalThis as unknown as { __crypyDiscoveryRuns?: Map<string, Run> };
 const runs = (holder.__crypyDiscoveryRuns ??= new Map<string, Run>());
 
 export class DiscoveryUnavailable extends Error {}
+
+/** Alchemy's daily allowance (shared by every chain) is used up: discovery waits for the next UTC day. */
+export class DiscoveryBudgetSpent extends Error {}
+
+/** Whether Alchemy's daily allowance still has room on any of these chains (checked before a run starts). */
+export function discoveryHasBudget(chains: readonly string[]): boolean {
+  return chains.some((key) => {
+    const chain = getChain(key);
+    const provider = chain && providersFor(chain).find((p) => p.kind === "alchemy");
+    return !!provider && !budgetExhausted(provider);
+  });
+}
 
 /** Chains where discovery works (Alchemy has a token index there). */
 export function discoveryChains(chains: readonly ChainConfig[]): string[] {
@@ -60,6 +74,20 @@ export function startRun(subject: string, chains: string[], wallets: number, now
 }
 
 export type RunCheck = "ok" | "gone" | "spent" | "chain";
+
+/** True once per run: the first time the run's daily search is to be given back. */
+export function claimRefund(id: string): boolean {
+  const run = runs.get(id);
+  if (!run || run.refunded) return false;
+  run.refunded = true;
+  return true;
+}
+
+/** Gives look-ups back to a run when they couldn't be done (a failed chunk is tried again). */
+export function giveBackToRun(id: string, count: number): void {
+  const run = runs.get(id);
+  if (run) run.left += count;
+}
 
 /** Takes `count` look-ups from a run, if it still exists, belongs to `subject` and covers the chain. */
 export function takeFromRun(id: string, subject: string, chain: string, count: number, now = Date.now()): RunCheck {
@@ -95,6 +123,7 @@ export async function discoverChunk(chainKey: string, wallets: readonly string[]
   let failed = 0;
   let truncated = 0;
   let reason = "";
+  let budget = 0;
   await eachLimited(wallets, CONCURRENCY, async (wallet) => {
     try {
       const list = await listTokensFromAlchemy(provider, wallet, undefined, 1);
@@ -108,11 +137,14 @@ export async function discoverChunk(chainKey: string, wallets: readonly string[]
       }
     } catch (error) {
       failed++;
+      if (error instanceof BudgetExhaustedError) budget++;
       reason ||= error instanceof Error ? `${error.name}: ${error.message}`.slice(0, 200) : String(error);
     }
   });
   if (failed > 0) logFailure(chain.key, failed, wallets.length, reason);
-  if (wallets.length > 0 && failed === wallets.length) throw new DiscoveryUnavailable();
+  if (wallets.length > 0 && failed === wallets.length) {
+    throw budget === failed ? new DiscoveryBudgetSpent() : new DiscoveryUnavailable();
+  }
   const addresses = [...totals.keys()];
   const details: Map<string, { name: string; symbol: string; decimals: number } | null> | null = addresses.length
     ? await Promise.race([

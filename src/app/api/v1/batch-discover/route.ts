@@ -3,7 +3,7 @@ import { z } from "zod";
 import { getChain, liveChains } from "@/config/chains";
 import { nextUtcMidnight } from "@/lib/plans/plans";
 import { sameOrigin } from "@/server/auth/request";
-import { discoveryChains, startRun } from "@/server/batch-scan/discover";
+import { discoveryChains, discoveryHasBudget, startRun } from "@/server/batch-scan/discover";
 import { readBodyJson } from "@/server/http/body";
 import { fail, ok } from "@/server/http/response";
 import { requestAccess, takeUse } from "@/server/plans/access";
@@ -30,6 +30,10 @@ export async function POST(request: NextRequest) {
   if (configs.some((c) => !c || c.family !== "evm" || c.status !== "live")) return fail("INVALID_INPUT");
   const chains = discoveryChains(liveChains.filter((c) => asked.includes(c.key)));
   if (chains.length === 0) return ok({ refused: "unavailable" as const }, { sources: [] });
+  // Alchemy's daily allowance is used up: refuse before a daily search is counted.
+  if (!discoveryHasBudget(chains)) {
+    return ok({ refused: "budget" as const, resetsAt: nextUtcMidnight().toISOString() }, { sources: [] });
+  }
   const access = await requestAccess(request);
   const wallets = Math.min(parsed.data.wallets, access.limits.discoverWallets);
   if (!(await takeUse(access.subject, "token-discovery", access.limits.discoveriesPerDay))) {

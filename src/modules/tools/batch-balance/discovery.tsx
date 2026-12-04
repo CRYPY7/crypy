@@ -28,7 +28,7 @@ import type { ScanAsset, ScanRow } from "./results";
 import type { BatchChain, BatchStrings } from "./widget";
 
 type Answer<T> = { ok: true; data: T } | { ok: false; error: { code: string } };
-type Refusal = { refused: "daily" | "unavailable" | "gone" | "spent" | "chain"; perDay?: number };
+type Refusal = { refused: "daily" | "unavailable" | "gone" | "spent" | "chain" | "budget"; perDay?: number };
 
 /** A POST that never throws: a page instead of JSON (a proxy's error page) or no answer becomes an error code. */
 async function post<T>(url: string, body: unknown): Promise<Answer<T>> {
@@ -100,12 +100,16 @@ export function Discovery({
   const sampleSize = Math.min(perRun, wallets);
   const full = nextTokens.length >= MAX_TOKENS;
 
-  const refusalText = (r: Refusal) =>
+  const refusalText = (r: Refusal): { text: string; pro?: boolean } =>
     r.refused === "daily"
       ? { text: fill(d.refused.daily, { perDay: r.perDay ?? plan.limits.discoveriesPerDay }), pro: true }
       : r.refused === "unavailable"
         ? { text: d.refused.unavailable }
-        : { text: d.refused.gone };
+        : r.refused === "budget"
+          ? { text: d.refused.budget }
+          : r.refused === "gone"
+            ? { text: d.refused.gone }
+            : { text: `${d.refused.error} (${r.refused})` };
 
   const run = async () => {
     setProblem(null);
@@ -123,6 +127,7 @@ export function Discovery({
       });
       if (!start.ok) throw new Error(start.error.code);
       const errors: Record<string, string> = {};
+      let refused = false;
       if ("refused" in start.data) {
         setProblem(refusalText(start.data));
         return setPhase("idle");
@@ -157,6 +162,7 @@ export function Discovery({
           }
           if ("refused" in answer.data) {
             setProblem(refusalText(answer.data));
+            refused = true;
             stop.current = true;
             break;
           }
@@ -180,7 +186,7 @@ export function Discovery({
         }
         if (stop.current) break;
       }
-      setStopped(stop.current);
+      setStopped(stop.current && !refused);
       if (found.length > 0 && found.every((c) => errors[c]))
         setProblem({ text: `${d.refused.error} (${[...new Set(Object.values(errors))].join(", ")})` });
     } catch (error) {

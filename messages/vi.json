@@ -3891,7 +3891,8 @@
             "unavailable": "Tính năng tìm token hiện chưa dùng được trên các mạng này.",
             "gone": "Lượt tìm này đã kết thúc (CRYPY vừa cập nhật hoặc đã quá 30 phút). Hãy bắt đầu lại.",
             "error": "Hiện chưa tìm token được. Hãy thử lại sau giây lát.",
-            "rateLimited": "Quá nhiều yêu cầu trong thời gian ngắn. Đợi một phút rồi thử lại."
+            "rateLimited": "Quá nhiều yêu cầu trong thời gian ngắn. Đợi một phút rồi thử lại.",
+            "budget": "Hạn mức hằng ngày của CRYPY tại chỉ mục token (Alchemy) đã hết, nên tính năng tìm token tạm dừng đến 00:00 UTC. Lượt tìm này không bị tính."
           },
           "seePro": "Xem Pro",
           "privacy": "Địa chỉ ví được gửi đến máy chủ của CRYPY và Alchemy để tìm token. Chúng không được lưu lại.",

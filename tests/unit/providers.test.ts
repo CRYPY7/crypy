@@ -32,6 +32,10 @@ describe("provider rotation", () => {
     expect(alchemyUnits("eth_call")).toBe(26);
     expect(alchemyUnits("eth_getBalance")).toBe(20);
     expect(alchemyUnits("alchemy_getTokenBalances")).toBe(20);
+    // Alchemy's table (2026-12-04): the Portfolio API's balances-by-wallet call costs 200, not the 1,000 once assumed.
+    expect(alchemyUnits("portfolio_balancesByAddress")).toBe(200);
+    expect(alchemyUnits("eth_simulateV1")).toBe(40);
+    expect(alchemyUnits("eth_feeHistory")).toBe(10);
   });
 
   it("skips a provider once its daily budget is used, but never a public node", () => {
