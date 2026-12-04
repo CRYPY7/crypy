@@ -1,7 +1,7 @@
 import "server-only";
 import type { ChainConfig } from "@/config/chains";
 import { type ChunkResult, type Reader, ReadError } from "@/lib/batch-scan/engine";
-import { readBatchBalances } from "@/server/chains/evm/batch";
+import { NoStateError, readBatchBalances } from "@/server/chains/evm/batch";
 import {
   BudgetExhaustedError,
   type Provider,
@@ -39,8 +39,12 @@ export function scanCanUse(provider: Provider): boolean {
   return true;
 }
 
+/** A node without the old block's state is rested as long as the engine allows (it caps rests at 2 minutes). */
+const NO_STATE_REST_MS = 30 * 60_000;
+
 export function toReadError(error: unknown): ReadError {
   if (error instanceof ReadError) return error;
+  if (error instanceof NoStateError) return new ReadError("rate-limited", NO_STATE_REST_MS);
   if (error instanceof BudgetExhaustedError) return new ReadError("rate-limited", 10 * 60_000);
   if (error instanceof ProviderCoolingDownError) return new ReadError("rate-limited", 30_000);
   if (isTooManyRequests(error)) {
@@ -61,9 +65,13 @@ export function toReadError(error: unknown): ReadError {
   return new ReadError("failed");
 }
 
-export function scanReaders(chain: ChainConfig): Reader[] {
+/**
+ * `past`: a scan of a past date (Pro). Old blocks need archive nodes: Alchemy (which keeps every block) is added to
+ * the readers, every read must be at the block asked for, and a node without that block's state is rested.
+ */
+export function scanReaders(chain: ChainConfig, past = false): Reader[] {
   return providersFor(chain)
-    .filter((provider) => provider.kind !== "alchemy")
+    .filter((provider) => past || provider.kind !== "alchemy")
     .map((provider) => ({
       id: provider.name,
       async read(addresses, tokens, block): Promise<ChunkResult> {
@@ -81,6 +89,7 @@ export function scanReaders(chain: ChainConfig): Reader[] {
             tokens,
             block === undefined ? undefined : BigInt(block),
             MULTICALL_BYTES,
+            past,
           );
           return result;
         } catch (error) {

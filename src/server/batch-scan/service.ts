@@ -66,9 +66,9 @@ export function scanManager(): ScanManager {
         dailyWallets: serverEnv.SCAN_DAILY_WALLETS,
       },
       {
-        readersFor: (chainKey) => {
+        readersFor: (chainKey, past) => {
           const chain = getChain(chainKey);
-          return chain ? scanReaders(chain) : [];
+          return chain ? scanReaders(chain, past) : [];
         },
         checkTokens,
         pricesFor,

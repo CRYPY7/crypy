@@ -3897,6 +3897,24 @@
           "privacy": "Las direcciones se envían al servidor de CRYPY y a Alchemy para buscar sus tokens. No se guardan.",
           "chainFailed": "No se pudieron revisar las billeteras en esta red ({reason}). Inténtalo de nuevo en unos minutos."
         }
+      },
+      "past": {
+        "title": "Saldos a",
+        "now": "Ahora",
+        "date": "Una fecha y hora pasadas (UTC)",
+        "block": "Un número de bloque",
+        "dateLabel": "Fecha y hora, en UTC",
+        "blockInput": "Número de bloque",
+        "blockLabel": "el bloque {block}",
+        "nowNote": "Lee el último bloque de cada red.",
+        "note": "Se lee en nodos de archivo, en el último bloque antes de esa hora en cada red. Los valores usan los precios de hoy; los tokens creados después aparecen como ilegibles.",
+        "proOnly": "Pro: escanea los saldos tal como estaban en una fecha o bloque pasados, leídos en nodos de archivo.",
+        "browserNote": "Las fechas pasadas necesitan los servidores de CRYPY (nodos de archivo): elige «En los servidores de CRYPY».",
+        "blockOnlyOne": "Un número de bloque pertenece a una sola red: elige solo una red o usa una fecha.",
+        "resultNote": "Saldos a {when}.",
+        "resultBlock": "bloque {block} en {chain}",
+        "refusedPro": "Los escaneos en una fecha o bloque pasados son parte de Pro.",
+        "refusedFuture": "Esa fecha o bloque aún no ha llegado en todas las redes que elegiste."
       }
     },
     "token-security": {
@@ -5728,7 +5746,8 @@
       "activityOlderPages": "Páginas de actividad más antiguas",
       "savedLists": "Listas guardadas con escaneos semanales y alertas",
       "discoverWallets": "Billeteras revisadas por búsqueda de tokens",
-      "discoveriesPerDay": "Búsquedas de tokens al día"
+      "discoveriesPerDay": "Búsquedas de tokens al día",
+      "pastScans": "Saldos en una fecha o bloque pasados"
     },
     "yes": "Incluido",
     "no": "No incluido",

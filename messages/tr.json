@@ -3897,6 +3897,24 @@
           "privacy": "Cüzdan adresleri tokenlarını bulmak için CRYPY'nin sunucusuna ve Alchemy'ye gönderilir. Saklanmaz.",
           "chainFailed": "Bu ağdaki cüzdanlar incelenemedi ({reason}). Birkaç dakika sonra tekrar deneyin."
         }
+      },
+      "past": {
+        "title": "Bakiyelerin zamanı",
+        "now": "Şimdi",
+        "date": "Geçmiş bir tarih ve saat (UTC)",
+        "block": "Bir blok numarası",
+        "dateLabel": "Tarih ve saat (UTC)",
+        "blockInput": "Blok numarası",
+        "blockLabel": "{block} numaralı blok",
+        "nowNote": "Her ağın en son bloğunu okur.",
+        "note": "Arşiv düğümlerinden, her ağda o saatten önceki son blokta okunur. Değerler bugünkü fiyatlarla hesaplanır; daha sonra oluşturulan tokenlar okunamaz görünür.",
+        "proOnly": "Pro: bakiyeleri geçmiş bir tarih veya bloktaki hâliyle, arşiv düğümlerinden tarayın.",
+        "browserNote": "Geçmiş tarihler CRYPY'nin sunucularını (arşiv düğümleri) gerektirir: “CRYPY sunucularında” seçeneğini seçin.",
+        "blockOnlyOne": "Blok numarası tek bir ağa aittir: yalnızca bir ağ seçin ya da tarih kullanın.",
+        "resultNote": "{when} itibarıyla bakiyeler.",
+        "resultBlock": "{chain} ağında {block} numaralı blok",
+        "refusedPro": "Geçmiş bir tarih veya bloktaki taramalar Pro'nun parçasıdır.",
+        "refusedFuture": "Bu tarih veya blok seçtiğiniz ağların hepsinde henüz gelmedi."
       }
     },
     "token-security": {
@@ -5728,7 +5746,8 @@
       "activityOlderPages": "Daha eski etkinlik sayfaları",
       "savedLists": "Haftalık yeniden tarama ve uyarılı kayıtlı listeler",
       "discoverWallets": "Token araması başına incelenen cüzdan",
-      "discoveriesPerDay": "Günlük token araması"
+      "discoveriesPerDay": "Günlük token araması",
+      "pastScans": "Geçmiş bir tarih veya bloktaki bakiyeler"
     },
     "yes": "Dahil",
     "no": "Dahil değil",

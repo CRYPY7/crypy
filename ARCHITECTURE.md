@@ -692,6 +692,13 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000   # production: https://crypy.org
 /api/v1/batch-discover` (start: daily use `token-discovery`, plan `discoverWallets` / `discoveriesPerDay`) and
   `POST /api/v1/batch-discover/{id}` (`list` ≤ 20 wallets, `prices` ≤ 30 tokens; outcome `batch-discover`).
   `bulkLookupLimiter` 240/min. UI: `discovery.tsx` under the results; "Add to scan" changes the widget's tokens.
+- **Past date or block (Pro, 2026-12-04):** `POST /api/v1/batch-scans` takes `at: {time}` (Unix seconds, all chains)
+  or `at: {block}` (one chain); `LIMITS.pastScans`. The route resolves a block per chain before charging
+  (`evmBlockAtTime`, last block at or before the time; future → `past-future`; 20 s limit → 503) and passes
+  `ScanRequest.at`. `ScanManager.run` gives the engine `block` (initial pinned block) and asks
+  `readersFor(chain, past)`; `scanReaders(chain, true)` includes Alchemy and calls `readBatchBalances(…, strict)`,
+  which throws `NoStateError` instead of reading the latest block; `toReadError` turns it into a rest (capped at 2
+  minutes by the engine). Prices stay today's (labelled). Answer carries `at` (blocks) for the page's note.
 
 ## 12p. Page-change feedback (B-029)
 

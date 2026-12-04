@@ -3897,6 +3897,24 @@
           "privacy": "Địa chỉ ví được gửi đến máy chủ của CRYPY và Alchemy để tìm token. Chúng không được lưu lại.",
           "chainFailed": "Không xem được các ví trên mạng này ({reason}). Hãy thử lại sau vài phút."
         }
+      },
+      "past": {
+        "title": "Số dư tại",
+        "now": "Hiện tại",
+        "date": "Một ngày giờ trong quá khứ (UTC)",
+        "block": "Một số khối",
+        "dateLabel": "Ngày và giờ, theo UTC",
+        "blockInput": "Số khối",
+        "blockLabel": "khối {block}",
+        "nowNote": "Đọc khối mới nhất trên mỗi mạng.",
+        "note": "Đọc từ node lưu trữ, tại khối cuối cùng trước thời điểm đó trên mỗi mạng. Giá trị tính theo giá hôm nay; token được tạo sau đó sẽ hiện là không đọc được.",
+        "proOnly": "Pro: quét số dư như tại một ngày hoặc khối trong quá khứ, đọc từ node lưu trữ.",
+        "browserNote": "Ngày trong quá khứ cần máy chủ của CRYPY (node lưu trữ): hãy chọn “Trên máy chủ của CRYPY”.",
+        "blockOnlyOne": "Một số khối chỉ thuộc về một mạng: hãy chọn một mạng hoặc dùng ngày.",
+        "resultNote": "Số dư tại {when}.",
+        "resultBlock": "khối {block} trên {chain}",
+        "refusedPro": "Quét tại một ngày hoặc khối trong quá khứ thuộc gói Pro.",
+        "refusedFuture": "Ngày hoặc khối đó chưa đến trên tất cả các mạng bạn chọn."
       }
     },
     "token-security": {
@@ -5728,7 +5746,8 @@
       "activityOlderPages": "Các trang hoạt động cũ hơn",
       "savedLists": "Danh sách đã lưu, quét lại hằng tuần và có cảnh báo",
       "discoverWallets": "Số ví được xem mỗi lượt tìm token",
-      "discoveriesPerDay": "Lượt tìm token mỗi ngày"
+      "discoveriesPerDay": "Lượt tìm token mỗi ngày",
+      "pastScans": "Số dư tại một ngày hoặc khối trong quá khứ"
     },
     "yes": "Có",
     "no": "Không có",

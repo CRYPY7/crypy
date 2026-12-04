@@ -2,6 +2,8 @@ import { type NextRequest } from "next/server";
 import { z } from "zod";
 import { getChain } from "@/config/chains";
 import { MAX_BATCH_TOKENS } from "@/server/chains/evm/batch";
+import { evmBlockAtTime } from "@/server/chains/evm/block-time";
+import { getEvmClient } from "@/server/chains/evm/providers";
 import { sameOrigin } from "@/server/auth/request";
 import { scanManager } from "@/server/batch-scan/service";
 import { readBodyJson } from "@/server/http/body";
@@ -21,7 +23,47 @@ const body = z.object({
   chains: z.array(z.string().max(32)).min(1).max(10),
   addresses: z.array(address).min(1).max(MAX_ADDRESSES),
   tokens: z.record(z.string().max(32), z.array(address).max(MAX_BATCH_TOKENS)).default({}),
+  /** Pro: balances at a past date (Unix seconds, every chain) or block (one chain only). */
+  at: z
+    .union([
+      z.object({ time: z.number().int().min(1_400_000_000).max(10_000_000_000) }),
+      z.object({ block: z.string().regex(/^\d{1,12}$/) }),
+    ])
+    .optional(),
 });
+
+const RESOLVE_MS = 20_000;
+
+/** The block to read on each chain for a past-date scan: the last block at or before the time, or the block given. */
+async function pastBlocks(
+  chains: string[],
+  at: { time: number } | { block: string },
+): Promise<Record<string, string> | "future" | "unavailable"> {
+  try {
+    const work = Promise.all(
+      chains.map(async (key) => {
+        const chain = getChain(key)!;
+        const latest = await getEvmClient(chain).getBlockNumber();
+        if ("block" in at) {
+          if (BigInt(at.block) >= latest || BigInt(at.block) < 1n) return "future" as const;
+          return [key, at.block] as const;
+        }
+        const found = await evmBlockAtTime(chain, at.time);
+        if (found.estimate) return "future" as const;
+        const block = found.time > at.time ? Math.max(1, found.block - 1) : found.block;
+        if (BigInt(block) >= latest) return "future" as const;
+        return [key, String(block)] as const;
+      }),
+    );
+    const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), RESOLVE_MS));
+    const results = await Promise.race([work, timeout]);
+    if (!results) return "unavailable";
+    if (results.some((r) => r === "future")) return "future";
+    return Object.fromEntries(results as (readonly [string, string])[]);
+  } catch {
+    return "unavailable";
+  }
+}
 
 /**
  * POST /api/v1/batch-scans — start a batch scan on CRYPY's servers (BATCH_SCANNER_DESIGN.md). Answers with the scan's
@@ -74,6 +116,17 @@ export async function POST(request: NextRequest) {
       { sources: [] },
     );
 
+  // A past date (Pro): the block per chain is worked out before anything is charged.
+  let at: Record<string, string> | undefined;
+  if (parsed.data.at) {
+    if (!access.limits.pastScans) return ok({ refused: "past-pro" as const }, { sources: [] });
+    if ("block" in parsed.data.at && chains.length !== 1) return fail("INVALID_INPUT");
+    const blocks = await pastBlocks(chains, parsed.data.at);
+    if (blocks === "unavailable") return fail("UPSTREAM_UNAVAILABLE");
+    if (blocks === "future") return ok({ refused: "past-future" as const }, { sources: [] });
+    at = blocks;
+  }
+
   let cost: ReturnType<typeof scanCost>;
   try {
     cost = costFor(await usedToday(access.subject, "server-scan"));
@@ -93,7 +146,7 @@ export async function POST(request: NextRequest) {
     await giveBackUse();
     return refuse(cost.freeUse ? "plan-limit" : "daily-scans", cost.credits);
   }
-  const result = scanManager().create(owner, { chains, addresses, tokens });
+  const result = scanManager().create(owner, { chains, addresses, tokens, at });
   if (result.refused) {
     // The scan didn't start: the day's use and any credits are given back.
     await giveBackUse();
@@ -109,5 +162,5 @@ export async function POST(request: NextRequest) {
       credits: cost.credits,
     }).catch(() => {});
   }
-  return ok({ ...result, creditsUsed: cost.credits, freeUse: cost.freeUse }, { sources: [] });
+  return ok({ ...result, creditsUsed: cost.credits, freeUse: cost.freeUse, at: at ?? null }, { sources: [] });
 }

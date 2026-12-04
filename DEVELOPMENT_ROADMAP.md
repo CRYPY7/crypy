@@ -59,7 +59,9 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
 14. **Transaction Preview** (transaction simulation, taken early from the Later list): ✅ built 2026-12-03 — new tool `tx-preview`,
     simulation with `eth_simulateV1` on free public nodes, linked from the Signature Safety Checker.
 15. **Batch Scanner extras** (Part B, owner's choice 2026-12-04): ✅ built 2026-12-04 — wallets that can't pay gas,
-    ENS names, token discovery with "Add to scan". Still later from Part B: balances at a past block or date.
+    ENS names, token discovery with "Add to scan".
+16. **Balances at a past date or block** (Batch Scanner Part B, Pro): ✅ built 2026-12-04 — archive reads (Alchemy,
+    dRPC), every row at one block per network. Batch Scanner Part B is complete.
 
 ### Stage L — later
 

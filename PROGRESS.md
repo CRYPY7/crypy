@@ -41,6 +41,7 @@ Last updated: 2026-12-03
 | Stabilization S0–S6 (owner decision 2026-11-24)         | 🟡 In progress: S0, S1 started; S2 built; S3 started 2026-11-25; features paused until S6          |
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
+| Batch Scanner: balances at a past date or block (Pro)   | ✅ Built 2026-12-04: archive reads; owner check with a Pro account after the update                |
 | Fixes: disconnect signs out, Pay without wallet         | ✅ Built 2026-12-04; token discovery error being diagnosed (see below)                             |
 | Batch Scanner extras (gas, ENS, token discovery)        | ✅ Built 2026-12-04: after a scan; discovery needs Alchemy (server check by the owner)             |
 | Transaction Preview (simulate before signing)           | ✅ Built 2026-12-03: new tool `tx-preview`, 5 chains, free public nodes                            |
@@ -50,6 +51,33 @@ Last updated: 2026-12-03
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## Batch Scanner: balances at a past date or block (Part B, 2026-12-04)
+
+Owner: "build next" (away; the last open Batch Scanner Part B item was taken).
+
+- **New option "Balances at"** under the scan mode: Now (default), a past date and time (UTC, every chosen network)
+  or a block number (one network). Pro only, server scans only; for others the options are shown disabled with a
+  "Pro" badge and a link to /pro, and the server refuses (`past-pro`).
+- **How:** the scan route works out, per network, the last block at or before the time (`evmBlockAtTime`; a time
+  in the future or a block not yet mined is refused, `past-future`) before anything is charged. The job reads every
+  row at that block: the engine takes it as the pinned block; past-date readers add Alchemy (which keeps every
+  block) and never fall back to the latest block (`readBatchBalances(…, strict)` → `NoStateError`, the node is
+  rested and another asked). Free nodes without old state (publicnode) are skipped; dRPC on Ethereum and Alchemy
+  answer.
+- **Results:** a note above the table: "Balances as of 2025-06-30 12:00 UTC. block … on Ethereum · …". Values use
+  today's prices (said under the option); tokens created after that block show as unreadable.
+- Translations: all new texts in the 6 Beta languages; /pro lists "Balances at a past date or block".
+
+**Not checked here:** a full past-date scan through Alchemy (no key in this workspace). Owner check after the update,
+with a Pro account: scan a few wallets at a date a month ago and compare one balance with an explorer's
+"balance at block".
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: 816 passed, 85 skipped (new: UTC reading of
+the date, every row at the asked block with the past readers, no fallback to the latest block, long rest for nodes
+without old state); live (`LIVE=1`): an Ethereum scan at block 18,874,368 read every row at that block and matched an
+independent `eth_getBalance`. Build passed. Browser, full run: 424 passed, 20 skipped, 0 failed (new: the Pro gate on
+the page and on the server).
 
 ## Fixes: wallet disconnect and sign-out, Pay with no wallet, token discovery errors (2026-12-04)
 

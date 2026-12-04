@@ -213,3 +213,12 @@ export function sampleWallets(
   }
   return out;
 }
+
+/* ---------- Balances at a past date ---------- */
+
+/** A datetime-local value ("2026-01-31T14:30") read as UTC, in Unix seconds; null when it isn't one. */
+export function pastTimeOf(value: string): number | null {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) return null;
+  const ms = Date.parse(`${value}:00Z`);
+  return Number.isFinite(ms) ? Math.floor(ms / 1000) : null;
+}

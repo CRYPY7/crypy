@@ -1,10 +1,11 @@
 "use client";
 
-import { Check, Layers, Lock, Plus, Search, TriangleAlert, X } from "lucide-react";
+import { Check, History, Layers, Lock, Plus, Search, TriangleAlert, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChainIcon } from "@/components/chain-icon";
 import type { BatchAssetDef } from "@/config/batch-assets";
 import { Discovery } from "./discovery";
+import { pastTimeOf } from "./extras";
 import { cn } from "@/lib/utils";
 import { fill } from "@/modules/tools/shared/ui";
 import type enMessages from "../../../../messages/en.json";
@@ -98,7 +99,9 @@ type CreateResult =
   | { refused: "too-many"; maxWallets: number }
   | { refused: "daily-limit"; dailyWallets: number; resetsAt: string }
   | { refused: "plan-limit"; tier: string; maxWallets: number; credits: number }
-  | { refused: "daily-scans"; tier: string; perDay: number; resetsAt: string };
+  | { refused: "daily-scans"; tier: string; perDay: number; resetsAt: string }
+  | { refused: "past-pro" }
+  | { refused: "past-future" };
 
 function readSaved(): SavedScan | null {
   try {
@@ -165,6 +168,12 @@ export function BatchBalanceScanner({
   const [notice, setNotice] = useState<{ text: string; stopJob?: string; pro?: boolean } | null>(null);
   /** Where the scan runs: CRYPY's servers (default, private) or this browser (public nodes, always free). */
   const [mode, setMode] = useState<"server" | "browser">("server");
+  // Balances at a past date or block (Pro, server scans only).
+  const [when, setWhen] = useState<"now" | "date" | "block">("now");
+  const [whenDate, setWhenDate] = useState("");
+  const [whenBlock, setWhenBlock] = useState("");
+  /** What the finished scan was read at, for the note above its results. */
+  const [scanWhen, setScanWhen] = useState<{ label: string; blocks: Record<string, string> } | null>(null);
   const [runMode, setRunMode] = useState<"server" | "browser">("server");
   const browserRun = useRef<{ controller: AbortController; paused: boolean } | null>(null);
   const [scan, setScan] = useState<{
@@ -201,10 +210,19 @@ export function BatchBalanceScanner({
     0,
   );
   const cost = costOf(plan, parsed.entries.length);
+  const pastTime = when === "date" && whenDate ? pastTimeOf(whenDate) : null;
+  const pastOk =
+    when === "now" ||
+    (mode === "server" &&
+      plan.limits.pastScans &&
+      (when === "date"
+        ? pastTime !== null && pastTime < Date.now() / 1000
+        : /^\d{1,12}$/.test(whenBlock.trim()) && Number(whenBlock) > 0 && activeChains.length === 1));
   const canScan =
     parsed.entries.length > 0 &&
     activeChains.length > 0 &&
     phase !== "scanning" &&
+    pastOk &&
     (mode === "browser" || !plan.loaded || cost.ok);
   const seconds = estimateSeconds(balances);
   const number = new Intl.NumberFormat(locale);
@@ -376,7 +394,14 @@ export function BatchBalanceScanner({
     const scanAssets = assets;
     const entries = parsed.entries;
     const chainKeys = activeChains.map((c) => c.key);
+    const past =
+      when === "date" && pastTime !== null
+        ? { time: pastTime }
+        : when === "block" && whenBlock.trim()
+          ? { block: whenBlock.trim() }
+          : undefined;
     const body = {
+      ...(past ? { at: past } : {}),
       chains: chainKeys,
       addresses: entries.map((e) => e.address),
       tokens: Object.fromEntries(
@@ -416,6 +441,20 @@ export function BatchBalanceScanner({
       return setNotice({ text: fill(s.refused.planLimit, { max: number.format(result.maxWallets) }), pro: true });
     if (result.refused === "daily-scans")
       return setNotice({ text: fill(s.refused.dailyScans, { limit: number.format(result.perDay) }), pro: true });
+    if (result.refused === "past-pro") return setNotice({ text: s.past.refusedPro, pro: true });
+    if (result.refused === "past-future") return setNotice({ text: s.past.refusedFuture });
+    const blocksAt = (result as { at?: Record<string, string> | null }).at ?? null;
+    setScanWhen(
+      blocksAt
+        ? {
+            label:
+              past && "time" in past
+                ? `${whenDate.replace("T", " ")} UTC`
+                : fill(s.past.blockLabel, { block: whenBlock.trim() }),
+            blocks: blocksAt,
+          }
+        : null,
+    );
     const at = new Date();
     writeSaved({ jobId: result.jobId, text, selected, tokens, at: at.toISOString() });
     prepare(entries, chainKeys, scanAssets);
@@ -724,6 +763,23 @@ export function BatchBalanceScanner({
             scan.chains,
             scan.assets,
           )}
+        {scanWhen && runMode === "server" && (
+          <p
+            role="note"
+            className="rounded-xl border border-primary/40 bg-primary/8 px-4 py-2.5 text-sm"
+            data-testid="past-note"
+          >
+            <span className="font-semibold">{fill(s.past.resultNote, { when: scanWhen.label })}</span>{" "}
+            {Object.entries(scanWhen.blocks)
+              .map(([chain, block]) =>
+                fill(s.past.resultBlock, {
+                  block: number.format(Number(block)),
+                  chain: chains.find((c) => c.key === chain)?.name ?? chain,
+                }),
+              )
+              .join(" · ")}
+          </p>
+        )}
         <ResultsView
           s={s}
           locale={locale}
@@ -876,6 +932,76 @@ export function BatchBalanceScanner({
             </div>
           </div>
         )}
+      </fieldset>
+
+      <fieldset className="flex flex-col gap-3 rounded-2xl border bg-card p-4 sm:p-5" data-testid="past-scan">
+        <legend className="sr-only">{s.past.title}</legend>
+        <p className="flex flex-wrap items-center gap-2 font-semibold">
+          <History className="size-4 text-primary" aria-hidden="true" />
+          {s.past.title}
+          {!plan.limits.pastScans && (
+            <span className="rounded bg-primary/15 px-1.5 py-0.5 text-[11px] font-semibold text-primary">Pro</span>
+          )}
+        </p>
+        <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm" role="radiogroup" aria-label={s.past.title}>
+          {(["now", "date", "block"] as const).map((value) => (
+            <label key={value} className="inline-flex cursor-pointer items-center gap-2">
+              <input
+                type="radio"
+                name="scan-when"
+                value={value}
+                checked={when === value}
+                disabled={value !== "now" && !plan.limits.pastScans}
+                onChange={() => setWhen(value)}
+                className="size-4 accent-primary"
+              />
+              {s.past[value]}
+            </label>
+          ))}
+        </div>
+        {when === "date" && (
+          <label className="flex flex-col gap-1 text-sm sm:max-w-xs">
+            {s.past.dateLabel}
+            <input
+              type="datetime-local"
+              value={whenDate}
+              max={new Date().toISOString().slice(0, 16)}
+              onChange={(e) => setWhenDate(e.target.value)}
+              className="h-10 rounded-lg border bg-background px-3"
+            />
+          </label>
+        )}
+        {when === "block" && (
+          <label className="flex flex-col gap-1 text-sm sm:max-w-xs">
+            {s.past.blockInput}
+            <input
+              type="text"
+              inputMode="numeric"
+              value={whenBlock}
+              onChange={(e) => setWhenBlock(e.target.value.replace(/[^\d]/g, ""))}
+              className="technical h-10 rounded-lg border bg-background px-3"
+              placeholder="19000000"
+            />
+          </label>
+        )}
+        <p className="text-sm text-muted-foreground">
+          {!plan.limits.pastScans ? (
+            <>
+              {s.past.proOnly}{" "}
+              <a href={`/${locale}/pro`} className="text-primary underline">
+                {s.refused.seePro}
+              </a>
+            </>
+          ) : when === "now" ? (
+            s.past.nowNote
+          ) : mode === "browser" ? (
+            <span className="text-high">{s.past.browserNote}</span>
+          ) : when === "block" && activeChains.length !== 1 ? (
+            <span className="text-high">{s.past.blockOnlyOne}</span>
+          ) : (
+            s.past.note
+          )}
+        </p>
       </fieldset>
 
       <div className="flex flex-col gap-3 rounded-2xl border bg-card p-4 sm:flex-row sm:items-center sm:p-5">

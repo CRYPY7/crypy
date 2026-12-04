@@ -3897,6 +3897,24 @@
           "privacy": "钱包地址会发送到 CRYPY 的服务器和 Alchemy 以查找代币，不会被保存。",
           "chainFailed": "无法查看此网络上的钱包（{reason}）。请几分钟后再试。"
         }
+      },
+      "past": {
+        "title": "余额时间点",
+        "now": "现在",
+        "date": "过去的日期和时间（UTC）",
+        "block": "区块号",
+        "dateLabel": "日期和时间（UTC）",
+        "blockInput": "区块号",
+        "blockLabel": "区块 {block}",
+        "nowNote": "读取每个网络的最新区块。",
+        "note": "从归档节点读取，使用每个网络在该时间之前的最后一个区块。价值按今天的价格计算；之后才创建的代币会显示为无法读取。",
+        "proOnly": "Pro：从归档节点读取过去某个日期或区块时的余额。",
+        "browserNote": "过去的日期需要 CRYPY 的服务器（归档节点）：请选择“在 CRYPY 服务器上”。",
+        "blockOnlyOne": "区块号只属于一个网络：请只选择一个网络，或改用日期。",
+        "resultNote": "{when} 时的余额。",
+        "resultBlock": "{chain} 区块 {block}",
+        "refusedPro": "按过去日期或区块扫描属于 Pro 功能。",
+        "refusedFuture": "在你选择的某些网络上，这个日期或区块还没有到来。"
       }
     },
     "token-security": {
@@ -5728,7 +5746,8 @@
       "activityOlderPages": "更早的活动页面",
       "savedLists": "已保存的列表，每周重新扫描并提醒",
       "discoverWallets": "每次代币查找查看的钱包数",
-      "discoveriesPerDay": "每天代币查找次数"
+      "discoveriesPerDay": "每天代币查找次数",
+      "pastScans": "过去日期或区块时的余额"
     },
     "yes": "包含",
     "no": "不包含",

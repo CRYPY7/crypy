@@ -48,6 +48,7 @@ const GROUPS: { id: "scanning" | "tracking" | "exports"; rows: (keyof Limits)[] 
       "savedLists",
       "discoverWallets",
       "discoveriesPerDay",
+      "pastScans",
     ],
   },
   { id: "tracking", rows: ["portfolioWallets", "watchItems"] },

@@ -78,4 +78,6 @@ make). The checklist decides the order; this registry keeps the catalog statuses
   from the Signature Safety Checker. See ARCHITECTURE.md §12zc.
 - **Batch Scanner extras, built 2026-12-04 (owner's choice, Batch Scanner Part B):** wallets that can't pay gas, ENS
   names for the scanned wallets, and "find other tokens these wallets hold" with "Add to scan" (plan limits per search
-  and per day). Balances at a past block stay for later. See ARCHITECTURE.md §12d.
+  and per day). See ARCHITECTURE.md §12d.
+- **Balances at a past date or block, built 2026-12-04 (Batch Scanner Part B, Pro):** server scans read every row at
+  the last block before a chosen UTC time (each network) or at a given block (one network), from archive nodes.

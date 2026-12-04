@@ -24,10 +24,12 @@ export interface ScanRequest {
   addresses: string[];
   /** Token contracts per chain (the page only sends tokens it found on that chain). */
   tokens: Record<string, string[]>;
+  /** A scan of a past date: the block to read on each chain. */
+  at?: Record<string, string>;
 }
 
 export interface ScanDeps {
-  readersFor: (chain: string) => Reader[];
+  readersFor: (chain: string, past: boolean) => Reader[];
   /** Splits tokens into those that answer as tokens on the chain and those that don't. Must not throw. */
   checkTokens: (chain: string, tokens: string[]) => Promise<{ tokens: string[]; notOnChain: string[] }>;
   /** USD prices by "native" and lower-case token address; null when they couldn't be read. Must not throw. */
@@ -285,7 +287,8 @@ export class ScanManager {
         const prices = this.deps.pricesFor(chain, entry.tokens).then((p) => (entry.prices = p));
         entry.state = await scanChain({
           ...this.deps.engine,
-          readers: this.deps.readersFor(chain),
+          readers: this.deps.readersFor(chain, !!job.request.at?.[chain]),
+          block: job.request.at?.[chain],
           addresses: job.request.addresses,
           tokens: entry.tokens,
           signal,

@@ -84,6 +84,8 @@ export interface ChainScanOptions {
   giveUpAfterMs?: number;
   maxCellRetries?: number;
   crossCheck?: { fraction: number; min: number } | false;
+  /** Read every row at this block (a scan of a past date); otherwise at the block the first answer used. */
+  block?: string;
   now?: () => number;
   sleep?: (ms: number, signal: AbortSignal) => Promise<void>;
 }
@@ -208,7 +210,7 @@ export async function scanChain(options: ChainScanOptions): Promise<ChainState> 
   }
   const rows = new Map<string, { row: ScanRow; block: string; reader: string }>();
   const cellRetries = new Map<string, number>();
-  let pinned: string | undefined;
+  let pinned: string | undefined = options.block;
   let lowest: bigint | null = null;
   let highest: bigint | null = null;
   let lastProgress = now();

@@ -3897,6 +3897,24 @@
           "privacy": "The wallet addresses are sent to CRYPY's server and Alchemy to look up their tokens. They aren't stored.",
           "chainFailed": "The wallets on this network couldn't be looked through ({reason}). Try again in a few minutes."
         }
+      },
+      "past": {
+        "title": "Balances at",
+        "now": "Now",
+        "date": "A past date and time (UTC)",
+        "block": "A block number",
+        "dateLabel": "Date and time, in UTC",
+        "blockInput": "Block number",
+        "blockLabel": "block {block}",
+        "nowNote": "Reads the latest block on each network.",
+        "note": "Read from archive nodes at the last block before that time on each network. Values use today's prices; tokens created later show as unreadable.",
+        "proOnly": "Pro: scan balances as they were at a past date or block, read from archive nodes.",
+        "browserNote": "Past dates need CRYPY's servers (archive nodes): choose “On CRYPY's servers”.",
+        "blockOnlyOne": "A block number belongs to one network: pick just one network, or use a date.",
+        "resultNote": "Balances as of {when}.",
+        "resultBlock": "block {block} on {chain}",
+        "refusedPro": "Scans at a past date or block are part of Pro.",
+        "refusedFuture": "That date or block hasn't happened yet on every network you picked."
       }
     },
     "token-security": {
@@ -5978,7 +5996,8 @@
       "activityOlderPages": "Older activity pages",
       "savedLists": "Saved lists with weekly re-scans and alerts",
       "discoverWallets": "Wallets looked through per token search",
-      "discoveriesPerDay": "Token searches a day"
+      "discoveriesPerDay": "Token searches a day",
+      "pastScans": "Balances at a past date or block"
     },
     "yes": "Included",
     "no": "Not included",

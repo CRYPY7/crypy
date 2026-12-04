@@ -3897,6 +3897,24 @@
           "privacy": "Os endereços são enviados ao servidor do CRYPY e à Alchemy para buscar os tokens. Eles não são guardados.",
           "chainFailed": "Não foi possível analisar as carteiras nesta rede ({reason}). Tente de novo em alguns minutos."
         }
+      },
+      "past": {
+        "title": "Saldos em",
+        "now": "Agora",
+        "date": "Uma data e hora passadas (UTC)",
+        "block": "Um número de bloco",
+        "dateLabel": "Data e hora, em UTC",
+        "blockInput": "Número do bloco",
+        "blockLabel": "o bloco {block}",
+        "nowNote": "Lê o bloco mais recente de cada rede.",
+        "note": "Lido em nós de arquivo, no último bloco antes desse horário em cada rede. Os valores usam os preços de hoje; tokens criados depois aparecem como ilegíveis.",
+        "proOnly": "Pro: escaneie os saldos como estavam em uma data ou bloco passados, lidos em nós de arquivo.",
+        "browserNote": "Datas passadas precisam dos servidores do CRYPY (nós de arquivo): escolha “Nos servidores da CRYPY”.",
+        "blockOnlyOne": "Um número de bloco pertence a uma rede só: escolha apenas uma rede ou use uma data.",
+        "resultNote": "Saldos em {when}.",
+        "resultBlock": "bloco {block} na {chain}",
+        "refusedPro": "Escaneamentos em uma data ou bloco passados fazem parte do Pro.",
+        "refusedFuture": "Essa data ou bloco ainda não chegou em todas as redes escolhidas."
       }
     },
     "token-security": {
@@ -5728,7 +5746,8 @@
       "activityOlderPages": "Páginas de atividade mais antigas",
       "savedLists": "Listas salvas com varreduras semanais e alertas",
       "discoverWallets": "Carteiras analisadas por busca de tokens",
-      "discoveriesPerDay": "Buscas de tokens por dia"
+      "discoveriesPerDay": "Buscas de tokens por dia",
+      "pastScans": "Saldos em uma data ou bloco passados"
     },
     "yes": "Incluído",
     "no": "Não incluído",

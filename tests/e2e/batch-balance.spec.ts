@@ -324,3 +324,25 @@ test("after a scan: wallets that can't pay gas, ENS names and other tokens they 
   // Only the scanned wallets' addresses are sent, never their labels.
   expect(JSON.stringify(discoverBodies)).not.toContain("Hot");
 });
+
+test("balances at a past date are a Pro option, refused by the server for others", async ({
+  page,
+  request,
+  baseURL,
+}) => {
+  await page.goto("/en/tools/batch-balance");
+  const past = page.getByTestId("past-scan");
+  await expect(past).toContainText("Balances at");
+  await expect(past.getByText("Pro", { exact: true })).toBeVisible();
+  await expect(past.getByRole("radio", { name: "Now" })).toBeChecked();
+  await expect(past.getByRole("radio", { name: "A past date and time (UTC)" })).toBeDisabled();
+  await expect(past.getByRole("radio", { name: "A block number" })).toBeDisabled();
+  await expect(past.getByRole("link", { name: "See CRYPY Pro" })).toHaveAttribute("href", "/en/pro");
+
+  const origin = new URL(baseURL!).origin;
+  const answer = await request.post("/api/v1/batch-scans", {
+    headers: { origin },
+    data: { chains: ["ethereum"], addresses: [BINANCE_8], tokens: {}, at: { time: 1_700_000_000 } },
+  });
+  expect((await answer.json()).data).toEqual({ refused: "past-pro" });
+});

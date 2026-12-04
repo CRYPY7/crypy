@@ -34,6 +34,8 @@ export interface Limits {
   /** Batch Scanner token discovery: wallets looked through per run, and runs per UTC day. */
   discoverWallets: number;
   discoveriesPerDay: number;
+  /** Server scans of balances at a past date or block (archive reads). */
+  pastScans: boolean;
 }
 
 export const LIMITS: Record<Tier, Limits> = {
@@ -50,6 +52,7 @@ export const LIMITS: Record<Tier, Limits> = {
     savedLists: 0,
     discoverWallets: 25,
     discoveriesPerDay: 3,
+    pastScans: false,
   },
   free: {
     serverScanWallets: 100,
@@ -64,6 +67,7 @@ export const LIMITS: Record<Tier, Limits> = {
     savedLists: 0,
     discoverWallets: 100,
     discoveriesPerDay: 10,
+    pastScans: false,
   },
   pro: {
     serverScanWallets: 10_000,
@@ -78,6 +82,7 @@ export const LIMITS: Record<Tier, Limits> = {
     savedLists: 20,
     discoverWallets: 500,
     discoveriesPerDay: 50,
+    pastScans: true,
   },
 };
 

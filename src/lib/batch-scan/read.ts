@@ -120,9 +120,17 @@ async function readAt(
   });
 }
 
+/** The node doesn't keep the state of the block asked for (a scan of a past date needs an archive node). */
+export class NoStateError extends Error {
+  constructor() {
+    super("The node has no state for that block");
+  }
+}
+
 /**
  * Reads one batch. `blockNumber` keeps every batch of a scan on the same block; if the node no longer has that
- * block's state, the batch is read at the latest block instead (the response says which block it used).
+ * block's state, the batch is read at the latest block instead (the response says which block it used), unless
+ * `strict` (a scan of a past date), which throws `NoStateError` so another node is asked.
  */
 export async function readBatchBalances(
   client: PublicClient,
@@ -131,6 +139,7 @@ export async function readBatchBalances(
   blockNumber?: bigint,
   /** Calldata per multicall request; scans send one large request per chunk instead of viem's 1 KB pieces. */
   multicallBytes?: number,
+  strict = false,
 ): Promise<BatchResult> {
   const list = addresses.slice(0, MAX_BATCH_ADDRESSES).map((a) => getAddress(a));
   const tokenList = tokens.slice(0, MAX_BATCH_TOKENS).map((a) => getAddress(a));
@@ -144,6 +153,7 @@ export async function readBatchBalances(
       // A node that no longer has the block answers with an error: read at the latest block instead.
       // Other failures (timeouts, limits) are passed on, so the caller can try another node.
       if (!isMissingState(error)) throw error;
+      if (strict) throw new NoStateError();
     }
   }
   const latest = await client.getBlockNumber();
