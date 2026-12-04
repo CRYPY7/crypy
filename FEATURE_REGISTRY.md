@@ -72,3 +72,7 @@ make). The checklist decides the order; this registry keeps the catalog statuses
 - **Paid features Part 4, built 2026-12-03 (checklist #13):** hardware wallets page (X-30 → Built): /hardware-wallets
   with five makers, safety steps and affiliate links the owner adds in `src/config/hardware-wallets.ts`. All 13 "make
   first" items of the checklist are built.
+- **Transaction Preview, built 2026-12-03 (owner's "go", "transaction simulation" from the Later list):** new tool
+  `tx-preview`: simulates a pasted transaction request or signed raw transaction with `eth_simulateV1` on free public
+  nodes (5 chains) and shows assets out and in, permissions granted, the contract called and danger signs. Linked
+  from the Signature Safety Checker. See ARCHITECTURE.md §12zc.

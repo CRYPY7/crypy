@@ -1638,6 +1638,52 @@
       "seoTitle": "智能合约读取器：读取任何已验证合约 | CRYPY",
       "seoDescription": "读取 Ethereum、BNB Chain、Base、Arbitrum 或 Polygon 上任何已验证的智能合约：所有者、供应量、费用和余额。只读，无需钱包。",
       "shortName": "合约读取器"
+    },
+    "tx-preview": {
+      "name": "交易预览",
+      "question": "这笔交易会做什么？",
+      "description": "签名前粘贴交易请求，查看它实际会做什么：转出和转入的币与代币、授予的权限，以及涉及的合约。",
+      "input": "交易请求或已签名交易",
+      "cta": "预览",
+      "features": [
+        "基于真实链上状态模拟，不签名也不发送任何内容",
+        "显示你将发送和收到的资产，并附大致美元价值",
+        "标记无限授权、授权给钱包地址、已知盗币地址，以及只转走资产的调用"
+      ],
+      "howTo": [
+        "复制钱包或网站显示的交易请求（to、value、data），或已签名的原始交易。",
+        "粘贴后核对网络和发送方，然后点击“预览”。",
+        "签名前先看清会转出和转入什么，以及它授予的权限。"
+      ],
+      "faq": [
+        {
+          "q": "预览是如何工作的？",
+          "a": "CRYPY 的服务器请公共区块链节点在最新区块之上执行这笔交易但不记录（eth_simulateV1），然后读取它会产生的代币转移和授权。不会签名、发送或保存任何内容。"
+        },
+        {
+          "q": "在哪里找到交易请求？",
+          "a": "很多钱包允许在确认前查看或复制交易数据。开发者可以从页面复制 eth_sendTransaction 调用。已签名的原始交易（0x02… 或 0xf8…）也可以：发送方从签名中读取。"
+        },
+        {
+          "q": "实际结果会和预览不同吗？",
+          "a": "会。价格、余额和合约在交易被打包前都可能变化，恶意合约也可能在检测到模拟时表现不同。请把预览当作有力参考，而不是保证。"
+        },
+        {
+          "q": "没有警告的交易就安全吗？",
+          "a": "不一定。CRYPY 显示模拟发现的内容并检查已知危险信号，但无法知道所有骗局。如果你不明白一笔交易在做什么，就不要签名。"
+        },
+        {
+          "q": "包含网络手续费吗？",
+          "a": "不包含。预览显示交易会消耗的 Gas，而不是手续费：钱包会在你确认前显示手续费。"
+        },
+        {
+          "q": "签名（permit、Permit2、订单）也能用吗？",
+          "a": "它们不是交易，所以无法模拟。请使用签名安全检查工具。"
+        }
+      ],
+      "seoTitle": "交易预览：签名前先模拟交易 | CRYPY",
+      "seoDescription": "在签名前模拟以太坊、BNB Chain、Base、Arbitrum 或 Polygon 交易：查看转出和转入的代币、授予的授权和危险信号。",
+      "shortName": "交易预览"
     }
   },
   "toolPage": {
@@ -4518,7 +4564,8 @@
         "flagged": "{address} 在盗币地址列表中（{lists}）。不要签名。",
         "failed": "暂时无法检查列表。请一分钟后再试。",
         "late": "列表：ScamSniffer 的公开诈骗列表（延迟 7 天发布）和 CRYPY 自己的列表。可能缺少新的盗币地址。"
-      }
+      },
+      "previewLink": "看看这笔交易会做什么：在交易预览中模拟 →"
     },
     "keccakHash": {
       "label": "文本、十六进制或签名",
@@ -5181,6 +5228,105 @@
         "not-verified": "这个合约的源代码未在 Sourcify 验证，因此无法显示其函数。未验证的代码需要格外小心。",
         "unavailable": "暂时无法连接 Sourcify 或网络，请一分钟后重试。",
         "rate-limited": "短时间内请求过多，请等一分钟再试。"
+      }
+    },
+    "txPreview": {
+      "network": "网络",
+      "request": "交易请求",
+      "requestPlaceholder": "{\"from\": \"0x…\", \"to\": \"0x…\", \"value\": \"0x0\", \"data\": \"0x…\"}  或已签名交易 0x02…",
+      "requestHint": "以 JSON（to、value、data）、eth_sendTransaction 的 params 或已签名原始交易的形式粘贴。",
+      "from": "发送方（你的钱包地址）",
+      "fromHint": "将要签名的地址。请求中写明时会自动填写。",
+      "fromRaw": "从交易签名中读取。",
+      "preview": "预览",
+      "previewing": "模拟中…",
+      "willSend": "请求（绝不是密钥）会发送到 CRYPY 的服务器和公共区块链节点进行模拟。不会保存，也不会签名或发送任何内容。",
+      "chainFromRequest": "请求中的网络：{chain}。",
+      "verdict": {
+        "danger": {
+          "title": "发现危险信号",
+          "body": "这笔交易会做常被用来盗取资金的操作。除非你确定为什么需要它，否则不要签名。"
+        },
+        "warning": {
+          "title": "请小心",
+          "body": "这笔交易会交出资产或权限。签名前请逐条核对下面的内容。"
+        },
+        "check": {
+          "title": "签名前请检查",
+          "body": "没有发现明显危险的内容，但有些细节需要留意。"
+        },
+        "noSigns": {
+          "title": "未发现危险信号",
+          "body": "模拟没有发现 CRYPY 检查的任何危险信号。这不是保证：请确认下面的变化符合你的预期。"
+        }
+      },
+      "status": "结果",
+      "succeeds": "会成功",
+      "fails": "会失败（仍需支付网络手续费）",
+      "failsWith": "会失败：{reason}（仍需支付网络手续费）",
+      "to": "交互对象",
+      "toKind": {
+        "contract": "合约",
+        "wallet": "钱包（无代码）",
+        "delegated": "智能账户（EIP-7702）"
+      },
+      "verified": "源码已验证",
+      "notVerified": "源码未验证",
+      "function": "函数",
+      "block": "模拟所在区块",
+      "gasUsed": "消耗 Gas",
+      "sendTitle": "你将发送",
+      "receiveTitle": "你将收到",
+      "nothing": "无",
+      "nftId": "#{id}",
+      "approxUsd": "≈ {usd}",
+      "toward": "至 {address}",
+      "fromAddress": "来自 {address}",
+      "permissionsTitle": "授予的权限",
+      "permission": {
+        "unlimited": "无限额 {token} 授权给",
+        "amount": "{amount} {token} 授权给",
+        "all": "你所有的 {token} NFT 授权给",
+        "nft": "{token} #{id} 授权给",
+        "revoke": "撤销 {token} 授权，对象："
+      },
+      "findingsTitle": "CRYPY 的发现",
+      "findings": {
+        "reverted": "按当前状态，这笔交易会失败。失败的交易同样要付网络手续费。",
+        "delegation": "该请求还设置了 EIP-7702 委托，会让一个合约代表你的钱包行事。它无法被模拟：只在你自己的钱包应用设置中进行委托。",
+        "flagged": "公开的诈骗名单列出了相关地址：{subjects}。",
+        "approveAll": "允许 {subjects} 现在及以后转走你某个系列的所有 NFT。",
+        "unlimited": "允许 {subjects} 现在及以后无限额使用某个代币。",
+        "approval": "允许 {subjects} 以后使用你的部分代币。",
+        "spenderWallet": "权限授予的是普通钱包（{subjects}），而不是合约。正规应用几乎从不这样要求。",
+        "onlyOut": "资产从你的钱包转出，却没有任何资产转回。请确认这是你本来就要付的款。",
+        "unverified": "该合约的源码未公开（未验证），无法检查它的行为。",
+        "noCode": "数据被发送到一个没有代码的地址：这次调用在那里不会有任何作用。请核对地址。",
+        "revoke": "撤销你之前授予的权限。",
+        "plainSend": "一笔普通的币转账。",
+        "tokenSend": "一笔普通的代币或 NFT 转账。",
+        "noChanges": "未发现发送方的资产变动或授权。"
+      },
+      "listsMissing": "目前无法读取诈骗地址名单，因此地址未与名单比对。",
+      "truncated": "这笔交易的事件非常多，只读取了前面一部分。",
+      "caveats": [
+        "基于当前链上状态：交易被打包前结果可能变化。",
+        "恶意合约可能在检测到模拟时表现不同。",
+        "不包含网络手续费。"
+      ],
+      "always": "CRYPY 从不需要你的助记词或私钥，这个工具也无法签名任何内容。",
+      "errors": {
+        "empty": "请粘贴交易请求。",
+        "too-large": "内容太大，不像是交易请求。",
+        "format": "这不是 CRYPY 能读取的交易请求。请粘贴包含 to/value/data 的 JSON，或已签名原始交易。交易哈希请使用交易查询工具。",
+        "no-to": "请求没有接收方（to）。无法预览合约部署。",
+        "bad-address": "请求中的某个地址无效。",
+        "bad-value": "请求中的 value 无效。",
+        "bad-data": "请求中的 data 不是有效的十六进制。",
+        "from": "请输入发送方地址（0x 加 40 个字符）。",
+        "chain": "该请求所属的网络 CRYPY 暂不支持。",
+        "rateLimited": "短时间内预览次数过多。请等一分钟再试。",
+        "unavailable": "暂时无法进行模拟。请稍后再试。"
       }
     }
   },

@@ -31,6 +31,7 @@ for (const theme of ["dark", "light"] as const) {
       "/en/tools/gas-tracker",
       "/en/tools/add-network",
       "/en/tools/contract-reader",
+      "/en/tools/tx-preview",
       "/en/settings",
       "/ur",
       "/en/learn",

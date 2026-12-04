@@ -56,11 +56,13 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
     alerts, last 5 scans kept.
 13. **Hardware-wallet affiliate links** (X-30): ✅ built 2026-12-03 — /hardware-wallets; the owner adds affiliate links
     in `src/config/hardware-wallets.ts` once each maker's programme approves him.
+14. **Transaction Preview** (transaction simulation, taken early from the Later list): ✅ built 2026-12-03 — new tool `tx-preview`,
+    simulation with `eth_simulateV1` on free public nodes, linked from the Signature Safety Checker.
 
 ### Stage L — later
 
 The 156 "Later" rows of the checklist, among them: more EVM chains (R6), multichain activity, Token Market &
-Charts, transaction simulation, full approval history and the indexer features, Batch Scanner Part B, holder snapshot,
+Charts, full approval history and the indexer features, Batch Scanner Part B, holder snapshot,
 Tron and Solana, Urdu and Arabic, the Phase B contract tools (multisender, locks and vesting, safe token creator,
 liquidity and token managers, wallet migration) and the Phase C business products.
 

@@ -27,6 +27,7 @@ export type OutcomeTool =
   | "address-flags"
   | "contract-abi"
   | "contract-read"
+  | "tx-preview"
   | "account"
   | "pages";
 
@@ -48,6 +49,7 @@ export const OUTCOME_TOOLS: readonly OutcomeTool[] = [
   "address-flags",
   "contract-abi",
   "contract-read",
+  "tx-preview",
   "account",
   "pages",
 ];
@@ -188,6 +190,11 @@ export function classifyPortfolioSafety(r: {
 }
 
 /** Website Safety Check and address flags: partial while a list has no stored copy yet. */
+/** Transaction Preview: partial when the drainer lists or the contract lookup were missing. */
+export function classifyPreview(r: { listsMissing: boolean }): Classified {
+  return partialOrFull(r.listsMissing ? ["lists"] : []);
+}
+
 export function classifyLists(r: { missing: string[] }): Classified {
   return partialOrFull(r.missing.map((m) => `list not loaded: ${m}`));
 }

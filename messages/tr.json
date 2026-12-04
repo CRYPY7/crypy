@@ -1638,6 +1638,52 @@
       "seoTitle": "Akıllı Sözleşme Okuyucu: Doğrulanmış Sözleşmeler | CRYPY",
       "seoDescription": "Ethereum, BNB Chain, Base, Arbitrum veya Polygon'daki doğrulanmış her akıllı sözleşmeyi okuyun: sahip, arz, ücretler ve bakiyeler. Cüzdan gerekmez.",
       "shortName": "Sözleşme Okuyucu"
+    },
+    "tx-preview": {
+      "name": "İşlem Önizleme",
+      "question": "Bu işlem ne yapacak?",
+      "description": "İmzalamadan önce bir işlem isteğini yapıştırın ve gerçekte ne yapacağını görün: çıkan ve giren coin ve tokenlar, verdiği izinler ve dokunduğu kontratlar.",
+      "input": "Bir işlem isteği veya imzalı işlem",
+      "cta": "Önizle",
+      "features": [
+        "Gerçek zincir durumu üzerinde simüle edilir; hiçbir şey imzalanmaz veya gönderilmez",
+        "Göndereceğiniz ve alacağınız varlıkları yaklaşık USD değerleriyle gösterir",
+        "Sınırsız onayları, cüzdanlara verilen onayları, bilinen drainer adreslerini ve yalnızca varlık alan çağrıları işaretler"
+      ],
+      "howTo": [
+        "Cüzdanınızın veya sitenin gösterdiği işlem isteğini (to, value, data) ya da imzalı ham işlemi kopyalayın.",
+        "Yapıştırın, ağı ve göndereni kontrol edin, ardından “Önizle”ye basın.",
+        "İmzalamaya karar vermeden önce neyin çıkıp gireceğini ve verilen izinleri okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Önizleme nasıl çalışır?",
+          "a": "CRYPY'nin sunucusu, herkese açık blokzincir düğümlerinden işlemi kaydetmeden son bloğun üzerinde çalıştırmalarını ister (eth_simulateV1), ardından işlemin yol açacağı token hareketlerini ve onayları okur. Hiçbir şey imzalanmaz, gönderilmez veya saklanmaz."
+        },
+        {
+          "q": "İşlem isteğini nerede bulurum?",
+          "a": "Birçok cüzdan, onaylamadan önce işlem verisini görmenize veya kopyalamanıza izin verir. Geliştiriciler sayfadaki eth_sendTransaction çağrısını kopyalayabilir. İmzalı ham işlem (0x02… veya 0xf8…) de olur: gönderen imzadan okunur."
+        },
+        {
+          "q": "Gerçek sonuç önizlemeden farklı olabilir mi?",
+          "a": "Evet. İşleminiz bloğa girmeden fiyatlar, bakiyeler ve kontratlar değişebilir; kötü niyetli bir kontrat simülasyonu fark ettiğinde farklı davranabilir. Önizlemeyi güçlü bir ipucu olarak görün, garanti olarak değil."
+        },
+        {
+          "q": "Uyarı olmayan bir işlem güvenli midir?",
+          "a": "Her zaman değil. CRYPY simülasyonun bulduklarını gösterir ve bilinen tehlike işaretlerini kontrol eder; her dolandırıcılığı bilemez. Bir işlemin ne yaptığını anlamıyorsanız imzalamayın."
+        },
+        {
+          "q": "Ağ ücreti dahil mi?",
+          "a": "Hayır. Önizleme, işlemin kullanacağı gazı gösterir, ücreti değil: ücreti onaylamadan önce cüzdanınız gösterir."
+        },
+        {
+          "q": "İmzalar (permit, Permit2, emirler) için çalışır mı?",
+          "a": "Bunlar işlem değildir, bu yüzden simüle edilemez. Onlar için İmza Güvenlik Kontrolü'nü kullanın."
+        }
+      ],
+      "seoTitle": "İşlem Önizleme: İmzalamadan Önce Simüle Edin | CRYPY",
+      "seoDescription": "Ethereum, BNB Chain, Base, Arbitrum veya Polygon işlemini imzalamadan simüle edin: çıkan ve giren tokenlar, verilen onaylar ve tehlike işaretleri.",
+      "shortName": "İşlem Önizleme"
     }
   },
   "toolPage": {
@@ -4518,7 +4564,8 @@
         "flagged": "{address} bir drainer listesinde ({lists}). İmzalamayın.",
         "failed": "Listeler şu anda kontrol edilemedi. Bir dakika sonra yeniden deneyin.",
         "late": "Listeler: ScamSniffer'ın açık dolandırıcılık listesi (7 gün gecikmeyle yayımlanır) ve CRYPY'nin kendi listesi. Yeni drainer'lar eksik olabilir."
-      }
+      },
+      "previewLink": "Bu işlemin ne yapacağını görün: İşlem Önizleme'de simüle edin →"
     },
     "keccakHash": {
       "label": "Metin, hex veya bir imza",
@@ -5181,6 +5228,105 @@
         "not-verified": "Bu sözleşmenin kaynak kodu Sourcify'da doğrulanmamış, bu yüzden fonksiyonları gösterilemiyor. Doğrulanmamış kod ekstra dikkat gerektirir.",
         "unavailable": "Sourcify'a veya ağa şu anda ulaşılamadı. Bir dakika sonra tekrar deneyin.",
         "rate-limited": "Kısa sürede çok fazla istek. Bir dakika bekleyip tekrar deneyin."
+      }
+    },
+    "txPreview": {
+      "network": "Ağ",
+      "request": "İşlem isteği",
+      "requestPlaceholder": "{\"from\": \"0x…\", \"to\": \"0x…\", \"value\": \"0x0\", \"data\": \"0x…\"}  veya imzalı 0x02… işlemi",
+      "requestHint": "İsteği JSON (to, value, data), eth_sendTransaction params'ı veya imzalı ham işlem olarak yapıştırın.",
+      "from": "Gönderen (cüzdan adresiniz)",
+      "fromHint": "İmzalayacak adres. İstekte belirtilmişse oradan doldurulur.",
+      "fromRaw": "İşlemin imzasından okundu.",
+      "preview": "Önizle",
+      "previewing": "Simüle ediliyor…",
+      "willSend": "İstek (asla bir anahtar değil) simüle edilmek üzere CRYPY'nin sunucusuna ve herkese açık blokzincir düğümlerine gönderilir. Saklanmaz; hiçbir şey imzalanmaz veya gönderilmez.",
+      "chainFromRequest": "İstekteki ağ: {chain}.",
+      "verdict": {
+        "danger": {
+          "title": "Tehlike işaretleri bulundu",
+          "body": "Bu işlem, fon çalmak için sık kullanılan bir şey yapar. Neden gerektiğinden emin değilseniz imzalamayın."
+        },
+        "warning": {
+          "title": "Dikkatli olun",
+          "body": "Bu işlem varlık veya izin veriyor. İmzalamadan önce aşağıdaki her satırı kontrol edin."
+        },
+        "check": {
+          "title": "İmzalamadan önce kontrol edin",
+          "body": "Açıkça tehlikeli bir şey bulunmadı, ancak bazı ayrıntılara bakmak gerekiyor."
+        },
+        "noSigns": {
+          "title": "Tehlike işareti bulunmadı",
+          "body": "Simülasyon, CRYPY'nin kontrol ettiği tehlike işaretlerinden hiçbirini bulmadı. Bu bir garanti değildir: aşağıdaki değişikliklerin beklediğiniz gibi olduğundan emin olun."
+        }
+      },
+      "status": "Sonuç",
+      "succeeds": "Başarılı olur",
+      "fails": "Başarısız olur (ağ ücretini yine ödersiniz)",
+      "failsWith": "Başarısız olur: {reason} (ağ ücretini yine ödersiniz)",
+      "to": "Etkileşim",
+      "toKind": {
+        "contract": "kontrat",
+        "wallet": "cüzdan (kodsuz)",
+        "delegated": "akıllı hesap (EIP-7702)"
+      },
+      "verified": "kaynak kodu doğrulanmış",
+      "notVerified": "kaynak kodu doğrulanmamış",
+      "function": "Fonksiyon",
+      "block": "Simüle edilen blok",
+      "gasUsed": "Kullanılan gaz",
+      "sendTitle": "Göndereceğiniz",
+      "receiveTitle": "Alacağınız",
+      "nothing": "Hiçbir şey",
+      "nftId": "#{id}",
+      "approxUsd": "≈ {usd}",
+      "toward": "→ {address}",
+      "fromAddress": "← {address}",
+      "permissionsTitle": "Verdiği izinler",
+      "permission": {
+        "unlimited": "Sınırsız {token}, izin verilen:",
+        "amount": "{amount} {token}, izin verilen:",
+        "all": "Tüm {token} NFT'leriniz, izin verilen:",
+        "nft": "{token} #{id}, izin verilen:",
+        "revoke": "{token} iznini kaldırır:"
+      },
+      "findingsTitle": "CRYPY'nin bulguları",
+      "findings": {
+        "reverted": "İşlem şu anki haliyle başarısız olur. Başarısız bir işlem de ağ ücretine mal olur.",
+        "delegation": "İstek ayrıca bir EIP-7702 yetkilendirmesi ayarlıyor; bu, bir kontratın cüzdanınız gibi davranmasına izin verir. Simüle edilemez: bunu yalnızca kendi cüzdan uygulamanızın ayarlarından yapın.",
+        "flagged": "Herkese açık dolandırıcılık listeleri ilgili bir adresi gösteriyor: {subjects}.",
+        "approveAll": "{subjects} adresinin bir koleksiyondaki tüm NFT'lerinizi şimdi ve sonra taşımasına izin verir.",
+        "unlimited": "{subjects} adresinin bir tokendan şimdi ve sonra sınırsız harcamasına izin verir.",
+        "approval": "{subjects} adresinin tokenlarınızın bir kısmını sonra harcamasına izin verir.",
+        "spenderWallet": "İzin bir kontrata değil, sıradan bir cüzdana ({subjects}) veriliyor. Gerçek uygulamalar bunu neredeyse hiç istemez.",
+        "onlyOut": "Cüzdanınızdan varlık çıkıyor ve karşılığında hiçbir şey gelmiyor. Bunun yapmak istediğiniz bir ödeme olduğundan emin olun.",
+        "unverified": "Kontratın kaynak kodu yayımlanmamış (doğrulanmamış), bu yüzden ne yaptığı kontrol edilemiyor.",
+        "noCode": "Veri, kodu olmayan bir adrese gönderiliyor: çağrı orada hiçbir şey yapmaz. Adresi kontrol edin.",
+        "revoke": "Daha önce verdiğiniz bir izni kaldırır.",
+        "plainSend": "Basit bir coin transferi.",
+        "tokenSend": "Basit bir token veya NFT transferi.",
+        "noChanges": "Gönderen için varlık hareketi veya izin bulunmadı."
+      },
+      "listsMissing": "Dolandırıcılık adres listeleri şu anda okunamadı, bu yüzden adresler bunlarla karşılaştırılmadı.",
+      "truncated": "Bu işlemde çok fazla olay var; yalnızca ilkleri okundu.",
+      "caveats": [
+        "Zincirin şu anki durumuna dayanır: işlem bloğa girmeden sonuç değişebilir.",
+        "Kötü niyetli bir kontrat simülasyonu fark ettiğinde farklı davranabilir.",
+        "Ağ ücreti dahil değildir."
+      ],
+      "always": "CRYPY seed ifadenize veya özel anahtarınıza asla ihtiyaç duymaz ve bu araç hiçbir şey imzalayamaz.",
+      "errors": {
+        "empty": "Bir işlem isteği yapıştırın.",
+        "too-large": "Bu, bir işlem isteği olamayacak kadar büyük.",
+        "format": "Bu, CRYPY'nin okuyabileceği bir işlem isteği değil. to/value/data içeren bir JSON veya imzalı ham işlem yapıştırın. İşlem hash'i için İşlem Kontrolü'nü kullanın.",
+        "no-to": "İstekte alıcı (to) yok. Kontrat dağıtımları önizlenemez.",
+        "bad-address": "İstekteki bir adres geçersiz.",
+        "bad-value": "İstekteki value değeri geçersiz.",
+        "bad-data": "İstekteki data geçerli bir hex değil.",
+        "from": "Gönderenin adresini girin (0x ve ardından 40 karakter).",
+        "chain": "İstek, CRYPY'nin henüz desteklemediği bir ağ için.",
+        "rateLimited": "Kısa sürede çok fazla önizleme. Bir dakika bekleyip tekrar deneyin.",
+        "unavailable": "Simülasyon şu anda yapılamadı. Biraz sonra tekrar deneyin."
       }
     }
   },

@@ -1638,6 +1638,52 @@
       "seoTitle": "Smart Contract Reader: Read Any Verified Contract | CRYPY",
       "seoDescription": "Read any verified smart contract on Ethereum, BNB Chain, Base, Arbitrum or Polygon: owner, supply, fees and balances. Read-only, no wallet needed.",
       "shortName": "Contract Reader"
+    },
+    "tx-preview": {
+      "name": "Transaction Preview",
+      "question": "What will this transaction do?",
+      "description": "Paste a transaction request before you sign it and see what it would actually do: the coins and tokens leaving and arriving, the permissions it grants and the contracts it touches.",
+      "input": "A transaction request or signed transaction",
+      "cta": "Preview",
+      "features": [
+        "Simulated on the real chain state, without signing or sending anything",
+        "Shows what you'd send and receive, with approximate USD values",
+        "Flags unlimited approvals, approvals to wallets, known drainer addresses and calls that only take assets"
+      ],
+      "howTo": [
+        "Copy the transaction request your wallet or the website shows (to, value, data), or a signed raw transaction.",
+        "Paste it, check the network and the sender, then press “Preview”.",
+        "Read what would leave and arrive, and the permissions it grants, before you decide to sign."
+      ],
+      "faq": [
+        {
+          "q": "How does the preview work?",
+          "a": "CRYPY's server asks public blockchain nodes to run the transaction on top of the latest block without recording it (eth_simulateV1), then reads the token movements and approvals it would cause. Nothing is signed, sent or stored."
+        },
+        {
+          "q": "Where do I find the transaction request?",
+          "a": "Many wallets let you view or copy the data of a transaction before you confirm it. Developers can copy the eth_sendTransaction call from the page. A signed raw transaction (0x02… or 0xf8…) works too: its sender is read from the signature."
+        },
+        {
+          "q": "Can the real result differ from the preview?",
+          "a": "Yes. Prices, balances and contracts can change before your transaction is mined, and a malicious contract can act differently when it detects a simulation. Treat the preview as a strong hint, not a guarantee."
+        },
+        {
+          "q": "Is a transaction with no warnings safe?",
+          "a": "Not necessarily. CRYPY shows what the simulation found and checks for known danger signs; it can't know every scam. If you don't understand what a transaction does, don't sign it."
+        },
+        {
+          "q": "Is the network fee included?",
+          "a": "No. The preview shows the gas the transaction would use, not the fee: your wallet shows the fee before you confirm."
+        },
+        {
+          "q": "Does it work for signatures (permits, Permit2, orders)?",
+          "a": "Those aren't transactions, so they can't be simulated. Use the Signature Safety Checker for them."
+        }
+      ],
+      "seoTitle": "Transaction Preview: Simulate Before You Sign | CRYPY",
+      "seoDescription": "Simulate an Ethereum, BNB Chain, Base, Arbitrum or Polygon transaction before signing: see tokens out and in, approvals granted and danger signs.",
+      "shortName": "Tx Preview"
     }
   },
   "toolPage": {
@@ -4518,7 +4564,8 @@
         "flagged": "{address} is on a drainer list ({lists}). Don't sign.",
         "failed": "The lists couldn't be checked right now. Try again in a minute.",
         "late": "Lists: ScamSniffer's open scam list (published 7 days late) and CRYPY's own. New drainers may be missing."
-      }
+      },
+      "previewLink": "See what this transaction would do: simulate it in Transaction Preview →"
     },
     "keccakHash": {
       "label": "Text, hex or a signature",
@@ -5182,6 +5229,105 @@
         "unavailable": "Sourcify or the network couldn't be reached right now. Please try again in a minute.",
         "rate-limited": "Too many requests in a short time. Please wait a minute and try again."
       }
+    },
+    "txPreview": {
+      "network": "Network",
+      "request": "Transaction request",
+      "requestPlaceholder": "{\"from\": \"0x…\", \"to\": \"0x…\", \"value\": \"0x0\", \"data\": \"0x…\"}  or a signed 0x02… transaction",
+      "requestHint": "Paste the request as JSON (to, value, data), eth_sendTransaction's params, or a signed raw transaction.",
+      "from": "Sender (your wallet address)",
+      "fromHint": "The address that would sign. Filled in from the request when it names one.",
+      "fromRaw": "Read from the transaction's signature.",
+      "preview": "Preview",
+      "previewing": "Simulating…",
+      "willSend": "The request (not any key) is sent to CRYPY's server and public blockchain nodes to simulate it. It isn't stored, and nothing is signed or sent.",
+      "chainFromRequest": "Network from the request: {chain}.",
+      "verdict": {
+        "danger": {
+          "title": "Danger signs found",
+          "body": "This transaction would do something commonly used to steal funds. Don't sign it unless you're sure why it's needed."
+        },
+        "warning": {
+          "title": "Be careful",
+          "body": "This transaction gives away assets or permissions. Check every line below before you sign."
+        },
+        "check": {
+          "title": "Check before signing",
+          "body": "Nothing clearly dangerous was found, but some details need a look."
+        },
+        "noSigns": {
+          "title": "No danger signs found",
+          "body": "The simulation found none of the danger signs CRYPY checks for. This isn't a guarantee: still make sure the changes below are what you expect."
+        }
+      },
+      "status": "Result",
+      "succeeds": "Would succeed",
+      "fails": "Would fail (you'd still pay the network fee)",
+      "failsWith": "Would fail: {reason} (you'd still pay the network fee)",
+      "to": "Interacts with",
+      "toKind": {
+        "contract": "contract",
+        "wallet": "wallet (no code)",
+        "delegated": "smart account (EIP-7702)"
+      },
+      "verified": "source verified",
+      "notVerified": "source not verified",
+      "function": "Function",
+      "block": "Simulated on block",
+      "gasUsed": "Gas used",
+      "sendTitle": "You'd send",
+      "receiveTitle": "You'd receive",
+      "nothing": "Nothing",
+      "nftId": "#{id}",
+      "approxUsd": "≈ {usd}",
+      "toward": "to {address}",
+      "fromAddress": "from {address}",
+      "permissionsTitle": "Permissions it gives",
+      "permission": {
+        "unlimited": "Unlimited {token} to",
+        "amount": "{amount} {token} to",
+        "all": "All your {token} NFTs to",
+        "nft": "{token} #{id} to",
+        "revoke": "Removes the {token} permission of"
+      },
+      "findingsTitle": "What CRYPY found",
+      "findings": {
+        "reverted": "The transaction would fail as it is now. A failing transaction still costs a network fee.",
+        "delegation": "The request also sets an EIP-7702 delegation, which lets a contract act as your wallet. It can't be simulated: only set one from your own wallet app's settings.",
+        "flagged": "Public scam lists name an address involved: {subjects}.",
+        "approveAll": "It lets {subjects} move all your NFTs in a collection, now and later.",
+        "unlimited": "It lets {subjects} spend an unlimited amount of a token, now and later.",
+        "approval": "It lets {subjects} spend some of your tokens later.",
+        "spenderWallet": "The permission goes to a plain wallet ({subjects}), not a contract. Real apps almost never ask for this.",
+        "onlyOut": "Assets leave your wallet and nothing comes back. Make sure this is a payment you meant to make.",
+        "unverified": "The contract's source code isn't published (verified), so what it does can't be checked.",
+        "noCode": "Data is sent to an address with no code: the call does nothing there. Check the address.",
+        "revoke": "It removes a permission you gave before.",
+        "plainSend": "A plain coin transfer.",
+        "tokenSend": "A plain token or NFT transfer.",
+        "noChanges": "No asset movements or permissions for the sender were found."
+      },
+      "listsMissing": "The scam address lists couldn't be read right now, so addresses weren't checked against them.",
+      "truncated": "This transaction has a very large number of events; only the first ones were read.",
+      "caveats": [
+        "Based on the chain's state right now: the result can change before the transaction is mined.",
+        "A malicious contract can behave differently when it detects a simulation.",
+        "The network fee isn't included."
+      ],
+      "always": "CRYPY never needs your seed phrase or private key, and this tool can't sign anything.",
+      "errors": {
+        "empty": "Paste a transaction request.",
+        "too-large": "That's too large to be a transaction request.",
+        "format": "This isn't a transaction request CRYPY can read. Paste JSON with to/value/data, or a signed raw transaction. For a transaction hash, use the Transaction Checker.",
+        "no-to": "The request has no recipient (to). Contract deployments can't be previewed.",
+        "bad-address": "An address in the request isn't valid.",
+        "bad-value": "The value in the request isn't valid.",
+        "bad-data": "The data in the request isn't valid hex.",
+        "from": "Enter the sender's address (0x followed by 40 characters).",
+        "chain": "The request is for a network CRYPY doesn't support yet.",
+        "rateLimited": "Too many previews in a short time. Wait a minute and try again.",
+        "unavailable": "The simulation couldn't be run right now. Try again in a moment."
+      }
     }
   },
   "seo": {
@@ -5680,7 +5826,8 @@
         "account": "Sign-in, watchlist and alerts",
         "pages": "Server errors (any page)",
         "contract-abi": "Contract code (Sourcify)",
-        "contract-read": "Contract Reader reads"
+        "contract-read": "Contract Reader reads",
+        "tx-preview": "Transaction Preview simulations"
       }
     },
     "providerHealth": {

@@ -38,4 +38,5 @@ export const ownRouteTools: readonly ToolId[] = [
   "site-checker",
   "add-network",
   "contract-reader",
+  "tx-preview",
 ];

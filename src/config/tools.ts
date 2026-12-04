@@ -53,6 +53,7 @@ export const toolIds = [
   "site-checker",
   "add-network",
   "contract-reader",
+  "tx-preview",
 ] as const;
 export type ToolId = (typeof toolIds)[number];
 
@@ -95,7 +96,8 @@ export type ToolIconName =
   | "gauge"
   | "globe"
   | "network"
-  | "book-open-check";
+  | "book-open-check"
+  | "scan-eye";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -214,6 +216,7 @@ export const tools: readonly ToolDefinition[] = [
     milestone: "U7",
     isNew: true,
   },
+  { id: "tx-preview", category: "security", icon: "scan-eye", status: "live", milestone: "U7", isNew: true },
 ];
 
 export function getTool(id: string): ToolDefinition | undefined {

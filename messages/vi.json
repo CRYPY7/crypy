@@ -1638,6 +1638,52 @@
       "seoTitle": "Trình đọc hợp đồng thông minh đã xác minh | CRYPY",
       "seoDescription": "Đọc mọi hợp đồng thông minh đã xác minh trên Ethereum, BNB Chain, Base, Arbitrum hoặc Polygon: chủ sở hữu, nguồn cung, phí và số dư. Không cần ví.",
       "shortName": "Đọc hợp đồng"
+    },
+    "tx-preview": {
+      "name": "Xem trước giao dịch",
+      "question": "Giao dịch này sẽ làm gì?",
+      "description": "Dán yêu cầu giao dịch trước khi ký để xem nó thực sự sẽ làm gì: coin và token đi ra, đi vào, các quyền nó cấp và các hợp đồng nó tác động.",
+      "input": "Yêu cầu giao dịch hoặc giao dịch đã ký",
+      "cta": "Xem trước",
+      "features": [
+        "Mô phỏng trên trạng thái thật của chuỗi, không ký và không gửi gì",
+        "Cho thấy bạn sẽ gửi và nhận gì, kèm giá trị USD ước tính",
+        "Cảnh báo phê duyệt không giới hạn, phê duyệt cho ví thường, địa chỉ drainer đã biết và lệnh gọi chỉ lấy tài sản đi"
+      ],
+      "howTo": [
+        "Sao chép yêu cầu giao dịch mà ví hoặc trang web hiển thị (to, value, data), hoặc giao dịch thô đã ký.",
+        "Dán vào, kiểm tra mạng và người gửi, rồi nhấn “Xem trước”.",
+        "Đọc những gì sẽ đi ra, đi vào và các quyền được cấp trước khi quyết định ký."
+      ],
+      "faq": [
+        {
+          "q": "Tính năng xem trước hoạt động thế nào?",
+          "a": "Máy chủ của CRYPY yêu cầu các node blockchain công khai chạy giao dịch trên khối mới nhất mà không ghi lại (eth_simulateV1), rồi đọc các chuyển động token và phê duyệt mà nó sẽ tạo ra. Không có gì được ký, gửi hay lưu lại."
+        },
+        {
+          "q": "Tìm yêu cầu giao dịch ở đâu?",
+          "a": "Nhiều ví cho phép xem hoặc sao chép dữ liệu giao dịch trước khi xác nhận. Lập trình viên có thể sao chép lệnh gọi eth_sendTransaction từ trang. Giao dịch thô đã ký (0x02… hoặc 0xf8…) cũng dùng được: người gửi được đọc từ chữ ký."
+        },
+        {
+          "q": "Kết quả thật có thể khác bản xem trước không?",
+          "a": "Có. Giá, số dư và hợp đồng có thể thay đổi trước khi giao dịch được đưa vào khối, và hợp đồng độc hại có thể hành xử khác khi phát hiện bị mô phỏng. Hãy xem bản xem trước là gợi ý đáng tin, không phải bảo đảm."
+        },
+        {
+          "q": "Giao dịch không có cảnh báo là an toàn?",
+          "a": "Không hẳn. CRYPY cho thấy kết quả mô phỏng và kiểm tra các dấu hiệu nguy hiểm đã biết; không thể biết mọi trò lừa đảo. Nếu bạn không hiểu một giao dịch làm gì, đừng ký."
+        },
+        {
+          "q": "Có tính phí mạng không?",
+          "a": "Không. Bản xem trước cho thấy lượng gas giao dịch sẽ dùng, không phải phí: ví của bạn hiển thị phí trước khi bạn xác nhận."
+        },
+        {
+          "q": "Có dùng được cho chữ ký (permit, Permit2, lệnh) không?",
+          "a": "Đó không phải giao dịch nên không thể mô phỏng. Hãy dùng Công cụ kiểm tra chữ ký cho chúng."
+        }
+      ],
+      "seoTitle": "Xem trước giao dịch: mô phỏng trước khi ký | CRYPY",
+      "seoDescription": "Mô phỏng giao dịch Ethereum, BNB Chain, Base, Arbitrum hoặc Polygon trước khi ký: token ra và vào, phê duyệt được cấp và dấu hiệu nguy hiểm.",
+      "shortName": "Xem trước tx"
     }
   },
   "toolPage": {
@@ -4518,7 +4564,8 @@
         "flagged": "{address} có trong danh sách drainer ({lists}). Đừng ký.",
         "failed": "Hiện chưa kiểm tra được danh sách. Thử lại sau một phút.",
         "late": "Danh sách: danh sách lừa đảo mở của ScamSniffer (công bố trễ 7 ngày) và danh sách riêng của CRYPY. Có thể thiếu drainer mới."
-      }
+      },
+      "previewLink": "Xem giao dịch này sẽ làm gì: mô phỏng trong Xem trước giao dịch →"
     },
     "keccakHash": {
       "label": "Văn bản, hex hoặc một chữ ký",
@@ -5181,6 +5228,105 @@
         "not-verified": "Mã nguồn của hợp đồng này chưa được xác minh trên Sourcify, nên không thể hiển thị các hàm. Mã chưa xác minh cần cẩn thận hơn.",
         "unavailable": "Hiện không kết nối được Sourcify hoặc mạng. Vui lòng thử lại sau một phút.",
         "rate-limited": "Quá nhiều yêu cầu trong thời gian ngắn. Vui lòng đợi một phút rồi thử lại."
+      }
+    },
+    "txPreview": {
+      "network": "Mạng",
+      "request": "Yêu cầu giao dịch",
+      "requestPlaceholder": "{\"from\": \"0x…\", \"to\": \"0x…\", \"value\": \"0x0\", \"data\": \"0x…\"}  hoặc giao dịch đã ký 0x02…",
+      "requestHint": "Dán yêu cầu dạng JSON (to, value, data), params của eth_sendTransaction hoặc giao dịch thô đã ký.",
+      "from": "Người gửi (địa chỉ ví của bạn)",
+      "fromHint": "Địa chỉ sẽ ký. Tự điền từ yêu cầu khi yêu cầu có ghi.",
+      "fromRaw": "Đọc từ chữ ký của giao dịch.",
+      "preview": "Xem trước",
+      "previewing": "Đang mô phỏng…",
+      "willSend": "Yêu cầu (không bao giờ là khóa) được gửi đến máy chủ của CRYPY và các node blockchain công khai để mô phỏng. Nó không được lưu, và không có gì được ký hay gửi đi.",
+      "chainFromRequest": "Mạng trong yêu cầu: {chain}.",
+      "verdict": {
+        "danger": {
+          "title": "Phát hiện dấu hiệu nguy hiểm",
+          "body": "Giao dịch này sẽ làm một việc thường được dùng để đánh cắp tiền. Đừng ký trừ khi bạn chắc chắn vì sao cần nó."
+        },
+        "warning": {
+          "title": "Hãy cẩn thận",
+          "body": "Giao dịch này trao đi tài sản hoặc quyền. Kiểm tra từng dòng bên dưới trước khi ký."
+        },
+        "check": {
+          "title": "Kiểm tra trước khi ký",
+          "body": "Không thấy điều gì rõ ràng nguy hiểm, nhưng có vài chi tiết cần xem lại."
+        },
+        "noSigns": {
+          "title": "Không thấy dấu hiệu nguy hiểm",
+          "body": "Mô phỏng không thấy dấu hiệu nguy hiểm nào trong số CRYPY kiểm tra. Đây không phải bảo đảm: hãy chắc rằng các thay đổi bên dưới đúng như bạn mong đợi."
+        }
+      },
+      "status": "Kết quả",
+      "succeeds": "Sẽ thành công",
+      "fails": "Sẽ thất bại (bạn vẫn phải trả phí mạng)",
+      "failsWith": "Sẽ thất bại: {reason} (bạn vẫn phải trả phí mạng)",
+      "to": "Tương tác với",
+      "toKind": {
+        "contract": "hợp đồng",
+        "wallet": "ví (không có mã)",
+        "delegated": "tài khoản thông minh (EIP-7702)"
+      },
+      "verified": "mã nguồn đã xác minh",
+      "notVerified": "mã nguồn chưa xác minh",
+      "function": "Hàm",
+      "block": "Mô phỏng trên khối",
+      "gasUsed": "Gas sử dụng",
+      "sendTitle": "Bạn sẽ gửi",
+      "receiveTitle": "Bạn sẽ nhận",
+      "nothing": "Không có",
+      "nftId": "#{id}",
+      "approxUsd": "≈ {usd}",
+      "toward": "đến {address}",
+      "fromAddress": "từ {address}",
+      "permissionsTitle": "Quyền được cấp",
+      "permission": {
+        "unlimited": "{token} không giới hạn cho",
+        "amount": "{amount} {token} cho",
+        "all": "Tất cả NFT {token} của bạn cho",
+        "nft": "{token} #{id} cho",
+        "revoke": "Gỡ quyền {token} của"
+      },
+      "findingsTitle": "CRYPY phát hiện",
+      "findings": {
+        "reverted": "Giao dịch sẽ thất bại với trạng thái hiện tại. Giao dịch thất bại vẫn tốn phí mạng.",
+        "delegation": "Yêu cầu này còn đặt một ủy quyền EIP-7702, cho phép một hợp đồng hành động như ví của bạn. Không thể mô phỏng: chỉ đặt ủy quyền từ phần cài đặt của chính ứng dụng ví bạn.",
+        "flagged": "Danh sách lừa đảo công khai có nêu một địa chỉ liên quan: {subjects}.",
+        "approveAll": "Cho phép {subjects} chuyển toàn bộ NFT của bạn trong một bộ sưu tập, bây giờ và sau này.",
+        "unlimited": "Cho phép {subjects} tiêu không giới hạn một token, bây giờ và sau này.",
+        "approval": "Cho phép {subjects} tiêu một phần token của bạn sau này.",
+        "spenderWallet": "Quyền được cấp cho một ví thường ({subjects}), không phải hợp đồng. Ứng dụng thật hầu như không bao giờ yêu cầu điều này.",
+        "onlyOut": "Tài sản rời khỏi ví của bạn mà không có gì quay lại. Hãy chắc rằng đây là khoản thanh toán bạn muốn thực hiện.",
+        "unverified": "Mã nguồn của hợp đồng chưa được công bố (xác minh), nên không thể kiểm tra nó làm gì.",
+        "noCode": "Dữ liệu được gửi đến một địa chỉ không có mã: lệnh gọi không có tác dụng ở đó. Hãy kiểm tra địa chỉ.",
+        "revoke": "Gỡ một quyền bạn đã cấp trước đây.",
+        "plainSend": "Một giao dịch chuyển coin thông thường.",
+        "tokenSend": "Một giao dịch chuyển token hoặc NFT thông thường.",
+        "noChanges": "Không thấy chuyển động tài sản hay quyền nào của người gửi."
+      },
+      "listsMissing": "Hiện không đọc được danh sách địa chỉ lừa đảo, nên các địa chỉ chưa được đối chiếu.",
+      "truncated": "Giao dịch này có rất nhiều sự kiện; chỉ những sự kiện đầu tiên được đọc.",
+      "caveats": [
+        "Dựa trên trạng thái hiện tại của chuỗi: kết quả có thể thay đổi trước khi giao dịch vào khối.",
+        "Hợp đồng độc hại có thể hành xử khác khi phát hiện bị mô phỏng.",
+        "Chưa bao gồm phí mạng."
+      ],
+      "always": "CRYPY không bao giờ cần cụm từ khôi phục hay khóa riêng của bạn, và công cụ này không thể ký bất cứ thứ gì.",
+      "errors": {
+        "empty": "Hãy dán một yêu cầu giao dịch.",
+        "too-large": "Nội dung quá lớn để là một yêu cầu giao dịch.",
+        "format": "Đây không phải yêu cầu giao dịch mà CRYPY đọc được. Hãy dán JSON có to/value/data hoặc giao dịch thô đã ký. Với mã băm giao dịch, hãy dùng Công cụ kiểm tra giao dịch.",
+        "no-to": "Yêu cầu không có người nhận (to). Không thể xem trước việc triển khai hợp đồng.",
+        "bad-address": "Một địa chỉ trong yêu cầu không hợp lệ.",
+        "bad-value": "Giá trị value trong yêu cầu không hợp lệ.",
+        "bad-data": "Trường data trong yêu cầu không phải hex hợp lệ.",
+        "from": "Nhập địa chỉ người gửi (0x và 40 ký tự).",
+        "chain": "Yêu cầu dành cho một mạng CRYPY chưa hỗ trợ.",
+        "rateLimited": "Quá nhiều lần xem trước trong thời gian ngắn. Đợi một phút rồi thử lại.",
+        "unavailable": "Hiện chưa chạy được mô phỏng. Hãy thử lại sau giây lát."
       }
     }
   },

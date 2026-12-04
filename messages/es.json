@@ -1638,6 +1638,52 @@
       "seoTitle": "Lector de contratos inteligentes verificados | CRYPY",
       "seoDescription": "Lee cualquier contrato inteligente verificado en Ethereum, BNB Chain, Base, Arbitrum o Polygon: propietario, suministro, comisiones y saldos. Sin billetera.",
       "shortName": "Lector de contratos"
+    },
+    "tx-preview": {
+      "name": "Vista previa de transacciones",
+      "question": "¿Qué hará esta transacción?",
+      "description": "Pega una solicitud de transacción antes de firmarla y mira lo que haría realmente: las monedas y tokens que salen y entran, los permisos que concede y los contratos que toca.",
+      "input": "Una solicitud de transacción o una transacción firmada",
+      "cta": "Previsualizar",
+      "features": [
+        "Simulada sobre el estado real de la cadena, sin firmar ni enviar nada",
+        "Muestra lo que enviarías y recibirías, con valores aproximados en USD",
+        "Marca aprobaciones ilimitadas, aprobaciones a billeteras, direcciones drainer conocidas y llamadas que solo se llevan activos"
+      ],
+      "howTo": [
+        "Copia la solicitud de transacción que muestra tu billetera o el sitio web (to, value, data), o una transacción firmada en bruto.",
+        "Pégala, comprueba la red y el remitente y pulsa «Previsualizar».",
+        "Revisa lo que saldría y entraría, y los permisos que concede, antes de decidir si firmas."
+      ],
+      "faq": [
+        {
+          "q": "¿Cómo funciona la vista previa?",
+          "a": "El servidor de CRYPY pide a nodos públicos de la cadena que ejecuten la transacción sobre el último bloque sin registrarla (eth_simulateV1) y luego lee los movimientos de tokens y las aprobaciones que causaría. No se firma, envía ni guarda nada."
+        },
+        {
+          "q": "¿Dónde encuentro la solicitud de transacción?",
+          "a": "Muchas billeteras permiten ver o copiar los datos de una transacción antes de confirmarla. Los desarrolladores pueden copiar la llamada eth_sendTransaction de la página. También sirve una transacción firmada en bruto (0x02… o 0xf8…): el remitente se lee de la firma."
+        },
+        {
+          "q": "¿Puede el resultado real ser distinto de la vista previa?",
+          "a": "Sí. Los precios, los saldos y los contratos pueden cambiar antes de que tu transacción se mine, y un contrato malicioso puede comportarse de otra forma si detecta una simulación. Toma la vista previa como un indicio fuerte, no como una garantía."
+        },
+        {
+          "q": "¿Es segura una transacción sin avisos?",
+          "a": "No necesariamente. CRYPY muestra lo que encontró la simulación y busca señales de peligro conocidas; no puede conocer todas las estafas. Si no entiendes lo que hace una transacción, no la firmes."
+        },
+        {
+          "q": "¿Se incluye la comisión de red?",
+          "a": "No. La vista previa muestra el gas que usaría la transacción, no la comisión: tu billetera muestra la comisión antes de confirmar."
+        },
+        {
+          "q": "¿Funciona con firmas (permits, Permit2, órdenes)?",
+          "a": "No son transacciones, así que no se pueden simular. Para ellas usa el Verificador de firmas."
+        }
+      ],
+      "seoTitle": "Vista previa de transacciones: simula antes de firmar",
+      "seoDescription": "Simula una transacción en Ethereum, BNB Chain, Base, Arbitrum o Polygon antes de firmar: tokens que salen y entran, aprobaciones y señales de peligro.",
+      "shortName": "Vista previa tx"
     }
   },
   "toolPage": {
@@ -4518,7 +4564,8 @@
         "flagged": "{address} está en una lista de drenadores ({lists}). No firmes.",
         "failed": "Ahora no se pudieron comprobar las listas. Inténtalo de nuevo en un minuto.",
         "late": "Listas: la lista abierta de estafas de ScamSniffer (publicada con 7 días de retraso) y la propia de CRYPY. Pueden faltar drenadores nuevos."
-      }
+      },
+      "previewLink": "Mira qué haría esta transacción: simúlala en la Vista previa de transacciones →"
     },
     "keccakHash": {
       "label": "Texto, hex o una firma",
@@ -5181,6 +5228,105 @@
         "not-verified": "El código fuente de este contrato no está verificado en Sourcify, así que no se pueden mostrar sus funciones. Un código no verificado merece más cuidado.",
         "unavailable": "No se pudo contactar con Sourcify o con la red. Inténtalo de nuevo en un minuto.",
         "rate-limited": "Demasiadas solicitudes en poco tiempo. Espera un minuto e inténtalo de nuevo."
+      }
+    },
+    "txPreview": {
+      "network": "Red",
+      "request": "Solicitud de transacción",
+      "requestPlaceholder": "{\"from\": \"0x…\", \"to\": \"0x…\", \"value\": \"0x0\", \"data\": \"0x…\"}  o una transacción firmada 0x02…",
+      "requestHint": "Pega la solicitud como JSON (to, value, data), los params de eth_sendTransaction o una transacción firmada en bruto.",
+      "from": "Remitente (la dirección de tu billetera)",
+      "fromHint": "La dirección que firmaría. Se rellena desde la solicitud cuando la indica.",
+      "fromRaw": "Leída de la firma de la transacción.",
+      "preview": "Previsualizar",
+      "previewing": "Simulando…",
+      "willSend": "La solicitud (nunca una clave) se envía al servidor de CRYPY y a nodos públicos de la cadena para simularla. No se guarda, y no se firma ni se envía nada.",
+      "chainFromRequest": "Red indicada en la solicitud: {chain}.",
+      "verdict": {
+        "danger": {
+          "title": "Señales de peligro",
+          "body": "Esta transacción haría algo que se usa a menudo para robar fondos. No la firmes salvo que tengas claro por qué es necesaria."
+        },
+        "warning": {
+          "title": "Ten cuidado",
+          "body": "Esta transacción entrega activos o permisos. Revisa cada línea de abajo antes de firmar."
+        },
+        "check": {
+          "title": "Revisa antes de firmar",
+          "body": "No se encontró nada claramente peligroso, pero algunos detalles merecen una revisión."
+        },
+        "noSigns": {
+          "title": "No se encontraron señales de peligro",
+          "body": "La simulación no encontró ninguna de las señales de peligro que revisa CRYPY. No es una garantía: asegúrate de que los cambios de abajo son los que esperas."
+        }
+      },
+      "status": "Resultado",
+      "succeeds": "Se ejecutaría correctamente",
+      "fails": "Fallaría (aun así pagarías la comisión de red)",
+      "failsWith": "Fallaría: {reason} (aun así pagarías la comisión de red)",
+      "to": "Interactúa con",
+      "toKind": {
+        "contract": "contrato",
+        "wallet": "billetera (sin código)",
+        "delegated": "cuenta inteligente (EIP-7702)"
+      },
+      "verified": "código verificado",
+      "notVerified": "código no verificado",
+      "function": "Función",
+      "block": "Simulada en el bloque",
+      "gasUsed": "Gas usado",
+      "sendTitle": "Enviarías",
+      "receiveTitle": "Recibirías",
+      "nothing": "Nada",
+      "nftId": "#{id}",
+      "approxUsd": "≈ {usd}",
+      "toward": "a {address}",
+      "fromAddress": "de {address}",
+      "permissionsTitle": "Permisos que concede",
+      "permission": {
+        "unlimited": "{token} ilimitado a",
+        "amount": "{amount} {token} a",
+        "all": "Todos tus NFT de {token} a",
+        "nft": "{token} #{id} a",
+        "revoke": "Quita el permiso sobre {token} de"
+      },
+      "findingsTitle": "Lo que encontró CRYPY",
+      "findings": {
+        "reverted": "La transacción fallaría tal como está ahora. Una transacción fallida también cuesta una comisión de red.",
+        "delegation": "La solicitud también establece una delegación EIP-7702, que permite a un contrato actuar como tu billetera. No se puede simular: configúrala solo desde los ajustes de tu propia billetera.",
+        "flagged": "Listas públicas de estafas señalan una dirección implicada: {subjects}.",
+        "approveAll": "Permite a {subjects} mover todos tus NFT de una colección, ahora y más adelante.",
+        "unlimited": "Permite a {subjects} gastar una cantidad ilimitada de un token, ahora y más adelante.",
+        "approval": "Permite a {subjects} gastar parte de tus tokens más adelante.",
+        "spenderWallet": "El permiso va a una billetera normal ({subjects}), no a un contrato. Las aplicaciones reales casi nunca piden esto.",
+        "onlyOut": "Salen activos de tu billetera y no vuelve nada. Asegúrate de que es un pago que querías hacer.",
+        "unverified": "El código fuente del contrato no está publicado (verificado), así que no se puede comprobar lo que hace.",
+        "noCode": "Se envían datos a una dirección sin código: la llamada no hace nada allí. Comprueba la dirección.",
+        "revoke": "Quita un permiso que diste antes.",
+        "plainSend": "Una transferencia simple de moneda.",
+        "tokenSend": "Una transferencia simple de un token o un NFT.",
+        "noChanges": "No se encontraron movimientos de activos ni permisos del remitente."
+      },
+      "listsMissing": "Ahora mismo no se pudieron leer las listas de direcciones de estafa, así que las direcciones no se comprobaron con ellas.",
+      "truncated": "Esta transacción tiene muchísimos eventos; solo se leyeron los primeros.",
+      "caveats": [
+        "Basado en el estado actual de la cadena: el resultado puede cambiar antes de que se mine la transacción.",
+        "Un contrato malicioso puede comportarse de otra forma si detecta una simulación.",
+        "No incluye la comisión de red."
+      ],
+      "always": "CRYPY nunca necesita tu frase semilla ni tu clave privada, y esta herramienta no puede firmar nada.",
+      "errors": {
+        "empty": "Pega una solicitud de transacción.",
+        "too-large": "Es demasiado grande para ser una solicitud de transacción.",
+        "format": "No es una solicitud de transacción que CRYPY pueda leer. Pega un JSON con to/value/data o una transacción firmada en bruto. Para un hash de transacción, usa el Verificador de transacciones.",
+        "no-to": "La solicitud no tiene destinatario (to). No se pueden previsualizar despliegues de contratos.",
+        "bad-address": "Una dirección de la solicitud no es válida.",
+        "bad-value": "El valor (value) de la solicitud no es válido.",
+        "bad-data": "Los datos (data) de la solicitud no son hexadecimales válidos.",
+        "from": "Introduce la dirección del remitente (0x seguido de 40 caracteres).",
+        "chain": "La solicitud es para una red que CRYPY aún no admite.",
+        "rateLimited": "Demasiadas vistas previas en poco tiempo. Espera un minuto y vuelve a intentarlo.",
+        "unavailable": "Ahora mismo no se pudo hacer la simulación. Inténtalo de nuevo en un momento."
       }
     }
   },

@@ -21,7 +21,7 @@ export const relatedTools: Record<ToolId, readonly [ToolId, ToolId, ToolId]> = {
   "loan-to-value": ["apy-calculator", "impermanent-loss", "portfolio"],
   "impermanent-loss": ["slippage-calculator", "apy-calculator", "token-security"],
   "slippage-calculator": ["impermanent-loss", "token-security", "tx-checker"],
-  "signature-decoder": ["approval-checker", "tx-decoder", "token-security"],
+  "signature-decoder": ["tx-preview", "approval-checker", "tx-decoder"],
   "keccak-hash": ["abi-encoder", "tx-decoder", "hex-converter"],
   "abi-encoder": ["tx-decoder", "keccak-hash", "tx-checker"],
   "encoding-converter": ["hex-converter", "address-formatter", "keccak-hash"],
@@ -38,4 +38,5 @@ export const relatedTools: Record<ToolId, readonly [ToolId, ToolId, ToolId]> = {
   "site-checker": ["signature-decoder", "approval-checker", "token-security"],
   "add-network": ["site-checker", "token-security", "gas-tracker"],
   "contract-reader": ["tx-decoder", "abi-encoder", "token-security"],
+  "tx-preview": ["signature-decoder", "approval-checker", "tx-decoder"],
 };

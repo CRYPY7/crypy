@@ -20,6 +20,7 @@ import {
   Globe,
   Network,
   BookOpenCheck,
+  ScanEye,
   Image,
   FileSignature,
   Hash,
@@ -78,6 +79,7 @@ const icons = {
   globe: Globe,
   network: Network,
   "book-open-check": BookOpenCheck,
+  "scan-eye": ScanEye,
 } satisfies Record<ToolIconName, React.ComponentType<LucideProps>>;
 
 /** Server-rendered tool icon. Decorative: the tool name is always shown as text. */

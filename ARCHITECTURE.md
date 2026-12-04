@@ -1204,6 +1204,27 @@ DEX decoders, per chain family:                      (one per DEX design)
 brand, models, store `url`, `affiliateUrl`, feature keys; `walletLink` uses the affiliate link only when it is https).
 Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
 
+## 12zc. Transaction Preview (2026-12-03)
+
+- **Input (browser, pure):** `lib/tx-preview/request.ts` `parsePreviewInput` reads a request object, eth_sendTransaction
+  params or a JSON-RPC call, or a signed raw transaction (`parseTransaction`; `senderOfRaw` recovers the signer). A
+  32-byte hash is refused (Transaction Checker). `authorizationList` sets `delegation`.
+- **Simulation (server):** `server/tx-preview/service.ts` → `eth_simulateV1` with one call, `traceTransfers: true`,
+  `validation: false`, block `latest`, through `getEvmClient` (ranked fallback; any provider error tries the next).
+  Native movements come back as Transfer logs from `0xeeee…eeee`; `parseTxLogs` (with the chain's wrapped native)
+  reads them with the token events. An RPC failure is `SimulationUnavailable` → 503; a revert is a result.
+- **Interpretation (pure):** `lib/tx-preview/interpret.ts` `netChanges` (per asset, NFTs per id, cancelled
+  movements dropped), `senderApprovals` (owner = sender only), `findingsFor` → `verdictOf` (danger / warning / check /
+  noSigns; never "safe"). Look-ups around it run in parallel with 8 s caps and fall back to nothing: token details,
+  on-chain USD prices (erc20 and the coin), `getCode` of `to` and spenders (EIP-7702 `0xef0100` = delegated), Sourcify
+  verification and ABI function name, drainer lists (`addressFlags`; `listsMissing` when unread).
+- **API:** `POST /api/v1/tx-preview` (zod: chain, from, to, value ≤ 78 digits, data ≤ 100,000 hex chars, gas, delegation),
+  `previewLimiter` 15/min, outcome tool `tx-preview` (partial when the lists were missing). No storage, no logging.
+- **Hand-over:** the Signature Safety Checker writes the pasted request to `sessionStorage["crypy:tx-preview"]` and links
+  to the tool, which reads and removes it after the first render.
+- Not covered: contract deployments (no `to`), EIP-7702 authorizations (simulation can't apply them), signatures
+  (Signature Safety Checker), multi-transaction bundles.
+
 ## 13. Performance budget
 
 Rules added in M9 (accessibility and speed):

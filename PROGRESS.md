@@ -41,12 +41,44 @@ Last updated: 2026-12-03
 | Stabilization S0–S6 (owner decision 2026-11-24)         | 🟡 In progress: S0, S1 started; S2 built; S3 started 2026-11-25; features paused until S6          |
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
+| Transaction Preview (simulate before signing)           | ✅ Built 2026-12-03: new tool `tx-preview`, 5 chains, free public nodes                            |
 | Paid features Part 1: limits, payments, CRYPY Pro (#10) | 🟡 Built 2026-12-03: plan limits, crypto payments, /pro; owner's real payment test pending         |
 | S4: background worker as its own service                | 🟡 Built 2026-12-03: crypy-worker service; first live update pending                               |
 | Paid features Part 4: hardware wallets page (#13)       | ✅ Built 2026-12-03: /hardware-wallets; owner adds affiliate links when approved                   |
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## Transaction Preview (2026-12-03)
+
+Owner approved ("go").
+
+- **New tool `/tools/tx-preview`** (Security): paste a transaction request (JSON as a wallet or dApp shows it,
+  eth_sendTransaction's params or the whole JSON-RPC call) or a signed raw transaction (its sender is recovered from
+  the signature in the browser), check the network and the sender, press Preview.
+- **How:** `POST /api/v1/tx-preview` simulates the call on top of the latest block with `eth_simulateV1`
+  (`traceTransfers`, `validation: false`) through the usual provider rotation. Free public nodes answer it on all 5
+  live chains (checked 2026-12-03). Nothing is signed or sent; the request is not stored or logged.
+- **What it shows:** would succeed or fail (with the revert reason), what the sender would send and receive (coins,
+  tokens with approximate USD, NFTs by id; wrapping shows as the coin out and the wrapped token in), the permissions it
+  gives (amount, unlimited, approve-all, single NFT, revokes), who it interacts with (contract / wallet / EIP-7702
+  smart account, source verified or not, known name), the function name, gas used and the block.
+- **Findings and verdict** (never "safe"): drainer-list addresses, unlimited or approve-all permissions, permissions
+  to plain wallets, contract calls where assets only leave, unverified contracts, data sent to an address with no
+  code, EIP-7702 delegations in the request (not simulated), reverts. Caveats: current state only, contracts can
+  detect simulations, the network fee isn't included.
+- **Signature Safety Checker:** a pasted transaction request now offers "simulate it in Transaction Preview"; the
+  request is handed over in the tab's session storage, never in the link.
+- Rate limit 15 previews a minute per visitor; visitor outcomes recorded as `tx-preview` (admin dashboard).
+- Desktop sidebar rows 2 px tighter so every tool still fits on a 1440×900 screen.
+- Translations: all texts in the 6 Beta languages.
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: 805 passed, 83 skipped (new: request parsing incl.
+signed raw transactions, net changes, NFTs, wrapping, findings and verdicts, revert reasons); live simulation tests
+(`LIVE=1`, 4 passed: coin send, unlimited USDT approval, WETH wrap with USD, BSC revert). Build passed. Browser, full
+run: 414 passed, 20 skipped, 4 failed: the sidebar fit (fixed above, then passed), and 3 live-data tests (ENS and two
+old Ethereum transactions: publicnode no longer returns old receipts and dRPC was rate-limited during the run); all
+passed on re-run.
 
 ## Stabilization S4: background worker as its own service (2026-12-03)
 

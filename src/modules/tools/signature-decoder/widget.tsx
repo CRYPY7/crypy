@@ -1,6 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState } from "react";
+import type { Locale } from "@/i18n/locales";
+import { toolPath } from "@/lib/routes";
+import { PREVIEW_HANDOFF_KEY } from "@/lib/tx-preview/request";
 import { cn } from "@/lib/utils";
 import { type CommonStrings, LinkButton, Panel, ValueRow, fill, inputClass } from "../shared/ui";
 import {
@@ -45,6 +49,8 @@ export interface SignatureStrings {
     late: string;
   };
   never: string;
+  /** Shown under a transaction request: a link to simulate it. */
+  previewLink: string;
   results: string;
   findings: string;
   severity: Record<Severity, string>;
@@ -197,6 +203,25 @@ export function SignatureDecoder({
               </li>
             ))}
           </ul>
+          {result.value.kind === "transaction" && (
+            <p className="mt-4 text-sm">
+              <Link
+                href={toolPath(locale as Locale, "tx-preview")}
+                onClick={() => {
+                  // Handed over in this tab's session storage: the request never goes into the link or to a server.
+                  try {
+                    sessionStorage.setItem(PREVIEW_HANDOFF_KEY, text);
+                  } catch {
+                    // Storage unavailable: the visitor pastes it again.
+                  }
+                }}
+                className="font-medium text-primary underline underline-offset-4"
+                data-testid="preview-link"
+              >
+                {strings.previewLink}
+              </Link>
+            </p>
+          )}
           {addresses.length > 0 && (
             <div className="mt-4 rounded-xl border border-border p-3 text-sm">
               {listResult.kind === "done" ? (
