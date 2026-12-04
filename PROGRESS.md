@@ -41,6 +41,7 @@ Last updated: 2026-12-03
 | Stabilization S0–S6 (owner decision 2026-11-24)         | 🟡 In progress: S0, S1 started; S2 built; S3 started 2026-11-25; features paused until S6          |
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
+| Batch Scanner extras (gas, ENS, token discovery)        | ✅ Built 2026-12-04: after a scan; discovery needs Alchemy (server check by the owner)             |
 | Transaction Preview (simulate before signing)           | ✅ Built 2026-12-03: new tool `tx-preview`, 5 chains, free public nodes                            |
 | Paid features Part 1: limits, payments, CRYPY Pro (#10) | 🟡 Built 2026-12-03: plan limits, crypto payments, /pro; owner's real payment test pending         |
 | S4: background worker as its own service                | 🟡 Built 2026-12-03: crypy-worker service; first live update pending                               |
@@ -48,6 +49,35 @@ Last updated: 2026-12-03
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## Batch Scanner extras: gas, ENS names, token discovery (Part B, 2026-12-04)
+
+Owner approved ("go next", then chose "Batch Scanner extras").
+
+- **Wallets that can't pay gas:** after a scan, the page reads today's fees (the Gas Tracker's shared reading) and
+  marks every wallet that holds tokens but has less coin than one token transfer costs now at the average fee (plus
+  the rollup data fee on Base and Arbitrum). A notice gives the count and the cost per network; a filter shows only
+  them; a fuel mark sits next to their coin balance; "Copy wallets that can't pay gas"; the exports get a column
+  "Enough gas for a token transfer" (yes / no). Free, worked out in the browser.
+- **ENS names:** "Show ENS names" reads the primary names of up to 2,000 scanned wallets from ENS on Ethereum (200 per
+  request, batched into multicalls; only names that point back to the wallet and are in normalized form). Names show
+  under the label, are searchable, and go into the exports ("ENS name"). Free.
+- **Find other tokens these wallets hold:** looks through a sample of the scanned wallets with Alchemy's token index
+  (first 100 tokens per wallet), then lists per network the tokens they hold: how many wallets hold each, the total
+  held, the value (on-chain prices for the 30 most widely held), likely spam hidden behind a switch. "Add to scan" puts
+  a token into the next scan (up to the usual 5), then "Scan again". Plan limits: wallets per search 25 / 100 / 500
+  and searches per day 3 / 10 / 50 (visitor / free account / Pro), shown on /pro. Runs are kept in server memory for
+  30 minutes; addresses aren't stored or logged.
+- Translations: all new texts in the 6 Beta languages.
+
+**Not checked here:** token discovery against real data (this workspace has no Alchemy key; tested with fixed
+answers). Owner check after the update: scan a few wallets that hold several tokens, press "Find tokens" and compare
+the list with their address pages.
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: 812 passed, 84 skipped (new: gas cost per chain
+incl. rollup fees, enough/short/unknown, discovery totals across chunks, ranking with spam last, prices, scan
+columns, wallet samples, run allowances); live ENS test (`LIVE=1`) passed. Build passed. Browser, full run: 420
+passed, 20 skipped, 0 failed (new: the three extras after a real scan, with fixed fee, name and discovery answers).
 
 ## Transaction Preview (2026-12-03)
 

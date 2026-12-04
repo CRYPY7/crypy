@@ -3831,6 +3831,69 @@
         "needDailyVisitor": "Os {perDay} escaneamentos grátis de hoje já foram usados. Os escaneamentos grátis {time}. Escaneie no seu navegador, ou entre com a sua carteira para mais.",
         "buyCredits": "Comprar créditos",
         "seeUsage": "Ver planos"
+      },
+      "extras": {
+        "gasOnly": "Só carteiras que não conseguem pagar o gás",
+        "gasTitle": "{count} carteiras têm tokens, mas não conseguem pagar o gás",
+        "gasNote": "Elas têm menos moeda do que custa agora uma transferência de token ({costs}), então não conseguem mover seus tokens até alguém enviar um pouco. É uma estimativa com a taxa média; a carteira mostra a taxa real.",
+        "gasCost": "≈ {amount} {coin} na {chain}",
+        "gasShow": "Mostrar",
+        "gasMarker": "Não basta para uma transferência de token",
+        "gasUnavailable": "Não foi possível ler as taxas agora, então a verificação de gás está desligada.",
+        "copyGasShort": "Copiar carteiras que não conseguem pagar o gás",
+        "ensShow": "Mostrar nomes ENS",
+        "ensLoading": "Lendo nomes ENS… {done} de {total}",
+        "ensDone": "Nomes ENS: {count} encontrados",
+        "ensCap": "Os nomes são lidos para as primeiras {max} carteiras.",
+        "ensFailed": "Não foi possível ler os nomes ENS agora.",
+        "ensRetry": "Tentar de novo",
+        "ensNote": "Nomes principais do ENS na Ethereum, mostrados só quando o nome também aponta para a carteira.",
+        "csv": {
+          "ens": "Nome ENS",
+          "gas": "Gás suficiente para uma transferência de token",
+          "yes": "sim",
+          "no": "não"
+        },
+        "discover": {
+          "title": "Encontre outros tokens que estas carteiras têm",
+          "intro": "Analisa até {wallets} das carteiras escaneadas na(s) rede(s) {chains} com o índice de tokens da Alchemy e lista os tokens que elas têm, os mais comuns primeiro. Você pode adicionar qualquer um ao escaneamento.",
+          "perDay": "Usa 1 das suas {perDay} buscas de hoje.",
+          "start": "Buscar tokens",
+          "starting": "Iniciando…",
+          "progress": "{done} de {total} carteiras analisadas",
+          "cancel": "Parar",
+          "stopped": "Parado. Os tokens encontrados até agora estão listados.",
+          "chainTitle": "Na {chain}",
+          "head": {
+            "token": "Token",
+            "holders": "Presente em",
+            "total": "Total",
+            "value": "Valor",
+            "action": ""
+          },
+          "holders": "{count} de {total}",
+          "noPrice": "Sem preço confiável",
+          "add": "Adicionar ao escaneamento",
+          "added": "No escaneamento",
+          "full": "O escaneamento já tem 5 tokens: remova um em “Editar lista” para adicionar outro.",
+          "showSpam": "Mostrar provável spam ({count})",
+          "spam": "Provável spam",
+          "none": "Nenhum token encontrado nestas carteiras nesta rede.",
+          "failed": "Não foi possível ler os tokens de {count} carteiras.",
+          "truncated": "{count} carteiras têm mais de 100 tokens; só os primeiros 100 foram analisados.",
+          "addedNote": "{count} tokens adicionados. Escaneie de novo para ver o saldo de cada carteira.",
+          "scanAgain": "Escanear de novo",
+          "sampleNote": "Seu plano analisa {wallets} carteiras por busca. O Pro analisa até {pro}.",
+          "refused": {
+            "daily": "Você já usou suas {perDay} buscas de tokens de hoje. Haverá mais depois da meia-noite UTC, ou com o Pro.",
+            "unavailable": "A busca de tokens não está disponível nestas redes agora.",
+            "gone": "Esta busca terminou (o CRYPY foi atualizado ou ela passou de 30 minutos). Comece de novo.",
+            "error": "Não foi possível fazer a busca de tokens agora. Tente de novo em instantes.",
+            "rateLimited": "Muitas solicitações em pouco tempo. Espere um minuto e tente de novo."
+          },
+          "seePro": "Ver o Pro",
+          "privacy": "Os endereços são enviados ao servidor do CRYPY e à Alchemy para buscar os tokens. Eles não são guardados."
+        }
       }
     },
     "token-security": {
@@ -5660,7 +5723,9 @@
       "watchItems": "Lista de monitoramento e alertas",
       "activityExport": "Exportar atividade em CSV",
       "activityOlderPages": "Páginas de atividade mais antigas",
-      "savedLists": "Listas salvas com varreduras semanais e alertas"
+      "savedLists": "Listas salvas com varreduras semanais e alertas",
+      "discoverWallets": "Carteiras analisadas por busca de tokens",
+      "discoveriesPerDay": "Buscas de tokens por dia"
     },
     "yes": "Incluído",
     "no": "Não incluído",

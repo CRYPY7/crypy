@@ -3831,6 +3831,69 @@
         "needDailyVisitor": "Đã dùng hết {perDay} lượt quét miễn phí hôm nay. Lượt quét miễn phí {time}. Hãy quét trong trình duyệt, hoặc đăng nhập bằng ví để quét nhiều hơn.",
         "buyCredits": "Mua tín dụng",
         "seeUsage": "Xem các gói"
+      },
+      "extras": {
+        "gasOnly": "Chỉ ví không đủ trả gas",
+        "gasTitle": "{count} ví có token nhưng không đủ trả gas",
+        "gasNote": "Số coin của chúng ít hơn chi phí hiện tại của một lần chuyển token ({costs}), nên không thể chuyển token cho đến khi có người gửi coin cho chúng. Ước tính theo phí trung bình; ví sẽ hiển thị phí thật.",
+        "gasCost": "≈ {amount} {coin} trên {chain}",
+        "gasShow": "Xem các ví này",
+        "gasMarker": "Không đủ cho một lần chuyển token",
+        "gasUnavailable": "Hiện không đọc được phí, nên tính năng kiểm tra gas đang tắt.",
+        "copyGasShort": "Sao chép các ví không đủ trả gas",
+        "ensShow": "Hiện tên ENS",
+        "ensLoading": "Đang đọc tên ENS… {done} / {total}",
+        "ensDone": "Tên ENS: tìm thấy {count}",
+        "ensCap": "Tên được đọc cho {max} ví đầu tiên.",
+        "ensFailed": "Hiện không đọc được tên ENS.",
+        "ensRetry": "Thử lại",
+        "ensNote": "Tên chính từ ENS trên Ethereum, chỉ hiện khi tên đó cũng trỏ ngược về ví.",
+        "csv": {
+          "ens": "Tên ENS",
+          "gas": "Đủ gas cho một lần chuyển token",
+          "yes": "có",
+          "no": "không"
+        },
+        "discover": {
+          "title": "Tìm các token khác mà các ví này đang giữ",
+          "intro": "Xem tối đa {wallets} ví đã quét trên {chains} bằng chỉ mục token của Alchemy, rồi liệt kê các token chúng đang giữ, phổ biến nhất trước. Bạn có thể thêm bất kỳ token nào vào lần quét.",
+          "perDay": "Dùng 1 trong {perDay} lượt tìm hôm nay của bạn.",
+          "start": "Tìm token",
+          "starting": "Đang bắt đầu…",
+          "progress": "Đã xem {done} / {total} ví",
+          "cancel": "Dừng",
+          "stopped": "Đã dừng. Các token tìm được đến lúc này được liệt kê bên dưới.",
+          "chainTitle": "Trên {chain}",
+          "head": {
+            "token": "Token",
+            "holders": "Số ví giữ",
+            "total": "Tổng nắm giữ",
+            "value": "Giá trị",
+            "action": ""
+          },
+          "holders": "{count} / {total}",
+          "noPrice": "Không có giá đáng tin cậy",
+          "add": "Thêm vào lần quét",
+          "added": "Đã có trong lần quét",
+          "full": "Lần quét đã có 5 token: hãy bỏ một token trong “Sửa danh sách” để thêm token khác.",
+          "showSpam": "Hiện token có thể là spam ({count})",
+          "spam": "Có thể là spam",
+          "none": "Không tìm thấy token nào trong các ví này trên mạng này.",
+          "failed": "Không đọc được token của {count} ví.",
+          "truncated": "{count} ví giữ hơn 100 token; chỉ 100 token đầu tiên được xem.",
+          "addedNote": "Đã thêm {count} token. Quét lại để xem số dư của từng ví.",
+          "scanAgain": "Quét lại",
+          "sampleNote": "Gói của bạn xem {wallets} ví mỗi lượt tìm. Pro xem tối đa {pro} ví.",
+          "refused": {
+            "daily": "Bạn đã dùng hết {perDay} lượt tìm token hôm nay. Sẽ có thêm sau nửa đêm UTC, hoặc với Pro.",
+            "unavailable": "Tính năng tìm token hiện chưa dùng được trên các mạng này.",
+            "gone": "Lượt tìm này đã kết thúc (CRYPY vừa cập nhật hoặc đã quá 30 phút). Hãy bắt đầu lại.",
+            "error": "Hiện chưa tìm token được. Hãy thử lại sau giây lát.",
+            "rateLimited": "Quá nhiều yêu cầu trong thời gian ngắn. Đợi một phút rồi thử lại."
+          },
+          "seePro": "Xem Pro",
+          "privacy": "Địa chỉ ví được gửi đến máy chủ của CRYPY và Alchemy để tìm token. Chúng không được lưu lại."
+        }
       }
     },
     "token-security": {
@@ -5660,7 +5723,9 @@
       "watchItems": "Danh sách theo dõi và cảnh báo",
       "activityExport": "Xuất hoạt động ra CSV",
       "activityOlderPages": "Các trang hoạt động cũ hơn",
-      "savedLists": "Danh sách đã lưu, quét lại hằng tuần và có cảnh báo"
+      "savedLists": "Danh sách đã lưu, quét lại hằng tuần và có cảnh báo",
+      "discoverWallets": "Số ví được xem mỗi lượt tìm token",
+      "discoveriesPerDay": "Lượt tìm token mỗi ngày"
     },
     "yes": "Có",
     "no": "Không có",

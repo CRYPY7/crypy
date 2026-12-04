@@ -3831,6 +3831,69 @@
         "needDailyVisitor": "Today's {perDay} free scans are used. Free scans {time}. Scan in your browser, or sign in with your wallet for more.",
         "buyCredits": "Buy credits",
         "seeUsage": "See plans"
+      },
+      "extras": {
+        "gasOnly": "Only wallets that can't pay gas",
+        "gasTitle": "{count} wallets hold tokens but can't pay gas",
+        "gasNote": "They have less coin than one token transfer costs now ({costs}), so they can't move their tokens until someone sends them some. An estimate at the average fee; the wallet shows the real fee.",
+        "gasCost": "≈ {amount} {coin} on {chain}",
+        "gasShow": "Show them",
+        "gasMarker": "Not enough for a token transfer",
+        "gasUnavailable": "Fees couldn't be read right now, so the gas check is off.",
+        "copyGasShort": "Copy wallets that can't pay gas",
+        "ensShow": "Show ENS names",
+        "ensLoading": "Reading ENS names… {done} of {total}",
+        "ensDone": "ENS names: {count} found",
+        "ensCap": "Names are read for the first {max} wallets.",
+        "ensFailed": "ENS names couldn't be read right now.",
+        "ensRetry": "Try again",
+        "ensNote": "Primary names from ENS on Ethereum, shown only when the name also points back to the wallet.",
+        "csv": {
+          "ens": "ENS name",
+          "gas": "Enough gas for a token transfer",
+          "yes": "yes",
+          "no": "no"
+        },
+        "discover": {
+          "title": "Find other tokens these wallets hold",
+          "intro": "Looks through up to {wallets} of the scanned wallets on {chains} with Alchemy's token index, then lists the tokens they hold, most widely held first. You can add any of them to the scan.",
+          "perDay": "Uses 1 of your {perDay} searches today.",
+          "start": "Find tokens",
+          "starting": "Starting…",
+          "progress": "Looked through {done} of {total} wallets",
+          "cancel": "Stop",
+          "stopped": "Stopped. The tokens found so far are listed.",
+          "chainTitle": "On {chain}",
+          "head": {
+            "token": "Token",
+            "holders": "Held by",
+            "total": "Total held",
+            "value": "Value",
+            "action": ""
+          },
+          "holders": "{count} of {total}",
+          "noPrice": "No reliable price",
+          "add": "Add to scan",
+          "added": "In the scan",
+          "full": "The scan already has 5 tokens: remove one in “Edit list” to add another.",
+          "showSpam": "Show likely spam ({count})",
+          "spam": "Likely spam",
+          "none": "No tokens found in these wallets on this network.",
+          "failed": "{count} wallets' tokens couldn't be read.",
+          "truncated": "{count} wallets hold over 100 tokens; only their first 100 were looked at.",
+          "addedNote": "{count} tokens added. Scan again to see every wallet's balance of them.",
+          "scanAgain": "Scan again",
+          "sampleNote": "Your plan looks through {wallets} wallets per search. Pro looks through up to {pro}.",
+          "refused": {
+            "daily": "You've used today's {perDay} token searches. More after midnight UTC, or with Pro.",
+            "unavailable": "Token discovery isn't available on these networks right now.",
+            "gone": "This search ended (CRYPY was updated or it took over 30 minutes). Start it again.",
+            "error": "Token discovery couldn't be run right now. Try again in a moment.",
+            "rateLimited": "Too many requests in a short time. Wait a minute and try again."
+          },
+          "seePro": "See Pro",
+          "privacy": "The wallet addresses are sent to CRYPY's server and Alchemy to look up their tokens. They aren't stored."
+        }
       }
     },
     "token-security": {
@@ -5827,7 +5890,9 @@
         "pages": "Server errors (any page)",
         "contract-abi": "Contract code (Sourcify)",
         "contract-read": "Contract Reader reads",
-        "tx-preview": "Transaction Preview simulations"
+        "tx-preview": "Transaction Preview simulations",
+        "batch-ens": "Batch Scanner ENS names",
+        "batch-discover": "Batch Scanner token discovery"
       }
     },
     "providerHealth": {
@@ -5908,7 +5973,9 @@
       "watchItems": "Watchlist and alerts",
       "activityExport": "Activity CSV export",
       "activityOlderPages": "Older activity pages",
-      "savedLists": "Saved lists with weekly re-scans and alerts"
+      "savedLists": "Saved lists with weekly re-scans and alerts",
+      "discoverWallets": "Wallets looked through per token search",
+      "discoveriesPerDay": "Token searches a day"
     },
     "yes": "Included",
     "no": "Not included",

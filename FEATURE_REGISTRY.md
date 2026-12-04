@@ -76,3 +76,6 @@ make). The checklist decides the order; this registry keeps the catalog statuses
   `tx-preview`: simulates a pasted transaction request or signed raw transaction with `eth_simulateV1` on free public
   nodes (5 chains) and shows assets out and in, permissions granted, the contract called and danger signs. Linked
   from the Signature Safety Checker. See ARCHITECTURE.md §12zc.
+- **Batch Scanner extras, built 2026-12-04 (owner's choice, Batch Scanner Part B):** wallets that can't pay gas, ENS
+  names for the scanned wallets, and "find other tokens these wallets hold" with "Add to scan" (plan limits per search
+  and per day). Balances at a past block stay for later. See ARCHITECTURE.md §12d.

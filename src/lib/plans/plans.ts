@@ -31,6 +31,9 @@ export interface Limits {
   freeBatchRevoke: boolean;
   /** Saved scan lists with scheduled re-scans and change alerts (Bulk scan Pro, X-28). */
   savedLists: number;
+  /** Batch Scanner token discovery: wallets looked through per run, and runs per UTC day. */
+  discoverWallets: number;
+  discoveriesPerDay: number;
 }
 
 export const LIMITS: Record<Tier, Limits> = {
@@ -45,6 +48,8 @@ export const LIMITS: Record<Tier, Limits> = {
     activityOlderPages: 2,
     freeBatchRevoke: false,
     savedLists: 0,
+    discoverWallets: 25,
+    discoveriesPerDay: 3,
   },
   free: {
     serverScanWallets: 100,
@@ -57,6 +62,8 @@ export const LIMITS: Record<Tier, Limits> = {
     activityOlderPages: 2,
     freeBatchRevoke: false,
     savedLists: 0,
+    discoverWallets: 100,
+    discoveriesPerDay: 10,
   },
   pro: {
     serverScanWallets: 10_000,
@@ -69,6 +76,8 @@ export const LIMITS: Record<Tier, Limits> = {
     activityOlderPages: Infinity,
     freeBatchRevoke: true,
     savedLists: 20,
+    discoverWallets: 500,
+    discoveriesPerDay: 50,
   },
 };
 

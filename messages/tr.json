@@ -3831,6 +3831,69 @@
         "needDailyVisitor": "Bugünkü {perDay} ücretsiz tarama bitti. Ücretsiz taramalar {time}. Tarayıcınızda tarayın ya da daha fazlası için cüzdanınızla giriş yapın.",
         "buyCredits": "Kredi satın al",
         "seeUsage": "Planlar"
+      },
+      "extras": {
+        "gasOnly": "Yalnızca gaz ödeyemeyen cüzdanlar",
+        "gasTitle": "{count} cüzdanda token var ama gaz ödeyemiyor",
+        "gasNote": "Coin bakiyeleri şu anki bir token transferinin maliyetinden ({costs}) az; biri onlara biraz coin gönderene kadar tokenlarını taşıyamazlar. Ortalama ücretle yapılmış bir tahmindir; gerçek ücreti cüzdan gösterir.",
+        "gasCost": "{chain} ağında ≈ {amount} {coin}",
+        "gasShow": "Göster",
+        "gasMarker": "Bir token transferine yetmiyor",
+        "gasUnavailable": "Ücretler şu anda okunamadı, bu yüzden gaz kontrolü kapalı.",
+        "copyGasShort": "Gaz ödeyemeyen cüzdanları kopyala",
+        "ensShow": "ENS adlarını göster",
+        "ensLoading": "ENS adları okunuyor… {done} / {total}",
+        "ensDone": "ENS adları: {count} bulundu",
+        "ensCap": "Adlar ilk {max} cüzdan için okunur.",
+        "ensFailed": "ENS adları şu anda okunamadı.",
+        "ensRetry": "Tekrar dene",
+        "ensNote": "Ethereum'daki ENS birincil adları; yalnızca ad cüzdana geri yönlendiriyorsa gösterilir.",
+        "csv": {
+          "ens": "ENS adı",
+          "gas": "Bir token transferi için yeterli gaz",
+          "yes": "evet",
+          "no": "hayır"
+        },
+        "discover": {
+          "title": "Bu cüzdanlardaki diğer tokenları bul",
+          "intro": "Taranan cüzdanlardan en fazla {wallets} tanesini {chains} ağlarında Alchemy'nin token diziniyle inceler ve sahip oldukları tokenları, en yaygın olanlardan başlayarak listeler. Herhangi birini taramaya ekleyebilirsiniz.",
+          "perDay": "Bugünkü {perDay} aramanızdan 1'ini kullanır.",
+          "start": "Tokenları bul",
+          "starting": "Başlatılıyor…",
+          "progress": "{total} cüzdandan {done} tanesi incelendi",
+          "cancel": "Durdur",
+          "stopped": "Durduruldu. Şimdiye kadar bulunan tokenlar listelendi.",
+          "chainTitle": "{chain} ağında",
+          "head": {
+            "token": "Token",
+            "holders": "Sahip olan",
+            "total": "Toplam",
+            "value": "Değer",
+            "action": ""
+          },
+          "holders": "{total} cüzdandan {count}",
+          "noPrice": "Güvenilir fiyat yok",
+          "add": "Taramaya ekle",
+          "added": "Taramada",
+          "full": "Taramada zaten 5 token var: başka birini eklemek için “Listeyi düzenle”den birini kaldırın.",
+          "showSpam": "Olası spam'i göster ({count})",
+          "spam": "Olası spam",
+          "none": "Bu ağda bu cüzdanlarda token bulunamadı.",
+          "failed": "{count} cüzdanın tokenları okunamadı.",
+          "truncated": "{count} cüzdanda 100'den fazla token var; yalnızca ilk 100'ü incelendi.",
+          "addedNote": "{count} token eklendi. Her cüzdanın bakiyesini görmek için yeniden tarayın.",
+          "scanAgain": "Yeniden tara",
+          "sampleNote": "Planınız arama başına {wallets} cüzdan inceler. Pro en fazla {pro} cüzdan inceler.",
+          "refused": {
+            "daily": "Bugünkü {perDay} token aramanızı kullandınız. UTC gece yarısından sonra yenilenir ya da Pro ile daha fazlası.",
+            "unavailable": "Token bulma bu ağlarda şu anda kullanılamıyor.",
+            "gone": "Bu arama sona erdi (CRYPY güncellendi ya da 30 dakikayı aştı). Yeniden başlatın.",
+            "error": "Token bulma şu anda yapılamadı. Biraz sonra tekrar deneyin.",
+            "rateLimited": "Kısa sürede çok fazla istek. Bir dakika bekleyip tekrar deneyin."
+          },
+          "seePro": "Pro'yu gör",
+          "privacy": "Cüzdan adresleri tokenlarını bulmak için CRYPY'nin sunucusuna ve Alchemy'ye gönderilir. Saklanmaz."
+        }
       }
     },
     "token-security": {
@@ -5660,7 +5723,9 @@
       "watchItems": "İzleme listesi ve uyarılar",
       "activityExport": "Etkinliği CSV olarak dışa aktarma",
       "activityOlderPages": "Daha eski etkinlik sayfaları",
-      "savedLists": "Haftalık yeniden tarama ve uyarılı kayıtlı listeler"
+      "savedLists": "Haftalık yeniden tarama ve uyarılı kayıtlı listeler",
+      "discoverWallets": "Token araması başına incelenen cüzdan",
+      "discoveriesPerDay": "Günlük token araması"
     },
     "yes": "Dahil",
     "no": "Dahil değil",

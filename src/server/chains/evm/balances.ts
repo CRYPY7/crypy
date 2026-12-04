@@ -88,12 +88,14 @@ export async function listTokensFromAlchemy(
   owner: string,
   /** Called with each page as it arrives (its tokens and how many entries it had). */
   onPage?: (page: { tokens: ListedToken[]; entries: number }) => void,
+  /** Pages to read at most (the Batch Scanner's token discovery reads only the first). */
+  maxPages = MAX_TOKEN_PAGES,
 ): Promise<{ tokens: ListedToken[]; truncated: boolean; entries: number }> {
   const tokens: ListedToken[] = [];
   let entries = 0;
   let pageKey: string | null = null;
   const started = Date.now();
-  for (let page = 0; page < MAX_TOKEN_PAGES; page++) {
+  for (let page = 0; page < maxPages; page++) {
     const options: Record<string, unknown> = { maxCount: PAGE_SIZE };
     if (pageKey) options.pageKey = pageKey;
     // Metered like every other request: once today's budget is used, fall back to well-known tokens.
@@ -132,7 +134,7 @@ export async function listTokensFromAlchemy(
       return { tokens, truncated: false, entries };
     }
   }
-  logTiming(`alchemy token list: ${MAX_TOKEN_PAGES} pages (cut off), ${entries} entries, ${Date.now() - started} ms`);
+  logTiming(`alchemy token list: ${maxPages} pages (cut off), ${entries} entries, ${Date.now() - started} ms`);
   return { tokens, truncated: true, entries };
 }
 

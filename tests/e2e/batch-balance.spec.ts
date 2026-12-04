@@ -231,3 +231,92 @@ test("when progress answers stop arriving, the page says so and why, and keeps t
   await expect(page.getByTestId("scan-silent")).toHaveCount(0, { timeout: 20_000 });
   expect(before).toBeGreaterThan(1);
 });
+
+test("after a scan: wallets that can't pay gas, ENS names and other tokens they hold", async ({ page }) => {
+  test.setTimeout(90_000);
+  // Fixed answers for the extras (the scan itself reads live data): a fee so high no wallet can pay it, one ENS name,
+  // and a token discovery run that finds one token.
+  await page.route("**/api/v1/gas", (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        data: {
+          chains: ["ethereum", "bsc", "base", "arbitrum", "polygon"].map((chain) => ({
+            chain,
+            speeds: { average: 1e12 },
+            l1Fees: null,
+          })),
+          unavailable: [],
+        },
+      },
+    }),
+  );
+  const ensBodies: string[] = [];
+  await page.route("**/api/v1/batch-ens", (route) => {
+    ensBodies.push(route.request().postData() ?? "");
+    return route.fulfill({
+      json: { ok: true, data: { names: { [BINANCE_8.toLowerCase()]: "binance-eight.eth" } } },
+    });
+  });
+  const TOKEN = "0x2170Ed0880ac9A755fd29B2688956BD959F933F8";
+  const discoverBodies: unknown[] = [];
+  await page.route("**/api/v1/batch-discover", (route) =>
+    route.fulfill({ json: { ok: true, data: { id: "a".repeat(32), wallets: 2, chains: ["bsc"] } } }),
+  );
+  await page.route("**/api/v1/batch-discover/*", (route) => {
+    const body = route.request().postDataJSON() as { action: string; addresses?: string[] };
+    discoverBodies.push(body);
+    return route.fulfill({
+      json:
+        body.action === "list"
+          ? {
+              ok: true,
+              data: {
+                chain: "bsc",
+                wallets: body.addresses!.length,
+                failed: 0,
+                truncated: 0,
+                tokens: [
+                  {
+                    address: TOKEN,
+                    name: "Test Dollar",
+                    symbol: "TUSD-TEST",
+                    decimals: 18,
+                    spam: false,
+                    holders: 2,
+                    total: "3000000000000000000",
+                  },
+                ],
+              },
+            }
+          : { ok: true, data: { prices: { [TOKEN.toLowerCase()]: 1 } } },
+    });
+  });
+
+  await page.goto("/en/tools/batch-balance");
+  await page.getByRole("textbox", { name: /Address list/ }).fill(`${BINANCE_8},Hot\n${DEAD},Burn`);
+  await page.getByRole("button", { name: /^USDT/ }).click();
+  await page.getByRole("button", { name: "Scan balances" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Scan complete" })).toBeVisible({ timeout: 60_000 });
+
+  await expect(page.getByTestId("gas-short")).toContainText("hold tokens but can't pay gas");
+  await page.getByRole("button", { name: "Show them" }).click();
+  await expect(page.getByLabel(/Only wallets that can't pay gas/)).toBeChecked();
+
+  await page.getByRole("button", { name: "Show ENS names" }).click();
+  await expect(page.getByText("ENS names: 1 found")).toBeVisible();
+  await expect(
+    page.locator("main").getByText("binance-eight.eth", { exact: false }).locator("visible=true").first(),
+  ).toBeVisible();
+  expect(JSON.parse(ensBodies[0]!).addresses).toHaveLength(2);
+
+  const discovery = page.getByTestId("discovery");
+  await discovery.getByRole("button", { name: "Find tokens" }).click();
+  await expect(discovery).toContainText("TUSD-TEST");
+  await expect(discovery).toContainText("2 of 2");
+  await discovery.getByRole("button", { name: "Add to scan" }).click();
+  await expect(discovery).toContainText("In the scan");
+  await expect(discovery).toContainText("1 tokens added. Scan again");
+  // Only the scanned wallets' addresses are sent, never their labels.
+  expect(JSON.stringify(discoverBodies)).not.toContain("Hot");
+});

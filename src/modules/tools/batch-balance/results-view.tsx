@@ -7,11 +7,12 @@ import {
   Copy,
   Download,
   FilePen,
+  Fuel,
   RotateCcw,
   Search,
   TriangleAlert,
 } from "lucide-react";
-import { type ReactNode, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { ChainIcon } from "@/components/chain-icon";
 import { formatAmount } from "@/lib/format/amount";
 import { formatUsd } from "@/lib/format/money";
@@ -34,6 +35,7 @@ import {
   viewRows,
 } from "./results";
 import { buildXlsx } from "@/lib/export/xlsx";
+import { ENS_CHUNK, type GasReading, MAX_ENS, gasNeeds, gasState, holdsTokens } from "./extras";
 import { usePlan } from "@/lib/plans/use-plan";
 import type { ChainProgress } from "./progress";
 import type { BatchChain, BatchStrings } from "./widget";
@@ -131,6 +133,62 @@ export function ResultsView({
   const [page, setPage] = useState(0);
   const [copied, setCopied] = useState("");
   const [retryingPrices, setRetryingPrices] = useState(false);
+  const x = s.extras;
+  // "Can't pay gas" (Part B): today's fee for one token transfer per chain, read once the scan has finished.
+  const [needs, setNeeds] = useState<Record<string, bigint> | null>(null);
+  const [gasFailed, setGasFailed] = useState(false);
+  const [gasOnly, setGasOnly] = useState(false);
+  const gasAsked = useRef(false);
+  useEffect(() => {
+    if (running || gasAsked.current) return;
+    gasAsked.current = true;
+    void fetch("/api/v1/gas")
+      .then((r) => r.json() as Promise<{ ok: boolean; data?: { chains: GasReading[] } }>)
+      .then((body) => {
+        if (body.ok && body.data) setNeeds(gasNeeds(body.data.chains));
+        else setGasFailed(true);
+      })
+      .catch(() => setGasFailed(true));
+  }, [running]);
+  const shortOfGas = useMemo(() => {
+    const short = new Set<ScanRow>();
+    if (needs) for (const r of rows) if (gasState(r, needs) === "short" && holdsTokens(r)) short.add(r);
+    return short;
+  }, [rows, needs]);
+  // ENS names (Part B): asked for on request, for the first MAX_ENS wallets, a chunk at a time.
+  const [names, setNames] = useState<Record<string, string | null>>({});
+  const [ens, setEns] = useState<{ state: "idle" | "loading" | "done" | "failed"; done: number; total: number }>({
+    state: "idle",
+    done: 0,
+    total: 0,
+  });
+  const ensCapped = entries.length > MAX_ENS;
+  const loadNames = async () => {
+    const list = [...new Set(entries.map((e) => e.address.toLowerCase()))].slice(0, MAX_ENS);
+    setEns({ state: "loading", done: 0, total: list.length });
+    const found: Record<string, string | null> = {};
+    for (let i = 0; i < list.length; i += ENS_CHUNK) {
+      const part = list.slice(i, i + ENS_CHUNK);
+      try {
+        const response = await fetch("/api/v1/batch-ens", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ addresses: part }),
+        });
+        const body = (await response.json()) as { ok: boolean; data?: { names: Record<string, string | null> } };
+        if (!body.ok || !body.data) throw new Error("ens");
+        Object.assign(found, body.data.names);
+        setNames({ ...found });
+        setEns({ state: "loading", done: Math.min(list.length, i + ENS_CHUNK), total: list.length });
+      } catch {
+        setEns((e) => ({ ...e, state: "failed" }));
+        return;
+      }
+    }
+    setEns({ state: "done", done: list.length, total: list.length });
+  };
+  const nameOf = (address: string) => names[address.toLowerCase()] ?? null;
+  const nameCount = Object.values(names).filter(Boolean).length;
 
   const chainOf = (key: string) => chains.find((c) => c.key === key);
   const summary = useMemo(
@@ -146,8 +204,17 @@ export function ResultsView({
     return [...missing];
   }, [rows, prices, running]);
   const shown = useMemo(
-    () => viewRows(rows, assets, prices, { search, chain, hideEmpty, sort, descending }),
-    [rows, assets, prices, search, chain, hideEmpty, sort, descending],
+    () =>
+      viewRows(rows, assets, prices, {
+        search,
+        chain,
+        hideEmpty,
+        sort,
+        descending,
+        names,
+        only: gasOnly ? (row) => shortOfGas.has(row) : undefined,
+      }),
+    [rows, assets, prices, search, chain, hideEmpty, sort, descending, names, gasOnly, shortOfGas],
   );
   // Big scans have tens of thousands of rows and this view re-renders often while a scan runs: everything that walks
   // the rows is memoized and linear.
@@ -202,6 +269,7 @@ export function ResultsView({
       emptyAddresses: entries.map((e) => e.address).filter((a) => seen.has(a) && !notEmpty.has(a)),
     };
   }, [rows, entries]);
+  const gasShortAddresses = useMemo(() => [...new Set([...shortOfGas].map((r) => r.entry.address))], [shortOfGas]);
   const tableText = () =>
     [
       [
@@ -231,6 +299,16 @@ export function ResultsView({
     (key: string) => chainOf(key)?.name ?? key,
     typeName,
     (status: ScanRow["status"]) => s.status[status],
+    {
+      head: [x.csv.ens, ...(needs ? [x.csv.gas] : [])],
+      cells: (row: ScanRow) => {
+        const gas = needs ? gasState(row, needs) : "unknown";
+        return [
+          nameOf(row.entry.address) ?? "",
+          ...(needs ? [gas === "enough" ? x.csv.yes : gas === "short" ? x.csv.no : ""] : []),
+        ];
+      },
+    },
   ] as const;
   const download = (data: BlobPart, type: string, extension: string) => {
     const url = URL.createObjectURL(new Blob([data], { type }));
@@ -252,7 +330,16 @@ export function ResultsView({
         "xlsx",
       );
     }
-    download(toJson(shown, assets, prices, scannedAt, summary.blocks), "application/json", "json");
+    download(
+      toJson(shown, assets, prices, scannedAt, summary.blocks, (row) => ({
+        ensName: nameOf(row.entry.address),
+        ...(needs
+          ? { enoughGasForTokenTransfer: { enough: true, short: false, unknown: null }[gasState(row, needs)] }
+          : {}),
+      })),
+      "application/json",
+      "json",
+    );
   };
 
   const time = new Intl.DateTimeFormat(locale, { timeStyle: "short", timeZone: "UTC" }).format(scannedAt);
@@ -374,6 +461,45 @@ export function ResultsView({
           {s.error.rateLimited}
         </p>
       )}
+
+      {!running && needs && shortOfGas.size > 0 && (
+        <div
+          className="flex flex-col gap-3 rounded-xl border border-high/40 bg-high/8 px-4 py-3 sm:flex-row sm:items-center"
+          data-testid="gas-short"
+        >
+          <Fuel className="hidden size-5 shrink-0 text-high sm:block" aria-hidden="true" />
+          <div className="min-w-0 flex-1 text-sm">
+            <p className="font-semibold">{fill(x.gasTitle, { count: number.format(shortOfGas.size) })}</p>
+            <p className="mt-0.5 text-muted-foreground">
+              {fill(x.gasNote, {
+                costs: usedChains
+                  .filter((c) => needs[c] !== undefined)
+                  .map((c) =>
+                    fill(x.gasCost, {
+                      amount: formatAmount(needs[c]!.toString(), 18, locale, 6),
+                      coin: nativeLabel(c),
+                      chain: chainOf(c)?.name ?? c,
+                    }),
+                  )
+                  .join(", "),
+              })}
+            </p>
+          </div>
+          {!gasOnly && (
+            <button
+              type="button"
+              className={button}
+              onClick={() => {
+                setGasOnly(true);
+                setPage(0);
+              }}
+            >
+              {x.gasShow}
+            </button>
+          )}
+        </div>
+      )}
+      {!running && gasFailed && <p className="text-xs text-muted-foreground">{x.gasUnavailable}</p>}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Card
@@ -516,6 +642,40 @@ export function ResultsView({
             />
             {s.hideEmpty}
           </label>
+          {shortOfGas.size > 0 && (
+            <label className="inline-flex cursor-pointer items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={gasOnly}
+                onChange={(e) => {
+                  setGasOnly(e.target.checked);
+                  setPage(0);
+                }}
+                className="size-4 accent-[var(--primary)]"
+              />
+              {x.gasOnly} ({number.format(shortOfGas.size)})
+            </label>
+          )}
+          {!running &&
+            (ens.state === "idle" ? (
+              <button type="button" className={button} onClick={() => void loadNames()} title={x.ensNote}>
+                {x.ensShow}
+              </button>
+            ) : (
+              <span className="inline-flex items-center gap-2 text-xs text-muted-foreground" role="status">
+                {ens.state === "loading"
+                  ? fill(x.ensLoading, { done: number.format(ens.done), total: number.format(ens.total) })
+                  : ens.state === "failed"
+                    ? x.ensFailed
+                    : fill(x.ensDone, { count: number.format(nameCount) })}
+                {ens.state === "done" && ensCapped ? ` · ${fill(x.ensCap, { max: number.format(MAX_ENS) })}` : ""}
+                {ens.state === "failed" && (
+                  <button type="button" className="text-primary underline" onClick={() => void loadNames()}>
+                    {x.ensRetry}
+                  </button>
+                )}
+              </span>
+            ))}
           <div className="ms-auto hidden gap-2 md:flex">
             <CopyMenu
               s={s}
@@ -524,6 +684,7 @@ export function ResultsView({
               table={tableText}
               withBalance={withBalance}
               empty={emptyAddresses}
+              gasShort={gasShortAddresses}
             />
             <ExportMenu s={s} onExport={exportAs} proHref={`/${locale}/pro`} />
           </div>
@@ -569,6 +730,11 @@ export function ResultsView({
                             <bdi>{row.entry.label}</bdi>
                           ) : (
                             <span className="text-muted-foreground">—</span>
+                          )}
+                          {nameOf(row.entry.address) && (
+                            <span className="block truncate text-xs font-normal text-muted-foreground" dir="ltr">
+                              {nameOf(row.entry.address)}
+                            </span>
                           )}
                         </td>
                         <td className="px-3 py-2.5 whitespace-nowrap">
@@ -627,6 +793,12 @@ export function ResultsView({
                                       {asset.key === "native" && (
                                         <span className="ms-1 text-xs text-muted-foreground">
                                           {nativeLabel(row.chain)}
+                                        </span>
+                                      )}
+                                      {asset.key === "native" && shortOfGas.has(row) && (
+                                        <span className="ms-1 inline-flex align-middle text-high" title={x.gasMarker}>
+                                          <Fuel className="size-3.5" aria-hidden="true" />
+                                          <span className="sr-only">{x.gasMarker}</span>
                                         </span>
                                       )}
                                     </>
@@ -695,8 +867,14 @@ export function ResultsView({
                         !row.entry.label && "text-muted-foreground",
                       )}
                     >
-                      <bdi>{row.entry.label || s.noLabel}</bdi>
+                      <bdi>{row.entry.label || nameOf(row.entry.address) || s.noLabel}</bdi>
                     </span>
+                    {shortOfGas.has(row) && (
+                      <span className="inline-flex text-high" title={x.gasMarker}>
+                        <Fuel className="size-4" aria-hidden="true" />
+                        <span className="sr-only">{x.gasMarker}</span>
+                      </span>
+                    )}
                     {row.status === "ok" && (
                       <span className="font-semibold tabular-nums">{usd(rowUsd(row, assets, prices), locale)}</span>
                     )}
@@ -710,6 +888,11 @@ export function ResultsView({
                       {short(row.entry.address)}
                     </a>
                     · {s.types[row.type ?? "unknown"]}
+                    {row.entry.label && nameOf(row.entry.address) && (
+                      <span className="truncate" dir="ltr">
+                        · {nameOf(row.entry.address)}
+                      </span>
+                    )}
                   </p>
                   {row.status === "failed" ? (
                     <p className="mt-2 text-sm text-critical">
@@ -783,6 +966,7 @@ export function ResultsView({
             table={tableText}
             withBalance={withBalance}
             empty={emptyAddresses}
+            gasShort={gasShortAddresses}
             wide
           />
         </div>
@@ -904,6 +1088,7 @@ function CopyMenu({
   table,
   withBalance,
   empty,
+  gasShort,
   wide = false,
 }: {
   s: BatchStrings;
@@ -912,6 +1097,7 @@ function CopyMenu({
   table: () => string;
   withBalance: string[];
   empty: string[];
+  gasShort: string[];
   wide?: boolean;
 }) {
   const item = "rounded-md px-3 py-2 text-start text-sm hover:bg-muted disabled:opacity-50";
@@ -955,6 +1141,11 @@ function CopyMenu({
         >
           {s.copyEmpty} ({empty.length})
         </button>
+        {gasShort.length > 0 && (
+          <button type="button" className={item} onClick={() => void onCopy("gas", gasShort.join("\n"))}>
+            {s.extras.copyGasShort} ({gasShort.length})
+          </button>
+        )}
       </div>
     </details>
   );

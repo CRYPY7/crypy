@@ -4,6 +4,7 @@ import { Check, Layers, Lock, Plus, Search, TriangleAlert, X } from "lucide-reac
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChainIcon } from "@/components/chain-icon";
 import type { BatchAssetDef } from "@/config/batch-assets";
+import { Discovery } from "./discovery";
 import { cn } from "@/lib/utils";
 import { fill } from "@/modules/tools/shared/ui";
 import type enMessages from "../../../../messages/en.json";
@@ -751,6 +752,18 @@ export function BatchBalanceScanner({
           retryLabel={runMode === "browser" ? s.mode.finishOnServer : undefined}
           doneNote={runMode === "browser" ? s.mode.scannedInBrowser : undefined}
         />
+        {phase === "done" && scan && !scan.lost && (
+          <Discovery
+            s={s}
+            locale={locale}
+            chains={chains}
+            rows={rows}
+            scanChains={scan.chains}
+            nextTokens={tokens}
+            onAdd={(asset) => setTokens((list) => (list.length >= MAX_TOKENS ? list : [...list, asset]))}
+            onScanAgain={() => void startScan()}
+          />
+        )}
       </div>
     );
   }

@@ -3831,6 +3831,69 @@
         "needDailyVisitor": "今天的 {perDay} 次免费扫描已用完。免费扫描将在{time}。可在浏览器中扫描，或用钱包登录获得更多。",
         "buyCredits": "购买额度",
         "seeUsage": "查看套餐"
+      },
+      "extras": {
+        "gasOnly": "只看付不起 Gas 的钱包",
+        "gasTitle": "{count} 个钱包持有代币，但付不起 Gas",
+        "gasNote": "它们的币少于当前一笔代币转账的费用（{costs}），在有人转入一些币之前无法转出代币。按平均费用估算；实际费用以钱包显示为准。",
+        "gasCost": "{chain} 上约 {amount} {coin}",
+        "gasShow": "查看这些钱包",
+        "gasMarker": "不够支付一笔代币转账",
+        "gasUnavailable": "暂时无法读取手续费，Gas 检查已关闭。",
+        "copyGasShort": "复制付不起 Gas 的钱包",
+        "ensShow": "显示 ENS 名称",
+        "ensLoading": "正在读取 ENS 名称… {done} / {total}",
+        "ensDone": "ENS 名称：找到 {count} 个",
+        "ensCap": "只读取前 {max} 个钱包的名称。",
+        "ensFailed": "暂时无法读取 ENS 名称。",
+        "ensRetry": "重试",
+        "ensNote": "来自以太坊上 ENS 的主名称，仅在该名称也指回该钱包时显示。",
+        "csv": {
+          "ens": "ENS 名称",
+          "gas": "Gas 是否够一笔代币转账",
+          "yes": "是",
+          "no": "否"
+        },
+        "discover": {
+          "title": "查找这些钱包持有的其他代币",
+          "intro": "用 Alchemy 的代币索引查看已扫描钱包中最多 {wallets} 个（网络：{chains}），按持有钱包数从多到少列出它们持有的代币。你可以把任意代币加入扫描。",
+          "perDay": "将使用你今天 {perDay} 次查找中的 1 次。",
+          "start": "查找代币",
+          "starting": "正在开始…",
+          "progress": "已查看 {done} / {total} 个钱包",
+          "cancel": "停止",
+          "stopped": "已停止。下面列出目前找到的代币。",
+          "chainTitle": "{chain} 上",
+          "head": {
+            "token": "代币",
+            "holders": "持有钱包",
+            "total": "合计持有",
+            "value": "价值",
+            "action": ""
+          },
+          "holders": "{count} / {total}",
+          "noPrice": "没有可靠价格",
+          "add": "加入扫描",
+          "added": "已在扫描中",
+          "full": "扫描已有 5 个代币：请在“编辑列表”中移除一个再添加。",
+          "showSpam": "显示疑似垃圾代币（{count}）",
+          "spam": "疑似垃圾代币",
+          "none": "在此网络上的这些钱包中没有找到代币。",
+          "failed": "有 {count} 个钱包的代币无法读取。",
+          "truncated": "有 {count} 个钱包持有超过 100 种代币，只查看了前 100 种。",
+          "addedNote": "已添加 {count} 个代币。重新扫描即可查看每个钱包的余额。",
+          "scanAgain": "重新扫描",
+          "sampleNote": "你的方案每次查找查看 {wallets} 个钱包。Pro 最多查看 {pro} 个。",
+          "refused": {
+            "daily": "你今天的 {perDay} 次代币查找已用完。UTC 午夜后恢复，或升级 Pro。",
+            "unavailable": "这些网络暂时无法使用代币查找。",
+            "gone": "这次查找已结束（CRYPY 已更新或超过 30 分钟）。请重新开始。",
+            "error": "暂时无法进行代币查找。请稍后再试。",
+            "rateLimited": "短时间内请求过多。请等一分钟再试。"
+          },
+          "seePro": "查看 Pro",
+          "privacy": "钱包地址会发送到 CRYPY 的服务器和 Alchemy 以查找代币，不会被保存。"
+        }
       }
     },
     "token-security": {
@@ -5660,7 +5723,9 @@
       "watchItems": "监控列表和提醒",
       "activityExport": "活动 CSV 导出",
       "activityOlderPages": "更早的活动页面",
-      "savedLists": "已保存的列表，每周重新扫描并提醒"
+      "savedLists": "已保存的列表，每周重新扫描并提醒",
+      "discoverWallets": "每次代币查找查看的钱包数",
+      "discoveriesPerDay": "每天代币查找次数"
     },
     "yes": "包含",
     "no": "不包含",

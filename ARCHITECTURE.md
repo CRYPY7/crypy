@@ -680,6 +680,18 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000   # production: https://crypy.org
   - The CSP `connect-src` lists every public node (checked by `tests/unit/csp.test.ts`).
   - Lists up to `BROWSER_MAX_ADDRESSES` (10,000); the page merges rows into the table at most every 0.75 s.
 - Other chain families plug in by adding a reader for their adapter; the page lists every live chain with the `tokenBalances` capability.
+- **Extras (Part B, 2026-12-04):** `modules/tools/batch-balance/extras.ts` (pure): `gasNeeds` (per chain:
+  `TYPICAL_GAS.sendToken` × average gwei + `l1Fees.sendToken`, from `GET /api/v1/gas`), `gasState`, `holdsTokens`;
+  discovery maths (`addChunk`, `toPrice`, `withPrices`, `ranked`, `assetFor`, `inScan`, `sampleWallets`).
+  `results.ts` `viewRows` takes `names` (searched) and `only` (extra filter); `exportTable` / `toJson` take extra
+  columns (ENS name, enough gas). ENS: `server/batch-scan/ens.ts` `ensNames` (viem `getEnsName` per address, batched
+  into multicalls by the client, memo 1 h, normalized names only) → `POST /api/v1/batch-ens` (≤ 200, outcome
+  `batch-ens`); the page asks for at most `MAX_ENS` (2,000). Discovery: `server/batch-scan/discover.ts` (runs in memory,
+  30 min, `wallets × chains` look-ups; `discoverChunk` = Alchemy `alchemy_getTokenBalances` first page per wallet,
+  5 at a time, + `evmTokenDetails` + `spamReason`; `discoveredPrices` = `getOnchainPrices`) → `POST
+/api/v1/batch-discover` (start: daily use `token-discovery`, plan `discoverWallets` / `discoveriesPerDay`) and
+  `POST /api/v1/batch-discover/{id}` (`list` ≤ 20 wallets, `prices` ≤ 30 tokens; outcome `batch-discover`).
+  `bulkLookupLimiter` 240/min. UI: `discovery.tsx` under the results; "Add to scan" changes the widget's tokens.
 
 ## 12p. Page-change feedback (B-029)
 

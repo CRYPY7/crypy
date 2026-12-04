@@ -39,7 +39,17 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const GROUPS: { id: "scanning" | "tracking" | "exports"; rows: (keyof Limits)[] }[] = [
-  { id: "scanning", rows: ["serverScanWallets", "serverScansPerDay", "browserScanWallets", "savedLists"] },
+  {
+    id: "scanning",
+    rows: [
+      "serverScanWallets",
+      "serverScansPerDay",
+      "browserScanWallets",
+      "savedLists",
+      "discoverWallets",
+      "discoveriesPerDay",
+    ],
+  },
   { id: "tracking", rows: ["portfolioWallets", "watchItems"] },
   { id: "exports", rows: ["richExports", "activityExport", "activityOlderPages", "freeBatchRevoke"] },
 ];

@@ -136,6 +136,10 @@ export interface ViewOptions {
   hideEmpty: boolean;
   sort: SortKey;
   descending: boolean;
+  /** ENS names (lower-case address → name): searched too. */
+  names?: Readonly<Record<string, string | null>>;
+  /** An extra filter (e.g. "can't pay gas"). */
+  only?: (row: ScanRow) => boolean;
 }
 
 export function viewRows(rows: ScanRow[], assets: ScanAsset[], prices: ScanPrices, options: ViewOptions): ScanRow[] {
@@ -144,7 +148,11 @@ export function viewRows(rows: ScanRow[], assets: ScanAsset[], prices: ScanPrice
     (row) =>
       (!options.chain || row.chain === options.chain) &&
       (!options.hideEmpty || !isEmptyRow(row)) &&
-      (!query || row.entry.address.toLowerCase().includes(query) || row.entry.label.toLowerCase().includes(query)),
+      (!options.only || options.only(row)) &&
+      (!query ||
+        row.entry.address.toLowerCase().includes(query) ||
+        row.entry.label.toLowerCase().includes(query) ||
+        !!options.names?.[row.entry.address.toLowerCase()]?.includes(query)),
   );
   // Keys and original positions are computed once per row (not per comparison): big scans sort tens of thousands
   // of rows, and many share a key (empty wallets).
@@ -193,6 +201,8 @@ export function exportTable(
   chainName: (key: string) => string,
   typeName: (type: AccountType | null) => string,
   statusName: (status: ScanRow["status"]) => string,
+  /** Columns added at the end (ENS name, gas). */
+  extra?: { head: readonly string[]; cells: (row: ScanRow) => string[] },
 ): { head: string[]; body: string[][] } {
   const head = [
     headers.label,
@@ -202,6 +212,7 @@ export function exportTable(
     ...assets.map((a) => a.symbol),
     headers.value,
     headers.status,
+    ...(extra?.head ?? []),
   ];
   const body = rows.map((row) => {
     const cells = assets.map((asset) => {
@@ -217,6 +228,7 @@ export function exportTable(
       ...cells,
       row.status === "ok" ? rowUsd(row, assets, prices).toFixed(2) : "",
       statusName(row.status),
+      ...(extra?.cells(row) ?? []),
     ];
   });
   return { head, body };
@@ -246,6 +258,8 @@ export function toJson(
   prices: ScanPrices,
   scannedAt: Date,
   blocks: Record<string, string>,
+  /** Fields added to each row (ENS name, gas). */
+  extra?: (row: ScanRow) => Record<string, unknown>,
 ): string {
   return JSON.stringify(
     {
@@ -277,6 +291,7 @@ export function toJson(
           ];
         }),
         valueUsd: row.status === "ok" ? Math.round(rowUsd(row, assets, prices) * 100) / 100 : null,
+        ...extra?.(row),
       })),
     },
     null,

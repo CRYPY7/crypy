@@ -28,6 +28,8 @@ export type OutcomeTool =
   | "contract-abi"
   | "contract-read"
   | "tx-preview"
+  | "batch-ens"
+  | "batch-discover"
   | "account"
   | "pages";
 
@@ -50,6 +52,8 @@ export const OUTCOME_TOOLS: readonly OutcomeTool[] = [
   "contract-abi",
   "contract-read",
   "tx-preview",
+  "batch-ens",
+  "batch-discover",
   "account",
   "pages",
 ];
@@ -193,6 +197,11 @@ export function classifyPortfolioSafety(r: {
 /** Transaction Preview: partial when the drainer lists or the contract lookup were missing. */
 export function classifyPreview(r: { listsMissing: boolean }): Classified {
   return partialOrFull(r.listsMissing ? ["lists"] : []);
+}
+
+/** Batch Scanner token discovery: partial when some wallets' token lists couldn't be read. */
+export function classifyDiscovery(r: { failed: number }): Classified {
+  return partialOrFull(r.failed > 0 ? ["wallets-unread"] : []);
 }
 
 export function classifyLists(r: { missing: string[] }): Classified {

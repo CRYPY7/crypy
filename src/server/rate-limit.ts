@@ -89,6 +89,8 @@ export const searchLimiter = createRateLimiter({ limit: 30, windowMs: 60_000 });
  */
 export const sharedCacheLimiter = createRateLimiter({ limit: 120, windowMs: 60_000 });
 /** Timestamp & Block Converter: each lookup reads block headers on every chain. Its own budget. */
+/** Batch Scanner extras: ENS names and token discovery chunks (each a small batch of look-ups). */
+export const bulkLookupLimiter = createRateLimiter({ limit: 240, windowMs: 60_000 });
 /** Transaction Preview: each check runs a simulation plus token and contract look-ups. */
 export const previewLimiter = createRateLimiter({ limit: 15, windowMs: 60_000 });
 export const blocksLimiter = createRateLimiter({ limit: 30, windowMs: 60_000 });

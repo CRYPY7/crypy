@@ -58,6 +58,8 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
     in `src/config/hardware-wallets.ts` once each maker's programme approves him.
 14. **Transaction Preview** (transaction simulation, taken early from the Later list): ✅ built 2026-12-03 — new tool `tx-preview`,
     simulation with `eth_simulateV1` on free public nodes, linked from the Signature Safety Checker.
+15. **Batch Scanner extras** (Part B, owner's choice 2026-12-04): ✅ built 2026-12-04 — wallets that can't pay gas,
+    ENS names, token discovery with "Add to scan". Still later from Part B: balances at a past block or date.
 
 ### Stage L — later
 

@@ -3831,6 +3831,69 @@
         "needDailyVisitor": "Ya se usaron los {perDay} escaneos gratis de hoy. Los escaneos gratis {time}. Escanea en tu navegador, o inicia sesión con tu billetera para más.",
         "buyCredits": "Comprar créditos",
         "seeUsage": "Ver planes"
+      },
+      "extras": {
+        "gasOnly": "Solo billeteras que no pueden pagar el gas",
+        "gasTitle": "{count} billeteras tienen tokens pero no pueden pagar el gas",
+        "gasNote": "Tienen menos moneda de lo que cuesta ahora una transferencia de token ({costs}), así que no pueden mover sus tokens hasta que alguien les envíe algo. Es una estimación con la comisión media; la billetera muestra la comisión real.",
+        "gasCost": "≈ {amount} {coin} en {chain}",
+        "gasShow": "Mostrarlas",
+        "gasMarker": "No alcanza para una transferencia de token",
+        "gasUnavailable": "Ahora mismo no se pudieron leer las comisiones, así que la comprobación de gas está desactivada.",
+        "copyGasShort": "Copiar billeteras que no pueden pagar el gas",
+        "ensShow": "Mostrar nombres ENS",
+        "ensLoading": "Leyendo nombres ENS… {done} de {total}",
+        "ensDone": "Nombres ENS: {count} encontrados",
+        "ensCap": "Los nombres se leen para las primeras {max} billeteras.",
+        "ensFailed": "Ahora mismo no se pudieron leer los nombres ENS.",
+        "ensRetry": "Reintentar",
+        "ensNote": "Nombres principales de ENS en Ethereum, mostrados solo cuando el nombre también apunta a la billetera.",
+        "csv": {
+          "ens": "Nombre ENS",
+          "gas": "Gas suficiente para una transferencia de token",
+          "yes": "sí",
+          "no": "no"
+        },
+        "discover": {
+          "title": "Encuentra otros tokens que tienen estas billeteras",
+          "intro": "Revisa hasta {wallets} de las billeteras escaneadas en {chains} con el índice de tokens de Alchemy y lista los tokens que tienen, los más comunes primero. Puedes añadir cualquiera al escaneo.",
+          "perDay": "Usa 1 de tus {perDay} búsquedas de hoy.",
+          "start": "Buscar tokens",
+          "starting": "Iniciando…",
+          "progress": "Revisadas {done} de {total} billeteras",
+          "cancel": "Detener",
+          "stopped": "Detenido. Se listan los tokens encontrados hasta ahora.",
+          "chainTitle": "En {chain}",
+          "head": {
+            "token": "Token",
+            "holders": "Lo tienen",
+            "total": "Total",
+            "value": "Valor",
+            "action": ""
+          },
+          "holders": "{count} de {total}",
+          "noPrice": "Sin precio fiable",
+          "add": "Añadir al escaneo",
+          "added": "En el escaneo",
+          "full": "El escaneo ya tiene 5 tokens: quita uno en «Editar lista» para añadir otro.",
+          "showSpam": "Mostrar posible spam ({count})",
+          "spam": "Posible spam",
+          "none": "No se encontraron tokens en estas billeteras en esta red.",
+          "failed": "No se pudieron leer los tokens de {count} billeteras.",
+          "truncated": "{count} billeteras tienen más de 100 tokens; solo se revisaron los primeros 100.",
+          "addedNote": "{count} tokens añadidos. Escanea de nuevo para ver el saldo de cada billetera.",
+          "scanAgain": "Escanear de nuevo",
+          "sampleNote": "Tu plan revisa {wallets} billeteras por búsqueda. Pro revisa hasta {pro}.",
+          "refused": {
+            "daily": "Ya usaste tus {perDay} búsquedas de tokens de hoy. Habrá más después de medianoche UTC, o con Pro.",
+            "unavailable": "La búsqueda de tokens no está disponible ahora mismo en estas redes.",
+            "gone": "Esta búsqueda terminó (CRYPY se actualizó o tardó más de 30 minutos). Iníciala de nuevo.",
+            "error": "Ahora mismo no se pudo hacer la búsqueda de tokens. Inténtalo de nuevo en un momento.",
+            "rateLimited": "Demasiadas solicitudes en poco tiempo. Espera un minuto y vuelve a intentarlo."
+          },
+          "seePro": "Ver Pro",
+          "privacy": "Las direcciones se envían al servidor de CRYPY y a Alchemy para buscar sus tokens. No se guardan."
+        }
       }
     },
     "token-security": {
@@ -5660,7 +5723,9 @@
       "watchItems": "Lista de seguimiento y alertas",
       "activityExport": "Exportar actividad a CSV",
       "activityOlderPages": "Páginas de actividad más antiguas",
-      "savedLists": "Listas guardadas con escaneos semanales y alertas"
+      "savedLists": "Listas guardadas con escaneos semanales y alertas",
+      "discoverWallets": "Billeteras revisadas por búsqueda de tokens",
+      "discoveriesPerDay": "Búsquedas de tokens al día"
     },
     "yes": "Incluido",
     "no": "No incluido",
