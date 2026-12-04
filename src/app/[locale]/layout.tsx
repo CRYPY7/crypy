@@ -98,6 +98,8 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
               unsupportedNetwork: t("wallet.unsupportedNetwork"),
               viewMyAddress: t("wallet.viewMyAddress"),
               disconnect: t("wallet.disconnect"),
+              disconnectSignOut: t("wallet.disconnectSignOut"),
+              signOutNote: t("wallet.signOutNote"),
               close: t("wallet.close"),
               rejected: t("wallet.rejected"),
               failed: t("wallet.failed"),

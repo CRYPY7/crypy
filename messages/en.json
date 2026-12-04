@@ -3385,7 +3385,9 @@
       "free": "Free",
       "pro": "Pro"
     },
-    "credits": "{credits} credits"
+    "credits": "{credits} credits",
+    "disconnectSignOut": "Disconnect and sign out",
+    "signOutNote": "You'll also be signed out of your CRYPY account (Watchlist, alerts, Pro). Sign in again any time with this wallet."
   },
   "utilities": {
     "common": {
@@ -3892,7 +3894,8 @@
             "rateLimited": "Too many requests in a short time. Wait a minute and try again."
           },
           "seePro": "See Pro",
-          "privacy": "The wallet addresses are sent to CRYPY's server and Alchemy to look up their tokens. They aren't stored."
+          "privacy": "The wallet addresses are sent to CRYPY's server and Alchemy to look up their tokens. They aren't stored.",
+          "chainFailed": "The wallets on this network couldn't be looked through ({reason}). Try again in a few minutes."
         }
       }
     },
@@ -6044,7 +6047,10 @@
         "tooMany": "You have too many open quotes. Wait 15 minutes or finish one.",
         "used": "That transaction has already been used for a payment.",
         "unavailable": "Payments are unavailable right now. Please try again later.",
-        "rateLimited": "Too many requests. Please wait a moment."
+        "rateLimited": "Too many requests. Please wait a moment.",
+        "wrongAccountAs": "Your wallet is connected as {connected}, but you signed in with {signedIn}. Switch to that account in your wallet, then press Pay again.",
+        "connectToPay": "Connect the wallet you signed in with ({address}), then press Pay again.",
+        "connectedNow": "Wallet connected. Press “Pay from my wallet” to see the payment in your wallet."
       },
       "paidPro": "Thank you! {days} days of Pro added to your account.",
       "paidCredits": "Thank you! {credits} scan credits added to your account.",

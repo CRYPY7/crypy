@@ -3385,7 +3385,9 @@
       "free": "免费",
       "pro": "Pro"
     },
-    "credits": "{credits} 个额度"
+    "credits": "{credits} 个额度",
+    "disconnectSignOut": "断开连接并退出登录",
+    "signOutNote": "你也会退出 CRYPY 账户（关注列表、提醒、Pro）。随时可以用这个钱包重新登录。"
   },
   "utilities": {
     "common": {
@@ -3892,7 +3894,8 @@
             "rateLimited": "短时间内请求过多。请等一分钟再试。"
           },
           "seePro": "查看 Pro",
-          "privacy": "钱包地址会发送到 CRYPY 的服务器和 Alchemy 以查找代币，不会被保存。"
+          "privacy": "钱包地址会发送到 CRYPY 的服务器和 Alchemy 以查找代币，不会被保存。",
+          "chainFailed": "无法查看此网络上的钱包（{reason}）。请几分钟后再试。"
         }
       }
     },
@@ -5794,7 +5797,10 @@
         "tooMany": "您未完成的报价太多。请等待 15 分钟或完成其中一个。",
         "used": "这笔交易已被用于一次付款。",
         "unavailable": "付款功能暂时不可用，请稍后再试。",
-        "rateLimited": "请求过多，请稍等片刻。"
+        "rateLimited": "请求过多，请稍等片刻。",
+        "wrongAccountAs": "你的钱包当前连接的是 {connected}，但你是用 {signedIn} 登录的。请在钱包中切换到该账户，然后再次点击付款。",
+        "connectToPay": "请连接你登录时使用的钱包（{address}），然后再次点击付款。",
+        "connectedNow": "钱包已连接。点击“从我的钱包支付”，在钱包中查看这笔付款。"
       },
       "paidPro": "谢谢！已为您的账户添加 {days} 天 Pro。",
       "paidCredits": "谢谢！已为您的账户添加 {credits} 个扫描额度。",

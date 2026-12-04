@@ -11,6 +11,7 @@ import {
   takeFromRun,
 } from "@/server/batch-scan/discover";
 import { readBodyJson } from "@/server/http/body";
+import { redactKeys } from "@/server/redact";
 import { fail, ok } from "@/server/http/response";
 import { observe } from "@/server/outcomes/record";
 import { requestAccess } from "@/server/plans/access";
@@ -57,6 +58,10 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     const chunk = await observe("batch-discover", () => discoverChunk(input.chain, wallets), classifyDiscovery);
     return ok(chunk, { sources: ["alchemy", "rpc"] });
   } catch (error) {
+    if (!(error instanceof DiscoveryUnavailable))
+      console.error(
+        `[crypy] token discovery failed: ${redactKeys(error instanceof Error ? error.message : String(error))}`,
+      );
     return fail(error instanceof DiscoveryUnavailable ? "UPSTREAM_UNAVAILABLE" : "INTERNAL");
   }
 }

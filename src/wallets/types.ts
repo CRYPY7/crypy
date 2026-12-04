@@ -29,6 +29,9 @@ export interface WalletStrings {
   unsupportedNetwork: string;
   viewMyAddress: string;
   disconnect: string;
+  /** Shown instead of "Disconnect" while the wallet is also signed in to CRYPY. */
+  disconnectSignOut: string;
+  signOutNote: string;
   close: string;
   rejected: string;
   failed: string;

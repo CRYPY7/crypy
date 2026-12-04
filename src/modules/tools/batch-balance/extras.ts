@@ -61,7 +61,7 @@ export const ENS_CHUNK = 200;
 /* ---------- Token discovery ---------- */
 
 /** Wallet × chain lookups per request to /api/v1/batch-discover/{id}. */
-export const DISCOVER_CHUNK = 20;
+export const DISCOVER_CHUNK = 10;
 /** Tokens priced per chain at the end (most widely held first). */
 export const DISCOVER_PRICED = 30;
 /** Tokens listed per chain. */

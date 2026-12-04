@@ -9,7 +9,7 @@ import { type Connector, useConnect, useConnection, useDisconnect } from "wagmi"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { cn } from "@/lib/utils";
-import { usePlan } from "@/lib/plans/use-plan";
+import { refreshPlan, usePlan } from "@/lib/plans/use-plan";
 import type { WalletStrings } from "../types";
 
 interface Props {
@@ -74,6 +74,23 @@ export function WalletDialog({ strings, locale, dialogOpen, onDialogOpenChange }
       : null;
 
   const connected = connection.status === "connected" && connection.address;
+  // Signed in to CRYPY (wallet sign-in, M8): disconnecting also signs out, so no page keeps showing the account as
+  // if the wallet were still there. The page reloads so every part of it shows the signed-out state.
+  const plan = usePlan();
+  const [leaving, setLeaving] = useState(false);
+  const signedIn = plan.signedIn;
+  const leave = async () => {
+    if (!signedIn) return disconnect();
+    setLeaving(true);
+    try {
+      await fetch("/api/v1/auth/sign-out", { method: "POST" });
+    } catch {
+      // The session ends anyway after 30 days; the wallet is disconnected below either way.
+    }
+    disconnect();
+    refreshPlan();
+    window.location.reload();
+  };
   const chainName = connection.chainId ? strings.chains[connection.chainId] : undefined;
 
   return (
@@ -111,12 +128,14 @@ export function WalletDialog({ strings, locale, dialogOpen, onDialogOpenChange }
                 </Link>
                 <button
                   type="button"
-                  onClick={() => disconnect()}
+                  onClick={() => void leave()}
+                  disabled={leaving}
                   className={buttonVariants({ variant: "outline", size: "md" })}
                 >
-                  {strings.disconnect}
+                  {signedIn ? strings.disconnectSignOut : strings.disconnect}
                 </button>
               </div>
+              {signedIn && <p className="text-xs text-muted-foreground">{strings.signOutNote}</p>}
             </>
           ) : wcUri ? (
             <WalletConnectPanel uri={wcUri} strings={strings} onBack={() => setWcUri(null)} />

@@ -3385,7 +3385,9 @@
       "free": "Miễn phí",
       "pro": "Pro"
     },
-    "credits": "{credits} tín dụng"
+    "credits": "{credits} tín dụng",
+    "disconnectSignOut": "Ngắt kết nối và đăng xuất",
+    "signOutNote": "Bạn cũng sẽ đăng xuất khỏi tài khoản CRYPY (Watchlist, cảnh báo, Pro). Có thể đăng nhập lại bất cứ lúc nào bằng ví này."
   },
   "utilities": {
     "common": {
@@ -3892,7 +3894,8 @@
             "rateLimited": "Quá nhiều yêu cầu trong thời gian ngắn. Đợi một phút rồi thử lại."
           },
           "seePro": "Xem Pro",
-          "privacy": "Địa chỉ ví được gửi đến máy chủ của CRYPY và Alchemy để tìm token. Chúng không được lưu lại."
+          "privacy": "Địa chỉ ví được gửi đến máy chủ của CRYPY và Alchemy để tìm token. Chúng không được lưu lại.",
+          "chainFailed": "Không xem được các ví trên mạng này ({reason}). Hãy thử lại sau vài phút."
         }
       }
     },
@@ -5794,7 +5797,10 @@
         "tooMany": "Bạn có quá nhiều mức giá đang mở. Hãy chờ 15 phút hoặc hoàn tất một mức.",
         "used": "Giao dịch đó đã được dùng cho một khoản thanh toán.",
         "unavailable": "Hiện không thể thanh toán. Vui lòng thử lại sau.",
-        "rateLimited": "Quá nhiều yêu cầu. Vui lòng chờ một chút."
+        "rateLimited": "Quá nhiều yêu cầu. Vui lòng chờ một chút.",
+        "wrongAccountAs": "Ví của bạn đang kết nối với {connected}, nhưng bạn đã đăng nhập bằng {signedIn}. Hãy chuyển sang tài khoản đó trong ví rồi nhấn Thanh toán lại.",
+        "connectToPay": "Hãy kết nối ví bạn đã dùng để đăng nhập ({address}), rồi nhấn Thanh toán lại.",
+        "connectedNow": "Đã kết nối ví. Nhấn “Thanh toán từ ví của tôi” để xem khoản thanh toán trong ví."
       },
       "paidPro": "Cảm ơn bạn! Đã cộng {days} ngày Pro vào tài khoản của bạn.",
       "paidCredits": "Cảm ơn bạn! Đã cộng {credits} tín dụng quét vào tài khoản của bạn.",

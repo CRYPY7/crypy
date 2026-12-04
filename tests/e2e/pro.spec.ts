@@ -136,3 +136,51 @@ test("hardware wallets page: makers' stores in new tabs, safety steps, an honest
   await page.getByRole("contentinfo").getByRole("link", { name: "Hardware wallets" }).click();
   await expect(page).toHaveURL(/\/en\/hardware-wallets$/);
 });
+
+test("Pay with no wallet connected opens the wallet window; disconnecting also signs out", async ({ page }) => {
+  const account = privateKeyToAccount(generatePrivateKey());
+  const short = `${account.address.slice(0, 6)}…${account.address.slice(-4)}`;
+  await page.exposeFunction("__testSign", (raw: string) =>
+    account.signMessage({ message: { raw: raw as `0x${string}` } }),
+  );
+  await page.addInitScript(installSigningWallet, account.address);
+  await page.goto("/en/pro");
+  const main = page.locator("#main");
+  await main.getByRole("button", { name: "Connect and sign in" }).click();
+  await page.getByRole("button", { name: "Test Wallet" }).click();
+  await expect(main.getByTestId("pro-plan")).toContainText("Your plan: Free account", { timeout: 30_000 });
+
+  // Still signed in, but the wallet is no longer connected (a new visit where the wallet didn't reconnect).
+  await page.evaluate(() => {
+    localStorage.removeItem("__walletApproved");
+    localStorage.removeItem("crypy.wallet.used");
+  });
+  await page.reload();
+  await expect(main.getByTestId("pro-plan")).toContainText("Your plan: Free account", { timeout: 30_000 });
+  await main.getByRole("button", { name: "Get the exact amount" }).click();
+  const quote = main.getByTestId("pro-quote");
+  await quote.getByRole("button", { name: "Pay from my wallet" }).click();
+  // The wallet window opens and the page says which wallet to connect; nothing is sent.
+  await expect(page.getByRole("dialog", { name: "Connect a wallet" })).toBeVisible();
+  await expect(quote.getByTestId("pay-info")).toContainText(
+    `Connect the wallet you signed in with (${short.toLowerCase()})`,
+  );
+  await page.getByRole("button", { name: "Test Wallet" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(quote.getByTestId("pay-info")).toContainText("Wallet connected.");
+  const methods = await page.evaluate(() =>
+    (window as unknown as { __walletRequests: { method: string }[] }).__walletRequests.map((r) => r.method),
+  );
+  expect(methods).not.toContain("eth_sendTransaction");
+
+  // Disconnecting from the header also signs out of the account.
+  await page
+    .getByRole("banner")
+    .getByRole("button", { name: new RegExp(short, "i") })
+    .click();
+  await expect(page.getByText(/also be signed out of your CRYPY account/)).toBeVisible();
+  await page.getByRole("button", { name: "Disconnect and sign out" }).click();
+  await expect(main.getByTestId("pro-signin")).toBeVisible({ timeout: 30_000 });
+  const plan = await page.evaluate(async () => (await fetch("/api/v1/plan")).json());
+  expect(plan.data.signedIn).toBe(false);
+});

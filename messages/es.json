@@ -3385,7 +3385,9 @@
       "free": "Gratis",
       "pro": "Pro"
     },
-    "credits": "{credits} créditos"
+    "credits": "{credits} créditos",
+    "disconnectSignOut": "Desconectar y cerrar sesión",
+    "signOutNote": "También se cerrará tu sesión de CRYPY (Watchlist, alertas, Pro). Puedes volver a iniciarla cuando quieras con esta billetera."
   },
   "utilities": {
     "common": {
@@ -3892,7 +3894,8 @@
             "rateLimited": "Demasiadas solicitudes en poco tiempo. Espera un minuto y vuelve a intentarlo."
           },
           "seePro": "Ver Pro",
-          "privacy": "Las direcciones se envían al servidor de CRYPY y a Alchemy para buscar sus tokens. No se guardan."
+          "privacy": "Las direcciones se envían al servidor de CRYPY y a Alchemy para buscar sus tokens. No se guardan.",
+          "chainFailed": "No se pudieron revisar las billeteras en esta red ({reason}). Inténtalo de nuevo en unos minutos."
         }
       }
     },
@@ -5794,7 +5797,10 @@
         "tooMany": "Tienes demasiados montos abiertos. Espera 15 minutos o termina uno.",
         "used": "Esa transacción ya se usó para un pago.",
         "unavailable": "Los pagos no están disponibles ahora. Inténtalo más tarde.",
-        "rateLimited": "Demasiadas solicitudes. Espera un momento."
+        "rateLimited": "Demasiadas solicitudes. Espera un momento.",
+        "wrongAccountAs": "Tu billetera está conectada como {connected}, pero iniciaste sesión con {signedIn}. Cambia a esa cuenta en tu billetera y vuelve a pulsar Pagar.",
+        "connectToPay": "Conecta la billetera con la que iniciaste sesión ({address}) y vuelve a pulsar Pagar.",
+        "connectedNow": "Billetera conectada. Pulsa «Pagar desde mi billetera» para ver el pago en tu billetera."
       },
       "paidPro": "¡Gracias! Se añadieron {days} días de Pro a tu cuenta.",
       "paidCredits": "¡Gracias! Se añadieron {credits} créditos de escaneo a tu cuenta.",

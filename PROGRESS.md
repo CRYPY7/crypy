@@ -41,6 +41,7 @@ Last updated: 2026-12-03
 | Stabilization S0–S6 (owner decision 2026-11-24)         | 🟡 In progress: S0, S1 started; S2 built; S3 started 2026-11-25; features paused until S6          |
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
+| Fixes: disconnect signs out, Pay without wallet         | ✅ Built 2026-12-04; token discovery error being diagnosed (see below)                             |
 | Batch Scanner extras (gas, ENS, token discovery)        | ✅ Built 2026-12-04: after a scan; discovery needs Alchemy (server check by the owner)             |
 | Transaction Preview (simulate before signing)           | ✅ Built 2026-12-03: new tool `tx-preview`, 5 chains, free public nodes                            |
 | Paid features Part 1: limits, payments, CRYPY Pro (#10) | 🟡 Built 2026-12-03: plan limits, crypto payments, /pro; owner's real payment test pending         |
@@ -49,6 +50,28 @@ Last updated: 2026-12-03
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## Fixes: wallet disconnect and sign-out, Pay with no wallet, token discovery errors (2026-12-04)
+
+Reported by the owner with screenshots.
+
+- **Disconnecting now also signs out.** Before, "Disconnect" in the wallet window only disconnected the wallet; the
+  CRYPY session stayed, so Watchlist and /pro still showed the account as signed in. While signed in the button now
+  reads "Disconnect and sign out", says so underneath, ends the session and reloads the page.
+- **"Pay from my wallet" with no wallet connected** did nothing (the wallet code wasn't loaded). It now opens the
+  wallet window and says which wallet to connect ("Connect the wallet you signed in with (0x…), then press Pay
+  again"). Once connected the window closes and the page says to press Pay; nothing is sent until then. A different
+  account now names both addresses.
+- **Token discovery "couldn't be run right now" on the server:** the cause isn't visible from here. Now each request
+  is retried twice on limits, outages and proxy error pages; a network that still fails is reported under its own
+  heading with the reason (e.g. "HTTP 524") while the other networks carry on; requests hold 10 wallets instead of
+  20; token names are read for at most 8 s; and the server logs one line per network and minute when wallets'
+  token lists fail (`[crypy] token discovery on <chain>: …`, keys removed). Owner check: try again after the update;
+  if it still fails, send the reason shown on the page and the log lines.
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: 812 passed, 84 skipped. Build passed. Browser,
+full run: 422 passed, 20 skipped, 0 failed (new: Pay with no wallet opens the wallet window and never sends, disconnect
+signs out; discovery reports a failing network and keeps going).
 
 ## Batch Scanner extras: gas, ENS names, token discovery (Part B, 2026-12-04)
 

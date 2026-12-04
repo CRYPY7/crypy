@@ -3385,7 +3385,9 @@
       "free": "Grátis",
       "pro": "Pro"
     },
-    "credits": "{credits} créditos"
+    "credits": "{credits} créditos",
+    "disconnectSignOut": "Desconectar e sair",
+    "signOutNote": "Você também sairá da sua conta CRYPY (Watchlist, alertas, Pro). Entre de novo quando quiser com esta carteira."
   },
   "utilities": {
     "common": {
@@ -3892,7 +3894,8 @@
             "rateLimited": "Muitas solicitações em pouco tempo. Espere um minuto e tente de novo."
           },
           "seePro": "Ver o Pro",
-          "privacy": "Os endereços são enviados ao servidor do CRYPY e à Alchemy para buscar os tokens. Eles não são guardados."
+          "privacy": "Os endereços são enviados ao servidor do CRYPY e à Alchemy para buscar os tokens. Eles não são guardados.",
+          "chainFailed": "Não foi possível analisar as carteiras nesta rede ({reason}). Tente de novo em alguns minutos."
         }
       }
     },
@@ -5794,7 +5797,10 @@
         "tooMany": "Você tem valores em aberto demais. Aguarde 15 minutos ou conclua um.",
         "used": "Essa transação já foi usada para um pagamento.",
         "unavailable": "Os pagamentos não estão disponíveis agora. Tente mais tarde.",
-        "rateLimited": "Muitas solicitações. Aguarde um momento."
+        "rateLimited": "Muitas solicitações. Aguarde um momento.",
+        "wrongAccountAs": "Sua carteira está conectada como {connected}, mas você entrou com {signedIn}. Mude para essa conta na carteira e toque em Pagar de novo.",
+        "connectToPay": "Conecte a carteira com que você entrou ({address}) e toque em Pagar de novo.",
+        "connectedNow": "Carteira conectada. Toque em “Pagar com a minha carteira” para ver o pagamento na carteira."
       },
       "paidPro": "Obrigado! {days} dias de Pro foram adicionados à sua conta.",
       "paidCredits": "Obrigado! {credits} créditos de escaneamento foram adicionados à sua conta.",

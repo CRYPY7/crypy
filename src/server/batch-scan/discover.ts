@@ -7,6 +7,7 @@ import { listTokensFromAlchemy } from "@/server/chains/evm/balances";
 import { getOnchainPrices } from "@/server/chains/evm/prices";
 import { getEvmClient, providersFor } from "@/server/chains/evm/providers";
 import { evmTokenDetails } from "@/server/chains/evm/token-details";
+import { redactKeys } from "@/server/redact";
 
 /**
  * Batch Scanner token discovery (Part B): which tokens the scanned wallets hold, from Alchemy's token index (the
@@ -18,6 +19,18 @@ import { evmTokenDetails } from "@/server/chains/evm/token-details";
  */
 export const RUN_MS = 30 * 60_000;
 const CONCURRENCY = 5;
+/** Token names are read for at most this long; the rest show by address (wallets full of junk tokens). */
+const DETAILS_MS = 8_000;
+const LOG_EVERY_MS = 60_000;
+const lastLog = new Map<string, number>();
+
+/** One log line per chain and minute when wallets' token lists fail (keys removed): the owner's way to see why. */
+function logFailure(chain: string, failed: number, total: number, reason: string) {
+  const now = Date.now();
+  if (now - (lastLog.get(chain) ?? 0) < LOG_EVERY_MS) return;
+  lastLog.set(chain, now);
+  console.warn(`[crypy] token discovery on ${chain}: ${failed} of ${total} wallets failed (${redactKeys(reason)})`);
+}
 const MAX_RUNS = 2_000;
 
 interface Run {
@@ -81,6 +94,7 @@ export async function discoverChunk(chainKey: string, wallets: readonly string[]
   const totals = new Map<string, { address: string; holders: number; total: bigint }>();
   let failed = 0;
   let truncated = 0;
+  let reason = "";
   await eachLimited(wallets, CONCURRENCY, async (wallet) => {
     try {
       const list = await listTokensFromAlchemy(provider, wallet, undefined, 1);
@@ -92,14 +106,19 @@ export async function discoverChunk(chainKey: string, wallets: readonly string[]
         entry.total += token.raw;
         totals.set(key, entry);
       }
-    } catch {
+    } catch (error) {
       failed++;
+      reason ||= error instanceof Error ? `${error.name}: ${error.message}`.slice(0, 200) : String(error);
     }
   });
+  if (failed > 0) logFailure(chain.key, failed, wallets.length, reason);
   if (wallets.length > 0 && failed === wallets.length) throw new DiscoveryUnavailable();
   const addresses = [...totals.keys()];
-  const details = addresses.length
-    ? await evmTokenDetails(getEvmClient(chain), chain.key, addresses).catch(() => new Map())
+  const details: Map<string, { name: string; symbol: string; decimals: number } | null> | null = addresses.length
+    ? await Promise.race([
+        evmTokenDetails(getEvmClient(chain), chain.key, addresses).catch(() => null),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), DETAILS_MS)),
+      ])
     : new Map();
   return {
     chain: chain.key,
@@ -107,13 +126,14 @@ export async function discoverChunk(chainKey: string, wallets: readonly string[]
     failed,
     truncated,
     tokens: [...totals.values()].map((t) => {
-      const d = details.get(t.address.toLowerCase()) ?? null;
+      // null: unreadable (likely junk); undefined: not read in time (shown by address, not called spam).
+      const d = details ? (details.get(t.address.toLowerCase()) ?? null) : undefined;
       return {
         address: t.address,
         name: d?.name ?? null,
         symbol: d?.symbol ?? null,
         decimals: d?.decimals ?? null,
-        spam: d ? spamReason(d.name, d.symbol) !== undefined : true,
+        spam: d ? spamReason(d.name, d.symbol) !== undefined : d === null,
         holders: t.holders,
         total: t.total.toString(),
       };

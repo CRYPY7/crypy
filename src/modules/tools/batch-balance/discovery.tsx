@@ -30,14 +30,29 @@ import type { BatchChain, BatchStrings } from "./widget";
 type Answer<T> = { ok: true; data: T } | { ok: false; error: { code: string } };
 type Refusal = { refused: "daily" | "unavailable" | "gone" | "spent" | "chain"; perDay?: number };
 
+/** A POST that never throws: a page instead of JSON (a proxy's error page) or no answer becomes an error code. */
 async function post<T>(url: string, body: unknown): Promise<Answer<T>> {
-  const response = await fetch(url, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  return (await response.json()) as Answer<T>;
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(90_000),
+    });
+  } catch {
+    return { ok: false, error: { code: "network" } };
+  }
+  try {
+    return (await response.json()) as Answer<T>;
+  } catch {
+    return { ok: false, error: { code: `HTTP ${response.status}` } };
+  }
 }
+
+/** Errors worth another try: limits, outages and proxies' error pages. */
+const retryable = (code: string) =>
+  code === "RATE_LIMITED" || code === "UPSTREAM_UNAVAILABLE" || code === "network" || code.startsWith("HTTP ");
 
 const MAX_TOKENS = 5;
 
@@ -73,6 +88,8 @@ export function Discovery({
   const [phase, setPhase] = useState<"idle" | "starting" | "running" | "done">("idle");
   const [progress, setProgress] = useState({ done: 0, total: 0 });
   const [problem, setProblem] = useState<{ text: string; pro?: boolean } | null>(null);
+  /** Per chain: why its wallets couldn't be looked through (the search goes on with the other chains). */
+  const [chainErrors, setChainErrors] = useState<Record<string, string>>({});
   const [stopped, setStopped] = useState(false);
   const [spam, setSpam] = useState(false);
   const [added, setAdded] = useState(0);
@@ -94,6 +111,7 @@ export function Discovery({
     setProblem(null);
     setStopped(false);
     setAdded(0);
+    setChainErrors({});
     stop.current = false;
     setPhase("starting");
     let current = emptyDiscovery();
@@ -104,6 +122,7 @@ export function Discovery({
         wallets: sampleSize,
       });
       if (!start.ok) throw new Error(start.error.code);
+      const errors: Record<string, string> = {};
       if ("refused" in start.data) {
         setProblem(refusalText(start.data));
         return setPhase("idle");
@@ -118,18 +137,23 @@ export function Discovery({
         const list = sample[chain] ?? [];
         for (let i = 0; i < list.length && !stop.current; i += DISCOVER_CHUNK) {
           const part = list.slice(i, i + DISCOVER_CHUNK);
-          const answer = await post<DiscoverChunk | Refusal>(`/api/v1/batch-discover/${id}`, {
-            action: "list",
-            chain,
-            addresses: part,
-          });
+          let answer: Answer<DiscoverChunk | Refusal> = { ok: false, error: { code: "network" } };
+          for (let attempt = 0; attempt < 3; attempt++) {
+            answer = await post<DiscoverChunk | Refusal>(`/api/v1/batch-discover/${id}`, {
+              action: "list",
+              chain,
+              addresses: part,
+            });
+            if (answer.ok || !retryable(answer.error.code)) break;
+            await new Promise((r) => setTimeout(r, 3_000 * (attempt + 1)));
+          }
           if (!answer.ok) {
-            if (answer.error.code === "RATE_LIMITED") {
-              await new Promise((r) => setTimeout(r, 5_000));
-              i -= DISCOVER_CHUNK;
-              continue;
-            }
-            throw new Error(answer.error.code);
+            // This chain's wallets couldn't be looked through: say why and go on with the next chain.
+            errors[chain] = answer.error.code;
+            setChainErrors({ ...errors });
+            done += list.length - i;
+            setProgress({ done, total });
+            break;
           }
           if ("refused" in answer.data) {
             setProblem(refusalText(answer.data));
@@ -157,10 +181,11 @@ export function Discovery({
         if (stop.current) break;
       }
       setStopped(stop.current);
+      if (found.length > 0 && found.every((c) => errors[c]))
+        setProblem({ text: `${d.refused.error} (${[...new Set(Object.values(errors))].join(", ")})` });
     } catch (error) {
-      setProblem({
-        text: error instanceof Error && error.message === "RATE_LIMITED" ? d.refused.rateLimited : d.refused.error,
-      });
+      const code = error instanceof Error ? error.message : "";
+      setProblem({ text: code === "RATE_LIMITED" ? d.refused.rateLimited : `${d.refused.error} (${code || "?"})` });
     }
     setPhase("done");
   };
@@ -315,7 +340,7 @@ export function Discovery({
       {phase !== "idle" &&
         phase !== "starting" &&
         scanChains
-          .filter((c) => state.wallets[c] !== undefined)
+          .filter((c) => state.wallets[c] !== undefined || chainErrors[c])
           .map((chain) => {
             const all = ranked(state, chain, true);
             const spamCount = all.filter((t) => t.spam).length;
@@ -326,8 +351,11 @@ export function Discovery({
                   <ChainIcon chain={chain} size={18} />
                   {fill(d.chainTitle, { chain: chainName(chain) })}
                 </h3>
+                {chainErrors[chain] && (
+                  <p className="mt-2 text-sm text-high">{fill(d.chainFailed, { reason: chainErrors[chain]! })}</p>
+                )}
                 {list.length === 0 ? (
-                  <p className="mt-2 text-sm text-muted-foreground">{d.none}</p>
+                  !chainErrors[chain] && <p className="mt-2 text-sm text-muted-foreground">{d.none}</p>
                 ) : (
                   <div className="mt-2 overflow-x-auto" tabIndex={0} role="group" aria-label={chainName(chain)}>
                     <table className="w-full min-w-[560px] text-sm">

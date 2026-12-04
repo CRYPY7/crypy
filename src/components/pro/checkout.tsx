@@ -74,6 +74,9 @@ export interface CheckoutStrings {
     | "signIn"
     | "rejected"
     | "wrongAccount"
+    | "wrongAccountAs"
+    | "connectToPay"
+    | "connectedNow"
     | "wrongNetwork"
     | "sendFailed"
     | "price"
@@ -166,6 +169,8 @@ export function ProCheckout({
   const [busy, setBusy] = useState<"" | "sign" | "quote" | "pay">("");
   const [error, setError] = useState<string | null>(null);
   const pendingSignIn = useRef(false);
+  const pendingPay = useRef(false);
+  const [info, setInfo] = useState<string | null>(null);
   const connected = state.status === "connected" && !!state.address;
   const usd = (cents: number) =>
     new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(cents / 100);
@@ -275,18 +280,49 @@ export function ProCheckout({
     );
   };
 
+  const short = (address: string) => `${address.slice(0, 6)}…${address.slice(-4)}`;
+  const wrongAccountText = (connectedAs: string | null) =>
+    connectedAs
+      ? fill(s.errors.wrongAccountAs, { connected: short(connectedAs), signedIn: short(quote?.payer ?? "") })
+      : fill(s.errors.connectToPay, { address: short(quote?.payer ?? "") });
+
+  // "Pay" with no wallet connected opens the wallet window. Once connected, the person presses Pay again: connecting
+  // never sends anything by itself.
+  useEffect(() => {
+    if (!pendingPay.current || !connected) return;
+    pendingPay.current = false;
+    closeWallet();
+    const same = !!quote && state.address?.toLowerCase() === quote.payer.toLowerCase();
+    setError(same ? null : wrongAccountText(state.address ?? null));
+    setInfo(same ? s.errors.connectedNow : null);
+    // Runs when the wallet connects.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [connected]);
+
   const pay = async () => {
-    if (!quote || !actions) return;
+    if (!quote) return;
+    setInfo(null);
+    if (!connected || !actions) {
+      pendingPay.current = true;
+      setError(null);
+      setInfo(fill(s.errors.connectToPay, { address: short(quote.payer) }));
+      openWallet();
+      return;
+    }
     setBusy("pay");
     setError(null);
     const outcome = await actions.pay(quote);
     if (outcome.status !== "sent") {
       setBusy("");
+      if (outcome.status === "wrong-account" && !outcome.connected) {
+        pendingPay.current = true;
+        openWallet();
+      }
       return setError(
         outcome.status === "rejected"
           ? s.errors.rejected
           : outcome.status === "wrong-account"
-            ? s.errors.wrongAccount
+            ? wrongAccountText(outcome.connected)
             : outcome.status === "wrong-network"
               ? s.errors.wrongNetwork
               : s.errors.sendFailed,
@@ -577,6 +613,11 @@ export function ProCheckout({
             <p className="flex items-start gap-2 text-sm text-critical" role="alert">
               <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               {fill(s.failed, { note: noteText(quote.note) })}
+            </p>
+          )}
+          {info && !error && (
+            <p role="status" className="text-sm" data-testid="pay-info">
+              {info}
             </p>
           )}
           {error && (

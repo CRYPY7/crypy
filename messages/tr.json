@@ -3385,7 +3385,9 @@
       "free": "Ücretsiz",
       "pro": "Pro"
     },
-    "credits": "{credits} kredi"
+    "credits": "{credits} kredi",
+    "disconnectSignOut": "Bağlantıyı kes ve çıkış yap",
+    "signOutNote": "CRYPY hesabınızdan da çıkış yapılır (Watchlist, uyarılar, Pro). Bu cüzdanla istediğiniz zaman yeniden giriş yapabilirsiniz."
   },
   "utilities": {
     "common": {
@@ -3892,7 +3894,8 @@
             "rateLimited": "Kısa sürede çok fazla istek. Bir dakika bekleyip tekrar deneyin."
           },
           "seePro": "Pro'yu gör",
-          "privacy": "Cüzdan adresleri tokenlarını bulmak için CRYPY'nin sunucusuna ve Alchemy'ye gönderilir. Saklanmaz."
+          "privacy": "Cüzdan adresleri tokenlarını bulmak için CRYPY'nin sunucusuna ve Alchemy'ye gönderilir. Saklanmaz.",
+          "chainFailed": "Bu ağdaki cüzdanlar incelenemedi ({reason}). Birkaç dakika sonra tekrar deneyin."
         }
       }
     },
@@ -5794,7 +5797,10 @@
         "tooMany": "Çok fazla açık tutarınız var. 15 dakika bekleyin veya birini tamamlayın.",
         "used": "Bu işlem zaten bir ödeme için kullanıldı.",
         "unavailable": "Ödemeler şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
-        "rateLimited": "Çok fazla istek. Lütfen biraz bekleyin."
+        "rateLimited": "Çok fazla istek. Lütfen biraz bekleyin.",
+        "wrongAccountAs": "Cüzdanınız {connected} olarak bağlı, ancak {signedIn} ile giriş yaptınız. Cüzdanınızda o hesaba geçin ve Öde'ye yeniden basın.",
+        "connectToPay": "Giriş yaptığınız cüzdanı ({address}) bağlayın ve Öde'ye yeniden basın.",
+        "connectedNow": "Cüzdan bağlandı. Ödemeyi cüzdanınızda görmek için “Cüzdanımdan öde”ye basın."
       },
       "paidPro": "Teşekkürler! Hesabınıza {days} gün Pro eklendi.",
       "paidCredits": "Teşekkürler! Hesabınıza {credits} tarama kredisi eklendi.",

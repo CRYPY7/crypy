@@ -261,11 +261,14 @@ test("after a scan: wallets that can't pay gas, ENS names and other tokens they 
   const TOKEN = "0x2170Ed0880ac9A755fd29B2688956BD959F933F8";
   const discoverBodies: unknown[] = [];
   await page.route("**/api/v1/batch-discover", (route) =>
-    route.fulfill({ json: { ok: true, data: { id: "a".repeat(32), wallets: 2, chains: ["bsc"] } } }),
+    route.fulfill({ json: { ok: true, data: { id: "a".repeat(32), wallets: 2, chains: ["ethereum", "bsc"] } } }),
   );
   await page.route("**/api/v1/batch-discover/*", (route) => {
-    const body = route.request().postDataJSON() as { action: string; addresses?: string[] };
+    const body = route.request().postDataJSON() as { action: string; chain: string; addresses?: string[] };
     discoverBodies.push(body);
+    // A proxy error page on one chain: tried again, then reported for that chain while the others carry on.
+    if (body.chain === "ethereum")
+      return route.fulfill({ status: 502, contentType: "text/html", body: "<html>Bad gateway</html>" });
     return route.fulfill({
       json:
         body.action === "list"
@@ -312,7 +315,8 @@ test("after a scan: wallets that can't pay gas, ENS names and other tokens they 
 
   const discovery = page.getByTestId("discovery");
   await discovery.getByRole("button", { name: "Find tokens" }).click();
-  await expect(discovery).toContainText("TUSD-TEST");
+  await expect(discovery).toContainText("TUSD-TEST", { timeout: 30_000 });
+  await expect(discovery).toContainText("The wallets on this network couldn't be looked through (HTTP 502)");
   await expect(discovery).toContainText("2 of 2");
   await discovery.getByRole("button", { name: "Add to scan" }).click();
   await expect(discovery).toContainText("In the scan");
