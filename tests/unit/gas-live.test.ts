@@ -18,7 +18,7 @@ describe.skipIf(!live)("gas and block times (live)", () => {
     }, 60_000);
   }
   // B-014: reads go out in parallel rounds; the answer must stay exact on every chain, for an old and a recent date.
-  for (const key of ["ethereum", "bsc", "base", "arbitrum", "polygon"] as const) {
+  for (const key of ["ethereum", "bsc", "base", "arbitrum", "polygon", "optimism", "avalanche", "linea"] as const) {
     it(`${key}: the block found for a date is the first at or after it (old and recent dates)`, async () => {
       const chain = getChain(key)!;
       for (const target of [1700000000, Math.floor(Date.now() / 1000) - 3_600]) {

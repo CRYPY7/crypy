@@ -4,11 +4,11 @@
  * Nothing here holds a key: the nodes are the public ones in config/chains.ts, also allowed by the page's CSP.
  */
 import { type PublicClient, http, createPublicClient } from "viem";
-import { arbitrum, base, bsc, mainnet, polygon } from "viem/chains";
+import { arbitrum, avalanche, base, bsc, linea, mainnet, optimism, polygon } from "viem/chains";
 import { type ChainState, type Reader, ReadError, type ScanRow, scanChain } from "@/lib/batch-scan/engine";
 import { readBatchBalances } from "@/lib/batch-scan/read";
 
-const viemChains = { ethereum: mainnet, bsc, base, arbitrum, polygon } as const;
+const viemChains = { ethereum: mainnet, bsc, base, arbitrum, polygon, optimism, avalanche, linea } as const;
 type ChainKey = keyof typeof viemChains;
 
 /** One multicall request per chunk, as on the server. */

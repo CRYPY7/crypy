@@ -14,7 +14,7 @@ import {
   http,
   shouldThrow,
 } from "viem";
-import { arbitrum, base, bsc, mainnet, polygon } from "viem/chains";
+import { arbitrum, avalanche, base, bsc, linea, mainnet, optimism, polygon } from "viem/chains";
 import type { ChainConfig, ChainKey } from "@/config/chains";
 import { serverEnv } from "@/server/env";
 
@@ -29,7 +29,16 @@ import { serverEnv } from "@/server/env";
  * runs out and a busy day can't use up the month. Usage is kept in memory per server (shared store at launch).
  */
 
-const viemChains: Record<ChainKey, Chain> = { ethereum: mainnet, bsc, base, arbitrum, polygon };
+const viemChains: Record<ChainKey, Chain> = {
+  ethereum: mainnet,
+  bsc,
+  base,
+  arbitrum,
+  polygon,
+  optimism,
+  avalanche,
+  linea,
+};
 
 export interface Provider {
   /** Safe to show (host name), never the URL, which may contain a key. */
@@ -82,6 +91,9 @@ const extraUrls: Record<ChainKey, string[]> = {
   base: serverEnv.BASE_RPC_URLS,
   arbitrum: serverEnv.ARBITRUM_RPC_URLS,
   polygon: serverEnv.POLYGON_RPC_URLS,
+  optimism: serverEnv.OPTIMISM_RPC_URLS,
+  avalanche: serverEnv.AVALANCHE_RPC_URLS,
+  linea: serverEnv.LINEA_RPC_URLS,
 };
 
 export function providersFor(chain: ChainConfig): Provider[] {

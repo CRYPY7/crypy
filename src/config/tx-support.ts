@@ -43,6 +43,10 @@ export const txSupport: Record<string, Record<TxFeature, SupportLevel>> = {
   base: evmDefault,
   arbitrum: evmDefault,
   polygon: evmDefault,
+  // Optimism: the fee includes the Ethereum data fee from the receipt, as on Base.
+  optimism: evmDefault,
+  avalanche: evmDefault,
+  linea: evmDefault,
   ethereum: {
     lookup: "supported",
     status: "supported",

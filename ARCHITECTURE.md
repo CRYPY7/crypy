@@ -797,7 +797,13 @@ DEX decoders, per chain family:                      (one per DEX design)
 - Adding an EVM chain: an entry in `config/chains.ts` (CAIP-2, explorer, public nodes, Alchemy network, common
   tokens, capabilities), its viem/wagmi chain, `<CHAIN>_RPC_URLS`, DEX quotes and factories in `server/chains/evm/dex.ts`,
   known contracts, recent-block windows, a badge in `public/chains/`, CSP hosts, and `tests/unit/chains-live.test.ts`.
-- Capabilities decide where each tool appears: Base, Arbitrum and Polygon have every capability, including `tokenSecurity`.
+- Capabilities decide where each tool appears: Base, Arbitrum, Polygon, Optimism, Avalanche and Linea have every
+  capability, including `tokenSecurity`, except `simulate` (Transaction Preview, `eth_simulateV1`), which Avalanche's
+  free nodes don't answer.
+- `nativePriceFrom`: a chain whose coin is another chain's coin (Linea's ETH) and whose own pools are too thin takes
+  the coin's latest price from that chain (cached a minute, labelled with the source chain).
+- Old block headers: some free nodes answer "no such block" for history they don't keep (Optimism before Bedrock,
+  early Avalanche on publicnode); `block-time.ts` then asks each provider in turn.
 - Rollup fees: `TxDetails.l1Fee` (OP-stack receipts) is included in `fee`; `GasFacts.l1Fees` holds the estimated
   Ethereum data fee per action (Base GasPriceOracle `getL1FeeUpperBound`, Arbitrum `ArbGasInfo.getPricesInWei`).
 - Finality: `TxDetails.finalized` from the node's `finalized` block; block-count fallbacks only for non-rollups.

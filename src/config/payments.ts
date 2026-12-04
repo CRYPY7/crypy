@@ -24,7 +24,7 @@ export interface PayOption {
 }
 
 /** Networks that accept payments, and blocks to wait before a payment counts (reorganisation margin). */
-export const PAY_CONFIRMATIONS: Record<ChainKey, number> = {
+export const PAY_CONFIRMATIONS: Partial<Record<ChainKey, number>> = {
   ethereum: 3,
   bsc: 5,
   base: 5,

@@ -1,6 +1,6 @@
 # CRYPY — Progress
 
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 
 ## Milestones
 
@@ -51,6 +51,42 @@ Last updated: 2026-12-03
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## More networks: Optimism, Avalanche and Linea (2026-12-04)
+
+Owner's choice "More networks". Every tool now covers 8 EVM chains. Everything below was checked against real nodes
+on 2026-12-04 (no paid service):
+
+- **Config:** `config/chains.ts` entries (Optimism 10, Avalanche C-Chain 43114, Linea 59144), free public nodes
+  (publicnode, the chains' own nodes, dRPC), Alchemy networks `opt-mainnet`, `avax-mainnet`, `linea-mainnet`,
+  `OPTIMISM_RPC_URLS` / `AVALANCHE_RPC_URLS` / `LINEA_RPC_URLS` (optional), wallet (wagmi) chains, CSP hosts, badges.
+- **Balances, portfolio, batch scanner:** common tokens checked on-chain (decimals, checksums); batch-scanner picks
+  (USDT, USDC, DAI, WETH, WBTC, LINK, OP, WAVAX, BTC.b, LINEA).
+- **Prices:** Uniswap v2/v3 (Optimism); Trader Joe, Uniswap v3, Pangolin (Avalanche); PancakeSwap v3, Uniswap v3,
+  PancakeSwap v2 (Linea). Linea's ETH pools on these exchanges hold under $5,000 of stablecoins, so Linea's ETH price
+  is taken from Ethereum (same coin; new `nativePriceFrom`, latest prices only, labelled with its source).
+- **Token Security:** trade test and pool discovery on each chain (routers' `factory()` checked; Trader Joe and
+  Pangolin routers use `WAVAX()`). No lockers listed yet on these chains (official addresses not confirmed): locked
+  liquidity there shows as held by a contract, never as locked.
+- **Approvals, Transaction Checker, alerts:** known routers, aggregators and Permit2 per chain (each has code; v2/v3
+  routers' factories match), recent-event windows of 10,000 blocks (tested on the free nodes), confirmations and
+  block times for alerts.
+- **Gas:** Optimism's Ethereum data fee from the OP-stack GasPriceOracle (as Base); Avalanche and Linea have none.
+  Gas pages `/gas/optimism`, `/gas/avalanche`, `/gas/linea` with their own explanations in 7 languages.
+- **Transaction Preview:** offered on 7 chains; not on Avalanche, whose free nodes don't answer `eth_simulateV1`
+  (new `simulate` capability; the API refuses it too).
+- **Token check pages:** 29 more curated tokens (79 in all).
+- **Fixes found on the way:** a date → block search failed on Optimism and Avalanche because some free nodes answer
+  "no such block" for old blocks: those blocks are now asked of each node in turn. A batch read at a block from before
+  Multicall3 existed now moves to the latest block (or, for a past-date scan, to another node) instead of failing.
+- **Not on the new chains yet:** payments (CRYPY Pro checkout stays on the 5 earlier chains), internal transfers in
+  Activity, lockers. Alchemy's transfer history and wallet discovery on the new networks are used when the key allows
+  them; otherwise the pages fall back to the chain's own recent data, as on the other chains.
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: 820 passed (new: chain list and capabilities).
+Live (real nodes): chains-live 45/45, new-chains-live 15/15, security, liquidity, gas, transactions, batch, prices,
+preview, approvals, past-scan and contract-reader live tests all passed. Build passed. Browser, full run: 424 passed,
+20 skipped, 0 failed.
 
 ## Fix: Alchemy units over-counted; token discovery when the allowance is used up (2026-12-04)
 

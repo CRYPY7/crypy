@@ -50,7 +50,16 @@ export interface StoryContext {
  */
 const FINAL_AFTER: Record<string, number> = { ethereum: 64, bsc: 15, polygon: 256 };
 /** Typical seconds per block, for the pending explanation. */
-const BLOCK_SECONDS: Record<string, number> = { ethereum: 12, bsc: 1, base: 2, arbitrum: 0.25, polygon: 2 };
+const BLOCK_SECONDS: Record<string, number> = {
+  ethereum: 12,
+  bsc: 1,
+  base: 2,
+  arbitrum: 0.25,
+  polygon: 2,
+  optimism: 2,
+  avalanche: 1.5,
+  linea: 2,
+};
 
 const s = (t: T, key: string, values?: Record<string, string | number>) => t(`entity.tx.story.${key}`, values);
 

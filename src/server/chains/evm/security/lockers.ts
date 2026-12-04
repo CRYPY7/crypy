@@ -126,6 +126,11 @@ export const lockers: Record<ChainKey, LockerDeployment[]> = {
     uncxUniV2("0x939d71ADe0Bf94d3F8cf578413bF2a2f248BF58b"),
     uncxV3("0x40f6301edb774e8B22ADC874f6cb17242BaEB8c4"),
   ],
+  // No lockers listed yet: their official addresses on these chains weren't confirmed (2026-12-04). Locked liquidity
+  // there shows as held by a contract, never as locked.
+  optimism: [],
+  avalanche: [],
+  linea: [],
 };
 
 /**
@@ -138,6 +143,9 @@ export const vaultFactories: Record<ChainKey, { factory: string; name: string }[
   base: [],
   arbitrum: [],
   polygon: [],
+  optimism: [],
+  avalanche: [],
+  linea: [],
 };
 
 /** Staking contracts: liquidity staked here belongs to many people, not one holder. */
@@ -154,6 +162,9 @@ export const farms: Record<ChainKey, { address: string; name: string }[]> = {
   base: [],
   arbitrum: [],
   polygon: [],
+  optimism: [],
+  avalanche: [],
+  linea: [],
 };
 
 export const lockerAt = (chain: ChainKey, address: string) =>

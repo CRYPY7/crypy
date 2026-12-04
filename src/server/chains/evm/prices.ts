@@ -1,6 +1,6 @@
 import "server-only";
 import { type Hex, type PublicClient, erc20Abi, getAddress, parseAbi, zeroAddress } from "viem";
-import type { ChainConfig } from "@/config/chains";
+import { type ChainConfig, getChain } from "@/config/chains";
 import { type ChainDex, type DexConfig, type QuoteToken, chainDex } from "./dex";
 
 /**
@@ -176,6 +176,27 @@ export function bestPrices(
   return best;
 }
 
+const BORROWED_MS = 60_000;
+const borrowed = new Map<string, { at: number; quote: Promise<PriceQuote | null> }>();
+
+/**
+ * The coin's price from the chain whose coin it is (ChainConfig.nativePriceFrom), for chains whose own pools are too
+ * thin. Latest prices only; kept for a minute. The quote names where the price came from.
+ */
+async function borrowedNativePrice(chain: ChainConfig): Promise<PriceQuote | null> {
+  const source = chain.nativePriceFrom ? getChain(chain.nativePriceFrom) : undefined;
+  if (!source || source.key === chain.key || source.nativeSymbol !== chain.nativeSymbol) return null;
+  const cached = borrowed.get(source.key);
+  if (cached && Date.now() - cached.at < BORROWED_MS) return cached.quote;
+  // Imported here: providers.ts is heavy and this path is rare.
+  const { getEvmClient } = await import("./providers");
+  const quote = getOnchainPrices(getEvmClient(source), source, [])
+    .then((p) => (p.native ? { ...p.native, dex: `${p.native.dex} (${source.name})` } : null))
+    .catch(() => null);
+  borrowed.set(source.key, { at: Date.now(), quote });
+  return quote;
+}
+
 export interface ChainPrices {
   /** Price of the native coin (from the wrapped native token). */
   native: PriceQuote | null;
@@ -247,7 +268,7 @@ export async function getOnchainPrices(
     bestPrices(
       readings.filter((r) => r.candidate.token.address.toLowerCase() === wrappedKey),
       quoteUsd,
-    ).get(wrappedKey) ?? null;
+    ).get(wrappedKey) ?? (blockNumber === undefined ? await borrowedNativePrice(chain) : null);
   if (native) quoteUsd.set(wrappedKey, native.usd);
 
   const result = new Map<string, PriceQuote>();

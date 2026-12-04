@@ -46,7 +46,8 @@ export async function POST(request: NextRequest) {
   }
   const parsed = body.safeParse(json);
   const chain = parsed.success ? getChain(parsed.data.chain) : undefined;
-  if (!parsed.success || !chain || chain.status !== "live" || chain.family !== "evm") return fail("INVALID_INPUT");
+  if (!parsed.success || !chain || chain.status !== "live" || chain.family !== "evm" || !chain.capabilities.simulate)
+    return fail("INVALID_INPUT");
   const input = parsed.data;
   const value = BigInt(input.value);
   if (value >= 2n ** 256n) return fail("INVALID_INPUT");

@@ -2,7 +2,7 @@
   "meta": {
     "siteName": "CRYPY",
     "title": "CRYPY — Bộ công cụ an toàn và nghiên cứu ví",
-    "description": "Kiểm tra mọi ví, token hoặc giao dịch trước khi tin tưởng: Ethereum, BNB Chain, Base, Arbitrum và Polygon. Miễn phí, phi lưu ký, không cần kết nối ví."
+    "description": "Kiểm tra mọi ví, token hoặc giao dịch trước khi tin tưởng: Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea. Miễn phí, không cần ví."
   },
   "common": {
     "skipToContent": "Chuyển đến nội dung",
@@ -176,7 +176,7 @@
         },
         {
           "q": "Những mạng và sàn nào được hỗ trợ?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum và Polygon. Phép thử giao dịch dùng các sàn chính trên mỗi mạng với pool v2 và v3 (Uniswap, PancakeSwap, SushiSwap, Biswap và QuickSwap tùy mạng); thanh khoản được đọc từ chính các sàn này và thêm vài sàn trên BNB Chain."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea. Phép thử giao dịch dùng các sàn chính trên mỗi mạng với pool v2 và v3 (Uniswap, PancakeSwap, SushiSwap, Biswap, QuickSwap, Trader Joe và Pangolin tùy mạng); thanh khoản được đọc từ chính các sàn này và thêm vài sàn trên BNB Chain."
         }
       ],
       "seoTitle": "Quét token: honeypot, thuế và rug pull | CRYPY",
@@ -196,7 +196,7 @@
         "Nói rõ những gì đã kiểm tra và những gì có thể còn thiếu"
       ],
       "seoTitle": "Kiểm tra phê duyệt token: tìm và thu hồi | CRYPY",
-      "seoDescription": "Xem hợp đồng nào có thể tiêu token của bạn trên Ethereum, BNB Chain, Base, Arbitrum và Polygon, và thu hồi phê duyệt rủi ro ngay trong ví.",
+      "seoDescription": "Xem hợp đồng nào có thể tiêu token của bạn trên Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea, và thu hồi phê duyệt rủi ro.",
       "howTo": [
         "Dán một địa chỉ ví, hoặc kết nối ví rồi chọn \"Kiểm tra ví đã kết nối\". Kết nối là tùy chọn và không bao giờ yêu cầu ký.",
         "CRYPY tìm các phê duyệt của ví trên mọi mạng được hỗ trợ và đọc từng phê duyệt trên blockchain.",
@@ -226,7 +226,7 @@
         },
         {
           "q": "Những mạng nào được hỗ trợ?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum và Polygon."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea."
         }
       ]
     },
@@ -237,7 +237,7 @@
       "input": "Bất kỳ địa chỉ ví nào",
       "cta": "Xem số dư",
       "features": [
-        "Số dư coin và token trên Ethereum, BNB Chain, Base, Arbitrum và Polygon cùng lúc",
+        "Số dư coin và token trên Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea cùng lúc",
         "Giá trị USD khi có giá đáng tin cậy, không bao giờ bịa ra",
         "Tổng theo từng mạng và tổng chung",
         "Token nghi là rác được ẩn mặc định, kèm lý do",
@@ -268,11 +268,11 @@
         },
         {
           "q": "Những mạng nào được kiểm tra?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum và Polygon. Cùng một địa chỉ có thể giữ coin và token khác nhau trên mỗi mạng, nên mỗi mạng được hiển thị riêng."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea. Cùng một địa chỉ có thể giữ coin và token khác nhau trên mỗi mạng, nên mỗi mạng được hiển thị riêng."
         }
       ],
       "seoTitle": "Kiểm tra số dư ví kèm giá trị USD | CRYPY",
-      "seoDescription": "Xem số dư coin và token của bất kỳ ví nào kèm giá trị USD trên Ethereum, BNB Chain, Base, Arbitrum và Polygon. Miễn phí."
+      "seoDescription": "Xem số dư coin và token của bất kỳ ví nào kèm giá trị USD trên Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea. Miễn phí."
     },
     "address-analyzer": {
       "name": "Phân tích địa chỉ",
@@ -310,11 +310,11 @@
         },
         {
           "q": "Có tính các khoản chuyển do hợp đồng thực hiện không?",
-          "a": "Trên Ethereum và Polygon, coin do hợp đồng gửi (chuyển nội bộ) được tính. Trên BNB Chain, Base và Arbitrum chúng có thể bị thiếu, và trang sẽ báo."
+          "a": "Trên Ethereum và Polygon, coin do hợp đồng gửi (chuyển nội bộ) được tính. Trên BNB Chain, Base, Arbitrum, Optimism, Avalanche và Linea chúng có thể bị thiếu, và trang sẽ báo."
         },
         {
           "q": "Những mạng nào được hỗ trợ?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum và Polygon."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea."
         }
       ]
     },
@@ -327,7 +327,7 @@
       "features": [
         "Nhiều ví với nhãn của riêng bạn, không cần tài khoản (5 ví miễn phí, 10 ví khi đăng nhập miễn phí, 50 ví với Pro)",
         "Chỉ lưu trong trình duyệt này: danh sách và nhãn của bạn không bao giờ được lưu trên máy chủ CRYPY",
-        "Một tổng chung trên Ethereum, BNB Chain, Base, Arbitrum và Polygon",
+        "Một tổng chung trên Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea",
         "Theo mạng, theo ví và tài sản lớn nhất được gộp qua các mạng",
         "Phê duyệt cần chú ý và token bị GoPlus đánh dấu, theo từng ví",
         "Thay đổi kể từ lần xem trước và xuất CSV"
@@ -400,7 +400,7 @@
         },
         {
           "q": "Những mạng nào được hỗ trợ?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum và Polygon. Bảng trên trang này cho biết chính xác phần nào hoạt động trên mỗi mạng."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea. Bảng trên trang này cho biết chính xác phần nào hoạt động trên mỗi mạng."
         }
       ],
       "seoTitle": "Kiểm tra giao dịch: trạng thái và chi tiết | CRYPY",
@@ -419,8 +419,8 @@
         "Làm mới mỗi 12 giây và hiển thị thời điểm cập nhật",
         "Tự tính mọi khoản phí từ gas và giá gas"
       ],
-      "seoTitle": "Theo dõi gas: giá gwei trên 5 mạng | CRYPY",
-      "seoDescription": "Giá gas trực tiếp bằng gwei cho Ethereum, BNB Chain, Base, Arbitrum và Polygon, kèm chi phí USD để gửi, hoán đổi hoặc phê duyệt.",
+      "seoTitle": "Theo dõi gas: giá gwei trên 8 mạng | CRYPY",
+      "seoDescription": "Giá gas trực tiếp bằng gwei cho Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea, kèm chi phí USD để gửi, hoán đổi hoặc phê duyệt.",
       "howTo": [
         "Mở trang: giá được tải cho mọi mạng được hỗ trợ và làm mới mỗi 12 giây.",
         "Chọn tốc độ: thấp khi có thể chờ, trung bình cho hầu hết giao dịch, cao khi cần qua nhanh.",
@@ -440,7 +440,7 @@
           "a": "Từ các khối gần đây đọc trực tiếp từ mỗi mạng: phí cơ bản của khối tiếp theo cộng tiền boa mà các giao dịch thực sự đã trả, ở ba mức."
         },
         {
-          "q": "Vì sao chi phí trên Base và Arbitrum có thêm một phần?",
+          "q": "Vì sao chi phí trên Base, Optimism và Arbitrum có thêm một phần?",
           "a": "Trên các mạng này, một phần phí trả cho việc công bố dữ liệu giao dịch lên Ethereum. Chi phí của CRYPY gồm ước tính phần đó, đọc từ mạng."
         },
         {
@@ -628,7 +628,7 @@
         "Đọc từ thời gian khối thật, không ước lượng (ngày tương lai được đánh dấu là ước tính)"
       ],
       "seoTitle": "Số khối theo ngày và chuyển đổi Unix | CRYPY",
-      "seoDescription": "Tìm khối của bất kỳ ngày nào trên Ethereum, BNB Chain, Base, Arbitrum và Polygon, thời gian của bất kỳ khối nào, và chuyển đổi dấu thời gian Unix.",
+      "seoDescription": "Tìm khối theo ngày trên Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea, thời gian của một khối, và chuyển đổi thời gian Unix.",
       "howTo": [
         "Nhập ngày và giờ để tìm khối tại thời điểm đó trên mỗi mạng.",
         "Hoặc nhập số khối và chọn mạng để xem khối đó được tạo khi nào.",
@@ -653,7 +653,7 @@
         },
         {
           "q": "Những mạng nào được hỗ trợ?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum và Polygon."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea."
         }
       ]
     },
@@ -708,7 +708,7 @@
       "features": [
         "Dán, gõ hoặc tải lên danh sách CSV hoặc TXT, kèm nhãn tùy chọn",
         "Phát hiện lỗi gõ, trùng lặp và checksum sai trước khi quét",
-        "Ethereum, BNB Chain, Base, Arbitrum và Polygon: coin gốc cộng tối đa 5 token",
+        "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea: coin gốc cộng tối đa 5 token",
         "Mỗi lô được đọc tại cùng một khối, trực tiếp từ mạng",
         "Tổng, giá trị USD theo giá on-chain, sắp xếp và bộ lọc",
         "Xuất ra Excel, CSV hoặc JSON, hoặc sao chép các địa chỉ có hoặc không có số dư"
@@ -733,7 +733,7 @@
         },
         {
           "q": "Tôi kiểm tra được bao nhiêu địa chỉ?",
-          "a": "Miễn phí không cần tài khoản: 50 ví mỗi lần quét trên máy chủ của CRYPY (3 lượt mỗi ngày) hoặc 100 ví trong trình duyệt. Đăng nhập bằng ví để có 100 và 200 ví (10 lượt mỗi ngày). CRYPY Pro quét tối đa 10.000 ví theo cả hai cách. Tín dụng quét dùng cho các ví vượt giới hạn miễn phí và cho các lần quét sau khi hết lượt miễn phí trong ngày (1 tín dụng mỗi ví). Mỗi lần quét bao gồm bất kỳ mạng nào trong 5 mạng, với coin gốc và tối đa 5 token."
+          "a": "Miễn phí không cần tài khoản: 50 ví mỗi lần quét trên máy chủ của CRYPY (3 lượt mỗi ngày) hoặc 100 ví trong trình duyệt. Đăng nhập bằng ví để có 100 và 200 ví (10 lượt mỗi ngày). CRYPY Pro quét tối đa 10.000 ví theo cả hai cách. Tín dụng quét dùng cho các ví vượt giới hạn miễn phí và cho các lần quét sau khi hết lượt miễn phí trong ngày (1 tín dụng mỗi ví). Mỗi lần quét bao gồm bất kỳ mạng nào trong 8 mạng, với coin gốc và tối đa 5 token."
         },
         {
           "q": "Vì sao một địa chỉ hiện là hợp đồng?",
@@ -741,7 +741,7 @@
         }
       ],
       "seoTitle": "Kiểm tra số dư ví hàng loạt: nhiều địa chỉ cùng lúc | CRYPY",
-      "seoDescription": "Kiểm tra số dư coin và token của nhiều địa chỉ cùng lúc trên Ethereum, BNB Chain, Base, Arbitrum và Polygon, rồi xuất kết quả. Bắt đầu miễn phí."
+      "seoDescription": "Kiểm tra số dư của nhiều địa chỉ cùng lúc trên Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea, rồi xuất kết quả."
     },
     "token-valuation": {
       "name": "Máy tính nguồn cung và định giá token",
@@ -1566,7 +1566,7 @@
     "add-network": {
       "name": "Thêm mạng vào ví",
       "question": "Làm sao thêm BNB Chain, Base hoặc Polygon vào MetaMask?",
-      "description": "Thêm BNB Chain, Base, Arbitrum hoặc Polygon vào MetaMask, Trust Wallet và các ví khác chỉ với một cú nhấp, với chain ID, RPC và trình khám phá chính xác.",
+      "description": "Thêm BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche hoặc Linea vào MetaMask, Trust Wallet và các ví khác chỉ với một cú nhấp, với chain ID, RPC và trình khám phá chính xác.",
       "input": "Một mạng",
       "cta": "Thêm mạng",
       "features": [
@@ -1598,13 +1598,13 @@
         }
       ],
       "seoTitle": "Thêm BNB Chain, Base, Polygon vào MetaMask | CRYPY",
-      "seoDescription": "Thêm BNB Chain, Base, Arbitrum hoặc Polygon vào MetaMask hay Trust Wallet chỉ với một cú nhấp, với chain ID, RPC công khai và trình khám phá chính xác.",
+      "seoDescription": "Thêm BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche hoặc Linea vào MetaMask hay Trust Wallet chỉ với một cú nhấp, đúng chain ID, RPC và trình khám phá.",
       "shortName": "Thêm mạng"
     },
     "contract-reader": {
       "name": "Trình đọc hợp đồng",
       "question": "Hợp đồng thông minh này đang cho biết điều gì?",
-      "description": "Đọc mọi hợp đồng thông minh đã xác minh trên Ethereum, BNB Chain, Base, Arbitrum hoặc Polygon: chủ sở hữu, nguồn cung, phí, số dư và mọi hàm đọc khác, không cần ví.",
+      "description": "Đọc mọi hợp đồng thông minh đã xác minh trên Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche hoặc Linea: chủ sở hữu, nguồn cung, phí, số dư và mọi hàm đọc khác, không cần ví.",
       "input": "Một địa chỉ hợp đồng",
       "cta": "Đọc hợp đồng",
       "features": [
@@ -1636,7 +1636,7 @@
         }
       ],
       "seoTitle": "Trình đọc hợp đồng thông minh đã xác minh | CRYPY",
-      "seoDescription": "Đọc mọi hợp đồng thông minh đã xác minh trên Ethereum, BNB Chain, Base, Arbitrum hoặc Polygon: chủ sở hữu, nguồn cung, phí và số dư. Không cần ví.",
+      "seoDescription": "Đọc mọi hợp đồng đã xác minh trên Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche hoặc Linea: chủ sở hữu, nguồn cung, phí và số dư.",
       "shortName": "Đọc hợp đồng"
     },
     "tx-preview": {
@@ -1682,7 +1682,7 @@
         }
       ],
       "seoTitle": "Xem trước giao dịch: mô phỏng trước khi ký | CRYPY",
-      "seoDescription": "Mô phỏng giao dịch Ethereum, BNB Chain, Base, Arbitrum hoặc Polygon trước khi ký: token ra và vào, phê duyệt được cấp và dấu hiệu nguy hiểm.",
+      "seoDescription": "Mô phỏng giao dịch Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism hoặc Linea trước khi ký: token ra và vào, phê duyệt được cấp và dấu hiệu nguy hiểm.",
       "shortName": "Xem trước tx"
     }
   },
@@ -1776,7 +1776,10 @@
     "bsc": "BNB Chain",
     "base": "Base",
     "arbitrum": "Arbitrum",
-    "polygon": "Polygon"
+    "polygon": "Polygon",
+    "optimism": "Optimism",
+    "avalanche": "Avalanche",
+    "linea": "Linea"
   },
   "entity": {
     "copy": "Sao chép",
@@ -3360,7 +3363,7 @@
     "back": "Quay lại",
     "connectedAs": "Đã kết nối",
     "network": "Mạng",
-    "unsupportedNetwork": "Mạng này chưa được hỗ trợ. CRYPY hỗ trợ Ethereum, BNB Chain, Base, Arbitrum và Polygon.",
+    "unsupportedNetwork": "Mạng này chưa được hỗ trợ. CRYPY hỗ trợ Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea.",
     "viewMyAddress": "Xem địa chỉ của tôi",
     "disconnect": "Ngắt kết nối",
     "close": "Đóng",
@@ -4115,7 +4118,7 @@
       "signingIn": "Đang chờ ví của bạn…",
       "noAccountNeeded": "Chỉ cần đăng nhập cho danh sách theo dõi và cảnh báo.",
       "errNoWallet": "Hãy kết nối ví trước, rồi bấm Đăng nhập.",
-      "errChain": "Chuyển ví sang Ethereum, BNB Chain, Base, Arbitrum hoặc Polygon rồi thử lại.",
+      "errChain": "Chuyển ví sang Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche hoặc Linea rồi thử lại.",
       "errRejected": "Bạn đã từ chối tin nhắn trong ví. Không có gì được ký.",
       "errRateLimited": "Thử quá nhiều lần trong một phút. Hãy đợi một chút rồi thử lại.",
       "errSignInFailed": "Đăng nhập không thành công. Hãy thử lại; nếu vẫn lỗi, hãy tải lại trang.",
@@ -5418,7 +5421,7 @@
   "seo": {
     "homeTitle": "CRYPY: Kiểm tra ví, token và giao dịch crypto miễn phí",
     "toolsTitle": "Tất cả công cụ kiểm tra ví và token miễn phí | CRYPY",
-    "toolsDescription": "14 công cụ miễn phí kiểm tra ví, token và giao dịch trên Ethereum, BNB Chain, Base, Arbitrum và Polygon: quét token, phê duyệt, gas và nhiều hơn."
+    "toolsDescription": "14 công cụ miễn phí kiểm tra ví, token và giao dịch trên Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea: token, phê duyệt, gas."
   },
   "learn": {
     "seoTitle": "Hướng dẫn an toàn crypto: lừa đảo, phê duyệt | CRYPY",
@@ -5572,12 +5575,75 @@
             "a": "Trung bình phù hợp với hầu hết giao dịch. Chọn thấp khi bạn có thể chờ, và cao khi cần qua nhanh, như một lần hoán đổi gấp."
           }
         ]
+      },
+      "optimism": {
+        "description": "Giá gas Optimism trực tiếp bằng gwei, kèm chi phí bằng đô la để gửi ETH, token, phê duyệt và hoán đổi, đã gồm phí dữ liệu Ethereum.",
+        "how": [
+          "Optimism là một rollup xây trên Ethereum. Mỗi giao dịch trả một khoản phí mạng nhỏ trên Optimism (phí cơ bản cộng tiền boa, giống Ethereum) và một khoản phí dữ liệu để công bố dữ liệu lên Ethereum.",
+          "Cả hai phần thường nhỏ. Chi phí của CRYPY gồm ước tính phí dữ liệu, đọc từ mạng. Phí trên Optimism được trả bằng ETH."
+        ],
+        "faq": [
+          {
+            "q": "Vì sao Optimism rẻ hơn Ethereum?",
+            "a": "Optimism gom nhiều giao dịch lại và công bố lên Ethereum cùng lúc, nên mỗi giao dịch chỉ trả một phần nhỏ."
+          },
+          {
+            "q": "Phí dữ liệu Ethereum là gì?",
+            "a": "Phần phí trả cho việc công bố dữ liệu giao dịch của bạn lên Ethereum. Nó đi theo phí của chính Ethereum, nên thấp hơn khi Ethereum vắng."
+          },
+          {
+            "q": "Tôi có cần ETH trên Optimism không?",
+            "a": "Có. Phí trên Optimism được trả bằng ETH nằm trên Optimism, không phải trên Ethereum."
+          }
+        ]
+      },
+      "avalanche": {
+        "description": "Giá gas Avalanche trực tiếp bằng gwei, kèm chi phí bằng đô la hiện tại để gửi AVAX, token, phê duyệt và hoán đổi, đọc từ mạng.",
+        "how": [
+          "C-Chain của Avalanche hoạt động giống Ethereum: mỗi giao dịch trả phí cơ bản, khoản này bị đốt, cộng tiền boa tùy chọn. Phí được trả bằng AVAX.",
+          "Avalanche không phải rollup, nên không có phí dữ liệu Ethereum riêng. Điều quan trọng là chi phí bằng đô la hiển thị ở đây."
+        ],
+        "faq": [
+          {
+            "q": "Tôi có cần AVAX để gửi token trên Avalanche không?",
+            "a": "Có. Mọi giao dịch trên C-Chain đều trả bằng AVAX, kể cả khi bạn gửi USDC hay token khác."
+          },
+          {
+            "q": "C-Chain là gì?",
+            "a": "Chuỗi tương thích Ethereum của Avalanche, nơi có các ví như MetaMask và phần lớn token. CRYPY đọc gas và số dư trên C-Chain."
+          },
+          {
+            "q": "Tôi nên chọn tốc độ nào?",
+            "a": "Trung bình phù hợp với hầu hết giao dịch. Chọn thấp khi bạn có thể chờ, và cao khi cần qua nhanh, như một lần hoán đổi gấp."
+          }
+        ]
+      },
+      "linea": {
+        "description": "Giá gas Linea trực tiếp bằng gwei, kèm chi phí bằng đô la hiện tại để gửi ETH, token, phê duyệt và hoán đổi, đọc từ mạng.",
+        "how": [
+          "Linea là một rollup xây trên Ethereum. Giá gas của nó đã bao gồm chi phí công bố dữ liệu lên Ethereum, nên không có phí dữ liệu riêng.",
+          "Mỗi giao dịch trả phí cơ bản cộng tiền boa, giống Ethereum. Phí trên Linea được trả bằng ETH."
+        ],
+        "faq": [
+          {
+            "q": "Vì sao Linea rẻ hơn Ethereum?",
+            "a": "Linea gom nhiều giao dịch lại và chứng minh chúng trên Ethereum cùng lúc, nên mỗi giao dịch chỉ trả một phần nhỏ."
+          },
+          {
+            "q": "Tôi có cần ETH trên Linea không?",
+            "a": "Có. Phí trên Linea được trả bằng ETH nằm trên Linea, không phải trên Ethereum."
+          },
+          {
+            "q": "Tôi nên chọn tốc độ nào?",
+            "a": "Trung bình phù hợp với hầu hết giao dịch. Chọn thấp khi bạn có thể chờ, và cao khi cần qua nhanh, như một lần hoán đổi gấp."
+          }
+        ]
       }
     }
   },
   "tokenChecks": {
     "seoTitle": "Kiểm tra bảo mật token: thử lừa đảo hằng ngày | CRYPY",
-    "seoDescription": "Kiểm tra bảo mật tự động hằng ngày cho 50 token nổi tiếng trên 5 mạng: có bán được không, thuế mua và bán, quyền của chủ sở hữu và thanh khoản.",
+    "seoDescription": "Kiểm tra bảo mật tự động hằng ngày cho 79 token nổi tiếng trên 8 mạng: có bán được không, thuế mua và bán, quyền của chủ sở hữu và thanh khoản.",
     "nav": "Kiểm tra token",
     "title": "Kiểm tra bảo mật token",
     "intro": "Các lần kiểm tra tự động của CRYPY cho token nổi tiếng, chạy lại mỗi ngày: có bán được không, thu thuế bao nhiêu, chủ sở hữu thay đổi được gì và ai nắm thanh khoản. Kết quả là tín hiệu, không bao giờ là cam kết token an toàn.",
@@ -5704,7 +5770,7 @@
       "beta": "Beta",
       "soon": "Sắp ra mắt",
       "liveTools": "{count} công cụ, liệt kê ở trên",
-      "liveChains": "Ethereum, BNB Chain, Base, Arbitrum và Polygon",
+      "liveChains": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea",
       "liveAlerts": "Cảnh báo ví qua Telegram",
       "betaSite": "Toàn bộ trang web đang là bản beta công khai: kết quả là thật, thiết kế vẫn có thể thay đổi",
       "soonItems": [

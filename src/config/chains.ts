@@ -6,7 +6,7 @@ import type { ChainId } from "@/lib/chains/caip";
  * A chain is shown as supported only when `status` is "live".
  */
 export type ChainFamily = "evm";
-export type ChainKey = "ethereum" | "bsc" | "base" | "arbitrum" | "polygon";
+export type ChainKey = "ethereum" | "bsc" | "base" | "arbitrum" | "polygon" | "optimism" | "avalanche" | "linea";
 
 export interface ChainCapabilities {
   lookup: boolean;
@@ -16,6 +16,8 @@ export interface ChainCapabilities {
   approvals: boolean;
   activity: boolean;
   fees: boolean;
+  /** Transaction Preview: the chain's nodes answer eth_simulateV1. */
+  simulate: boolean;
 }
 
 export interface ChainConfig {
@@ -31,6 +33,11 @@ export interface ChainConfig {
   /** Free public RPC endpoints, used as fallbacks and by the browser wallet layer. */
   publicRpcUrls: string[];
   alchemyNetwork?: string;
+  /**
+   * The chain's coin is the same asset as another chain's coin (ETH on Linea), and its own exchanges are too thin to
+   * price it: the dollar price is taken from that chain when none of this chain's pools is deep enough.
+   */
+  nativePriceFrom?: ChainKey;
   /**
    * Well-known tokens checked when the full token list isn't available (no Alchemy key or Alchemy down).
    * Checksummed; verified by a unit test.
@@ -48,10 +55,11 @@ const none: ChainCapabilities = {
   approvals: false,
   activity: false,
   fees: false,
+  simulate: false,
 };
 
 /**
- * Base, Arbitrum and Polygon (M7): every tool. Token Security was switched on after its exchanges, trade test and
+ * Base, Arbitrum and Polygon (M7), then Optimism, Avalanche and Linea: every tool. Token Security was switched on after its exchanges, trade test and
  * lockers were checked live on each chain (tests/unit/chains-live.test.ts, liquidity-live, security-live).
  */
 const l2Capabilities: ChainCapabilities = {
@@ -63,6 +71,7 @@ const l2Capabilities: ChainCapabilities = {
   approvals: true,
   activity: true,
   fees: true,
+  simulate: true,
 };
 
 export const chains: readonly ChainConfig[] = [
@@ -98,6 +107,7 @@ export const chains: readonly ChainConfig[] = [
       approvals: true,
       activity: true,
       fees: true,
+      simulate: true,
     },
     status: "live",
   },
@@ -133,6 +143,7 @@ export const chains: readonly ChainConfig[] = [
       approvals: true,
       activity: true,
       fees: true,
+      simulate: true,
     },
     status: "live",
   },
@@ -211,6 +222,90 @@ export const chains: readonly ChainConfig[] = [
       "0x53E0bca35eC356BD5ddDFebbD1Fc0fD03FaBad39", // LINK
       "0xD6DF932A45C0f255f85145f286eA0b292B21C90B", // AAVE
       "0xb33EaAd8d922B1083446DC23f610c2567fB5180f", // UNI
+    ],
+    capabilities: { ...l2Capabilities },
+    status: "live",
+  },
+  // Optimism, Avalanche and Linea (2026-12-04): every token, DEX and node below was checked on-chain on 2026-12-04
+  // (tests/unit/chains-live.test.ts, security-live, liquidity-live).
+  {
+    key: "optimism",
+    caip2: "eip155:10",
+    family: "evm",
+    name: "Optimism",
+    evmChainId: 10,
+    nativeSymbol: "ETH",
+    nativeDecimals: 18,
+    explorer: { name: "Optimistic Etherscan", url: "https://optimistic.etherscan.io" },
+    publicRpcUrls: ["https://optimism-rpc.publicnode.com", "https://mainnet.optimism.io", "https://optimism.drpc.org"],
+    alchemyNetwork: "opt-mainnet",
+    commonTokens: [
+      "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85", // USDC
+      "0x94b008aA00579c1307B0EF2c499aD98a8ce58e58", // USDT
+      "0x4200000000000000000000000000000000000006", // WETH
+      "0x7F5c764cBc14f9669B88837ca1490cCa17c31607", // USDC.e (bridged)
+      "0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1", // DAI
+      "0x68f180fcCe6836688e9084f035309E29Bf0A2095", // WBTC
+      "0x4200000000000000000000000000000000000042", // OP
+      "0x1F32b1c2345538c0c6f582fCB022739c4A194Ebb", // wstETH
+      "0x9560e827aF36c94D2Ac33a39bCE1Fe78631088Db", // VELO
+      "0x350a791Bfc2C21F9Ed5d10980Dad2e2638ffa7f6", // LINK
+    ],
+    capabilities: { ...l2Capabilities },
+    status: "live",
+  },
+  {
+    key: "avalanche",
+    caip2: "eip155:43114",
+    family: "evm",
+    name: "Avalanche",
+    evmChainId: 43114,
+    nativeSymbol: "AVAX",
+    nativeDecimals: 18,
+    explorer: { name: "SnowTrace", url: "https://snowtrace.io" },
+    publicRpcUrls: ["https://avalanche-c-chain-rpc.publicnode.com", "https://api.avax.network/ext/bc/C/rpc"],
+    alchemyNetwork: "avax-mainnet",
+    commonTokens: [
+      "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E", // USDC
+      "0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7", // USDt
+      "0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7", // WAVAX
+      "0xA7D7079b0FEaD91F3e65f86E8915Cb59c1a4C664", // USDC.e (bridged)
+      "0x49D5c2BdFfac6CE2BFdB6640F4F80f226bc10bAB", // WETH.e
+      "0x152b9d0FdC40C096757F570A51E494bd4b943E50", // BTC.b
+      "0xd586E7F844cEa2F87f50152665BCbc2C279D8d70", // DAI.e
+      "0x6e84a6216eA6dACC71eE8E6b0a5B7322EEbC0fDd", // JOE
+      "0x2b2C81e08f1Af8835a78Bb2A90AE924ACE0eA4bE", // sAVAX
+      "0x5947BB275c521040051D82396192181b413227A3", // LINK.e
+    ],
+    // The free nodes don't answer eth_simulateV1 (checked 2026-12-04), so Transaction Preview isn't offered.
+    capabilities: { ...l2Capabilities, simulate: false },
+    status: "live",
+  },
+  {
+    key: "linea",
+    caip2: "eip155:59144",
+    family: "evm",
+    name: "Linea",
+    evmChainId: 59144,
+    nativeSymbol: "ETH",
+    nativeDecimals: 18,
+    explorer: { name: "LineaScan", url: "https://lineascan.build" },
+    // Linea's own node first: it searches events over a few thousand blocks; the others allow far fewer.
+    publicRpcUrls: ["https://rpc.linea.build", "https://linea-rpc.publicnode.com", "https://linea.drpc.org"],
+    alchemyNetwork: "linea-mainnet",
+    // Linea's ETH liquidity is mostly on exchanges of other designs; PancakeSwap and Uniswap pools there hold under
+    // $5,000 of stablecoins (checked 2026-12-04), so ETH is priced on Ethereum.
+    nativePriceFrom: "ethereum",
+    commonTokens: [
+      "0x176211869cA2b568f2A7D4EE941E073a821EE1ff", // USDC
+      "0xA219439258ca9da29E9Cc4cE5596924745e12B93", // USDT
+      "0xe5D7C2a44FfDDf6b295A15c148167daaAf5Cf34f", // WETH
+      "0x4AF15ec2A0BD43Db75dd04E62FAA3B8EF36b00d5", // DAI
+      "0x3aAB2285ddcDdaD8edf438C1bAB47e1a9D05a9b4", // WBTC
+      "0xB5beDd42000b71FddE22D3eE8a79Bd49A568fC8F", // wstETH
+      "0x1789e0043623282D5DCc7F213d703C6D8BAfBB04", // LINEA
+      "0x1Bf74C010E6320bab11e2e5A532b5AC15e0b8aA6", // weETH
+      "0x2416092f143378750bb29b79eD961ab195CcEea5", // ezETH
     ],
     capabilities: { ...l2Capabilities },
     status: "live",

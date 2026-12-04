@@ -2,7 +2,7 @@
   "meta": {
     "siteName": "CRYPY",
     "title": "CRYPY — Wallet safety and research toolkit",
-    "description": "Check any wallet, token or transaction before you trust it, on Ethereum, BNB Chain, Base, Arbitrum and Polygon. Free, non-custodial, no wallet needed."
+    "description": "Check any wallet, token or transaction before you trust it on Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea. Free, no sign-up."
   },
   "common": {
     "skipToContent": "Skip to content",
@@ -176,7 +176,7 @@
         },
         {
           "q": "Which chains and exchanges are covered?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum and Polygon. The trade test uses each chain's main exchanges, v2 and v3 pools (Uniswap, PancakeSwap, SushiSwap, Biswap and QuickSwap, depending on the chain); liquidity is read from the same exchanges and a few more on BNB Chain."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea. The trade test uses each chain's main exchanges, v2 and v3 pools (Uniswap, PancakeSwap, SushiSwap, Biswap, QuickSwap, Trader Joe and Pangolin, depending on the chain); liquidity is read from the same exchanges and a few more on BNB Chain."
         }
       ],
       "seoTitle": "Token Security Scanner: Honeypot, Tax & Rug Check | CRYPY",
@@ -196,7 +196,7 @@
         "Clear statement of what was checked and what may be missing"
       ],
       "seoTitle": "Token Approval Checker: Find & Revoke Approvals | CRYPY",
-      "seoDescription": "See which contracts can spend your tokens on Ethereum, BNB Chain, Base, Arbitrum and Polygon, with risk flags, and revoke risky approvals in your wallet.",
+      "seoDescription": "See which contracts can spend your tokens on Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea, and revoke risky approvals.",
       "howTo": [
         "Paste a wallet address, or connect your wallet and choose \"Check my connected wallet\". Connecting is optional and never asks you to sign.",
         "CRYPY finds the wallet's approvals on every supported chain and reads each one on-chain.",
@@ -226,7 +226,7 @@
         },
         {
           "q": "Which chains are covered?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum and Polygon."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea."
         }
       ]
     },
@@ -237,7 +237,7 @@
       "input": "Any wallet address",
       "cta": "See balances",
       "features": [
-        "Coin and token balances on Ethereum, BNB Chain, Base, Arbitrum and Polygon at once",
+        "Coin and token balances on Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea at once",
         "USD values where a reliable price exists, never guessed",
         "Totals per chain and combined",
         "Possible spam tokens hidden by default, with the reason",
@@ -268,11 +268,11 @@
         },
         {
           "q": "Which chains are checked?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum and Polygon. The same address can hold different coins and tokens on each chain, so each chain is shown separately."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea. The same address can hold different coins and tokens on each chain, so each chain is shown separately."
         }
       ],
       "seoTitle": "Wallet Balance Checker: Tokens & USD Value | CRYPY",
-      "seoDescription": "Check any wallet's coin and token balances with USD values on Ethereum, BNB Chain, Base, Arbitrum and Polygon. Free, no wallet connection needed."
+      "seoDescription": "Check any wallet's coin and token balances in USD on Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea. Free, no wallet needed."
     },
     "address-analyzer": {
       "name": "Address Analyzer",
@@ -288,7 +288,7 @@
         "Likely spam hidden, never deleted"
       ],
       "seoTitle": "Wallet Address Analyzer: Transfer History | CRYPY",
-      "seoDescription": "See every coin, token and NFT transfer of any wallet, its first and last activity, and warnings for spam and address poisoning. Free, on 5 chains.",
+      "seoDescription": "See every coin, token and NFT transfer of any wallet, its first and last activity, and warnings for spam and address poisoning. Free, on 8 chains.",
       "howTo": [
         "Paste any wallet address. No wallet connection is needed.",
         "By default CRYPY scans the chains where the address has been used; you can pick other chains.",
@@ -310,11 +310,11 @@
         },
         {
           "q": "Are transfers made by contracts included?",
-          "a": "On Ethereum and Polygon, coins sent by contracts (internal transfers) are included. On BNB Chain, Base and Arbitrum they may be missing, and the page says so."
+          "a": "On Ethereum and Polygon, coins sent by contracts (internal transfers) are included. On BNB Chain, Base, Arbitrum, Optimism, Avalanche and Linea they may be missing, and the page says so."
         },
         {
           "q": "Which chains are covered?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum and Polygon."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea."
         }
       ]
     },
@@ -327,7 +327,7 @@
       "features": [
         "Several wallets with your own labels, no account needed (5 free, 10 with a free sign-in, 50 with Pro)",
         "Saved only in this browser: your list and labels are never stored on CRYPY's server",
-        "One total across Ethereum, BNB Chain, Base, Arbitrum and Polygon",
+        "One total across Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea",
         "By chain, by wallet and top holdings merged across chains",
         "Approvals that need attention and tokens GoPlus flags, per wallet",
         "Change since you last looked, and export to CSV"
@@ -400,7 +400,7 @@
         },
         {
           "q": "Which networks are supported?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum and Polygon. The table on this page shows exactly which parts work on each network."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea. The table on this page shows exactly which parts work on each network."
         }
       ],
       "seoTitle": "Transaction Hash Checker: Status & Details | CRYPY",
@@ -419,8 +419,8 @@
         "Refreshes every 12 seconds, update time shown",
         "Work out any fee yourself from gas and gas price"
       ],
-      "seoTitle": "Gas Tracker: Live Gwei Prices on 5 Chains | CRYPY",
-      "seoDescription": "Live gas prices in gwei for Ethereum, BNB Chain, Base, Arbitrum and Polygon, with the cost in USD to send, swap or approve.",
+      "seoTitle": "Gas Tracker: Live Gwei Prices on 8 Chains | CRYPY",
+      "seoDescription": "Live gas prices in gwei for Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea, with the cost in USD to send, swap or approve.",
       "howTo": [
         "Open the page: prices load for every supported chain and refresh every 12 seconds.",
         "Pick a speed: low when you can wait, average for most transactions, high when it must go through quickly.",
@@ -440,7 +440,7 @@
           "a": "From recent blocks read directly from each chain: the next block's base fee plus the tips that transactions actually paid, at three levels."
         },
         {
-          "q": "Why do Base and Arbitrum costs include an extra part?",
+          "q": "Why do Base, Optimism and Arbitrum costs include an extra part?",
           "a": "On these networks part of the fee pays for publishing the transaction's data on Ethereum. CRYPY's costs include an estimate of that part, read from the chain."
         },
         {
@@ -628,7 +628,7 @@
         "Read from real block times, never estimated (future dates labelled as estimates)"
       ],
       "seoTitle": "Block Number by Date & Timestamp Converter | CRYPY",
-      "seoDescription": "Find the block number at any date on Ethereum, BNB Chain, Base, Arbitrum and Polygon, the date of any block, and convert Unix timestamps.",
+      "seoDescription": "Find the block at any date on Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea, the date of any block, and convert Unix time.",
       "howTo": [
         "Enter a date and time to find the block at that moment on every chain.",
         "Or enter a block number and pick a chain to see when that block was produced.",
@@ -653,7 +653,7 @@
         },
         {
           "q": "Which chains are covered?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum and Polygon."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea."
         }
       ]
     },
@@ -708,7 +708,7 @@
       "features": [
         "Paste, type or upload a CSV or TXT list, with optional labels",
         "Typos, duplicates and wrong checksums are caught before scanning",
-        "Ethereum, BNB Chain, Base, Arbitrum and Polygon, the native coin plus up to 5 tokens",
+        "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea, the native coin plus up to 5 tokens",
         "Every batch read at the same block, straight from the chain",
         "Totals, USD values from on-chain prices, sorting and filters",
         "Export to Excel, CSV or JSON, or copy the addresses with or without a balance"
@@ -733,7 +733,7 @@
         },
         {
           "q": "How many addresses can I check?",
-          "a": "Free without an account: 50 wallets per scan on CRYPY's servers (3 scans a day) or 100 in your browser. Sign in with your wallet for 100 and 200 (10 scans a day). CRYPY Pro scans up to 10,000 wallets either way. Scan credits cover wallets above your free limit, and scans after today's free ones (1 credit per wallet). Every scan covers any of the 5 chains, with the native coin plus up to 5 tokens."
+          "a": "Free without an account: 50 wallets per scan on CRYPY's servers (3 scans a day) or 100 in your browser. Sign in with your wallet for 100 and 200 (10 scans a day). CRYPY Pro scans up to 10,000 wallets either way. Scan credits cover wallets above your free limit, and scans after today's free ones (1 credit per wallet). Every scan covers any of the 8 chains, with the native coin plus up to 5 tokens."
         },
         {
           "q": "Why does an address show as a contract?",
@@ -741,7 +741,7 @@
         }
       ],
       "seoTitle": "Batch Wallet Balance Checker: Many Addresses at Once | CRYPY",
-      "seoDescription": "Check coin and token balances for many addresses at once on Ethereum, BNB Chain, Base, Arbitrum and Polygon, then export the results. Free to start."
+      "seoDescription": "Check coin and token balances for many addresses at once on Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea, then export them."
     },
     "token-valuation": {
       "name": "Token Supply & Valuation Calculator",
@@ -1566,7 +1566,7 @@
     "add-network": {
       "name": "Add Network to Wallet",
       "question": "How do I add BNB Chain, Base or Polygon to MetaMask?",
-      "description": "Add BNB Chain, Base, Arbitrum or Polygon to MetaMask, Trust Wallet and other wallets in one click, with the correct chain ID, RPC and explorer.",
+      "description": "Add BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche or Linea to MetaMask, Trust Wallet and other wallets in one click, with the correct chain ID, RPC and explorer.",
       "input": "A network",
       "cta": "Add network",
       "features": [
@@ -1598,13 +1598,13 @@
         }
       ],
       "seoTitle": "Add BNB Chain, Base, Polygon to MetaMask | CRYPY",
-      "seoDescription": "Add BNB Chain, Base, Arbitrum or Polygon to MetaMask or Trust Wallet in one click, with the correct chain ID, public RPC and official explorer.",
+      "seoDescription": "Add BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche or Linea to MetaMask or Trust Wallet in one click, with the correct chain ID, RPC and explorer.",
       "shortName": "Add Network"
     },
     "contract-reader": {
       "name": "Contract Reader",
       "question": "What does this smart contract say right now?",
-      "description": "Read any verified smart contract on Ethereum, BNB Chain, Base, Arbitrum or Polygon: owner, supply, fees, balances and every other read function, without a wallet.",
+      "description": "Read any verified smart contract on Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche or Linea: owner, supply, fees, balances and every other read function, without a wallet.",
       "input": "A contract address",
       "cta": "Read contract",
       "features": [
@@ -1636,7 +1636,7 @@
         }
       ],
       "seoTitle": "Smart Contract Reader: Read Any Verified Contract | CRYPY",
-      "seoDescription": "Read any verified smart contract on Ethereum, BNB Chain, Base, Arbitrum or Polygon: owner, supply, fees and balances. Read-only, no wallet needed.",
+      "seoDescription": "Read any verified smart contract on Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche or Linea: owner, supply, fees and balances. No wallet.",
       "shortName": "Contract Reader"
     },
     "tx-preview": {
@@ -1682,7 +1682,7 @@
         }
       ],
       "seoTitle": "Transaction Preview: Simulate Before You Sign | CRYPY",
-      "seoDescription": "Simulate an Ethereum, BNB Chain, Base, Arbitrum or Polygon transaction before signing: see tokens out and in, approvals granted and danger signs.",
+      "seoDescription": "Simulate an Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism or Linea transaction before signing: tokens out and in, approvals and danger signs.",
       "shortName": "Tx Preview"
     }
   },
@@ -1776,7 +1776,10 @@
     "bsc": "BNB Chain",
     "base": "Base",
     "arbitrum": "Arbitrum",
-    "polygon": "Polygon"
+    "polygon": "Polygon",
+    "optimism": "Optimism",
+    "avalanche": "Avalanche",
+    "linea": "Linea"
   },
   "entity": {
     "copy": "Copy",
@@ -3360,7 +3363,7 @@
     "back": "Back",
     "connectedAs": "Connected",
     "network": "Network",
-    "unsupportedNetwork": "This network isn't supported yet. CRYPY supports Ethereum, BNB Chain, Base, Arbitrum and Polygon.",
+    "unsupportedNetwork": "This network isn't supported yet. CRYPY supports Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea.",
     "viewMyAddress": "View my address",
     "disconnect": "Disconnect",
     "close": "Close",
@@ -4115,7 +4118,7 @@
       "signingIn": "Waiting for your wallet…",
       "noAccountNeeded": "Signing in is only needed for the watchlist and alerts.",
       "errNoWallet": "Connect a wallet first, then press Sign in.",
-      "errChain": "Switch your wallet to Ethereum, BNB Chain, Base, Arbitrum or Polygon, then try again.",
+      "errChain": "Switch your wallet to Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche or Linea, then try again.",
       "errRejected": "You declined the message in your wallet. Nothing was signed.",
       "errRateLimited": "Too many tries in a minute. Wait a moment, then try again.",
       "errSignInFailed": "Sign-in didn't work. Try again; if it keeps failing, reload the page.",
@@ -5418,7 +5421,7 @@
   "seo": {
     "homeTitle": "CRYPY: Free Crypto Wallet, Token & Transaction Checker",
     "toolsTitle": "All Free Crypto Wallet & Token Tools | CRYPY",
-    "toolsDescription": "14 free tools to check wallets, tokens and transactions on Ethereum, BNB Chain, Base, Arbitrum and Polygon: token scanner, approvals, gas and more."
+    "toolsDescription": "14 free tools to check wallets, tokens and transactions on Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea: tokens, approvals, gas."
   },
   "learn": {
     "seoTitle": "Crypto Safety Guides: Scams, Approvals, Gas | CRYPY",
@@ -5572,12 +5575,75 @@
             "a": "Average suits most transactions. Choose low when you can wait, and high when it must go through quickly, such as a time-sensitive swap."
           }
         ]
+      },
+      "optimism": {
+        "description": "Live Optimism gas price in gwei, with what sending ETH, tokens, approvals and swaps costs in dollars, including the Ethereum data fee.",
+        "how": [
+          "Optimism is a rollup built on Ethereum. Each transaction pays a small network fee on Optimism (a base fee plus a tip, like Ethereum) and a data fee for publishing its data on Ethereum.",
+          "Both parts are usually small. CRYPY's costs include an estimate of the data fee, read from the chain. Fees are paid in ETH on Optimism."
+        ],
+        "faq": [
+          {
+            "q": "Why is Optimism cheaper than Ethereum?",
+            "a": "Optimism bundles many transactions together and publishes them to Ethereum at once, so each transaction pays only a small share."
+          },
+          {
+            "q": "What is the Ethereum data fee?",
+            "a": "The part of your fee that pays for publishing your transaction's data on Ethereum. It follows Ethereum's own fees, so it is lower when Ethereum is quiet."
+          },
+          {
+            "q": "Do I need ETH on Optimism?",
+            "a": "Yes. Fees on Optimism are paid in ETH that is on Optimism, not on Ethereum."
+          }
+        ]
+      },
+      "avalanche": {
+        "description": "Live Avalanche gas price in gwei, with what sending AVAX, tokens, approvals and swaps costs in dollars right now, read from the chain.",
+        "how": [
+          "Avalanche's C-Chain works like Ethereum: each transaction pays a base fee, which is burned, plus an optional tip. Fees are paid in AVAX.",
+          "Avalanche isn't a rollup, so there is no separate Ethereum data fee. What matters is the cost in dollars shown here."
+        ],
+        "faq": [
+          {
+            "q": "Do I need AVAX to send tokens on Avalanche?",
+            "a": "Yes. Every transaction on the C-Chain is paid in AVAX, even when you send USDC or another token."
+          },
+          {
+            "q": "What is the C-Chain?",
+            "a": "Avalanche's Ethereum-compatible chain, where wallets like MetaMask and most tokens live. CRYPY reads gas and balances on the C-Chain."
+          },
+          {
+            "q": "Which speed should I choose?",
+            "a": "Average suits most transactions. Choose low when you can wait, and high when it must go through quickly, such as a time-sensitive swap."
+          }
+        ]
+      },
+      "linea": {
+        "description": "Live Linea gas price in gwei, with what sending ETH, tokens, approvals and swaps costs in dollars right now, read from the chain.",
+        "how": [
+          "Linea is a rollup built on Ethereum. Its gas price already covers the cost of publishing data to Ethereum, so there is no separate data fee.",
+          "Each transaction pays a base fee plus a tip, like Ethereum. Fees are paid in ETH on Linea."
+        ],
+        "faq": [
+          {
+            "q": "Why is Linea cheaper than Ethereum?",
+            "a": "Linea bundles many transactions together and proves them on Ethereum at once, so each transaction pays only a small share."
+          },
+          {
+            "q": "Do I need ETH on Linea?",
+            "a": "Yes. Fees on Linea are paid in ETH that is on Linea, not on Ethereum."
+          },
+          {
+            "q": "Which speed should I choose?",
+            "a": "Average suits most transactions. Choose low when you can wait, and high when it must go through quickly, such as a time-sensitive swap."
+          }
+        ]
       }
     }
   },
   "tokenChecks": {
     "seoTitle": "Token Security Checks: Daily Scam and Tax Tests | CRYPY",
-    "seoDescription": "Daily automated security checks of 50 well-known tokens on 5 chains: can they be sold, buy and sell taxes, owner powers and liquidity.",
+    "seoDescription": "Daily automated security checks of 79 well-known tokens on 8 chains: can they be sold, buy and sell taxes, owner powers and liquidity.",
     "nav": "Token checks",
     "title": "Token security checks",
     "intro": "CRYPY's automated checks of well-known tokens, run again every day: can it be sold, what it takes in tax, what the owner can change and who holds the liquidity. Results are signals, never a promise that a token is safe.",
@@ -5704,7 +5770,7 @@
       "beta": "Beta",
       "soon": "Coming soon",
       "liveTools": "{count} tools, listed above",
-      "liveChains": "Ethereum, BNB Chain, Base, Arbitrum and Polygon",
+      "liveChains": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea",
       "liveAlerts": "Telegram wallet alerts",
       "betaSite": "The whole site is a public beta: results are real, the design may still change",
       "soonItems": [
@@ -5866,7 +5932,7 @@
       "busy": "Waiting for your wallet…",
       "hint": "This page is hidden from search engines. Admin wallets are set on the server, not here.",
       "errNoWallet": "Connect a wallet first, then press Sign in.",
-      "errChain": "Switch your wallet to Ethereum, BNB Chain, Base, Arbitrum or Polygon, then try again.",
+      "errChain": "Switch your wallet to Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche or Linea, then try again.",
       "errRejected": "You declined the message in your wallet. Nothing was signed.",
       "errRateLimited": "Too many tries in a minute. Wait a moment, then try again.",
       "errFailed": "Sign-in didn't work. Try again; if it keeps failing, reload the page."

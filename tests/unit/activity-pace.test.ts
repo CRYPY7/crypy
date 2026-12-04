@@ -30,7 +30,7 @@ describe("activity on every chain at once (owner's live audit, 2026-11-24)", () 
     resetUsage();
     resetAlchemyPace();
     const chains = liveChains.filter((c) => c.capabilities.activity && c.alchemyNetwork);
-    expect(chains.length).toBe(5);
+    expect(chains.length).toBe(8);
     const pages = await Promise.all(chains.map((chain) => getEvmActivity(chain, OWNER, null, [])));
     expect(pages.map((p) => `${p.chain.chain}:${p.chain.source}`)).toEqual(chains.map((c) => `${c.key}:history`));
     // The transfer lists themselves (sent and received) were asked for on every chain.

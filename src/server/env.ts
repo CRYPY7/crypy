@@ -29,6 +29,9 @@ const schema = z.object({
   BASE_RPC_URLS: urlList,
   ARBITRUM_RPC_URLS: urlList,
   POLYGON_RPC_URLS: urlList,
+  OPTIMISM_RPC_URLS: urlList,
+  AVALANCHE_RPC_URLS: urlList,
+  LINEA_RPC_URLS: urlList,
   /**
    * Alchemy budget (zero-API-cost rule). The free plan allows 30M compute units a month; CRYPY spreads what is left
    * over the days left (server/chains/evm/alchemy-budget.ts). ALCHEMY_DAILY_CU, when set, fixes the day instead.
@@ -125,6 +128,9 @@ const parsed = schema.safeParse({
   BASE_RPC_URLS: process.env.BASE_RPC_URLS || undefined,
   ARBITRUM_RPC_URLS: process.env.ARBITRUM_RPC_URLS || undefined,
   POLYGON_RPC_URLS: process.env.POLYGON_RPC_URLS || undefined,
+  OPTIMISM_RPC_URLS: process.env.OPTIMISM_RPC_URLS || undefined,
+  AVALANCHE_RPC_URLS: process.env.AVALANCHE_RPC_URLS || undefined,
+  LINEA_RPC_URLS: process.env.LINEA_RPC_URLS || undefined,
   ALCHEMY_MONTHLY_CU: process.env.ALCHEMY_MONTHLY_CU || undefined,
   ALCHEMY_DAILY_CU: process.env.ALCHEMY_DAILY_CU || undefined,
   RPC_DAILY_REQUESTS: process.env.RPC_DAILY_REQUESTS || undefined,

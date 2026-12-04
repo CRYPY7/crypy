@@ -42,6 +42,9 @@ const nativeNames: Record<ChainKey, string> = {
   base: "Ether",
   arbitrum: "Ether",
   polygon: "POL",
+  optimism: "Ether",
+  avalanche: "AVAX",
+  linea: "Ether",
 };
 
 /**

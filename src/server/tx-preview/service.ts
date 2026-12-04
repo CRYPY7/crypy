@@ -25,7 +25,7 @@ import { addressFlags } from "@/server/security/lists";
 
 /**
  * Transaction Preview: simulates a transaction request on top of the latest block with eth_simulateV1
- * (free public nodes support it on every live chain) and reports what the sender would give and get, the
+ * (free public nodes support it on every chain with the `simulate` capability; not Avalanche) and reports what the sender would give and get, the
  * permissions it would grant and the contracts involved. Nothing is signed or sent; the request is not stored or
  * logged. Signature checks are skipped (validation: false), so any sender can be previewed.
  */

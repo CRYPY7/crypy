@@ -2,7 +2,7 @@
   "meta": {
     "siteName": "CRYPY",
     "title": "CRYPY — Herramientas de seguridad e investigación para billeteras",
-    "description": "Revisa cualquier billetera, token o transacción antes de confiar en ella, en Ethereum, BNB Chain, Base, Arbitrum y Polygon. Gratis y sin custodia."
+    "description": "Revisa cualquier billetera, token o transacción antes de confiar, en Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea. Gratis."
   },
   "common": {
     "skipToContent": "Saltar al contenido",
@@ -176,7 +176,7 @@
         },
         {
           "q": "¿Qué cadenas y exchanges cubre?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum y Polygon. La prueba de compraventa usa los exchanges principales de cada cadena, con pools v2 y v3 (Uniswap, PancakeSwap, SushiSwap, Biswap y QuickSwap, según la cadena); la liquidez se lee de esos mismos exchanges y de algunos más en BNB Chain."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea. La prueba de compraventa usa los exchanges principales de cada cadena, con pools v2 y v3 (Uniswap, PancakeSwap, SushiSwap, Biswap, QuickSwap, Trader Joe y Pangolin, según la cadena); la liquidez se lee de esos mismos exchanges y de algunos más en BNB Chain."
         }
       ],
       "seoTitle": "Escáner de tokens: honeypot, impuestos y rug pull | CRYPY",
@@ -196,7 +196,7 @@
         "Indicación clara de lo que se revisó y de lo que puede faltar"
       ],
       "seoTitle": "Verificador de aprobaciones: encuentra y revoca | CRYPY",
-      "seoDescription": "Mira qué contratos pueden gastar tus tokens en Ethereum, BNB Chain, Base, Arbitrum y Polygon, y revoca las aprobaciones riesgosas en tu billetera.",
+      "seoDescription": "Mira qué contratos pueden gastar tus tokens en Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea, y revoca las aprobaciones riesgosas.",
       "howTo": [
         "Pega una dirección de billetera, o conecta tu billetera y elige \"Revisar mi billetera conectada\". Conectarla es opcional y nunca te pide firmar.",
         "CRYPY encuentra las aprobaciones de la billetera en cada cadena compatible y lee cada una en la blockchain.",
@@ -226,7 +226,7 @@
         },
         {
           "q": "¿Qué cadenas cubre?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum y Polygon."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea."
         }
       ]
     },
@@ -237,7 +237,7 @@
       "input": "Cualquier dirección de billetera",
       "cta": "Ver saldos",
       "features": [
-        "Saldos de monedas y tokens en Ethereum, BNB Chain, Base, Arbitrum y Polygon a la vez",
+        "Saldos de monedas y tokens en Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea a la vez",
         "Valor en USD cuando existe un precio confiable, nunca inventado",
         "Totales por cadena y combinados",
         "Posibles tokens spam ocultos por defecto, con el motivo",
@@ -268,11 +268,11 @@
         },
         {
           "q": "¿Qué cadenas se revisan?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum y Polygon. Una misma dirección puede tener monedas y tokens distintos en cada cadena, así que cada cadena se muestra por separado."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea. Una misma dirección puede tener monedas y tokens distintos en cada cadena, así que cada cadena se muestra por separado."
         }
       ],
       "seoTitle": "Verificador de saldos de billetera en USD | CRYPY",
-      "seoDescription": "Revisa los saldos de monedas y tokens de cualquier billetera, con su valor en USD, en Ethereum, BNB Chain, Base, Arbitrum y Polygon. Gratis."
+      "seoDescription": "Revisa los saldos de monedas y tokens de cualquier billetera, en USD, en Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea. Gratis."
     },
     "address-analyzer": {
       "name": "Analizador de direcciones",
@@ -310,11 +310,11 @@
         },
         {
           "q": "¿Se incluyen las transferencias hechas por contratos?",
-          "a": "En Ethereum y Polygon se incluyen las monedas enviadas por contratos (transferencias internas). En BNB Chain, Base y Arbitrum pueden faltar, y la página lo indica."
+          "a": "En Ethereum y Polygon se incluyen las monedas enviadas por contratos (transferencias internas). En BNB Chain, Base, Arbitrum, Optimism, Avalanche y Linea pueden faltar, y la página lo indica."
         },
         {
           "q": "¿Qué cadenas cubre?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum y Polygon."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea."
         }
       ]
     },
@@ -327,7 +327,7 @@
       "features": [
         "Varias billeteras con tus propias etiquetas, sin crear una cuenta (5 gratis, 10 con un inicio de sesión gratis, 50 con Pro)",
         "Se guarda solo en este navegador: tu lista y tus etiquetas nunca se almacenan en el servidor de CRYPY",
-        "Un total entre Ethereum, BNB Chain, Base, Arbitrum y Polygon",
+        "Un total entre Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea",
         "Por cadena, por billetera y principales tenencias combinadas entre cadenas",
         "Aprobaciones que requieren atención y tokens que GoPlus marca, por billetera",
         "Cambio desde tu última visita y exportación a CSV"
@@ -400,7 +400,7 @@
         },
         {
           "q": "¿Qué redes son compatibles?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum y Polygon. La tabla de esta página muestra exactamente qué partes funcionan en cada red."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea. La tabla de esta página muestra exactamente qué partes funcionan en cada red."
         }
       ],
       "seoTitle": "Verificador de transacciones: estado y detalles | CRYPY",
@@ -419,8 +419,8 @@
         "Se actualiza cada 12 segundos y muestra la hora de actualización",
         "Calcula tú mismo cualquier comisión a partir del gas y su precio"
       ],
-      "seoTitle": "Rastreador de gas: precios en gwei en 5 cadenas | CRYPY",
-      "seoDescription": "Precios del gas en vivo en gwei para Ethereum, BNB Chain, Base, Arbitrum y Polygon, con el costo en USD de enviar, hacer un swap o aprobar.",
+      "seoTitle": "Rastreador de gas: precios en gwei en 8 cadenas | CRYPY",
+      "seoDescription": "Gas en vivo en gwei para Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea, con el costo en USD de enviar, hacer un swap o aprobar.",
       "howTo": [
         "Abre la página: los precios se cargan para todas las cadenas compatibles y se actualizan cada 12 segundos.",
         "Elige una velocidad: baja si puedes esperar, media para la mayoría de las transacciones, alta si debe pasar rápido.",
@@ -440,7 +440,7 @@
           "a": "A partir de bloques recientes leídos directamente de cada cadena: la comisión base del siguiente bloque más las propinas que pagaron realmente las transacciones, en tres niveles."
         },
         {
-          "q": "¿Por qué los costos de Base y Arbitrum incluyen una parte extra?",
+          "q": "¿Por qué los costos de Base, Optimism y Arbitrum incluyen una parte extra?",
           "a": "En estas redes, parte de la comisión paga la publicación de los datos de la transacción en Ethereum. Los costos de CRYPY incluyen una estimación de esa parte, leída de la cadena."
         },
         {
@@ -628,7 +628,7 @@
         "Leído de tiempos reales de bloque, nunca estimado (las fechas futuras se marcan como estimaciones)"
       ],
       "seoTitle": "Número de bloque por fecha y conversor de timestamp | CRYPY",
-      "seoDescription": "Encuentra el bloque de cualquier fecha en Ethereum, BNB Chain, Base, Arbitrum y Polygon, la fecha de cualquier bloque, y convierte timestamps Unix.",
+      "seoDescription": "Encuentra el bloque de cualquier fecha en Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea, la fecha de un bloque y el tiempo Unix.",
       "howTo": [
         "Escribe una fecha y una hora para encontrar el bloque de ese momento en cada cadena.",
         "O escribe un número de bloque y elige una cadena para ver cuándo se produjo ese bloque.",
@@ -653,7 +653,7 @@
         },
         {
           "q": "¿Qué cadenas cubre?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum y Polygon."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea."
         }
       ]
     },
@@ -708,7 +708,7 @@
       "features": [
         "Pega, escribe o sube una lista CSV o TXT, con etiquetas opcionales",
         "Los errores de escritura, duplicados y checksums incorrectos se detectan antes de analizar",
-        "Ethereum, BNB Chain, Base, Arbitrum y Polygon: la moneda nativa más hasta 5 tokens",
+        "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea: la moneda nativa más hasta 5 tokens",
         "Cada lote se lee en el mismo bloque, directo de la cadena",
         "Totales, valores en USD con precios en la cadena, orden y filtros",
         "Exporta a Excel, CSV o JSON, o copia las direcciones con o sin saldo"
@@ -733,7 +733,7 @@
         },
         {
           "q": "¿Cuántas direcciones puedo revisar?",
-          "a": "Gratis sin cuenta: 50 billeteras por escaneo en los servidores de CRYPY (3 escaneos al día) o 100 en tu navegador. Inicia sesión con tu billetera para tener 100 y 200 (10 escaneos al día). CRYPY Pro escanea hasta 10.000 billeteras de cualquier forma. Los créditos de escaneo cubren las billeteras por encima de tu límite gratis y los escaneos después de los gratis del día (1 crédito por billetera). Cada escaneo cubre cualquiera de las 5 cadenas, con la moneda nativa y hasta 5 tokens."
+          "a": "Gratis sin cuenta: 50 billeteras por escaneo en los servidores de CRYPY (3 escaneos al día) o 100 en tu navegador. Inicia sesión con tu billetera para tener 100 y 200 (10 escaneos al día). CRYPY Pro escanea hasta 10.000 billeteras de cualquier forma. Los créditos de escaneo cubren las billeteras por encima de tu límite gratis y los escaneos después de los gratis del día (1 crédito por billetera). Cada escaneo cubre cualquiera de las 8 cadenas, con la moneda nativa y hasta 5 tokens."
         },
         {
           "q": "¿Por qué una dirección aparece como contrato?",
@@ -741,7 +741,7 @@
         }
       ],
       "seoTitle": "Verificador de saldos en lote: muchas direcciones | CRYPY",
-      "seoDescription": "Consulta saldos de monedas y tokens de muchas direcciones a la vez en Ethereum, BNB Chain, Base, Arbitrum y Polygon, y exporta los resultados. Gratis para empezar."
+      "seoDescription": "Consulta saldos de muchas direcciones a la vez en Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea, y exporta los resultados."
     },
     "token-valuation": {
       "name": "Calculadora de suministro y valoración de tokens",
@@ -1566,7 +1566,7 @@
     "add-network": {
       "name": "Añadir red a la billetera",
       "question": "¿Cómo añado BNB Chain, Base o Polygon a MetaMask?",
-      "description": "Añade BNB Chain, Base, Arbitrum o Polygon a MetaMask, Trust Wallet y otras billeteras con un clic, con el ID de cadena, el RPC y el explorador correctos.",
+      "description": "Añade BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche o Linea a MetaMask, Trust Wallet y otras billeteras con un clic, con el ID de cadena, el RPC y el explorador correctos.",
       "input": "Una red",
       "cta": "Añadir red",
       "features": [
@@ -1598,13 +1598,13 @@
         }
       ],
       "seoTitle": "Añadir BNB Chain, Base y Polygon a MetaMask | CRYPY",
-      "seoDescription": "Añade BNB Chain, Base, Arbitrum o Polygon a MetaMask o Trust Wallet con un clic, con el ID de cadena, el RPC público y el explorador oficial correctos.",
+      "seoDescription": "Añade BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche o Linea a MetaMask o Trust Wallet con un clic, con el ID de cadena, RPC y explorador correctos.",
       "shortName": "Añadir red"
     },
     "contract-reader": {
       "name": "Lector de contratos",
       "question": "¿Qué dice ahora mismo este contrato inteligente?",
-      "description": "Lee cualquier contrato inteligente verificado en Ethereum, BNB Chain, Base, Arbitrum o Polygon: propietario, suministro, comisiones, saldos y cualquier otra función de lectura, sin billetera.",
+      "description": "Lee cualquier contrato inteligente verificado en Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche o Linea: propietario, suministro, comisiones, saldos y cualquier otra función de lectura, sin billetera.",
       "input": "Una dirección de contrato",
       "cta": "Leer contrato",
       "features": [
@@ -1636,7 +1636,7 @@
         }
       ],
       "seoTitle": "Lector de contratos inteligentes verificados | CRYPY",
-      "seoDescription": "Lee cualquier contrato inteligente verificado en Ethereum, BNB Chain, Base, Arbitrum o Polygon: propietario, suministro, comisiones y saldos. Sin billetera.",
+      "seoDescription": "Lee cualquier contrato verificado en Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche o Linea: propietario, suministro, comisiones y saldos.",
       "shortName": "Lector de contratos"
     },
     "tx-preview": {
@@ -1682,7 +1682,7 @@
         }
       ],
       "seoTitle": "Vista previa de transacciones: simula antes de firmar",
-      "seoDescription": "Simula una transacción en Ethereum, BNB Chain, Base, Arbitrum o Polygon antes de firmar: tokens que salen y entran, aprobaciones y señales de peligro.",
+      "seoDescription": "Simula una transacción en Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism o Linea antes de firmar: tokens que salen y entran, aprobaciones y peligros.",
       "shortName": "Vista previa tx"
     }
   },
@@ -1776,7 +1776,10 @@
     "bsc": "BNB Chain",
     "base": "Base",
     "arbitrum": "Arbitrum",
-    "polygon": "Polygon"
+    "polygon": "Polygon",
+    "optimism": "Optimism",
+    "avalanche": "Avalanche",
+    "linea": "Linea"
   },
   "entity": {
     "copy": "Copiar",
@@ -3360,7 +3363,7 @@
     "back": "Atrás",
     "connectedAs": "Conectada",
     "network": "Red",
-    "unsupportedNetwork": "Esta red aún no es compatible. CRYPY funciona con Ethereum, BNB Chain, Base, Arbitrum y Polygon.",
+    "unsupportedNetwork": "Esta red aún no es compatible. CRYPY funciona con Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea.",
     "viewMyAddress": "Ver mi dirección",
     "disconnect": "Desconectar",
     "close": "Cerrar",
@@ -4115,7 +4118,7 @@
       "signingIn": "Esperando a tu billetera…",
       "noAccountNeeded": "Solo hace falta iniciar sesión para el seguimiento y las alertas.",
       "errNoWallet": "Primero conecta una billetera y luego pulsa Iniciar sesión.",
-      "errChain": "Cambia tu billetera a Ethereum, BNB Chain, Base, Arbitrum o Polygon e inténtalo de nuevo.",
+      "errChain": "Cambia tu billetera a Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche o Linea e inténtalo de nuevo.",
       "errRejected": "Rechazaste el mensaje en tu billetera. No se firmó nada.",
       "errRateLimited": "Demasiados intentos en un minuto. Espera un momento e inténtalo de nuevo.",
       "errSignInFailed": "No se pudo iniciar sesión. Inténtalo de nuevo; si sigue fallando, recarga la página.",
@@ -5418,7 +5421,7 @@
   "seo": {
     "homeTitle": "CRYPY: verificador de billeteras, tokens y transacciones",
     "toolsTitle": "Herramientas cripto gratis para billeteras y tokens | CRYPY",
-    "toolsDescription": "14 herramientas gratis para billeteras, tokens y transacciones en Ethereum, BNB Chain, Base, Arbitrum y Polygon: tokens, aprobaciones, gas y más."
+    "toolsDescription": "14 herramientas gratis para billeteras, tokens y transacciones en Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea: tokens, gas y más."
   },
   "learn": {
     "seoTitle": "Guías de seguridad cripto: estafas, aprobaciones | CRYPY",
@@ -5572,12 +5575,75 @@
             "a": "La media sirve para la mayoría de las transacciones. Elige la baja si puedes esperar y la alta si debe pasar rápido, como un swap en el que el tiempo importa."
           }
         ]
+      },
+      "optimism": {
+        "description": "Precio del gas de Optimism en vivo en gwei y cuánto cuesta en dólares enviar ETH o tokens, aprobar y hacer swaps, incluida la comisión de datos de Ethereum.",
+        "how": [
+          "Optimism es un rollup construido sobre Ethereum. Cada transacción paga una pequeña comisión de red en Optimism (una comisión base más una propina, como en Ethereum) y una comisión por publicar sus datos en Ethereum.",
+          "Las dos partes suelen ser pequeñas. Los costos de CRYPY incluyen una estimación de la comisión de datos, leída de la cadena. Las comisiones en Optimism se pagan en ETH."
+        ],
+        "faq": [
+          {
+            "q": "¿Por qué Optimism es más barato que Ethereum?",
+            "a": "Optimism agrupa muchas transacciones y las publica en Ethereum de una sola vez, así que cada transacción paga solo una pequeña parte."
+          },
+          {
+            "q": "¿Qué es la comisión de datos de Ethereum?",
+            "a": "La parte de tu comisión que paga la publicación de los datos de tu transacción en Ethereum. Sigue las comisiones de Ethereum, así que es más baja cuando Ethereum está tranquilo."
+          },
+          {
+            "q": "¿Necesito ETH en Optimism?",
+            "a": "Sí. Las comisiones en Optimism se pagan con ETH que esté en Optimism, no en Ethereum."
+          }
+        ]
+      },
+      "avalanche": {
+        "description": "Precio del gas de Avalanche en vivo en gwei y cuánto cuesta en dólares enviar AVAX o tokens, aprobar y hacer swaps, leído de la cadena.",
+        "how": [
+          "La C-Chain de Avalanche funciona como Ethereum: cada transacción paga una comisión base, que se quema, más una propina opcional. Las comisiones se pagan en AVAX.",
+          "Avalanche no es un rollup, así que no hay una comisión de datos de Ethereum aparte. Lo que importa es el costo en dólares que se muestra aquí."
+        ],
+        "faq": [
+          {
+            "q": "¿Necesito AVAX para enviar tokens en Avalanche?",
+            "a": "Sí. Cada transacción en la C-Chain se paga en AVAX, aunque envíes USDC u otro token."
+          },
+          {
+            "q": "¿Qué es la C-Chain?",
+            "a": "La cadena de Avalanche compatible con Ethereum, donde están las billeteras como MetaMask y la mayoría de los tokens. CRYPY lee el gas y los saldos en la C-Chain."
+          },
+          {
+            "q": "¿Qué velocidad debo elegir?",
+            "a": "La media sirve para la mayoría de las transacciones. Elige la baja si puedes esperar y la alta si debe pasar rápido, como un swap en el que el tiempo importa."
+          }
+        ]
+      },
+      "linea": {
+        "description": "Precio del gas de Linea en vivo en gwei y cuánto cuesta en dólares enviar ETH o tokens, aprobar y hacer swaps, leído de la cadena.",
+        "how": [
+          "Linea es un rollup construido sobre Ethereum. Su precio del gas ya cubre el costo de publicar datos en Ethereum, así que no hay una comisión de datos aparte.",
+          "Cada transacción paga una comisión base más una propina, como en Ethereum. Las comisiones en Linea se pagan en ETH."
+        ],
+        "faq": [
+          {
+            "q": "¿Por qué Linea es más barato que Ethereum?",
+            "a": "Linea agrupa muchas transacciones y las prueba en Ethereum de una sola vez, así que cada transacción paga solo una pequeña parte."
+          },
+          {
+            "q": "¿Necesito ETH en Linea?",
+            "a": "Sí. Las comisiones en Linea se pagan con ETH que esté en Linea, no en Ethereum."
+          },
+          {
+            "q": "¿Qué velocidad debo elegir?",
+            "a": "La media sirve para la mayoría de las transacciones. Elige la baja si puedes esperar y la alta si debe pasar rápido, como un swap en el que el tiempo importa."
+          }
+        ]
       }
     }
   },
   "tokenChecks": {
     "seoTitle": "Revisiones de seguridad de tokens cada día | CRYPY",
-    "seoDescription": "Revisiones automáticas diarias de 50 tokens conocidos en 5 cadenas: si se pueden vender, impuestos de compra y venta, poderes del dueño y liquidez.",
+    "seoDescription": "Revisiones automáticas diarias de 79 tokens conocidos en 8 cadenas: si se pueden vender, impuestos de compra y venta, poderes del dueño y liquidez.",
     "nav": "Revisiones de tokens",
     "title": "Revisiones de seguridad de tokens",
     "intro": "Revisiones automáticas de CRYPY a tokens muy conocidos, repetidas cada día: si se puede vender, cuánto cobra de impuesto, qué puede cambiar el dueño y quién tiene la liquidez. Los resultados son señales, nunca la promesa de que un token es seguro.",
@@ -5704,7 +5770,7 @@
       "beta": "Beta",
       "soon": "Próximamente",
       "liveTools": "{count} herramientas, listadas arriba",
-      "liveChains": "Ethereum, BNB Chain, Base, Arbitrum y Polygon",
+      "liveChains": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea",
       "liveAlerts": "Alertas de billetera por Telegram",
       "betaSite": "Todo el sitio es una beta pública: los resultados son reales, el diseño todavía puede cambiar",
       "soonItems": [

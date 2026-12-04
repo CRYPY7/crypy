@@ -39,6 +39,9 @@ const RECENT_BLOCKS: Record<ChainKey, bigint> = {
   base: 10_000n,
   arbitrum: 80_000n,
   polygon: 10_000n,
+  optimism: 10_000n,
+  avalanche: 10_000n,
+  linea: 10_000n,
 };
 
 const erc20 = parseAbi(["function balanceOf(address) view returns (uint256)"]);

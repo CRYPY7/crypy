@@ -106,7 +106,7 @@ describe("activity map", () => {
     });
     expect(map.source).toBe("mixed");
     expect(map.tokens).toEqual(["ethereum", "base"]);
-    expect(map.unknown.sort()).toEqual(["arbitrum", "bsc", "polygon"]);
+    expect(map.unknown.sort()).toEqual(["arbitrum", "avalanche", "bsc", "linea", "optimism", "polygon"]);
   });
 
   it("a stored map is used at once (memory, then the database after a restart)", async () => {

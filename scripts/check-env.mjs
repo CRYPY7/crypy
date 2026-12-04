@@ -112,6 +112,9 @@ const chainLabel = {
   BASE_RPC_URLS: "Base",
   ARBITRUM_RPC_URLS: "Arbitrum",
   POLYGON_RPC_URLS: "Polygon",
+  OPTIMISM_RPC_URLS: "Optimism",
+  AVALANCHE_RPC_URLS: "Avalanche",
+  LINEA_RPC_URLS: "Linea",
 };
 for (const [name, legacy] of [
   ["ETH_RPC_URLS", "ETH_RPC_URL_FALLBACK"],
@@ -119,6 +122,9 @@ for (const [name, legacy] of [
   ["BASE_RPC_URLS", "BASE_RPC_URLS"],
   ["ARBITRUM_RPC_URLS", "ARBITRUM_RPC_URLS"],
   ["POLYGON_RPC_URLS", "POLYGON_RPC_URLS"],
+  ["OPTIMISM_RPC_URLS", "OPTIMISM_RPC_URLS"],
+  ["AVALANCHE_RPC_URLS", "AVALANCHE_RPC_URLS"],
+  ["LINEA_RPC_URLS", "LINEA_RPC_URLS"],
 ]) {
   const values = [...(entries.get(name) ?? []), ...(legacy !== name ? (entries.get(legacy) ?? []) : [])].filter(
     Boolean,

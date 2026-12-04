@@ -124,6 +124,56 @@ const byChain: Record<string, Record<string, KnownContract>> = {
     "0xc2132d05d31c914a87c6611c10748aeb04b58e8f": { name: "Tether USD (USDT0)", kind: "token" },
     "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619": { name: "Wrapped Ether (WETH)", kind: "token" },
   },
+  // Optimism, Avalanche, Linea (2026-12-04): every address below has code on its chain; each v2/v3 router's factory()
+  // matches the official factory, and the Universal Routers carry the same code as Uniswap's on Base and Ethereum.
+  optimism: {
+    // PancakeSwap's Permit2 isn't deployed on Optimism.
+    ...Object.fromEntries(Object.entries(shared).filter(([a]) => a !== "0x31c2f6fcff4f8759b3bd5bf0e1084a055615c768")),
+    "0xcb1355ff08ab38bbce60111f1bb2b784be25d7e8": { name: "Uniswap Universal Router", kind: "router" },
+    "0x851116d9223fabed8e56c0e6b8ad0c31d98b3507": { name: "Uniswap Universal Router (v4)", kind: "router" },
+    "0xe592427a0aece92de3edee1f18e0157c05861564": { name: "Uniswap V3 Router", kind: "router" },
+    "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45": { name: "Uniswap V3 Router 2", kind: "router" },
+    "0x4a7b5da61326a6379179b40d00f57e5bbdc962c2": { name: "Uniswap V2 Router", kind: "router" },
+    "0xa062ae8a9c5e11aaa026fc2670b0d65ccc8b2858": { name: "Velodrome Router", kind: "router" },
+    "0xdef1abe32c034e558cdd535791643c58a13acc10": { name: "0x Exchange Proxy", kind: "aggregator" },
+    "0x4200000000000000000000000000000000000006": { name: "Wrapped Ether (WETH)", kind: "wrapped" },
+    "0x0b2c639c533813f4aa9d7837caf62653d097ff85": { name: "USD Coin (USDC)", kind: "token" },
+    "0x7f5c764cbc14f9669b88837ca1490cca17c31607": { name: "Bridged USDC (USDC.e)", kind: "token" },
+    "0x94b008aa00579c1307b0ef2c499ad98a8ce58e58": { name: "Tether USD (USDT)", kind: "token" },
+    "0xda10009cbd5d07dd0cecc66161fc93d7c9000da1": { name: "Dai Stablecoin (DAI)", kind: "token" },
+    "0x4200000000000000000000000000000000000042": { name: "Optimism (OP)", kind: "token" },
+  },
+  avalanche: {
+    // PancakeSwap's Permit2 isn't deployed on Avalanche.
+    ...Object.fromEntries(Object.entries(shared).filter(([a]) => a !== "0x31c2f6fcff4f8759b3bd5bf0e1084a055615c768")),
+    "0x4dae2f939acf50408e13d58534ff8c2776d45265": { name: "Uniswap Universal Router", kind: "router" },
+    "0x94b75331ae8d42c1b61065089b7d48fe14aa73b7": { name: "Uniswap Universal Router (v4)", kind: "router" },
+    "0xbb00ff08d01d300023c629e8ffffcb65a5a578ce": { name: "Uniswap V3 Router 2", kind: "router" },
+    "0x4752ba5dbc23f44d87826276bf6fd6b1c372ad24": { name: "Uniswap V2 Router", kind: "router" },
+    "0x60ae616a2155ee3d9a68541ba4544862310933d4": { name: "Trader Joe Router", kind: "router" },
+    "0xb4315e873dbcf96ffd0acd8ea43f689d8c20fb30": { name: "LFJ Liquidity Book Router v2.1", kind: "router" },
+    "0x18556da13313f3532c54711497a8fedac273220e": { name: "LFJ Liquidity Book Router v2.2", kind: "router" },
+    "0xe54ca86531e17ef3616d22ca28b0d458b6c89106": { name: "Pangolin Router", kind: "router" },
+    "0xdef1c0ded9bec7f1a1670819833240f027b25eff": { name: "0x Exchange Proxy", kind: "aggregator" },
+    "0xb31f66aa3c1e785363f0875a1b74e27b85fd66c7": { name: "Wrapped AVAX (WAVAX)", kind: "wrapped" },
+    "0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e": { name: "USD Coin (USDC)", kind: "token" },
+    "0xa7d7079b0fead91f3e65f86e8915cb59c1a4c664": { name: "Bridged USDC (USDC.e)", kind: "token" },
+    "0x9702230a8ea53601f5cd2dc00fdbc13d4df4a8c7": { name: "Tether USD (USDt)", kind: "token" },
+    "0x152b9d0fdc40c096757f570a51e494bd4b943e50": { name: "Bitcoin (BTC.b)", kind: "token" },
+  },
+  linea: {
+    // 1inch's older v5 router isn't deployed on Linea.
+    ...Object.fromEntries(Object.entries(shared).filter(([a]) => a !== "0x1111111254eeb25477b68fb85ed929f73a960582")),
+    "0x3d4e44eb1374240ce5f1b871ab261cd16335b76a": { name: "Uniswap V3 Router 2", kind: "router" },
+    "0x8cfe327cec66d1c090dd72bd0ff11d690c33a2eb": { name: "PancakeSwap Router v2", kind: "router" },
+    "0x678aa4bf4e210cf2166753e054d5b7c31cc7fa86": { name: "PancakeSwap Smart Router v3", kind: "router" },
+    "0x2abf469074dc0b54d793850807e6eb5faf2625b1": { name: "SushiSwap Router", kind: "router" },
+    "0xe5d7c2a44ffddf6b295a15c148167daaaf5cf34f": { name: "Wrapped Ether (WETH)", kind: "wrapped" },
+    "0x176211869ca2b568f2a7d4ee941e073a821ee1ff": { name: "USD Coin (USDC)", kind: "token" },
+    "0xa219439258ca9da29e9cc4ce5596924745e12b93": { name: "Tether USD (USDT)", kind: "token" },
+    "0x4af15ec2a0bd43db75dd04e62faa3b8ef36b00d5": { name: "Dai Stablecoin (DAI)", kind: "token" },
+    "0x3aab2285ddcddad8edf438c1bab47e1a9d05a9b4": { name: "Wrapped BTC (WBTC)", kind: "token" },
+  },
 };
 
 export function knownContract(chain: string, address: string | null | undefined): KnownContract | null {

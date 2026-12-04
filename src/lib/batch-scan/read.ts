@@ -160,10 +160,13 @@ export async function readBatchBalances(
   return { block: latest.toString(), rows: await readAt(client, list, tokenList, latest, multicallBytes) };
 }
 
-/** "missing trie node", "header not found", "state … not available": the node pruned that block's state. */
+/**
+ * "missing trie node", "header not found", "state … not available": the node pruned that block's state. Also a block
+ * from before Multicall3 existed on the chain (viem refuses it locally): nothing can be read there in one request.
+ */
 export function isMissingState(error: unknown): boolean {
   const text = error instanceof Error ? `${error.message} ${(error as { details?: string }).details ?? ""}` : "";
-  return /missing trie node|header not found|state .*not available|pruned|archive|unknown block|block not found/i.test(
+  return /missing trie node|header not found|state .*not available|pruned|archive|unknown block|block not found|does not support contract "multicall3"/i.test(
     text,
   );
 }

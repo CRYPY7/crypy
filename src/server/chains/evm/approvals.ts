@@ -39,6 +39,11 @@ const RECENT_BLOCKS: Record<string, bigint> = {
   base: 10_000n,
   polygon: 10_000n,
   arbitrum: 40_000n,
+  // Optimism, Avalanche, Linea: one block every 1–2 s; 10,000 blocks answer in under 2 s on their free nodes
+  // (checked 2026-12-04).
+  optimism: 10_000n,
+  avalanche: 10_000n,
+  linea: 10_000n,
 };
 const MAX_HELD = 60;
 const MAX_PAIRS = 1_500;

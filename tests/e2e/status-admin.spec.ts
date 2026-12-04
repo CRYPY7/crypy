@@ -111,7 +111,7 @@ test("admin: dashboard after sign-in; a published update shows on the status pag
   ])
     await expect(page.getByRole("heading", { level: 2, name: section })).toBeVisible();
   // Every live chain's providers are listed (host names only, never a URL).
-  for (const chain of ["ethereum", "bsc", "base", "arbitrum", "polygon"])
+  for (const chain of ["ethereum", "bsc", "base", "arbitrum", "polygon", "optimism", "avalanche", "linea"])
     expect(await page.locator(`[data-testid^="provider-health-${chain}-"]`).count()).toBeGreaterThan(0);
   await expect(page.locator('[data-testid^="provider-health-"]').first()).not.toContainText("https://");
   // Health checks are off on the test server: nothing has run, so nothing is shown as working.

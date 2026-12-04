@@ -47,7 +47,7 @@ describe("curated token list", () => {
       expect(new Set(tokens.map((t) => t.slug)).size).toBe(tokens.length);
       expect(tokens.length).toBeGreaterThanOrEqual(8);
     }
-    expect(allCuratedTokens()).toHaveLength(50);
+    expect(allCuratedTokens()).toHaveLength(79);
   });
 
   it("maps readable chain names in links both ways", () => {

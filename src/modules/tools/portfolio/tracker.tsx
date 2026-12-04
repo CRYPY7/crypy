@@ -91,6 +91,9 @@ const chainColor: Record<string, string> = {
   base: "#2f6bff",
   arbitrum: "#2a9fd6",
   polygon: "#8247e5",
+  optimism: "#ff0420",
+  avalanche: "#e84142",
+  linea: "#61dfff",
 };
 const PARALLEL = 4;
 /** Safety checks are heavier (GoPlus and on-chain scans per chain): fewer at once, behind the balances. */

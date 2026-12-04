@@ -12,7 +12,7 @@ export async function Workspace({ locale }: { locale: Locale }) {
       strings={t.raw("utilities.txPreview") as TxPreviewStrings}
       common={t.raw("utilities.common") as CommonStrings}
       chains={liveChains
-        .filter((c) => c.family === "evm")
+        .filter((c) => c.family === "evm" && c.capabilities.simulate)
         .map((c) => ({ key: c.key, name: t(`chains.${c.key}`), id: c.evmChainId }))}
       locale={locale}
     />

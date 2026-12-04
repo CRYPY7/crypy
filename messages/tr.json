@@ -2,7 +2,7 @@
   "meta": {
     "siteName": "CRYPY",
     "title": "CRYPY — Cüzdan güvenliği ve araştırma araç seti",
-    "description": "Güvenmeden önce her cüzdanı, tokenı veya işlemi kontrol edin: Ethereum, BNB Chain, Base, Arbitrum ve Polygon. Ücretsiz, emanetsiz, cüzdan gerekmez."
+    "description": "Güvenmeden önce her cüzdanı, tokenı veya işlemi kontrol edin: Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea. Ücretsiz."
   },
   "common": {
     "skipToContent": "İçeriğe geç",
@@ -176,7 +176,7 @@
         },
         {
           "q": "Hangi ağlar ve borsalar kapsanıyor?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum ve Polygon. Alım-satım testi her ağdaki ana borsaları v2 ve v3 havuzlarıyla kullanır (ağa göre Uniswap, PancakeSwap, SushiSwap, Biswap ve QuickSwap); likidite bu borsalardan ve BNB Chain'de birkaç borsadan daha okunur."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea. Alım-satım testi her ağdaki ana borsaları v2 ve v3 havuzlarıyla kullanır (ağa göre Uniswap, PancakeSwap, SushiSwap, Biswap, QuickSwap, Trader Joe ve Pangolin); likidite bu borsalardan ve BNB Chain'de birkaç borsadan daha okunur."
         }
       ],
       "seoTitle": "Token Tarayıcı: Honeypot, Vergi ve Rug Pull | CRYPY",
@@ -196,7 +196,7 @@
         "Neyin kontrol edildiği ve neyin eksik olabileceği açıkça belirtilir"
       ],
       "seoTitle": "Token Onay Kontrolü: Bulun ve İptal Edin | CRYPY",
-      "seoDescription": "Ethereum, BNB Chain, Base, Arbitrum ve Polygon'da hangi kontratların tokenlarınızı harcayabileceğini görün ve riskli onayları cüzdanınızda iptal edin.",
+      "seoDescription": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea'da tokenlarınızı harcayabilecek kontratları görün, riskli onayları iptal edin.",
       "howTo": [
         "Bir cüzdan adresi yapıştırın veya cüzdanınızı bağlayıp \"Bağlı cüzdanımı kontrol et\"i seçin. Bağlanmak isteğe bağlıdır ve asla imza istemez.",
         "CRYPY cüzdanın onaylarını desteklenen tüm ağlarda bulur ve her birini zincirden okur.",
@@ -226,7 +226,7 @@
         },
         {
           "q": "Hangi ağlar kapsanıyor?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum ve Polygon."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea."
         }
       ]
     },
@@ -237,7 +237,7 @@
       "input": "Herhangi bir cüzdan adresi",
       "cta": "Bakiyeleri görüntüle",
       "features": [
-        "Ethereum, BNB Chain, Base, Arbitrum ve Polygon'da coin ve token bakiyeleri tek seferde",
+        "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea'da coin ve token bakiyeleri tek seferde",
         "Güvenilir fiyat varsa USD değeri, asla uydurma değil",
         "Ağ başına ve toplam tutarlar",
         "Olası spam tokenlar varsayılan olarak gizli, nedeniyle birlikte",
@@ -268,11 +268,11 @@
         },
         {
           "q": "Hangi ağlar kontrol ediliyor?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum ve Polygon. Aynı adres her ağda farklı coin ve tokenlar tutabilir, bu yüzden her ağ ayrı gösterilir."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea. Aynı adres her ağda farklı coin ve tokenlar tutabilir, bu yüzden her ağ ayrı gösterilir."
         }
       ],
       "seoTitle": "USD Değeriyle Cüzdan Bakiyesi Kontrolü | CRYPY",
-      "seoDescription": "Herhangi bir cüzdanın Ethereum, BNB Chain, Base, Arbitrum ve Polygon'daki coin ve token bakiyelerini USD değeriyle görün. Ücretsiz."
+      "seoDescription": "Herhangi bir cüzdanın Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea'daki coin ve token bakiyelerini USD değeriyle görün. Ücretsiz."
     },
     "address-analyzer": {
       "name": "Adres Analizi",
@@ -310,11 +310,11 @@
         },
         {
           "q": "Kontratların yaptığı transferler dahil mi?",
-          "a": "Ethereum ve Polygon'da kontratların gönderdiği coinler (dahili transferler) dahildir. BNB Chain, Base ve Arbitrum'da eksik olabilirler ve sayfa bunu söyler."
+          "a": "Ethereum ve Polygon'da kontratların gönderdiği coinler (dahili transferler) dahildir. BNB Chain, Base, Arbitrum, Optimism, Avalanche ve Linea'da eksik olabilirler ve sayfa bunu söyler."
         },
         {
           "q": "Hangi ağlar kapsanıyor?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum ve Polygon."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea."
         }
       ]
     },
@@ -327,7 +327,7 @@
       "features": [
         "Kendi etiketlerinizle birden çok cüzdan, hesap gerekmez (ücretsiz 5, ücretsiz girişle 10, Pro ile 50)",
         "Yalnızca bu tarayıcıda saklanır: listeniz ve etiketleriniz CRYPY'nin sunucusunda asla tutulmaz",
-        "Ethereum, BNB Chain, Base, Arbitrum ve Polygon genelinde tek toplam",
+        "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea genelinde tek toplam",
         "Ağa göre, cüzdana göre ve ağlar arasında birleştirilmiş en büyük varlıklar",
         "Cüzdan başına dikkat gerektiren onaylar ve GoPlus'ın işaretlediği tokenlar",
         "Son bakışınızdan bu yana değişim ve CSV dışa aktarma"
@@ -400,7 +400,7 @@
         },
         {
           "q": "Hangi ağlar destekleniyor?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum ve Polygon. Bu sayfadaki tablo her ağda hangi bölümlerin çalıştığını tam olarak gösterir."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea. Bu sayfadaki tablo her ağda hangi bölümlerin çalıştığını tam olarak gösterir."
         }
       ],
       "seoTitle": "İşlem Kontrolü: İşlem Durumu ve Ayrıntılar | CRYPY",
@@ -419,8 +419,8 @@
         "12 saniyede bir yenilenir ve ne zaman güncellendiğini gösterir",
         "Gas ve gas fiyatından herhangi bir ücreti kendiniz hesaplayın"
       ],
-      "seoTitle": "Gas Takipçisi: 5 Ağda Canlı Gwei Fiyatları | CRYPY",
-      "seoDescription": "Ethereum, BNB Chain, Base, Arbitrum ve Polygon için gwei cinsinden canlı gas fiyatları ve gönderme, takas veya onayın USD maliyeti.",
+      "seoTitle": "Gas Takipçisi: 8 Ağda Canlı Gwei Fiyatları | CRYPY",
+      "seoDescription": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea için gwei cinsinden canlı gas fiyatları ve gönderme, takas veya onayın USD maliyeti.",
       "howTo": [
         "Sayfayı açın: fiyatlar desteklenen tüm ağlar için yüklenir ve 12 saniyede bir yenilenir.",
         "Bir hız seçin: bekleyebiliyorsanız düşük, çoğu işlem için ortalama, hızlı geçmesi gerekiyorsa yüksek.",
@@ -440,7 +440,7 @@
           "a": "Doğrudan her ağdan okunan yakın tarihli bloklardan: bir sonraki bloğun taban ücreti artı işlemlerin gerçekte ödediği bahşişler, üç seviyede."
         },
         {
-          "q": "Base ve Arbitrum maliyetleri neden ek bir kısım içeriyor?",
+          "q": "Base, Optimism ve Arbitrum maliyetleri neden ek bir kısım içeriyor?",
           "a": "Bu ağlarda ücretin bir kısmı işlem verilerini Ethereum'da yayınlamak için ödenir. CRYPY'nin maliyetleri, zincirden okunan bu kısmın tahminini içerir."
         },
         {
@@ -628,7 +628,7 @@
         "Gerçek blok zamanlarından okunur, asla tahmin edilmez (gelecek tarihler tahmin olarak işaretlenir)"
       ],
       "seoTitle": "Tarihe Göre Blok Numarası ve Zaman Damgası | CRYPY",
-      "seoDescription": "Ethereum, BNB Chain, Base, Arbitrum ve Polygon'da herhangi bir tarihin bloğunu, herhangi bir bloğun tarihini bulun ve Unix zaman damgalarını dönüştürün.",
+      "seoDescription": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea'da bir tarihin bloğunu, bir bloğun tarihini bulun; Unix zamanını dönüştürün.",
       "howTo": [
         "O andaki bloğu her ağda bulmak için bir tarih ve saat girin.",
         "Veya bir blok numarası girip bir ağ seçerek o bloğun ne zaman üretildiğini görün.",
@@ -653,7 +653,7 @@
         },
         {
           "q": "Hangi ağlar kapsanıyor?",
-          "a": "Ethereum, BNB Chain, Base, Arbitrum ve Polygon."
+          "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea."
         }
       ]
     },
@@ -708,7 +708,7 @@
       "features": [
         "İsteğe bağlı etiketlerle CSV veya TXT listesi yapıştırın, yazın ya da yükleyin",
         "Yazım hataları, kopyalar ve yanlış sağlama toplamları taramadan önce yakalanır",
-        "Ethereum, BNB Chain, Base, Arbitrum ve Polygon: yerel coin artı en fazla 5 token",
+        "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea: yerel coin artı en fazla 5 token",
         "Her parti aynı blokta, doğrudan zincirden okunur",
         "Toplamlar, zincir üstü fiyatlarla USD değerleri, sıralama ve filtreler",
         "Excel, CSV veya JSON olarak dışa aktarın ya da bakiyesi olan veya olmayan adresleri kopyalayın"
@@ -733,7 +733,7 @@
         },
         {
           "q": "Kaç adres kontrol edebilirim?",
-          "a": "Hesap olmadan ücretsiz: CRYPY sunucularında tarama başına 50 cüzdan (günde 3 tarama) veya tarayıcınızda 100. Cüzdanınızla giriş yaparak 100 ve 200 cüzdan (günde 10 tarama) elde edin. CRYPY Pro her iki yolla da 10.000 cüzdana kadar tarar. Tarama kredileri, ücretsiz limitinizin üzerindeki cüzdanları ve günün ücretsiz taramalarından sonraki taramaları karşılar (cüzdan başına 1 kredi). Her tarama 5 ağdan herhangi birini, yerel coin ve en fazla 5 tokenla kapsar."
+          "a": "Hesap olmadan ücretsiz: CRYPY sunucularında tarama başına 50 cüzdan (günde 3 tarama) veya tarayıcınızda 100. Cüzdanınızla giriş yaparak 100 ve 200 cüzdan (günde 10 tarama) elde edin. CRYPY Pro her iki yolla da 10.000 cüzdana kadar tarar. Tarama kredileri, ücretsiz limitinizin üzerindeki cüzdanları ve günün ücretsiz taramalarından sonraki taramaları karşılar (cüzdan başına 1 kredi). Her tarama 8 ağdan herhangi birini, yerel coin ve en fazla 5 tokenla kapsar."
         },
         {
           "q": "Bir adres neden kontrat olarak gösteriliyor?",
@@ -741,7 +741,7 @@
         }
       ],
       "seoTitle": "Toplu Cüzdan Bakiyesi Kontrolü: Çok Sayıda Adres | CRYPY",
-      "seoDescription": "Ethereum, BNB Chain, Base, Arbitrum ve Polygon'da çok sayıda adresin coin ve token bakiyelerini tek seferde kontrol edin ve sonuçları dışa aktarın. Başlamak ücretsiz."
+      "seoDescription": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea'da çok sayıda adresin bakiyelerini tek seferde kontrol edin ve dışa aktarın."
     },
     "token-valuation": {
       "name": "Token arzı ve değerleme hesaplayıcısı",
@@ -1566,7 +1566,7 @@
     "add-network": {
       "name": "Cüzdana Ağ Ekle",
       "question": "BNB Chain, Base veya Polygon'u MetaMask'e nasıl eklerim?",
-      "description": "BNB Chain, Base, Arbitrum veya Polygon'u doğru zincir kimliği, RPC ve gezginle tek tıkla MetaMask, Trust Wallet ve diğer cüzdanlara ekleyin.",
+      "description": "BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche veya Linea'yı doğru zincir kimliği, RPC ve gezginle tek tıkla MetaMask, Trust Wallet ve diğer cüzdanlara ekleyin.",
       "input": "Bir ağ",
       "cta": "Ağ ekle",
       "features": [
@@ -1598,13 +1598,13 @@
         }
       ],
       "seoTitle": "BNB Chain, Base, Polygon'u MetaMask'e Ekle | CRYPY",
-      "seoDescription": "BNB Chain, Base, Arbitrum veya Polygon'u doğru zincir kimliği, herkese açık RPC ve resmi gezginle tek tıkla MetaMask veya Trust Wallet'a ekleyin.",
+      "seoDescription": "BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche veya Linea'yı doğru zincir kimliği, RPC ve gezginle tek tıkla MetaMask veya Trust Wallet'a ekleyin.",
       "shortName": "Ağ Ekle"
     },
     "contract-reader": {
       "name": "Sözleşme Okuyucu",
       "question": "Bu akıllı sözleşme şu anda ne diyor?",
-      "description": "Ethereum, BNB Chain, Base, Arbitrum veya Polygon'daki doğrulanmış her akıllı sözleşmeyi cüzdan olmadan okuyun: sahip, arz, ücretler, bakiyeler ve diğer tüm okuma fonksiyonları.",
+      "description": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche veya Linea'daki doğrulanmış her akıllı sözleşmeyi cüzdan olmadan okuyun: sahip, arz, ücretler, bakiyeler ve diğer tüm okuma fonksiyonları.",
       "input": "Bir sözleşme adresi",
       "cta": "Sözleşmeyi oku",
       "features": [
@@ -1636,7 +1636,7 @@
         }
       ],
       "seoTitle": "Akıllı Sözleşme Okuyucu: Doğrulanmış Sözleşmeler | CRYPY",
-      "seoDescription": "Ethereum, BNB Chain, Base, Arbitrum veya Polygon'daki doğrulanmış her akıllı sözleşmeyi okuyun: sahip, arz, ücretler ve bakiyeler. Cüzdan gerekmez.",
+      "seoDescription": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche veya Linea'daki doğrulanmış her sözleşmeyi okuyun: sahip, arz, ücretler ve bakiyeler.",
       "shortName": "Sözleşme Okuyucu"
     },
     "tx-preview": {
@@ -1682,7 +1682,7 @@
         }
       ],
       "seoTitle": "İşlem Önizleme: İmzalamadan Önce Simüle Edin | CRYPY",
-      "seoDescription": "Ethereum, BNB Chain, Base, Arbitrum veya Polygon işlemini imzalamadan simüle edin: çıkan ve giren tokenlar, verilen onaylar ve tehlike işaretleri.",
+      "seoDescription": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism veya Linea işlemini imzalamadan simüle edin: çıkan ve giren tokenlar, onaylar ve tehlike işaretleri.",
       "shortName": "İşlem Önizleme"
     }
   },
@@ -1776,7 +1776,10 @@
     "bsc": "BNB Chain",
     "base": "Base",
     "arbitrum": "Arbitrum",
-    "polygon": "Polygon"
+    "polygon": "Polygon",
+    "optimism": "Optimism",
+    "avalanche": "Avalanche",
+    "linea": "Linea"
   },
   "entity": {
     "copy": "Kopyala",
@@ -3360,7 +3363,7 @@
     "back": "Geri",
     "connectedAs": "Bağlı",
     "network": "Ağ",
-    "unsupportedNetwork": "Bu ağ henüz desteklenmiyor. CRYPY; Ethereum, BNB Chain, Base, Arbitrum ve Polygon'u destekler.",
+    "unsupportedNetwork": "Bu ağ henüz desteklenmiyor. CRYPY; Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea'yı destekler.",
     "viewMyAddress": "Adresimi görüntüle",
     "disconnect": "Bağlantıyı kes",
     "close": "Kapat",
@@ -4115,7 +4118,7 @@
       "signingIn": "Cüzdanınız bekleniyor…",
       "noAccountNeeded": "Giriş yalnızca izleme listesi ve uyarılar için gerekir.",
       "errNoWallet": "Önce bir cüzdan bağlayın, sonra Giriş yap'a basın.",
-      "errChain": "Cüzdanınızı Ethereum, BNB Chain, Base, Arbitrum veya Polygon'a geçirip tekrar deneyin.",
+      "errChain": "Cüzdanınızı Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche veya Linea'ya geçirip tekrar deneyin.",
       "errRejected": "Mesajı cüzdanınızda reddettiniz. Hiçbir şey imzalanmadı.",
       "errRateLimited": "Bir dakikada çok fazla deneme. Biraz bekleyip tekrar deneyin.",
       "errSignInFailed": "Giriş yapılamadı. Tekrar deneyin; sorun devam ederse sayfayı yenileyin.",
@@ -5418,7 +5421,7 @@
   "seo": {
     "homeTitle": "CRYPY: Ücretsiz Kripto Cüzdan, Token ve İşlem Kontrolü",
     "toolsTitle": "Tüm Ücretsiz Kripto Cüzdan ve Token Araçları | CRYPY",
-    "toolsDescription": "Ethereum, BNB Chain, Base, Arbitrum ve Polygon'da cüzdan, token ve işlem kontrolü için 14 ücretsiz araç: token tarayıcı, onaylar, gas ve daha fazlası."
+    "toolsDescription": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea'da cüzdan, token ve işlem kontrolü için 14 ücretsiz araç: token, onay, gas."
   },
   "learn": {
     "seoTitle": "Kripto Güvenlik Rehberleri: Dolandırıcılık, Gas | CRYPY",
@@ -5572,12 +5575,75 @@
             "a": "Ortalama çoğu işlem için uygundur. Bekleyebiliyorsanız düşük, zamana duyarlı bir takas gibi hızlı geçmesi gerekiyorsa yüksek seçin."
           }
         ]
+      },
+      "optimism": {
+        "description": "Gwei cinsinden canlı Optimism gas fiyatı; Ethereum veri ücreti dahil ETH, token gönderme, onay ve takasın dolar maliyeti.",
+        "how": [
+          "Optimism, Ethereum üzerine kurulu bir rollup'tır. Her işlem Optimism'de küçük bir ağ ücreti (Ethereum'daki gibi taban ücret artı bahşiş) ve verilerini Ethereum'da yayınlamak için bir veri ücreti öder.",
+          "Her iki kısım da genellikle küçüktür. CRYPY'nin maliyetleri, zincirden okunan veri ücreti tahminini içerir. Optimism'de ücretler ETH ile ödenir."
+        ],
+        "faq": [
+          {
+            "q": "Optimism neden Ethereum'dan ucuz?",
+            "a": "Optimism birçok işlemi bir araya toplar ve Ethereum'a tek seferde yayınlar, böylece her işlem yalnızca küçük bir pay öder."
+          },
+          {
+            "q": "Ethereum veri ücreti nedir?",
+            "a": "Ücretinizin, işlem verilerinizi Ethereum'da yayınlamak için ödenen kısmı. Ethereum'un kendi ücretlerini izler, bu yüzden Ethereum sakinken daha düşüktür."
+          },
+          {
+            "q": "Optimism'de ETH gerekir mi?",
+            "a": "Evet. Optimism'deki ücretler Ethereum'daki değil, Optimism'deki ETH ile ödenir."
+          }
+        ]
+      },
+      "avalanche": {
+        "description": "Gwei cinsinden canlı Avalanche gas fiyatı; AVAX, token gönderme, onay ve takasın şu anki dolar maliyeti, doğrudan zincirden.",
+        "how": [
+          "Avalanche'ın C-Chain'i Ethereum gibi çalışır: her işlem yakılan bir taban ücret artı isteğe bağlı bir bahşiş öder. Ücretler AVAX ile ödenir.",
+          "Avalanche bir rollup değildir, bu yüzden ayrı bir Ethereum veri ücreti yoktur. Önemli olan burada gösterilen dolar maliyetidir."
+        ],
+        "faq": [
+          {
+            "q": "Avalanche'ta token göndermek için AVAX gerekir mi?",
+            "a": "Evet. USDC veya başka bir token gönderseniz bile C-Chain'deki her işlem AVAX ile ödenir."
+          },
+          {
+            "q": "C-Chain nedir?",
+            "a": "Avalanche'ın Ethereum uyumlu zinciri; MetaMask gibi cüzdanlar ve çoğu token buradadır. CRYPY gas ve bakiyeleri C-Chain'den okur."
+          },
+          {
+            "q": "Hangi hızı seçmeliyim?",
+            "a": "Ortalama çoğu işlem için uygundur. Bekleyebiliyorsanız düşük, zamana duyarlı bir takas gibi hızlı geçmesi gerekiyorsa yüksek seçin."
+          }
+        ]
+      },
+      "linea": {
+        "description": "Gwei cinsinden canlı Linea gas fiyatı; ETH, token gönderme, onay ve takasın şu anki dolar maliyeti, doğrudan zincirden.",
+        "how": [
+          "Linea, Ethereum üzerine kurulu bir rollup'tır. Gas fiyatı, verileri Ethereum'da yayınlama maliyetini zaten içerir, bu yüzden ayrı bir veri ücreti yoktur.",
+          "Her işlem, Ethereum'daki gibi taban ücret artı bahşiş öder. Linea'da ücretler ETH ile ödenir."
+        ],
+        "faq": [
+          {
+            "q": "Linea neden Ethereum'dan ucuz?",
+            "a": "Linea birçok işlemi bir araya toplar ve Ethereum'da tek seferde kanıtlar, böylece her işlem yalnızca küçük bir pay öder."
+          },
+          {
+            "q": "Linea'da ETH gerekir mi?",
+            "a": "Evet. Linea'daki ücretler Ethereum'daki değil, Linea'daki ETH ile ödenir."
+          },
+          {
+            "q": "Hangi hızı seçmeliyim?",
+            "a": "Ortalama çoğu işlem için uygundur. Bekleyebiliyorsanız düşük, zamana duyarlı bir takas gibi hızlı geçmesi gerekiyorsa yüksek seçin."
+          }
+        ]
       }
     }
   },
   "tokenChecks": {
     "seoTitle": "Token Güvenlik Kontrolleri: Günlük Testler | CRYPY",
-    "seoDescription": "5 ağda bilinen 50 tokenın günlük otomatik güvenlik kontrolü: satılabilir mi, alım ve satım vergileri, sahip yetkileri ve likidite.",
+    "seoDescription": "8 ağda bilinen 79 tokenın günlük otomatik güvenlik kontrolü: satılabilir mi, alım ve satım vergileri, sahip yetkileri ve likidite.",
     "nav": "Token kontrolleri",
     "title": "Token güvenlik kontrolleri",
     "intro": "CRYPY'nin bilinen tokenlar için her gün yeniden çalışan otomatik kontrolleri: satılabilir mi, ne kadar vergi alıyor, sahip neleri değiştirebilir ve likidite kimde. Sonuçlar sinyaldir, bir tokenın güvenli olduğu sözü asla değildir.",
@@ -5704,7 +5770,7 @@
       "beta": "Beta",
       "soon": "Yakında",
       "liveTools": "{count} araç, yukarıda listelendi",
-      "liveChains": "Ethereum, BNB Chain, Base, Arbitrum ve Polygon",
+      "liveChains": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea",
       "liveAlerts": "Telegram cüzdan uyarıları",
       "betaSite": "Sitenin tamamı herkese açık beta: sonuçlar gerçek, tasarım hâlâ değişebilir",
       "soonItems": [

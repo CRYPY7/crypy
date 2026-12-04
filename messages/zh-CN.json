@@ -2,7 +2,7 @@
   "meta": {
     "siteName": "CRYPY",
     "title": "CRYPY — 钱包安全与研究工具箱",
-    "description": "在信任之前，先检查任何钱包、代币或交易。支持 Ethereum、BNB Chain、Base、Arbitrum 和 Polygon。免费、非托管，无需连接钱包。"
+    "description": "在信任之前，先检查任何钱包、代币或交易。支持 Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea。免费、非托管，无需连接钱包。"
   },
   "common": {
     "skipToContent": "跳到主要内容",
@@ -176,7 +176,7 @@
         },
         {
           "q": "覆盖哪些网络和交易所？",
-          "a": "Ethereum、BNB Chain、Base、Arbitrum 和 Polygon。买卖测试使用每条链上的主要交易所，包括 v2 和 v3 池子（视链而定，有 Uniswap、PancakeSwap、SushiSwap、Biswap 和 QuickSwap）；流动性从这些交易所读取，BNB Chain 上还会读取另外几家。"
+          "a": "Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea。买卖测试使用每条链上的主要交易所，包括 v2 和 v3 池子（视链而定，有 Uniswap、PancakeSwap、SushiSwap、Biswap、QuickSwap、Trader Joe 和 Pangolin）；流动性从这些交易所读取，BNB Chain 上还会读取另外几家。"
         }
       ],
       "seoTitle": "代币扫描：貔貅盘、税费与跑路检测 | CRYPY",
@@ -196,7 +196,7 @@
         "清楚说明哪些已检查、哪些可能遗漏"
       ],
       "seoTitle": "授权检查：查找并撤销代币授权 | CRYPY",
-      "seoDescription": "查看 Ethereum、BNB Chain、Base、Arbitrum 和 Polygon 上哪些合约可以动用您的代币，并在钱包中撤销有风险的授权。",
+      "seoDescription": "查看 Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea 上哪些合约可以动用您的代币，并在钱包中撤销有风险的授权。",
       "howTo": [
         "粘贴钱包地址，或连接钱包后选择\"检查我已连接的钱包\"。连接是可选的，绝不会要求签名。",
         "CRYPY 会在所有支持的链上查找该钱包的授权，并逐一在链上读取。",
@@ -226,7 +226,7 @@
         },
         {
           "q": "覆盖哪些网络？",
-          "a": "Ethereum、BNB Chain、Base、Arbitrum 和 Polygon。"
+          "a": "Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea。"
         }
       ]
     },
@@ -237,7 +237,7 @@
       "input": "任意钱包地址",
       "cta": "查看余额",
       "features": [
-        "一次查看 Ethereum、BNB Chain、Base、Arbitrum 和 Polygon 上的原生币和代币余额",
+        "一次查看 Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea 上的原生币和代币余额",
         "有可靠价格时显示美元价值，从不编造",
         "按网络和合计的总额",
         "疑似垃圾代币默认隐藏，并说明原因",
@@ -268,11 +268,11 @@
         },
         {
           "q": "检查哪些网络？",
-          "a": "Ethereum、BNB Chain、Base、Arbitrum 和 Polygon。同一个地址在每个网络上可能持有不同的币和代币，所以每个网络分开显示。"
+          "a": "Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea。同一个地址在每个网络上可能持有不同的币和代币，所以每个网络分开显示。"
         }
       ],
       "seoTitle": "钱包余额查询：以美元计价 | CRYPY",
-      "seoDescription": "查看任意钱包在 Ethereum、BNB Chain、Base、Arbitrum 和 Polygon 上的原生币和代币余额及美元价值。免费。"
+      "seoDescription": "查看任意钱包在 Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea 上的原生币和代币余额及美元价值。免费。"
     },
     "address-analyzer": {
       "name": "地址分析",
@@ -310,11 +310,11 @@
         },
         {
           "q": "包括合约发起的转账吗？",
-          "a": "在 Ethereum 和 Polygon 上，包括由合约发送的原生币（内部转账）。在 BNB Chain、Base 和 Arbitrum 上可能遗漏，页面会说明。"
+          "a": "在 Ethereum 和 Polygon 上，包括由合约发送的原生币（内部转账）。在 BNB Chain、Base、Arbitrum、Optimism、Avalanche 和 Linea 上可能遗漏，页面会说明。"
         },
         {
           "q": "覆盖哪些网络？",
-          "a": "Ethereum、BNB Chain、Base、Arbitrum 和 Polygon。"
+          "a": "Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea。"
         }
       ]
     },
@@ -327,7 +327,7 @@
       "features": [
         "多个钱包并使用您自己的标签，无需账户（免费 5 个，免费登录后 10 个，Pro 50 个）",
         "只保存在此浏览器中：您的列表和标签从不保存在 CRYPY 的服务器上",
-        "Ethereum、BNB Chain、Base、Arbitrum 和 Polygon 的合计总额",
+        "Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea 的合计总额",
         "按网络、按钱包，以及跨网络合并的主要持仓",
         "每个钱包需要注意的授权和被 GoPlus 标记的代币",
         "与上次查看相比的变化，以及导出 CSV"
@@ -400,7 +400,7 @@
         },
         {
           "q": "支持哪些网络？",
-          "a": "Ethereum、BNB Chain、Base、Arbitrum 和 Polygon。本页的表格准确列出了每个网络支持哪些部分。"
+          "a": "Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea。本页的表格准确列出了每个网络支持哪些部分。"
         }
       ],
       "seoTitle": "交易检查：交易状态与详情 | CRYPY",
@@ -419,8 +419,8 @@
         "每 12 秒刷新一次，并显示更新时间",
         "根据 gas 和 gas 价格自己计算任意手续费"
       ],
-      "seoTitle": "Gas 追踪器：5 条链的 gwei 价格 | CRYPY",
-      "seoDescription": "Ethereum、BNB Chain、Base、Arbitrum 和 Polygon 的实时 Gas 价格（gwei），以及发送、兑换或授权的美元成本。",
+      "seoTitle": "Gas 追踪器：8 条链的 gwei 价格 | CRYPY",
+      "seoDescription": "Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea 的实时 Gas 价格（gwei），以及发送、兑换或授权的美元成本。",
       "howTo": [
         "打开页面：所有支持网络的价格会加载，并每 12 秒刷新一次。",
         "选择速度：能等就选低档，大多数交易选中档，需要尽快完成时选高档。",
@@ -440,7 +440,7 @@
           "a": "根据直接从每个网络读取的近期区块：下一个区块的基础费，加上交易实际支付的小费，分三档。"
         },
         {
-          "q": "为什么 Base 和 Arbitrum 的成本包含额外部分？",
+          "q": "为什么 Base、Optimism 和 Arbitrum 的成本包含额外部分？",
           "a": "在这些网络上，部分费用用于把交易数据发布到 Ethereum。CRYPY 的成本包含从链上读取的这部分费用估算。"
         },
         {
@@ -628,7 +628,7 @@
         "读取真实的区块时间，从不估算（未来日期会标记为估算）"
       ],
       "seoTitle": "按日期查区块号与时间戳转换 | CRYPY",
-      "seoDescription": "查找任意日期在 Ethereum、BNB Chain、Base、Arbitrum 和 Polygon 上的区块、任意区块的时间，并转换 Unix 时间戳。",
+      "seoDescription": "查找任意日期在 Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea 上的区块、任意区块的时间，并转换 Unix 时间戳。",
       "howTo": [
         "输入日期和时间，查找每个网络上该时刻的区块。",
         "或输入区块号并选择网络，查看该区块的产生时间。",
@@ -653,7 +653,7 @@
         },
         {
           "q": "覆盖哪些网络？",
-          "a": "Ethereum、BNB Chain、Base、Arbitrum 和 Polygon。"
+          "a": "Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea。"
         }
       ]
     },
@@ -708,7 +708,7 @@
       "features": [
         "粘贴、输入或上传 CSV 或 TXT 列表，可附标签",
         "扫描前识别输入错误、重复和错误的校验和",
-        "Ethereum、BNB Chain、Base、Arbitrum 和 Polygon：原生币加最多 5 个代币",
+        "Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea：原生币加最多 5 个代币",
         "每批都在同一区块直接从链上读取",
         "总额、按链上价格计算的美元价值、排序和筛选",
         "导出为 Excel、CSV 或 JSON，或复制有余额或无余额的地址"
@@ -733,7 +733,7 @@
         },
         {
           "q": "我能检查多少个地址？",
-          "a": "无需账户即可免费使用：在 CRYPY 服务器上每次扫描 50 个钱包（每天 3 次），或在浏览器中每次 100 个。用钱包登录后分别为 100 和 200 个（每天 10 次）。CRYPY Pro 两种方式都最多可扫描 10,000 个钱包。扫描额度可用于超出免费上限的钱包，以及当天免费次数用完后的扫描（每个钱包 1 个额度）。每次扫描都可覆盖 5 个网络中的任意一个，包括原生币和最多 5 个代币。"
+          "a": "无需账户即可免费使用：在 CRYPY 服务器上每次扫描 50 个钱包（每天 3 次），或在浏览器中每次 100 个。用钱包登录后分别为 100 和 200 个（每天 10 次）。CRYPY Pro 两种方式都最多可扫描 10,000 个钱包。扫描额度可用于超出免费上限的钱包，以及当天免费次数用完后的扫描（每个钱包 1 个额度）。每次扫描都可覆盖 8 个网络中的任意一个，包括原生币和最多 5 个代币。"
         },
         {
           "q": "为什么某个地址显示为合约？",
@@ -741,7 +741,7 @@
         }
       ],
       "seoTitle": "批量钱包余额查询：一次查多个地址 | CRYPY",
-      "seoDescription": "一次性查询多个地址在 Ethereum、BNB Chain、Base、Arbitrum 和 Polygon 上的币和代币余额，并导出结果。免费开始使用。"
+      "seoDescription": "一次性查询多个地址在 Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea 上的币和代币余额，并导出结果。免费开始使用。"
     },
     "token-valuation": {
       "name": "代币供应量与估值计算器",
@@ -1566,7 +1566,7 @@
     "add-network": {
       "name": "添加网络到钱包",
       "question": "如何把 BNB Chain、Base 或 Polygon 添加到 MetaMask？",
-      "description": "一键把 BNB Chain、Base、Arbitrum 或 Polygon 添加到 MetaMask、Trust Wallet 等钱包，链 ID、RPC 和浏览器都准确无误。",
+      "description": "一键把 BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 或 Linea 添加到 MetaMask、Trust Wallet 等钱包，链 ID、RPC 和浏览器都准确无误。",
       "input": "一个网络",
       "cta": "添加网络",
       "features": [
@@ -1598,13 +1598,13 @@
         }
       ],
       "seoTitle": "一键添加 BNB Chain、Base、Polygon 到 MetaMask | CRYPY",
-      "seoDescription": "一键把 BNB Chain、Base、Arbitrum 或 Polygon 添加到 MetaMask 或 Trust Wallet，链 ID、公共 RPC 和官方浏览器准确无误。",
+      "seoDescription": "一键把 BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 或 Linea 添加到 MetaMask 或 Trust Wallet，链 ID、公共 RPC 和官方浏览器准确无误。",
       "shortName": "添加网络"
     },
     "contract-reader": {
       "name": "合约读取器",
       "question": "这个智能合约现在显示什么？",
-      "description": "无需钱包即可读取 Ethereum、BNB Chain、Base、Arbitrum 或 Polygon 上任何已验证的智能合约：所有者、供应量、费用、余额以及其他所有读取函数。",
+      "description": "无需钱包即可读取 Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 或 Linea 上任何已验证的智能合约：所有者、供应量、费用、余额以及其他所有读取函数。",
       "input": "一个合约地址",
       "cta": "读取合约",
       "features": [
@@ -1636,7 +1636,7 @@
         }
       ],
       "seoTitle": "智能合约读取器：读取任何已验证合约 | CRYPY",
-      "seoDescription": "读取 Ethereum、BNB Chain、Base、Arbitrum 或 Polygon 上任何已验证的智能合约：所有者、供应量、费用和余额。只读，无需钱包。",
+      "seoDescription": "读取 Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 或 Linea 上任何已验证的智能合约：所有者、供应量、费用和余额。只读，无需钱包。",
       "shortName": "合约读取器"
     },
     "tx-preview": {
@@ -1682,7 +1682,7 @@
         }
       ],
       "seoTitle": "交易预览：签名前先模拟交易 | CRYPY",
-      "seoDescription": "在签名前模拟以太坊、BNB Chain、Base、Arbitrum 或 Polygon 交易：查看转出和转入的代币、授予的授权和危险信号。",
+      "seoDescription": "在签名前模拟以太坊、BNB Chain、Base、Arbitrum、Polygon、Optimism 或 Linea 交易：查看转出和转入的代币、授予的授权和危险信号。",
       "shortName": "交易预览"
     }
   },
@@ -1776,7 +1776,10 @@
     "bsc": "BNB Chain",
     "base": "Base",
     "arbitrum": "Arbitrum",
-    "polygon": "Polygon"
+    "polygon": "Polygon",
+    "optimism": "Optimism",
+    "avalanche": "Avalanche",
+    "linea": "Linea"
   },
   "entity": {
     "copy": "复制",
@@ -3360,7 +3363,7 @@
     "back": "返回",
     "connectedAs": "已连接",
     "network": "网络",
-    "unsupportedNetwork": "暂不支持此网络。CRYPY 支持 Ethereum、BNB Chain、Base、Arbitrum 和 Polygon。",
+    "unsupportedNetwork": "暂不支持此网络。CRYPY 支持 Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea。",
     "viewMyAddress": "查看我的地址",
     "disconnect": "断开连接",
     "close": "关闭",
@@ -4115,7 +4118,7 @@
       "signingIn": "正在等待您的钱包…",
       "noAccountNeeded": "只有监控列表和提醒才需要登录。",
       "errNoWallet": "请先连接钱包，然后点击登录。",
-      "errChain": "请将钱包切换到 Ethereum、BNB Chain、Base、Arbitrum 或 Polygon，然后重试。",
+      "errChain": "请将钱包切换到 Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 或 Linea，然后重试。",
       "errRejected": "您在钱包中拒绝了这条消息。没有签名任何内容。",
       "errRateLimited": "一分钟内尝试次数过多。请稍候再试。",
       "errSignInFailed": "登录失败。请重试；如果一直失败，请刷新页面。",
@@ -5418,7 +5421,7 @@
   "seo": {
     "homeTitle": "CRYPY：免费加密钱包、代币和交易检查工具",
     "toolsTitle": "全部免费加密钱包和代币工具 | CRYPY",
-    "toolsDescription": "14 个免费工具，检查 Ethereum、BNB Chain、Base、Arbitrum 和 Polygon 上的钱包、代币和交易：代币扫描、授权、Gas 等。"
+    "toolsDescription": "14 个免费工具，检查 Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea 上的钱包、代币和交易：代币扫描、授权、Gas 等。"
   },
   "learn": {
     "seoTitle": "加密安全指南：骗局、授权、Gas | CRYPY",
@@ -5572,12 +5575,75 @@
             "a": "大多数交易选中档即可。能等就选低档，必须尽快完成时（比如对时间敏感的兑换）选高档。"
           }
         ]
+      },
+      "optimism": {
+        "description": "以 gwei 计的 Optimism 实时 Gas 价格，以及发送 ETH、代币、授权和兑换的美元成本，包含 Ethereum 数据费。",
+        "how": [
+          "Optimism 是建立在 Ethereum 上的 Rollup。每笔交易在 Optimism 上支付一小笔网络费（与 Ethereum 一样是基础费加小费），外加将数据发布到 Ethereum 的数据费。",
+          "这两部分通常都很少。CRYPY 的成本包含从链上读取的数据费估算。Optimism 上的手续费用 ETH 支付。"
+        ],
+        "faq": [
+          {
+            "q": "为什么 Optimism 比 Ethereum 便宜？",
+            "a": "Optimism 把许多交易打包在一起，一次性发布到 Ethereum，所以每笔交易只分摊一小部分。"
+          },
+          {
+            "q": "什么是 Ethereum 数据费？",
+            "a": "您手续费中用于把交易数据发布到 Ethereum 的那部分。它随 Ethereum 自身的费用变化，Ethereum 不拥挤时更低。"
+          },
+          {
+            "q": "在 Optimism 上需要 ETH 吗？",
+            "a": "需要。Optimism 上的手续费用 Optimism 上的 ETH 支付，而不是 Ethereum 上的。"
+          }
+        ]
+      },
+      "avalanche": {
+        "description": "以 gwei 计的 Avalanche 实时 Gas 价格，以及当前发送 AVAX、代币、授权和兑换的美元成本，直接从链上读取。",
+        "how": [
+          "Avalanche 的 C-Chain 与 Ethereum 的工作方式相同：每笔交易支付会被销毁的基础费，外加可选的小费。手续费用 AVAX 支付。",
+          "Avalanche 不是 Rollup，因此没有单独的 Ethereum 数据费。真正重要的是这里显示的美元成本。"
+        ],
+        "faq": [
+          {
+            "q": "在 Avalanche 上发送代币需要 AVAX 吗？",
+            "a": "需要。C-Chain 上的每笔交易都用 AVAX 支付，即使您发送的是 USDC 或其他代币。"
+          },
+          {
+            "q": "什么是 C-Chain？",
+            "a": "Avalanche 上兼容 Ethereum 的链，MetaMask 等钱包和大多数代币都在这里。CRYPY 读取的是 C-Chain 上的 Gas 和余额。"
+          },
+          {
+            "q": "我该选哪个速度？",
+            "a": "大多数交易选中档即可。能等就选低档，必须尽快完成时（比如对时间敏感的兑换）选高档。"
+          }
+        ]
+      },
+      "linea": {
+        "description": "以 gwei 计的 Linea 实时 Gas 价格，以及当前发送 ETH、代币、授权和兑换的美元成本，直接从链上读取。",
+        "how": [
+          "Linea 是建立在 Ethereum 上的 Rollup。它的 Gas 价格已包含把数据发布到 Ethereum 的成本，因此没有单独的数据费。",
+          "与 Ethereum 一样，每笔交易支付基础费加小费。Linea 上的手续费用 ETH 支付。"
+        ],
+        "faq": [
+          {
+            "q": "为什么 Linea 比 Ethereum 便宜？",
+            "a": "Linea 把许多交易打包在一起，一次性在 Ethereum 上证明，所以每笔交易只分摊一小部分。"
+          },
+          {
+            "q": "在 Linea 上需要 ETH 吗？",
+            "a": "需要。Linea 上的手续费用 Linea 上的 ETH 支付，而不是 Ethereum 上的。"
+          },
+          {
+            "q": "我该选哪个速度？",
+            "a": "大多数交易选中档即可。能等就选低档，必须尽快完成时（比如对时间敏感的兑换）选高档。"
+          }
+        ]
       }
     }
   },
   "tokenChecks": {
     "seoTitle": "代币安全检查：每日骗局与税费测试 | CRYPY",
-    "seoDescription": "每天对 5 条链上 50 个知名代币进行自动安全检查：能否卖出、买卖税、所有者权限和流动性。",
+    "seoDescription": "每天对 8 条链上 79 个知名代币进行自动安全检查：能否卖出、买卖税、所有者权限和流动性。",
     "nav": "代币检查",
     "title": "代币安全检查",
     "intro": "CRYPY 对知名代币的自动检查，每天重新运行：能否卖出、收多少税、所有者能改什么、谁持有流动性。结果仅为信号，绝不承诺代币安全。",
@@ -5704,7 +5770,7 @@
       "beta": "测试版",
       "soon": "即将推出",
       "liveTools": "{count} 个工具，见上方列表",
-      "liveChains": "Ethereum、BNB Chain、Base、Arbitrum 和 Polygon",
+      "liveChains": "Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea",
       "liveAlerts": "Telegram 钱包提醒",
       "betaSite": "整个网站处于公开测试阶段：结果是真实的，设计仍可能变化",
       "soonItems": [

@@ -12,17 +12,25 @@ import { dexDeployments, wrappedNative } from "@/server/chains/evm/security/dex-
 import { type AbiEntry, powersFromSource } from "@/server/chains/evm/security/source";
 
 const live = process.env.LIVE === "1";
-const routerAbi = parseAbi(["function factory() view returns (address)", "function WETH() view returns (address)"]);
+const routerAbi = parseAbi([
+  "function factory() view returns (address)",
+  "function WETH() view returns (address)",
+  "function WAVAX() view returns (address)",
+]);
 const run = (chain: string, address: string) => evmAdapter.getTokenSecurity!(getChain(chain)!, address);
 
 describe.skipIf(!live)("token security (live)", () => {
   it("every registered router uses its factory and the chain's wrapped coin", async () => {
-    for (const key of ["ethereum", "bsc", "base", "arbitrum", "polygon"] as const) {
+    for (const key of ["ethereum", "bsc", "base", "arbitrum", "polygon", "optimism", "avalanche", "linea"] as const) {
       const client = getEvmClient(getChain(key)!);
       for (const dex of dexDeployments[key].filter((d) => d.router)) {
+        const router = getAddress(dex.router!);
         const [factory, weth] = await Promise.all([
-          client.readContract({ address: getAddress(dex.router!), abi: routerAbi, functionName: "factory" }),
-          client.readContract({ address: getAddress(dex.router!), abi: routerAbi, functionName: "WETH" }),
+          client.readContract({ address: router, abi: routerAbi, functionName: "factory" }),
+          // Trader Joe and Pangolin on Avalanche name it WAVAX().
+          client
+            .readContract({ address: router, abi: routerAbi, functionName: "WETH" })
+            .catch(() => client.readContract({ address: router, abi: routerAbi, functionName: "WAVAX" })),
         ]);
         expect([dex.name, factory.toLowerCase(), weth.toLowerCase()]).toEqual([
           dex.name,

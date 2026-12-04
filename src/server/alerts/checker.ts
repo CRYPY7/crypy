@@ -61,9 +61,27 @@ import { enqueueAlerts } from "./store";
  */
 
 /** Blocks behind the tip before the checker reads them (reorganisation margin). */
-const CONFIRMATIONS: Record<string, bigint> = { ethereum: 2n, bsc: 3n, base: 5n, arbitrum: 10n, polygon: 16n };
+const CONFIRMATIONS: Record<string, bigint> = {
+  ethereum: 2n,
+  bsc: 3n,
+  base: 5n,
+  arbitrum: 10n,
+  polygon: 16n,
+  optimism: 5n,
+  avalanche: 3n,
+  linea: 5n,
+};
 /** Approximate block times, for how far back to look after the server was off. */
-const BLOCK_MS: Record<string, number> = { ethereum: 12_000, bsc: 750, base: 2_000, arbitrum: 250, polygon: 2_000 };
+const BLOCK_MS: Record<string, number> = {
+  ethereum: 12_000,
+  bsc: 750,
+  base: 2_000,
+  arbitrum: 250,
+  polygon: 2_000,
+  optimism: 2_000,
+  avalanche: 1_500,
+  linea: 2_000,
+};
 /** After a pause, look back at most this far; older events are not alerted (they'd be stale). */
 const MAX_LOOKBACK_MS = 15 * 60_000;
 const ADDRESS_BATCH = 100;

@@ -27,6 +27,9 @@ export const batchAssets: readonly BatchAssetDef[] = [
       base: { address: "0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2", decimals: 6 },
       arbitrum: { address: "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9", decimals: 6 },
       polygon: { address: "0xc2132D05D31c914a87C6611C10748AEb04B58e8F", decimals: 6 },
+      optimism: { address: "0x94b008aA00579c1307B0EF2c499aD98a8ce58e58", decimals: 6 },
+      avalanche: { address: "0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7", decimals: 6 },
+      linea: { address: "0xA219439258ca9da29E9Cc4cE5596924745e12B93", decimals: 6 },
     },
   },
   {
@@ -39,6 +42,9 @@ export const batchAssets: readonly BatchAssetDef[] = [
       base: { address: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", decimals: 6 },
       arbitrum: { address: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831", decimals: 6 },
       polygon: { address: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359", decimals: 6 },
+      optimism: { address: "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85", decimals: 6 },
+      avalanche: { address: "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E", decimals: 6 },
+      linea: { address: "0x176211869cA2b568f2A7D4EE941E073a821EE1ff", decimals: 6 },
     },
   },
   {
@@ -51,6 +57,9 @@ export const batchAssets: readonly BatchAssetDef[] = [
       base: { address: "0x50c5725949A6F0c72E6C4a641F24049A917DB0Cb", decimals: 18 },
       arbitrum: { address: "0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1", decimals: 18 },
       polygon: { address: "0x8f3Cf7ad23Cd3CaDbD9735AFf958023239c6A063", decimals: 18 },
+      optimism: { address: "0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1", decimals: 18 },
+      avalanche: { address: "0xd586E7F844cEa2F87f50152665BCbc2C279D8d70", decimals: 18 },
+      linea: { address: "0x4AF15ec2A0BD43Db75dd04E62FAA3B8EF36b00d5", decimals: 18 },
     },
   },
   {
@@ -74,6 +83,9 @@ export const batchAssets: readonly BatchAssetDef[] = [
       base: { address: "0x4200000000000000000000000000000000000006", decimals: 18 },
       arbitrum: { address: "0x82aF49447D8a07e3bd95BD0d56f35241523fBab1", decimals: 18 },
       polygon: { address: "0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619", decimals: 18 },
+      optimism: { address: "0x4200000000000000000000000000000000000006", decimals: 18 },
+      avalanche: { address: "0x49D5c2BdFfac6CE2BFdB6640F4F80f226bc10bAB", decimals: 18 },
+      linea: { address: "0xe5D7C2a44FfDDf6b295A15c148167daaAf5Cf34f", decimals: 18 },
     },
   },
   {
@@ -90,6 +102,8 @@ export const batchAssets: readonly BatchAssetDef[] = [
       ethereum: { address: "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599", decimals: 8 },
       arbitrum: { address: "0x2f2a2543B76A4166549F7aaB2e75Bef0aefC5B0f", decimals: 8 },
       polygon: { address: "0x1BFD67037B42Cf73acF2047067bd4F2C47D9BfD6", decimals: 8 },
+      optimism: { address: "0x68f180fcCe6836688e9084f035309E29Bf0A2095", decimals: 8 },
+      linea: { address: "0x3aAB2285ddcDdaD8edf438C1bAB47e1a9D05a9b4", decimals: 8 },
     },
   },
   {
@@ -111,6 +125,30 @@ export const batchAssets: readonly BatchAssetDef[] = [
     chains: { arbitrum: { address: "0x912CE59144191C1204E64559FE8253a0e49E6548", decimals: 18 } },
   },
   {
+    key: "op",
+    symbol: "OP",
+    name: "Optimism",
+    chains: { optimism: { address: "0x4200000000000000000000000000000000000042", decimals: 18 } },
+  },
+  {
+    key: "wavax",
+    symbol: "WAVAX",
+    name: "Wrapped AVAX",
+    chains: { avalanche: { address: "0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7", decimals: 18 } },
+  },
+  {
+    key: "btcb-avax",
+    symbol: "BTC.b",
+    name: "Bitcoin (Avalanche bridge)",
+    chains: { avalanche: { address: "0x152b9d0FdC40C096757F570A51E494bd4b943E50", decimals: 8 } },
+  },
+  {
+    key: "linea",
+    symbol: "LINEA",
+    name: "Linea",
+    chains: { linea: { address: "0x1789e0043623282D5DCc7F213d703C6D8BAfBB04", decimals: 18 } },
+  },
+  {
     key: "btcb",
     symbol: "BTCB",
     name: "Binance-Peg BTCB",
@@ -130,6 +168,8 @@ export const batchAssets: readonly BatchAssetDef[] = [
       ethereum: { address: "0x514910771AF9Ca656af840dff83E8264EcF986CA", decimals: 18 },
       arbitrum: { address: "0xf97f4df75117a78c1A5a0DBb814Af92458539FB4", decimals: 18 },
       polygon: { address: "0x53E0bca35eC356BD5ddDFebbD1Fc0fD03FaBad39", decimals: 18 },
+      optimism: { address: "0x350a791Bfc2C21F9Ed5d10980Dad2e2638ffa7f6", decimals: 18 },
+      avalanche: { address: "0x5947BB275c521040051D82396192181b413227A3", decimals: 18 },
     },
   },
   {

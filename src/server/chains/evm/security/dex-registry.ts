@@ -181,6 +181,78 @@ export const dexDeployments: Record<ChainKey, DexDeployment[]> = {
       positionManager: "0xC36442b4a4522E871399CD717aBDD847Ab11FE88",
     },
   ],
+  // Optimism, Avalanche, Linea: routers' factory() and position managers' factory() checked on-chain 2026-12-04.
+  optimism: [
+    {
+      name: "Uniswap v2",
+      protocol: "uniswap-v2",
+      factory: "0x0c3c1c532F1e39EdF36BE9Fe0bE1410313E074Bf",
+      router: "0x4A7b5Da61326A6379179b40d00F57E5bbDC962c2",
+    },
+    {
+      name: "Uniswap v3",
+      protocol: "uniswap-v3",
+      factory: "0x1F98431c8aD98523631AE4a59f267346ea31F984",
+      fees: [100, 500, 3000, 10000],
+      positionManager: "0xC36442b4a4522E871399CD717aBDD847Ab11FE88",
+    },
+  ],
+  avalanche: [
+    // Trader Joe and Pangolin routers name the wrapped coin WAVAX() instead of WETH(); the trade test doesn't read it.
+    {
+      name: "Trader Joe",
+      protocol: "uniswap-v2",
+      factory: "0x9Ad6C38BE94206cA50bb0d90783181662f0Cfa10",
+      router: "0x60aE616a2155Ee3d9A68541Ba4544862310933d4",
+    },
+    {
+      name: "Pangolin",
+      protocol: "uniswap-v2",
+      factory: "0xefa94DE7a4656D787667C749f7E1223D71E9FD88",
+      router: "0xE54Ca86531e17Ef3616d22Ca28b0D458b6C89106",
+    },
+    {
+      name: "Uniswap v2",
+      protocol: "uniswap-v2",
+      factory: "0x9e5A52f57b3038F1B8EeE45F28b3C1967e22799C",
+      router: "0x4752ba5DBc23f44D87826276BF6Fd6b1C372aD24",
+    },
+    {
+      name: "Uniswap v3",
+      protocol: "uniswap-v3",
+      factory: "0x740b1c1de25031C31FF4fC9A62f554A55cdC1baD",
+      fees: [100, 500, 3000, 10000],
+      positionManager: "0x655C406EBFa14EE2006250925e54ec43AD184f8B",
+    },
+  ],
+  linea: [
+    {
+      name: "PancakeSwap v2",
+      protocol: "uniswap-v2",
+      factory: "0x02a84c1b3BBD7401a5f7fa98a384EBC70bB5749E",
+      router: "0x8cFe327CEc66d1C090Dd72bd0FF11d690C33a2Eb",
+    },
+    {
+      name: "SushiSwap",
+      protocol: "uniswap-v2",
+      factory: "0xFbc12984689e5f15626Bad03Ad60160Fe98B303C",
+      router: "0x2ABf469074dc0b54d793850807E6eb5Faf2625b1",
+    },
+    {
+      name: "PancakeSwap v3",
+      protocol: "uniswap-v3",
+      factory: "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+      fees: [100, 500, 2500, 10000],
+      positionManager: "0x46A15B0b27311cedF172AB29E4f4766fbE7F4364",
+    },
+    {
+      name: "Uniswap v3",
+      protocol: "uniswap-v3",
+      factory: "0x31FAfd4889FA1269F7a13A66eE0fB458f27D72A9",
+      fees: [100, 500, 3000, 10000],
+      positionManager: "0x4615C383F85D0a2BbED973d83ccecf5CB7121463",
+    },
+  ],
 };
 
 /** Tokens a pool can be paired with (the price engine's quote tokens: stablecoins and the wrapped native coin). */
@@ -195,4 +267,7 @@ export const tradeTestSize: Record<ChainKey, bigint> = {
   base: 5_000_000_000_000_000n, // 0.005 ETH
   arbitrum: 5_000_000_000_000_000n, // 0.005 ETH
   polygon: 100_000_000_000_000_000_000n, // 100 POL (≈ $7.5 at $0.075)
+  optimism: 5_000_000_000_000_000n, // 0.005 ETH
+  avalanche: 500_000_000_000_000_000n, // 0.5 AVAX
+  linea: 5_000_000_000_000_000n, // 0.005 ETH
 };

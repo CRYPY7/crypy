@@ -1,5 +1,5 @@
 import { createConfig, createStorage, http } from "wagmi";
-import { arbitrum, base, bsc, mainnet, polygon } from "wagmi/chains";
+import { arbitrum, avalanche, base, bsc, linea, mainnet, optimism, polygon } from "wagmi/chains";
 import { injected } from "wagmi/connectors/injected";
 import { walletConnect } from "wagmi/connectors/walletConnect";
 import { type ChainKey, chains } from "@/config/chains";
@@ -16,7 +16,7 @@ const rpc = (key: ChainKey) => chains.find((chain) => chain.key === key)?.public
 export function createWalletConfig() {
   const projectId = publicEnv.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID;
   return createConfig({
-    chains: [mainnet, bsc, base, arbitrum, polygon],
+    chains: [mainnet, bsc, base, arbitrum, polygon, optimism, avalanche, linea],
     multiInjectedProviderDiscovery: true,
     connectors: [
       injected({ shimDisconnect: true }),
@@ -41,6 +41,9 @@ export function createWalletConfig() {
       [base.id]: http(rpc("base")),
       [arbitrum.id]: http(rpc("arbitrum")),
       [polygon.id]: http(rpc("polygon")),
+      [optimism.id]: http(rpc("optimism")),
+      [avalanche.id]: http(rpc("avalanche")),
+      [linea.id]: http(rpc("linea")),
     },
     storage: createStorage({ storage: typeof window === "undefined" ? undefined : window.localStorage, key: "crypy" }),
     // "ssr: true" makes wagmi restore sessions after rendering, avoiding render-time state updates.

@@ -8,6 +8,9 @@ export const chainSlugs: Record<string, string> = {
   base: "base",
   arbitrum: "arbitrum",
   polygon: "polygon",
+  optimism: "optimism",
+  avalanche: "avalanche",
+  linea: "linea",
 };
 
 export function chainKeyFromSlug(slug: string): string | undefined {
@@ -86,6 +89,41 @@ export const curatedTokens: Record<string, readonly CuratedToken[]> = {
     { slug: "link", symbol: "LINK", address: "0x53E0bca35eC356BD5ddDFebbD1Fc0fD03FaBad39" },
     { slug: "aave", symbol: "AAVE", address: "0xD6DF932A45C0f255f85145f286eA0b292B21C90B" },
     { slug: "uni", symbol: "UNI", address: "0xb33EaAd8d922B1083446DC23f610c2567fB5180f" },
+  ],
+  optimism: [
+    { slug: "usdc", symbol: "USDC", address: "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85" },
+    { slug: "usdt", symbol: "USDT", address: "0x94b008aA00579c1307B0EF2c499aD98a8ce58e58" },
+    { slug: "weth", symbol: "WETH", address: "0x4200000000000000000000000000000000000006" },
+    { slug: "usdc-e", symbol: "USDC.e", address: "0x7F5c764cBc14f9669B88837ca1490cCa17c31607" },
+    { slug: "dai", symbol: "DAI", address: "0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1" },
+    { slug: "wbtc", symbol: "WBTC", address: "0x68f180fcCe6836688e9084f035309E29Bf0A2095" },
+    { slug: "op", symbol: "OP", address: "0x4200000000000000000000000000000000000042" },
+    { slug: "wsteth", symbol: "wstETH", address: "0x1F32b1c2345538c0c6f582fCB022739c4A194Ebb" },
+    { slug: "velo", symbol: "VELO", address: "0x9560e827aF36c94D2Ac33a39bCE1Fe78631088Db" },
+    { slug: "link", symbol: "LINK", address: "0x350a791Bfc2C21F9Ed5d10980Dad2e2638ffa7f6" },
+  ],
+  avalanche: [
+    { slug: "usdc", symbol: "USDC", address: "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E" },
+    { slug: "usdt", symbol: "USDt", address: "0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7" },
+    { slug: "wavax", symbol: "WAVAX", address: "0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7" },
+    { slug: "usdc-e", symbol: "USDC.e", address: "0xA7D7079b0FEaD91F3e65f86E8915Cb59c1a4C664" },
+    { slug: "weth-e", symbol: "WETH.e", address: "0x49D5c2BdFfac6CE2BFdB6640F4F80f226bc10bAB" },
+    { slug: "btc-b", symbol: "BTC.b", address: "0x152b9d0FdC40C096757F570A51E494bd4b943E50" },
+    { slug: "dai-e", symbol: "DAI.e", address: "0xd586E7F844cEa2F87f50152665BCbc2C279D8d70" },
+    { slug: "joe", symbol: "JOE", address: "0x6e84a6216eA6dACC71eE8E6b0a5B7322EEbC0fDd" },
+    { slug: "savax", symbol: "sAVAX", address: "0x2b2C81e08f1Af8835a78Bb2A90AE924ACE0eA4bE" },
+    { slug: "link-e", symbol: "LINK.e", address: "0x5947BB275c521040051D82396192181b413227A3" },
+  ],
+  linea: [
+    { slug: "usdc", symbol: "USDC", address: "0x176211869cA2b568f2A7D4EE941E073a821EE1ff" },
+    { slug: "usdt", symbol: "USDT", address: "0xA219439258ca9da29E9Cc4cE5596924745e12B93" },
+    { slug: "weth", symbol: "WETH", address: "0xe5D7C2a44FfDDf6b295A15c148167daaAf5Cf34f" },
+    { slug: "dai", symbol: "DAI", address: "0x4AF15ec2A0BD43Db75dd04E62FAA3B8EF36b00d5" },
+    { slug: "wbtc", symbol: "WBTC", address: "0x3aAB2285ddcDdaD8edf438C1bAB47e1a9D05a9b4" },
+    { slug: "wsteth", symbol: "wstETH", address: "0xB5beDd42000b71FddE22D3eE8a79Bd49A568fC8F" },
+    { slug: "linea", symbol: "LINEA", address: "0x1789e0043623282D5DCc7F213d703C6D8BAfBB04" },
+    { slug: "weeth", symbol: "weETH", address: "0x1Bf74C010E6320bab11e2e5A532b5AC15e0b8aA6" },
+    { slug: "ezeth", symbol: "ezETH", address: "0x2416092f143378750bb29b79eD961ab195CcEea5" },
   ],
 };
 

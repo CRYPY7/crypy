@@ -21,6 +21,9 @@ const contentSecurityPolicy = [
     "https://ethereum-rpc.publicnode.com https://eth.drpc.org https://bsc-rpc.publicnode.com https://bsc-dataseed.bnbchain.org",
     "https://base-rpc.publicnode.com https://mainnet.base.org https://base.drpc.org https://arb1.arbitrum.io",
     "https://arbitrum-one-rpc.publicnode.com https://polygon-bor-rpc.publicnode.com https://polygon.drpc.org",
+    "https://optimism-rpc.publicnode.com https://mainnet.optimism.io https://optimism.drpc.org",
+    "https://avalanche-c-chain-rpc.publicnode.com https://api.avax.network",
+    "https://rpc.linea.build https://linea-rpc.publicnode.com https://linea.drpc.org",
     // ("Scan in my browser" reads balances from these same public nodes; tests/unit/csp.test.ts keeps them in step.)
     // WalletConnect relay and services (only used after the user chooses WalletConnect)
     "wss://relay.walletconnect.org wss://relay.walletconnect.com https://*.walletconnect.org https://*.walletconnect.com https://api.web3modal.org https://*.reown.com",

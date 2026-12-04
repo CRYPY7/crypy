@@ -113,6 +113,62 @@ export const chainDex: Record<ChainKey, ChainDex> = {
       { name: "QuickSwap", protocol: "v2", factory: "0x5757371414417b8C6CAad45bAeF941aBc7d3Ab32" },
     ],
   },
+  // Optimism, Avalanche, Linea: factories checked on-chain 2026-12-04 (each lists a wrapped-native–USDC pool).
+  optimism: {
+    quotes: [
+      { address: "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85", decimals: 6, role: "stable" }, // USDC
+      { address: "0x94b008aA00579c1307B0EF2c499aD98a8ce58e58", decimals: 6, role: "stable" }, // USDT
+      { address: "0x4200000000000000000000000000000000000006", decimals: 18, role: "wrapped-native" }, // WETH
+    ],
+    dexes: [
+      {
+        name: "Uniswap v3",
+        protocol: "v3",
+        factory: "0x1F98431c8aD98523631AE4a59f267346ea31F984",
+        fees: [100, 500, 3000, 10000],
+      },
+      { name: "Uniswap v2", protocol: "v2", factory: "0x0c3c1c532F1e39EdF36BE9Fe0bE1410313E074Bf" },
+    ],
+  },
+  avalanche: {
+    quotes: [
+      { address: "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E", decimals: 6, role: "stable" }, // USDC
+      { address: "0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7", decimals: 6, role: "stable" }, // USDt
+      { address: "0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7", decimals: 18, role: "wrapped-native" }, // WAVAX
+    ],
+    dexes: [
+      { name: "Trader Joe", protocol: "v2", factory: "0x9Ad6C38BE94206cA50bb0d90783181662f0Cfa10" },
+      {
+        name: "Uniswap v3",
+        protocol: "v3",
+        factory: "0x740b1c1de25031C31FF4fC9A62f554A55cdC1baD",
+        fees: [100, 500, 3000, 10000],
+      },
+      { name: "Pangolin", protocol: "v2", factory: "0xefa94DE7a4656D787667C749f7E1223D71E9FD88" },
+    ],
+  },
+  linea: {
+    quotes: [
+      { address: "0x176211869cA2b568f2A7D4EE941E073a821EE1ff", decimals: 6, role: "stable" }, // USDC
+      { address: "0xA219439258ca9da29E9Cc4cE5596924745e12B93", decimals: 6, role: "stable" }, // USDT
+      { address: "0xe5D7C2a44FfDDf6b295A15c148167daaAf5Cf34f", decimals: 18, role: "wrapped-native" }, // WETH
+    ],
+    dexes: [
+      {
+        name: "PancakeSwap v3",
+        protocol: "v3",
+        factory: "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+        fees: [100, 500, 2500, 10000],
+      },
+      {
+        name: "Uniswap v3",
+        protocol: "v3",
+        factory: "0x31FAfd4889FA1269F7a13A66eE0fB458f27D72A9",
+        fees: [100, 500, 3000, 10000],
+      },
+      { name: "PancakeSwap v2", protocol: "v2", factory: "0x02a84c1b3BBD7401a5f7fa98a384EBC70bB5749E" },
+    ],
+  },
 };
 
 /**
@@ -143,5 +199,14 @@ export const poolFactories: Record<ChainKey, { name: string; protocol: "v2" | "v
     ...chainDex.polygon.dexes.map(({ name, protocol, factory }) => ({ name, protocol, factory })),
     { name: "SushiSwap", protocol: "v2", factory: "0xc35DADB65012eC5796536bD9864eD8773aBc74C4" },
     { name: "Uniswap v2", protocol: "v2", factory: "0x9e5A52f57b3038F1B8EeE45F28b3C1967e22799C" },
+  ],
+  optimism: [...chainDex.optimism.dexes.map(({ name, protocol, factory }) => ({ name, protocol, factory }))],
+  avalanche: [
+    ...chainDex.avalanche.dexes.map(({ name, protocol, factory }) => ({ name, protocol, factory })),
+    { name: "Uniswap v2", protocol: "v2", factory: "0x9e5A52f57b3038F1B8EeE45F28b3C1967e22799C" },
+  ],
+  linea: [
+    ...chainDex.linea.dexes.map(({ name, protocol, factory }) => ({ name, protocol, factory })),
+    { name: "SushiSwap", protocol: "v2", factory: "0xFbc12984689e5f15626Bad03Ad60160Fe98B303C" },
   ],
 };

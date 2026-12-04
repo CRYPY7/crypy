@@ -57,12 +57,12 @@ const actions = Object.keys(TYPICAL_BYTES) as GasAction[];
 
 /**
  * Rollups charge for posting the transaction to Ethereum on top of gas:
- * - Base (OP stack): the GasPriceOracle predeploy's getL1FeeUpperBound(size), an upper bound by design;
+ * - Base and Optimism (OP stack): the GasPriceOracle predeploy's getL1FeeUpperBound(size), an upper bound by design;
  * - Arbitrum: ArbGasInfo.getPricesInWei()[1], the price per byte of Ethereum data (often 0 since blobs).
  * Other chains: null (no separate data fee).
  */
 async function readL1Fees(client: PublicClient, chainKey: string): Promise<Record<GasAction, number> | null> {
-  if (chainKey === "base") {
+  if (chainKey === "base" || chainKey === "optimism") {
     const results = await client.multicall({
       allowFailure: false,
       contracts: actions.map((a) => ({
