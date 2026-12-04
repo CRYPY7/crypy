@@ -146,7 +146,101 @@ export type TxProtocolEvent =
       sender: string;
       paymaster: string;
       success: boolean;
+    }
+  /**
+   * A lending market's own event (Aave v3 pools, Compound v3 markets), read by its exact signature. Who emitted it is
+   * checked against the protocol registry before it is used (F-034).
+   */
+  | {
+      type: "lending";
+      logIndex: number;
+      emitter: string;
+      family: "aave-v3" | "compound-v3";
+      action: TxLendingAction;
+      /** The token supplied, withdrawn, borrowed or repaid; null for a Compound v3 market's base token. */
+      asset: string | null;
+      /** Whose position changed. */
+      account: string;
+      /** Who paid the tokens in or received them. */
+      actor: string;
+      amount: string;
+    }
+  /** Seaport's OrderFulfilled: one order filled (F-034). Items are what the event itself lists. */
+  | {
+      type: "nft-order";
+      logIndex: number;
+      emitter: string;
+      offerer: string;
+      recipient: string;
+      offer: TxOrderItem[];
+      consideration: TxOrderItem[];
     };
+
+export type TxLendingAction =
+  | "supply"
+  | "withdraw"
+  | "borrow"
+  | "repay"
+  /** Compound v3 base token: the same event is used for a deposit and for paying back a loan. */
+  | "supply-or-repay"
+  /** Compound v3 base token: the same event is used for a withdrawal and for a new loan. */
+  | "withdraw-or-borrow"
+  | "supply-collateral"
+  | "withdraw-collateral";
+
+export interface TxOrderItem {
+  kind: "native" | "erc20" | "erc721" | "erc1155";
+  /** Lower-case token contract; "native" for the coin. */
+  token: string;
+  tokenId: string;
+  amount: string;
+  /** Consideration items only: who receives it. */
+  recipient?: string;
+}
+
+/** F-033: the calls inside a batch transaction (Multicall, Universal Router, Safe), decoded from the full input. */
+export type TxBatchFormat = "multicall3" | "multicall" | "universal-router" | "safe-multisend" | "safe-call";
+
+export type TxBatchRisk =
+  | "unlimited-approval"
+  | "approval"
+  | "approval-for-all"
+  | "permit"
+  | "permit2"
+  | "ownership"
+  | "delegatecall";
+
+export interface TxBatchCall {
+  index: number;
+  /** Contract called; null for Universal Router commands (they run inside the router itself). */
+  target: string | null;
+  /** Coin value sent with the call (wei). */
+  value: string;
+  /** Multicall3 / Universal Router: the batch goes on when this call fails. Null when the format has no such flag. */
+  allowFailure: boolean | null;
+  /** Safe: run as a delegate call (with the Safe's own permissions). */
+  delegate: boolean;
+  /** Universal Router command byte and its name (null when the command isn't one we know). */
+  command: { code: number; name: string | null } | null;
+  /** Decoded against CRYPY's known-function list. */
+  call: import("@/modules/tools/tx-decoder/decode").DecodeResult | null;
+  /** Universal Router command inputs we read (same value shapes as decoded parameters). */
+  inputs: import("@/modules/tools/tx-decoder/decode").DecodedParam[] | null;
+  /** Unknown to the list but found in the target's verified source (Sourcify). */
+  abi: { name: string; signature: string } | null;
+  risks: TxBatchRisk[];
+  dataBytes: number;
+}
+
+export interface TxBatch {
+  format: TxBatchFormat;
+  /** The Safe that ran the calls (Safe formats). */
+  wallet: string | null;
+  calls: TxBatchCall[];
+  /** Calls in the batch (more than listed when cut). */
+  total: number;
+  truncated: boolean;
+}
 
 /** A liquidity pool seen in the transaction, with how we checked it. */
 export interface TxPool {
@@ -250,6 +344,8 @@ export interface TxDetails extends TxLookup {
   nativeBalance: { address: string; before: string; after: string } | null;
   /** Whether addresses seen in the transaction have code (lower-case keys); only addresses we checked. */
   codes: Record<string, boolean>;
+  /** F-033: calls inside a batch transaction; absent or null when it isn't one (or in readings saved before). */
+  batch?: TxBatch | null;
 }
 
 export interface ChainHead {

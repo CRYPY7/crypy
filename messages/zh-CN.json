@@ -2489,6 +2489,99 @@
           "title": "参与方（{count}）",
           "more": "{count, plural, one {再显示 # 个} other {再显示 # 个}}",
           "note": "角色来自这笔交易的事件。合约或钱包从链上读取；名称只是标签，不是安全检查。"
+        },
+        "named": {
+          "boxTitle": "本交易中的应用",
+          "registryNote": "只有在 CRYPY 已核对的合约列表中，或交易所 factory 确认的池子中，才会给出应用名称。名称只是标签，不是安全检查。",
+          "evidence": {
+            "event": "应用自己的事件",
+            "eventTip": "读取自应用列表内合约记录的事件（或其 factory 确认的池子）。",
+            "contract": "列表内合约",
+            "contractTip": "被调用的合约在 CRYPY 为该应用列出的名单中，金额是钱包真实的代币变动。"
+          },
+          "title": {
+            "swap": "在 {protocol} 上用 {out} 兑换了 {in}",
+            "supply": "向 {protocol} 存入了 {amount}",
+            "withdraw": "从 {protocol} 取出了 {amount}",
+            "borrow": "从 {protocol} 借入了 {amount}",
+            "repay": "向 {protocol} 偿还了 {amount}",
+            "supply-or-repay": "向 {protocol} 转入了 {amount}",
+            "withdraw-or-borrow": "从 {protocol} 转出了 {amount}",
+            "supply-collateral": "在 {protocol} 上添加了 {amount} 作为抵押品",
+            "withdraw-collateral": "从 {protocol} 取回了 {amount} 抵押品",
+            "bridge": "通过 {protocol} 跨链发送了 {amount}",
+            "nft-buy": "在 {protocol} 上以 {price} 买入了 {nft}",
+            "nft-buyNoPrice": "在 {protocol} 上买入了 {nft}",
+            "nft-buyMany": "在 {protocol} 上以 {price} 买入了 {count} 个 NFT",
+            "nft-buyManyNoPrice": "在 {protocol} 上买入了 {count} 个 NFT",
+            "nft-sell": "在 {protocol} 上以 {price} 卖出了 {nft}",
+            "nft-sellNoPrice": "在 {protocol} 上卖出了 {nft}",
+            "nft-sellMany": "在 {protocol} 上以 {price} 卖出了 {count} 个 NFT",
+            "nft-sellManyNoPrice": "在 {protocol} 上卖出了 {count} 个 NFT"
+          },
+          "sub": {
+            "event": "{protocol} 在它自己的事件中记录了这一点，事件来自 CRYPY 列表中的合约。",
+            "contract": "被调用的合约属于 {protocol}（CRYPY 列表）；金额是钱包真实的代币变动。",
+            "bridge": "这里不检查资金到达哪里：请在目标网络上查看同一个钱包。",
+            "ambiguous": "Compound v3 对存款和偿还借款（或取款和新借款）记录同一个事件，所以我们不判断是哪一种。",
+            "nftPrice": "价格是买家支付的总额，包含费用。",
+            "currencies": "{count, plural, other {部分款项以另外 # 种货币支付。}}"
+          }
+        },
+        "batch": {
+          "title": "{count, plural, other {本交易内的 # 个调用}}",
+          "format": {
+            "multicall3": "Multicall3 批量：一笔交易按顺序进行多个调用。",
+            "multicall": "multicall：合约一次运行自己的多个函数。",
+            "universal-router": "Universal Router 命令：路由器按顺序执行这些步骤。",
+            "safe-multisend": "Safe 批量发送：Safe 钱包 {wallet} 一起执行了这些调用。",
+            "safe-call": "Safe 交易：Safe 钱包 {wallet} 进行了这个调用。"
+          },
+          "riskNote": "{count, plural, other {有 # 个调用会改变权限或控制权。信任这笔交易前请先检查。}}",
+          "on": "调用",
+          "insideRouter": "在路由器内部",
+          "allowFailure": "可失败而不中断其余调用",
+          "value": "随调用发送 {amount}。",
+          "truncated": "显示 {total} 个调用中的前 {shown} 个。",
+          "coinOnlyTitle": "币转账",
+          "coinOnly": "只发送币，不调用任何函数。",
+          "unknownTitle": "未知函数 {selector}",
+          "unknown": "不在我们的已知函数列表中，也没有找到此合约的已验证源码，因此未解码。",
+          "abiFound": "在合约的已验证源码中找到（Sourcify）。我们只显示名称，不解释它的作用。",
+          "commandUnknownTitle": "命令 0x{code}",
+          "commandUnknown": "这不是我们已知的此路由器命令，因此不作解释。",
+          "commandOther": "我们给出名称但不作解释的路由器步骤。",
+          "nestedCall": "嵌套调用",
+          "unlimited": "无限",
+          "msgSender": "发送者",
+          "addressThis": "路由器",
+          "risk": {
+            "unlimited-approval": "无限授权",
+            "approval": "授权",
+            "approval-for-all": "NFT 全部访问权",
+            "permit": "签名 permit",
+            "permit2": "Permit2 权限",
+            "ownership": "所有权变更",
+            "delegatecall": "对列表外合约的 delegate call"
+          },
+          "commands": {
+            "V3_SWAP_EXACT_IN": "通过 Uniswap v3 类池子兑换确定数量。",
+            "V3_SWAP_EXACT_OUT": "通过 Uniswap v3 类池子兑换以获得确定数量。",
+            "V2_SWAP_EXACT_IN": "通过 Uniswap v2 类池子兑换确定数量。",
+            "V2_SWAP_EXACT_OUT": "通过 Uniswap v2 类池子兑换以获得确定数量。",
+            "V4_SWAP": "通过 Uniswap v4 池子兑换。",
+            "PERMIT2_PERMIT": "使用已签名的 Permit2 权限，允许某个支出方从钱包转走一种代币。",
+            "PERMIT2_PERMIT_BATCH": "对多种代币使用已签名的 Permit2 权限。",
+            "PERMIT2_TRANSFER_FROM": "通过 Permit2 从钱包转出代币。",
+            "PERMIT2_TRANSFER_FROM_BATCH": "通过 Permit2 从钱包转出多种代币。",
+            "SWEEP": "把路由器持有的某种代币全部发给接收方。",
+            "TRANSFER": "从路由器向接收方发送一定数量的代币。",
+            "PAY_PORTION": "按基点把代币的一部分付给接收方，通常是费用。",
+            "WRAP_ETH": "把币包装成包装代币（例如 ETH 变成 WETH）。",
+            "UNWRAP_WETH": "把包装代币换回币。",
+            "BALANCE_CHECK_ERC20": "检查某个地址至少持有最低数量的代币。",
+            "EXECUTE_SUB_PLAN": "执行一组嵌套命令。"
+          }
         }
       }
     },

@@ -26,6 +26,7 @@ import { formatUsd } from "@/lib/format/money";
 import { localePath } from "@/lib/routes";
 import type { EvidenceLevel } from "@/lib/tx/assets";
 import type { AssetAmount, Evidence, Interpretation, Party } from "@/lib/tx/interpret";
+import type { NamedAction } from "@/lib/tx/protocol";
 import { buildRoute } from "@/lib/tx/route";
 import { cn } from "@/lib/utils";
 import { eventTopics, protocolTopics } from "@/server/chains/evm/tx-logs";
@@ -122,6 +123,42 @@ function priceLabel(ctx: StoryContext) {
 
 // ---------- headline ----------
 
+const named = (ctx: StoryContext, key: string, values?: Record<string, string | number>) =>
+  ctx.t(`entity.tx.story.named.${key}`, values);
+
+/** The headline sentence for a named action ("Supplied 0.5 WBTC to Aave v3"). */
+export function namedTitle(ctx: StoryContext, action: NamedAction): string {
+  const values = {
+    protocol: action.protocol,
+    amount: formatAsset(ctx, action.amount),
+    out: formatAsset(ctx, action.amountOut),
+    in: formatAsset(ctx, action.amountIn),
+    nft: formatAsset(ctx, action.nft),
+    count: action.nftCount ?? 1,
+    price: formatAsset(ctx, action.price),
+  };
+  if (action.kind === "nft-buy" || action.kind === "nft-sell") {
+    const many = (action.nftCount ?? 1) > 1 ? "Many" : "";
+    const price = action.price ? "" : "NoPrice";
+    return named(ctx, `title.${action.kind}${many}${price}`, values);
+  }
+  return named(ctx, `title.${action.kind}`, values);
+}
+
+/** Extra sentences for the headline's second line. */
+export function namedNotes(ctx: StoryContext, action: NamedAction): string[] {
+  const notes = [named(ctx, `sub.${action.evidence}`, { protocol: action.protocol })];
+  if (action.kind === "bridge") notes.push(named(ctx, "sub.bridge"));
+  if (action.kind === "supply-or-repay" || action.kind === "withdraw-or-borrow")
+    notes.push(named(ctx, "sub.ambiguous"));
+  if (action.kind === "nft-buy" || action.kind === "nft-sell") {
+    if (action.price) notes.push(named(ctx, "sub.nftPrice"));
+    if ((action.priceCurrencies ?? 1) > 1)
+      notes.push(named(ctx, "sub.currencies", { count: action.priceCurrencies! - 1 }));
+  }
+  return notes;
+}
+
 function approvalMain(ctx: StoryContext) {
   return ctx.tx.approvals.find((a) => !a.revoke) ?? ctx.tx.approvals[0];
 }
@@ -181,6 +218,19 @@ export function headlineText(ctx: StoryContext): { title: string; sub: string } 
       title: s(t, "headline.failed", { intent: intentText(ctx) }),
       sub: fee ? s(t, "sub.failed", { fee }) : s(t, "sub.failedNoFee"),
     };
+  }
+
+  // F-034: an action named after its app (registry or verified pool) leads the headline.
+  const main = it.named[0];
+  if (main) {
+    const sub: string[] = [];
+    if (main.kind === "swap" && it.kind === "swap") {
+      sub.push(s(t, `sub.${(v.outCount ?? 1) > 1 || (v.inCount ?? 1) > 1 ? "swapMany" : "swap"}`, values));
+      if (v.app) sub.push(s(t, "sub.app", { app: v.app }));
+    }
+    sub.push(...namedNotes(ctx, main));
+    if (fee && tx.fee !== "0") sub.push(s(t, "sub.fee", { fee }));
+    return { title: namedTitle(ctx, main), sub: sub.join(" ") };
   }
 
   let titleKey: string = it.kind;

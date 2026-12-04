@@ -2489,6 +2489,99 @@
           "title": "Who was involved ({count})",
           "more": "{count, plural, one {Show # more} other {Show # more}}",
           "note": "Roles come from this transaction's events. Contract or wallet is read from the chain; a name is a label, not a safety check."
+        },
+        "named": {
+          "boxTitle": "Apps in this transaction",
+          "registryNote": "Apps are named only from CRYPY's list of their checked contracts or from a pool its exchange's factory confirms. A name is a label, not a safety check.",
+          "evidence": {
+            "event": "App's own event",
+            "eventTip": "Read from an event the app's own listed contract logged (or a pool its factory confirms).",
+            "contract": "Listed contract",
+            "contractTip": "The contract called is on CRYPY's list for this app, and the amounts are the wallet's real token movements."
+          },
+          "title": {
+            "swap": "Swapped {out} for {in} on {protocol}",
+            "supply": "Supplied {amount} to {protocol}",
+            "withdraw": "Withdrew {amount} from {protocol}",
+            "borrow": "Borrowed {amount} from {protocol}",
+            "repay": "Repaid {amount} to {protocol}",
+            "supply-or-repay": "Put {amount} into {protocol}",
+            "withdraw-or-borrow": "Took {amount} out of {protocol}",
+            "supply-collateral": "Added {amount} as collateral on {protocol}",
+            "withdraw-collateral": "Took back {amount} of collateral from {protocol}",
+            "bridge": "Sent {amount} to bridge with {protocol}",
+            "nft-buy": "Bought {nft} for {price} on {protocol}",
+            "nft-buyNoPrice": "Bought {nft} on {protocol}",
+            "nft-buyMany": "Bought {count} NFTs for {price} on {protocol}",
+            "nft-buyManyNoPrice": "Bought {count} NFTs on {protocol}",
+            "nft-sell": "Sold {nft} for {price} on {protocol}",
+            "nft-sellNoPrice": "Sold {nft} on {protocol}",
+            "nft-sellMany": "Sold {count} NFTs for {price} on {protocol}",
+            "nft-sellManyNoPrice": "Sold {count} NFTs on {protocol}"
+          },
+          "sub": {
+            "event": "{protocol} recorded this in its own event, from a contract on CRYPY's list for it.",
+            "contract": "The contract called belongs to {protocol} (CRYPY's list); the amounts are the wallet's real token movements.",
+            "bridge": "Where the funds arrive isn't checked here: look up the same wallet on the destination network.",
+            "ambiguous": "Compound v3 logs the same event for a deposit and a loan repayment (or a withdrawal and a new loan), so we don't say which.",
+            "nftPrice": "The price is the total the buyer paid, fees included.",
+            "currencies": "{count, plural, one {Part was paid in # other currency.} other {Part was paid in # other currencies.}}"
+          }
+        },
+        "batch": {
+          "title": "{count, plural, one {# call inside this transaction} other {# calls inside this transaction}}",
+          "format": {
+            "multicall3": "A Multicall3 batch: one transaction that makes several calls, in order.",
+            "multicall": "A multicall: the contract runs several of its own functions in one go.",
+            "universal-router": "Universal Router commands: the router runs these steps in order.",
+            "safe-multisend": "A Safe multi-send: the Safe wallet {wallet} ran these calls together.",
+            "safe-call": "A Safe transaction: the Safe wallet {wallet} made this call."
+          },
+          "riskNote": "{count, plural, one {# call changes permissions or control. Check it before trusting this transaction.} other {# calls change permissions or control. Check them before trusting this transaction.}}",
+          "on": "on",
+          "insideRouter": "inside the router",
+          "allowFailure": "May fail without stopping the rest",
+          "value": "Sends {amount} with the call.",
+          "truncated": "Showing the first {shown} of {total} calls.",
+          "coinOnlyTitle": "Coin transfer",
+          "coinOnly": "Only sends coins; no function is called.",
+          "unknownTitle": "Unknown function {selector}",
+          "unknown": "Not in our list of known functions, and no verified source was found for this contract, so it isn't decoded.",
+          "abiFound": "Found in the contract's verified source (Sourcify). We show its name only; we don't explain what it does.",
+          "commandUnknownTitle": "Command 0x{code}",
+          "commandUnknown": "Not a command we know for this router, so it isn't explained.",
+          "commandOther": "A router step we name but don't explain.",
+          "nestedCall": "nested call",
+          "unlimited": "unlimited",
+          "msgSender": "the sender",
+          "addressThis": "the router",
+          "risk": {
+            "unlimited-approval": "Unlimited approval",
+            "approval": "Approval",
+            "approval-for-all": "Full NFT access",
+            "permit": "Signed permit",
+            "permit2": "Permit2 permission",
+            "ownership": "Ownership change",
+            "delegatecall": "Delegate call to an unlisted contract"
+          },
+          "commands": {
+            "V3_SWAP_EXACT_IN": "Swap an exact amount through Uniswap v3-style pools.",
+            "V3_SWAP_EXACT_OUT": "Swap for an exact amount through Uniswap v3-style pools.",
+            "V2_SWAP_EXACT_IN": "Swap an exact amount through Uniswap v2-style pools.",
+            "V2_SWAP_EXACT_OUT": "Swap for an exact amount through Uniswap v2-style pools.",
+            "V4_SWAP": "Swap through Uniswap v4 pools.",
+            "PERMIT2_PERMIT": "Use a signed Permit2 permission that lets a spender move a token from the wallet.",
+            "PERMIT2_PERMIT_BATCH": "Use a signed Permit2 permission for several tokens.",
+            "PERMIT2_TRANSFER_FROM": "Move tokens from the wallet through Permit2.",
+            "PERMIT2_TRANSFER_FROM_BATCH": "Move several tokens from the wallet through Permit2.",
+            "SWEEP": "Send everything the router holds of a token to the recipient.",
+            "TRANSFER": "Send a token amount from the router to a recipient.",
+            "PAY_PORTION": "Pay a share of a token (in basis points) to a recipient, often a fee.",
+            "WRAP_ETH": "Wrap the coin into its wrapped token (for example ETH into WETH).",
+            "UNWRAP_WETH": "Unwrap the wrapped token back into the coin.",
+            "BALANCE_CHECK_ERC20": "Check that an address holds at least a minimum token balance.",
+            "EXECUTE_SUB_PLAN": "Run a nested list of commands."
+          }
         }
       }
     },

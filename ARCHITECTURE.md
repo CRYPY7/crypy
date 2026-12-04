@@ -1369,6 +1369,49 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
   Permit2. `cachedApprovals` is tagged `approvalsTag(owner)`; the status route calls `revalidateTag(tag, { expire: 0 })`
   once when the job is done.
 
+## 12zj. Transaction explainer part 2: protocol names and batch calls (F-034, F-033, 2026-12-04)
+
+- **Protocol registry (`config/protocols.ts`):** per network, address → `{ protocol, name, category }` with category
+  `dex | aggregator | bridge | lending | nft-market | batch`, plus how a contract is read (`lending`: `aave-v3`,
+  `aave-v3-gateway`, `compound-v3`, `venus`; `underlying` for Compound v3 base tokens and Venus markets; `seaport`;
+  `multisend`). Exchanges and aggregators already in `known-contracts.ts` are named from there (one list per fact).
+  Every address was checked on its network on 2026-12-04 (code present; `ADDRESSES_PROVIDER()`, `baseToken()`,
+  `underlying()` from the Venus Comptroller's `getAllMarkets()`, Stargate `token()`, Seaport `name()`; names from
+  Sourcify). Unlisted contracts are never named.
+- **Events (`server/chains/evm/tx-logs.ts`):** new `TxProtocolEvent` types `lending` (Aave v3 Supply / Withdraw /
+  Borrow / Repay; Compound v3 Supply / Withdraw / SupplyCollateral / WithdrawCollateral, with `account` = whose
+  position and `actor` = who paid or received) and `nft-order` (Seaport `OrderFulfilled`: offerer, recipient, offer
+  and consideration items, max 50 per side). Emitters are checked against the registry before use.
+- **Named actions (`lib/tx/protocol.ts`, pure):** `namedActions(tx, input, nativeSymbol)` → `NamedAction[]`, run by
+  `interpret()` (new field `Interpretation.named`; logs it explains leave the "unexplained" list). Order: Seaport
+  trades (buyer/seller from the order's sides; price = the payments in the order, fees included), lending events
+  (sender's own position, or through the listed Aave ETH gateway, where the coin is shown), Venus (call selector to a
+  listed market + the matching token movement), other NFT markets (listed market called + NFT and payment movements),
+  bridges (listed bridge called + assets left; destination not claimed), swaps (aggregator called → its name; else a
+  factory-verified pool's exchange; else the listed router's app). Evidence `event` (app's own event / verified pool)
+  or `contract` (listed contract + real movements). Compound v3 base-token events are ambiguous by design and are
+  shown as "put into" / "took out of".
+- **Batch decoder (`server/chains/evm/tx-batch.ts`, pure):** `decodeBatch(chain, to, input)` → `TxBatch | null` from
+  the full call data (new optional `TxDetails.batch`): Multicall3 (`aggregate`, `tryAggregate`, block variants,
+  `aggregate3`, `aggregate3Value`), `multicall(bytes[])` and its deadline / previous-blockhash variants (target = the
+  called contract), Universal Router `execute` (command byte & 0x3f, 0x80 = may fail; names only for listed Universal
+  Routers: the shared 0x00–0x0e set, then the v1 or v4 set for Uniswap's; inputs read for swaps, Permit2, sweep,
+  transfer, pay-portion, wrap/unwrap and balance check), Safe `execTransaction` (MultiSend packed lists unpacked;
+  otherwise one call). Inner calls use the known-function decoder; risks: approvals, unlimited approvals,
+  setApprovalForAll, permit, Permit2, ownership changes (also inside nested multicalls) and delegate calls to
+  contracts other than a listed MultiSend. At most 50 calls are listed (the total is kept).
+- **Verified ABI fallback (`server/chains/evm/tx.ts`):** inner calls still unknown are matched by selector against the
+  target's Sourcify ABI (`server/contracts/abi.ts`, free, cached 1 h) for at most 4 targets per transaction, in
+  parallel with round 2 and within the optional 2.5 s limit; only the function's name and signature are shown.
+- **UI (`components/entity/tx-explain.tsx`):** "Apps in this transaction" (each named action with its evidence chip)
+  and "N calls inside this transaction" (target, function or command, plain explanation, value, "may fail" and risk
+  chips, a warning line when any call changes permissions). The headline uses the first named action
+  (`entity.tx.story.named.*`); batch texts are `entity.tx.story.batch.*`, in en, es, pt-BR, ru, tr, vi, zh-CN.
+- **Tests:** `tests/unit/tx-explainer.test.ts` on real mainnet fixtures in `tests/fixtures/tx/` (saved with
+  `scripts/tx-fixture.mjs <chain> <hash> <name>`): Uniswap v3 (SwapRouter02 multicall), Universal Router ETH swap,
+  1inch v6 swap, Aave v3 supply and ETH gateway deposit, three Seaport trades, a Multicall3 `aggregate3Value` batch
+  and a Safe MultiSend; e2e in `tests/e2e/tx.spec.ts` (Aave supply headline, Safe multi-send calls).
+
 ## 13. Performance budget
 
 Rules added in M9 (accessibility and speed):

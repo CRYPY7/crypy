@@ -42,6 +42,7 @@ Last updated: 2026-12-04
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
 | Batch Scanner: balances at a past date or block (Pro)   | ✅ Built 2026-12-04: archive reads; owner check with a Pro account after the update                |
+| Transaction explainer part 2 (F-034, F-033)             | ✅ Built 2026-12-04: /tx app names, batch calls, risky calls flagged                               |
 | F-051 Suspicious transfer warnings (address poisoning)  | ✅ Built 2026-12-04: Activity, Portfolio activity, /tx warning, Watchlist alert; owner check live  |
 | Fixes: disconnect signs out, Pay without wallet         | ✅ Built 2026-12-04; token discovery error being diagnosed (see below)                             |
 | Batch Scanner extras (gas, ENS, token discovery)        | ✅ Built 2026-12-04: after a scan; discovery needs Alchemy (server check by the owner)             |
@@ -52,6 +53,61 @@ Last updated: 2026-12-04
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## Transaction explainer part 2: F-034 protocol action names + F-033 batch decoder (2026-12-04, owner chose)
+
+**Approach (written before building):**
+
+- **Registry, not guessing.** A new config registry (`src/config/protocols.ts`) lists contracts per chain by
+  protocol and category (DEX, aggregator, bridge, lending, NFT market, batch). Every address was checked on its chain
+  (it has code; Aave pools answer `ADDRESSES_PROVIDER()`, Compound v3 markets `baseToken()`, Venus markets
+  `underlying()` from the Comptroller's own list, Stargate pools `token()`, Seaport `name()`) and named by Sourcify
+  where verified. A contract that isn't listed stays "unknown"; nothing is named from a function name alone.
+- **Named actions from evidence already read.** Swaps get the exchange from a factory-verified pool, else from the
+  listed router or aggregator that was called ("Swapped 1.2 ETH for 3,400 USDC on Uniswap v3"); amounts stay the
+  real token movements. Lending (Aave v3, Compound v3) is read from the protocol's own events, only when a listed
+  pool emitted them; Venus from the call to a listed market plus the matching token movement. Bridges: a listed
+  bridge was called and assets left the wallet (destination not claimed). NFT sales: Seaport's `OrderFulfilled`
+  event from a listed Seaport contract (buyer, seller, NFT, price); Blur from the call plus the NFT and payment
+  movements. Wrapping keeps its existing rule.
+- **Batch decoder (F-033).** The server decodes the full call data once (no extra network for the common cases):
+  Multicall3 (`aggregate`, `aggregate3`, `aggregate3Value`, `tryAggregate`, block variants), `multicall(bytes[])`
+  and its deadline/blockhash variants, Universal Router `execute` commands (each command named and its inputs read
+  for the common ones; Permit2 permits flagged), and Safe `execTransaction`, including MultiSend packed batches.
+  Each inner call shows its target, the decoded function (known list first, then the target's Sourcify ABI for at
+  most 4 targets, with a timeout) and a plain explanation. Risky inner calls (approve, increaseAllowance,
+  setApprovalForAll, permit, Permit2 approvals and permits, ownership changes, Safe delegate calls) are flagged.
+- Zero extra paid cost: only the data the page already reads, plus free Sourcify for unknown inner calls. Texts
+  in en, es, pt-BR, ru, tr, vi, zh-CN. Tests use real mainnet transactions saved as fixtures
+  (`tests/fixtures/tx/`, made with `scripts/tx-fixture.mjs`).
+
+**Built (2026-12-04):**
+
+- Registry `config/protocols.ts` (8 networks): Multicall3; Seaport 1.5/1.6 and Blur (Ethereum; Seaport 1.6 on Base);
+  Aave v3 pools on all 8 networks and the Ethereum ETH gateway; Compound v3 markets (Ethereum USDC/WETH/USDT, Base,
+  Arbitrum, Polygon); 9 Venus markets on BNB Chain; Across SpokePools (6 networks); Stargate router and pools;
+  the official Arbitrum, Optimism, Base, Polygon and Linea bridges on Ethereum; ParaSwap v5/v6.2; Safe MultiSend
+  contracts. Exchanges and aggregators come from the existing known-contracts list.
+- `/tx` headline names the app when the evidence allows ("Swapped … on Uniswap v3", "Supplied 0.5 WBTC to Aave v3",
+  "Bought an NFT for 0.2 ETH on OpenSea (Seaport)"), with a line saying how it was recognised; a new "Apps in this
+  transaction" box lists every named action with its evidence. Unknown stays unknown.
+- New "N calls inside this transaction" box (Simple and Advanced views) for Multicall3, multicall, Universal Router
+  and Safe batches: target, function or router command, plain explanation, coin value, "may fail" and risk chips
+  (approvals, unlimited approvals, full NFT access, permits, Permit2, ownership changes, delegate calls), and a
+  warning line when any call changes permissions. Unknown inner calls get their name from the target's verified
+  source (Sourcify, free; at most 4 targets, 2.5 s).
+- Texts in en, es, pt-BR, ru, tr, vi, zh-CN (`entity.tx.story.named.*`, `entity.tx.story.batch.*`).
+- Tests: new `tests/unit/tx-explainer.test.ts` (18 tests, real mainnet fixtures: Uniswap v3 via SwapRouter02,
+  Universal Router, 1inch v6, Aave v3 supply and ETH gateway, 3 Seaport trades, Multicall3 `aggregate3Value`, Safe
+  MultiSend, plus synthetic Permit2 and unlimited-approve batches); 2 new e2e tests in `tests/e2e/tx.spec.ts`.
+- **Not done:** where bridged funds arrive (needs the destination network's data); Venus and Blur are named from the
+  call plus movements, not their own events; PancakeSwap Universal Router commands beyond the shared set stay
+  unnamed; Seaport on networks other than Ethereum and Base isn't listed yet (not checked); swaps routed through an
+  aggregator into a bridge (e.g. LI.FI) are not named.
+- **Checks (2026-12-04, owner's PC):** `pnpm typecheck` passed; `pnpm lint` passed (0 problems); `pnpm test`: 101
+  files passed, 2 failed, 20 skipped (888 passed, 2 failed, 140 skipped). The 2 failures were 5-second timeouts in
+  `token-security.test.ts` and `batch-extras.test.ts` under full-suite load (a different test on each run); both
+  files passed on re-run (22/22). `pnpm build` passed. Playwright `tx.spec.ts` + `tx-preview.spec.ts`: 30 passed.
 
 ## F-051 Suspicious transfer warnings: usefulness and approach (2026-12-04, owner approved)
 

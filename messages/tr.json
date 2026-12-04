@@ -2489,6 +2489,99 @@
           "title": "Taraflar ({count})",
           "more": "{count, plural, one {# tane daha göster} other {# tane daha göster}}",
           "note": "Roller bu işlemin olaylarından gelir. Kontrat veya cüzdan olduğu zincirden okunur; bir ad bir etikettir, güvenlik kontrolü değil."
+        },
+        "named": {
+          "boxTitle": "Bu işlemdeki uygulamalar",
+          "registryNote": "Uygulamalar yalnızca CRYPY'nin kontrol edilmiş sözleşme listesinden ya da borsasının factory'sinin doğruladığı bir havuzdan adlandırılır. Ad bir etikettir, güvenlik kontrolü değildir.",
+          "evidence": {
+            "event": "Uygulamanın kendi olayı",
+            "eventTip": "Uygulamanın listedeki kendi sözleşmesinin (ya da factory'sinin doğruladığı bir havuzun) kaydettiği bir olaydan okundu.",
+            "contract": "Listedeki sözleşme",
+            "contractTip": "Çağrılan sözleşme bu uygulama için CRYPY'nin listesinde; tutarlar cüzdanın gerçek token hareketleri."
+          },
+          "title": {
+            "swap": "{protocol} üzerinde {out} karşılığında {in} takas edildi",
+            "supply": "{protocol} protokolüne {amount} yatırıldı",
+            "withdraw": "{protocol} protokolünden {amount} çekildi",
+            "borrow": "{protocol} protokolünden {amount} borç alındı",
+            "repay": "{protocol} protokolüne {amount} geri ödendi",
+            "supply-or-repay": "{protocol} protokolüne {amount} yatırıldı",
+            "withdraw-or-borrow": "{protocol} protokolünden {amount} alındı",
+            "supply-collateral": "{protocol} üzerinde {amount} teminat olarak eklendi",
+            "withdraw-collateral": "{protocol} üzerinden {amount} teminat geri alındı",
+            "bridge": "{protocol} ile köprülemek için {amount} gönderildi",
+            "nft-buy": "{protocol} üzerinde {price} karşılığında {nft} satın alındı",
+            "nft-buyNoPrice": "{protocol} üzerinde {nft} satın alındı",
+            "nft-buyMany": "{protocol} üzerinde {price} karşılığında {count} NFT satın alındı",
+            "nft-buyManyNoPrice": "{protocol} üzerinde {count} NFT satın alındı",
+            "nft-sell": "{protocol} üzerinde {nft}, {price} karşılığında satıldı",
+            "nft-sellNoPrice": "{protocol} üzerinde {nft} satıldı",
+            "nft-sellMany": "{protocol} üzerinde {count} NFT, {price} karşılığında satıldı",
+            "nft-sellManyNoPrice": "{protocol} üzerinde {count} NFT satıldı"
+          },
+          "sub": {
+            "event": "{protocol} bunu, CRYPY'nin listesindeki kendi sözleşmesinden yaydığı olayla kaydetti.",
+            "contract": "Çağrılan sözleşme {protocol} uygulamasına ait (CRYPY listesi); tutarlar cüzdanın gerçek token hareketleri.",
+            "bridge": "Fonların nereye ulaştığı burada kontrol edilmez: aynı cüzdanı hedef ağda arayın.",
+            "ambiguous": "Compound v3 yatırma ile borç geri ödemesi (ya da çekme ile yeni borç) için aynı olayı kaydeder; bu yüzden hangisi olduğunu söylemiyoruz.",
+            "nftPrice": "Fiyat, alıcının ödediği toplam tutardır (ücretler dahil).",
+            "currencies": "{count, plural, one {Bir kısmı # başka para birimiyle ödendi.} other {Bir kısmı # başka para birimiyle ödendi.}}"
+          }
+        },
+        "batch": {
+          "title": "{count, plural, one {Bu işlemin içinde # çağrı} other {Bu işlemin içinde # çağrı}}",
+          "format": {
+            "multicall3": "Bir Multicall3 paketi: sırayla birkaç çağrı yapan tek bir işlem.",
+            "multicall": "Bir multicall: sözleşme kendi fonksiyonlarından birkaçını tek seferde çalıştırır.",
+            "universal-router": "Universal Router komutları: router bu adımları sırayla çalıştırır.",
+            "safe-multisend": "Bir Safe toplu gönderimi: {wallet} Safe cüzdanı bu çağrıları birlikte çalıştırdı.",
+            "safe-call": "Bir Safe işlemi: {wallet} Safe cüzdanı bu çağrıyı yaptı."
+          },
+          "riskNote": "{count, plural, one {# çağrı izinleri ya da kontrolü değiştiriyor. Bu işleme güvenmeden önce kontrol edin.} other {# çağrı izinleri ya da kontrolü değiştiriyor. Bu işleme güvenmeden önce kontrol edin.}}",
+          "on": "hedef:",
+          "insideRouter": "router'ın içinde",
+          "allowFailure": "Diğerlerini durdurmadan başarısız olabilir",
+          "value": "Çağrıyla birlikte {amount} gönderir.",
+          "truncated": "{total} çağrının ilk {shown} tanesi gösteriliyor.",
+          "coinOnlyTitle": "Coin gönderimi",
+          "coinOnly": "Yalnızca coin gönderir; hiçbir fonksiyon çağrılmaz.",
+          "unknownTitle": "Bilinmeyen fonksiyon {selector}",
+          "unknown": "Bilinen fonksiyon listemizde yok ve bu sözleşmenin doğrulanmış kaynak kodu bulunamadı; bu yüzden çözülmedi.",
+          "abiFound": "Sözleşmenin doğrulanmış kaynak kodunda bulundu (Sourcify). Yalnızca adını gösteriyoruz; ne yaptığını açıklamıyoruz.",
+          "commandUnknownTitle": "Komut 0x{code}",
+          "commandUnknown": "Bu router için bildiğimiz bir komut değil; bu yüzden açıklanmadı.",
+          "commandOther": "Adını verdiğimiz ama açıklamadığımız bir router adımı.",
+          "nestedCall": "iç içe çağrı",
+          "unlimited": "sınırsız",
+          "msgSender": "gönderen",
+          "addressThis": "router",
+          "risk": {
+            "unlimited-approval": "Sınırsız onay",
+            "approval": "Onay",
+            "approval-for-all": "Tüm NFT'lere tam erişim",
+            "permit": "İmzalı permit",
+            "permit2": "Permit2 izni",
+            "ownership": "Sahiplik değişikliği",
+            "delegatecall": "Listede olmayan sözleşmeye delegate call"
+          },
+          "commands": {
+            "V3_SWAP_EXACT_IN": "Uniswap v3 tipi havuzlar üzerinden tam bir tutarı takas eder.",
+            "V3_SWAP_EXACT_OUT": "Uniswap v3 tipi havuzlar üzerinden tam bir tutar almak için takas eder.",
+            "V2_SWAP_EXACT_IN": "Uniswap v2 tipi havuzlar üzerinden tam bir tutarı takas eder.",
+            "V2_SWAP_EXACT_OUT": "Uniswap v2 tipi havuzlar üzerinden tam bir tutar almak için takas eder.",
+            "V4_SWAP": "Uniswap v4 havuzları üzerinden takas eder.",
+            "PERMIT2_PERMIT": "Bir harcayıcının cüzdandan token taşımasına izin veren imzalı bir Permit2 iznini kullanır.",
+            "PERMIT2_PERMIT_BATCH": "Birkaç token için imzalı bir Permit2 iznini kullanır.",
+            "PERMIT2_TRANSFER_FROM": "Token'ları cüzdandan Permit2 aracılığıyla taşır.",
+            "PERMIT2_TRANSFER_FROM_BATCH": "Birkaç token'ı cüzdandan Permit2 aracılığıyla taşır.",
+            "SWEEP": "Router'ın elindeki bir token'ın tamamını alıcıya gönderir.",
+            "TRANSFER": "Router'dan bir alıcıya belirli miktarda token gönderir.",
+            "PAY_PORTION": "Bir token'ın bir payını (baz puan olarak) bir alıcıya öder; çoğu zaman bir ücrettir.",
+            "WRAP_ETH": "Coin'i sarılmış token'a çevirir (örneğin ETH'yi WETH'e).",
+            "UNWRAP_WETH": "Sarılmış token'ı tekrar coin'e çevirir.",
+            "BALANCE_CHECK_ERC20": "Bir adreste en az belirli bir token bakiyesi olduğunu kontrol eder.",
+            "EXECUTE_SUB_PLAN": "İç içe bir komut listesini çalıştırır."
+          }
         }
       }
     },

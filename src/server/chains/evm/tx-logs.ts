@@ -3,7 +3,7 @@
  * Only standard events are read; anything else is counted but not interpreted.
  */
 import { type Hex, decodeAbiParameters, getAddress, hexToString, parseAbiItem, toEventSelector } from "viem";
-import type { TxApproval, TxProtocolEvent, TxTransfer } from "@/lib/chains/types";
+import type { TxApproval, TxLendingAction, TxOrderItem, TxProtocolEvent, TxTransfer } from "@/lib/chains/types";
 import { sanitizeTokenText } from "@/lib/chains/sanitize";
 
 export interface RawLog {
@@ -76,7 +76,139 @@ const PROTOCOL = {
       "event UserOperationEvent(bytes32 indexed userOpHash, address indexed sender, address indexed paymaster, uint256 nonce, bool success, uint256 actualGasCost, uint256 actualGasUsed)",
     ),
   ),
+  // Aave v3 Pool (F-034). Used only when a listed Aave pool emitted them.
+  aaveSupply: toEventSelector(
+    parseAbiItem(
+      "event Supply(address indexed reserve, address user, address indexed onBehalfOf, uint256 amount, uint16 indexed referralCode)",
+    ),
+  ),
+  aaveWithdraw: toEventSelector(
+    parseAbiItem("event Withdraw(address indexed reserve, address indexed user, address indexed to, uint256 amount)"),
+  ),
+  aaveBorrow: toEventSelector(
+    parseAbiItem(
+      "event Borrow(address indexed reserve, address user, address indexed onBehalfOf, uint256 amount, uint8 interestRateMode, uint256 borrowRate, uint16 indexed referralCode)",
+    ),
+  ),
+  aaveRepay: toEventSelector(
+    parseAbiItem(
+      "event Repay(address indexed reserve, address indexed user, address indexed repayer, uint256 amount, bool useATokens)",
+    ),
+  ),
+  // Compound v3 (Comet) markets (F-034). Used only when a listed market emitted them.
+  cometSupply: toEventSelector(parseAbiItem("event Supply(address indexed from, address indexed dst, uint256 amount)")),
+  cometWithdraw: toEventSelector(
+    parseAbiItem("event Withdraw(address indexed src, address indexed to, uint256 amount)"),
+  ),
+  cometSupplyCollateral: toEventSelector(
+    parseAbiItem(
+      "event SupplyCollateral(address indexed from, address indexed dst, address indexed asset, uint256 amount)",
+    ),
+  ),
+  cometWithdrawCollateral: toEventSelector(
+    parseAbiItem(
+      "event WithdrawCollateral(address indexed src, address indexed to, address indexed asset, uint256 amount)",
+    ),
+  ),
+  // Seaport (OpenSea's marketplace protocol): one filled order (F-034).
+  seaportFulfilled: toEventSelector(
+    parseAbiItem(
+      "event OrderFulfilled(bytes32 orderHash, address indexed offerer, address indexed zone, address recipient, (uint8 itemType, address token, uint256 identifier, uint256 amount)[] offer, (uint8 itemType, address token, uint256 identifier, uint256 amount, address recipient)[] consideration)",
+    ),
+  ),
 };
+
+/** Seaport item types: 0 coin, 1 ERC-20, 2 ERC-721, 3 ERC-1155, 4/5 the same NFTs chosen by criteria. */
+const SEAPORT_ITEM: Record<number, TxOrderItem["kind"]> = {
+  0: "native",
+  1: "erc20",
+  2: "erc721",
+  3: "erc1155",
+  4: "erc721",
+  5: "erc1155",
+};
+/** Items kept per side of one order (big sweeps are cut; the page says so through the order count). */
+const MAX_ORDER_ITEMS = 50;
+
+const seaportData = [
+  { type: "bytes32" },
+  { type: "address" },
+  {
+    type: "tuple[]",
+    components: [
+      { name: "itemType", type: "uint8" },
+      { name: "token", type: "address" },
+      { name: "identifier", type: "uint256" },
+      { name: "amount", type: "uint256" },
+    ],
+  },
+  {
+    type: "tuple[]",
+    components: [
+      { name: "itemType", type: "uint8" },
+      { name: "token", type: "address" },
+      { name: "identifier", type: "uint256" },
+      { name: "amount", type: "uint256" },
+      { name: "recipient", type: "address" },
+    ],
+  },
+] as const;
+
+function seaportOrder(log: RawLog, logIndex: number, data: string): TxProtocolEvent | null {
+  const offerer = topicAddress(log.topics[1]);
+  if (!offerer || log.topics.length !== 3) return null;
+  try {
+    const [, recipient, offer, consideration] = decodeAbiParameters(seaportData, data as Hex);
+    const item = (raw: { itemType: number; token: string; identifier: bigint; amount: bigint; recipient?: string }) => {
+      const kind = SEAPORT_ITEM[raw.itemType];
+      if (!kind) return null;
+      const out: TxOrderItem = {
+        kind,
+        token: kind === "native" ? "native" : raw.token.toLowerCase(),
+        tokenId: raw.identifier.toString(),
+        amount: raw.amount.toString(),
+      };
+      if (raw.recipient) out.recipient = getAddress(raw.recipient);
+      return out;
+    };
+    const offerItems = offer.slice(0, MAX_ORDER_ITEMS).map(item);
+    const considerationItems = consideration.slice(0, MAX_ORDER_ITEMS).map(item);
+    if (offerItems.some((i) => !i) || considerationItems.some((i) => !i)) return null;
+    return {
+      type: "nft-order",
+      logIndex,
+      emitter: getAddress(log.address),
+      offerer,
+      recipient: getAddress(recipient),
+      offer: offerItems as TxOrderItem[],
+      consideration: considerationItems as TxOrderItem[],
+    };
+  } catch {
+    return null;
+  }
+}
+
+function lendingEvent(
+  log: RawLog,
+  logIndex: number,
+  family: "aave-v3" | "compound-v3",
+  action: TxLendingAction,
+  fields: { asset: string | null; account: string | null; actor: string | null; amount: bigint | null },
+): TxProtocolEvent | null {
+  const { asset, account, actor, amount } = fields;
+  if (!account || !actor || amount === null || (family === "aave-v3" && !asset)) return null;
+  return {
+    type: "lending",
+    logIndex,
+    emitter: getAddress(log.address),
+    family,
+    action,
+    asset: asset ? asset.toLowerCase() : null,
+    account,
+    actor,
+    amount: amount.toString(),
+  };
+}
 
 /** The address routers use for "the native coin" (ETH, BNB). */
 const NATIVE_PLACEHOLDER = "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee";
@@ -215,6 +347,67 @@ function protocolEvent(log: RawLog, logIndex: number, data: string): TxProtocolE
       if (!sender || !paymaster || success === null) return null;
       return { type: "user-op", logIndex, emitter, sender, paymaster, success: success === 1n };
     }
+    case PROTOCOL.aaveSupply:
+      if (log.topics.length !== 4) return null;
+      return lendingEvent(log, logIndex, "aave-v3", "supply", {
+        asset: topicAddress(t1),
+        account: topicAddress(t2),
+        actor: wordAddress(data, 0),
+        amount: word(data, 1),
+      });
+    case PROTOCOL.aaveWithdraw:
+      if (log.topics.length !== 4) return null;
+      return lendingEvent(log, logIndex, "aave-v3", "withdraw", {
+        asset: topicAddress(t1),
+        account: topicAddress(t2),
+        actor: topicAddress(t3),
+        amount: word(data, 0),
+      });
+    case PROTOCOL.aaveBorrow:
+      if (log.topics.length !== 4) return null;
+      return lendingEvent(log, logIndex, "aave-v3", "borrow", {
+        asset: topicAddress(t1),
+        account: topicAddress(t2),
+        actor: wordAddress(data, 0),
+        amount: word(data, 1),
+      });
+    case PROTOCOL.aaveRepay:
+      if (log.topics.length !== 4) return null;
+      return lendingEvent(log, logIndex, "aave-v3", "repay", {
+        asset: topicAddress(t1),
+        account: topicAddress(t2),
+        actor: topicAddress(t3),
+        amount: word(data, 0),
+      });
+    case PROTOCOL.cometSupply:
+      if (log.topics.length !== 3) return null;
+      return lendingEvent(log, logIndex, "compound-v3", "supply-or-repay", {
+        asset: null,
+        account: topicAddress(t2),
+        actor: topicAddress(t1),
+        amount: word(data, 0),
+      });
+    case PROTOCOL.cometWithdraw:
+      if (log.topics.length !== 3) return null;
+      return lendingEvent(log, logIndex, "compound-v3", "withdraw-or-borrow", {
+        asset: null,
+        account: topicAddress(t1),
+        actor: topicAddress(t2),
+        amount: word(data, 0),
+      });
+    case PROTOCOL.cometSupplyCollateral:
+    case PROTOCOL.cometWithdrawCollateral: {
+      if (log.topics.length !== 4) return null;
+      const supply = topic0 === PROTOCOL.cometSupplyCollateral;
+      return lendingEvent(log, logIndex, "compound-v3", supply ? "supply-collateral" : "withdraw-collateral", {
+        asset: topicAddress(t3),
+        account: topicAddress(supply ? t2 : t1),
+        actor: topicAddress(supply ? t1 : t2),
+        amount: word(data, 0),
+      });
+    }
+    case PROTOCOL.seaportFulfilled:
+      return seaportOrder(log, logIndex, data);
     default:
       return null;
   }

@@ -2489,6 +2489,99 @@
           "title": "Quiénes participaron ({count})",
           "more": "{count, plural, one {Mostrar # más} other {Mostrar # más}}",
           "note": "Los roles salen de los eventos de esta transacción. Si es un contrato o una billetera se lee de la cadena; un nombre es una etiqueta, no una revisión de seguridad."
+        },
+        "named": {
+          "boxTitle": "Apps en esta transacción",
+          "registryNote": "Las apps solo se nombran a partir de la lista de CRYPY de sus contratos comprobados o de un pool que confirma la factory de su exchange. Un nombre es una etiqueta, no una comprobación de seguridad.",
+          "evidence": {
+            "event": "Evento de la propia app",
+            "eventTip": "Leído de un evento que registró un contrato de la app incluido en la lista (o un pool que confirma su factory).",
+            "contract": "Contrato de la lista",
+            "contractTip": "El contrato llamado está en la lista de CRYPY para esta app, y los importes son los movimientos reales de tokens de la wallet."
+          },
+          "title": {
+            "swap": "Cambió {out} por {in} en {protocol}",
+            "supply": "Depositó {amount} en {protocol}",
+            "withdraw": "Retiró {amount} de {protocol}",
+            "borrow": "Pidió prestado {amount} a {protocol}",
+            "repay": "Devolvió {amount} a {protocol}",
+            "supply-or-repay": "Ingresó {amount} en {protocol}",
+            "withdraw-or-borrow": "Sacó {amount} de {protocol}",
+            "supply-collateral": "Añadió {amount} como garantía en {protocol}",
+            "withdraw-collateral": "Recuperó {amount} de garantía de {protocol}",
+            "bridge": "Envió {amount} para pasarlo con {protocol}",
+            "nft-buy": "Compró {nft} por {price} en {protocol}",
+            "nft-buyNoPrice": "Compró {nft} en {protocol}",
+            "nft-buyMany": "Compró {count} NFT por {price} en {protocol}",
+            "nft-buyManyNoPrice": "Compró {count} NFT en {protocol}",
+            "nft-sell": "Vendió {nft} por {price} en {protocol}",
+            "nft-sellNoPrice": "Vendió {nft} en {protocol}",
+            "nft-sellMany": "Vendió {count} NFT por {price} en {protocol}",
+            "nft-sellManyNoPrice": "Vendió {count} NFT en {protocol}"
+          },
+          "sub": {
+            "event": "{protocol} lo registró en su propio evento, desde un contrato de la lista de CRYPY para esa app.",
+            "contract": "El contrato llamado pertenece a {protocol} (lista de CRYPY); los importes son los movimientos reales de tokens de la wallet.",
+            "bridge": "Aquí no se comprueba dónde llegan los fondos: busca la misma wallet en la red de destino.",
+            "ambiguous": "Compound v3 registra el mismo evento para un depósito y para devolver un préstamo (o para un retiro y un préstamo nuevo), así que no decimos cuál fue.",
+            "nftPrice": "El precio es el total que pagó el comprador, comisiones incluidas.",
+            "currencies": "{count, plural, one {Una parte se pagó en # moneda más.} other {Una parte se pagó en # monedas más.}}"
+          }
+        },
+        "batch": {
+          "title": "{count, plural, one {# llamada dentro de esta transacción} other {# llamadas dentro de esta transacción}}",
+          "format": {
+            "multicall3": "Un lote Multicall3: una transacción que hace varias llamadas, en orden.",
+            "multicall": "Un multicall: el contrato ejecuta varias de sus propias funciones de una vez.",
+            "universal-router": "Comandos del Universal Router: el router ejecuta estos pasos en orden.",
+            "safe-multisend": "Un multi-envío de Safe: la wallet Safe {wallet} ejecutó estas llamadas juntas.",
+            "safe-call": "Una transacción de Safe: la wallet Safe {wallet} hizo esta llamada."
+          },
+          "riskNote": "{count, plural, one {# llamada cambia permisos o el control. Revísala antes de confiar en esta transacción.} other {# llamadas cambian permisos o el control. Revísalas antes de confiar en esta transacción.}}",
+          "on": "en",
+          "insideRouter": "dentro del router",
+          "allowFailure": "Puede fallar sin detener el resto",
+          "value": "Envía {amount} con la llamada.",
+          "truncated": "Se muestran las primeras {shown} de {total} llamadas.",
+          "coinOnlyTitle": "Envío de moneda",
+          "coinOnly": "Solo envía monedas; no se llama a ninguna función.",
+          "unknownTitle": "Función desconocida {selector}",
+          "unknown": "No está en nuestra lista de funciones conocidas y no se encontró código fuente verificado de este contrato, así que no se decodifica.",
+          "abiFound": "Encontrada en el código fuente verificado del contrato (Sourcify). Solo mostramos su nombre; no explicamos lo que hace.",
+          "commandUnknownTitle": "Comando 0x{code}",
+          "commandUnknown": "No es un comando que conozcamos para este router, así que no se explica.",
+          "commandOther": "Un paso del router que nombramos pero no explicamos.",
+          "nestedCall": "llamada anidada",
+          "unlimited": "ilimitado",
+          "msgSender": "el remitente",
+          "addressThis": "el router",
+          "risk": {
+            "unlimited-approval": "Aprobación ilimitada",
+            "approval": "Aprobación",
+            "approval-for-all": "Acceso total a NFT",
+            "permit": "Permiso firmado",
+            "permit2": "Permiso de Permit2",
+            "ownership": "Cambio de propietario",
+            "delegatecall": "Llamada delegada a un contrato fuera de la lista"
+          },
+          "commands": {
+            "V3_SWAP_EXACT_IN": "Cambia una cantidad exacta a través de pools tipo Uniswap v3.",
+            "V3_SWAP_EXACT_OUT": "Cambia para recibir una cantidad exacta a través de pools tipo Uniswap v3.",
+            "V2_SWAP_EXACT_IN": "Cambia una cantidad exacta a través de pools tipo Uniswap v2.",
+            "V2_SWAP_EXACT_OUT": "Cambia para recibir una cantidad exacta a través de pools tipo Uniswap v2.",
+            "V4_SWAP": "Cambia a través de pools de Uniswap v4.",
+            "PERMIT2_PERMIT": "Usa un permiso firmado de Permit2 que deja a un gastador mover un token de la wallet.",
+            "PERMIT2_PERMIT_BATCH": "Usa un permiso firmado de Permit2 para varios tokens.",
+            "PERMIT2_TRANSFER_FROM": "Mueve tokens de la wallet a través de Permit2.",
+            "PERMIT2_TRANSFER_FROM_BATCH": "Mueve varios tokens de la wallet a través de Permit2.",
+            "SWEEP": "Envía al destinatario todo lo que el router tiene de un token.",
+            "TRANSFER": "Envía una cantidad de un token desde el router a un destinatario.",
+            "PAY_PORTION": "Paga una parte de un token (en puntos básicos) a un destinatario, a menudo una comisión.",
+            "WRAP_ETH": "Envuelve la moneda en su token envuelto (por ejemplo ETH en WETH).",
+            "UNWRAP_WETH": "Desenvuelve el token envuelto y lo devuelve a la moneda.",
+            "BALANCE_CHECK_ERC20": "Comprueba que una dirección tiene al menos un saldo mínimo de un token.",
+            "EXECUTE_SUB_PLAN": "Ejecuta una lista anidada de comandos."
+          }
         }
       }
     },

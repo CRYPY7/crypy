@@ -75,6 +75,10 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
     Portfolio activity with a summary card and "hide attempts", a warning on `/tx` pages, and a Watchlist alert type.
     No extra API calls. Not yet: a card on the address Overview (it would need an activity read there), and the
     checker's memory of each wallet's real contacts is kept in the worker's memory only (lost on restart).
+22. **Transaction explainer part 2 (F-034 protocol action names, F-033 multicall decoder)** (owner's choice
+    2026-12-04): ✅ built 2026-12-04 — named swaps, lending, bridges and NFT trades from a checked registry, and the
+    calls inside Multicall3 / multicall / Universal Router / Safe batches with risky calls flagged. Not yet: bridge
+    destinations, Venus and Blur from their own events, Universal Router commands of PancakeSwap beyond the shared set.
 
 ### Stage L — later
 

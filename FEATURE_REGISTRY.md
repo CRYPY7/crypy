@@ -96,6 +96,12 @@ make). The checklist decides the order; this registry keeps the catalog statuses
 - **Batch Scanner extras, built 2026-12-04 (owner's choice, Batch Scanner Part B):** wallets that can't pay gas, ENS
   names for the scanned wallets, and "find other tokens these wallets hold" with "Add to scan" (plan limits per search
   and per day). See ARCHITECTURE.md §12d.
+- **Transaction explainer part 2, built 2026-12-04 (F-034 Protocol action names, F-033 Multicall decoder → Existing /
+  Verified, owner's choice):** `/tx` pages name swaps (Uniswap, PancakeSwap, 1inch, 0x, ParaSwap, KyberSwap and the
+  other listed exchanges), lending (Aave v3, Compound v3, Venus), bridges (Across, Stargate, the official Arbitrum,
+  Optimism, Base, Polygon and Linea bridges) and NFT trades (Seaport/OpenSea, Blur) from a checked contract registry
+  and real movements, and list the calls inside Multicall3, multicall, Universal Router and Safe batches with risky
+  calls flagged. See ARCHITECTURE.md §12zj.
 - **Suspicious transfer warnings, built 2026-12-04 (F-051 → Existing / Verified, owner approved):** address
   poisoning (look-alike addresses), zero-value, dust and fake-token transfers flagged as heuristics in the Activity
   tab, Portfolio activity and on transaction pages, with "hide attempts" and a Watchlist alert type. See

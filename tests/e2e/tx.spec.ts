@@ -115,3 +115,26 @@ test("a router swap shows its route, actions, permissions and parties, with hone
   await expect(main.getByText("Your wallet")).toHaveCount(0);
   await expect(main.getByText("This transaction gave spending permission")).toHaveCount(0);
 });
+
+/** Transaction explainer part 2 (F-034, F-033): real Ethereum transactions, also saved in tests/fixtures/tx. */
+const ETH_AAVE_SUPPLY = "0x473e40236dd160dce66fc5d04bcd0fd67be0555ec859db68ba0ecf44e1d13d56";
+const ETH_SAFE_MULTISEND = "0x17b43f7ca87ee21f60b0d892fbd1a6ce9cc9ec722044997721c3529ade6c904e";
+
+test("an Aave supply is named after the app, from its own event", async ({ page }) => {
+  await page.goto(`/en/tx/${ETH_AAVE_SUPPLY}?chain=ethereum`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Supplied [\d.,]+ WBTC to Aave v3$/, {
+    timeout: 30_000,
+  });
+  const apps = page.getByRole("region", { name: "Apps in this transaction" });
+  await expect(apps).toContainText("App's own event");
+});
+
+test("a Safe multi-send lists each inner call and flags the approval", async ({ page }) => {
+  await page.goto(`/en/tx/${ETH_SAFE_MULTISEND}?chain=ethereum`);
+  const batch = page.getByRole("region", { name: /calls? inside this transaction/ }).first();
+  await expect(batch).toBeVisible({ timeout: 30_000 });
+  await expect(batch).toContainText("A Safe multi-send");
+  await expect(batch.getByTestId("tx-batch-call").first()).toBeVisible();
+  await expect(batch).toContainText(/Approval|Unlimited approval/);
+  await expect(batch).toContainText("approve");
+});

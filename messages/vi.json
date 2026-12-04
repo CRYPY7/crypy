@@ -2489,6 +2489,99 @@
           "title": "Các bên liên quan ({count})",
           "more": "{count, plural, one {Hiện thêm #} other {Hiện thêm #}}",
           "note": "Vai trò lấy từ sự kiện của giao dịch này. Hợp đồng hay ví được đọc từ mạng; tên chỉ là nhãn, không phải kiểm tra an toàn."
+        },
+        "named": {
+          "boxTitle": "Ứng dụng trong giao dịch này",
+          "registryNote": "Ứng dụng chỉ được gọi tên theo danh sách hợp đồng đã kiểm tra của CRYPY hoặc theo một pool mà factory của sàn xác nhận. Tên chỉ là nhãn, không phải kiểm tra an toàn.",
+          "evidence": {
+            "event": "Sự kiện của chính ứng dụng",
+            "eventTip": "Đọc từ một sự kiện do hợp đồng có trong danh sách của ứng dụng ghi lại (hoặc một pool được factory xác nhận).",
+            "contract": "Hợp đồng trong danh sách",
+            "contractTip": "Hợp đồng được gọi có trong danh sách của CRYPY cho ứng dụng này, và các số tiền là chuyển động token thực của ví."
+          },
+          "title": {
+            "swap": "Đã đổi {out} lấy {in} trên {protocol}",
+            "supply": "Đã gửi {amount} vào {protocol}",
+            "withdraw": "Đã rút {amount} từ {protocol}",
+            "borrow": "Đã vay {amount} từ {protocol}",
+            "repay": "Đã trả {amount} cho {protocol}",
+            "supply-or-repay": "Đã nạp {amount} vào {protocol}",
+            "withdraw-or-borrow": "Đã lấy {amount} ra khỏi {protocol}",
+            "supply-collateral": "Đã thêm {amount} làm tài sản thế chấp trên {protocol}",
+            "withdraw-collateral": "Đã lấy lại {amount} tài sản thế chấp từ {protocol}",
+            "bridge": "Đã gửi {amount} để chuyển cầu qua {protocol}",
+            "nft-buy": "Đã mua {nft} với giá {price} trên {protocol}",
+            "nft-buyNoPrice": "Đã mua {nft} trên {protocol}",
+            "nft-buyMany": "Đã mua {count} NFT với giá {price} trên {protocol}",
+            "nft-buyManyNoPrice": "Đã mua {count} NFT trên {protocol}",
+            "nft-sell": "Đã bán {nft} với giá {price} trên {protocol}",
+            "nft-sellNoPrice": "Đã bán {nft} trên {protocol}",
+            "nft-sellMany": "Đã bán {count} NFT với giá {price} trên {protocol}",
+            "nft-sellManyNoPrice": "Đã bán {count} NFT trên {protocol}"
+          },
+          "sub": {
+            "event": "{protocol} đã ghi lại việc này trong sự kiện của chính nó, từ một hợp đồng có trong danh sách của CRYPY.",
+            "contract": "Hợp đồng được gọi thuộc về {protocol} (danh sách của CRYPY); các số tiền là chuyển động token thực của ví.",
+            "bridge": "Ở đây không kiểm tra tiền đến đâu: hãy tra cùng ví đó trên mạng đích.",
+            "ambiguous": "Compound v3 ghi cùng một sự kiện cho việc gửi tiền và trả nợ (hoặc rút tiền và vay mới), nên chúng tôi không nói là việc nào.",
+            "nftPrice": "Giá là tổng số người mua đã trả, gồm cả phí.",
+            "currencies": "{count, plural, other {Một phần được trả bằng # loại tiền khác.}}"
+          }
+        },
+        "batch": {
+          "title": "{count, plural, other {# lệnh gọi bên trong giao dịch này}}",
+          "format": {
+            "multicall3": "Một gói Multicall3: một giao dịch thực hiện nhiều lệnh gọi theo thứ tự.",
+            "multicall": "Một multicall: hợp đồng chạy nhiều hàm của chính nó trong một lần.",
+            "universal-router": "Các lệnh Universal Router: router chạy các bước này theo thứ tự.",
+            "safe-multisend": "Một lần gửi gộp của Safe: ví Safe {wallet} đã chạy các lệnh gọi này cùng nhau.",
+            "safe-call": "Một giao dịch Safe: ví Safe {wallet} đã thực hiện lệnh gọi này."
+          },
+          "riskNote": "{count, plural, other {# lệnh gọi thay đổi quyền hoặc quyền kiểm soát. Hãy kiểm tra trước khi tin giao dịch này.}}",
+          "on": "trên",
+          "insideRouter": "bên trong router",
+          "allowFailure": "Có thể thất bại mà không dừng phần còn lại",
+          "value": "Gửi {amount} kèm lệnh gọi.",
+          "truncated": "Đang hiện {shown} lệnh gọi đầu tiên trong {total}.",
+          "coinOnlyTitle": "Chuyển coin",
+          "coinOnly": "Chỉ gửi coin; không gọi hàm nào.",
+          "unknownTitle": "Hàm chưa biết {selector}",
+          "unknown": "Không có trong danh sách hàm đã biết của chúng tôi và không tìm thấy mã nguồn đã xác minh của hợp đồng này, nên không giải mã.",
+          "abiFound": "Tìm thấy trong mã nguồn đã xác minh của hợp đồng (Sourcify). Chúng tôi chỉ hiện tên, không giải thích nó làm gì.",
+          "commandUnknownTitle": "Lệnh 0x{code}",
+          "commandUnknown": "Không phải lệnh chúng tôi biết với router này, nên không được giải thích.",
+          "commandOther": "Một bước của router mà chúng tôi gọi tên nhưng không giải thích.",
+          "nestedCall": "lệnh gọi lồng nhau",
+          "unlimited": "không giới hạn",
+          "msgSender": "người gửi",
+          "addressThis": "router",
+          "risk": {
+            "unlimited-approval": "Phê duyệt không giới hạn",
+            "approval": "Phê duyệt",
+            "approval-for-all": "Toàn quyền với NFT",
+            "permit": "Permit đã ký",
+            "permit2": "Quyền Permit2",
+            "ownership": "Đổi chủ sở hữu",
+            "delegatecall": "Delegate call tới hợp đồng ngoài danh sách"
+          },
+          "commands": {
+            "V3_SWAP_EXACT_IN": "Đổi một số lượng chính xác qua các pool kiểu Uniswap v3.",
+            "V3_SWAP_EXACT_OUT": "Đổi để nhận một số lượng chính xác qua các pool kiểu Uniswap v3.",
+            "V2_SWAP_EXACT_IN": "Đổi một số lượng chính xác qua các pool kiểu Uniswap v2.",
+            "V2_SWAP_EXACT_OUT": "Đổi để nhận một số lượng chính xác qua các pool kiểu Uniswap v2.",
+            "V4_SWAP": "Đổi qua các pool Uniswap v4.",
+            "PERMIT2_PERMIT": "Dùng một quyền Permit2 đã ký cho phép bên chi tiêu chuyển một token khỏi ví.",
+            "PERMIT2_PERMIT_BATCH": "Dùng một quyền Permit2 đã ký cho nhiều token.",
+            "PERMIT2_TRANSFER_FROM": "Chuyển token khỏi ví qua Permit2.",
+            "PERMIT2_TRANSFER_FROM_BATCH": "Chuyển nhiều token khỏi ví qua Permit2.",
+            "SWEEP": "Gửi toàn bộ số token router đang giữ cho người nhận.",
+            "TRANSFER": "Gửi một lượng token từ router tới người nhận.",
+            "PAY_PORTION": "Trả một phần token (tính theo điểm cơ bản) cho người nhận, thường là phí.",
+            "WRAP_ETH": "Đổi coin thành token bọc (ví dụ ETH thành WETH).",
+            "UNWRAP_WETH": "Đổi token bọc trở lại thành coin.",
+            "BALANCE_CHECK_ERC20": "Kiểm tra một địa chỉ có ít nhất một số dư token tối thiểu.",
+            "EXECUTE_SUB_PLAN": "Chạy một danh sách lệnh lồng nhau."
+          }
         }
       }
     },

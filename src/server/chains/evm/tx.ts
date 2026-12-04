@@ -11,6 +11,9 @@ import { archiveClient } from "./providers";
 import { evmTokenDetails } from "./token-details";
 import { parseTxLogs } from "./tx-logs";
 import { readAllowances, readCodes, readNativeBalance, readPools } from "./tx-reads";
+import { decodeBatch, unknownTargets } from "./tx-batch";
+import { contractAbi } from "@/server/contracts/abi";
+import { selectorOf, signatureOf } from "@/lib/contracts/abi";
 
 /** Raw input shown on the page (hex characters); the full data is on the explorer. */
 const INPUT_PREVIEW_CHARS = 4_096;
@@ -139,6 +142,8 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T | null> {
 }
 
 const OPTIONAL_MS = 2_500;
+/** Batch inner-call targets looked up on Sourcify per transaction. */
+const MAX_ABI_TARGETS = 4;
 /** Blocks for which free public nodes still keep state (they keep ~128; a margin for slow nodes). */
 const RECENT_BLOCKS = 100n;
 const PRICES_MS = 4_000;
@@ -185,8 +190,15 @@ export async function getEvmTxDetails(client: PublicClient, chain: ChainConfig, 
   const logTokens = [...new Set([...logs.transfers, ...logs.approvals].map((item) => item.token.toLowerCase()))];
   // Tokens named by a router's report (e.g. what it says it paid out) are read too, for their symbols.
   for (const event of logs.protocolEvents) {
-    if (event.type !== "router-swapped") continue;
-    for (const token of [event.tokenIn, event.tokenOut])
+    const named =
+      event.type === "router-swapped"
+        ? [event.tokenIn, event.tokenOut]
+        : event.type === "lending"
+          ? [event.asset ?? "native"]
+          : event.type === "nft-order"
+            ? [...event.offer, ...event.consideration].map((i) => i.token)
+            : [];
+    for (const token of named)
       if (token !== "native" && !logTokens.includes(token.toLowerCase())) logTokens.push(token.toLowerCase());
   }
   const status: TxDetails["status"] = pending ? "pending" : receipt!.status === "success" ? "success" : "reverted";
@@ -217,6 +229,19 @@ export async function getEvmTxDetails(client: PublicClient, chain: ChainConfig, 
     );
   });
 
+  // F-033: the calls inside a batch (Multicall, Universal Router, Safe), from the full input. Inner calls our list
+  // doesn't know are tried against their target's verified ABI (free Sourcify; a few targets, never holding the page).
+  const fullInput = tx.input ?? "0x";
+  const batch = tx.to && fullInput !== "0x" ? decodeBatch(chain.key, tx.to, fullInput) : null;
+  const batchAbis = batch
+    ? Promise.all(
+        unknownTargets(batch, MAX_ABI_TARGETS).map(async (target) => {
+          const found = await withTimeout(contractAbi(chain, target), OPTIONAL_MS);
+          return [target, found?.status === "verified" ? found.abi.functions : null] as const;
+        }),
+      )
+    : Promise.resolve([]);
+
   // Rounds 2 and 3 (prices take both; everything else finishes in round 2).
   const [
     blockData,
@@ -230,6 +255,7 @@ export async function getEvmTxDetails(client: PublicClient, chain: ChainConfig, 
     allowances,
     nativeBalance,
     codes,
+    abis,
   ] = await Promise.all([
     pending ? null : client.getBlock({ blockNumber: tx.blockNumber! }),
     // viem returns undefined for "no code"; a failed read becomes null.
@@ -252,7 +278,19 @@ export async function getEvmTxDetails(client: PublicClient, chain: ChainConfig, 
     // The sender's native balance across the block: shows coins received inside contracts (no event for those).
     status === "success" ? withTimeout(readNativeBalance(pastClient, tx.from, block), OPTIONAL_MS) : null,
     status === "success" ? withTimeout(readCodes(client, codeCandidates), OPTIONAL_MS) : null,
+    batchAbis,
   ]);
+  if (batch) {
+    const byTarget = new Map(abis);
+    for (const c of batch.calls) {
+      const functions = c.target ? byTarget.get(c.target.toLowerCase()) : null;
+      const call = c.call;
+      if (!functions || !call || (call.status !== "unknown" && call.status !== "mismatch")) continue;
+      // The function with this selector in the target's verified source (name and signature as published).
+      const match = functions.find((f) => selectorOf(f) === call.selector);
+      if (match) c.abi = { name: match.name, signature: signatureOf(match) };
+    }
+  }
 
   // Drop the called contract's entry when it isn't a token (nothing readable).
   const tokens = Object.fromEntries(
@@ -346,5 +384,6 @@ export async function getEvmTxDetails(client: PublicClient, chain: ChainConfig, 
     allowances: allowances ?? [],
     nativeBalance,
     codes: codes ?? {},
+    batch,
   };
 }

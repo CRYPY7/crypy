@@ -28,6 +28,7 @@ import {
   summaryText,
 } from "@/components/entity/tx-story";
 import { TxSuspicious } from "@/components/entity/tx-suspicious";
+import { StoryBatch, StoryProtocol } from "@/components/entity/tx-explain";
 import { StoryActions, StoryParties, StoryPermissions, StoryRoute, showsRoute } from "@/components/entity/tx-intel";
 import { siteUrl } from "@/config/env";
 import { interpret } from "@/lib/tx/interpret";
@@ -217,6 +218,7 @@ async function TxContent({ params, searchParams }: Props) {
         <StoryHeadline {...ctx} />
         {showsRoute(ctx) ? <StoryRoute {...ctx} /> : <StoryFlow {...ctx} />}
         <StoryProgress {...ctx} />
+        <StoryProtocol {...ctx} />
         {hasMainColumn ? (
           <div className="grid items-start gap-4 lg:grid-cols-[1.4fr_1fr]">
             <div className="flex flex-col gap-4">
@@ -239,6 +241,7 @@ async function TxContent({ params, searchParams }: Props) {
             <StoryNotes {...ctx} />
           </div>
         )}
+        <StoryBatch {...ctx} />
         {extraTransfers && (
           <details className="rounded-xl border bg-card px-5 py-3.5">
             <summary className="cursor-pointer">
@@ -266,6 +269,7 @@ async function TxContent({ params, searchParams }: Props) {
         <TxTransfers {...legacy} />
         <TxApprovals {...legacy} />
         <TxCall {...legacy} />
+        <StoryBatch {...ctx} idSuffix="-adv" />
         <AdvancedEvents {...ctx} />
         <TxInput {...legacy} />
       </div>

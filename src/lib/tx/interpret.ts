@@ -13,6 +13,7 @@ import type { TxDetails, TxTransfer } from "@/lib/chains/types";
 import type { DecodeResult, DecodedParam } from "@/modules/tools/tx-decoder/decode";
 import { type ActionSet, detectActions } from "./actions";
 import { type AssetAmount, type EvidenceLevel, assetOf, internalNative, lower, nativeAsset, weakest } from "./assets";
+import { type NamedAction, namedActions } from "./protocol";
 
 export type { AssetAmount, EvidenceLevel } from "./assets";
 
@@ -119,6 +120,8 @@ export interface Interpretation {
   failure: Failure | null;
   /** Every action found, permissions and event coverage (see actions.ts). */
   set: ActionSet;
+  /** F-034: actions named after the app that did them (registry or verified pool), strongest first. */
+  named: NamedAction[];
 }
 
 const ZERO = "0x0000000000000000000000000000000000000000";
@@ -328,6 +331,36 @@ function intended(tx: TxDetails, nativeSymbol: string): Pick<Interpretation, "ki
 }
 
 export function interpret(tx: TxDetails, nativeSymbol: string): Interpretation {
+  const core = interpretCore(tx, nativeSymbol);
+  const named = namedActions(
+    tx,
+    {
+      kind: core.kind,
+      amountIn: core.values.amountIn,
+      amountOut: core.values.amountOut,
+      via: core.values.via,
+      changes: core.changes,
+    },
+    nativeSymbol,
+  );
+  // Events a named action explains (Aave Supply, Seaport OrderFulfilled) no longer count as unexplained.
+  const explained = new Set(named.flatMap((n) => n.logs));
+  const unexplained = core.set.coverage.unexplained.filter((e) => !explained.has(e.index));
+  const set =
+    unexplained.length === core.set.coverage.unexplained.length
+      ? core.set
+      : {
+          ...core.set,
+          coverage: {
+            ...core.set.coverage,
+            explained: Math.min(core.set.coverage.total, core.set.coverage.explained + explained.size),
+            unexplained,
+          },
+        };
+  return { ...core, set, named };
+}
+
+function interpretCore(tx: TxDetails, nativeSymbol: string): Omit<Interpretation, "named"> {
   const focus = tx.from;
   const set = detectActions(tx, nativeSymbol);
   const base = { focus, failure: null as Failure | null, set };
@@ -346,7 +379,9 @@ export function interpret(tx: TxDetails, nativeSymbol: string): Interpretation {
   const from = party(tx, tx.from, false);
   const value = BigInt(tx.value);
   const changes = changesFor(tx, focus, nativeSymbol, set);
-  const result = (partial: Omit<Interpretation, "focus" | "changes" | "failure" | "set">): Interpretation => ({
+  const result = (
+    partial: Omit<Interpretation, "focus" | "changes" | "failure" | "set" | "named">,
+  ): Omit<Interpretation, "named"> => ({
     ...base,
     changes,
     ...partial,
