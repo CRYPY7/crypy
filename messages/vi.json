@@ -3475,7 +3475,7 @@
         "usedUp": "Đã dùng hết hoặc hết hạn"
       },
       "missedTitle": "{count} quyền đang hiệu lực mà danh sách phía trên không hiện",
-      "missedBody": "Danh sách phía trên tìm phê duyệt từ các danh sách bên ngoài, ứng dụng phổ biến và sự kiện vài giờ gần nhất; lịch sử này đọc từng giao dịch. Hãy thu hồi chúng trong ví hoặc công cụ thu hồi (token và bên được cấp quyền hiện bên dưới).",
+      "missedBody": "Danh sách phía trên giờ cũng kiểm tra những gì lịch sử này tìm thấy; nếu sau khi làm mới chúng vẫn không xuất hiện ở đó, hãy thu hồi trong ví hoặc công cụ thu hồi (token và bên được cấp quyền hiện bên dưới).",
       "filterStatus": "Trạng thái",
       "all": "Tất cả",
       "status": {
@@ -3518,7 +3518,8 @@
       "older": "{chain}: chưa đọc các giao dịch cũ hơn (mỗi mạng đọc 3.000 giao dịch mới nhất). Có thể thiếu các quyền được cấp trước {date}.",
       "notSeen": "Không hiện: các quyền đã ký nhưng chưa từng được dùng (chúng không để lại dấu vết trên chuỗi cho đến khi có người dùng). Trạng thái hôm nay của mỗi quyền tìm thấy được đọc trên chuỗi.",
       "again": "Đọc lại",
-      "unknownToken": "Token không xác định"
+      "unknownToken": "Token không xác định",
+      "adding": "Đang thêm vào danh sách phía trên: danh sách đang được kiểm tra lại…"
     }
   },
   "wallet": {

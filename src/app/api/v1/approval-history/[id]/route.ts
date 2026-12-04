@@ -1,7 +1,9 @@
+import { revalidateTag } from "next/cache";
 import { type NextRequest } from "next/server";
 import { claimHistoryRefund, historyFor } from "@/server/approval-history/service";
 import { fail, ok } from "@/server/http/response";
 import { requestAccess, returnUse } from "@/server/plans/access";
+import { approvalsTag } from "@/server/services/approvals";
 import { clientKey, scanPollLimiter } from "@/server/rate-limit";
 
 /**
@@ -17,6 +19,11 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const job = historyFor(id, access.subject);
   if (!job) return fail("NOT_FOUND");
   if (claimHistoryRefund(job, access.subject)) await returnUse(access.subject, "approval-history").catch(() => {});
+  // The leads it saved are read by the Approvals list from now on: clear the list's cached copy once.
+  if (job.status === "done" && !job.listRefreshed) {
+    job.listRefreshed = true;
+    revalidateTag(approvalsTag(job.owner), { expire: 0 });
+  }
   return ok(
     { id: job.id, owner: job.owner, status: job.status, chains: job.chains, finishedAt: job.finishedAt },
     { sources: job.status === "done" ? ["alchemy-transfers", "rpc"] : [] },

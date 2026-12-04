@@ -1,7 +1,7 @@
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 
 // The page cache isn't available outside Next.js: the services' cache lifetimes do nothing here.
-vi.mock("next/cache", () => ({ cacheLife: () => {} }));
+vi.mock("next/cache", () => ({ cacheLife: () => {}, cacheTag: () => {} }));
 // Token security's rules need full facts; here only the saving matters, so the report is the facts plus empty checks.
 vi.mock("@/lib/security/evaluate", () => ({
   evaluate: (facts: unknown) => ({

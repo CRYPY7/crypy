@@ -1,4 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
 import { pad, toHex } from "viem";
 import { type ApprovalEvent, TOPICS, buildHistories, readApprovalLogs, statusOf } from "@/lib/approvals/history";
 
@@ -100,5 +102,31 @@ describe("approval timelines", () => {
     const [p] = buildHistories([event({ block: 5, kind: "permit2", amount: "100", expiration: 1_500 })]);
     expect(statusOf(p!, 100n, 2_000)).toBe("expired");
     expect(statusOf(p!, 100n, 1_000)).toBe("active");
+  });
+});
+
+describe("leads for the Approvals list", () => {
+  it("keeps what may still hold, newest first, and leaves out revoked and single-NFT ones", async () => {
+    const { leadsOf } = await import("@/server/approval-history/service");
+    const histories = buildHistories([
+      event({ block: 5, amount: "100" }),
+      event({ block: 6, spender: OTHER, amount: "100" }),
+      event({ block: 7, spender: OTHER, amount: "0" }),
+      event({ block: 8, kind: "nft-one", token: NFT, amount: "7" }),
+      event({ block: 9, kind: "nft-all", token: NFT, amount: "1" }),
+    ]);
+    const rows = histories.map((h) => ({
+      ...h,
+      status: statusOf(h, h.lastAmount === "0" ? 0n : 1n, 0),
+      allowanceNow: null,
+      tokenSymbol: null,
+      tokenDecimals: null,
+      spenderName: null,
+      spenderFlagged: false,
+    }));
+    expect(leadsOf(rows)).toEqual([
+      { kind: "nft-all", token: NFT, spender: ROUTER },
+      { kind: "token", token: TOKEN, spender: ROUTER },
+    ]);
   });
 });

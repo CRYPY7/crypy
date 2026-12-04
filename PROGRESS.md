@@ -52,6 +52,29 @@ Last updated: 2026-12-04
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
 
+## Approval history feeds the Approvals list (2026-12-04)
+
+Owner's go on the suggested next step.
+
+- **What the history finds now reaches the list:** when a wallet's approval history finishes, everything that may
+  still hold (not revoked; single-NFT approvals left out) is saved per network as leads (saved kind
+  `approval-leads`, up to 300, kept 30 days after last use). Every Approvals check of that wallet afterwards adds them
+  to its places to look (source `history`): token and approve-all leads are read on-chain like the others, Permit2
+  leads for tokens approved to Permit2. Only allowances confirmed on-chain are shown, with the usual rating and revoke
+  button; a lead that no longer holds is never shown.
+- **At once:** the history's status route clears the list's cache for that wallet when the job finishes (cache tag
+  `approvals:<wallet>`), and the page refreshes itself once when the history found active permissions the list didn't
+  show ("Adding them to the list above…"). If they still aren't there afterwards, the warning stays with revoke advice.
+- **Texts:** in 7 languages.
+
+**Checks:** typecheck, lint, Prettier, translation check clean. Unit: 842 passed (new: which history rows become
+leads; one older test's stand-in for Next.js caching needed `cacheTag`). Live on Ethereum: a real active USDT approval
+to an address the scan doesn't check by itself was shown from a history lead alone (source `history`), and a lead
+with no allowance was not shown. Build passed. Browser: approvals and approval history 14/14; full run 433 passed, 3
+failed: the failed-transaction page test (desktop and mobile; passes alone, it times out only under the full suite's
+load on the free nodes) and the accessibility test, whose transaction half couldn't get a receipt from a free node;
+rerun alone, the accessibility test passed (approvals page included).
+
 ## Approval history (2026-12-04)
 
 Owner's choice. Deferred since M6 ("needs the Stage 2 indexer"): no free provider can search a wallet's Approval events

@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown, History, Search, TriangleAlert } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type enMessages from "@/../messages/en.json";
 import { ChainIcon } from "@/components/chain-icon";
@@ -53,7 +54,10 @@ export function ApprovalHistory({
   txPath: string;
 }) {
   const plan = usePlan();
+  const router = useRouter();
   const [view, setView] = useState<View>({ kind: "idle" });
+  /** The job id whose permissions were sent to the list above (the page was refreshed once for it). */
+  const [refreshedFor, setRefreshedFor] = useState<string | null>(null);
   const [status, setStatus] = useState<"all" | keyof typeof STATUS_ORDER>("all");
   const [chain, setChain] = useState("all");
   const [query, setQuery] = useState("");
@@ -134,6 +138,17 @@ export function ApprovalHistory({
   );
   // Single-NFT approvals aren't in the list above by design; Permit2 ones are listed under kind "permit2".
   const missed = rows.filter((r) => r.status === "active" && r.kind !== "nft-one" && !listedSet.has(keyOf(r)));
+  // The finished history saved what it found for the list above: refresh the page once so the list reads them too.
+  const doneId = view.kind === "done" ? view.id : null;
+  const needsRefresh = doneId !== null && missed.length > 0 && refreshedFor !== doneId;
+  useEffect(() => {
+    if (!needsRefresh || !doneId) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setRefreshedFor(doneId);
+    router.refresh();
+  }, [needsRefresh, doneId, router]);
+  const adding = doneId !== null && refreshedFor === doneId;
+
   const shown = rows.filter((r) => {
     if (status !== "all" && r.status !== status) return false;
     if (chain !== "all" && r.chain !== chain) return false;
@@ -224,6 +239,7 @@ export function ApprovalHistory({
 
           {missed.length > 0 && (
             <div className="rounded-xl border border-high/40 bg-high/10 p-3 text-sm" data-testid="history-missed">
+              {adding && <p className="mb-1 text-xs text-muted-foreground">{s.adding}</p>}
               <p className="flex items-center gap-2 font-semibold">
                 <TriangleAlert className="size-4 text-high" aria-hidden="true" />
                 {fill(s.missedTitle, { count: missed.length })}

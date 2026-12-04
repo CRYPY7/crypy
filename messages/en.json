@@ -3475,7 +3475,7 @@
         "usedUp": "Used up or expired"
       },
       "missedTitle": "{count} active permissions the list above doesn't show",
-      "missedBody": "The list above finds approvals from outside lists, common apps and the last few hours of events; this history reads every transaction instead. Revoke these from the wallet or a revoke tool (the token and spender are shown below).",
+      "missedBody": "The list above now also checks what this history found; if they still don't appear there after it refreshes, revoke them from your wallet or a revoke tool (the token and spender are shown below).",
       "filterStatus": "Status",
       "all": "All",
       "status": {
@@ -3518,7 +3518,8 @@
       "older": "{chain}: older transactions weren't read (the newest 3,000 per network are). Permissions given before {date} may be missing.",
       "notSeen": "Not shown: permits signed but never used (they leave no trace on-chain until someone uses them). Today's status is read on-chain for every permission found.",
       "again": "Read again",
-      "unknownToken": "Unknown token"
+      "unknownToken": "Unknown token",
+      "adding": "Adding them to the list above: it is being checked again…"
     }
   },
   "wallet": {

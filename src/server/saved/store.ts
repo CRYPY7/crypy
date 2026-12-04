@@ -23,7 +23,9 @@ export type SavedKind =
   /** R2: which chains a wallet holds tokens on (one row per wallet, chain "*"). */
   | "wallet-chains"
   /** R4: a wallet's first transfer on a chain (never changes once found). */
-  | "first-activity";
+  | "first-activity"
+  /** Approval history (2026-12-04): (kind, token, spender) the wallet once approved, re-read by the Approvals list. */
+  | "approval-leads";
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -43,6 +45,8 @@ export const MAX_AGE_MS: Record<SavedKind, number> = {
   /** Shown while a fresh discovery runs in the background; see server/wallet/activity-map.ts. */
   "wallet-chains": 30 * DAY,
   "first-activity": 365 * DAY,
+  /** Only places to look: every lead is read on-chain again each time the list is checked. */
+  "approval-leads": 90 * DAY,
 };
 
 /** Deleted this long after the subject was last looked up. */
@@ -173,7 +177,7 @@ export async function readSavedOne<T>(
 /** Deletes results not looked up for 7 days (the activity map: 30 days); run with the hourly housekeeping. */
 export async function pruneSaved(now = Date.now()): Promise<void> {
   const db = await getDb();
-  const longKept: SavedKind[] = ["wallet-chains", "first-activity"];
+  const longKept: SavedKind[] = ["wallet-chains", "first-activity", "approval-leads"];
   await db
     .delete(savedResults)
     .where(and(notInArray(savedResults.kind, longKept), lt(savedResults.usedAt, new Date(now - KEEP_MS))));

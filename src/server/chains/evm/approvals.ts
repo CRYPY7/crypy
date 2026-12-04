@@ -4,7 +4,7 @@ import type { ChainConfig } from "@/config/chains";
 import { PERMIT2_CONTRACTS, knownContract, knownSpenders } from "@/config/known-contracts";
 import { sanitizeTokenText } from "@/lib/chains/sanitize";
 import { isUnlimited } from "@/lib/approvals/evaluate";
-import type { ApprovalFact, ApprovalsFacts, SpenderFacts } from "@/lib/approvals/types";
+import type { ApprovalFact, ApprovalLead, ApprovalsFacts, SpenderFacts } from "@/lib/approvals/types";
 import { type GoPlusApprovalLead, goPlusApprovals, sourcifyVerified } from "@/server/security/external";
 import type { GoPlusPriority } from "@/server/security/goplus-budget";
 import { accountTypes } from "./batch";
@@ -25,7 +25,8 @@ import { dexDeployments } from "./security/dex-registry";
  *   - every token the wallet holds × the contracts people commonly approve (routers, aggregators, Permit2);
  *   - apps' allowances inside Permit2 for tokens approved to Permit2;
  *   - the wallet's Approval events of the last few hours for the tokens it holds (free nodes only search events by
- *     contract address, so events for other contracts come from GoPlus).
+ *     contract address, so events for other contracts come from GoPlus);
+ *   - what the wallet's approval history found (saved when someone reads it; server/approval-history).
  * Then every allowance is read again on-chain at one block, and only non-zero ones are kept. The page says the list
  * may be incomplete.
  */
@@ -46,6 +47,8 @@ const RECENT_BLOCKS: Record<string, bigint> = {
   linea: 10_000n,
 };
 const MAX_HELD = 60;
+/** Approval history leads read per chain (they come first: each is a permission the wallet really gave). */
+const MAX_HISTORY_LEADS = 300;
 const MAX_PAIRS = 1_500;
 const MAX_SOURCE_CHECKS = 8;
 const OPTIONAL_MS = 7_000;
@@ -83,6 +86,7 @@ export async function getEvmApprovals(
   owner: string,
   heldTokensInput: string[] | Promise<string[]>,
   priority: GoPlusPriority = "page",
+  leadsInput: Promise<ApprovalLead[]> = Promise.resolve([]),
 ): Promise<ApprovalsFacts> {
   const client = getEvmClient(chain);
   const wallet = getAddress(owner);
@@ -101,12 +105,13 @@ export async function getEvmApprovals(
     "goplus",
     withTimeout(goPlusApprovals(chainId, wallet, priority), goplusMs, { status: "unavailable" as const }),
   );
-  const [block, heldTokens] = await Promise.all([
+  const [block, heldTokens, historyLeads] = await Promise.all([
     client.getBlockNumber(),
     timed(
       "held",
       Promise.resolve(heldTokensInput).catch(() => [] as string[]),
     ),
+    leadsInput.catch(() => [] as ApprovalLead[]),
   ]);
   const key = (kind: string, token: string, spender: string) =>
     `${kind}|${token.toLowerCase()}|${spender.toLowerCase()}`;
@@ -141,6 +146,9 @@ export async function getEvmApprovals(
   ]);
   if (goplus.status !== "unavailable") for (const lead of goplus.leads) add({ ...lead, lead }, "goplus");
   for (const r of recent.items) add(r, "recent-logs");
+  for (const l of historyLeads.slice(0, MAX_HISTORY_LEADS)) {
+    if (l.kind !== "permit2") add({ kind: l.kind, token: l.token, spender: l.spender }, "history");
+  }
 
   // 2. Held tokens × common spenders (routers, aggregators, Permit2).
   const spenders = [
@@ -248,6 +256,13 @@ export async function getEvmApprovals(
   const permitPairs = viaPermit2.flatMap(({ token, permit2 }) =>
     permitSpenders.map((spender) => ({ token, spender, permit2 })),
   );
+  // Apps the history saw approved inside Permit2, for tokens approved to Permit2.
+  for (const l of historyLeads) {
+    if (l.kind !== "permit2") continue;
+    const via = viaPermit2.find((v) => v.token === l.token.toLowerCase());
+    if (via && !permitPairs.some((p) => p.token === via.token && p.spender === l.spender.toLowerCase()))
+      permitPairs.push({ token: via.token, spender: l.spender.toLowerCase(), permit2: via.permit2 });
+  }
   const permitReads = permitPairs.length
     ? await timed(
         "permit2",

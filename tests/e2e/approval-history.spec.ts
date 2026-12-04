@@ -125,6 +125,8 @@ test("Approval history reads on request and shows every permission with its stat
   await expect(first).toContainText("Not in the list above");
   await expect(first).toContainText("Now: unlimited");
   await expect(section.getByTestId("history-missed")).toContainText("1 active permissions the list above doesn't show");
+  // The page refreshes once so the list above reads what the history found.
+  await expect(section.getByTestId("history-missed")).toContainText("Adding them to the list above");
 
   const revoked = section.getByTestId("history-row").filter({ hasText: "Revoked" });
   await expect(revoked).toContainText("Uses by the spender: 2");

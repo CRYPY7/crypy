@@ -78,7 +78,7 @@ make). The checklist decides the order; this registry keeps the catalog statuses
   from the Signature Safety Checker. See ARCHITECTURE.md §12zc.
 - **Approval history, built 2026-12-04 (owner's choice; the M6 deferred part "complete approval history"):** every
   permission a wallet gave, from its transactions' receipts, with timelines and today's status, on the Approvals tab.
-  No new feature ID. See ARCHITECTURE.md §12zg.
+  No new feature ID. See ARCHITECTURE.md §12zg. What it finds feeds the main Approvals list (leads re-read on-chain).
 - **Portfolio activity, built 2026-12-04 (owner's choice):** one activity feed for all saved Portfolio wallets on every
   network, moves between own wallets shown once, complete rows only, filters and CSV. No new feature ID. See
   ARCHITECTURE.md §12zf.

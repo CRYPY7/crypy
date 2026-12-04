@@ -1,5 +1,5 @@
 import type { ChainActivity, Transfer } from "@/lib/activity/types";
-import type { ApprovalsFacts } from "@/lib/approvals/types";
+import type { ApprovalsFacts, ApprovalLead } from "@/lib/approvals/types";
 import type { GasFacts } from "@/lib/gas/compute";
 import type { TokenSecurityFacts } from "@/lib/security/types";
 import type { ChainConfig, ChainFamily, ChainKey } from "@/config/chains";
@@ -336,6 +336,8 @@ export interface ChainFamilyAdapter {
     owner: string,
     heldTokens: string[] | Promise<string[]>,
     priority?: "page" | "portfolio" | "background",
+    /** Approval history leads (places to look), read on-chain like the others. */
+    leads?: Promise<ApprovalLead[]>,
   ): Promise<ApprovalsFacts>;
   /**
    * The wallet's transfers on this chain, newest first (M7). `before`: continue from this block (inclusive), or null

@@ -1,9 +1,9 @@
 import "server-only";
 import { chainDrill } from "@/server/fault";
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { type ChainKey, liveChains } from "@/config/chains";
 import { type ApprovalsSummary, type RatedApproval, rateApprovals, summarize } from "@/lib/approvals/evaluate";
-import type { ApprovalsFacts } from "@/lib/approvals/types";
+import type { ApprovalLead, ApprovalsFacts } from "@/lib/approvals/types";
 import { registry } from "@/server/chains/registry";
 import { runHeavy } from "@/server/heavy/queue";
 import type { GoPlusPriority } from "@/server/security/goplus-budget";
@@ -34,6 +34,9 @@ export interface ApprovalsReport {
   refreshing?: Partial<Record<ChainKey, string>>;
 }
 
+/** Cache tag of one wallet's approvals list. */
+export const approvalsTag = (owner: string) => `approvals:${owner.toLowerCase()}`;
+
 /**
  * Approvals on every live chain with the `approvals` capability. `priority` "portfolio" (Portfolio badges) or
  * "background" lets page reports go first for GoPlus's free capacity. Held tokens come from the (cached) balance overview
@@ -45,6 +48,8 @@ export async function cachedApprovals(
   priority: GoPlusPriority = "page",
 ): Promise<ApprovalsReport> {
   "use cache";
+  // Cleared when the wallet's approval history finishes, so the leads it saved are read at once.
+  cacheTag(approvalsTag(owner));
   const targets = liveChains.filter((chain) => chain.capabilities.approvals && (!only || only.includes(chain.key)));
   // Stabilization S2: each chain is checked fresh; one that fails, or takes longer than a moment, shows its last
   // complete check (at most 6 hours old) while the fresh one finishes in the background. Only complete checks are
@@ -79,7 +84,11 @@ export async function cachedApprovals(
           const getApprovals = adapter.getApprovals.bind(adapter);
           // S3: heavy checks share one line (server/heavy/queue.ts): pages first, background work behind.
           const started = Date.now();
-          const facts = await runHeavy(() => getApprovals(chain, owner, held, priority), priority);
+          // Approval history leads (saved when someone read this wallet's history): places to look, re-read on-chain.
+          const leads = readSavedOne<{ leads: ApprovalLead[] }>("approval-leads", owner, chain.key)
+            .then((saved) => saved?.data.leads ?? [])
+            .catch(() => [] as ApprovalLead[]);
+          const facts = await runHeavy(() => getApprovals(chain, owner, held, priority, leads), priority);
           return {
             chain: facts.chain as ChainKey,
             block: facts.block,

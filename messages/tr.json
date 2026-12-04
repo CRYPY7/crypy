@@ -3475,7 +3475,7 @@
         "usedUp": "Tükendi veya süresi doldu"
       },
       "missedTitle": "Yukarıdaki listenin göstermediği {count} etkin izin",
-      "missedBody": "Yukarıdaki liste onayları dış listelerden, yaygın uygulamalardan ve son birkaç saatin olaylarından bulur; bu geçmiş ise her işlemi okur. Bunları cüzdandan veya bir iptal aracından iptal edin (token ve harcayıcı aşağıda gösterilir).",
+      "missedBody": "Yukarıdaki liste artık bu geçmişin bulduklarını da kontrol ediyor; yenilendikten sonra hâlâ orada görünmüyorlarsa, cüzdanınızdan veya bir iptal aracından iptal edin (token ve harcayıcı aşağıda gösterilir).",
       "filterStatus": "Durum",
       "all": "Tümü",
       "status": {
@@ -3518,7 +3518,8 @@
       "older": "{chain}: daha eski işlemler okunmadı (ağ başına en yeni 3.000 okunur). {date} öncesinde verilen izinler eksik olabilir.",
       "notSeen": "Gösterilmez: imzalanıp hiç kullanılmamış izinler (biri kullanana kadar zincirde iz bırakmazlar). Bulunan her iznin bugünkü durumu zincirden okunur.",
       "again": "Tekrar oku",
-      "unknownToken": "Bilinmeyen token"
+      "unknownToken": "Bilinmeyen token",
+      "adding": "Yukarıdaki listeye ekleniyor: liste yeniden kontrol ediliyor…"
     }
   },
   "wallet": {

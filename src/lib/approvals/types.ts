@@ -50,7 +50,7 @@ export interface ApprovalFact {
   /** Last time this approval changed, when known (GoPlus or recent logs). */
   lastChange: { at: number | null; tx: string | null } | null;
   /** How CRYPY found it. */
-  foundBy: ("goplus" | "known-spenders" | "recent-logs" | "permit2")[];
+  foundBy: ("goplus" | "known-spenders" | "recent-logs" | "permit2" | "history")[];
 }
 
 export interface ApprovalsFacts {
@@ -63,4 +63,11 @@ export interface ApprovalsFacts {
   sources: { goplus: "ok" | "partial" | "unavailable"; recentLogs: boolean; knownSpenders: boolean };
   /** R4: time each step took, in ms (diagnostics; read by the speed script). */
   steps?: Record<string, number>;
+}
+
+/** A (kind, token, spender) the wallet's approval history found: a place to look, read on-chain again by the list. */
+export interface ApprovalLead {
+  kind: "token" | "nft-all" | "permit2";
+  token: string;
+  spender: string;
 }

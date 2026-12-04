@@ -3475,7 +3475,7 @@
         "usedUp": "Esgotadas ou expiradas"
       },
       "missedTitle": "{count} permissões ativas que a lista acima não mostra",
-      "missedBody": "A lista acima encontra aprovações em listas externas, apps comuns e nas últimas horas de eventos; este histórico lê cada transação. Revogue-as pela carteira ou por uma ferramenta de revogação (o token e o gastador aparecem abaixo).",
+      "missedBody": "A lista acima agora também verifica o que este histórico encontrou; se elas ainda não aparecerem lá depois de atualizar, revogue-as pela sua carteira ou por uma ferramenta de revogação (o token e o gastador aparecem abaixo).",
       "filterStatus": "Status",
       "all": "Todas",
       "status": {
@@ -3518,7 +3518,8 @@
       "older": "{chain}: transações mais antigas não foram lidas (as 3.000 mais recentes por rede são). Permissões dadas antes de {date} podem estar faltando.",
       "notSeen": "Não aparecem: permissões assinadas e nunca usadas (não deixam rastro na rede até alguém usá-las). O status de hoje é lido na rede para cada permissão encontrada.",
       "again": "Ler de novo",
-      "unknownToken": "Token desconhecido"
+      "unknownToken": "Token desconhecido",
+      "adding": "Adicionando-as à lista acima: ela está sendo verificada de novo…"
     }
   },
   "wallet": {

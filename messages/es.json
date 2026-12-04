@@ -3475,7 +3475,7 @@
         "usedUp": "Agotados o caducados"
       },
       "missedTitle": "{count} permisos activos que la lista de arriba no muestra",
-      "missedBody": "La lista de arriba encuentra aprobaciones en listas externas, apps comunes y las últimas horas de eventos; este historial lee cada transacción. Revócalos desde la wallet o una herramienta de revocación (abajo se muestran el token y el gastador).",
+      "missedBody": "La lista de arriba ahora también comprueba lo que encontró este historial; si siguen sin aparecer allí tras actualizarse, revócalos desde tu wallet o una herramienta de revocación (abajo se muestran el token y el gastador).",
       "filterStatus": "Estado",
       "all": "Todos",
       "status": {
@@ -3518,7 +3518,8 @@
       "older": "{chain}: no se leyeron transacciones más antiguas (se leen las 3.000 más recientes por red). Pueden faltar permisos dados antes del {date}.",
       "notSeen": "No se muestran: permisos firmados que nunca se usaron (no dejan rastro en la cadena hasta que alguien los usa). El estado de hoy se lee en la cadena para cada permiso encontrado.",
       "again": "Leer de nuevo",
-      "unknownToken": "Token desconocido"
+      "unknownToken": "Token desconocido",
+      "adding": "Añadiéndolos a la lista de arriba: se está comprobando de nuevo…"
     }
   },
   "wallet": {

@@ -28,6 +28,7 @@ import { evmTokenDetails } from "@/server/chains/evm/token-details";
 import { discardBody } from "@/server/http/discard";
 import { limitedFetch } from "@/server/http/limit";
 import { recordOutcome } from "@/server/outcomes/record";
+import { saveResults } from "@/server/saved/store";
 import { addressFlags } from "@/server/security/lists";
 
 /**
@@ -73,6 +74,8 @@ interface Job {
   charged: Set<string>;
   createdAt: number;
   finishedAt: number | null;
+  /** The Approvals list's cache was cleared after this job saved its leads. */
+  listRefreshed: boolean;
 }
 
 const memory = globalThis as unknown as { __crypyApprovalHistory?: Map<string, Job> };
@@ -138,6 +141,7 @@ export function startHistory(subject: string, owner: string, chains: readonly Ch
     charged: new Set(charged ? [subject] : []),
     createdAt: Date.now(),
     finishedAt: null,
+    listRefreshed: false,
   };
   jobs.set(job.id, job);
   pump();
@@ -164,6 +168,7 @@ async function runJob(job: Job) {
     entry.state = "running";
     try {
       Object.assign(entry, await readChain(chain, job.owner));
+      await saveLeads(job.owner, entry);
     } catch (error) {
       entry.state = error instanceof BudgetExhaustedError ? "budget" : "failed";
     }
@@ -171,6 +176,27 @@ async function runJob(job: Job) {
   job.status = "done";
   job.finishedAt = Date.now();
   recordOutcome("approval-history", classifyApprovalHistory(job.chains), Date.now() - started);
+}
+
+/** Most leads kept per wallet and network: the newest changes first. */
+const MAX_LEADS = 300;
+
+/**
+ * What the history found that may still be in force, saved for the Approvals list to read on-chain again (single-NFT
+ * approvals end when the item moves and are left out; revoked ones too). Only places to look: the list never shows a
+ * lead it couldn't confirm.
+ */
+export function leadsOf(rows: readonly HistoryRow[]) {
+  return rows
+    .filter((r) => r.kind !== "nft-one" && r.status !== "revoked")
+    .sort((a, b) => (b.steps.at(-1)?.block ?? 0) - (a.steps.at(-1)?.block ?? 0))
+    .slice(0, MAX_LEADS)
+    .map((r) => ({ kind: r.kind as "token" | "nft-all" | "permit2", token: r.token, spender: r.spender }));
+}
+
+async function saveLeads(owner: string, entry: ChainHistory) {
+  if (entry.state !== "ok" && entry.state !== "partial") return;
+  await saveResults("approval-leads", owner, [{ chain: entry.chain, data: { leads: leadsOf(entry.rows) } }]);
 }
 
 /** A transfers page from Alchemy (untrusted answer). */

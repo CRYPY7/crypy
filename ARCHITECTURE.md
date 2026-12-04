@@ -1331,7 +1331,14 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
   `approvalHistoriesPerDay`; refusals `unavailable`, `active`, `daily`, `busy`), `GET /api/v1/approval-history/{id}`
   (`scanPollLimiter`; gives the day's use back once when no network could be read).
 - **Page:** `components/entity/approval-history.tsx` on `/address/[address]/approvals` with `listed` = the report's
-  (chain, kind, token, spender) keys, to mark active permissions the list doesn't show.
+  (chain, kind, token, spender) keys, to mark active permissions the list doesn't show; it calls `router.refresh()`
+  once per finished job that found such permissions.
+- **Leads for the list:** after each network, `leadsOf(rows)` (not revoked, not single-NFT, newest 300) is saved as
+  saved kind `approval-leads` (`{ leads: ApprovalLead[] }`). `cachedApprovals` reads it per chain and passes it to
+  `getApprovals(…, leads)` (adapter interface, optional); `getEvmApprovals` adds token / nft-all leads as candidates
+  (`foundBy: "history"`, ≤ `MAX_HISTORY_LEADS` 300) and Permit2 leads to the Permit2 pairs for tokens approved to
+  Permit2. `cachedApprovals` is tagged `approvalsTag(owner)`; the status route calls `revalidateTag(tag, { expire: 0 })`
+  once when the job is done.
 
 ## 13. Performance budget
 
