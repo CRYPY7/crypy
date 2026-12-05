@@ -61,6 +61,47 @@ Last updated: 2026-12-04
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
 
+## Morning summary (2026-12-04, owner's overnight list 1–8)
+
+All 8 items worked through: 7 built and committed on `main`, 1 blocked (written down). Nothing was pushed.
+Typecheck, lint, unit tests and build were run for every commit and passed (any unit test that failed under full-suite
+load passed on re-run, as noted). Playwright ran for the affected specs.
+
+F-049 also leaves out unverified or very new contacts and exploited-protocol lists (see its approach).
+
+| #   | Item                                      | Commit    | Checks (owner's PC)                                                                          |
+| --- | ----------------------------------------- | --------- | -------------------------------------------------------------------------------------------- |
+| 1   | F-049 Risky contracts (Activity tab)      | `e2c94d8` | 892 passed (2 failed under load, passed on re-run); activity + approvals 18 passed           |
+| 2   | F-053 Transfer restrictions (Security)    | `64a86cd` | 903 unit tests passed; token-security 8 passed                                               |
+| 3   | F-041 Single-NFT approvals with revoke    | `fd61970` | 909 passed; approvals + approval-history 16 passed                                           |
+| 4   | F-051 follow-ups (contacts, Overview)     | `167b751` | 913 passed; activity + foundation + watchlist 48 passed                                      |
+| 5   | F-115 Liquidity add/remove history        | `bb3da08` | 915 passed (1 timing test failed under load, passed on re-run); token-market 4 passed        |
+| 6   | F-099 Portfolio concentration warning     | `1f5ae26` | 919 passed; portfolio 4 passed, 2 failed (the known live-data "two wallets" test, see below) |
+| 7   | X-13 More lockers (GemPad, Mudra, DXLock) | `f5f9728` | blocked: no official contract addresses published; nothing added (docs only)                 |
+| 8   | F-063 Owner and upgrade history           | `389f73e` | 927 passed; live test 2 passed (LIVE=1); token-security 8 passed                             |
+
+**Not done / limits**
+
+- X-13: GemPad, Mudra and DXLock publish no contract addresses that could be read (details below). Their locks still
+  show as "held by a contract", never as locked.
+- F-063: full history needs a node that keeps old state. With the server's free Alchemy key it works on every chain;
+  without one only Ethereum (via dRPC's free node) gets full history, other chains show the last 5,000 blocks' events
+  and say so. At most 5 changes per value are shown (e.g. USDC shows "partial").
+- F-041: no wallet with an active single-NFT approval was found to try live (all GoPlus examples were already cleared
+  on-chain, and correctly not shown).
+- F-051: the Watchlist checker's saved-contacts path is unit-tested, not yet seen on the server.
+- `portfolio.spec.ts` "two wallets…" fails on mobile because the live balances are still loading. It fails the same
+  way on commits before tonight's work, so it isn't caused by these changes.
+
+**What you need to do**
+
+1. Review and push `main` when ready (8 new commits since `d0823f7`). Deploy as usual; the worker also picks up F-051.
+2. After the deploy, open a token's Security tab (e.g. CAKE) and check that "Owner and upgrade history" shows the full
+   history. That confirms Alchemy answers the old-block reads, which are cached for 6 hours per token.
+3. X-13: if you have official GemPad, Mudra or DXLock locker addresses (from their support, or a verified explorer
+   label), send them. I'll check each one on-chain and add it.
+4. Optional: try revoking a single-NFT approval from a wallet that has one (F-041).
+
 ## F-063 Contract owner and upgrade history: approach (2026-12-04, owner's overnight list)
 
 - **What:** on the token page's Security tab, under "What the owner can do", a card "Owner and upgrade history": the
