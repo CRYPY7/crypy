@@ -2696,6 +2696,43 @@
         "whoCalls": "kim çağırabilir: {access}",
         "limitLabel": "Kodda yazılı sınır:"
       },
+      "history": {
+        "title": "Sahip ve güncelleme geçmişi",
+        "now": "Şimdi",
+        "current": {
+          "owner": "Sahip",
+          "implementation": "Kod (uygulama)",
+          "admin": "Proxy yöneticisi"
+        },
+        "label": {
+          "createdOwner": "İlk sahip atandı",
+          "createdImplementation": "Güncellenebilir proxy kuruldu",
+          "createdAdmin": "İlk proxy yöneticisi atandı",
+          "transferred": "Sahiplik devredildi",
+          "renounced": "Sahiplikten vazgeçildi",
+          "upgraded": "Yeni koda güncellendi",
+          "adminChanged": "Proxy yöneticisi değişti",
+          "removed": "Değer silindi"
+        },
+        "block": "Blok {block}",
+        "dateUnknown": "Tarih bilinmiyor",
+        "from": "Önce",
+        "to": "Sonra",
+        "earlierUnknown": "önceki değer okunmadı",
+        "tx": "İşlem",
+        "event": "Olay: {event}",
+        "noEvent": "O blokta olay yok: sözleşmenin durumu okunarak bulundu.",
+        "coverage": {
+          "full": "Sözleşmenin önceki bloklardaki durumu okunarak her değerin ilk atandığı ana kadar izlendi.",
+          "partial": "En son değişiklikler gösteriliyor; daha eskileri okunmadı (kontrol başına sınır).",
+          "recent": "Arşiv düğümü olmadan yalnızca son {blocks} bloğun olayları arandı, bu yüzden daha eski değişiklikler gösterilmiyor.",
+          "none": "Bu sözleşmenin sahip fonksiyonu yok ve güncellenebilir bir proxy değil; okunacak sahip veya güncelleme geçmişi yok."
+        },
+        "emptyRecent": "Son {blocks} blokta sahiplik veya güncelleme olayı yok.",
+        "missed": "İki okuma arasında yapılıp sonra geri alınan bir değişiklik gösterilmeyebilir.",
+        "recent": "Son 30 gündeki değişiklikler: {count}. Sahibin veya kodun yakın zamanda değişmesi daha yakından incelenmeyi hak eder.",
+        "unavailable": "Sahip ve güncelleme geçmişi şu anda okunamadı."
+      },
       "allChecks": "Tüm kontroller ({count})",
       "showAll": "{count} kontrolün hepsini göster",
       "checks": {

@@ -9,6 +9,7 @@ import type { AddressLookup, TxDetails } from "@/lib/chains/types";
 import { registry } from "@/server/chains/registry";
 import { evaluate } from "@/lib/security/evaluate";
 import type { SecurityReport } from "@/lib/security/types";
+import type { ControlHistory } from "@/lib/security/control-history";
 import { isEnsName } from "@/lib/search/classify";
 import { ensAddressOf } from "./ens";
 import { type ResolveResult, resolveSearch } from "./resolve";
@@ -137,6 +138,21 @@ export async function cachedTokenSecurity(chainKey: string, address: string): Pr
   }
   cacheLife({ stale: 60, revalidate: 300, expire: 900 });
   return result.value;
+}
+
+/**
+ * A contract's owner and upgrade history (F-063), cached 6 hours per contract: changes are rare, and tracing them
+ * takes up to a few hundred old-block reads. null when the chain can't do it or the address isn't valid.
+ */
+export async function cachedControlHistory(chainKey: string, address: string): Promise<ControlHistory | null> {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 21_600, expire: 86_400 });
+  const found = adapterFor(chainKey);
+  if (!found?.adapter.getControlHistory || !found.chain.capabilities.tokenSecurity) return null;
+  const parsed = found.adapter.parseAddress(address);
+  if (!parsed || parsed.checksumValid === false) return null;
+  const getControlHistory = found.adapter.getControlHistory.bind(found.adapter);
+  return runHeavy(() => getControlHistory(found.chain, parsed.normalized), "page");
 }
 
 /** The newest complete report at most 6 hours old: CRYPY's saved one, or the curated token's daily check. */

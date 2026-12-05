@@ -14,7 +14,7 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import { type ReactNode, Suspense } from "react";
 import type { Locale } from "@/i18n/locales";
 import { formatAmount, shortenId } from "@/lib/format/amount";
 import { localePath } from "@/lib/routes";
@@ -27,6 +27,7 @@ import { cachedTokenSecurity } from "@/server/services/lookups";
 import { CheckingNotice, NotCheckedNotice, SavedNotice } from "./freshness";
 import { Notice } from "./entity-parts";
 import { LiquidityHoldersCard } from "./token-liquidity";
+import { ControlHistoryCard } from "./control-history";
 import { CopyText } from "./tx-client";
 import { observe } from "@/server/outcomes/record";
 import { classifyTokenSecurity } from "@/lib/outcomes/classify";
@@ -229,7 +230,16 @@ export async function TokenSecuritySection({
           labels={retry}
         />
       )}
-      <TokenSecurityReportView report={report} chainKey={chainKey} locale={locale} />
+      <TokenSecurityReportView
+        report={report}
+        chainKey={chainKey}
+        locale={locale}
+        afterOwner={
+          <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl border bg-muted/40" />}>
+            <ControlHistoryCard chainKey={chainKey} address={address} locale={locale} />
+          </Suspense>
+        }
+      />
     </div>
   );
 }
@@ -242,10 +252,13 @@ export async function TokenSecurityReportView({
   report,
   chainKey,
   locale,
+  afterOwner,
 }: {
   report: SecurityReport;
   chainKey: string;
   locale: Locale;
+  /** The owner and upgrade history (F-063), streamed in on the live token page. */
+  afterOwner?: ReactNode;
 }) {
   const t = await getTranslations();
   const { facts, counts, checks } = report;
@@ -326,6 +339,7 @@ export async function TokenSecurityReportView({
           <TradeCard t={t} report={report} locale={locale} dexes={dexes} />
           <RestrictionsCard t={t} report={report} />
           <OwnerCard t={t} report={report} locale={locale} />
+          {afterOwner}
           <ChecksCard t={t} checks={checks} />
         </div>
         <div className="flex flex-col gap-4">

@@ -2696,6 +2696,43 @@
         "whoCalls": "who can call it: {access}",
         "limitLabel": "Limit written in the code:"
       },
+      "history": {
+        "title": "Owner and upgrade history",
+        "now": "Now",
+        "current": {
+          "owner": "Owner",
+          "implementation": "Code (implementation)",
+          "admin": "Proxy admin"
+        },
+        "label": {
+          "createdOwner": "First owner set",
+          "createdImplementation": "Upgradeable proxy set up",
+          "createdAdmin": "First proxy admin set",
+          "transferred": "Ownership transferred",
+          "renounced": "Ownership renounced",
+          "upgraded": "Upgraded to new code",
+          "adminChanged": "Proxy admin changed",
+          "removed": "Value cleared"
+        },
+        "block": "Block {block}",
+        "dateUnknown": "Date unknown",
+        "from": "From",
+        "to": "To",
+        "earlierUnknown": "earlier value not read",
+        "tx": "Transaction",
+        "event": "Event: {event}",
+        "noEvent": "No event in that block: found by reading the contract's state.",
+        "coverage": {
+          "full": "Traced back to when each value was first set, by reading the contract's state at earlier blocks.",
+          "partial": "Showing the latest changes; older ones weren't read (limit per check).",
+          "recent": "Without an archive node only the last {blocks} blocks' events were searched, so older changes aren't shown.",
+          "none": "This contract has no owner function and isn't an upgradeable proxy, so there's no owner or upgrade history to read."
+        },
+        "emptyRecent": "No ownership or upgrade events in the last {blocks} blocks.",
+        "missed": "A change that was later undone between two readings may not be shown.",
+        "recent": "Changed in the last 30 days: {count}. A recent change of owner or code deserves a closer look.",
+        "unavailable": "The owner and upgrade history couldn't be read right now."
+      },
       "allChecks": "All checks ({count})",
       "showAll": "Show all {count} checks",
       "checks": {

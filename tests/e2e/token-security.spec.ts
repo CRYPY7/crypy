@@ -14,6 +14,13 @@ test("token page shows the security report with evidence labels and no safe verd
   await expect(restrictions.locator(":scope > li")).toHaveCount(7);
   await expect(restrictions.getByText("The trade test bought, sent and sold without being refused.")).toBeVisible();
   await expect(restrictions.getByText(/^(Seen in test|Possible|Not found|Not checked)$/).first()).toBeVisible();
+  // F-063: the owner and upgrade history streams in under the owner card and says how far back it could read (the
+  // whole history with an archive node, otherwise the last blocks' events). CAKE has an owner (its MasterChef).
+  const history = main.getByTestId("control-history");
+  await expect(main.getByRole("heading", { name: "Owner and upgrade history" })).toBeVisible({ timeout: 60_000 });
+  await expect(history).toHaveAttribute("data-coverage", /^(full|partial|recent)$/);
+  await expect(history.getByText("Owner", { exact: true })).toBeVisible();
+  await expect(history.getByText(/by reading the contract's state|weren't read|events were searched/)).toBeVisible();
   await expect(main.getByText(/never shows a token as "safe"/)).toBeVisible();
   await expect(main.getByText(/^Safe$/)).toHaveCount(0);
 });

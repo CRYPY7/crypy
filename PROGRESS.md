@@ -42,6 +42,7 @@ Last updated: 2026-12-04
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
 | Batch Scanner: balances at a past date or block (Pro)   | ✅ Built 2026-12-04: archive reads; owner check with a Pro account after the update                |
+| F-063 Contract owner and upgrade history                | ✅ Built 2026-12-04: Security tab card, changes traced on-chain from old-block state               |
 | F-099 Portfolio concentration warning                   | ✅ Built 2026-12-04: Portfolio note when one holding is half or more of the value                  |
 | F-115 Liquidity add/remove history                      | ✅ Built 2026-12-04: Market tab summary and large-removal warning (estimate)                       |
 | F-051 follow-ups: saved contacts, Overview card         | ✅ Built 2026-12-04: Watchlist contacts survive restarts; Overview card from saved activity        |
@@ -59,6 +60,37 @@ Last updated: 2026-12-04
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## F-063 Contract owner and upgrade history: approach (2026-12-04, owner's overnight list)
+
+- **What:** on the token page's Security tab, under "What the owner can do", a card "Owner and upgrade history": the
+  current owner, implementation (upgradeable proxies) and proxy admin, and each change found, newest first: ownership
+  transferred or renounced, upgraded to new code, proxy admin changed, with the block, date, from → to, and the
+  transaction with its event (OwnershipTransferred, Upgraded, AdminChanged) when one was emitted.
+- **Why not an event search:** free nodes refuse wide event searches (checked tonight: publicnode ≤ 10,000 blocks and
+  no old blocks; dRPC free ≤ 100 blocks; BNB Chain's node: "limit exceeded"). A full search back to a token's creation
+  would take thousands of requests.
+- **How instead:** state at past blocks. The owner (`owner()` / `getOwner()`) and the EIP-1967 implementation and
+  admin slots are read at earlier blocks and each change is found by halving the range (about 27 reads per change on
+  BNB Chain). The event and transaction are then read from that one block. Old-block reads need an archive node: the
+  server's free Alchemy key, or a free node that answers them (dRPC on Ethereum, tested tonight); no paid service.
+- **Limits, shown on the page:** at most 5 changes per value and a read budget per check; a change that was later
+  undone between two readings can be missed. Without an archive node only the last ~10,000 blocks' events are searched
+  and the card says so. Cached 6 hours.
+
+**Built (2026-12-04):** as planned. Files: `lib/security/control-history.ts` (`changePoints`, `changeLabel`,
+`recentChanges`), `server/chains/evm/control-history.ts` (readers, event matching, recent-events fallback),
+`server/chains/evm/providers.ts` (`oldStateClient`: Alchemy, else free nodes that pass an old-block probe), adapter
+method `getControlHistory`, `cachedControlHistory` (6 h) in `server/services/lookups.ts`,
+`components/entity/control-history.tsx` (streamed in under "What the owner can do"); texts
+`entity.tokenSecurity.history.*` in 7 languages. Also reads the older ZeppelinOS proxy slots (USDC) and events whose
+addresses aren't indexed (USDC's OwnershipTransferred and Upgraded). A change in the last 30 days (other than the first
+setting) gets a heuristic note. Real results (2026-12-04): CAKE (BNB Chain) first owner and transfer to MasterChef in
+Sept 2020, with transactions; PEPE (Ethereum) first owner, then renounced Apr 2023; USDC two upgrades (2021, 2024),
+admin and owner changes (partial: the 5-change limit). Tests: new `tests/unit/control-history.test.ts` (8); new
+`tests/unit/control-history-live.test.ts` (LIVE=1, 2 passed); `tests/e2e/token-security.spec.ts` checks the card
+on CAKE. **Checks (owner's PC):** typecheck passed; lint passed; `pnpm test` 110 files passed, 21 skipped (927
+passed); build passed; Playwright token-security: 8 passed.
 
 ## X-13 More lockers (GemPad, Mudra, DXLock): blocked (2026-12-04, owner's overnight list)
 

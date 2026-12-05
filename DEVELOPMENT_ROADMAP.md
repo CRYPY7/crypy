@@ -96,6 +96,10 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
 28. **Portfolio concentration warning (F-099)** (owner's overnight list 2026-12-04): ✅ built 2026-12-04 — a note on
     the Portfolio page when one holding is half or more of the priced value; a warning for unknown tokens.
 
+29. **Contract owner and upgrade history (F-063)** (owner's overnight list 2026-12-04): ✅ built 2026-12-04 — Security
+    tab card with every ownership, implementation and proxy-admin change found by reading old state; full history with
+    an archive node (the server's free Alchemy key), else the last 5,000 blocks' events.
+
 ### Stage L — later
 
 The 156 "Later" rows of the checklist, among them: more EVM chains (R6), Token Market Stage 2 (long history),

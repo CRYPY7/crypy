@@ -3,6 +3,7 @@ import { getEvmApprovals } from "./approvals";
 import { evmBlockAtTime, evmBlockTime } from "./block-time";
 import { getEvmGas } from "./gas";
 import { getEvmTokenSecurity } from "./security/token-security";
+import { getEvmControlHistory } from "./control-history";
 import "server-only";
 import { getEvmBalances, holdsCommonToken } from "./balances";
 import { type Hex, type PublicClient, erc20Abi, getAddress, isAddress } from "viem";
@@ -165,6 +166,10 @@ export const evmAdapter: ChainFamilyAdapter = {
 
   getTokenSecurity(chain, address, priority) {
     return getEvmTokenSecurity(chain, address, priority);
+  },
+
+  getControlHistory(chain, address) {
+    return getEvmControlHistory(chain, address);
   },
 
   async lookupTransaction(chain, hash): Promise<TxLookup | null> {

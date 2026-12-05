@@ -1369,6 +1369,20 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
   Permit2. `cachedApprovals` is tagged `approvalsTag(owner)`; the status route calls `revalidateTag(tag, { expire: 0 })`
   once when the job is done.
 
+## 12zq. Contract owner and upgrade history (F-063, 2026-12-04)
+
+- Free nodes refuse wide event searches, so history is read from state at past blocks: `changePoints(read, head,
+current)` (lib/security/control-history.ts, pure) halves the range between block 0 and the head and returns each
+  change (block, from, to), newest first; limits: 5 changes and 150 reads per value, 25 s per check (then "partial").
+  Values: `owner()` / `getOwner()` and the EIP-1967 (or ZeppelinOS) implementation and admin slots. A revert counts
+  as "no value"; node errors stop the check.
+- The event and transaction of each change are read from that one block (OwnershipTransferred, Upgraded,
+  AdminChanged; indexed or in the data). Block times from the same node.
+- Old-block reads use `oldStateClient(chain)` (providers.ts): Alchemy when configured, else the free providers that
+  answered a probe (the first common token's code a million blocks back, re-probed every 6 h). Without one, only the
+  last 5,000 blocks' events are searched (coverage "recent"). Adapter method `getControlHistory`; cached 6 hours
+  (`cachedControlHistory`); shown on the Security tab in Suspense after the owner card.
+
 ## 12zp. Portfolio concentration note (F-099, 2026-12-04)
 
 - `lib/portfolio/concentration.ts` (pure, browser-safe): from the combined holdings, the largest priced holding's share

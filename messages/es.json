@@ -2696,6 +2696,43 @@
         "whoCalls": "quién puede llamarla: {access}",
         "limitLabel": "Límite escrito en el código:"
       },
+      "history": {
+        "title": "Historial de propietario y actualizaciones",
+        "now": "Ahora",
+        "current": {
+          "owner": "Propietario",
+          "implementation": "Código (implementación)",
+          "admin": "Administrador del proxy"
+        },
+        "label": {
+          "createdOwner": "Primer propietario asignado",
+          "createdImplementation": "Proxy actualizable configurado",
+          "createdAdmin": "Primer administrador del proxy asignado",
+          "transferred": "Propiedad transferida",
+          "renounced": "Propiedad renunciada",
+          "upgraded": "Actualizado a código nuevo",
+          "adminChanged": "Administrador del proxy cambiado",
+          "removed": "Valor borrado"
+        },
+        "block": "Bloque {block}",
+        "dateUnknown": "Fecha desconocida",
+        "from": "De",
+        "to": "A",
+        "earlierUnknown": "valor anterior no leído",
+        "tx": "Transacción",
+        "event": "Evento: {event}",
+        "noEvent": "No hay evento en ese bloque: encontrado leyendo el estado del contrato.",
+        "coverage": {
+          "full": "Rastreado hasta que cada valor se asignó por primera vez, leyendo el estado del contrato en bloques anteriores.",
+          "partial": "Se muestran los cambios más recientes; los anteriores no se leyeron (límite por comprobación).",
+          "recent": "Sin un nodo de archivo solo se buscaron los eventos de los últimos {blocks} bloques, así que no se muestran cambios anteriores.",
+          "none": "Este contrato no tiene función de propietario y no es un proxy actualizable, así que no hay historial de propietario ni de actualizaciones que leer."
+        },
+        "emptyRecent": "No hay eventos de propiedad ni de actualización en los últimos {blocks} bloques.",
+        "missed": "Puede que no se muestre un cambio que luego se deshizo entre dos lecturas.",
+        "recent": "Cambios en los últimos 30 días: {count}. Un cambio reciente de propietario o de código merece una revisión más atenta.",
+        "unavailable": "No se pudo leer el historial de propietario y actualizaciones en este momento."
+      },
       "allChecks": "Todas las revisiones ({count})",
       "showAll": "Mostrar las {count} revisiones",
       "checks": {

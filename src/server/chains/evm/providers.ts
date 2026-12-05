@@ -790,6 +790,49 @@ export function logsClient(chain: ChainConfig): PublicClient {
   return client;
 }
 
+const oldStateProbes = new Map<ChainKey, { at: number; client: PublicClient | null }>();
+const OLD_STATE_PROBE_MS = 6 * 3_600_000;
+
+/**
+ * A client for state at old blocks (F-063 history): Alchemy when configured, else the free providers that answered an
+ * old-block read in a probe (some free nodes keep full state, e.g. dRPC on Ethereum; most don't). The probe reads the
+ * chain's first common token's code a million blocks back, once per 6 hours per chain. Null when none can.
+ */
+export async function oldStateClient(chain: ChainConfig): Promise<PublicClient | null> {
+  const archive = archiveClient(chain);
+  if (archive) return archive;
+  let probe = oldStateProbes.get(chain.key);
+  if (!probe || Date.now() - probe.at > OLD_STATE_PROBE_MS) {
+    const token = chain.commonTokens[0];
+    const candidates = providersFor(chain).filter((p) => p.kind !== "alchemy");
+    const working: Provider[] = [];
+    if (token) {
+      const head = await getEvmClient(chain)
+        .getBlockNumber()
+        .catch(() => null);
+      if (head !== null && head > 1_000_000n)
+        await Promise.all(
+          candidates.map(async (provider) => {
+            const code = await clientFor(chain, provider)
+              .getCode({ address: token as `0x${string}`, blockNumber: head - 1_000_000n })
+              .catch(() => undefined);
+            if (code && code !== "0x") working.push(provider);
+          }),
+        );
+    }
+    const providers = candidates.filter((p) => working.includes(p));
+    probe = {
+      at: Date.now(),
+      client:
+        providers.length > 0
+          ? (createPublicClient({ chain: viemChains[chain.key], transport: rankedFallback(providers) }) as PublicClient)
+          : null,
+    };
+    oldStateProbes.set(chain.key, probe);
+  }
+  return probe.client;
+}
+
 /** The Alchemy provider for Alchemy-only methods (token index), if configured and within budget. */
 export function alchemyProvider(chain: ChainConfig): Provider | null {
   return providersFor(chain).find((provider) => provider.kind === "alchemy") ?? null;

@@ -2696,6 +2696,43 @@
         "whoCalls": "谁可以调用：{access}",
         "limitLabel": "代码中写明的限制："
       },
+      "history": {
+        "title": "所有者与升级历史",
+        "now": "当前",
+        "current": {
+          "owner": "所有者",
+          "implementation": "代码（实现合约）",
+          "admin": "代理管理员"
+        },
+        "label": {
+          "createdOwner": "设置首个所有者",
+          "createdImplementation": "设置可升级代理",
+          "createdAdmin": "设置首个代理管理员",
+          "transferred": "所有权已转移",
+          "renounced": "所有权已放弃",
+          "upgraded": "升级为新代码",
+          "adminChanged": "代理管理员已更换",
+          "removed": "值已清除"
+        },
+        "block": "区块 {block}",
+        "dateUnknown": "日期未知",
+        "from": "原为",
+        "to": "改为",
+        "earlierUnknown": "未读取之前的值",
+        "tx": "交易",
+        "event": "事件：{event}",
+        "noEvent": "该区块中没有事件：通过读取合约状态发现。",
+        "coverage": {
+          "full": "通过读取合约在早期区块的状态，已追溯到每个值首次设置时。",
+          "partial": "显示最近的变更；更早的变更未读取（每次检查有上限）。",
+          "recent": "没有归档节点，仅搜索了最近 {blocks} 个区块的事件，因此不显示更早的变更。",
+          "none": "该合约没有所有者函数，也不是可升级代理，因此没有可读取的所有者或升级历史。"
+        },
+        "emptyRecent": "最近 {blocks} 个区块中没有所有权或升级事件。",
+        "missed": "在两次读取之间发生又被撤销的变更可能不会显示。",
+        "recent": "最近 30 天内的变更：{count}。所有者或代码近期发生变更，值得仔细查看。",
+        "unavailable": "目前无法读取所有者与升级历史。"
+      },
       "allChecks": "全部检查（{count}）",
       "showAll": "显示全部 {count} 项检查",
       "checks": {

@@ -2696,6 +2696,43 @@
         "whoCalls": "ai có thể gọi: {access}",
         "limitLabel": "Giới hạn ghi trong mã:"
       },
+      "history": {
+        "title": "Lịch sử chủ sở hữu và nâng cấp",
+        "now": "Hiện tại",
+        "current": {
+          "owner": "Chủ sở hữu",
+          "implementation": "Mã (implementation)",
+          "admin": "Quản trị viên proxy"
+        },
+        "label": {
+          "createdOwner": "Đặt chủ sở hữu đầu tiên",
+          "createdImplementation": "Thiết lập proxy có thể nâng cấp",
+          "createdAdmin": "Đặt quản trị viên proxy đầu tiên",
+          "transferred": "Chuyển quyền sở hữu",
+          "renounced": "Từ bỏ quyền sở hữu",
+          "upgraded": "Nâng cấp lên mã mới",
+          "adminChanged": "Đổi quản trị viên proxy",
+          "removed": "Giá trị bị xóa"
+        },
+        "block": "Khối {block}",
+        "dateUnknown": "Không rõ ngày",
+        "from": "Trước",
+        "to": "Sau",
+        "earlierUnknown": "chưa đọc giá trị trước đó",
+        "tx": "Giao dịch",
+        "event": "Sự kiện: {event}",
+        "noEvent": "Không có sự kiện trong khối đó: tìm thấy bằng cách đọc trạng thái hợp đồng.",
+        "coverage": {
+          "full": "Đã truy ngược đến lúc mỗi giá trị được đặt lần đầu, bằng cách đọc trạng thái hợp đồng ở các khối trước.",
+          "partial": "Đang hiển thị các thay đổi mới nhất; các thay đổi cũ hơn chưa được đọc (giới hạn mỗi lần kiểm tra).",
+          "recent": "Không có nút lưu trữ nên chỉ tìm sự kiện trong {blocks} khối gần nhất; các thay đổi cũ hơn không được hiển thị.",
+          "none": "Hợp đồng này không có hàm chủ sở hữu và không phải proxy có thể nâng cấp, nên không có lịch sử chủ sở hữu hay nâng cấp để đọc."
+        },
+        "emptyRecent": "Không có sự kiện sở hữu hoặc nâng cấp trong {blocks} khối gần nhất.",
+        "missed": "Một thay đổi bị hoàn tác giữa hai lần đọc có thể không được hiển thị.",
+        "recent": "Số thay đổi trong 30 ngày qua: {count}. Thay đổi gần đây về chủ sở hữu hoặc mã đáng được xem kỹ hơn.",
+        "unavailable": "Hiện không đọc được lịch sử chủ sở hữu và nâng cấp."
+      },
       "allChecks": "Tất cả kiểm tra ({count})",
       "showAll": "Hiện cả {count} kiểm tra",
       "checks": {
