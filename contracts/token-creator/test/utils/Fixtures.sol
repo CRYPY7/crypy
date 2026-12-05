@@ -5,7 +5,7 @@ import {Test} from "forge-std/Test.sol";
 import {TokenParams} from "../../src/tokens/CrypyTokenBase.sol";
 import {CrypyStandardToken} from "../../src/tokens/CrypyStandardToken.sol";
 import {CrypyTaxToken, TaxConfig} from "../../src/tokens/CrypyTaxToken.sol";
-import {DiscountPass, FactoryConfig} from "../../src/factory/CrypyFactoryBase.sol";
+import {DiscountPass, FeeConfig} from "../../src/fees/CrypyFeeBase.sol";
 import {CrypyStandardTokenFactory} from "../../src/factory/CrypyStandardTokenFactory.sol";
 import {CrypyTaxTokenFactory} from "../../src/factory/CrypyTaxTokenFactory.sol";
 
@@ -74,8 +74,8 @@ abstract contract Fixtures is Test {
         c.exempt = new address[](0);
     }
 
-    function factoryConfig(uint256 fee) internal view returns (FactoryConfig memory) {
-        return FactoryConfig({
+    function factoryConfig(uint256 fee) internal view returns (FeeConfig memory) {
+        return FeeConfig({
             owner: factoryOwner,
             guardian: guardian,
             treasury: treasury,

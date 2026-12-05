@@ -5,7 +5,8 @@ import {Fixtures} from "../utils/Fixtures.sol";
 import {TokenParams, CrypyTokenBase} from "../../src/tokens/CrypyTokenBase.sol";
 import {CrypyStandardToken} from "../../src/tokens/CrypyStandardToken.sol";
 import {CrypyTaxToken, TaxConfig} from "../../src/tokens/CrypyTaxToken.sol";
-import {CrypyFactoryBase, DiscountPass, FactoryConfig} from "../../src/factory/CrypyFactoryBase.sol";
+import {CrypyFactoryBase} from "../../src/factory/CrypyFactoryBase.sol";
+import {CrypyFeeBase, DiscountPass, FeeConfig} from "../../src/fees/CrypyFeeBase.sol";
 import {CrypyStandardTokenFactory} from "../../src/factory/CrypyStandardTokenFactory.sol";
 import {CrypyTaxTokenFactory} from "../../src/factory/CrypyTaxTokenFactory.sol";
 import {CrypyNameRules} from "../../src/libraries/CrypyNameRules.sol";
@@ -60,23 +61,23 @@ contract CrypyFactoriesTest is Fixtures {
     }
 
     function test_factoryConfigChecks() public {
-        FactoryConfig memory c = factoryConfig(STANDARD_FEE);
+        FeeConfig memory c = factoryConfig(STANDARD_FEE);
         c.maxFee = 1 ether + 1;
-        vm.expectRevert(abi.encodeWithSelector(CrypyFactoryBase.FeeAboveMax.selector, 1 ether + 1, 1 ether));
+        vm.expectRevert(abi.encodeWithSelector(CrypyFeeBase.FeeAboveMax.selector, 1 ether + 1, 1 ether));
         new CrypyStandardTokenFactory(c);
 
         c = factoryConfig(MAX_FEE + 1);
-        vm.expectRevert(abi.encodeWithSelector(CrypyFactoryBase.FeeAboveMax.selector, MAX_FEE + 1, MAX_FEE));
+        vm.expectRevert(abi.encodeWithSelector(CrypyFeeBase.FeeAboveMax.selector, MAX_FEE + 1, MAX_FEE));
         new CrypyStandardTokenFactory(c);
 
         c = factoryConfig(STANDARD_FEE);
         c.treasury = payable(address(0));
-        vm.expectRevert(CrypyFactoryBase.InvalidAddress.selector);
+        vm.expectRevert(CrypyFeeBase.InvalidAddress.selector);
         new CrypyStandardTokenFactory(c);
 
         c = factoryConfig(STANDARD_FEE);
         c.guardian = address(0);
-        vm.expectRevert(CrypyFactoryBase.InvalidAddress.selector);
+        vm.expectRevert(CrypyFeeBase.InvalidAddress.selector);
         new CrypyStandardTokenFactory(c);
 
         c = factoryConfig(STANDARD_FEE);
@@ -186,14 +187,14 @@ contract CrypyFactoriesTest is Fixtures {
         TokenParams memory p = baseParams(creator);
         vm.startPrank(creator);
         vm.expectRevert(
-            abi.encodeWithSelector(CrypyFactoryBase.WrongFee.selector, STANDARD_FEE - 1, STANDARD_FEE)
+            abi.encodeWithSelector(CrypyFeeBase.WrongFee.selector, STANDARD_FEE - 1, STANDARD_FEE)
         );
         sf.createToken{value: STANDARD_FEE - 1}(p, 0, noPass());
         vm.expectRevert(
-            abi.encodeWithSelector(CrypyFactoryBase.WrongFee.selector, STANDARD_FEE + 1, STANDARD_FEE)
+            abi.encodeWithSelector(CrypyFeeBase.WrongFee.selector, STANDARD_FEE + 1, STANDARD_FEE)
         );
         sf.createToken{value: STANDARD_FEE + 1}(p, 0, noPass());
-        vm.expectRevert(abi.encodeWithSelector(CrypyFactoryBase.WrongFee.selector, 0, STANDARD_FEE));
+        vm.expectRevert(abi.encodeWithSelector(CrypyFeeBase.WrongFee.selector, 0, STANDARD_FEE));
         sf.createToken(p, 0, noPass());
         vm.stopPrank();
         assertEq(treasury.balance, 0);
@@ -213,7 +214,7 @@ contract CrypyFactoriesTest is Fixtures {
         TokenParams memory p = baseParams(creator);
         address predicted = sf.predictAddress(creator, p, 0);
         vm.prank(creator);
-        vm.expectRevert(CrypyFactoryBase.TreasuryTransferFailed.selector);
+        vm.expectRevert(CrypyFeeBase.TreasuryTransferFailed.selector);
         sf.createToken{value: STANDARD_FEE}(p, 0, noPass());
         assertEq(predicted.code.length, 0, "no token was left behind");
         assertEq(creator.balance, 100 ether);
@@ -225,7 +226,7 @@ contract CrypyFactoriesTest is Fixtures {
         sf.setTreasury(payable(address(bad)));
         vm.prank(creator);
         // The guard stops the inner call, so the treasury reverts and the whole creation fails.
-        vm.expectRevert(CrypyFactoryBase.TreasuryTransferFailed.selector);
+        vm.expectRevert(CrypyFeeBase.TreasuryTransferFailed.selector);
         sf.createToken{value: STANDARD_FEE}(baseParams(creator), 0, noPass());
         assertTrue(bad.attempted() == false); // state rolled back with the revert
     }
@@ -275,7 +276,7 @@ contract CrypyFactoriesTest is Fixtures {
         uint256 half = STANDARD_FEE / 2;
         DiscountPass memory pass = signPass(address(sf), signerKey, creator, half, 1, block.timestamp + 60);
         vm.prank(creator);
-        vm.expectRevert(abi.encodeWithSelector(CrypyFactoryBase.WrongFee.selector, STANDARD_FEE, half));
+        vm.expectRevert(abi.encodeWithSelector(CrypyFeeBase.WrongFee.selector, STANDARD_FEE, half));
         sf.createToken{value: STANDARD_FEE}(baseParams(creator), 0, pass);
     }
 
@@ -283,7 +284,7 @@ contract CrypyFactoriesTest is Fixtures {
         DiscountPass memory pass = signPass(address(sf), signerKey, creator, 1, 1, block.timestamp);
         vm.warp(block.timestamp + 1);
         vm.prank(creator);
-        vm.expectRevert(CrypyFactoryBase.PassExpired.selector);
+        vm.expectRevert(CrypyFeeBase.PassExpired.selector);
         sf.createToken{value: 1}(baseParams(creator), 0, pass);
     }
 
@@ -297,7 +298,7 @@ contract CrypyFactoriesTest is Fixtures {
         _createStandard(baseParams(creator), "a", ok, 1);
         DiscountPass memory tooLong = signPass(address(sf), signerKey, creator, 1, 2, block.timestamp + 601);
         vm.prank(creator);
-        vm.expectRevert(CrypyFactoryBase.PassLifetimeTooLong.selector);
+        vm.expectRevert(CrypyFeeBase.PassLifetimeTooLong.selector);
         sf.createToken{value: 1}(baseParams(creator), "b", tooLong);
     }
 
@@ -305,21 +306,21 @@ contract CrypyFactoriesTest is Fixtures {
         DiscountPass memory pass = signPass(address(sf), signerKey, creator, 1, 7, block.timestamp + 60);
         _createStandard(baseParams(creator), "a", pass, 1);
         vm.prank(creator);
-        vm.expectRevert(CrypyFactoryBase.PassNonceUsed.selector);
+        vm.expectRevert(CrypyFeeBase.PassNonceUsed.selector);
         sf.createToken{value: 1}(baseParams(creator), "b", pass);
     }
 
     function test_wrongWalletPass() public {
         DiscountPass memory pass = signPass(address(sf), signerKey, creator, 1, 1, block.timestamp + 60);
         vm.prank(alice);
-        vm.expectRevert(CrypyFactoryBase.InvalidPassSignature.selector);
+        vm.expectRevert(CrypyFeeBase.InvalidPassSignature.selector);
         sf.createToken{value: 1}(baseParams(alice), 0, pass);
     }
 
     function test_passForOtherFactoryFails() public {
         DiscountPass memory pass = signPass(address(sf), signerKey, creator, 1, 1, block.timestamp + 60);
         vm.prank(creator);
-        vm.expectRevert(CrypyFactoryBase.InvalidPassSignature.selector);
+        vm.expectRevert(CrypyFeeBase.InvalidPassSignature.selector);
         tf.createToken{value: 1}(baseParams(creator), fullTaxConfig(), 0, pass);
     }
 
@@ -327,7 +328,7 @@ contract CrypyFactoriesTest is Fixtures {
         DiscountPass memory pass = signPass(address(sf), signerKey, creator, 1, 1, block.timestamp + 60);
         vm.chainId(97);
         vm.prank(creator);
-        vm.expectRevert(CrypyFactoryBase.InvalidPassSignature.selector);
+        vm.expectRevert(CrypyFeeBase.InvalidPassSignature.selector);
         sf.createToken{value: 1}(baseParams(creator), 0, pass);
     }
 
@@ -335,14 +336,14 @@ contract CrypyFactoriesTest is Fixtures {
         DiscountPass memory pass = signPass(address(sf), signerKey, creator, 2, 1, block.timestamp + 60);
         pass.fee = 1;
         vm.prank(creator);
-        vm.expectRevert(CrypyFactoryBase.InvalidPassSignature.selector);
+        vm.expectRevert(CrypyFeeBase.InvalidPassSignature.selector);
         sf.createToken{value: 1}(baseParams(creator), 0, pass);
     }
 
     function test_passFromWrongSignerFails() public {
         DiscountPass memory pass = signPass(address(sf), 0xBAD, creator, 1, 1, block.timestamp + 60);
         vm.prank(creator);
-        vm.expectRevert(CrypyFactoryBase.InvalidPassSignature.selector);
+        vm.expectRevert(CrypyFeeBase.InvalidPassSignature.selector);
         sf.createToken{value: 1}(baseParams(creator), 0, pass);
     }
 
@@ -350,7 +351,7 @@ contract CrypyFactoriesTest is Fixtures {
         DiscountPass memory pass =
             DiscountPass({fee: 1, nonce: 1, expiry: block.timestamp + 60, signature: hex"01"});
         vm.prank(creator);
-        vm.expectRevert(CrypyFactoryBase.InvalidPassSignature.selector);
+        vm.expectRevert(CrypyFeeBase.InvalidPassSignature.selector);
         sf.createToken{value: 1}(baseParams(creator), 0, pass);
     }
 
@@ -358,7 +359,7 @@ contract CrypyFactoriesTest is Fixtures {
         DiscountPass memory pass =
             signPass(address(sf), signerKey, creator, STANDARD_FEE + 1, 1, block.timestamp + 60);
         vm.prank(creator);
-        vm.expectRevert(CrypyFactoryBase.PassAboveFee.selector);
+        vm.expectRevert(CrypyFeeBase.PassAboveFee.selector);
         sf.createToken{value: STANDARD_FEE + 1}(baseParams(creator), 0, pass);
     }
 
@@ -367,7 +368,7 @@ contract CrypyFactoriesTest is Fixtures {
         sf.setPassSigner(address(0));
         DiscountPass memory pass = signPass(address(sf), signerKey, creator, 1, 1, block.timestamp + 60);
         vm.prank(creator);
-        vm.expectRevert(CrypyFactoryBase.PassesDisabled.selector);
+        vm.expectRevert(CrypyFeeBase.PassesDisabled.selector);
         sf.createToken{value: 1}(baseParams(creator), 0, pass);
     }
 
@@ -376,7 +377,7 @@ contract CrypyFactoriesTest is Fixtures {
         vm.prank(guardian);
         sf.setPassSigner(vm.addr(0xC0DE));
         vm.prank(creator);
-        vm.expectRevert(CrypyFactoryBase.InvalidPassSignature.selector);
+        vm.expectRevert(CrypyFeeBase.InvalidPassSignature.selector);
         sf.createToken{value: 1}(baseParams(creator), 0, pass);
         DiscountPass memory fresh = signPass(address(sf), 0xC0DE, creator, 1, 1, block.timestamp + 60);
         _createStandard(baseParams(creator), 0, fresh, 1);
@@ -397,7 +398,7 @@ contract CrypyFactoriesTest is Fixtures {
         vm.prank(guardian);
         sf.setCreationPaused(true);
         vm.prank(creator);
-        vm.expectRevert(CrypyFactoryBase.CreationIsPaused.selector);
+        vm.expectRevert(CrypyFeeBase.CreationIsPaused.selector);
         sf.createToken{value: STANDARD_FEE}(baseParams(creator), "b", noPass());
 
         // Existing tokens keep working.
@@ -416,7 +417,7 @@ contract CrypyFactoriesTest is Fixtures {
         _createStandard(baseParams(creator), "1", noPass(), STANDARD_FEE);
         _createStandard(baseParams(creator), "2", noPass(), STANDARD_FEE);
         vm.prank(creator);
-        vm.expectRevert(CrypyFactoryBase.DailyLimitReached.selector);
+        vm.expectRevert(CrypyFeeBase.DailyLimitReached.selector);
         sf.createToken{value: STANDARD_FEE}(baseParams(creator), "3", noPass());
         vm.warp(block.timestamp + 1 days);
         _createStandard(baseParams(creator), "3", noPass(), STANDARD_FEE);
@@ -438,11 +439,11 @@ contract CrypyFactoriesTest is Fixtures {
 
     function test_onlyGuardianOrOwnerForEmergencyControls() public {
         vm.startPrank(alice);
-        vm.expectRevert(CrypyFactoryBase.NotGuardianOrOwner.selector);
+        vm.expectRevert(CrypyFeeBase.NotGuardianOrOwner.selector);
         sf.setCreationPaused(true);
-        vm.expectRevert(CrypyFactoryBase.NotGuardianOrOwner.selector);
+        vm.expectRevert(CrypyFeeBase.NotGuardianOrOwner.selector);
         sf.setPassSigner(alice);
-        vm.expectRevert(CrypyFactoryBase.NotGuardianOrOwner.selector);
+        vm.expectRevert(CrypyFeeBase.NotGuardianOrOwner.selector);
         sf.setDailyLimit(1);
         vm.stopPrank();
 
@@ -460,7 +461,7 @@ contract CrypyFactoriesTest is Fixtures {
         vm.startPrank(factoryOwner);
         sf.setFee(MAX_FEE);
         assertEq(sf.fee(), MAX_FEE);
-        vm.expectRevert(abi.encodeWithSelector(CrypyFactoryBase.FeeAboveMax.selector, MAX_FEE + 1, MAX_FEE));
+        vm.expectRevert(abi.encodeWithSelector(CrypyFeeBase.FeeAboveMax.selector, MAX_FEE + 1, MAX_FEE));
         sf.setFee(MAX_FEE + 1);
         vm.stopPrank();
     }
@@ -469,11 +470,11 @@ contract CrypyFactoriesTest is Fixtures {
         vm.startPrank(factoryOwner);
         sf.setTreasury(payable(alice));
         sf.setGuardian(bob);
-        vm.expectRevert(CrypyFactoryBase.InvalidAddress.selector);
+        vm.expectRevert(CrypyFeeBase.InvalidAddress.selector);
         sf.setTreasury(payable(address(0)));
-        vm.expectRevert(CrypyFactoryBase.InvalidAddress.selector);
+        vm.expectRevert(CrypyFeeBase.InvalidAddress.selector);
         sf.setTreasury(payable(address(sf)));
-        vm.expectRevert(CrypyFactoryBase.InvalidAddress.selector);
+        vm.expectRevert(CrypyFeeBase.InvalidAddress.selector);
         sf.setGuardian(address(0));
         vm.stopPrank();
         assertEq(sf.treasury(), alice);
@@ -482,7 +483,7 @@ contract CrypyFactoriesTest is Fixtures {
 
     function test_renounceDisabled() public {
         vm.prank(factoryOwner);
-        vm.expectRevert(CrypyFactoryBase.RenounceDisabled.selector);
+        vm.expectRevert(CrypyFeeBase.RenounceDisabled.selector);
         sf.renounceOwnership();
         vm.prank(alice);
         vm.expectRevert(abi.encodeWithSelector(Ownable.OwnableUnauthorizedAccount.selector, alice));
@@ -504,11 +505,11 @@ contract CrypyFactoriesTest is Fixtures {
         address[] memory safe = new address[](1);
         safe[0] = guardian;
         TimelockController timelock = new TimelockController(48 hours, safe, safe, address(0));
-        FactoryConfig memory c = factoryConfig(STANDARD_FEE);
+        FeeConfig memory c = factoryConfig(STANDARD_FEE);
         c.owner = address(timelock);
         CrypyStandardTokenFactory f = new CrypyStandardTokenFactory(c);
 
-        bytes memory call = abi.encodeCall(CrypyFactoryBase.setFee, (0.2 ether));
+        bytes memory call = abi.encodeCall(CrypyFeeBase.setFee, (0.2 ether));
         vm.prank(guardian);
         vm.expectRevert(); // below the minimum delay
         timelock.schedule(address(f), 0, call, 0, 0, 48 hours - 1);

@@ -3,7 +3,7 @@ pragma solidity 0.8.39;
 
 import {Script, console} from "forge-std/Script.sol";
 import {TimelockController} from "@openzeppelin/contracts/governance/TimelockController.sol";
-import {FactoryConfig} from "../src/factory/CrypyFactoryBase.sol";
+import {FeeConfig} from "../src/fees/CrypyFeeBase.sol";
 import {CrypyStandardTokenFactory} from "../src/factory/CrypyStandardTokenFactory.sol";
 import {CrypyTaxTokenFactory} from "../src/factory/CrypyTaxTokenFactory.sol";
 
@@ -82,7 +82,7 @@ contract DeployCrypyFactories is Script {
         // admin = address(0): the timelock administers itself, so its rules can only change through 48 h.
         d.timelock = new TimelockController(TIMELOCK_DELAY, safeOnly, safeOnly, address(0));
         d.standardFactory = new CrypyStandardTokenFactory(
-            FactoryConfig({
+            FeeConfig({
                 owner: address(d.timelock),
                 guardian: safe,
                 treasury: treasury,
@@ -93,7 +93,7 @@ contract DeployCrypyFactories is Script {
             })
         );
         d.taxFactory = new CrypyTaxTokenFactory(
-            FactoryConfig({
+            FeeConfig({
                 owner: address(d.timelock),
                 guardian: safe,
                 treasury: treasury,

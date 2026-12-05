@@ -5,7 +5,7 @@ import {Fixtures} from "../utils/Fixtures.sol";
 import {TokenParams} from "../../src/tokens/CrypyTokenBase.sol";
 import {CrypyStandardToken} from "../../src/tokens/CrypyStandardToken.sol";
 import {CrypyTaxToken, TaxConfig} from "../../src/tokens/CrypyTaxToken.sol";
-import {DiscountPass} from "../../src/factory/CrypyFactoryBase.sol";
+import {DiscountPass} from "../../src/fees/CrypyFeeBase.sol";
 import {CrypyStandardTokenFactory} from "../../src/factory/CrypyStandardTokenFactory.sol";
 import {CrypyTaxTokenFactory} from "../../src/factory/CrypyTaxTokenFactory.sol";
 

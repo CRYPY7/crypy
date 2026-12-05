@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.39;
 
-import {CrypyFactoryBase, DiscountPass, FactoryConfig} from "./CrypyFactoryBase.sol";
+import {CrypyFactoryBase} from "./CrypyFactoryBase.sol";
+import {DiscountPass, FeeConfig} from "../fees/CrypyFeeBase.sol";
 import {CrypyNameRules} from "../libraries/CrypyNameRules.sol";
 import {CrypyStandardToken} from "../tokens/CrypyStandardToken.sol";
 import {TokenParams} from "../tokens/CrypyTokenBase.sol";
@@ -13,7 +14,7 @@ contract CrypyStandardTokenFactory is CrypyFactoryBase {
 
     error OwnerMustBeCreatorOrNone();
 
-    constructor(FactoryConfig memory cfg)
+    constructor(FeeConfig memory cfg)
         CrypyFactoryBase("CRYPY Standard Token Factory", type(CrypyStandardToken).creationCode, cfg)
     {}
 
