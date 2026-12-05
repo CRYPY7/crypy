@@ -1765,6 +1765,8 @@
           "a": "No. The template rules out hidden switches in the code, but it says nothing about the people behind a project or how its liquidity is handled. CRYPY's scanner checks every token the same way."
         }
       ],
+      "seoTitle": "Token Creator: BEP-20 and ERC-20 Without Code | CRYPY",
+      "seoDescription": "Create a BEP-20 or ERC-20 token from open-source templates with no hidden mint, blacklist or tax switches. You sign one transaction from your own wallet.",
       "landing": {
         "feesTitle": "What it costs",
         "feesText": "One fee paid in the same transaction that creates your token, plus the network fee. CRYPY Pro members pay half.",

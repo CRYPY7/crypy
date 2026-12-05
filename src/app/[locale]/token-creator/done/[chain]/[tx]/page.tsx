@@ -138,7 +138,7 @@ async function DoneContent({ params }: Props) {
         <p className="text-muted-foreground">{s.createdText}</p>
       </header>
 
-      <div className="grid items-start gap-5 lg:grid-cols-[1.3fr_1fr]">
+      <div className="grid items-start gap-5 lg:grid-cols-[1.4fr_1fr]">
         <section aria-labelledby="tc-facts" className="rounded-2xl border border-border bg-card p-5 text-sm">
           <h2 id="tc-facts" className="mb-2 text-lg font-semibold">
             {s.facts.title}

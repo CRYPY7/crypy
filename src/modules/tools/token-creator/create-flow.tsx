@@ -140,7 +140,7 @@ export function CreateFlow({
         })}
       </ol>
 
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+      <div className="grid items-start gap-6 lg:grid-cols-[1.4fr_1fr]">
         <div className="flex min-w-0 flex-1 flex-col gap-5">
           <h2 ref={headingRef} tabIndex={-1} className="text-xl font-semibold outline-none">
             {fill(s.steps.stepOf, { n: step })}:{" "}
@@ -206,7 +206,7 @@ export function CreateFlow({
           )}
         </div>
 
-        <aside aria-label={s.preview.title} className="flex w-full flex-col gap-4 lg:sticky lg:top-20 lg:w-[22rem]">
+        <aside aria-label={s.preview.title} className="flex flex-col gap-4 lg:sticky lg:top-20">
           <PreviewCard s={s} form={form} chain={chain} locale={locale} />
           {step !== 3 && (
             <section className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-5 text-sm">
@@ -320,7 +320,7 @@ function DetailsStep({
               key={c.key}
               className={cn(
                 "flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border p-3",
-                form.chain === c.key ? "border-primary bg-primary/6" : "border-border",
+                form.chain === c.key ? "border-primary bg-primary/8" : "border-border",
               )}
             >
               <input
@@ -421,15 +421,15 @@ function Toggle({
       aria-label={label}
       onClick={() => onChange(!checked)}
       className={cn(
-        "relative h-7 w-12 shrink-0 rounded-full transition-colors",
-        checked ? "bg-primary" : "bg-muted-foreground/40",
+        "relative h-6 w-10 shrink-0 rounded-full transition-colors",
+        checked ? "bg-primary" : "bg-muted-foreground/30",
       )}
     >
       <span
         aria-hidden="true"
         className={cn(
-          "absolute top-1 size-5 rounded-full bg-white transition-all",
-          checked ? "start-6 rtl:start-6" : "start-1",
+          "absolute top-0.5 size-5 rounded-full bg-white transition-all",
+          checked ? "start-[1.125rem]" : "start-0.5",
         )}
       />
     </button>
@@ -438,8 +438,8 @@ function Toggle({
 
 function OptionRow({ title, hint, children }: { title: ReactNode; hint?: string; children: ReactNode }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-border py-4 first:border-t-0 first:pt-0">
-      <div className="flex min-w-52 flex-1 flex-col gap-0.5">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border py-4 first:border-t-0 first:pt-0">
+      <div className="flex min-w-48 flex-1 flex-col gap-0.5">
         <span className="font-medium">{title}</span>
         {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
       </div>
@@ -519,7 +519,7 @@ function AddressList({
               inputMode="decimal"
               aria-label={fill(labels.share, { n: i + 1 })}
               onChange={(e) => onShares(shares.map((x, j) => (j === i ? e.target.value : x)))}
-              className={cn(inputClass, "technical w-20 px-3 py-2 text-end text-sm")}
+              className={cn(inputClass, "technical w-24 px-3 py-2 text-end text-sm")}
             />
           )}
           <button
@@ -585,7 +585,7 @@ function FeaturesStep({
               key={kind}
               className={cn(
                 "flex cursor-pointer flex-col gap-1.5 rounded-xl border p-4",
-                form.kind === kind ? "border-2 border-primary bg-primary/6" : "border-border",
+                form.kind === kind ? "border-2 border-primary bg-primary/8" : "border-border",
               )}
             >
               <span className="flex items-center gap-2">
@@ -650,7 +650,7 @@ function FeaturesStep({
             id="tc-owner"
             value={form.owner}
             onChange={(e) => set("owner", e.target.value as "me" | "none")}
-            className={cn(inputClass, "w-auto px-3 py-2")}
+            className={cn(inputClass, "w-fit px-3 py-2")}
           >
             <option value="me">{f.ownerMe}</option>
             <option value="none" disabled={form.supplyType === "capped"}>

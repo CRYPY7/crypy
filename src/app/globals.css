@@ -2,6 +2,11 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Not page code: Solidity sources and files generated from them (their words would add unused classes). */
+@source not "../../contracts";
+@source not "../server/token-creator/*.generated.json";
+@source not "../lib/token-creator/*.generated.ts";
+
 @custom-variant dark (&:is(.dark *));
 
 /*

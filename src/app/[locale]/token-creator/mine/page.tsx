@@ -31,7 +31,7 @@ export default async function MyTokensPage() {
           { label: t("tools.token-creator.mine.title") },
         ]}
       />
-      <header className="mt-4 mb-6">
+      <header className="mt-4 mb-8">
         <h1 className="text-3xl font-bold">{t("tools.token-creator.mine.title")}</h1>
         <p className="mt-2 text-muted-foreground">{t("tools.token-creator.mine.intro")}</p>
       </header>

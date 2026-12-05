@@ -103,6 +103,48 @@ Token Creator. Fee handling moved into a shared `src/fees/CrypyFeeBase.sol` (fac
   half price; set in the deploy script. Testnet deployment checklist (BSC testnet, Sepolia) is in the
   contracts README — prepared, not run; the owner deploys from their own hardware wallet.
 
+## Token Creator website (2026-12-05, branch `token-creator`, local only)
+
+Built to the owner-approved designs (Features step, Review and create, result page, My tokens, phone) and the plan
+doc's "Page design and user steps". The tool stays `status: "soon"`: it is not shown as live and nothing links to
+the create pages until the factories are deployed (owner's step) and the tool is switched on.
+
+- Pages: landing `/tools/token-creator` (approved fees per network, what a CRYPY token can never do, how-to, FAQ;
+  per-tool "not live yet" text); create `/token-creator/new` (3 steps, live preview, fee from the factory, Pro
+  price, read-only `eth_call` test before the wallet opens, then one confirmation); result
+  `/token-creator/done/<chain>/<tx>` (reads TokenCreated from the receipt, refreshes while pending, verification
+  status, next steps: add to wallet, token page, mark the main v2 pool, open trading, give up ownership); My
+  tokens `/token-creator/mine` (factory events by creator). Create/result/My tokens are noindex and disallowed in
+  robots.txt.
+- Wallet: `wallets/evm/create-token.ts` builds and re-checks every transaction (to = configured factory only,
+  value = factory fee or Pro pass fee, owner = creator or nobody; owner actions to the token, value 0);
+  `create-token-runner.ts` reads the fee, simulates, then sends. ESLint and the signing-files unit test allow only
+  `sendTransaction` there.
+- Server: `server/token-creator/` (factory state, Pro pass signing with `TOKEN_CREATOR_PASS_SIGNER_KEY`, event
+  reader, Sourcify verification always, Etherscan API V2 only with `TOKEN_CREATOR_EXPLORER_VERIFY=on` and
+  `ETHERSCAN_API_KEY`, kept off until the owner confirms Etherscan's terms); table `created_tokens` (migration
+  0014); worker job `token-creator` every 60 s only when a factory is configured; APIs `pass` (POST, signed-in
+  Pro only, same wallet, 5/min and 30/day per visitor and account), `creation`, `mine`.
+- Scanner: "Made with CRYPY Token Creator" on the token page only when a TokenCreated event from a configured
+  factory names the token AND its runtime code matches the template (immutables masked). Not an endorsement; every
+  other check still runs.
+- ABIs, template runtime code and verification sources come from the Foundry build:
+  `contracts/token-creator/script/export-web.mjs` (run after `forge build`).
+- API cost (Free; paid by the creation fee): create page 1 multicall per factory per minute (cached); result
+  page a receipt, a block and 1 multicall; My tokens the database plus 1 multicall per network; event reader at
+  most 20 log requests per network per minute; Sourcify free; scanner line no requests on networks without a
+  factory, otherwise getCode plus 1 multicall cached for a day. With no factory configured (today) the server
+  makes no Token Creator requests at all.
+- Checked: `pnpm typecheck` passed; `pnpm lint` passed; `pnpm test` 124 files passed / 26 skipped, 999 tests
+  passed / 151 skipped (19 new); `pnpm build` passed; e2e token-creator, foundation (performance budget), seo,
+  seo-pages, a11y, layout and token-security specs: 161 passed, 11 skipped, 0 failed (desktop and mobile). The
+  full e2e suite was not run.
+- CSS budget: Tailwind was also scanning the Solidity sources and generated files (+1 KB of unused classes);
+  `globals.css` now excludes them (`@source not`), CSS 84,131 bytes (budget 82 KB). Budget unchanged.
+- Not done: translations (texts listed in `messages/pending-translation.json`, English shows); USD values next to
+  fees; testnets in the site's network list; the Token and LP Lock pages; deployment (factory and lock addresses
+  in `config/token-creator.ts` stay empty, so the Create button is off).
+
 ## Free vs Pro limits (2026-12-05, owner-approved plan "CRYPY — Free vs Pro limits")
 
 Built: all numbers live in `src/lib/plans/plans.ts` (visitor / free account / Pro).
