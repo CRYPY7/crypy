@@ -19,8 +19,7 @@ import {
   isHex,
   zeroAddress,
 } from "viem";
-import { getChainByEvmId } from "@/config/chains";
-import { lockFor } from "@/config/token-creator";
+import { lockFor, tcKeyByEvmId } from "@/config/token-creator";
 import { lockAbi } from "@/lib/token-creator/abi.generated";
 import type { LockAction, LockOrder } from "../types";
 
@@ -36,8 +35,8 @@ const MAX_TIME = 2 ** 48 - 1;
 
 /** The configured lock contract for the order's network; throws when there is none. */
 export function lockOf(chainId: number): `0x${string}` {
-  const chain = getChainByEvmId(chainId);
-  const lock = chain ? lockFor(chain.key) : null;
+  const chain = tcKeyByEvmId(chainId);
+  const lock = chain ? lockFor(chain) : null;
   if (!lock) throw new Error("lock: no CRYPY lock on this network");
   return getAddress(lock);
 }

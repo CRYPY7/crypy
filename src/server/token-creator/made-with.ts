@@ -1,11 +1,10 @@
 import "server-only";
-import { getChain } from "@/config/chains";
 import { configuredFactories } from "@/config/token-creator";
 import { taxTokenAbi } from "@/lib/token-creator/abi.generated";
 import { matchesTemplate } from "@/lib/token-creator/onchain";
-import { getEvmClient } from "@/server/chains/evm/providers";
 import { memoCache } from "@/server/memo";
 import templates from "./templates.generated.json";
+import { tcChain, tcClient } from "./networks";
 import { findCreated } from "./store";
 
 /**
@@ -26,7 +25,7 @@ export interface MadeWithCrypy {
 const memo = memoCache<MadeWithCrypy | null>(2_000);
 
 export function madeWithCrypy(chainKey: string, token: string): Promise<MadeWithCrypy | null> {
-  const chain = getChain(chainKey);
+  const chain = tcChain(chainKey);
   // No factory on this chain: nothing to check, no request made.
   if (!chain || !configuredFactories().some((f) => f.chain === chain.key)) return Promise.resolve(null);
   return memo.remember(
@@ -38,7 +37,7 @@ export function madeWithCrypy(chainKey: string, token: string): Promise<MadeWith
         return null;
       }
       const template = templates.templates[row.kind === "tax" ? "CRYPY_TAX_V1" : "CRYPY_STANDARD_V1"];
-      const client = getEvmClient(chain);
+      const client = tcClient(chain);
       const address = row.token as `0x${string}`;
       const code = await client.getCode({ address });
       if (!code || !matchesTemplate(code, template)) {

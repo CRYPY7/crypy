@@ -2127,6 +2127,17 @@
         "failed": "Not verified",
         "open": "Details",
         "unnamed": "Unnamed token"
+      },
+      "testnets": {
+        "bsc-testnet": "BNB Chain Testnet",
+        "sepolia": "Sepolia (Ethereum testnet)",
+        "badge": "Testnet",
+        "notice": "Test networks are switched on for this server (TOKEN_CREATOR_TESTNETS=on). Coins and tokens on a test network have no value. Use them only for trial runs.",
+        "noTokenPage": "Test network tokens have no CRYPY token page, prices or portfolio entry. Open the token on the explorer instead.",
+        "explorer": "View on {explorer}",
+        "madeWith": "Template check",
+        "madeWithYes": "The token code matches the CRYPY template, byte for byte. On a mainnet, the token scanner shows this as \"Made with CRYPY Token Creator\".",
+        "madeWithNo": "Not confirmed yet: the creation is still being read, or the code does not match the template."
       }
     },
     "token-lock": {

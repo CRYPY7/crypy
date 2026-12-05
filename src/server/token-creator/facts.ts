@@ -1,10 +1,9 @@
 import "server-only";
 import { getAddress, zeroAddress } from "viem";
-import { getChain } from "@/config/chains";
 import { sanitizeTokenText } from "@/lib/chains/sanitize";
 import { taxTokenAbi } from "@/lib/token-creator/abi.generated";
 import { mainPool } from "@/lib/token-creator/onchain";
-import { getEvmClient } from "@/server/chains/evm/providers";
+import { tcChain, tcClient } from "./networks";
 
 /**
  * Current facts about tokens made with CRYPY's factories, read from the chain in one multicall per network: name and
@@ -27,10 +26,10 @@ export async function tokenFacts(
   chainKey: string,
   tokens: { token: string; kind: "standard" | "tax" }[],
 ): Promise<Map<string, TokenFacts>> {
-  const chain = getChain(chainKey);
+  const chain = tcChain(chainKey);
   const out = new Map<string, TokenFacts>();
   if (!chain || tokens.length === 0) return out;
-  const client = getEvmClient(chain);
+  const client = tcClient(chain);
   const calls = tokens.flatMap(({ token, kind }) => {
     const address = getAddress(token);
     const base = (functionName: "name" | "symbol" | "decimals" | "totalSupply" | "owner") =>

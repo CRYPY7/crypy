@@ -5,7 +5,19 @@
 import type { Config } from "wagmi";
 import { getConnection } from "wagmi/actions";
 import { getChainByEvmId } from "@/config/chains";
-import { type Eip1193Request, type TokenToAdd, type WalletAddOutcome, addNetworkVia, addTokenVia } from "./wallet-add";
+import { TOKEN_CREATOR_TESTNETS } from "@/config/token-creator";
+import {
+  type AddableChain,
+  type Eip1193Request,
+  type TokenToAdd,
+  type WalletAddOutcome,
+  addNetworkVia,
+  addTokenVia,
+} from "./wallet-add";
+
+/** A site chain, or a Token Creator test network (only its pages ever ask for one). */
+const addable = (chainId: number): AddableChain | undefined =>
+  getChainByEvmId(chainId) ?? TOKEN_CREATOR_TESTNETS.find((t) => t.evmChainId === chainId);
 
 async function connectedRequest(config: Config): Promise<Eip1193Request | null> {
   const connection = getConnection(config);
@@ -15,7 +27,7 @@ async function connectedRequest(config: Config): Promise<Eip1193Request | null> 
 }
 
 export async function runAddNetwork(config: Config, chainId: number): Promise<WalletAddOutcome | null> {
-  const chain = getChainByEvmId(chainId);
+  const chain = addable(chainId);
   const request = chain ? await connectedRequest(config) : null;
   return request && chain ? addNetworkVia(request, chain) : null;
 }
@@ -25,7 +37,7 @@ export async function runAddToken(
   chainId: number,
   token: TokenToAdd,
 ): Promise<WalletAddOutcome | null> {
-  const chain = getChainByEvmId(chainId);
+  const chain = addable(chainId);
   const request = chain ? await connectedRequest(config) : null;
   return request && chain ? addTokenVia(request, chain, token) : null;
 }

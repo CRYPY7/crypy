@@ -5,14 +5,14 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { EntitySkeleton, Notice } from "@/components/entity/entity-parts";
-import { getChain } from "@/config/chains";
-import { TOKEN_CREATOR_CHAINS, TOKEN_CREATOR_FEES, type TokenKind, factoryFor } from "@/config/token-creator";
+import { TOKEN_CREATOR_FEES, type TokenKind, factoryFor } from "@/config/token-creator";
 import { isLocale } from "@/i18n/locales";
 import { localePath, toolPath } from "@/lib/routes";
 import { type ChainOption, CreateFlow } from "@/modules/tools/token-creator/create-flow";
 import type { CreateStrings } from "@/modules/tools/token-creator/strings";
 import { pageAccess } from "@/server/page-guard";
 import { factoryState } from "@/server/token-creator/factories";
+import { tcChain, tcChainKeys, tcChainName, testnetsOn } from "@/server/token-creator/networks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("tools.token-creator.create");
@@ -42,8 +42,9 @@ async function CreateContent() {
     return <Notice tone="warning">{t(access === "crawler" ? "entity.crawler" : "entity.rateLimited")}</Notice>;
 
   const chains: ChainOption[] = await Promise.all(
-    TOKEN_CREATOR_CHAINS.map(async (key) => {
-      const chain = getChain(key)!;
+    // Mainnets, then the test networks when the server switched them on (TOKEN_CREATOR_TESTNETS=on).
+    tcChainKeys().map(async (key) => {
+      const chain = tcChain(key)!;
       const kind = async (k: TokenKind) => {
         const configured = factoryFor(key, k) !== null;
         // An unreadable factory shows "couldn't be read" and keeps the create button off; the page still works.
@@ -54,7 +55,7 @@ async function CreateContent() {
       const fees = TOKEN_CREATOR_FEES[key];
       return {
         key,
-        name: t(`chains.${key}`),
+        name: tcChainName(t as (key: string) => string, key),
         symbol: chain.nativeSymbol,
         evmChainId: chain.evmChainId,
         kinds: { standard, tax },
@@ -77,6 +78,7 @@ async function CreateContent() {
         <h1 className="text-3xl font-bold">{t("tools.token-creator.create.title")}</h1>
         <p className="mt-2 text-muted-foreground">{t("tools.token-creator.create.intro")}</p>
       </header>
+      {testnetsOn() && <Notice tone="warning">{t("tools.token-creator.testnets.notice")}</Notice>}
       <CreateFlow
         chains={chains}
         strings={t.raw("tools.token-creator.create") as CreateStrings}

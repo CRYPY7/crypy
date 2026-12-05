@@ -3,6 +3,7 @@ import { getAddress } from "viem";
 import { fail, ok } from "@/server/http/response";
 import { clientKey, tokenCreatorLimiter } from "@/server/rate-limit";
 import { tokenFacts } from "@/server/token-creator/facts";
+import { tcChain } from "@/server/token-creator/networks";
 import { createdBy } from "@/server/token-creator/store";
 import { viewOf } from "@/server/token-creator/view";
 
@@ -18,7 +19,8 @@ export async function GET(request: NextRequest) {
   const creator = request.nextUrl.searchParams.get("creator") ?? "";
   if (!/^0x[0-9a-fA-F]{40}$/.test(creator)) return fail("INVALID_INPUT");
   try {
-    const rows = (await createdBy(creator)).map(viewOf);
+    // Only networks in use (test networks only when switched on).
+    const rows = (await createdBy(creator)).filter((r) => tcChain(r.chain) !== null).map(viewOf);
     const byChain = new Map<string, typeof rows>();
     for (const row of rows) byChain.set(row.chain, [...(byChain.get(row.chain) ?? []), row]);
     const names = new Map<string, { name: string; symbol: string }>();

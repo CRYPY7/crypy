@@ -1,11 +1,10 @@
 import "server-only";
 import { erc20Abi, getAddress, parseAbi, zeroAddress } from "viem";
-import { type ChainConfig, getChain } from "@/config/chains";
 import { lockFor } from "@/config/token-creator";
 import { sanitizeTokenText } from "@/lib/chains/sanitize";
 import { lockAbi } from "@/lib/token-creator/abi.generated";
 import { type LockStatus, lockStatus, unlockedAt } from "@/lib/token-lock/schedule";
-import { getEvmClient } from "@/server/chains/evm/providers";
+import { type TcChain, tcChain, tcClient } from "@/server/token-creator/networks";
 import { memoCache } from "@/server/memo";
 
 /**
@@ -46,11 +45,11 @@ export interface LockState {
 const pairAbi = parseAbi(["function token0() view returns (address)", "function token1() view returns (address)"]);
 
 /** Name, symbol, decimals and supply of tokens, and whether each is a v2 pool token (two multicalls at most). */
-export async function tokenMeta(chain: ChainConfig, tokens: string[]): Promise<Map<string, TokenMeta>> {
+export async function tokenMeta(chain: TcChain, tokens: string[]): Promise<Map<string, TokenMeta>> {
   const out = new Map<string, TokenMeta>();
   const unique = [...new Set(tokens.map((t) => getAddress(t)))];
   if (unique.length === 0) return out;
-  const client = getEvmClient(chain);
+  const client = tcClient(chain);
   const results = await client.multicall({
     allowFailure: true,
     contracts: unique.flatMap((address) => [
@@ -101,9 +100,9 @@ export async function tokenMeta(chain: ChainConfig, tokens: string[]): Promise<M
   return out;
 }
 
-async function readLocks(chain: ChainConfig, lock: `0x${string}`, ids: bigint[], now: number): Promise<LockState[]> {
+async function readLocks(chain: TcChain, lock: `0x${string}`, ids: bigint[], now: number): Promise<LockState[]> {
   if (ids.length === 0) return [];
-  const client = getEvmClient(chain);
+  const client = tcClient(chain);
   const results = await client.multicall({
     allowFailure: true,
     contracts: ids.map((id) => ({ address: lock, abi: lockAbi, functionName: "getLock", args: [id] }) as const),
@@ -143,7 +142,7 @@ const lockCache = memoCache<LockState | null>(500);
 
 /** One lock, or null when the contract has no lock with this id (or no lock contract is configured). */
 export function lockState(chainKey: string, id: string): Promise<LockState | null> {
-  const chain = getChain(chainKey);
+  const chain = tcChain(chainKey);
   const lock = chain ? lockFor(chain.key) : null;
   if (!chain || !lock || !/^\d{1,30}$/.test(id)) return Promise.resolve(null);
   return lockCache.remember(
@@ -159,14 +158,14 @@ export const LOCK_LIST_LIMIT = 50;
 async function listed(
   chainKey: string,
   read: (
-    client: ReturnType<typeof getEvmClient>,
+    client: ReturnType<typeof tcClient>,
     lock: `0x${string}`,
   ) => Promise<{ total: bigint; ids: readonly bigint[] }>,
 ) {
-  const chain = getChain(chainKey);
+  const chain = tcChain(chainKey);
   const lock = chain ? lockFor(chain.key) : null;
   if (!chain || !lock) return null;
-  const { total, ids } = await read(getEvmClient(chain), lock);
+  const { total, ids } = await read(tcClient(chain), lock);
   const locks = await readLocks(chain, lock, [...ids].reverse(), Math.floor(Date.now() / 1000));
   return { total: Number(total), locks };
 }
@@ -223,10 +222,10 @@ export function locksOfOwner(chainKey: string, owner: string) {
 
 /** What the create form shows about a token: its facts, the wallet's balance, and the lock's fee. */
 export async function lockFormFacts(chainKey: string, token: string, wallet: string | null) {
-  const chain = getChain(chainKey);
+  const chain = tcChain(chainKey);
   const lock = chain ? lockFor(chain.key) : null;
   if (!chain) return null;
-  const client = getEvmClient(chain);
+  const client = tcClient(chain);
   const address = getAddress(token);
   const code = await client.getCode({ address });
   if (!code || code === "0x") return { contract: false as const };

@@ -1,11 +1,9 @@
 import "server-only";
 import { getAddress } from "viem";
-import { type ChainConfig, getChain } from "@/config/chains";
-import { PAY_CONFIRMATIONS } from "@/config/payments";
 import { configuredFactories } from "@/config/token-creator";
 import { decodeTokenCreated, tokenCreatedTopic } from "@/lib/token-creator/onchain";
-import { getEvmClient, logsClient } from "@/server/chains/evm/providers";
 import { serverEnv } from "@/server/env";
+import { type TcChain, tcChain, tcClient, tcLogsClient } from "./networks";
 import { type CreatedToken, readCursor, saveCreated, saveCursor } from "./store";
 
 /**
@@ -25,7 +23,7 @@ function explorerSetting(): "off" | "pending" {
 }
 
 async function saveLog(
-  chain: ChainConfig,
+  chain: TcChain,
   log: {
     address: string;
     topics: readonly string[];
@@ -63,9 +61,9 @@ export type CreationLookup =
 
 /** The creation in one transaction, read from its receipt. */
 export async function creationFromTx(chainKey: string, hash: string): Promise<CreationLookup> {
-  const chain = getChain(chainKey);
+  const chain = tcChain(chainKey);
   if (!chain || factoriesOn(chainKey).length === 0) return { status: "not-found" };
-  const client = getEvmClient(chain);
+  const client = tcClient(chain);
   const receipt = await client.getTransactionReceipt({ hash: hash as `0x${string}` }).catch((error: unknown) => {
     if ((error as { name?: string })?.name === "TransactionReceiptNotFoundError") return null;
     throw error;
@@ -99,17 +97,17 @@ const steps = new Map<string, bigint>();
 
 /** Reads new TokenCreated events on one chain and saves them. Returns how many were found. */
 export async function indexChain(chainKey: string): Promise<number> {
-  const chain = getChain(chainKey);
+  const chain = tcChain(chainKey);
   const factories = configuredFactories().filter((f) => f.chain === chainKey);
   if (!chain || factories.length === 0) return 0;
-  const head = await getEvmClient(chain).getBlockNumber();
-  const to = head - BigInt(PAY_CONFIRMATIONS[chain.key] ?? 5);
+  const head = await tcClient(chain).getBlockNumber();
+  const to = head - BigInt(chain.confirmations);
   const cursor = await readCursor(chain.key);
   const deployed = BigInt(Math.min(...factories.map((f) => f.fromBlock)));
   let from = cursor !== null ? cursor + 1n : deployed > 0n ? deployed : to - FIRST_LOOKBACK;
   if (from > to) return 0;
 
-  const client = logsClient(chain);
+  const client = tcLogsClient(chain);
   const addresses = factories.map((f) => f.address);
   let found = 0;
   let step = steps.get(chain.key) ?? MAX_STEP;
@@ -128,7 +126,7 @@ export async function indexChain(chainKey: string): Promise<number> {
     for (const log of creations) {
       if (log.blockNumber === null) continue;
       if (!times.has(log.blockNumber)) {
-        const block = await getEvmClient(chain)
+        const block = await tcClient(chain)
           .getBlock({ blockNumber: log.blockNumber })
           .catch(() => null);
         times.set(log.blockNumber, block ? new Date(Number(block.timestamp) * 1000) : new Date());

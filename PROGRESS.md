@@ -69,6 +69,48 @@ Last updated: 2026-12-05
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
 
+## Token Creator and Token Lock: testnet mode (2026-12-05, branch `token-creator`, local only)
+
+The owner deployed the contracts to **BSC testnet** and **Sepolia**: same addresses on both networks.
+The addresses, transaction hashes and checks are in `contracts/token-creator/README.md` ("Testnet
+deployments"). The website can now run trials there:
+
+- **Setting.** `TOKEN_CREATOR_TESTNETS=on|off` (server only, default `off`, listed in `.env.example`).
+  When it is off, nothing changes for visitors: testnet pages show 404, the APIs refuse testnet
+  chains, and the worker skips them (verification rounds only pick rows of networks in use).
+- **Scope.** Test networks exist only in `src/config/token-creator.ts` (`TOKEN_CREATOR_TESTNETS`,
+  `TcChainKey`). They are never added to `src/config/chains.ts`, so search, token pages, prices,
+  portfolio, scanners and other tools never see them. Even with the setting on,
+  `/token/bsc-testnet/…` stays 404.
+- **Server.** New `src/server/token-creator/networks.ts`:
+  - `tcChain`, `tcChainKeys`, `tcClient` / `tcLogsClient`, `tcChainName(s)`, `tcExplorerLink`.
+  - Mainnets keep the metered provider rotation. Testnets use their free public RPCs outside the
+    site's budgets.
+  - Every Token Creator and Lock module, API and page now goes through these helpers.
+- **Browser.**
+  - The builders look up the contract by wallet chain id (`tcKeyByEvmId`). They still call only
+    the configured addresses.
+  - wagmi knows `bscTestnet` and `sepolia`, so the wallet can switch to them (or add them).
+  - "Add to wallet" works for the testnets. Testnet pool addresses: PancakeSwap v2 testnet and
+    Uniswap v2 Sepolia (computed pairs checked on-chain).
+- **Pages.**
+  - The create and lock forms list the testnets after the mainnets, with a "test networks are on"
+    notice. Fees are read from the testnet contracts.
+  - The result page and the lock page show a Testnet notice. Token links go to the testnet explorer.
+  - The result page shows the template check (the scanner's "Made with CRYPY" test) in its
+    verification box, because test tokens have no token page.
+- **Checked:**
+  - typecheck, lint, unit tests (1,027 passed; new `tests/unit/token-creator-testnets.test.ts`).
+    The full suite with default workers had 2–4 different timeouts per run under load; every failing
+    file passed alone, and the full suite passed with `--maxWorkers=4`.
+  - build; e2e (token-creator, token-lock, foundation, layout, seo: 61 passed, 11 skipped).
+  - A live read-only run with the setting on: the testnet fees were read from the chain, the lock
+    form read WBNB testnet, and a deploy transaction was correctly reported as "not a Token Creator
+    transaction". The same run with the setting off gave 404 and refusals.
+- **Not done.** No token or lock has been created on a testnet yet. The owner does that in the
+  wallet. The wallet dialog calls a testnet an "unsupported network", which is expected: testnets
+  are not site chains.
+
 ## Token Creator contracts, Phase 1 (2026-12-05, branch `token-creator`, local only)
 
 Foundry project in `contracts/token-creator/` (roadmap step C0 plus the Standard and Tax templates,

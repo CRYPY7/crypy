@@ -7,8 +7,7 @@ import { Suspense } from "react";
 import { Check, ExternalLink } from "lucide-react";
 import { EntitySkeleton, Notice } from "@/components/entity/entity-parts";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
-import { getChain } from "@/config/chains";
-import { TOKEN_CREATOR_CHAINS, lockFor } from "@/config/token-creator";
+import { lockFor } from "@/config/token-creator";
 import { isLocale } from "@/i18n/locales";
 import { shortenId } from "@/lib/format/amount";
 import { localePath, toolPath } from "@/lib/routes";
@@ -25,6 +24,7 @@ import {
 import { ScheduleChart } from "@/modules/tools/token-lock/schedule-chart";
 import type { LockCreateStrings, LockManageStrings, LockViewStrings } from "@/modules/tools/token-lock/strings";
 import { pageAccess } from "@/server/page-guard";
+import { tcChain, tcChainName } from "@/server/token-creator/networks";
 import { type LockState, lockState } from "@/server/token-lock/state";
 import { type LockEventRow, lockHistory } from "@/server/token-lock/store";
 
@@ -33,7 +33,8 @@ type Props = PageProps<"/[locale]/token-lock/[chain]/[id]">;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { chain, id } = await params;
   const t = await getTranslations();
-  const network = getChain(chain) ? t(`chains.${getChain(chain)!.key}`) : chain;
+  const known = tcChain(chain);
+  const network = known ? tcChainName(t as (key: string) => string, known.key) : chain;
   return {
     title: fillText(t.raw("tools.token-lock.view.metaTitle") as string, { id: id.slice(0, 20), network }),
     robots: { index: false, follow: false },
@@ -58,11 +59,12 @@ export default function LockPage(props: Props) {
 async function LockContent({ params }: Props) {
   const [{ chain: chainKey, id }, locale] = await Promise.all([params, localeParam()]);
   if (!isLocale(locale)) notFound();
-  const chain = getChain(chainKey);
-  if (!chain || !TOKEN_CREATOR_CHAINS.includes(chain.key) || !/^\d{1,30}$/.test(id)) notFound();
+  // Test networks exist here only when the server switched them on (TOKEN_CREATOR_TESTNETS); otherwise 404.
+  const chain = tcChain(chainKey);
+  if (!chain || !/^\d{1,30}$/.test(id)) notFound();
   const t = await getTranslations();
   const v = t.raw("tools.token-lock.view") as LockViewStrings;
-  const network = t(`chains.${chain.key}`);
+  const network = tcChainName(t as (key: string) => string, chain.key);
 
   const crumbs = (
     <Breadcrumbs
@@ -116,8 +118,11 @@ async function LockContent({ params }: Props) {
   const gradual = lock.startTime !== lock.endTime;
   const fmt = (raw: bigint | string) => tokenAmount(String(raw), decimals, locale);
   const supplyShare = sharePercent(amount, BigInt(meta.totalSupply), locale);
-  const tokenHref = localePath(locale, `/token/${chain.key}/${lock.token}`);
   const explorer = chain.explorer.url;
+  // Test network tokens have no CRYPY token page: link to the explorer instead.
+  const tokenHref = chain.testnet
+    ? `${explorer}/token/${lock.token}`
+    : localePath(locale, `/token/${chain.key}/${lock.token}`);
 
   const remaining = (until: number) => {
     const seconds = until - now;
@@ -146,6 +151,11 @@ async function LockContent({ params }: Props) {
   return (
     <div className="flex flex-col gap-6">
       {crumbs}
+      {chain.testnet && (
+        <Notice tone="warning" title={t("tools.token-creator.testnets.badge")}>
+          {t("tools.token-creator.testnets.notice")}
+        </Notice>
+      )}
 
       {/* Hero */}
       <section className="flex flex-wrap items-center gap-6 rounded-2xl border border-border bg-card p-6">

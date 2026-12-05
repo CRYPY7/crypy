@@ -1,6 +1,6 @@
 import "server-only";
-import { getChain } from "@/config/chains";
 import { serverEnv } from "@/server/env";
+import { tcChain } from "./networks";
 import type { CreatedToken } from "./store";
 
 /** A created token as pages and APIs show it (JSON-safe; addresses checksummed by the page). */
@@ -23,7 +23,7 @@ export interface CreatedTokenView {
 }
 
 export function viewOf(row: CreatedToken): CreatedTokenView {
-  const chain = getChain(row.chain);
+  const chain = tcChain(row.chain);
   const explorerOn = serverEnv.TOKEN_CREATOR_EXPLORER_VERIFY === "on" && Boolean(serverEnv.ETHERSCAN_API_KEY);
   const explorer =
     !explorerOn || row.explorer === "off"

@@ -13,8 +13,7 @@ import {
   keccak256,
   stringToHex,
 } from "viem";
-import type { ChainKey } from "@/config/chains";
-import { TEMPLATE_IDS, type TokenKind } from "@/config/token-creator";
+import { TEMPLATE_IDS, type TcChainKey, type TokenKind } from "@/config/token-creator";
 import { standardFactoryAbi } from "./abi.generated";
 
 /** bytes32 template id as the factory emits it ("CRYPY_STANDARD_V1", right-padded with zeros). */
@@ -92,7 +91,7 @@ export function decodeTokenCreated(log: { topics: readonly string[]; data: strin
 /** Uniswap v2-style exchanges where a new token usually gets its first pool, with the chain's wrapped coin. */
 export const V2_POOLS: Partial<
   Record<
-    ChainKey,
+    TcChainKey,
     { exchange: string; factory: `0x${string}`; initCodeHash: Hex; wrapped: `0x${string}`; wrappedSymbol: string }
   >
 > = {
@@ -108,6 +107,21 @@ export const V2_POOLS: Partial<
     factory: "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
     initCodeHash: "0x96e8ac4277198ff8b6f785478aa9a39f403cb768dd02cbee326c3e7da348845f",
     wrapped: "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+    wrappedSymbol: "WETH",
+  },
+  // Test networks (checked 2026-12-05: computed pair addresses match the factories' getPair on-chain).
+  "bsc-testnet": {
+    exchange: "PancakeSwap v2",
+    factory: "0x6725F303b657a9451d8BA641348b6761A6CC7a17",
+    initCodeHash: "0xd0d4c4cd0848c93cb4fd1f498d7013ee6bfb25783ea21593d5834f5d250ece66",
+    wrapped: "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+    wrappedSymbol: "WBNB",
+  },
+  sepolia: {
+    exchange: "Uniswap v2",
+    factory: "0xF62c03E08ada871A0bEb309762E260a7a6a880E6",
+    initCodeHash: "0x96e8ac4277198ff8b6f785478aa9a39f403cb768dd02cbee326c3e7da348845f",
+    wrapped: "0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14",
     wrappedSymbol: "WETH",
   },
 };
@@ -135,7 +149,7 @@ export function mainPool(
   chain: string,
   token: string,
 ): { address: `0x${string}`; exchange: string; pairedWith: string } | null {
-  const ex = V2_POOLS[chain as ChainKey];
+  const ex = V2_POOLS[chain as TcChainKey];
   if (!ex) return null;
   return { address: v2PairAddress(ex, token, ex.wrapped), exchange: ex.exchange, pairedWith: ex.wrappedSymbol };
 }

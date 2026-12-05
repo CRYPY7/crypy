@@ -14,8 +14,7 @@
  *  - at most 10 wallets without tax and limits, the owner included.
  */
 import { getAddress, isAddress, zeroAddress } from "viem";
-import type { ChainKey } from "@/config/chains";
-import type { TokenKind } from "@/config/token-creator";
+import type { TcChainKey, TokenKind } from "@/config/token-creator";
 
 export const LIMITS = {
   nameMax: 40,
@@ -41,7 +40,7 @@ export interface TaxWalletInput {
 }
 
 export interface TokenForm {
-  chain: ChainKey;
+  chain: TcChainKey;
   kind: TokenKind;
   name: string;
   symbol: string;
@@ -68,7 +67,7 @@ export interface TokenForm {
   exempt: string[];
 }
 
-export function emptyForm(chain: ChainKey): TokenForm {
+export function emptyForm(chain: TcChainKey): TokenForm {
   return {
     chain,
     kind: "standard",

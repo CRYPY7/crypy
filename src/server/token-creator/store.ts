@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, desc, eq, isNotNull, lte } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNotNull, lte } from "drizzle-orm";
 import { type Db, getDb } from "@/server/db/client";
 import { createdTokens, tokenCreatorCursors } from "@/server/db/schema";
 
@@ -76,12 +76,21 @@ export async function createdBy(creator: string, limit = 100, options: { db?: Db
 }
 
 /** Tokens whose verification is due now, oldest first. */
-export async function dueForVerification(limit: number, options: { db?: Db; now?: Date } = {}) {
+export async function dueForVerification(
+  limit: number,
+  options: { db?: Db; now?: Date; chains?: readonly string[] } = {},
+) {
   const db = options.db ?? (await getDb());
   return db
     .select()
     .from(createdTokens)
-    .where(and(isNotNull(createdTokens.nextTryAt), lte(createdTokens.nextTryAt, options.now ?? new Date())))
+    .where(
+      and(
+        isNotNull(createdTokens.nextTryAt),
+        lte(createdTokens.nextTryAt, options.now ?? new Date()),
+        options.chains ? inArray(createdTokens.chain, [...options.chains]) : undefined,
+      ),
+    )
     .orderBy(asc(createdTokens.nextTryAt))
     .limit(limit);
 }

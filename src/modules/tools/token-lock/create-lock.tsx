@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
-import type { ChainKey } from "@/config/chains";
+import type { TcChainKey } from "@/config/token-creator";
 import { shortenId } from "@/lib/format/amount";
 import { usePlan } from "@/lib/plans/use-plan";
 import {
@@ -24,7 +24,7 @@ import { ScheduleChart } from "./schedule-chart";
 import type { LockCreateStrings } from "./strings";
 
 export interface LockChainOption {
-  key: ChainKey;
+  key: TcChainKey;
   name: string;
   symbol: string;
   evmChainId: number;
@@ -35,6 +35,8 @@ export interface LockChainOption {
   paused: boolean;
   /** Owner-approved fee in the coin ("0.05"), shown while the lock isn't deployed. */
   approved: string;
+  /** Test network only: its explorer (test tokens have no CRYPY token page, so "open" goes there). */
+  testnetExplorer: string | null;
 }
 
 interface TokenInfo {
@@ -83,7 +85,7 @@ export function CreateLock({
   const plan = usePlan();
   const address = state.status === "connected" ? state.address : undefined;
 
-  const [chainKey, setChainKey] = useState<ChainKey>(chains[0]?.key ?? "bsc");
+  const [chainKey, setChainKey] = useState<TcChainKey>(chains[0]?.key ?? "bsc");
   const chain = chains.find((c) => c.key === chainKey) ?? chains[0]!;
   const [tokenText, setTokenText] = useState("");
   const [amount, setAmount] = useState("");
@@ -326,7 +328,7 @@ export function CreateLock({
               <select
                 id="tl-chain"
                 value={chain.key}
-                onChange={(e) => setChainKey(e.target.value as ChainKey)}
+                onChange={(e) => setChainKey(e.target.value as TcChainKey)}
                 className={inputClass}
               >
                 {chains.map((c) => (
@@ -384,7 +386,11 @@ export function CreateLock({
                     : s.token.erc20}{" "}
                   ·{" "}
                   <Link
-                    href={`${links.tokenBase}/${chain.key}/${tokenInfo.meta.token}`}
+                    href={
+                      chain.testnetExplorer
+                        ? `${chain.testnetExplorer}/token/${tokenInfo.meta.token}`
+                        : `${links.tokenBase}/${chain.key}/${tokenInfo.meta.token}`
+                    }
                     prefetch={false}
                     target="_blank"
                     className="font-medium text-primary hover:underline"

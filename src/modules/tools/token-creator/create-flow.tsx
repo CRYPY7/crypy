@@ -6,8 +6,7 @@ import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { formatEther } from "viem";
 import { buttonVariants } from "@/components/ui/button-variants";
-import type { ChainKey } from "@/config/chains";
-import type { TokenKind } from "@/config/token-creator";
+import type { TcChainKey, TokenKind } from "@/config/token-creator";
 import { shortenId } from "@/lib/format/amount";
 import { usePlan } from "@/lib/plans/use-plan";
 import {
@@ -37,7 +36,7 @@ export interface KindState {
 }
 
 export interface ChainOption {
-  key: ChainKey;
+  key: TcChainKey;
   name: string;
   symbol: string;
   evmChainId: number;

@@ -2,7 +2,8 @@
 
 import { Loader2, PlusCircle } from "lucide-react";
 import { useState } from "react";
-import { type ChainKey, getChain } from "@/config/chains";
+import { getChain } from "@/config/chains";
+import { type TcChainKey, testnetConfig } from "@/config/token-creator";
 import { cn } from "@/lib/utils";
 import { type TokenToAdd, type WalletAddOutcome, addNetworkVia, addTokenVia, injectedRequest } from "./evm/wallet-add";
 import { useWallet } from "./wallet-root";
@@ -39,7 +40,7 @@ export function AddToWallet({
   variant = "outline",
   className,
 }: {
-  chain: ChainKey;
+  chain: TcChainKey;
   token?: TokenToAdd;
   strings: AddToWalletStrings;
   variant?: "outline" | "primary";
@@ -48,7 +49,7 @@ export function AddToWallet({
   const { state, actions, openWallet } = useWallet();
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{ text: string; tone: "ok" | "warn" } | null>(null);
-  const chain = getChain(chainKey);
+  const chain = getChain(chainKey) ?? testnetConfig(chainKey);
   if (!chain) return null;
   const values = { chain: chain.name, symbol: token?.symbol ?? "" };
 

@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import { configuredLocks } from "@/config/token-creator";
 import { fail, ok } from "@/server/http/response";
 import { clientKey, tokenCreatorLimiter } from "@/server/rate-limit";
+import { tcChain } from "@/server/token-creator/networks";
 import { LOCK_LIST_LIMIT, locksOfOwner } from "@/server/token-lock/state";
 
 /**
@@ -13,7 +14,9 @@ export async function GET(request: NextRequest) {
   if (!limit.allowed) return fail("RATE_LIMITED", { "Retry-After": String(limit.retryAfterSeconds) });
   const owner = request.nextUrl.searchParams.get("owner") ?? "";
   if (!/^0x[0-9a-fA-F]{40}$/.test(owner)) return fail("INVALID_INPUT");
-  const chains = configuredLocks().map((l) => l.chain);
+  const chains = configuredLocks()
+    .map((l) => l.chain)
+    .filter((chain) => tcChain(chain) !== null);
   const results = await Promise.all(
     chains.map(async (chain) => {
       try {

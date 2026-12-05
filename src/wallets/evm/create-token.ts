@@ -9,8 +9,7 @@
  *   owner actions to: the token just created; value 0; one of setPool(pool, true), openTrading(), renounceOwnership().
  */
 import { type Hex, decodeFunctionData, encodeFunctionData, getAddress, isAddress, isHex, zeroAddress } from "viem";
-import { getChainByEvmId } from "@/config/chains";
-import { factoryFor } from "@/config/token-creator";
+import { factoryFor, tcKeyByEvmId } from "@/config/token-creator";
 import { standardFactoryAbi, taxFactoryAbi, taxTokenAbi } from "@/lib/token-creator/abi.generated";
 import type { CreateArgs } from "@/lib/token-creator/form";
 import type { CreateOrder, TokenOwnerAction } from "../types";
@@ -34,8 +33,8 @@ function passArg(order: CreateOrder) {
 }
 
 function factoryOf(order: CreateOrder): `0x${string}` {
-  const chain = getChainByEvmId(order.chainId);
-  const factory = chain ? factoryFor(chain.key, order.args.kind) : null;
+  const chain = tcKeyByEvmId(order.chainId);
+  const factory = chain ? factoryFor(chain, order.args.kind) : null;
   if (!factory) throw new Error("create: no CRYPY factory on this network");
   return getAddress(factory);
 }
@@ -111,7 +110,7 @@ function encodeOwnerAction(a: TokenOwnerAction): Hex {
 }
 
 export function buildOwnerAction(a: TokenOwnerAction): OwnerActionTx {
-  if (!getChainByEvmId(a.chainId)) throw new Error("owner action: unknown network");
+  if (!tcKeyByEvmId(a.chainId)) throw new Error("owner action: unknown network");
   if (!isAddress(a.token, { strict: false }) || !isAddress(a.owner, { strict: false }))
     throw new Error("owner action: bad address");
   if (a.action === "setPool" && (!a.pool || !isAddress(a.pool, { strict: false }) || a.pool === zeroAddress))

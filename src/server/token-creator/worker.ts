@@ -1,8 +1,12 @@
 import "server-only";
 import { configuredFactories, configuredLocks } from "@/config/token-creator";
 import { indexLocks } from "@/server/token-lock/reader";
+import { tcChain } from "./networks";
 import { indexChain } from "./reader";
 import { verificationRound } from "./verify";
+
+/** A network the server works on now (test networks only with TOKEN_CREATOR_TESTNETS=on). */
+const inUse = (chain: string) => tcChain(chain) !== null;
 
 /**
  * One Token Creator round of the background worker (every minute, owner process only): read new TokenCreated events
@@ -11,8 +15,10 @@ import { verificationRound } from "./verify";
  * history), once a lock address is configured.
  */
 export async function tokenCreatorRound(): Promise<{ found: number; verified: number; errors: string[] }> {
-  const chains = [...new Set(configuredFactories().map((f) => f.chain))];
-  const lockChains = configuredLocks().map((l) => l.chain);
+  const chains = [...new Set(configuredFactories().map((f) => f.chain))].filter(inUse);
+  const lockChains = configuredLocks()
+    .map((l) => l.chain)
+    .filter(inUse);
   if (chains.length === 0 && lockChains.length === 0) return { found: 0, verified: 0, errors: [] };
   const errors: string[] = [];
   let found = 0;
@@ -41,5 +47,5 @@ export async function tokenCreatorRound(): Promise<{ found: number; verified: nu
 }
 
 export function tokenCreatorConfigured(): boolean {
-  return configuredFactories().length > 0 || configuredLocks().length > 0;
+  return configuredFactories().some((f) => inUse(f.chain)) || configuredLocks().some((l) => inUse(l.chain));
 }

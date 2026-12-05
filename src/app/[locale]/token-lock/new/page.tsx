@@ -5,8 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { EntitySkeleton, Notice } from "@/components/entity/entity-parts";
-import { getChain } from "@/config/chains";
-import { TOKEN_CREATOR_CHAINS, TOKEN_CREATOR_FEES, lockFor } from "@/config/token-creator";
+import { TOKEN_CREATOR_FEES, lockFor } from "@/config/token-creator";
 import { isLocale } from "@/i18n/locales";
 import { localePath, toolPath } from "@/lib/routes";
 import { LockChips } from "@/modules/tools/token-lock/chips";
@@ -15,6 +14,7 @@ import { todayUtc } from "@/modules/tools/token-lock/format";
 import type { LockChipStrings, LockCreateStrings } from "@/modules/tools/token-lock/strings";
 import { pageAccess } from "@/server/page-guard";
 import { factoryState } from "@/server/token-creator/factories";
+import { tcChain, tcChainKeys, tcChainName, testnetsOn } from "@/server/token-creator/networks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("tools.token-lock.create");
@@ -45,20 +45,22 @@ async function CreateContent() {
     return <Notice tone="warning">{t(access === "crawler" ? "entity.crawler" : "entity.rateLimited")}</Notice>;
 
   const chains: LockChainOption[] = await Promise.all(
-    TOKEN_CREATOR_CHAINS.map(async (key) => {
-      const chain = getChain(key)!;
+    // Mainnets, then the test networks when the server switched them on (TOKEN_CREATOR_TESTNETS=on).
+    tcChainKeys().map(async (key) => {
+      const chain = tcChain(key)!;
       const configured = lockFor(key) !== null;
       // An unreadable lock contract shows "couldn't be read" and keeps the lock button off; the page still works.
       const state = configured ? await factoryState(key, "lock").catch(() => null) : null;
       return {
         key,
-        name: t(`chains.${key}`),
+        name: tcChainName(t as (key: string) => string, key),
         symbol: chain.nativeSymbol,
         evmChainId: chain.evmChainId,
         configured,
         fee: state?.fee ?? null,
         paused: state?.paused ?? false,
         approved: TOKEN_CREATOR_FEES[key]?.lock ?? "",
+        testnetExplorer: chain.testnet ? chain.explorer.url : null,
       };
     }),
   );
@@ -78,6 +80,7 @@ async function CreateContent() {
         <p className="text-muted-foreground">{t("tools.token-lock.create.intro")}</p>
         <LockChips strings={t.raw("tools.token-lock.chips") as LockChipStrings} />
       </header>
+      {testnetsOn() && <Notice tone="warning">{t("tools.token-creator.testnets.notice")}</Notice>}
       <CreateLock
         chains={chains}
         strings={t.raw("tools.token-lock.create") as LockCreateStrings}

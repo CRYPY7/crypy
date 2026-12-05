@@ -1,4 +1,4 @@
-import type { ChainKey } from "./chains";
+import { type ChainKey, getChainByEvmId } from "./chains";
 
 /**
  * Token Creator and Token Lock contracts per network (contracts/token-creator). Browser-safe: the browser checks that
@@ -9,8 +9,65 @@ import type { ChainKey } from "./chains";
  * factory address the Create button stays off on that network; with none anywhere the server does no Token Creator
  * work at all. `fromBlock` is the deployment block, where event reading starts.
  */
+/**
+ * Test networks the Token Creator and Token Lock can also use, for trial runs. They exist ONLY here: never in the
+ * site-wide chain list (config/chains.ts), so no other tool, price, portfolio or search ever sees them. The server
+ * offers them only when TOKEN_CREATOR_TESTNETS=on (server/token-creator/networks.ts); off by default.
+ */
+export type TestnetKey = "bsc-testnet" | "sepolia";
+/** A network the Token Creator can know: a site chain or one of its test networks. */
+export type TcChainKey = ChainKey | TestnetKey;
+
+export interface TestnetConfig {
+  key: TestnetKey;
+  evmChainId: number;
+  /** The network's own name (also what the wallet is asked to add). */
+  name: string;
+  /** The mainnet whose coin and DEX this test network imitates (for wording only). */
+  mainnet: ChainKey;
+  nativeSymbol: string;
+  nativeDecimals: number;
+  explorer: { name: string; url: string };
+  publicRpcUrls: readonly string[];
+}
+
+export const TOKEN_CREATOR_TESTNETS: readonly TestnetConfig[] = [
+  {
+    key: "bsc-testnet",
+    evmChainId: 97,
+    name: "BNB Chain Testnet",
+    mainnet: "bsc",
+    nativeSymbol: "tBNB",
+    nativeDecimals: 18,
+    explorer: { name: "BscScan Testnet", url: "https://testnet.bscscan.com" },
+    publicRpcUrls: ["https://bsc-testnet-rpc.publicnode.com", "https://data-seed-prebsc-1-s1.bnbchain.org:8545"],
+  },
+  {
+    key: "sepolia",
+    evmChainId: 11155111,
+    name: "Sepolia",
+    mainnet: "ethereum",
+    nativeSymbol: "ETH",
+    nativeDecimals: 18,
+    explorer: { name: "Etherscan Sepolia", url: "https://sepolia.etherscan.io" },
+    publicRpcUrls: ["https://ethereum-sepolia-rpc.publicnode.com", "https://sepolia.drpc.org"],
+  },
+];
+
+export function testnetConfig(key: string): TestnetConfig | undefined {
+  return TOKEN_CREATOR_TESTNETS.find((t) => t.key === key);
+}
+
+/**
+ * The Token Creator network of a wallet chain id (browser checks): a test network, else a live site chain. Whether a
+ * test network may be used at all is the server's decision; the browser only refuses ids it doesn't know.
+ */
+export function tcKeyByEvmId(chainId: number): TcChainKey | undefined {
+  return TOKEN_CREATOR_TESTNETS.find((t) => t.evmChainId === chainId)?.key ?? getChainByEvmId(chainId)?.key;
+}
+
 export interface TokenCreatorDeployment {
-  chain: ChainKey;
+  chain: TcChainKey;
   standardFactory: `0x${string}` | "";
   taxFactory: `0x${string}` | "";
   lock: `0x${string}` | "";
@@ -20,6 +77,21 @@ export interface TokenCreatorDeployment {
 export const tokenCreatorDeployments: readonly TokenCreatorDeployment[] = [
   { chain: "bsc", standardFactory: "", taxFactory: "", lock: "", fromBlock: 0 },
   { chain: "ethereum", standardFactory: "", taxFactory: "", lock: "", fromBlock: 0 },
+  // Test networks (deployed 2026-12-05 by the owner; contracts/token-creator/README.md, "Testnet deployments").
+  {
+    chain: "bsc-testnet",
+    standardFactory: "0x641fAE188fAA69F0Ab396F75ed15ee65A551C78F",
+    taxFactory: "0x87675B087b30171042A7259D766578b0f6674241",
+    lock: "0x86609dE460cF494Edc5728d14141E89F4Ddb29c9",
+    fromBlock: 146766275,
+  },
+  {
+    chain: "sepolia",
+    standardFactory: "0x641fAE188fAA69F0Ab396F75ed15ee65A551C78F",
+    taxFactory: "0x87675B087b30171042A7259D766578b0f6674241",
+    lock: "0x86609dE460cF494Edc5728d14141E89F4Ddb29c9",
+    fromBlock: 12278011,
+  },
 ];
 
 export type TokenKind = "standard" | "tax";
@@ -31,9 +103,12 @@ export const TEMPLATE_IDS: Record<TokenKind, string> = { standard: "CRYPY_STANDA
  * Owner-approved fees (2026-12-05), in the chain's coin, shown on the landing page. The fee actually charged is always
  * read from the factory on-chain (it may be changed through the 48-hour timelock, never above `max`). Pro pays half.
  */
-export const TOKEN_CREATOR_FEES: Partial<Record<ChainKey, { standard: string; tax: string; lock: string }>> = {
+export const TOKEN_CREATOR_FEES: Partial<Record<TcChainKey, { standard: string; tax: string; lock: string }>> = {
   bsc: { standard: "0.1", tax: "0.15", lock: "0.05" },
   ethereum: { standard: "0.03", tax: "0.05", lock: "0.015" },
+  // The test contracts were deployed with the real fees (paid in test coins).
+  "bsc-testnet": { standard: "0.1", tax: "0.15", lock: "0.05" },
+  sepolia: { standard: "0.03", tax: "0.05", lock: "0.015" },
 };
 
 /** Networks shown in the Token Creator (in this order). */
@@ -52,7 +127,7 @@ export function factoryFor(chain: string, kind: TokenKind): `0x${string}` | null
 
 /** Every configured factory, for event reading. */
 export function configuredFactories(): {
-  chain: ChainKey;
+  chain: TcChainKey;
   kind: TokenKind;
   address: `0x${string}`;
   fromBlock: number;
@@ -72,7 +147,7 @@ export function lockFor(chain: string): `0x${string}` | null {
 }
 
 /** Every configured lock contract, for event reading. */
-export function configuredLocks(): { chain: ChainKey; address: `0x${string}`; fromBlock: number }[] {
+export function configuredLocks(): { chain: TcChainKey; address: `0x${string}`; fromBlock: number }[] {
   return tokenCreatorDeployments.flatMap((d) =>
     d.lock === "" ? [] : [{ chain: d.chain, address: d.lock, fromBlock: d.fromBlock }],
   );

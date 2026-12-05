@@ -9,8 +9,7 @@ import { getAddress } from "viem";
 import { AutoRefresh } from "@/components/entity/auto-refresh";
 import { EntitySkeleton, Notice } from "@/components/entity/entity-parts";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
-import { getChain } from "@/config/chains";
-import { TOKEN_CREATOR_CHAINS, configuredFactories } from "@/config/token-creator";
+import { configuredFactories } from "@/config/token-creator";
 import { isLocale } from "@/i18n/locales";
 import { formatAmount, shortenId } from "@/lib/format/amount";
 import { localePath, toolPath } from "@/lib/routes";
@@ -18,8 +17,9 @@ import { NextSteps } from "@/modules/tools/token-creator/next-steps";
 import type { CreateStrings, DoneStrings } from "@/modules/tools/token-creator/strings";
 import type { AddToWalletStrings } from "@/wallets/add-to-wallet";
 import { pageAccess } from "@/server/page-guard";
-import { explorerLink } from "@/server/services/lookups";
 import { tokenFacts } from "@/server/token-creator/facts";
+import { madeWithCrypy } from "@/server/token-creator/made-with";
+import { tcChain, tcChainName, tcExplorerLink } from "@/server/token-creator/networks";
 import { creationFromTx } from "@/server/token-creator/reader";
 import { type CreatedToken, findCreatedByTx } from "@/server/token-creator/store";
 import { viewOf } from "@/server/token-creator/view";
@@ -48,11 +48,12 @@ export default function TokenCreatedPage(props: Props) {
 async function DoneContent({ params }: Props) {
   const [{ chain: chainKey, tx }, locale] = await Promise.all([params, localeParam()]);
   if (!isLocale(locale)) notFound();
-  const chain = getChain(chainKey);
-  if (!chain || !TOKEN_CREATOR_CHAINS.includes(chain.key) || !/^0x[0-9a-fA-F]{64}$/.test(tx)) notFound();
+  // Test networks exist here only when the server switched them on (TOKEN_CREATOR_TESTNETS); otherwise 404.
+  const chain = tcChain(chainKey);
+  if (!chain || !/^0x[0-9a-fA-F]{64}$/.test(tx)) notFound();
   const t = await getTranslations();
   const s = t.raw("tools.token-creator.done") as DoneStrings;
-  const chainName = t(`chains.${chain.key}`);
+  const chainName = tcChainName(t as (key: string) => string, chain.key);
 
   const crumbs = (
     <Breadcrumbs
@@ -123,14 +124,22 @@ async function DoneContent({ params }: Props) {
   const facts = (await tokenFacts(chain.key, [{ token, kind: view.kind }]).catch(() => null))?.get(token.toLowerCase());
   const name = facts?.name || t("entity.token.unnamed");
   const symbol = facts?.symbol ?? "";
-  const tokenExplorer = explorerLink(chain.key, "token", token);
-  const txExplorer = explorerLink(chain.key, "tx", view.txHash);
+  const tokenExplorer = tcExplorerLink(chain, "token", token);
+  const txExplorer = tcExplorerLink(chain, "tx", view.txHash);
+  // Test network tokens have no token page (no scanner there), so the template check is shown here instead.
+  const madeWith = chain.testnet ? await madeWithCrypy(chain.key, token).catch(() => null) : null;
+  const tokenPage = chain.testnet ? null : localePath(locale, `/token/${chain.key}/${token}`);
   const verifying = view.verification.sourcify === "pending" || view.verification.explorer === "pending";
 
   return (
     <div className="flex flex-col gap-5">
       {crumbs}
       {verifying && <AutoRefresh seconds={30} />}
+      {chain.testnet && (
+        <Notice tone="warning" title={t("tools.token-creator.testnets.badge")}>
+          {t("tools.token-creator.testnets.notice")} {t("tools.token-creator.testnets.noTokenPage")}
+        </Notice>
+      )}
       <header className="flex flex-col gap-2">
         <h1 className="text-3xl font-bold">
           {t("tools.token-creator.done.createdTitle", { name, network: chainName })}
@@ -205,7 +214,19 @@ async function DoneContent({ params }: Props) {
             {view.verification.explorer && (
               <VerifyRow name={view.verification.explorerName} state={view.verification.explorer} s={s} />
             )}
+            {chain.testnet && (
+              <VerifyRow
+                name={t("tools.token-creator.testnets.madeWith")}
+                state={madeWith ? "verified" : "pending"}
+                s={s}
+              />
+            )}
           </ul>
+          {chain.testnet && (
+            <p className="mt-3 text-muted-foreground">
+              {t(madeWith ? "tools.token-creator.testnets.madeWithYes" : "tools.token-creator.testnets.madeWithNo")}
+            </p>
+          )}
         </section>
       </div>
 
@@ -226,19 +247,14 @@ async function DoneContent({ params }: Props) {
           status={t.raw("tools.token-creator.create.status") as CreateStrings["status"]}
           errors={t.raw("tools.token-creator.create.errors") as CreateStrings["errors"]}
           addStrings={t.raw("wallet.add") as AddToWalletStrings}
-          links={{
-            tokenPage: localePath(locale, `/token/${chain.key}/${token}`),
-            mine: localePath(locale, "/token-creator/mine"),
-          }}
+          links={{ tokenPage, mine: localePath(locale, "/token-creator/mine") }}
         />
       ) : (
-        <Link
-          href={localePath(locale, `/token/${chain.key}/${token}`)}
-          prefetch={false}
-          className="font-medium text-primary hover:underline"
-        >
-          {s.next.tokenPage}
-        </Link>
+        tokenPage && (
+          <Link href={tokenPage} prefetch={false} className="font-medium text-primary hover:underline">
+            {s.next.tokenPage}
+          </Link>
+        )
       )}
     </div>
   );

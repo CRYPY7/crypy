@@ -282,7 +282,7 @@ needed, so there is no initializer.
 
 The lock has no daily limit at deploy (the guardian can set one).
 
-### Testnet deployment checklist (BSC testnet and Sepolia) — prepared, NOT run
+### Testnet deployment checklist (BSC testnet and Sepolia) — run 2026-12-05 (see "Testnet deployments")
 
 The owner does this from their own wallet. CRYPY's server and Claude never deploy and never see a key.
 No private key, seed phrase or keystore password goes into any file, variable or command line.
@@ -356,6 +356,62 @@ No private key, seed phrase or keystore password goes into any file, variable or
    from config only). The `broadcast/` folder Foundry writes is git-ignored; do not commit it.
 10. **Then** the plan's testnet run: at least 20 tokens of each template through the site in testnet
     mode, locks created and withdrawn, swaps on the testnet DEXes, scans by CRYPY — before the audit.
+
+### Testnet deployments (run 2026-12-05 by the owner)
+
+The owner ran `script/Deploy.s.sol` with `--broadcast` from the owner's own keystore (`--account crypy-testnet`)
+on both test networks. Claude only prepared the dry runs and checked the results afterwards with
+read-only calls. Foundry's `broadcast/` and `cache/` folders stay out of git (`.gitignore`): `cache/`
+must never be committed, and `broadcast/` holds the run logs only on the owner's PC. The addresses
+and transaction hashes below are the permanent record.
+
+The deployer nonces matched on both networks, so every contract has the **same address** on BSC
+testnet and Sepolia:
+
+| Contract | Address |
+|---|---|
+| TimelockController (owner of the three contracts below) | `0x725034baD3a164A731BDe252a6344eE56fe104f1` |
+| CrypyStandardTokenFactory | `0x641fAE188fAA69F0Ab396F75ed15ee65A551C78F` |
+| CrypyTaxTokenFactory | `0x87675B087b30171042A7259D766578b0f6674241` |
+| CrypyLock | `0x86609dE460cF494Edc5728d14141E89F4Ddb29c9` |
+| Standard template code store | `0xC1e5000080F73C77Cf94bC32b27Eb9029FcD1cEF` |
+| Tax template code store | `0x455f3Ef0c051a05a0137551230c3dB10a9869E52` |
+
+**BSC testnet (chain 97)**: deployed in blocks 146766275 (timelock and factories) and 146766276 (lock),
+`--legacy --with-gas-price 1gwei`, 0.014111726 tBNB in total.
+
+| Contract | Transaction | Gas used |
+|---|---|---|
+| Timelock | `0xdd1804ad93da8ccefa342c2fbe17a8bfcd45fcbcaf44e60b1a34131933f36c26` | 1,609,840 |
+| Standard factory | `0x8acf3e923e0bd75c82ce11bfcb6dbbec32fa03e8f471c10ef63d46a63c19372d` | 3,664,577 |
+| Tax factory | `0xb58eebdc7428470d06093fa08909e197745006be7d2084ba0f7466d474038916` | 6,405,897 |
+| Lock | `0x6a1fe55013626880cf54376ad47e9858ff0c028d6c6579ac4690a31c9ee9063d` | 2,431,412 |
+
+Fees: standard 0.1, tax 0.15, lock 0.05 tBNB (max 0.2 / 0.3 / 0.1), the same as the planned mainnet fees.
+
+**Sepolia (chain 11155111)**: all four in block 12278011.
+
+| Contract | Transaction | Gas used |
+|---|---|---|
+| Timelock | `0xd2f2f5485463ad7d3056249ee349e164df523ef2eda723676762e24ed314973e` | 10,922,490 |
+| Standard factory | `0x0a862cefd312c6afa4fd3b882d327ffeca9dd3216142b3be60254da4b8af7c74` | 25,490,069 |
+| Tax factory | `0x21a3ac699585705a2100e3c3cfba2b18c483f9d1e7366ec3f6b19bcb97d81699` | 45,047,631 |
+| Lock | `0x0207ec40dd53a155331d5f148ad90e8bd78dfa6579df1bda3aea8e765db85371` | 16,733,400 |
+
+Fees: standard 0.03, tax 0.05, lock 0.015 ETH (max 0.06 / 0.1 / 0.03).
+
+Checked after the deploy, read-only, on both networks (all as intended):
+
+* All six addresses hold code. All four receipts have status 1.
+* Timelock delay 172800 s (48 hours). The owner's wallet `0x1380C83bF2979969Ee825A7b437Bf0f111A388D8`
+  is proposer and executor. The deployer holds no admin role on the timelock.
+* Both factories and the lock: `owner()` is the timelock; guardian and treasury are the owner's wallet;
+  `passSigner` is zero (Pro passes off); creation not paused; daily limit 0 (off).
+* Sourcify: `exact_match` for the timelock, both factories and the lock. The two code stores aren't
+  verified, as expected: they hold raw template bytes, not a compiled contract.
+
+The website reads these addresses from `src/config/token-creator.ts` (`fromBlock` 146766275 and
+12278011). It offers the test networks only when the server sets `TOKEN_CREATOR_TESTNETS=on`.
 
 ## Notes for the UI and the scanner
 

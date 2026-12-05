@@ -1,12 +1,11 @@
 import "server-only";
 import { type Hex, decodeFunctionData, encodeAbiParameters, getAddress } from "viem";
-import { getChain } from "@/config/chains";
 import type { TokenKind } from "@/config/token-creator";
 import { standardFactoryAbi, standardTokenAbi, taxFactoryAbi, taxTokenAbi } from "@/lib/token-creator/abi.generated";
-import { getEvmClient } from "@/server/chains/evm/providers";
 import { discardBody } from "@/server/http/discard";
 import { limitedFetch } from "@/server/http/limit";
 import { serverEnv } from "@/server/env";
+import { tcChain, tcChainKeys, tcClient } from "./networks";
 import templates from "./templates.generated.json";
 import sourceBundle from "./sources.generated.json";
 import { type CreatedToken, dueForVerification, updateVerification } from "./store";
@@ -96,9 +95,9 @@ async function sourcifySubmit(chainId: number, row: CreatedToken): Promise<void>
 
 /** The token's constructor arguments, rebuilt from the creating transaction's call to the factory. */
 export async function constructorArgs(row: CreatedToken): Promise<Hex | null> {
-  const chain = getChain(row.chain);
+  const chain = tcChain(row.chain);
   if (!chain) return null;
-  const tx = await getEvmClient(chain).getTransaction({ hash: row.txHash as Hex });
+  const tx = await tcClient(chain).getTransaction({ hash: row.txHash as Hex });
   // Created through another contract (a multisig, a batch): the call can't be read from the transaction itself.
   if (!tx.to || tx.to.toLowerCase() !== row.factory.toLowerCase()) return null;
   return constructorArgsFromCall(row.kind as TokenKind, tx.input);
@@ -189,13 +188,14 @@ function reasonOf(error: unknown): string {
 
 /** Works through the tokens whose verification is due. Returns how many tokens were looked at. */
 export async function verificationRound(limit = 5, now = new Date()): Promise<number> {
-  const due = await dueForVerification(limit, { now });
+  // Only networks in use: with test networks off, their rows wait untouched (and never hold up the mainnets').
+  const due = await dueForVerification(limit, { now, chains: tcChainKeys() });
   for (const row of due) await verifyOne(row, now);
   return due.length;
 }
 
 export async function verifyOne(row: CreatedToken, now = new Date()): Promise<void> {
-  const chain = getChain(row.chain);
+  const chain = tcChain(row.chain);
   if (!chain) return;
   let sourcify = row.sourcify;
   let explorer = row.explorer;

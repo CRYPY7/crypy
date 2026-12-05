@@ -3,12 +3,12 @@ import { notFound } from "next/navigation";
 import { locale as localeParam } from "next/root-params";
 import { getTranslations } from "next-intl/server";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
-import { TOKEN_CREATOR_CHAINS } from "@/config/token-creator";
 import { getTool } from "@/config/tools";
 import { isLocale } from "@/i18n/locales";
 import { localePath, toolPath } from "@/lib/routes";
 import { type ListedLock, MyLocks } from "@/modules/tools/token-lock/my-locks";
 import type { LockMineStrings } from "@/modules/tools/token-lock/strings";
+import { tcChainNames } from "@/server/token-creator/networks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("tools.token-lock.mine");
@@ -44,7 +44,7 @@ export default async function MyLocksPage() {
             string
           >
         }
-        chainNames={Object.fromEntries(TOKEN_CREATOR_CHAINS.map((key) => [key, t(`chains.${key}`)]))}
+        chainNames={tcChainNames(t as (key: string) => string)}
         locale={locale}
         links={{
           create: live ? localePath(locale, "/token-lock/new") : null,

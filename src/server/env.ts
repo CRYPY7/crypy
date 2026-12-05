@@ -137,6 +137,11 @@ const schema = z.object({
    * it for CRYPY (DEVELOPMENT_ROADMAP.md); Sourcify verification always runs.
    */
   TOKEN_CREATOR_EXPLORER_VERIFY: z.enum(["on", "off"]).default("off"),
+  /**
+   * Token Creator / Token Lock test networks (BSC testnet, Sepolia) for trial runs. Off by default: when off, no page,
+   * API or background job offers or reads them. Only these two tools ever see test networks, even when on.
+   */
+  TOKEN_CREATOR_TESTNETS: z.enum(["on", "off"]).default("off"),
 });
 
 const parsed = schema.safeParse({
@@ -168,6 +173,7 @@ const parsed = schema.safeParse({
   TOKEN_CREATOR_PASS_SIGNER_KEY: process.env.TOKEN_CREATOR_PASS_SIGNER_KEY || undefined,
   ETHERSCAN_API_KEY: process.env.ETHERSCAN_API_KEY || undefined,
   TOKEN_CREATOR_EXPLORER_VERIFY: process.env.TOKEN_CREATOR_EXPLORER_VERIFY || undefined,
+  TOKEN_CREATOR_TESTNETS: process.env.TOKEN_CREATOR_TESTNETS || undefined,
 });
 
 if (!parsed.success) {

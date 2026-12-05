@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useState } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
-import type { ChainKey } from "@/config/chains";
+import type { TcChainKey } from "@/config/token-creator";
 import { shortenId } from "@/lib/format/amount";
 import { mainPool } from "@/lib/token-creator/onchain";
 import { cn } from "@/lib/utils";
@@ -40,7 +40,7 @@ export function NextSteps({
   addStrings,
   links,
 }: {
-  chain: ChainKey;
+  chain: TcChainKey;
   chainName: string;
   nativeSymbol: string;
   evmChainId: number;
@@ -56,7 +56,8 @@ export function NextSteps({
   status: CreateStrings["status"];
   errors: CreateStrings["errors"];
   addStrings: AddToWalletStrings;
-  links: { tokenPage: string; mine: string };
+  /** tokenPage: null on a test network (no token page there). */
+  links: { tokenPage: string | null; mine: string };
 }) {
   const router = useRouter();
   const { state, actions, openWallet } = useWallet();
@@ -120,9 +121,11 @@ export function NextSteps({
       </h2>
       <div className="flex flex-wrap gap-3">
         <AddToWallet chain={chain} token={{ address: token, symbol, decimals }} strings={addStrings} />
-        <Link href={links.tokenPage} prefetch={false} className={buttonVariants({ variant: "outline", size: "md" })}>
-          {s.tokenPage}
-        </Link>
+        {links.tokenPage && (
+          <Link href={links.tokenPage} prefetch={false} className={buttonVariants({ variant: "outline", size: "md" })}>
+            {s.tokenPage}
+          </Link>
+        )}
         <Link href={links.mine} prefetch={false} className={buttonVariants({ variant: "ghost", size: "md" })}>
           {s.mine}
         </Link>

@@ -1,6 +1,5 @@
 import type { NextRequest } from "next/server";
 import { z } from "zod";
-import { getChain } from "@/config/chains";
 import { factoryFor, lockFor } from "@/config/token-creator";
 import { sameOrigin } from "@/server/auth/request";
 import { readBodyJson } from "@/server/http/body";
@@ -8,6 +7,7 @@ import { fail, ok } from "@/server/http/response";
 import { requestAccess } from "@/server/plans/access";
 import { clientKey, passLimiter } from "@/server/rate-limit";
 import { factoryState } from "@/server/token-creator/factories";
+import { tcChain } from "@/server/token-creator/networks";
 import { passKey, passSignerAddress, proFee, signPass } from "@/server/token-creator/pass";
 
 const body = z.object({
@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
   const parsed = body.safeParse(await readBodyJson(request, 1_000));
   if (!parsed.success) return fail("INVALID_INPUT");
   const { chain: chainKey, kind, wallet } = parsed.data;
-  const chain = getChain(chainKey);
+  const chain = tcChain(chainKey);
   const factory = chain ? (kind === "lock" ? lockFor(chain.key) : factoryFor(chain.key, kind)) : null;
   if (!chain || !factory) return fail("NOT_FOUND");
 

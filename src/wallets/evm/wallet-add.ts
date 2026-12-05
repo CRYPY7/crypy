@@ -6,6 +6,11 @@
  */
 import type { ChainConfig } from "@/config/chains";
 
+/** What adding a network needs (a site chain, or a Token Creator test network). */
+export type AddableChain = Pick<ChainConfig, "evmChainId" | "name" | "nativeSymbol" | "nativeDecimals" | "explorer"> & {
+  publicRpcUrls: readonly string[];
+};
+
 export type Eip1193Request = (args: { method: string; params?: unknown }) => Promise<unknown>;
 
 export type WalletAddOutcome =
@@ -41,7 +46,7 @@ function failure(error: unknown): WalletAddOutcome {
 }
 
 /** The `wallet_addEthereumChain` parameters for a chain (EIP-3085). */
-export function addChainParams(chain: ChainConfig) {
+export function addChainParams(chain: AddableChain) {
   return {
     chainId: `0x${chain.evmChainId.toString(16)}`,
     chainName: chain.name,
@@ -52,7 +57,7 @@ export function addChainParams(chain: ChainConfig) {
 }
 
 /** Selects the network in the wallet, adding it first when the wallet doesn't know it (error 4902). */
-export async function addNetworkVia(request: Eip1193Request, chain: ChainConfig): Promise<WalletAddOutcome> {
+export async function addNetworkVia(request: Eip1193Request, chain: AddableChain): Promise<WalletAddOutcome> {
   const chainId = `0x${chain.evmChainId.toString(16)}`;
   try {
     await request({ method: "wallet_switchEthereumChain", params: [{ chainId }] });
@@ -75,7 +80,7 @@ export async function addNetworkVia(request: Eip1193Request, chain: ChainConfig)
 /** Shows a token in the wallet (EIP-747). The wallet adds it to its selected network, so that is switched first. */
 export async function addTokenVia(
   request: Eip1193Request,
-  chain: ChainConfig,
+  chain: AddableChain,
   token: TokenToAdd,
 ): Promise<WalletAddOutcome> {
   const network = await addNetworkVia(request, chain);
