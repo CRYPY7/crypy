@@ -77,6 +77,13 @@ function failure(error: unknown): { status: CreateFailure; reason?: string } {
   return reason ? { status: "test-failed", reason } : { status: "test-failed" };
 }
 
+/** The token address createToken returns (one ABI-encoded address), or null for any other answer. */
+export function createdAddress(data: Hex | undefined): `0x${string}` | null {
+  if (!data || data.length !== 66 || !/^0x0{24}[0-9a-fA-F]{40}$/.test(data)) return null;
+  const address = getAddress(`0x${data.slice(26)}`);
+  return /^0x0{40}$/i.test(address) ? null : address;
+}
+
 export async function previewCreateToken(config: Config, order: CreateOrder): Promise<CreatePreview> {
   const empty: CreatePreview = { tested: false, token: null, fee: null, gasCost: null, reason: null };
   let tx;
@@ -98,7 +105,9 @@ export async function previewCreateToken(config: Config, order: CreateOrder): Pr
   if (!order.pass && fee !== order.fee) return { ...empty, fee, reason: "fee-changed" };
   try {
     const result = await call(config, { chainId, account, to: tx.to, data: tx.data, value: tx.value });
-    const token = result.data && result.data.length >= 66 ? getAddress(`0x${result.data.slice(26, 66)}`) : null;
+    const token = createdAddress(result.data);
+    // The factory always returns the new token's address; anything else is not a CRYPY factory answering.
+    if (!token) return { ...empty, fee, reason: "test-failed" };
     let gasCost: string | null = null;
     try {
       const [gas, price] = await Promise.all([
@@ -166,7 +175,8 @@ export async function runCreateToken(
 
   onStep("testing");
   try {
-    await call(config, { chainId, account, to: tx.to, data: tx.data, value: tx.value });
+    const result = await call(config, { chainId, account, to: tx.to, data: tx.data, value: tx.value });
+    if (!createdAddress(result.data)) return { status: "test-failed" };
   } catch (error) {
     return failure(error);
   }

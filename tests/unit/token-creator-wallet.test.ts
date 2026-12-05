@@ -14,6 +14,7 @@ vi.mock("@/config/token-creator", async (original) => {
 });
 const { assertCreate, assertOwnerAction, buildCreate, buildOwnerAction, orderValue } =
   await import("@/wallets/evm/create-token");
+const { createdAddress } = await import("@/wallets/evm/create-token-runner");
 
 const ME = "0x1111111111111111111111111111111111111111";
 const OTHER = "0x2222222222222222222222222222222222222222";
@@ -26,6 +27,18 @@ const order = (over: Partial<CreateOrder> = {}): CreateOrder => ({
   fee: "100000000000000000",
   pass: null,
   ...over,
+});
+
+describe("the factory's answer", () => {
+  it("accepts only one ABI-encoded, non-zero address", () => {
+    const word = (hex: string) => `0x${hex.padStart(64, "0")}` as Hex;
+    expect(createdAddress(word(OTHER.slice(2)))).toBe(getAddress(OTHER));
+    expect(createdAddress(undefined)).toBeNull();
+    expect(createdAddress("0x")).toBeNull();
+    expect(createdAddress(word("0"))).toBeNull();
+    expect(createdAddress(`0x${"ff".repeat(32)}`)).toBeNull();
+    expect(createdAddress(`${word(OTHER.slice(2))}00` as Hex)).toBeNull();
+  });
 });
 
 describe("Token Creator transaction builder", () => {
@@ -43,6 +56,9 @@ describe("Token Creator transaction builder", () => {
     expect(orderValue(order({ pass }))).toBe(50000000000000000n);
     expect(buildCreate(order({ pass })).value).toBe(50000000000000000n);
     expect(() => buildCreate(order({ pass: { ...pass, signature: "0x12" } }))).toThrow();
+    // A pass may only lower the fee: a pass above the factory fee is refused before the wallet opens.
+    expect(() => buildCreate(order({ pass: { ...pass, fee: "100000000000000001" } }))).toThrow(/pass above the fee/);
+    expect(() => buildCreate(order({ pass: { ...pass, fee: "-1" } }))).toThrow();
   });
 
   it("refuses networks or kinds without a factory, and anything but the exact call", () => {

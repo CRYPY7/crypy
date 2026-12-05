@@ -43,7 +43,11 @@ function factoryOf(order: CreateOrder): `0x${string}` {
 /** What the wallet will be asked to pay: the factory fee, or the Pro pass fee when there is a pass. */
 export function orderValue(order: CreateOrder): bigint {
   if (!/^\d{1,78}$/.test(order.fee)) throw new Error("create: bad fee");
-  return order.pass ? BigInt(order.pass.fee) : BigInt(order.fee);
+  if (!order.pass) return BigInt(order.fee);
+  if (!/^\d{1,78}$/.test(order.pass.fee)) throw new Error("create: bad pass");
+  // A pass only ever lowers the fee (the factory refuses anything else too): never pay more because a server said so.
+  if (BigInt(order.pass.fee) > BigInt(order.fee)) throw new Error("create: pass above the fee");
+  return BigInt(order.pass.fee);
 }
 
 function encodeCreate(args: CreateArgs, salt: Hex, pass: ReturnType<typeof passArg>): Hex {

@@ -7,6 +7,7 @@ import { type ReactNode, useState } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
 import type { ChainKey } from "@/config/chains";
 import { shortenId } from "@/lib/format/amount";
+import { mainPool } from "@/lib/token-creator/onchain";
 import { cn } from "@/lib/utils";
 import { AddToWallet, type AddToWalletStrings } from "@/wallets/add-to-wallet";
 import type { CreateStep, TokenOwnerAction } from "@/wallets/types";
@@ -64,13 +65,17 @@ export function NextSteps({
   const [confirmRenounce, setConfirmRenounce] = useState(false);
   const connected = state.status === "connected" ? state.address : undefined;
   const isOwner = Boolean(owner && connected && owner.toLowerCase() === connected.toLowerCase());
+  // The pool to mark is worked out here from the token's address (CREATE2), never taken from the server's answer.
+  const expectedPool = mainPool(chain, token);
+  const poolToMark =
+    pool && expectedPool && pool.address.toLowerCase() === expectedPool.address.toLowerCase() ? expectedPool : null;
 
   async function run(action: Action) {
     if (!actions || !owner) return;
     setMessage(null);
     setBusy({ action, step: "checking" });
     const outcome = await actions.tokenOwnerAction(
-      { chainId: evmChainId, token, owner, action, pool: action === "setPool" ? pool?.address : undefined },
+      { chainId: evmChainId, token, owner, action, pool: action === "setPool" ? poolToMark?.address : undefined },
       (step) => setBusy({ action, step }),
     );
     setBusy(null);
@@ -136,12 +141,12 @@ export function NextSteps({
             </div>
           )}
 
-          {kind === "tax" && pool && (
+          {kind === "tax" && pool && poolToMark && (
             <Step title={s.poolTitle} done={pool.marked} doneText={s.poolDone}>
               <p className="text-sm text-muted-foreground">
-                {fill(s.poolText, { exchange: pool.exchange, pair: `${symbol}/${pool.pairedWith}` })}
+                {fill(s.poolText, { exchange: poolToMark.exchange, pair: `${symbol}/${poolToMark.pairedWith}` })}
               </p>
-              <p className="technical text-xs text-muted-foreground">{pool.address}</p>
+              <p className="technical text-xs text-muted-foreground">{poolToMark.address}</p>
               {button("setPool", s.poolButton)}
             </Step>
           )}

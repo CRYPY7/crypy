@@ -145,6 +145,18 @@ the create pages until the factories are deployed (owner's step) and the tool is
   fees; testnets in the site's network list; the Token and LP Lock pages; deployment (factory and lock addresses
   in `config/token-creator.ts` stay empty, so the Create button is off).
 
+### Token Creator website: security review (2026-12-05, local only)
+
+- Fixed: a Pro pass can only lower the fee (the browser refuses a pass above the factory fee before the
+  wallet opens); the test before signing, and the test right before sending, must return a real token address
+  (any other answer means it isn't a CRYPY factory, so nothing is sent); the pool to mark is worked out in the
+  browser from the token's address, never taken from the server's answer.
+- Accepted: the result page saves a creation from its receipt before the confirmations the event reader waits
+  for. In a rare chain reorganisation the row could name a token that no longer exists; the scanner line still
+  requires the token's code on-chain, and verification gives up after 24 hours.
+- Checked: typecheck, lint passed; `pnpm test` 1000 passed / 151 skipped; build passed (CSS 84,131 bytes);
+  e2e token-creator and foundation specs 38 passed.
+
 ## Free vs Pro limits (2026-12-05, owner-approved plan "CRYPY — Free vs Pro limits")
 
 Built: all numbers live in `src/lib/plans/plans.ts` (visitor / free account / Pro).
