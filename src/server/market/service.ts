@@ -2,6 +2,7 @@ import "server-only";
 import { getAddress } from "viem";
 import { type ChainConfig, getChain } from "@/config/chains";
 import { type PoolFlow, type Timeframe, TIMEFRAMES, buildCandles, readFlows, statsFor } from "@/lib/market/trades";
+import { liquidityHistory } from "@/lib/market/liquidity-history";
 import { noteAlchemyLimited, waitForAlchemy } from "@/server/chains/evm/alchemy-pace";
 import { getOnchainPrices } from "@/server/chains/evm/prices";
 import {
@@ -66,7 +67,7 @@ const inflight = (memory.__crypyMarketInflight ??= new Map());
 
 interface PoolsInfo {
   token: MarketAnswer["token"];
-  pools: (MarketPool & { found: FoundPool })[];
+  pools: (MarketPool & { found: FoundPool; quoteReserve: bigint })[];
   nativeUsd: number | null;
 }
 
@@ -108,6 +109,7 @@ async function poolsInfo(chain: ChainConfig, token: string): Promise<PoolsInfo> 
         },
         liquidityUsd: poolUsd(r, nativeUsd),
         found: r.pool,
+        quoteReserve: r.quoteReserve,
         empty: r.quoteReserve === 0n || r.tokenReserve === 0n,
       }))
       .filter((p) => !p.empty)
@@ -345,10 +347,11 @@ export async function tokenMarket(
   const decimals = { base: info.token.decimals, quote: chosen.quote.decimals };
   const { trades, liquidity } = readFlows(history.flows, decimals, history.cutoffBlock);
   const now = Math.floor(Date.now() / 1000);
+  const firstFlowTime = history.flows.length ? Math.min(...history.flows.map((f: PoolFlow) => f.time)) : null;
   const total = info.pools.reduce((sum, p) => sum + (p.liquidityUsd ?? 0), 0);
   const deepest = info.pools[0]!.liquidityUsd ?? 0;
   const oldest = trades.length ? Math.min(...trades.map((t) => t.time)) : null;
-  const firstFlow = history.flows.length ? Math.min(...history.flows.map((f: PoolFlow) => f.time)) : null;
+  const firstFlow = firstFlowTime;
   const warnings: MarketAnswer["warnings"] = [];
   if (total > 0 && total < 10_000) warnings.push("low-liquidity");
   if (history.complete && firstFlow !== null && now - firstFlow < 3 * 86_400) warnings.push("new-pool");
@@ -368,6 +371,10 @@ export async function tokenMarket(
     candles: buildCandles(trades, TIMEFRAMES[options.timeframe], chosen.quote.decimals),
     trades: trades.slice(0, TRADES_SHOWN),
     liquidity: liquidity.slice(0, LIQUIDITY_SHOWN),
+    liquidityHistory: liquidityHistory(liquidity, chosen.quoteReserve, now, {
+      complete: history.complete,
+      firstTime: firstFlowTime,
+    }),
     stats: statsFor(trades, 86_400, now, chosen.quote.decimals, history.complete),
     coverage: {
       from: oldest,

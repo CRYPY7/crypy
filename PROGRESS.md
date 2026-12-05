@@ -42,6 +42,7 @@ Last updated: 2026-12-04
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
 | Batch Scanner: balances at a past date or block (Pro)   | ✅ Built 2026-12-04: archive reads; owner check with a Pro account after the update                |
+| F-115 Liquidity add/remove history                      | ✅ Built 2026-12-04: Market tab summary and large-removal warning (estimate)                       |
 | F-051 follow-ups: saved contacts, Overview card         | ✅ Built 2026-12-04: Watchlist contacts survive restarts; Overview card from saved activity        |
 | F-041 NFT approval discovery                            | ✅ Built 2026-12-04: single-item NFT approvals with revoke; live active case not yet seen          |
 | F-053 Transfer restrictions check                       | ✅ Built 2026-12-04: Token Security card, 7 kinds with labelled evidence                           |
@@ -57,6 +58,26 @@ Last updated: 2026-12-04
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## F-115 Liquidity add/remove history: approach (2026-12-04, owner's overnight list)
+
+- **What:** on the token page's Market tab, above the existing "Liquidity added and removed" list: a summary of the
+  history read (how many additions and removals, when liquidity was last added and last removed) and a warning when
+  much of the pool's paired side was removed in the last 7 days (50% or more: "large removal"; 20% or more:
+  "liquidity removed"), with the amount and its USD value where the paired token has a price.
+- **Data:** only what the Market tab already reads: the pool's token movements (classified into adds and removes by
+  `readFlows`) and the pool's current paired-token reserve (read when the pools are found). Share = removed in 7 days
+  ÷ (reserve now + removed − added in 7 days): an estimate (trades also move the reserve), labelled heuristic. When
+  the history read doesn't reach back 7 days, the page says from when it covers. No extra reads, no paid API.
+
+**Built (2026-12-04):** as planned. Files: `lib/market/liquidity-history.ts`, `lib/market/answer.ts`
+(`liquidityHistory`), `server/market/service.ts` (keeps the paired reserve), `components/entity/token-market.tsx`
+(`LiquiditySummary`); texts `entity.tokenMarket.liq*` in 7 languages. Only the chosen pool is summarised (the
+Market tab reads one pool's history at a time). Tests: new `tests/unit/liquidity-history.test.ts` (3);
+`tests/e2e/token-market.spec.ts` checks the summary and the warning (fixed API answer). **Checks (owner's PC):**
+typecheck passed; lint passed; `pnpm test` 107 files passed, 1 failed, 20 skipped (915 passed, 1 failed) — the
+failure was `balances-first-view.test.ts` (a timing test under full-suite load), which passed on re-run (1/1);
+build passed; Playwright token-market: 4 passed.
 
 ## F-051 follow-ups: saved contacts for the Watchlist checker, Overview card: approach (2026-12-04, owner's overnight list)
 

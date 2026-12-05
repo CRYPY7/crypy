@@ -96,6 +96,9 @@ make). The checklist decides the order; this registry keeps the catalog statuses
 - **Batch Scanner extras, built 2026-12-04 (owner's choice, Batch Scanner Part B):** wallets that can't pay gas, ENS
   names for the scanned wallets, and "find other tokens these wallets hold" with "Add to scan" (plan limits per search
   and per day). See ARCHITECTURE.md §12d.
+- **Liquidity add/remove history, built 2026-12-04 (F-115 → Existing, owner's overnight list):** the Market tab
+  summarises liquidity added and removed in the chosen pool's history and warns when much of the paired side left in
+  the last 7 days (estimate, heuristic). See ARCHITECTURE.md §12zo.
 - **F-051 follow-ups, built 2026-12-04 (owner's overnight list):** the Watchlist poisoning check keeps watched wallets'
   real contacts in the database (survives restarts; seeded from saved activity), and the address Overview shows the
   suspicious-transfer card from the saved Activity reading. See ARCHITECTURE.md §12zn.

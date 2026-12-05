@@ -9,6 +9,7 @@ import { formatAmount, shortenId } from "@/lib/format/amount";
 import { TIMEFRAMES, type Timeframe, units } from "@/lib/market/trades";
 import { cn } from "@/lib/utils";
 import type { MarketAnswer } from "@/lib/market/answer";
+import type { LiquidityHistory } from "@/lib/market/liquidity-history";
 
 export type TokenMarketStrings = (typeof enMessages)["entity"]["tokenMarket"];
 
@@ -23,6 +24,67 @@ type State = { kind: "loading" } | { kind: "error" } | { kind: "ready"; data: An
 
 function fill(template: string, values: Record<string, string | number>) {
   return template.replace(/\{(\w+)\}/g, (m, k: string) => (k in values ? String(values[k]) : m));
+}
+
+/** F-115: how often liquidity moved in the history read, and a warning for large recent removals (heuristic). */
+function LiquiditySummary({
+  h,
+  s,
+  quote,
+  quoteDecimals,
+  quoteUsd,
+  locale,
+  dateTime,
+}: {
+  h: LiquidityHistory;
+  s: TokenMarketStrings;
+  quote: string;
+  quoteDecimals: number;
+  quoteUsd: number | null;
+  locale: string;
+  dateTime: Intl.DateTimeFormat;
+}) {
+  const when = (t: number | null) => (t === null ? s.liqNone : dateTime.format(new Date(t * 1000)));
+  const removedUnits = units(BigInt(h.removed), quoteDecimals);
+  const amount = `${formatAmount(h.removed, quoteDecimals, locale, 4)} ${quote}`;
+  const value =
+    quoteUsd !== null
+      ? new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(
+          removedUnits * quoteUsd,
+        )
+      : null;
+  const share =
+    h.removedShare !== null
+      ? new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(h.removedShare)
+      : null;
+  return (
+    <div className="flex flex-col gap-2" data-testid="liquidity-history">
+      <p className="text-sm">
+        {fill(s.liqCounts, { adds: h.adds, removes: h.removes })} {fill(s.liqLastAdd, { date: when(h.lastAdd) })}{" "}
+        {fill(s.liqLastRemove, { date: when(h.lastRemove) })}
+      </p>
+      {h.warning && share && (
+        <p
+          role="alert"
+          data-testid="liquidity-removal-warning"
+          className={cn(
+            "rounded-xl border px-4 py-2.5 text-sm",
+            h.warning === "large-removal" ? "border-critical/50 bg-critical/8" : "border-high/40 bg-high/10",
+          )}
+        >
+          <span className="font-semibold">{h.warning === "large-removal" ? s.liqLargeTitle : s.liqRemovedTitle}</span>{" "}
+          {fill(value ? s.liqRemovedUsd : s.liqRemoved, { share, amount, value: value ?? "" })}{" "}
+          <span className="rounded-md bg-high/14 px-1.5 py-0.5 text-xs font-semibold text-high">{s.liqHeuristic}</span>
+        </p>
+      )}
+      <p className="text-xs text-muted-foreground">
+        {s.liqEstimate}{" "}
+        {!h.windowCovered &&
+          h.coveredFrom !== null &&
+          fill(s.liqPartial, { date: dateTime.format(new Date(h.coveredFrom * 1000)) })}
+      </p>
+    </div>
+  );
 }
 
 /** Prices can be tiny: 4 decimals from 1 up, 4 significant digits below. */
@@ -392,6 +454,17 @@ function MarketView({
 
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-lg font-semibold">{s.liquidityChanges}</h2>
+        {data.liquidityHistory && data.liquidityHistory.adds + data.liquidityHistory.removes > 0 && (
+          <LiquiditySummary
+            h={data.liquidityHistory}
+            s={s}
+            quote={quote}
+            quoteDecimals={chosen.quote.decimals}
+            quoteUsd={data.quoteUsd}
+            locale={locale}
+            dateTime={dateTime}
+          />
+        )}
         {data.liquidity.length === 0 ? (
           <p className="text-sm text-muted-foreground">{s.noLiquidityChanges}</p>
         ) : (

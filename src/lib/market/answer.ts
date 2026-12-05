@@ -1,3 +1,4 @@
+import type { LiquidityHistory } from "./liquidity-history";
 import type { Candle, LiquidityChange, MarketStats, Timeframe, Trade } from "./trades";
 
 /** What GET /api/v1/token/{chain}/{address}/market answers (shared by the server and the Market tab). */
@@ -21,6 +22,8 @@ export interface MarketAnswer {
   candles: Candle[];
   trades: Trade[];
   liquidity: LiquidityChange[];
+  /** F-115: summary of the chosen pool's liquidity changes and a warning for large recent removals. */
+  liquidityHistory?: LiquidityHistory | null;
   stats: MarketStats | null;
   coverage: {
     /** Oldest trade time read (Unix seconds); null without trades. */

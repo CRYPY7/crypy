@@ -75,6 +75,19 @@ const answer = (pool: string, tf: string) => ({
         party: WALLET,
       },
     ],
+    // F-115: as the server works it out (lib/market/liquidity-history.ts); here 60% of the paired side left this week.
+    liquidityHistory: {
+      adds: 0,
+      removes: 1,
+      lastAdd: null,
+      lastRemove: now - 900,
+      added: "0",
+      removed: String(20n * E18),
+      removedShare: 0.6,
+      warning: "large-removal",
+      windowCovered: false,
+      coveredFrom: now - 172_800,
+    },
     stats: { last: 1.92, change: -0.04, volume: 4800, buys: 5, sells: 4, covered: 172_800 },
     coverage: { from: now - 172_800, complete: false, transfers: 6000, stale: false, readAt: Date.now() },
     warnings: ["one-pool"],
@@ -111,6 +124,12 @@ test("Market tab shows pools, figures, chart and trades, and asks again for anot
   await expect(page.getByTestId("market-trade").first()).toContainText("Sell");
   await expect(market).toContainText("The 6,000 most recent token movements were read");
   await expect(market).toContainText("Removed");
+  await expect(page.getByTestId("liquidity-history")).toContainText("additions 0 · removals 1");
+  await expect(page.getByTestId("liquidity-history")).toContainText("Last added: none in the history read.");
+  const removal = page.getByTestId("liquidity-removal-warning");
+  await expect(removal).toContainText("Large liquidity removal.");
+  await expect(removal).toContainText("About 60% of this pool's paired side (20 USDT, about $20 today)");
+  await expect(page.getByTestId("liquidity-history")).toContainText("only goes back to");
   expect(asked[0]).toEqual({ pool: null, tf: "15m" });
 
   await page.getByRole("button", { name: "1h" }).click();

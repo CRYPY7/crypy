@@ -1369,6 +1369,15 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
   Permit2. `cachedApprovals` is tagged `approvalsTag(owner)`; the status route calls `revalidateTag(tag, { expire: 0 })`
   once when the job is done.
 
+## 12zo. Liquidity add/remove history on the Market tab (F-115, 2026-12-04)
+
+- `lib/market/liquidity-history.ts` (pure): `liquidityHistory(changes, quoteReserve, now, coverage)` → counts, last add /
+  removal, paired-token amounts added and removed in the last 7 days, the removed share (removed ÷ (reserve now +
+  removed − added), an estimate) and a warning (≥ 50% "large-removal", ≥ 20% "removal").
+- `server/market/service.ts` keeps each pool's paired-token reserve from `readPools` (already read) and adds
+  `liquidityHistory` to `MarketAnswer` from the full list of changes `readFlows` found. The Market tab's
+  `LiquiditySummary` shows it above the list, labelled as an estimate. No extra reads.
+
 ## 12zn. F-051 follow-ups: saved contacts, Overview card (2026-12-04)
 
 - Saved kind `peer-contacts` (subject = watched wallet, chain = network, data `{ peers: [address, lastSeenMs][] }`,

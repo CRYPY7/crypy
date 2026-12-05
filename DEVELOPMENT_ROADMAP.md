@@ -90,6 +90,8 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
     Not yet: a live check with a wallet that has an active single-item approval.
 26. **F-051 follow-ups** (owner's overnight list 2026-12-04): ✅ built 2026-12-04 — watched wallets' real contacts saved
     in the database (seeded from saved activity after a restart); Overview card from saved activity.
+27. **Liquidity add/remove history (F-115)** (owner's overnight list 2026-12-04): ✅ built 2026-12-04 — Market tab
+    summary of liquidity changes and a warning for large removals in the last 7 days (estimate). Chosen pool only.
 
 ### Stage L — later
 
