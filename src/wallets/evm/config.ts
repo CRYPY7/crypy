@@ -1,4 +1,4 @@
-import { createConfig, createStorage, http } from "wagmi";
+import { createConfig, createStorage, fallback, http } from "wagmi";
 import { arbitrum, avalanche, base, bsc, bscTestnet, linea, mainnet, optimism, polygon, sepolia } from "wagmi/chains";
 import { injected } from "wagmi/connectors/injected";
 import { walletConnect } from "wagmi/connectors/walletConnect";
@@ -7,6 +7,10 @@ import { publicEnv } from "@/config/env";
 import { testnetConfig } from "@/config/token-creator";
 
 const rpc = (key: ChainKey) => chains.find((chain) => chain.key === key)?.publicRpcUrls[0];
+
+/** Test networks: every public RPC in turn, so one node being down doesn't stop a trial. */
+const testnetTransport = (key: "bsc-testnet" | "sepolia") =>
+  fallback((testnetConfig(key)?.publicRpcUrls ?? []).map((url) => http(url)));
 
 /**
  * Browser wallet configuration.
@@ -47,8 +51,8 @@ export function createWalletConfig() {
       [optimism.id]: http(rpc("optimism")),
       [avalanche.id]: http(rpc("avalanche")),
       [linea.id]: http(rpc("linea")),
-      [bscTestnet.id]: http(testnetConfig("bsc-testnet")?.publicRpcUrls[0]),
-      [sepolia.id]: http(testnetConfig("sepolia")?.publicRpcUrls[0]),
+      [bscTestnet.id]: testnetTransport("bsc-testnet"),
+      [sepolia.id]: testnetTransport("sepolia"),
     },
     storage: createStorage({ storage: typeof window === "undefined" ? undefined : window.localStorage, key: "crypy" }),
     // "ssr: true" makes wagmi restore sessions after rendering, avoiding render-time state updates.

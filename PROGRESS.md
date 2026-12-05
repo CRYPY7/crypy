@@ -107,6 +107,11 @@ deployments"). The website can now run trials there:
   - A live read-only run with the setting on: the testnet fees were read from the chain, the lock
     form read WBNB testnet, and a deploy transaction was correctly reported as "not a Token Creator
     transaction". The same run with the setting off gave 404 and refusals.
+- **Fix (same day, after the owner first tried it).** The create page said "The network couldn't be reached" on BNB Chain Testnet. The cause was the site's Content Security Policy: it lets the browser contact only listed RPC nodes, and the testnet nodes weren't listed, so the browser's first read (the factory fee) was refused.
+  - `next.config.ts` now adds the testnet RPC hosts only when `TOKEN_CREATOR_TESTNETS=on`. `tests/unit/csp.test.ts` keeps that list in step with `src/config/token-creator.ts`.
+  - The browser now tries every testnet RPC in turn. dRPC refused testnet calls, so it was replaced: BSC testnet uses publicnode and two bnbchain seed nodes; Sepolia uses publicnode, Tenderly and 1RPC.
+  - The "test networks" notice no longer names the developer setting.
+  - A real contract revert was already shown as its specific reason, not as "couldn't be reached".
 - **Not done.** No token or lock has been created on a testnet yet. The owner does that in the
   wallet. The wallet dialog calls a testnet an "unsupported network", which is expected: testnets
   are not site chains.

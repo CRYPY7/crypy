@@ -40,7 +40,11 @@ export const TOKEN_CREATOR_TESTNETS: readonly TestnetConfig[] = [
     nativeSymbol: "tBNB",
     nativeDecimals: 18,
     explorer: { name: "BscScan Testnet", url: "https://testnet.bscscan.com" },
-    publicRpcUrls: ["https://bsc-testnet-rpc.publicnode.com", "https://data-seed-prebsc-1-s1.bnbchain.org:8545"],
+    publicRpcUrls: [
+      "https://bsc-testnet-rpc.publicnode.com",
+      "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "https://data-seed-prebsc-2-s1.bnbchain.org:8545",
+    ],
   },
   {
     key: "sepolia",
@@ -50,7 +54,11 @@ export const TOKEN_CREATOR_TESTNETS: readonly TestnetConfig[] = [
     nativeSymbol: "ETH",
     nativeDecimals: 18,
     explorer: { name: "Etherscan Sepolia", url: "https://sepolia.etherscan.io" },
-    publicRpcUrls: ["https://ethereum-sepolia-rpc.publicnode.com", "https://sepolia.drpc.org"],
+    publicRpcUrls: [
+      "https://ethereum-sepolia-rpc.publicnode.com",
+      "https://sepolia.gateway.tenderly.co",
+      "https://1rpc.io/sepolia",
+    ],
   },
 ];
 

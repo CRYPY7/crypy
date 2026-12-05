@@ -2132,7 +2132,7 @@
         "bsc-testnet": "BNB Chain Testnet",
         "sepolia": "Sepolia (Ethereum testnet)",
         "badge": "Testnet",
-        "notice": "Test networks are switched on for this server (TOKEN_CREATOR_TESTNETS=on). Coins and tokens on a test network have no value. Use them only for trial runs.",
+        "notice": "Test networks are available. Coins and tokens on a test network have no value; use them only for trying things out.",
         "noTokenPage": "Test network tokens have no CRYPY token page, prices or portfolio entry. Open the token on the explorer instead.",
         "explorer": "View on {explorer}",
         "madeWith": "Template check",
