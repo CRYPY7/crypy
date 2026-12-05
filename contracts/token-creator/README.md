@@ -78,7 +78,7 @@ forge fmt --check src test script
 | Exempt list | At most 10 (the owner is added automatically). Exempt wallets pay no tax and skip limits. A pool can never be exempt. |
 | Rescue | Owner can return OTHER tokens and forced BNB/ETH; never the token itself. The token has no `receive` function, so plain coin sends fail. |
 
-**One-way rule (stricter than the plan asked).** From deploy on — not only after trading opens —
+**One-way rule (stricter than the plan asked; approved by the owner 2026-12-05).** From deploy on — not only after trading opens —
 every setting can only move in buyers' favour: taxes only go down, max transaction and max wallet
 only go up (or are removed), the cooldown only gets shorter (or is removed). A removed feature can
 never come back. After trading opens the pool and exempt lists can only grow (removals would let the
@@ -142,7 +142,7 @@ All under the 24,576-byte runtime limit and the 49,152-byte init code limit.
 
 ## Test results (run 2026-12-05, forge 1.10.1)
 
-`forge test`: **150 tests passed, 0 failed** in 10 suites.
+`forge test`: **152 tests passed, 0 failed** in 10 suites.
 
 | Suite | Tests |
 |---|---|
@@ -150,7 +150,7 @@ All under the 24,576-byte runtime limit and the 49,152-byte init code limit.
 | `unit/CrypyTaxToken.t.sol` | 57 |
 | `unit/CrypyFactories.t.sol` | 44 (includes the 48-hour timelock flow) |
 | `unit/CrypyNameRules.t.sol` | 6 (2 fuzz) |
-| `unit/DeployScript.t.sol` | 3 (script run inside the local test EVM only) |
+| `unit/DeployScript.t.sol` | 5 (script run inside the local test EVM only) |
 | `fuzz/CrypyFuzz.t.sol` | 9 fuzz tests × 1,000 runs |
 | `invariant/CrypyTaxTokenInvariant.t.sol` | 6 invariants, 256 runs × depth 64 |
 | `invariant/CrypyStandardTokenInvariant.t.sol` | 3 invariants, 256 runs × depth 64 |
@@ -220,12 +220,18 @@ environment variables, and the signer comes from a hardware wallet flag — no p
 read from a file or variable. See the comment at the top of
 [script/DeployCrypyFactories.s.sol](script/DeployCrypyFactories.s.sol) for the variables.
 
-Planned values (owner decision 2026-12-05, set at deploy, not hard-coded): Standard 0.1 BNB /
-0.03 ETH, Tax 0.15 BNB / 0.05 ETH, Pro 50% off (the server signs passes for half the fee).
-**Open owner decisions:** the per-factory hard maximum fee (suggestion: 2x the planned fee), and
-whether the factories must have the same address on both chains — the constructor arguments differ
-per chain (fees), so identical addresses would need a different setup (for example a one-time
-initializer), which is not built.
+Approved values (owner decisions 2026-12-05), written into the script's `feesFor` per chain (the
+contracts themselves hard-code no fee):
+
+| Chain | Standard fee | Standard hard max | Tax fee | Tax hard max |
+|---|---|---|---|---|
+| BNB Smart Chain (56) and BSC testnet (97) | 0.1 BNB | 0.2 BNB | 0.15 BNB | 0.3 BNB |
+| Ethereum (1) and Sepolia (11155111) | 0.03 ETH | 0.06 ETH | 0.05 ETH | 0.1 ETH |
+
+Pro is 50% off: the server signs passes for half the fee. The daily limit defaults to 20 tokens per
+factory per UTC day (`CRYPY_DAILY_LIMIT` to change it). The factory addresses are different on each
+chain because the fees are constructor arguments; the owner decided identical addresses are not
+needed, so there is no initializer.
 
 ## Notes for the UI and the scanner
 

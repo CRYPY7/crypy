@@ -78,12 +78,14 @@ both factories and the shared fee base). Details, results and static-analysis no
 - Built: CrypyStandardToken, CrypyTaxToken (taxes, limits and the one-way rule), one factory per template,
   shared fee base (exact fee to treasury, EIP-712 Pro pass, guardian pause, daily limit, 48 h timelock
   owner), deploy script (not run).
-- Checked: `forge test` 150 passed / 0 failed (unit, fuzz, invariant); `forge coverage` 100% lines,
+- Checked: `forge test` 152 passed / 0 failed (unit, fuzz, invariant); `forge coverage` 100% lines,
   statements, branches and functions on `src/`; Slither 0.11.6 reviewed (no bugs); gas per template
   recorded. Web `pnpm lint` and `pnpm typecheck` still pass (ESLint now ignores the Solidity libraries).
 - Not done: Aderyn (no Windows build on this machine), fork tests and testnet run, audit, the Token and
-  LP Lock (C4). Nothing deployed to any chain. Open owner decisions: hard maximum fee per factory; same
-  factory address on both chains.
+  LP Lock (C4). Nothing deployed to any chain.
+- Owner decisions (2026-12-05): hard max fees 0.2 / 0.3 BNB and 0.06 / 0.1 ETH (in the deploy script);
+  factory addresses may differ per chain; one-way rule from deploy, max wallet on buys only, pools never
+  exempt and renounce opens trading are approved.
 
 ## Free vs Pro limits (2026-12-05, owner-approved plan "CRYPY — Free vs Pro limits")
 

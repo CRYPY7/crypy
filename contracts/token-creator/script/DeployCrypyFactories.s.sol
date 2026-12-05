@@ -15,17 +15,30 @@ import {CrypyTaxTokenFactory} from "../src/factory/CrypyTaxTokenFactory.sol";
 ///   forge script script/DeployCrypyFactories.s.sol --rpc-url <bsc|bsc_testnet|mainnet|sepolia> --ledger \
 ///     --sender <hardware wallet address> --broadcast
 ///
-/// Settings come from environment variables (values in the chain's own coin, written in wei):
+/// Fees are the owner-approved values for each chain (decision 2026-12-05), see `feesFor`:
+///
+///   | Chain                         | Standard fee | Standard max | Tax fee   | Tax max  |
+///   | BNB Chain (56) / testnet (97) | 0.1 BNB      | 0.2 BNB      | 0.15 BNB  | 0.3 BNB  |
+///   | Ethereum (1) / Sepolia        | 0.03 ETH     | 0.06 ETH     | 0.05 ETH  | 0.1 ETH  |
+///
+/// The maximum is fixed forever; the fee can later change only through the 48-hour timelock.
+/// Factory addresses differ per chain (the fees are constructor arguments); this is the approved choice.
+///
+/// Addresses come from environment variables:
 ///   CRYPY_SAFE            the 2-of-3 Safe: guardian of both factories, and the only proposer and executor
 ///                         of the timelock (which owns both factories)
 ///   CRYPY_TREASURY        receives every fee (a Safe, never a single wallet)
 ///   CRYPY_PASS_SIGNER     address of the server key that signs Pro passes (address(0) = passes off)
-///   CRYPY_STANDARD_FEE    planned: 0.1 BNB on BNB Chain, 0.03 ETH on Ethereum
-///   CRYPY_TAX_FEE         planned: 0.15 BNB on BNB Chain, 0.05 ETH on Ethereum
-///   CRYPY_STANDARD_MAX_FEE / CRYPY_TAX_MAX_FEE  hard maximum, fixed forever (owner decision; at most 1 coin)
-///   CRYPY_DAILY_LIMIT     tokens per UTC day per factory (planned: 20 for the first 2 weeks; 0 = none)
+///   CRYPY_DAILY_LIMIT     optional; tokens per UTC day per factory (default 20 for the first 2 weeks; 0 = none)
 contract DeployCrypyFactories is Script {
     uint256 public constant TIMELOCK_DELAY = 48 hours;
+
+    struct Fees {
+        uint256 standardFee;
+        uint256 standardMax;
+        uint256 taxFee;
+        uint256 taxMax;
+    }
 
     struct Deployed {
         TimelockController timelock;
@@ -33,19 +46,29 @@ contract DeployCrypyFactories is Script {
         CrypyTaxTokenFactory taxFactory;
     }
 
+    /// @notice Owner-approved fees per chain. 31337 is the local test chain (BNB Chain values).
+    function feesFor(uint256 chainId) public pure returns (Fees memory) {
+        if (chainId == 56 || chainId == 97 || chainId == 31337) {
+            return
+                Fees({standardFee: 0.1 ether, standardMax: 0.2 ether, taxFee: 0.15 ether, taxMax: 0.3 ether});
+        }
+        if (chainId == 1 || chainId == 11155111) {
+            return
+                Fees({
+                    standardFee: 0.03 ether, standardMax: 0.06 ether, taxFee: 0.05 ether, taxMax: 0.1 ether
+                });
+        }
+        revert("CRYPY: unsupported chain");
+    }
+
     function run() external returns (Deployed memory d) {
         address safe = vm.envAddress("CRYPY_SAFE");
         address payable treasury = payable(vm.envAddress("CRYPY_TREASURY"));
         address passSigner = vm.envAddress("CRYPY_PASS_SIGNER");
-        uint256 standardFee = vm.envUint("CRYPY_STANDARD_FEE");
-        uint256 taxFee = vm.envUint("CRYPY_TAX_FEE");
-        uint256 standardMax = vm.envUint("CRYPY_STANDARD_MAX_FEE");
-        uint256 taxMax = vm.envUint("CRYPY_TAX_MAX_FEE");
-        uint256 dailyLimit = vm.envUint("CRYPY_DAILY_LIMIT");
+        uint256 dailyLimit = vm.envOr("CRYPY_DAILY_LIMIT", uint256(20));
 
         uint256 id = block.chainid;
-        bool known = id == 56 || id == 1 || id == 97 || id == 11155111 || id == 31337;
-        require(known, "CRYPY: unsupported chain");
+        Fees memory fees = feesFor(id);
         if (id == 56 || id == 1) {
             // On mainnet the admin and the treasury must be contracts (the Safe), not plain wallets.
             require(safe.code.length > 0, "CRYPY: CRYPY_SAFE must be a deployed Safe");
@@ -64,8 +87,8 @@ contract DeployCrypyFactories is Script {
                 guardian: safe,
                 treasury: treasury,
                 passSigner: passSigner,
-                maxFee: standardMax,
-                fee: standardFee,
+                maxFee: fees.standardMax,
+                fee: fees.standardFee,
                 dailyLimit: dailyLimit
             })
         );
@@ -75,8 +98,8 @@ contract DeployCrypyFactories is Script {
                 guardian: safe,
                 treasury: treasury,
                 passSigner: passSigner,
-                maxFee: taxMax,
-                fee: taxFee,
+                maxFee: fees.taxMax,
+                fee: fees.taxFee,
                 dailyLimit: dailyLimit
             })
         );

@@ -15,11 +15,6 @@ contract DeployScriptTest is Test {
         vm.setEnv("CRYPY_SAFE", vm.toString(safe));
         vm.setEnv("CRYPY_TREASURY", vm.toString(treasury));
         vm.setEnv("CRYPY_PASS_SIGNER", vm.toString(signer));
-        vm.setEnv("CRYPY_STANDARD_FEE", "100000000000000000"); // 0.1
-        vm.setEnv("CRYPY_TAX_FEE", "150000000000000000"); // 0.15
-        vm.setEnv("CRYPY_STANDARD_MAX_FEE", "200000000000000000"); // 0.2
-        vm.setEnv("CRYPY_TAX_MAX_FEE", "300000000000000000"); // 0.3
-        vm.setEnv("CRYPY_DAILY_LIMIT", "20");
     }
 
     function test_scriptWiresEverything() public {
@@ -41,6 +36,32 @@ contract DeployScriptTest is Test {
         assertTrue(d.timelock.hasRole(d.timelock.PROPOSER_ROLE(), safe));
         assertTrue(d.timelock.hasRole(d.timelock.EXECUTOR_ROLE(), safe));
         assertFalse(d.timelock.hasRole(d.timelock.DEFAULT_ADMIN_ROLE(), address(s)));
+    }
+
+    function test_approvedFeesPerChain() public {
+        DeployCrypyFactories s = new DeployCrypyFactories();
+        DeployCrypyFactories.Fees memory bnb = s.feesFor(56);
+        assertEq(bnb.standardFee, 0.1 ether);
+        assertEq(bnb.standardMax, 0.2 ether);
+        assertEq(bnb.taxFee, 0.15 ether);
+        assertEq(bnb.taxMax, 0.3 ether);
+        assertEq(s.feesFor(97).taxMax, 0.3 ether);
+        DeployCrypyFactories.Fees memory eth = s.feesFor(1);
+        assertEq(eth.standardFee, 0.03 ether);
+        assertEq(eth.standardMax, 0.06 ether);
+        assertEq(eth.taxFee, 0.05 ether);
+        assertEq(eth.taxMax, 0.1 ether);
+        assertEq(s.feesFor(11155111).standardFee, 0.03 ether);
+    }
+
+    function test_ethereumFeesOnSepolia() public {
+        _env();
+        vm.chainId(11155111);
+        DeployCrypyFactories.Deployed memory d = new DeployCrypyFactories().run();
+        assertEq(d.standardFactory.fee(), 0.03 ether);
+        assertEq(d.standardFactory.maxFee(), 0.06 ether);
+        assertEq(d.taxFactory.fee(), 0.05 ether);
+        assertEq(d.taxFactory.maxFee(), 0.1 ether);
     }
 
     function test_mainnetNeedsSafeContracts() public {
