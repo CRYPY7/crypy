@@ -42,6 +42,7 @@ Last updated: 2026-12-04
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
 | Batch Scanner: balances at a past date or block (Pro)   | ✅ Built 2026-12-04: archive reads; owner check with a Pro account after the update                |
+| F-041 NFT approval discovery                            | ✅ Built 2026-12-04: single-item NFT approvals with revoke; live active case not yet seen          |
 | F-053 Transfer restrictions check                       | ✅ Built 2026-12-04: Token Security card, 7 kinds with labelled evidence                           |
 | F-049 Risky contracts check                             | ✅ Built 2026-12-04: Activity tab card from drainer/scam lists, heuristic                          |
 | Transaction explainer part 2 (F-034, F-033)             | ✅ Built 2026-12-04: /tx app names, batch calls, risky calls flagged                               |
@@ -55,6 +56,30 @@ Last updated: 2026-12-04
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## F-041 NFT approval discovery: approach (2026-12-04, owner's overnight list)
+
+- **What:** single-item ERC-721 approvals (`approve(spender, tokenId)`) in the Approvals tab, next to "all items"
+  approvals, with a revoke button. Shown as "Item #id only"; counted under NFTs.
+- **Finding them, zero cost:** GoPlus's NFT approval list already names single items (`approved_token_id`, checked on a
+  real answer; it also keeps items whose approval was cleared long ago), and the approval history saves active
+  single items as leads (with the id). Every lead is read on-chain at one block: shown only when `ownerOf(id)` is the
+  wallet and `getApproved(id)` is the spender (at most 100 items per chain, two calls each in one multicall).
+- **Revoke:** a fourth allowed shape in `wallets/evm/revoke.ts`: `approve(0x0, id)` to the collection, checked by
+  `assertRevoke` (zero address, the same id, value 0, no extra data); after the receipt the runner reads
+  `getApproved(id)` again. Batch revoke accepts it (repeated items refused).
+- **Not in scope:** ERC-1155 has no single-item approvals; recent Approval events for NFT collections the wallet holds
+  are not searched (free nodes need each contract named).
+
+**Built (2026-12-04):** as planned above. Files: `lib/approvals/types.ts`, `server/security/external.ts`
+(`itemId`), `server/chains/evm/approvals.ts` (`itemStillApproved`), `server/approval-history/service.ts`
+(`leadsOf`), `wallets/evm/revoke.ts`, `revoke-runner.ts`, `batch-revoke.ts`, `approvals-view.tsx`,
+`revoke-dialog.tsx`; texts `entity.approvals.ui.oneItem/oneItemNote/oneNft` in 7 languages. Checked live: GoPlus
+lists BAYC #7282 and #9622 as approved for one wallet, but on-chain both have no approved address now, so CRYPY
+correctly leaves them out. **Not verified live:** a wallet with an active single-item approval (none found tonight);
+the revoke is covered by unit tests only. Tests: new `tests/unit/nft-approvals.test.ts` (6), updated
+`approval-history.test.ts`. **Checks (owner's PC):** typecheck passed; lint passed; `pnpm test` 106 files passed,
+20 skipped (909 passed, 140 skipped); build passed; Playwright approvals + approval-history: 16 passed.
 
 ## F-053 Transfer restrictions check: approach (2026-12-04, owner's overnight list)
 

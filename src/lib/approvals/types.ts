@@ -6,6 +6,7 @@
 export type ApprovalKind =
   | "token" // ERC-20 allowance
   | "nft-all" // ERC-721 / ERC-1155 approval for all items of a collection
+  | "nft-one" // ERC-721 approval of one item (F-041): ends when the item moves
   | "permit2"; // an app's allowance inside Permit2 (the token itself is approved to Permit2)
 
 export type SpenderType = "wallet" | "delegated" | "contract";
@@ -35,7 +36,9 @@ export interface ApprovalFact {
   kind: ApprovalKind;
   token: { address: string; symbol: string; name: string; decimals: number | null };
   spender: SpenderFacts;
-  /** Raw allowance (token, permit2); null for nft-all. */
+  /** nft-one only: the approved item's id (decimal string). */
+  tokenId?: string;
+  /** Raw allowance (token, permit2); null for nft-all and nft-one. */
   allowance: string | null;
   unlimited: boolean;
   /** permit2 only: when the allowance expires (unix seconds). */
@@ -67,7 +70,9 @@ export interface ApprovalsFacts {
 
 /** A (kind, token, spender) the wallet's approval history found: a place to look, read on-chain again by the list. */
 export interface ApprovalLead {
-  kind: "token" | "nft-all" | "permit2";
+  kind: "token" | "nft-all" | "nft-one" | "permit2";
   token: string;
   spender: string;
+  /** nft-one only: the item id. */
+  tokenId?: string;
 }

@@ -85,6 +85,9 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
 24. **Transfer restrictions check (F-053)** (owner's overnight list 2026-12-04): ✅ built 2026-12-04 — Token
     Security card: sell block, blacklist, whitelist, max tx / wallet, cooldown, trading switch, pause, each with trade
     test / source / code / GoPlus evidence. Not yet: current limit values.
+25. **NFT approval discovery (F-041)** (owner's overnight list 2026-12-04): ✅ built 2026-12-04 — single-item ERC-721
+    approvals in the Approvals tab from GoPlus and history leads, confirmed on-chain, with revoke (`approve(0x0, id)`).
+    Not yet: a live check with a wallet that has an active single-item approval.
 
 ### Stage L — later
 

@@ -106,7 +106,7 @@ describe("approval timelines", () => {
 });
 
 describe("leads for the Approvals list", () => {
-  it("keeps what may still hold, newest first, and leaves out revoked and single-NFT ones", async () => {
+  it("keeps what may still hold, newest first, leaves out revoked ones and single NFTs no longer approved", async () => {
     const { leadsOf } = await import("@/server/approval-history/service");
     const histories = buildHistories([
       event({ block: 5, amount: "100" }),
@@ -114,10 +114,12 @@ describe("leads for the Approvals list", () => {
       event({ block: 7, spender: OTHER, amount: "0" }),
       event({ block: 8, kind: "nft-one", token: NFT, amount: "7" }),
       event({ block: 9, kind: "nft-all", token: NFT, amount: "1" }),
+      // An item approved earlier that has since moved (its approval is cleared on-chain).
+      event({ block: 4, kind: "nft-one", token: NFT, spender: OTHER, amount: "9" }),
     ]);
     const rows = histories.map((h) => ({
       ...h,
-      status: statusOf(h, h.lastAmount === "0" ? 0n : 1n, 0),
+      status: statusOf(h, h.lastAmount === "0" || (h.kind === "nft-one" && h.spender === OTHER) ? 0n : 1n, 0),
       allowanceNow: null,
       tokenSymbol: null,
       tokenDecimals: null,
@@ -126,6 +128,7 @@ describe("leads for the Approvals list", () => {
     }));
     expect(leadsOf(rows)).toEqual([
       { kind: "nft-all", token: NFT, spender: ROUTER },
+      { kind: "nft-one", token: NFT, spender: ROUTER, tokenId: "7" },
       { kind: "token", token: TOKEN, spender: ROUTER },
     ]);
   });

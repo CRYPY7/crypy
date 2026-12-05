@@ -26,6 +26,7 @@ import { assertRevoke, buildRevoke, describeRevoke } from "./revoke";
 const readAbi = parseAbi([
   "function allowance(address owner, address spender) view returns (uint256)",
   "function isApprovedForAll(address owner, address operator) view returns (bool)",
+  "function getApproved(uint256 tokenId) view returns (address)",
   "function allowance(address user, address token, address spender) view returns (uint160 amount, uint48 expiration, uint48 nonce)",
 ]);
 
@@ -132,6 +133,16 @@ export async function allowanceCleared(config: Config, r: RevokeRequest, blockNu
           args: [account, getAddress(r.spender)],
         })) === 0n
       );
+    if (r.kind === "nft-one") {
+      const approved = await readContract(config, {
+        ...at,
+        address: getAddress(r.token),
+        abi: readAbi,
+        functionName: "getApproved",
+        args: [BigInt(r.tokenId!)],
+      });
+      return approved.toLowerCase() !== r.spender.toLowerCase();
+    }
     if (r.kind === "nft-all")
       return !(await readContract(config, {
         ...at,

@@ -13,12 +13,15 @@ import { MAX_BATCH_REVOKES } from "@/wallets/evm/batch-revoke";
 import type { ApprovalsReport } from "@/server/services/approvals";
 import type { RevokeRequest } from "@/wallets/types";
 import { useWallet } from "@/wallets/wallet-root";
-import { type ApprovalsChainInfo, type ApprovalsStrings, fill } from "./approvals-shared";
+import { type ApprovalsChainInfo, type ApprovalsStrings, fill, shortItemId } from "./approvals-shared";
 import { CheckingNotice, NotCheckedNotice, SavedNotice } from "./freshness";
 import { BatchRevokeDialog } from "./batch-revoke-dialog";
 import { RevokeDialog, type RevokeTarget } from "./revoke-dialog";
 
 type Row = RatedApproval & { chain: string; id: string };
+/** Approve-all and single-item NFT approvals. */
+const isNft = (kind: RatedApproval["kind"]) => kind === "nft-all" || kind === "nft-one";
+
 type Filter = "all" | "attention" | "unlimited" | "tokens" | "nfts";
 
 export function ApprovalsView({
@@ -56,7 +59,7 @@ export function ApprovalsView({
         c.approvals.map((a) => ({
           ...a,
           chain: c.chain,
-          id: `${c.chain}|${a.kind}|${a.token.address}|${a.spender.address}`.toLowerCase(),
+          id: `${c.chain}|${a.kind}|${a.token.address}|${a.spender.address}|${a.tokenId ?? ""}`.toLowerCase(),
         })),
       ),
     [report],
@@ -73,8 +76,8 @@ export function ApprovalsView({
     all: live.length,
     attention: attentionLive.length,
     unlimited: live.filter((r) => r.unlimited).length,
-    tokens: live.filter((r) => r.kind !== "nft-all").length,
-    nfts: live.filter((r) => r.kind === "nft-all").length,
+    tokens: live.filter((r) => !isNft(r.kind)).length,
+    nfts: live.filter((r) => isNft(r.kind)).length,
   };
   const shown = live.filter(
     (r) =>
@@ -82,8 +85,8 @@ export function ApprovalsView({
       (filter === "all" ||
         (filter === "attention" && r.attention) ||
         (filter === "unlimited" && r.unlimited) ||
-        (filter === "tokens" && r.kind !== "nft-all") ||
-        (filter === "nfts" && r.kind === "nft-all")),
+        (filter === "tokens" && !isNft(r.kind)) ||
+        (filter === "nfts" && isNft(r.kind))),
   );
   const groups = [
     { key: "attention", title: s.groupAttention, note: s.groupAttentionNote, rows: shown.filter((r) => r.attention) },
@@ -112,6 +115,7 @@ export function ApprovalsView({
       token: r.token.address,
       spender: r.spender.address,
       ...(r.permit2 ? { permit2: r.permit2 } : {}),
+      ...(r.kind === "nft-one" && r.tokenId ? { tokenId: r.tokenId } : {}),
     };
     return { id: r.id, request, approval: r, chain: info };
   };
@@ -521,7 +525,7 @@ function ApprovalRow({
   const hold =
     r.balance === null
       ? s.holdUnknown!
-      : r.kind === "nft-all"
+      : isNft(r.kind)
         ? fill(s.youHoldNfts!, { count: Number(r.balance).toLocaleString(locale) })
         : decimals === null
           ? s.holdUnknown!
@@ -547,11 +551,13 @@ function ApprovalRow({
   const allowance =
     r.kind === "nft-all"
       ? s.allItems
-      : r.unlimited
-        ? s.unlimited
-        : decimals !== null && r.allowance !== null
-          ? `${tinyOr(formatAmount(r.allowance, decimals, locale, 4), locale)} ${r.token.symbol}`
-          : r.allowance;
+      : r.kind === "nft-one"
+        ? fill(s.oneItem!, { id: shortItemId(r.tokenId ?? "") })
+        : r.unlimited
+          ? s.unlimited
+          : decimals !== null && r.allowance !== null
+            ? `${tinyOr(formatAmount(r.allowance, decimals, locale, 4), locale)} ${r.token.symbol}`
+            : r.allowance;
   const dateFmt = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" });
   const last = r.lastChange;
   const days = Math.max(0, Math.round(((r.lastChange?.at ?? 0) - (r.spender.createdAt ?? 0)) / 86_400));
@@ -621,6 +627,7 @@ function ApprovalRow({
         <div className="grid grid-cols-3 gap-2 sm:contents">
           <div className="flex min-w-0 flex-col text-sm">
             <span className={cn("break-all", r.unlimited && "font-semibold")}>{allowance}</span>
+            {r.kind === "nft-one" && <span className="text-xs text-muted-foreground">{s.oneItemNote}</span>}
             {r.kind === "token" && r.unlimited && (
               <span className="text-xs text-muted-foreground">{s.unlimitedNote}</span>
             )}
@@ -631,13 +638,15 @@ function ApprovalRow({
             )}
           </div>
           <div className="min-w-0 text-sm tabular-nums break-all">
-            {r.kind === "nft-all"
-              ? r.balance !== null
-                ? fill(s.nftCount!, { count: r.balance })
-                : "—"
-              : r.atRiskUsd !== null
-                ? formatUsd(r.atRiskUsd, locale)
-                : s.noPrice}
+            {r.kind === "nft-one"
+              ? s.oneNft
+              : r.kind === "nft-all"
+                ? r.balance !== null
+                  ? fill(s.nftCount!, { count: r.balance })
+                  : "—"
+                : r.atRiskUsd !== null
+                  ? formatUsd(r.atRiskUsd, locale)
+                  : s.noPrice}
           </div>
           <div className="flex flex-col text-xs text-muted-foreground">
             <span>{last?.at ? dateFmt.format(last.at * 1000) : s.unknownDate}</span>

@@ -9,7 +9,7 @@ import { formatAmount, shortenId } from "@/lib/format/amount";
 import { cn } from "@/lib/utils";
 import type { RevokeOutcome, RevokePreview, RevokeRequest, RevokeStep } from "@/wallets/types";
 import { useWallet } from "@/wallets/wallet-root";
-import { type ApprovalsChainInfo, type ApprovalsStrings, fill } from "./approvals-shared";
+import { type ApprovalsChainInfo, type ApprovalsStrings, fill, shortItemId } from "./approvals-shared";
 
 export interface RevokeTarget {
   id: string;
@@ -98,11 +98,13 @@ export function RevokeDialog({
   const allowanceNow =
     a.kind === "nft-all"
       ? s.allItems
-      : a.unlimited
-        ? s.unlimited
-        : a.allowance !== null && a.token.decimals !== null
-          ? `${formatAmount(a.allowance, a.token.decimals, locale, 4)} ${a.token.symbol}`
-          : a.allowance;
+      : a.kind === "nft-one"
+        ? fill(s.oneItem!, { id: shortItemId(a.tokenId ?? "") })
+        : a.unlimited
+          ? s.unlimited
+          : a.allowance !== null && a.token.decimals !== null
+            ? `${formatAmount(a.allowance, a.token.decimals, locale, 4)} ${a.token.symbol}`
+            : a.allowance;
 
   const title =
     phase.name === "outcome"
@@ -138,7 +140,9 @@ export function RevokeDialog({
 
         {phase.name !== "outcome" && (
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
-            <dt className="text-muted-foreground">{a.kind === "nft-all" ? s.dialogCollection : s.dialogToken}</dt>
+            <dt className="text-muted-foreground">
+              {a.kind === "nft-all" || a.kind === "nft-one" ? s.dialogCollection : s.dialogToken}
+            </dt>
             <dd>
               {a.token.symbol} · {current.chain.name}{" "}
               <span className="technical text-xs text-muted-foreground">{shortenId(a.token.address)}</span>
@@ -148,7 +152,9 @@ export function RevokeDialog({
             <dt className="text-muted-foreground">{s.dialogNow}</dt>
             <dd className="font-semibold">{allowanceNow}</dd>
             <dt className="text-muted-foreground">{s.dialogAfter}</dt>
-            <dd className="font-semibold text-low">{a.kind === "nft-all" ? s.dialogAfterNft : "0"}</dd>
+            <dd className="font-semibold text-low">
+              {a.kind === "nft-all" || a.kind === "nft-one" ? s.dialogAfterNft : "0"}
+            </dd>
             {phase.name === "preview" && preview && (
               <>
                 <dt className="text-muted-foreground">{s.dialogFee}</dt>

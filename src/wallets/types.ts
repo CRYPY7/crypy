@@ -50,12 +50,14 @@ export const WALLET_FLAG_KEY = "crypy.wallet.used";
 export interface RevokeRequest {
   chainId: number;
   owner: string;
-  kind: "token" | "nft-all" | "permit2";
+  kind: "token" | "nft-all" | "nft-one" | "permit2";
   /** Token or NFT collection contract. */
   token: string;
   spender: string;
   /** kind "permit2" only: the Permit2 contract that holds the allowance (Uniswap's or PancakeSwap's). */
   permit2?: string;
+  /** kind "nft-one" only: the approved item's id (decimal string). */
+  tokenId?: string;
 }
 
 export type RevokeStep = "checking" | "switching" | "testing" | "confirm" | "pending" | "verifying";

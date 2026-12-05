@@ -265,7 +265,9 @@ async function sourcifyVerifiedRead(
 
 /** One approval GoPlus reports for a wallet: only where to look; CRYPY re-reads it on-chain. */
 export interface GoPlusApprovalLead {
-  kind: "token" | "nft-all";
+  kind: "token" | "nft-all" | "nft-one";
+  /** nft-one only: the approved item's id (decimal string). */
+  tokenId?: string;
   token: string;
   spender: string;
   /** Unix seconds of the last change, and its transaction, as GoPlus reports them. */
@@ -280,8 +282,15 @@ export interface GoPlusApprovalLead {
 
 const HASH = /^0x[0-9a-fA-F]{64}$/;
 
+/** An NFT item id as a decimal string (GoPlus sends a number or a string), or null. */
+function itemId(v: unknown): string | null {
+  if (typeof v === "number" && Number.isSafeInteger(v) && v >= 0) return String(v);
+  if (typeof v === "string" && /^\d{1,78}$/.test(v) && BigInt(v) < 2n ** 256n) return BigInt(v).toString();
+  return null;
+}
+
 /** Parses GoPlus token_approval_security / nft721 / nft1155 answers. Exported for tests; never trusts field types. */
-export function parseGoPlusApprovals(result: unknown, kind: GoPlusApprovalLead["kind"]): GoPlusApprovalLead[] {
+export function parseGoPlusApprovals(result: unknown, kind: "token" | "nft-all"): GoPlusApprovalLead[] {
   const out: GoPlusApprovalLead[] = [];
   for (const item of Array.isArray(result) ? (result as Record<string, unknown>[]) : []) {
     const token = item?.token_address ?? item?.nft_address;
@@ -289,14 +298,22 @@ export function parseGoPlusApprovals(result: unknown, kind: GoPlusApprovalLead["
     for (const a of Array.isArray(item.approved_list) ? (item.approved_list as Record<string, unknown>[]) : []) {
       const spender = a?.approved_contract;
       if (typeof spender !== "string" || !ADDRESS.test(spender)) continue;
-      // NFT: only "approved for all" matters here; single-item approvals are cleared when the item moves.
-      if (kind === "nft-all" && !(a.approved_for_all === 1 || a.approved_for_all === "1")) continue;
+      // NFT: "approved for all", or one item (ERC-721, F-041: GoPlus names its id; cleared when the item moves, so
+      // the list reads it on-chain again before showing it).
+      let itemKind: GoPlusApprovalLead["kind"] = kind;
+      let tokenId: string | undefined;
+      if (kind === "nft-all" && !(a.approved_for_all === 1 || a.approved_for_all === "1")) {
+        tokenId = itemId(a.approved_token_id) ?? undefined;
+        if (!tokenId) continue;
+        itemKind = "nft-one";
+      }
       const info = (a.address_info ?? {}) as Record<string, unknown>;
       const behaviours = Array.isArray(info.malicious_behavior) ? info.malicious_behavior : [];
       const time = Number(a.approved_time);
       const created = Number(info.deployed_time);
       out.push({
-        kind,
+        kind: itemKind,
+        ...(tokenId ? { tokenId } : {}),
         token: token.toLowerCase(),
         spender: spender.toLowerCase(),
         at: Number.isFinite(time) && time > 0 ? (time > 1e12 ? Math.floor(time / 1000) : time) : null,

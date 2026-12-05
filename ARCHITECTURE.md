@@ -1369,6 +1369,16 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
   Permit2. `cachedApprovals` is tagged `approvalsTag(owner)`; the status route calls `revalidateTag(tag, { expire: 0 })`
   once when the job is done.
 
+## 12zm. Single-NFT approvals (F-041, 2026-12-04)
+
+- `ApprovalKind` gains `nft-one` (ERC-721 `approve(spender, id)`; `ApprovalFact.tokenId`). Leads: GoPlus's
+  nft721 list (`approved_token_id`, parsed by `parseGoPlusApprovals`) and the approval history (`leadsOf` keeps active
+  single items with their id). `getEvmApprovals` reads up to 100 items per chain with `ownerOf` + `getApproved` at the
+  check's block and keeps an item only when both match (`itemStillApproved`); GoPlus also lists cleared ones.
+- Revoke: `approve(0x0, id)` to the collection, the fourth shape `assertRevoke` accepts (zero address, same id,
+  value 0, no extra bytes); `allowanceCleared` reads `getApproved(id)` after the receipt. Batch revoke keys include the
+  id. UI: "Item #id only", counted with NFTs.
+
 ## 12zl. Transfer restrictions in Token Security (F-053, 2026-12-04)
 
 - `lib/security/restrictions.ts` (pure): `transferRestrictions(report)` → one row per kind (`sell`, `blacklist`,

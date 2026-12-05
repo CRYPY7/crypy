@@ -116,7 +116,7 @@ export function summarize(list: RatedApproval[]): ApprovalsSummary {
     walletSpenders: list.filter((a) => a.risk === "high" && !a.spamToken).length,
     unlimited: list.filter((a) => a.unlimited).length,
     tokens: list.filter((a) => a.kind === "token").length,
-    nfts: list.filter((a) => a.kind === "nft-all").length,
+    nfts: list.filter((a) => a.kind === "nft-all" || a.kind === "nft-one").length,
     permit2: list.filter((a) => a.kind === "permit2").length,
     atRiskUsd: sum(list),
     attentionUsd: sum(list.filter((a) => a.attention)),

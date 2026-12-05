@@ -27,6 +27,8 @@ import { dexDeployments } from "./security/dex-registry";
  *   - the wallet's Approval events of the last few hours for the tokens it holds (free nodes only search events by
  *     contract address, so events for other contracts come from GoPlus);
  *   - what the wallet's approval history found (saved when someone reads it; server/approval-history).
+ * Single NFT items (ERC-721 approve, F-041) come from GoPlus's NFT lists and the approval history; each is shown only
+ * while the wallet still owns the item and the item's approved address is still the spender.
  * Then every allowance is read again on-chain at one block, and only non-zero ones are kept. The page says the list
  * may be incomplete.
  */
@@ -51,6 +53,8 @@ const MAX_HELD = 60;
 const MAX_HISTORY_LEADS = 300;
 const MAX_PAIRS = 1_500;
 const MAX_SOURCE_CHECKS = 8;
+/** Single-NFT approvals read per chain (two calls each: owner and approved address). */
+const MAX_ITEMS = 100;
 const OPTIONAL_MS = 7_000;
 /** GoPlus needs 3–6 s for busy wallets; it has its own 15 s limit per request. */
 const GOPLUS_MS = 16_000;
@@ -61,6 +65,8 @@ const RECENT_MS = 4_000;
 const nftAbi = parseAbi([
   "function isApprovedForAll(address owner, address operator) view returns (bool)",
   "function balanceOf(address owner) view returns (uint256)",
+  "function ownerOf(uint256 tokenId) view returns (address)",
+  "function getApproved(uint256 tokenId) view returns (address)",
   "function name() view returns (string)",
   "function symbol() view returns (string)",
 ]);
@@ -73,7 +79,9 @@ function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T
 }
 
 interface Candidate {
-  kind: "token" | "nft-all";
+  kind: "token" | "nft-all" | "nft-one";
+  /** nft-one only. */
+  tokenId?: string;
   token: string;
   spender: string;
   foundBy: Set<ApprovalFact["foundBy"][number]>;
@@ -113,11 +121,11 @@ export async function getEvmApprovals(
     ),
     leadsInput.catch(() => [] as ApprovalLead[]),
   ]);
-  const key = (kind: string, token: string, spender: string) =>
-    `${kind}|${token.toLowerCase()}|${spender.toLowerCase()}`;
+  const key = (kind: string, token: string, spender: string, tokenId?: string) =>
+    `${kind}|${token.toLowerCase()}|${spender.toLowerCase()}|${tokenId ?? ""}`;
   const candidates = new Map<string, Candidate>();
   const add = (c: Omit<Candidate, "foundBy">, by: ApprovalFact["foundBy"][number]) => {
-    const k = key(c.kind, c.token, c.spender);
+    const k = key(c.kind, c.token, c.spender, c.tokenId);
     const existing = candidates.get(k);
     if (existing) {
       existing.foundBy.add(by);
@@ -147,7 +155,12 @@ export async function getEvmApprovals(
   if (goplus.status !== "unavailable") for (const lead of goplus.leads) add({ ...lead, lead }, "goplus");
   for (const r of recent.items) add(r, "recent-logs");
   for (const l of historyLeads.slice(0, MAX_HISTORY_LEADS)) {
-    if (l.kind !== "permit2") add({ kind: l.kind, token: l.token, spender: l.spender }, "history");
+    if (l.kind === "nft-one" && !l.tokenId) continue;
+    if (l.kind !== "permit2")
+      add(
+        { kind: l.kind, token: l.token, spender: l.spender, ...(l.tokenId ? { tokenId: l.tokenId } : {}) },
+        "history",
+      );
   }
 
   // 2. Held tokens × common spenders (routers, aggregators, Permit2).
@@ -167,9 +180,10 @@ export async function getEvmApprovals(
     }
 
   // 3. Read every candidate on-chain at one block.
-  const list = [...candidates.values()];
-  const tokens = [...new Set(list.map((c) => c.token))];
-  const [reads, meta, balances, blockHeader] = await timed(
+  const list = [...candidates.values()].filter((c) => c.kind !== "nft-one");
+  const items = [...candidates.values()].filter((c) => c.kind === "nft-one").slice(0, MAX_ITEMS);
+  const tokens = [...new Set([...list, ...items].map((c) => c.token))];
+  const [reads, meta, balances, blockHeader, itemReads] = await timed(
     "reads",
     Promise.all([
       client.multicall({
@@ -204,6 +218,27 @@ export async function getEvmApprovals(
         })),
       }),
       client.getBlock({ blockNumber: block }),
+      // One item: still the wallet's, and still approved to the spender (a transfer clears the approval).
+      items.length
+        ? client.multicall({
+            allowFailure: true,
+            blockNumber: block,
+            contracts: items.flatMap((c) => [
+              {
+                address: getAddress(c.token),
+                abi: nftAbi,
+                functionName: "ownerOf" as const,
+                args: [BigInt(c.tokenId!)] as const,
+              },
+              {
+                address: getAddress(c.token),
+                abi: nftAbi,
+                functionName: "getApproved" as const,
+                args: [BigInt(c.tokenId!)] as const,
+              },
+            ]),
+          })
+        : Promise.resolve([]),
     ]),
   );
   const tokenInfo = new Map<
@@ -245,6 +280,9 @@ export async function getEvmApprovals(
       return value > 0n ? [{ c, allowance: value }] : [];
     }
     return r.result === true ? [{ c, allowance: null }] : [];
+  });
+  items.forEach((c, i) => {
+    if (itemStillApproved(itemReads[i * 2], itemReads[i * 2 + 1], wallet, c.spender)) live.push({ c, allowance: null });
   });
 
   // 4. Apps' allowances inside Permit2, for tokens approved to Permit2.
@@ -354,10 +392,12 @@ export async function getEvmApprovals(
       const info = tokenInfo.get(c.token)!;
       return {
         kind: c.kind,
+        ...(c.kind === "nft-one" ? { tokenId: c.tokenId } : {}),
         token: { address: getAddress(c.token), symbol: info.symbol, name: info.name, decimals: info.decimals },
         spender: spenderFacts(c.spender),
         allowance: allowance === null ? null : allowance.toString(),
-        unlimited: allowance === null ? true : isUnlimited(allowance, "token"),
+        // Approve-all covers every item; one item is just that item.
+        unlimited: allowance === null ? c.kind === "nft-all" : isUnlimited(allowance, "token"),
         expiresAt: null,
         permit2: null,
         balance: info.balance,
@@ -395,6 +435,25 @@ export async function getEvmApprovals(
     sources: { goplus: goplus.status, recentLogs: recent.read, knownSpenders: held.length > 0 },
     steps: { ...steps, total: Date.now() - started },
   };
+}
+
+/**
+ * A single-NFT approval is in force only while the wallet still owns the item and the item's approved address is the
+ * spender (ERC-721 clears it on every transfer; outside lists keep old ones). Unreadable → not shown. Exported for tests.
+ */
+export function itemStillApproved(
+  ownerRead: { status: string; result?: unknown } | undefined,
+  approvedRead: { status: string; result?: unknown } | undefined,
+  wallet: string,
+  spender: string,
+): boolean {
+  const same = (v: unknown, b: string) => typeof v === "string" && v.toLowerCase() === b.toLowerCase();
+  return (
+    ownerRead?.status === "success" &&
+    approvedRead?.status === "success" &&
+    same(ownerRead.result, wallet) &&
+    same(approvedRead.result, spender)
+  );
 }
 
 /**

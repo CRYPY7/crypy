@@ -3,7 +3,8 @@
  * atomic), plus CRYPY's fee as the last call unless the person has Pro.
  *
  * Only two kinds of call can ever be in a batch:
- *   - the zeroing revokes of revoke.ts (approve(spender, 0), setApprovalForAll(operator, false), Permit2 approve 0),
+ *   - the zeroing revokes of revoke.ts (approve(spender, 0), setApprovalForAll(operator, false), approve(0x0, item)
+ *     for one NFT, Permit2 approve 0),
  *     each checked by `assertRevoke`;
  *   - at most one fee call: the network's own coin sent to CRYPY's treasury (payment.ts `buildPayment`: the treasury
  *     constant, the quoted amount, no call data).
@@ -31,7 +32,8 @@ export interface BatchRevoke {
 }
 
 const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
-const key = (r: RevokeRequest) => [r.kind, r.token, r.spender, r.permit2 ?? ""].join("|").toLowerCase();
+const key = (r: RevokeRequest) =>
+  [r.kind, r.token, r.spender, r.permit2 ?? "", r.tokenId ?? ""].join("|").toLowerCase();
 
 export function buildBatchRevoke(requests: RevokeRequest[], fee: PayQuote | null): BatchRevoke {
   if (requests.length < 2 || requests.length > MAX_BATCH_REVOKES) throw new Error("Batch: 2 to 20 revokes");

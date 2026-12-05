@@ -13,6 +13,7 @@ import {
   statusOf,
 } from "@/lib/approvals/history";
 import { nothingRead } from "@/lib/approvals/history-state";
+import type { ApprovalLead } from "@/lib/approvals/types";
 import { classifyApprovalHistory } from "@/lib/outcomes/classify";
 import { noteAlchemyLimited, waitForAlchemy } from "@/server/chains/evm/alchemy-pace";
 import {
@@ -193,16 +194,21 @@ async function runJob(job: Job) {
 const MAX_LEADS = 300;
 
 /**
- * What the history found that may still be in force, saved for the Approvals list to read on-chain again (single-NFT
- * approvals end when the item moves and are left out; revoked ones too). Only places to look: the list never shows a
- * lead it couldn't confirm.
+ * What the history found that may still be in force, saved for the Approvals list to read on-chain again (revoked ones
+ * are left out). Single-NFT approvals end when the item moves: only those still active today are kept, with the item's
+ * id (F-041). Only places to look: the list never shows a lead it couldn't confirm.
  */
-export function leadsOf(rows: readonly HistoryRow[]) {
+export function leadsOf(rows: readonly HistoryRow[]): ApprovalLead[] {
   return rows
-    .filter((r) => r.kind !== "nft-one" && r.status !== "revoked")
+    .filter((r) => (r.kind === "nft-one" ? r.status === "active" : r.status !== "revoked"))
     .sort((a, b) => (b.steps.at(-1)?.block ?? 0) - (a.steps.at(-1)?.block ?? 0))
     .slice(0, MAX_LEADS)
-    .map((r) => ({ kind: r.kind as "token" | "nft-all" | "permit2", token: r.token, spender: r.spender }));
+    .map((r) => ({
+      kind: r.kind,
+      token: r.token,
+      spender: r.spender,
+      ...(r.kind === "nft-one" ? { tokenId: r.steps.at(-1)!.amount } : {}),
+    }));
 }
 
 async function saveLeads(owner: string, entry: ChainHistory) {
