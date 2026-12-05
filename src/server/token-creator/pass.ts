@@ -14,10 +14,14 @@ import { serverEnv } from "@/server/env";
  * Pro price for one creation by one wallet.
  */
 
-/** EIP-712 domain names, as the contracts set them (CrypyStandardTokenFactory, CrypyTaxTokenFactory). */
-export const PASS_DOMAIN_NAMES: Record<TokenKind, string> = {
+/** What a pass is for: a token kind's factory, or the Token and LP Lock. */
+export type PassKind = TokenKind | "lock";
+
+/** EIP-712 domain names, as the contracts set them (CrypyStandardTokenFactory, CrypyTaxTokenFactory, CrypyLock). */
+export const PASS_DOMAIN_NAMES: Record<PassKind, string> = {
   standard: "CRYPY Standard Token Factory",
   tax: "CRYPY Tax Token Factory",
+  lock: "CRYPY Lock",
 };
 
 export const PASS_TYPES = {
@@ -48,7 +52,7 @@ export interface SignedPass {
 
 export async function signPass(
   key: Hex,
-  input: { kind: TokenKind; chainId: number; factory: string; wallet: string; fee: bigint; now?: number },
+  input: { kind: PassKind; chainId: number; factory: string; wallet: string; fee: bigint; now?: number },
 ): Promise<SignedPass> {
   const account = privateKeyToAccount(key);
   const nonce = BigInt(`0x${randomBytes(32).toString("hex")}`);

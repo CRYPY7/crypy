@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { getChain } from "@/config/chains";
-import { factoryFor } from "@/config/token-creator";
+import { factoryFor, lockFor } from "@/config/token-creator";
 import { sameOrigin } from "@/server/auth/request";
 import { readBodyJson } from "@/server/http/body";
 import { fail, ok } from "@/server/http/response";
@@ -12,12 +12,13 @@ import { passKey, passSignerAddress, proFee, signPass } from "@/server/token-cre
 
 const body = z.object({
   chain: z.string().max(32),
-  kind: z.enum(["standard", "tax"]),
+  kind: z.enum(["standard", "tax", "lock"]),
   wallet: z.string().regex(/^0x[0-9a-fA-F]{40}$/),
 });
 
 /**
- * POST /api/v1/token-creator/pass {chain, kind, wallet} — a Pro discount pass for one token creation: the factory's
+ * POST /api/v1/token-creator/pass {chain, kind, wallet} — a Pro discount pass for one token creation (kind standard or
+ * tax) or one lock (kind lock): the contract's
  * current fee halved, signed by CRYPY's pass key for this wallet, this network's factory, one use, 8 minutes.
  *
  * Only for a signed-in Pro account, only for the wallet it is signed in with (the factory checks that the creating
@@ -33,7 +34,7 @@ export async function POST(request: NextRequest) {
   if (!parsed.success) return fail("INVALID_INPUT");
   const { chain: chainKey, kind, wallet } = parsed.data;
   const chain = getChain(chainKey);
-  const factory = chain ? factoryFor(chain.key, kind) : null;
+  const factory = chain ? (kind === "lock" ? lockFor(chain.key) : factoryFor(chain.key, kind)) : null;
   if (!chain || !factory) return fail("NOT_FOUND");
 
   const access = await requestAccess(request);

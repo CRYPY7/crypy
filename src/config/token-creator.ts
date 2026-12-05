@@ -64,3 +64,22 @@ export function configuredFactories(): {
     }),
   );
 }
+
+/** The Token and LP Lock contract on a chain, or null when it isn't deployed (yet). */
+export function lockFor(chain: string): `0x${string}` | null {
+  const address = deploymentFor(chain)?.lock ?? "";
+  return address === "" ? null : address;
+}
+
+/** Every configured lock contract, for event reading. */
+export function configuredLocks(): { chain: ChainKey; address: `0x${string}`; fromBlock: number }[] {
+  return tokenCreatorDeployments.flatMap((d) =>
+    d.lock === "" ? [] : [{ chain: d.chain, address: d.lock, fromBlock: d.fromBlock }],
+  );
+}
+
+/**
+ * Link to the published audit report of the lock contract. The "Audited contract" badge appears only when this is set:
+ * leave it null until a real audit report exists.
+ */
+export const LOCK_AUDIT_REPORT_URL: string | null = null;

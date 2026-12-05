@@ -111,14 +111,14 @@ const eslintConfig = defineConfig([
   {
     // The reviewed Token Creator flow: may send the creation (to the configured CRYPY factory) and the token owner's
     // next steps, both checked by create-token.ts.
-    files: ["src/wallets/evm/create-token-runner.ts"],
+    files: ["src/wallets/evm/create-token-runner.ts", "src/wallets/evm/token-lock-runner.ts"],
     rules: {
       "no-restricted-imports": [
         "error",
         ...["wagmi/actions", "@wagmi/core"].map((name) => ({
           name,
           importNames: signingActions.filter((action) => action !== "sendTransaction"),
-          message: "The Token Creator runner may only send the checked transactions.",
+          message: "The Token Creator and Token Lock runners may only send the checked transactions.",
         })),
       ],
     },

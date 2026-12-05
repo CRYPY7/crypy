@@ -245,6 +245,28 @@ describe("Pro passes", () => {
     const again = await signPass(key, { kind: "tax", chainId: 56, factory, wallet: ME, fee: 75n });
     expect(again.nonce).not.toBe(pass.nonce);
   });
+
+  it("signs a lock pass under the lock contract's own EIP-712 name", async () => {
+    const key = `0x${"22".repeat(32)}` as Hex;
+    const lock = "0x6666666666666666666666666666666666666666";
+    const pass = await signPass(key, {
+      kind: "lock",
+      chainId: 56,
+      factory: lock,
+      wallet: ME,
+      fee: proFee(50n),
+      now: 0,
+    });
+    expect(PASS_DOMAIN_NAMES.lock).toBe("CRYPY Lock");
+    const recovered = await recoverTypedDataAddress({
+      domain: { name: "CRYPY Lock", version: "1", chainId: 56, verifyingContract: getAddress(lock) },
+      types: PASS_TYPES,
+      primaryType: "DiscountPass",
+      message: { wallet: getAddress(ME), fee: 25n, nonce: BigInt(pass.nonce), expiry: BigInt(pass.expiry) },
+      signature: pass.signature,
+    });
+    expect(recovered).toBe(privateKeyToAccount(key).address);
+  });
 });
 
 describe("source verification input", () => {

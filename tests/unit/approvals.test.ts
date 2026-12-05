@@ -215,6 +215,7 @@ describe("revoke transactions (the only transactions CRYPY builds)", () => {
       "src/wallets/evm/pay-runner.ts",
       "src/wallets/evm/revoke-runner.ts",
       "src/wallets/evm/sign-in-runner.ts",
+      "src/wallets/evm/token-lock-runner.ts",
     ]);
     // The sign-in runner may only ask for a message signature: never a transaction, typed data or calls.
     const signIn = readFileSync("src/wallets/evm/sign-in-runner.ts", "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
@@ -247,6 +248,14 @@ describe("revoke transactions (the only transactions CRYPY builds)", () => {
     expect(create.match(/\bsendTransaction\(/g)).toHaveLength(2);
     expect(create).toMatch(/tx = buildCreate\(order\)/);
     expect(create).toMatch(/tx = buildOwnerAction\(action\)/);
+    // The Token Lock runner sends three kinds of transaction (exact approve, createLock, owner steps), all from token-lock.ts.
+    const lock = readFileSync("src/wallets/evm/token-lock-runner.ts", "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+    expect(lock).not.toMatch(/\b(writeContract|signMessage|signTypedData|sendCalls|eth_sign\b|personal_sign)/);
+    expect(lock.match(/\bsendTransaction\(/g)).toHaveLength(3);
+    expect(lock).toMatch(/const tx = buildApprove\(order, reset\)/);
+    expect(lock).toMatch(/tx = buildCreateLock\(order\)/);
+    expect(lock).toMatch(/tx = buildLockAction\(action\)/);
+    expect(lock).not.toMatch(/maxUint256|2n \*\* 256n/);
     // The pass signer runs on the server with its own key and only signs typed data.
     const pass = readFileSync("src/server/token-creator/pass.ts", "utf8");
     expect(pass).toMatch(/^import "server-only";/);

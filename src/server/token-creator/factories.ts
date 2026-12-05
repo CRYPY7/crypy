@@ -1,6 +1,6 @@
 import "server-only";
 import { getChain } from "@/config/chains";
-import { type TokenKind, factoryFor } from "@/config/token-creator";
+import { type TokenKind, factoryFor, lockFor } from "@/config/token-creator";
 import { standardFactoryAbi } from "@/lib/token-creator/abi.generated";
 import { getEvmClient } from "@/server/chains/evm/providers";
 import { memoCache } from "@/server/memo";
@@ -19,9 +19,10 @@ export interface FactoryState {
 
 const memo = memoCache<FactoryState | null>(32);
 
-export function factoryState(chainKey: string, kind: TokenKind): Promise<FactoryState | null> {
+/** The same for a factory or for the Token and LP Lock (both share CrypyFeeBase, so the same reads apply). */
+export function factoryState(chainKey: string, kind: TokenKind | "lock"): Promise<FactoryState | null> {
   const chain = getChain(chainKey);
-  const factory = factoryFor(chainKey, kind);
+  const factory = kind === "lock" ? lockFor(chainKey) : factoryFor(chainKey, kind);
   if (!chain || !factory) return Promise.resolve(null);
   return memo.remember(
     `${chain.key}|${kind}`,

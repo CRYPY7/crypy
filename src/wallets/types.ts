@@ -108,6 +108,60 @@ export interface WalletActions {
   createToken(order: CreateOrder, onStep: (step: CreateStep) => void): Promise<CreateOutcome>;
   /** Token Creator next steps: mark the pool, open trading or renounce, on the token just created. On click only. */
   tokenOwnerAction(action: TokenOwnerAction, onStep: (step: CreateStep) => void): Promise<OwnerActionOutcome>;
+  /** Token Lock: read the allowance and fee, and test what can be tested now. Nothing is signed. */
+  previewLock(order: LockOrder): Promise<LockPreview>;
+  /** Token Lock: approve the exact amount (if needed), then create the lock (token-lock-runner.ts). On click only. */
+  createLock(order: LockOrder, onStep: (step: LockStep) => void): Promise<LockOutcome>;
+  /** Token Lock owner actions: withdraw, make longer, move to another wallet. On click only. */
+  lockAction(action: LockAction, onStep: (step: CreateStep) => void): Promise<OwnerActionOutcome>;
+}
+
+/** One lock: token, exact amount (raw units), withdrawal wallet, unlock times, fee read from the contract. */
+export interface LockOrder {
+  chainId: number;
+  /** The wallet that locks (and pays). */
+  creator: string;
+  token: string;
+  /** Raw token units, decimal string. */
+  amount: string;
+  /** Withdrawal wallet. */
+  owner: string;
+  /** Unix seconds; equal for a lock that unlocks all at once. */
+  startTime: number;
+  endTime: number;
+  /** The lock contract's fee in wei (decimal string). */
+  fee: string;
+  pass: { fee: string; nonce: string; expiry: string; signature: string } | null;
+}
+
+export type LockStep = CreateStep | "approve" | "approving";
+
+export interface LockPreview {
+  /** The lock call itself was tested (only possible once the allowance covers the amount). */
+  tested: boolean;
+  /** The approval for the exact amount is still needed. */
+  needsApproval: boolean;
+  fee: string | null;
+  gasCost: string | null;
+  reason: string | null;
+}
+
+export type LockOutcome =
+  | { status: "locked"; hash: string; lockId: string }
+  | { status: "sent"; hash: string }
+  | { status: CreateFailure; hash?: string; reason?: string };
+
+export interface LockAction {
+  chainId: number;
+  lockId: string;
+  /** The lock's owner (checked against the contract before anything is sent). */
+  owner: string;
+  action: "withdraw" | "extendLock" | "transferLock";
+  /** extendLock: new unix seconds. */
+  startTime?: number;
+  endTime?: number;
+  /** transferLock: the new withdrawal wallet. */
+  newOwner?: string;
 }
 
 /** One Token Creator order: the exact arguments, the network, the fee read from the factory and an optional Pro pass. */

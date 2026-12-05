@@ -11,6 +11,7 @@ import { runSignIn } from "./sign-in-runner";
 import { runAddNetwork, runAddToken } from "./wallet-add-runner";
 import { runPayment } from "./pay-runner";
 import { previewCreateToken, runCreateToken, runTokenOwnerAction } from "./create-token-runner";
+import { previewLock, runCreateLock, runLockAction } from "./token-lock-runner";
 import { WalletDialog } from "./wallet-dialog";
 
 const config = createWalletConfig();
@@ -26,7 +27,7 @@ interface RuntimeProps {
 }
 
 /**
- * The only wallet actions: revoke (M6), sign-in (M8), add network/token (X-03), payments (X-26) and Token Creator. Nothing runs until the person clicks Revoke or Sign in and
+ * The only wallet actions: revoke (M6), sign-in (M8), add network/token (X-03), payments (X-26), Token Creator and Token Lock. Nothing runs until the person clicks Revoke or Sign in and
  * confirms in their wallet.
  */
 const actions: WalletActions = {
@@ -41,6 +42,9 @@ const actions: WalletActions = {
   previewCreateToken: (order) => previewCreateToken(config, order),
   createToken: (order, onStep) => runCreateToken(config, order, onStep),
   tokenOwnerAction: (action, onStep) => runTokenOwnerAction(config, action, onStep),
+  previewLock: (order) => previewLock(config, order),
+  createLock: (order, onStep) => runCreateLock(config, order, onStep),
+  lockAction: (action, onStep) => runLockAction(config, action, onStep),
 };
 
 /**

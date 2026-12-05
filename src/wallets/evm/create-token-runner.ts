@@ -22,7 +22,7 @@ import {
   waitForTransactionReceipt,
 } from "wagmi/actions";
 import { type Hex, decodeErrorResult, getAddress } from "viem";
-import { standardFactoryAbi, taxFactoryAbi, taxTokenAbi } from "@/lib/token-creator/abi.generated";
+import { lockAbi, standardFactoryAbi, taxFactoryAbi, taxTokenAbi } from "@/lib/token-creator/abi.generated";
 import { decodeTokenCreated } from "@/lib/token-creator/onchain";
 import type {
   CreateFailure,
@@ -49,7 +49,9 @@ function isRejection(error: unknown): boolean {
   return false;
 }
 
-const errorAbi = [...standardFactoryAbi, ...taxFactoryAbi, ...taxTokenAbi].filter((item) => item.type === "error");
+const errorAbi = [...standardFactoryAbi, ...taxFactoryAbi, ...taxTokenAbi, ...lockAbi].filter(
+  (item) => item.type === "error",
+);
 
 /** The contract's error name, "insufficient-funds", or null when unknown. */
 export function failureReason(error: unknown): string | null {
@@ -70,7 +72,7 @@ export function failureReason(error: unknown): string | null {
   return null;
 }
 
-function failure(error: unknown): { status: CreateFailure; reason?: string } {
+export function failure(error: unknown): { status: CreateFailure; reason?: string } {
   if (isRejection(error)) return { status: "rejected" };
   const reason = failureReason(error);
   if (reason === "insufficient-funds") return { status: "insufficient-funds" };
@@ -124,7 +126,7 @@ export async function previewCreateToken(config: Config, order: CreateOrder): Pr
   }
 }
 
-async function onRightNetwork(config: Config, chainId: number): Promise<boolean> {
+export async function onRightNetwork(config: Config, chainId: number): Promise<boolean> {
   if (getConnection(config).chainId === chainId) return true;
   try {
     await switchChain(config, { chainId: chainId as ChainId });
@@ -135,7 +137,7 @@ async function onRightNetwork(config: Config, chainId: number): Promise<boolean>
 }
 
 /** Waits for the receipt, following a transaction the wallet sped up or replaced. */
-async function receiptOf(config: Config, chainId: number, hash: Hex) {
+export async function receiptOf(config: Config, chainId: number, hash: Hex) {
   let final = hash;
   let cancelled = false;
   const receipt = await waitForTransactionReceipt(config, {
