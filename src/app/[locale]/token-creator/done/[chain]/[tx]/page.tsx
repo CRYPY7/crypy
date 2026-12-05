@@ -235,7 +235,12 @@ async function DoneContent({ params }: Props) {
             pool={facts.pool}
             liquidity={liquidity}
             strings={s.next}
-            moreInfo={t.raw("tools.token-creator.create.details.moreInfo") as string}
+            help={{
+              moreInfo: t.raw("tools.token-creator.create.details.moreInfo") as string,
+              example: t("tools.token-creator.help.example"),
+              learnMore: t("tools.token-creator.help.learnMore"),
+              guide: localePath(locale, "/token-creator/guide"),
+            }}
             status={t.raw("tools.token-creator.create.status") as CreateStrings["status"]}
             errors={t.raw("tools.token-creator.create.errors") as CreateStrings["errors"]}
             lockUrl={lockUrl}

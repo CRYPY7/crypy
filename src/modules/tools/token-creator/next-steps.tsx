@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 import type { CreateStep, TokenOwnerAction } from "@/wallets/types";
 import { useWallet } from "@/wallets/wallet-root";
 import { fill } from "../shared/ui";
-import { InfoTip } from "./info-tip";
+import { type HelpStrings, HelpProvider, InfoTip } from "./info-tip";
 import type { CreateStrings, DoneStrings } from "./strings";
 
 type Action = TokenOwnerAction["action"];
@@ -35,7 +35,7 @@ export function NextSteps({
   pool,
   liquidity,
   strings: s,
-  moreInfo,
+  help,
   status,
   errors,
   lockUrl,
@@ -54,7 +54,7 @@ export function NextSteps({
   /** Whether the main pool holds liquidity (null: couldn't be read). */
   liquidity: boolean | null;
   strings: DoneStrings["next"];
-  moreInfo: string;
+  help: HelpStrings;
   status: CreateStrings["status"];
   errors: CreateStrings["errors"];
   /** The lock form, prefilled with the pool's LP token; null where the lock isn't on this network. */
@@ -124,6 +124,8 @@ export function NextSteps({
       id: "pool",
       title: s.poolTitle,
       info: s.poolInfo,
+      example: s.examples.pool,
+      learn: "liquidity",
       done: pool.marked,
       doneText: s.poolDone,
       body: (
@@ -139,6 +141,8 @@ export function NextSteps({
       id: "liquidity",
       title: s.liquidityTitle,
       info: s.liquidityInfo,
+      example: s.examples.liquidity,
+      learn: "liquidity",
       done: liquidity === true,
       doneText: s.liquidityDone,
       body: (
@@ -168,6 +172,8 @@ export function NextSteps({
       id: "trading",
       title: s.tradingTitle,
       info: s.tradingInfo,
+      example: s.examples.trading,
+      learn: "limits",
       done: tradingOpen,
       doneText: s.tradingDone,
       body: (
@@ -182,6 +188,8 @@ export function NextSteps({
       id: "lock",
       title: s.lockTitle,
       info: s.lockInfo,
+      example: s.examples.lock,
+      learn: "lock",
       optional: true,
       done: false,
       doneText: "",
@@ -206,6 +214,8 @@ export function NextSteps({
     id: "renounce",
     title: s.renounceTitle,
     info: s.renounceInfo,
+    example: s.examples.renounce,
+    learn: "renounce",
     optional: true,
     done: owner === null,
     doneText: s.renounceDone,
@@ -227,52 +237,54 @@ export function NextSteps({
   });
 
   return (
-    <section
-      aria-labelledby="tc-next"
-      className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 sm:p-6"
-    >
-      <div>
-        <h2 id="tc-next" className="text-xl font-semibold">
-          {s.title}
-        </h2>
-        <p className="mt-1 text-sm text-muted-foreground">{s.intro}</p>
-      </div>
-
-      {owner && !isOwner && (
-        <div role="status" className="flex flex-wrap items-center gap-3 rounded-lg bg-muted p-3 text-sm">
-          {restoring ? (
-            <span className="flex items-center gap-2">
-              <Loader2 aria-hidden="true" className="size-4 animate-spin" />
-              {s.reconnecting}
-            </span>
-          ) : (
-            <>
-              <span>{fill(s.ownerOnly, { owner: shortenId(owner, 6, 4) })}</span>
-              {!connected && (
-                <button type="button" onClick={openWallet} className={buttonVariants({ size: "sm" })}>
-                  {s.connect}
-                </button>
-              )}
-            </>
-          )}
+    <HelpProvider strings={help}>
+      <section
+        aria-labelledby="tc-next"
+        className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 sm:p-6"
+      >
+        <div>
+          <h2 id="tc-next" className="text-xl font-semibold">
+            {s.title}
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">{s.intro}</p>
         </div>
-      )}
 
-      <ol className="flex flex-col gap-4">
-        {steps.map((step, i) => (
-          <Step key={step.id} n={i + 1} {...step} s={s} moreInfo={moreInfo} />
-        ))}
-      </ol>
+        {owner && !isOwner && (
+          <div role="status" className="flex flex-wrap items-center gap-3 rounded-lg bg-muted p-3 text-sm">
+            {restoring ? (
+              <span className="flex items-center gap-2">
+                <Loader2 aria-hidden="true" className="size-4 animate-spin" />
+                {s.reconnecting}
+              </span>
+            ) : (
+              <>
+                <span>{fill(s.ownerOnly, { owner: shortenId(owner, 6, 4) })}</span>
+                {!connected && (
+                  <button type="button" onClick={openWallet} className={buttonVariants({ size: "sm" })}>
+                    {s.connect}
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+        )}
 
-      {message && (
-        <p
-          role={message.tone === "error" ? "alert" : "status"}
-          className={message.tone === "error" ? "text-critical" : "text-low"}
-        >
-          {message.text}
-        </p>
-      )}
-    </section>
+        <ol className="flex flex-col gap-4">
+          {steps.map((step, i) => (
+            <Step key={step.id} n={i + 1} {...step} s={s} />
+          ))}
+        </ol>
+
+        {message && (
+          <p
+            role={message.tone === "error" ? "alert" : "status"}
+            className={message.tone === "error" ? "text-critical" : "text-low"}
+          >
+            {message.text}
+          </p>
+        )}
+      </section>
+    </HelpProvider>
   );
 }
 
@@ -280,6 +292,8 @@ interface StepProps {
   id: string;
   title: string;
   info: string;
+  example?: string;
+  learn?: string;
   optional?: boolean;
   done: boolean;
   doneText: string;
@@ -291,13 +305,14 @@ function Step({
   id,
   title,
   info,
+  example,
+  learn,
   optional,
   done,
   doneText,
   body,
   s,
-  moreInfo,
-}: StepProps & { n: number; s: DoneStrings["next"]; moreInfo: string }) {
+}: StepProps & { n: number; s: DoneStrings["next"] }) {
   return (
     <li className="flex gap-4 border-t border-border pt-4 first:border-t-0 first:pt-0">
       <span
@@ -317,7 +332,7 @@ function Step({
               {s.optional}
             </span>
           )}
-          <InfoTip id={`tc-step-${id}`} label={title} text={info} moreInfo={moreInfo} />
+          <InfoTip id={`tc-step-${id}`} label={title} text={info} example={example} learn={learn} />
         </h3>
         {done ? (
           <p className="text-low">{doneText}</p>

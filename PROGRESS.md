@@ -162,6 +162,31 @@ deployments"). The website can now run trials there:
   - A returning user's wallet shows as reconnecting until then. The owner steps say
     "Reconnecting your wallet…" instead of asking to connect.
 
+### Beginner help for the Token Creator and Token Lock (2026-12-05, local only)
+
+- **"?" on every choice.** Each field and option on the create page has a short explanation, where useful a
+  one-line example, and a "Learn more" link to the matching guide section. Step 3, the Token Lock create page,
+  the lock details page and the result page's next steps have them too (`info-tip.tsx`, `HelpProvider`).
+- **Gentle warnings** (they never block) on choices buyers often read as risky: buy or sell tax above 5%, any
+  transfer tax, keeping the owner, a capped supply, very tight limits.
+- **Step 3: "What buyers will see".** How CRYPY's own token scanner will describe the token, using its own
+  check titles, tax bands and power levels (`lib/token-creator/buyers.ts`, `taxSeverity` and
+  `POWER_SEVERITY` exported from `lib/security/evaluate.ts`). The owner powers come from running the
+  scanner's source analysis on the template (`server/token-creator/scanner-view.ts`), so a template change
+  shows up by itself. No overall verdict, never a "safe" one; liquidity and holder checks are left out because
+  they depend on what happens later. With an owner, "Owner can mint new tokens" and "Owner can change fees"
+  show as High: this is how the scanner reads the templates today.
+- **Step 3: "What happens when you press Create"** (4 plain steps).
+- **Beginner's guide** `/token-creator/guide`: 10 sections (before you start, basics, supply, owner, taxes,
+  limits, liquidity, lock, giving up ownership, verified code) and a glossary. English only and `noindex`:
+  Learn articles must exist in every site language (unit-tested) and go in the sitemap, so the guide moves to
+  Learn, translated, when the Token Creator goes live.
+- The result page's trust line now reads "What you can check yourself" (was "Why this is safe to use").
+- API cost: none (static text; the template powers are worked out from bundled files).
+- Checked: `pnpm typecheck` passed; `pnpm lint` passed; `pnpm test` 1037 passed / 151 skipped (5 new);
+  `pnpm build` passed; e2e token-creator, token-lock, foundation (performance budget) and layout specs passed
+  (desktop and mobile; 1 new test for the guide and the buyers box).
+
 ## Token Creator contracts, Phase 1 (2026-12-05, branch `token-creator`, local only)
 
 Foundry project in `contracts/token-creator/` (roadmap step C0 plus the Standard and Tax templates,

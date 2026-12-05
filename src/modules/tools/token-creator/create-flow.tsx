@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Loader2, Plus, Sparkles, X } from "lucide-react";
+import { Check, Loader2, Plus, Sparkles, TriangleAlert, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
@@ -28,7 +28,9 @@ import type { CreateOrder, CreatePreview, CreateStep } from "@/wallets/types";
 import { useWallet } from "@/wallets/wallet-root";
 import { fill, inputClass } from "../shared/ui";
 import type { CreateStrings, TrustStrings } from "./strings";
-import { InfoTip } from "./info-tip";
+import { HelpProvider, InfoTip } from "./info-tip";
+import type { HelpTexts, ScannerChecks, ScannerView } from "./strings";
+import { buyerChecks } from "@/lib/token-creator/buyers";
 
 export interface KindState {
   /** A CRYPY factory is configured for this network and kind. */
@@ -81,11 +83,16 @@ export function CreateFlow({
   links,
   audited,
   trustLine,
+  help,
+  scanner,
 }: {
   chains: ChainOption[];
   strings: CreateStrings;
   locale: string;
-  links: { pro: string; doneBase: string };
+  links: { pro: string; doneBase: string; guide: string };
+  help: HelpTexts;
+  /** For "What buyers will see": the scanner's own words and the powers it finds in each template. */
+  scanner: ScannerView;
   /** A real audit report is configured (TOKEN_CREATOR_AUDITS): only then may the page say "audited". */
   audited: boolean;
   trustLine: TrustStrings["compact"];
@@ -134,194 +141,205 @@ export function CreateFlow({
   };
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="grid items-start gap-6 lg:grid-cols-[1.6fr_1fr]">
-        <div className="flex min-w-0 flex-1 flex-col gap-5">
-          <ol aria-label={s.steps.label} className="flex items-center gap-2">
-            {([1, 2, 3] as const).map((n) => {
-              const label = n === 1 ? s.steps.details : n === 2 ? s.steps.features : s.steps.review;
-              const done = n < step;
-              return (
-                <li
-                  key={n}
-                  aria-current={n === step ? "step" : undefined}
-                  className={cn("flex items-center gap-2", n < 3 && "flex-1")}
-                >
-                  <button
-                    type="button"
-                    disabled={n > step}
-                    onClick={() => go(n)}
-                    className={cn(
-                      "flex min-h-11 items-center gap-2 text-sm",
-                      n === step ? "font-semibold" : "text-muted-foreground",
-                    )}
+    <HelpProvider
+      strings={{ moreInfo: s.details.moreInfo, example: help.example, learnMore: help.learnMore, guide: links.guide }}
+    >
+      <div className="flex flex-col gap-6">
+        <div className="grid items-start gap-6 lg:grid-cols-[1.6fr_1fr]">
+          <div className="flex min-w-0 flex-1 flex-col gap-5">
+            <ol aria-label={s.steps.label} className="flex items-center gap-2">
+              {([1, 2, 3] as const).map((n) => {
+                const label = n === 1 ? s.steps.details : n === 2 ? s.steps.features : s.steps.review;
+                const done = n < step;
+                return (
+                  <li
+                    key={n}
+                    aria-current={n === step ? "step" : undefined}
+                    className={cn("flex items-center gap-2", n < 3 && "flex-1")}
                   >
-                    <span
-                      aria-hidden="true"
+                    <button
+                      type="button"
+                      disabled={n > step}
+                      onClick={() => go(n)}
                       className={cn(
-                        "flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-bold",
-                        n === step
-                          ? "bg-primary text-primary-foreground"
-                          : done
-                            ? "bg-low/15 text-low"
-                            : "bg-muted text-muted-foreground",
+                        "flex min-h-11 items-center gap-2 text-sm",
+                        n === step ? "font-semibold" : "text-muted-foreground",
                       )}
                     >
-                      {done ? <Check className="size-4" /> : n}
-                    </span>
-                    <span className={cn(n !== step && "hidden sm:inline")}>{label}</span>
-                  </button>
-                  {n < 3 && <span aria-hidden="true" className="flex-1 border-t border-border" />}
-                </li>
-              );
-            })}
-          </ol>
-          <h2 ref={headingRef} tabIndex={-1} className="text-xl font-semibold outline-none">
-            {fill(s.steps.stepOf, { n: step })}:{" "}
-            {step === 1 ? s.steps.details : step === 2 ? s.steps.features : s.steps.review}
-          </h2>
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-bold",
+                          n === step
+                            ? "bg-primary text-primary-foreground"
+                            : done
+                              ? "bg-low/15 text-low"
+                              : "bg-muted text-muted-foreground",
+                        )}
+                      >
+                        {done ? <Check className="size-4" /> : n}
+                      </span>
+                      <span className={cn(n !== step && "hidden sm:inline")}>{label}</span>
+                    </button>
+                    {n < 3 && <span aria-hidden="true" className="flex-1 border-t border-border" />}
+                  </li>
+                );
+              })}
+            </ol>
+            <h2 ref={headingRef} tabIndex={-1} className="text-xl font-semibold outline-none">
+              {fill(s.steps.stepOf, { n: step })}:{" "}
+              {step === 1 ? s.steps.details : step === 2 ? s.steps.features : s.steps.review}
+            </h2>
 
-          {step !== 3 && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/8 p-4 text-sm">
-              <p className="min-w-0 grow basis-64">
-                <strong>{s.example.title}</strong> <span className="text-muted-foreground">{s.example.text}</span>
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => loadExample("standard")}
-                  className={cn(buttonVariants({ variant: "outline", size: "md" }), "font-semibold")}
-                >
-                  <Sparkles aria-hidden="true" />
-                  {s.example.load}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => loadExample("tax")}
-                  className={buttonVariants({ variant: "ghost", size: "md" })}
-                >
-                  {s.example.loadTax}
-                </button>
-              </div>
-              <p role="status" className="w-full text-low empty:hidden">
-                {exampleNote}
-              </p>
-            </div>
-          )}
-
-          {step === 1 && (
-            <DetailsStep
-              s={s}
-              form={form}
-              chains={chains}
-              set={set}
-              locale={locale}
-              issueFor={(f) => errorText(issueFor(f, 1))}
-            />
-          )}
-          {step === 2 && (
-            <FeaturesStep
-              s={s}
-              form={form}
-              chain={chain}
-              setForm={setForm}
-              set={set}
-              issueFor={(f) => errorText(issueFor(f, 2))}
-            />
-          )}
-          {step === 3 && (
-            <ReviewStep
-              s={s}
-              form={form}
-              chain={chain}
-              salt={salt}
-              locale={locale}
-              isPro={isPro}
-              proAddress={plan.address}
-              issues={issues}
-              onEdit={(n) => go(n)}
-              onDone={(chainKey, hash) => router.push(`${links.doneBase}/${chainKey}/${hash}`)}
-              trustLine={trustLine}
-            />
-          )}
-
-          {step !== 3 && (
-            <div className="flex flex-wrap justify-between gap-3">
-              {step > 1 ? (
-                <button
-                  type="button"
-                  onClick={() => go((step - 1) as Step)}
-                  className={buttonVariants({ variant: "outline", size: "md" })}
-                >
-                  {s.nav.back}
-                </button>
-              ) : (
-                <span />
-              )}
-              <button
-                type="button"
-                onClick={() => go((step + 1) as Step)}
-                className={cn(buttonVariants({ size: "md" }), "font-semibold")}
-              >
-                {step === 2 ? s.nav.toReview : s.nav.toFeatures}
-              </button>
-            </div>
-          )}
-        </div>
-
-        <aside aria-label={s.preview.title} className="flex flex-col gap-4 lg:sticky lg:top-20">
-          <PreviewCard s={s} form={form} chain={chain} locale={locale}>
             {step !== 3 && (
-              <div className="flex flex-col gap-2 border-t border-border pt-3">
-                <h4 className="sr-only">{s.cost.title}</h4>
-                <Row label={s.cost.fee}>
-                  {!kindState.configured ? (
-                    <span className="text-muted-foreground">
-                      {fill(s.cost.feeValue, { amount: chain.approved[form.kind], symbol: chain.symbol })}
-                    </span>
-                  ) : feeWei ? (
-                    <strong>{fill(s.cost.feeValue, { amount: coin(feeWei), symbol: chain.symbol })}</strong>
-                  ) : (
-                    <span className="text-muted-foreground">{s.cost.feeUnknown}</span>
-                  )}
-                </Row>
-                <Row label={s.cost.gas}>
-                  <span className="text-muted-foreground">{s.cost.gasLater}</span>
-                </Row>
-                {!kindState.configured && (
-                  <p className="text-muted-foreground">{fill(s.cost.notDeployed, { network: chain.name })}</p>
-                )}
-                {kindState.paused && <p className="text-high">{fill(s.cost.paused, { network: chain.name })}</p>}
-                {proWei && !isPro && (
-                  <p className="text-muted-foreground">
-                    {fill(s.cost.pro, { amount: coin(proWei), symbol: chain.symbol })}{" "}
-                    <Link href={links.pro} className="font-medium text-primary hover:underline">
-                      {s.cost.seePro}
-                    </Link>
-                  </p>
-                )}
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/8 p-4 text-sm">
+                <p className="min-w-0 grow basis-64">
+                  <strong>{s.example.title}</strong> <span className="text-muted-foreground">{s.example.text}</span>
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => loadExample("standard")}
+                    className={cn(buttonVariants({ variant: "outline", size: "md" }), "font-semibold")}
+                  >
+                    <Sparkles aria-hidden="true" />
+                    {s.example.load}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => loadExample("tax")}
+                    className={buttonVariants({ variant: "ghost", size: "md" })}
+                  >
+                    {s.example.loadTax}
+                  </button>
+                </div>
+                <p role="status" className="w-full text-low empty:hidden">
+                  {exampleNote}
+                </p>
+                <p className="w-full text-muted-foreground">
+                  {help.guideText}{" "}
+                  <Link href={links.guide} prefetch={false} className="font-medium text-primary hover:underline">
+                    {help.guide}
+                  </Link>
+                </p>
               </div>
             )}
-          </PreviewCard>
-          <section className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 text-sm">
-            <h3 className="font-semibold">{s.how.title}</h3>
-            <ol className="flex flex-col gap-2.5">
-              {[s.how.s1, audited ? s.how.s2Audited : s.how.s2, s.how.s3].map((line, i) => (
-                <li key={line} className="flex items-start gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/12 text-xs font-bold text-primary"
+
+            {step === 1 && (
+              <DetailsStep
+                s={s}
+                form={form}
+                chains={chains}
+                set={set}
+                locale={locale}
+                issueFor={(f) => errorText(issueFor(f, 1))}
+              />
+            )}
+            {step === 2 && (
+              <FeaturesStep
+                s={s}
+                form={form}
+                chain={chain}
+                setForm={setForm}
+                set={set}
+                issueFor={(f) => errorText(issueFor(f, 2))}
+              />
+            )}
+            {step === 3 && (
+              <ReviewStep
+                s={s}
+                form={form}
+                chain={chain}
+                salt={salt}
+                locale={locale}
+                isPro={isPro}
+                proAddress={plan.address}
+                issues={issues}
+                onEdit={(n) => go(n)}
+                onDone={(chainKey, hash) => router.push(`${links.doneBase}/${chainKey}/${hash}`)}
+                trustLine={trustLine}
+                scanner={scanner}
+              />
+            )}
+
+            {step !== 3 && (
+              <div className="flex flex-wrap justify-between gap-3">
+                {step > 1 ? (
+                  <button
+                    type="button"
+                    onClick={() => go((step - 1) as Step)}
+                    className={buttonVariants({ variant: "outline", size: "md" })}
                   >
-                    {i + 1}
-                  </span>
-                  <span className="pt-0.5">{line}</span>
-                </li>
-              ))}
-            </ol>
-          </section>
-        </aside>
+                    {s.nav.back}
+                  </button>
+                ) : (
+                  <span />
+                )}
+                <button
+                  type="button"
+                  onClick={() => go((step + 1) as Step)}
+                  className={cn(buttonVariants({ size: "md" }), "font-semibold")}
+                >
+                  {step === 2 ? s.nav.toReview : s.nav.toFeatures}
+                </button>
+              </div>
+            )}
+          </div>
+
+          <aside aria-label={s.preview.title} className="flex flex-col gap-4 lg:sticky lg:top-20">
+            <PreviewCard s={s} form={form} chain={chain} locale={locale}>
+              {step !== 3 && (
+                <div className="flex flex-col gap-2 border-t border-border pt-3">
+                  <h4 className="sr-only">{s.cost.title}</h4>
+                  <Row label={s.cost.fee}>
+                    {!kindState.configured ? (
+                      <span className="text-muted-foreground">
+                        {fill(s.cost.feeValue, { amount: chain.approved[form.kind], symbol: chain.symbol })}
+                      </span>
+                    ) : feeWei ? (
+                      <strong>{fill(s.cost.feeValue, { amount: coin(feeWei), symbol: chain.symbol })}</strong>
+                    ) : (
+                      <span className="text-muted-foreground">{s.cost.feeUnknown}</span>
+                    )}
+                  </Row>
+                  <Row label={s.cost.gas}>
+                    <span className="text-muted-foreground">{s.cost.gasLater}</span>
+                  </Row>
+                  {!kindState.configured && (
+                    <p className="text-muted-foreground">{fill(s.cost.notDeployed, { network: chain.name })}</p>
+                  )}
+                  {kindState.paused && <p className="text-high">{fill(s.cost.paused, { network: chain.name })}</p>}
+                  {proWei && !isPro && (
+                    <p className="text-muted-foreground">
+                      {fill(s.cost.pro, { amount: coin(proWei), symbol: chain.symbol })}{" "}
+                      <Link href={links.pro} className="font-medium text-primary hover:underline">
+                        {s.cost.seePro}
+                      </Link>
+                    </p>
+                  )}
+                </div>
+              )}
+            </PreviewCard>
+            <section className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 text-sm">
+              <h3 className="font-semibold">{s.how.title}</h3>
+              <ol className="flex flex-col gap-2.5">
+                {[s.how.s1, audited ? s.how.s2Audited : s.how.s2, s.how.s3].map((line, i) => (
+                  <li key={line} className="flex items-start gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/12 text-xs font-bold text-primary"
+                    >
+                      {i + 1}
+                    </span>
+                    <span className="pt-0.5">{line}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          </aside>
+        </div>
       </div>
-    </div>
+    </HelpProvider>
   );
 }
 
@@ -347,14 +365,14 @@ function Field({
   hint?: string;
   error?: string;
   /** Longer explanation behind a "?" button. */
-  info?: { text: string; moreInfo: string };
+  info?: { text: string; example?: string; learn?: string };
   children: ReactNode;
 }) {
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
       <div className="text-sm font-medium">
         <label htmlFor={id}>{label}</label>
-        {info && <InfoTip id={id} label={label} text={info.text} moreInfo={info.moreInfo} />}
+        {info && <InfoTip id={id} label={label} text={info.text} example={info.example} learn={info.learn} />}
       </div>
       {children}
       {hint && (
@@ -394,7 +412,7 @@ function DetailsStep({
         })
       : "";
   const d = s.details;
-  const info = (text: string) => ({ text, moreInfo: d.moreInfo });
+  const info = (text: string, example?: string, learn = "basics") => ({ text, example, learn });
   const groups = [
     { key: "main", title: d.mainnets, list: chains.filter((c) => !c.testnet) },
     { key: "test", title: d.testnets, list: chains.filter((c) => c.testnet) },
@@ -404,7 +422,7 @@ function DetailsStep({
       <fieldset className="flex min-w-0 flex-col gap-3">
         <legend className="mb-1 text-sm font-medium">
           {d.network}
-          <InfoTip id="tc-network" label={d.network} text={d.networkInfo} moreInfo={d.moreInfo} />
+          <InfoTip id="tc-network" label={d.network} text={d.networkInfo} example={d.examples.network} learn="before" />
           <span className="block text-xs font-normal text-muted-foreground">{d.networkHint}</span>
         </legend>
         {groups.map((g) => (
@@ -444,7 +462,13 @@ function DetailsStep({
       </fieldset>
       <div className="flex flex-col gap-5 sm:flex-row">
         <div className="min-w-0 flex-1">
-          <Field id="tc-name" label={d.name} hint={d.nameHint} error={issueFor("name")} info={info(d.nameInfo)}>
+          <Field
+            id="tc-name"
+            label={d.name}
+            hint={d.nameHint}
+            error={issueFor("name")}
+            info={info(d.nameInfo, d.examples.name)}
+          >
             <input
               id="tc-name"
               value={form.name}
@@ -463,7 +487,7 @@ function DetailsStep({
             label={d.symbol}
             hint={d.symbolHint}
             error={issueFor("symbol")}
-            info={info(d.symbolInfo)}
+            info={info(d.symbolInfo, d.examples.symbol)}
           >
             <input
               id="tc-symbol"
@@ -479,7 +503,13 @@ function DetailsStep({
           </Field>
         </div>
       </div>
-      <Field id="tc-supply" label={d.supply} hint={d.supplyNote} error={issueFor("supply")} info={info(d.supplyInfo)}>
+      <Field
+        id="tc-supply"
+        label={d.supply}
+        hint={d.supplyNote}
+        error={issueFor("supply")}
+        info={info(d.supplyInfo, d.examples.supply)}
+      >
         <div className="relative">
           <input
             id="tc-supply"
@@ -518,7 +548,7 @@ function DetailsStep({
             label={d.decimals}
             hint={d.decimalsHint}
             error={issueFor("decimals")}
-            info={info(d.decimalsInfo)}
+            info={info(d.decimalsInfo, d.examples.decimals)}
           >
             <select
               id="tc-decimals"
@@ -575,14 +605,51 @@ function Toggle({
   );
 }
 
-function OptionRow({ title, hint, children }: { title: ReactNode; hint?: string; children: ReactNode }) {
+interface Help {
+  id: string;
+  label: string;
+  text: string;
+  example?: string;
+  learn?: string;
+}
+
+const tip = (h: Help) => <InfoTip id={h.id} label={h.label} text={h.text} example={h.example} learn={h.learn} />;
+
+/** A gentle note next to a choice buyers often see as risky: it informs, it never blocks. */
+function Warn({ text }: { text: string | null | false }) {
+  if (!text) return null;
+  return (
+    <p role="note" className="flex w-full gap-2 rounded-lg border border-high/40 bg-high/8 p-3 text-xs">
+      <TriangleAlert aria-hidden="true" className="size-4 shrink-0 text-high" />
+      {text}
+    </p>
+  );
+}
+
+function OptionRow({
+  title,
+  hint,
+  help,
+  warn,
+  children,
+}: {
+  title: ReactNode;
+  hint?: string;
+  help?: Help;
+  warn?: string | null | false;
+  children: ReactNode;
+}) {
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border py-4 first:border-t-0 first:pt-0">
       <div className="flex min-w-48 flex-1 flex-col gap-0.5">
-        <span className="font-medium">{title}</span>
+        <span className="font-medium">
+          {title}
+          {help && tip(help)}
+        </span>
         {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
       </div>
       {children}
+      <Warn text={warn ?? null} />
     </div>
   );
 }
@@ -707,6 +774,17 @@ function FeaturesStep({
   issueFor: (field: FormField) => string;
 }) {
   const f = s.features;
+  const help = (key: keyof typeof f.info, label: string, learn: string): Help => ({
+    id: `tc-help-${key}`,
+    label,
+    text: f.info[key],
+    example: (f.examples as Record<string, string | undefined>)[key],
+    learn,
+  });
+  const num = (v: string) => Number(v.replace(",", "."));
+  const highTax = num(form.buyTax) > 5 || num(form.sellTax) > 5;
+  const tightLimits =
+    (form.maxTx.trim() !== "" && num(form.maxTx) < 1) || (form.maxWallet.trim() !== "" && num(form.maxWallet) < 2);
   const feeOf = (kind: TokenKind) => {
     const k = chain.kinds[kind];
     return fill(s.cost.feeValue, { amount: k.fee ? coin(k.fee) : chain.approved[kind], symbol: chain.symbol });
@@ -715,9 +793,10 @@ function FeaturesStep({
     <div className="flex flex-col gap-5">
       <fieldset className="rounded-2xl border border-border bg-card p-5">
         <legend className="sr-only">{f.type}</legend>
-        <p aria-hidden="true" className="mb-3 font-semibold">
-          {f.type}
-        </p>
+        <div className="mb-3 font-semibold">
+          <span aria-hidden="true">{f.type}</span>
+          {tip(help("type", f.type, "taxes"))}
+        </div>
         <div className="grid gap-3 sm:grid-cols-2">
           {(["standard", "tax"] as const).map((kind) => (
             <label
@@ -746,7 +825,12 @@ function FeaturesStep({
 
       <section className="rounded-2xl border border-border bg-card p-5">
         <h3 className="mb-3 font-semibold">{f.supplyTitle}</h3>
-        <OptionRow title={f.supplyType} hint={f.supplyTypeHint}>
+        <OptionRow
+          title={f.supplyType}
+          hint={f.supplyTypeHint}
+          help={help("supplyType", f.supplyType, "supply")}
+          warn={form.supplyType === "capped" && f.warn.capped}
+        >
           <div role="radiogroup" aria-label={f.supplyType} className="flex flex-wrap gap-4">
             {(["fixed", "capped"] as const).map((t) => (
               <label key={t} className="flex min-h-11 items-center gap-2">
@@ -766,7 +850,13 @@ function FeaturesStep({
         </OptionRow>
         {form.supplyType === "capped" && (
           <div className="pb-4">
-            <Field id="tc-cap" label={f.cap} hint={f.capHint} error={issueFor("cap")}>
+            <Field
+              id="tc-cap"
+              label={f.cap}
+              hint={f.capHint}
+              error={issueFor("cap")}
+              info={{ text: f.info.cap, example: f.examples.cap, learn: "supply" }}
+            >
               <input
                 id="tc-cap"
                 value={form.cap}
@@ -781,10 +871,19 @@ function FeaturesStep({
             </Field>
           </div>
         )}
-        <OptionRow title={<label htmlFor="tc-burn">{f.burn}</label>} hint={f.burnHint}>
+        <OptionRow
+          title={<label htmlFor="tc-burn">{f.burn}</label>}
+          hint={f.burnHint}
+          help={help("burn", f.burn, "supply")}
+        >
           <Toggle id="tc-burn" checked={form.burnable} onChange={(v) => set("burnable", v)} label={f.burn} />
         </OptionRow>
-        <OptionRow title={<label htmlFor="tc-owner">{f.owner}</label>} hint={f.ownerHint}>
+        <OptionRow
+          title={<label htmlFor="tc-owner">{f.owner}</label>}
+          hint={f.ownerHint}
+          help={help("owner", f.owner, "owner")}
+          warn={form.owner === "me" && f.warn.ownerKept}
+        >
           <select
             id="tc-owner"
             value={form.owner}
@@ -798,7 +897,13 @@ function FeaturesStep({
           </select>
         </OptionRow>
         <div className="border-t border-border pt-4">
-          <Field id="tc-recipient" label={f.recipient} hint={f.recipientHint} error={issueFor("recipient")}>
+          <Field
+            id="tc-recipient"
+            label={f.recipient}
+            hint={f.recipientHint}
+            error={issueFor("recipient")}
+            info={{ text: f.info.recipient, learn: "basics" }}
+          >
             <input
               id="tc-recipient"
               value={form.recipient}
@@ -820,6 +925,7 @@ function FeaturesStep({
           <section className="rounded-2xl border border-border bg-card p-5">
             <h3 className="font-semibold">{f.taxesTitle}</h3>
             <p className="mb-3 text-xs text-muted-foreground">{f.taxesHint}</p>
+            <Warn text={highTax && f.warn.highTax} />
             {(
               [
                 ["buyTax", f.buyTax, f.limitBuy],
@@ -827,7 +933,13 @@ function FeaturesStep({
                 ["transferTax", f.transferTax, f.limitTransfer],
               ] as const
             ).map(([key, label, limit]) => (
-              <OptionRow key={key} title={<label htmlFor={`tc-${key}`}>{label}</label>} hint={limit}>
+              <OptionRow
+                key={key}
+                title={<label htmlFor={`tc-${key}`}>{label}</label>}
+                hint={limit}
+                help={help(key, label, "taxes")}
+                warn={key === "transferTax" && num(form.transferTax) > 0 && f.warn.transferTax}
+              >
                 <div className="flex flex-col items-end">
                   <PercentInput
                     id={`tc-${key}`}
@@ -842,7 +954,10 @@ function FeaturesStep({
               </OptionRow>
             ))}
             <div className="flex flex-col gap-2 border-t border-border pt-4">
-              <span className="font-medium">{f.taxWallets}</span>
+              <span className="font-medium">
+                {f.taxWallets}
+                {tip(help("taxWallets", f.taxWallets, "taxes"))}
+              </span>
               <span className="text-xs text-muted-foreground">{f.taxWalletsHint}</span>
               <AddressList
                 idBase="tc-taxWallets"
@@ -872,13 +987,19 @@ function FeaturesStep({
           <section className="rounded-2xl border border-border bg-card p-5">
             <h3 className="font-semibold">{f.limitsTitle}</h3>
             <p className="mb-3 text-xs text-muted-foreground">{f.limitsHint}</p>
+            <Warn text={tightLimits && f.warn.tightLimits} />
             {(
               [
                 ["maxTx", f.maxTx, f.maxTxHint],
                 ["maxWallet", f.maxWallet, f.maxWalletHint],
               ] as const
             ).map(([key, label, hint]) => (
-              <OptionRow key={key} title={<label htmlFor={`tc-${key}`}>{label}</label>} hint={hint}>
+              <OptionRow
+                key={key}
+                title={<label htmlFor={`tc-${key}`}>{label}</label>}
+                hint={hint}
+                help={help(key, label, "limits")}
+              >
                 <div className="flex flex-col items-end">
                   <PercentInput
                     id={`tc-${key}`}
@@ -892,7 +1013,11 @@ function FeaturesStep({
                 </div>
               </OptionRow>
             ))}
-            <OptionRow title={<label htmlFor="tc-cooldown">{f.cooldown}</label>} hint={f.cooldownHint}>
+            <OptionRow
+              title={<label htmlFor="tc-cooldown">{f.cooldown}</label>}
+              hint={f.cooldownHint}
+              help={help("cooldown", f.cooldown, "limits")}
+            >
               <div className="flex flex-col items-end">
                 <span className="flex items-center gap-2">
                   <input
@@ -913,11 +1038,18 @@ function FeaturesStep({
                 </p>
               </div>
             </OptionRow>
-            <OptionRow title={f.tradingTitle} hint={form.owner === "none" ? f.tradingNoOwner : f.tradingText}>
+            <OptionRow
+              title={f.tradingTitle}
+              hint={form.owner === "none" ? f.tradingNoOwner : f.tradingText}
+              help={help("trading", f.tradingTitle, "limits")}
+            >
               <span className="text-sm font-medium">{form.owner === "none" ? f.tradingOpen : f.tradingClosed}</span>
             </OptionRow>
             <div className="flex flex-col gap-2 border-t border-border pt-4">
-              <span className="font-medium">{f.exempt}</span>
+              <span className="font-medium">
+                {f.exempt}
+                {tip(help("exempt", f.exempt, "taxes"))}
+              </span>
               <span className="text-xs text-muted-foreground">{f.exemptHint}</span>
               <AddressList
                 idBase="tc-exempt"
@@ -1056,6 +1188,7 @@ function ReviewStep({
   onEdit,
   onDone,
   trustLine,
+  scanner,
 }: {
   s: CreateStrings;
   form: TokenForm;
@@ -1068,6 +1201,7 @@ function ReviewStep({
   onEdit: (step: Step) => void;
   onDone: (chain: string, hash: string) => void;
   trustLine: TrustStrings["compact"];
+  scanner: ScannerView;
 }) {
   const r = s.review;
   const { state, openWallet, actions } = useWallet();
@@ -1201,7 +1335,7 @@ function ReviewStep({
           <KV label={r.nameSymbol}>
             <bdi>{form.name}</bdi> (<span className="technical">{form.symbol}</span>)
           </KV>
-          <KV label={r.supply}>
+          <KV label={r.supply} help={{ id: "tc-r-supply", label: r.supply, text: r.info.supply, learn: "supply" }}>
             <span className="technical">{nf.format(Number(supply))}</span>{" "}
             {form.supplyType === "fixed"
               ? r.fixed
@@ -1238,27 +1372,43 @@ function ReviewStep({
             )}
             {form.kind === "tax" && (
               <>
-                <KV label={r.taxes}>
+                <KV label={r.taxes} help={{ id: "tc-r-taxes", label: r.taxes, text: r.info.taxes, learn: "taxes" }}>
                   {fill(r.taxesValue, {
                     buy: pctText(form.buyTax),
                     sell: pctText(form.sellTax),
                     transfer: pctText(form.transferTax),
                   })}
                 </KV>
-                <KV label={r.limits}>
+                <KV
+                  label={r.limits}
+                  help={{ id: "tc-r-limits", label: r.limits, text: r.info.limits, learn: "limits" }}
+                >
                   {fill(r.limitsValue, { tx: limitText(form.maxTx), wallet: limitText(form.maxWallet) })}
                   {Number(form.cooldown || 0) > 0 ? ` · ${fill(r.cooldownValue, { seconds: form.cooldown })}` : ""}
                 </KV>
-                <KV label={r.trading}>{r.tradingClosed}</KV>
+                <KV
+                  label={r.trading}
+                  help={{ id: "tc-r-trading", label: r.trading, text: r.info.trading, learn: "limits" }}
+                >
+                  {r.tradingClosed}
+                </KV>
               </>
             )}
-            <KV label={r.ownership}>{r.ownershipMe}</KV>
+            <KV
+              label={r.ownership}
+              help={{ id: "tc-r-owner", label: r.ownership, text: r.info.ownership, learn: "owner" }}
+            >
+              {r.ownershipMe}
+            </KV>
           </dl>
         )}
       </section>
 
       <section className="flex flex-col gap-1 rounded-2xl border border-border bg-card p-5 text-sm">
-        <h3 className="mb-1 text-base font-semibold">{r.pay}</h3>
+        <h3 className="mb-1 text-base font-semibold">
+          {r.pay}
+          {tip({ id: "tc-r-pay", label: r.pay, text: r.info.pay, learn: "before" })}
+        </h3>
         <dl>
           <KV label={s.cost.fee}>
             {fee ? (
@@ -1288,6 +1438,25 @@ function ReviewStep({
         {passNote === "failed" && <p className="text-high">{s.errors.passFailed}</p>}
         {passNote === "other-wallet" && <p className="text-muted-foreground">{s.cost.proOtherWallet}</p>}
         <p className="mt-1 text-xs text-muted-foreground">{s.cost.treasuryNote}</p>
+      </section>
+
+      <BuyersBox s={s} form={form} scanner={scanner} />
+
+      <section className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 text-sm">
+        <h3 className="text-base font-semibold">{r.how.title}</h3>
+        <ol className="flex flex-col gap-2.5">
+          {[r.how.s1, r.how.s2, r.how.s3, r.how.s4].map((line, i) => (
+            <li key={line} className="flex items-start gap-3">
+              <span
+                aria-hidden="true"
+                className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/12 text-xs font-bold text-primary"
+              >
+                {i + 1}
+              </span>
+              <span className="pt-0.5">{line}</span>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 text-sm">
@@ -1399,11 +1568,66 @@ function ReviewStep({
   );
 }
 
-function KV({ label, children }: { label: string; children: ReactNode }) {
+function KV({ label, help, children }: { label: string; help?: Help; children: ReactNode }) {
   return (
     <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-border py-2.5 first:border-t-0">
-      <dt className="text-muted-foreground">{label}</dt>
+      <dt className="text-muted-foreground">
+        {label}
+        {help && tip(help)}
+      </dt>
       <dd className="text-end">{children}</dd>
     </div>
+  );
+}
+
+/** Plain-words preview of what CRYPY's token scanner will show buyers (see lib/token-creator/buyers.ts). */
+function BuyersBox({ s, form, scanner }: { s: CreateStrings; form: TokenForm; scanner: ScannerView }) {
+  const b = s.buyers;
+  const checks = buyerChecks(form, scanner.powers[form.kind]);
+  const titleOf = (id: string, passed: boolean): string => {
+    const [group, power] = id.split(".");
+    const entry = group === "power" ? scanner.checks.power[power as keyof ScannerChecks["power"]] : scanner.checks[group as keyof ScannerChecks];
+    const texts = entry as { risk?: { title: string }; pass?: { title: string } } | undefined;
+    return (passed ? texts?.pass?.title : texts?.risk?.title) ?? id;
+  };
+  return (
+    <section
+      aria-labelledby="tc-buyers"
+      className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 text-sm"
+    >
+      <div>
+        <h3 id="tc-buyers" className="text-base font-semibold">
+          {b.title}
+        </h3>
+        <p className="mt-1 text-xs text-muted-foreground">{b.intro}</p>
+      </div>
+      <ul className="flex flex-col gap-2">
+        {checks.map((c) => (
+          <li key={c.id} className="flex flex-wrap items-center justify-between gap-2">
+            <span>
+              {fill(titleOf(c.id, c.severity === null), c.values ?? {})}
+              {c.untilOpen && <span className="text-muted-foreground"> · {b.untilOpen}</span>}
+            </span>
+            <span
+              className={cn(
+                "rounded-full px-2.5 py-0.5 text-xs font-semibold",
+                c.severity === null
+                  ? "bg-low/15 text-low"
+                  : c.severity === "low"
+                    ? "bg-muted text-muted-foreground"
+                    : "bg-high/15 text-high",
+              )}
+            >
+              {c.severity === null ? b.levels.pass : b.levels[c.severity as "low" | "medium" | "high"]}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <ul className="flex flex-col gap-1 border-t border-border pt-3 text-xs text-muted-foreground">
+        {form.owner === "me" && <li>{b.renounceNote}</li>}
+        <li>{b.later}</li>
+        <li>{b.madeWith}</li>
+      </ul>
+    </section>
   );
 }

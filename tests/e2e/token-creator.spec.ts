@@ -57,10 +57,10 @@ test("the create page checks each step, previews the token and keeps Create off 
   // Step 2: a token with taxes shows its rules in the preview.
   await expect(main.getByRole("heading", { name: /Step 2/ })).toBeVisible();
   await main.getByRole("radio", { name: /Token with taxes/ }).check();
-  await main.getByLabel("Buy tax (%)").fill("12");
+  await main.getByRole("textbox", { name: "Buy tax (%)" }).fill("12");
   await main.getByRole("button", { name: "Next: Review" }).click();
   await expect(main.getByText("The buy tax can be at most 10%.")).toBeVisible();
-  await main.getByLabel("Buy tax (%)").fill("0");
+  await main.getByRole("textbox", { name: "Buy tax (%)" }).fill("0");
   await expect(preview).toContainText("This token can never");
   await expect(preview).toContainText("block anyone from selling");
   await main.getByRole("button", { name: "Next: Review" }).click();
@@ -69,6 +69,27 @@ test("the create page checks each step, previews the token and keeps Create off 
   await expect(main.getByRole("heading", { name: /Step 3/ })).toBeVisible();
   await expect(main.getByText("Token creation isn't open on BNB Chain yet.").first()).toBeVisible();
   await expect(main.getByTestId("tc-create")).toBeDisabled();
+  // "What buyers will see" previews the token scanner's own checks and levels, never a verdict.
+  const buyers = main.getByRole("region", { name: "What buyers will see" });
+  await expect(buyers).toContainText("Owner can mint new tokens");
+  await expect(buyers).not.toContainText(/\bsafe\b/i);
+  await expect(main.getByRole("heading", { name: "What happens when you press Create" })).toBeVisible();
+});
+
+test("the beginner guide explains each choice and the help panels link to it", async ({ page }) => {
+  await page.goto("/en/token-creator/guide");
+  const main = page.locator("#main");
+  await expect(main.getByRole("heading", { level: 1 })).toBeVisible();
+  for (const id of ["before", "supply", "owner", "taxes", "liquidity", "lock", "renounce", "glossary"])
+    await expect(main.locator(`section#${id}`)).toBeVisible();
+  const robots = await page.locator('meta[name="robots"]').getAttribute("content");
+  expect(robots).toContain("noindex");
+  await page.goto("/en/token-creator/new");
+  await main.getByRole("button", { name: "More about: Symbol" }).click();
+  await expect(main.getByRole("link", { name: "Learn more" }).first()).toHaveAttribute(
+    "href",
+    /\/token-creator\/guide#basics$/,
+  );
 });
 
 test("My tokens asks for a wallet, and a result link says creation isn't open yet", async ({ page }) => {

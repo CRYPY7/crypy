@@ -119,6 +119,12 @@ async function CreateContent({ searchParams }: Pick<Props, "searchParams">) {
         locale={locale}
         today={todayUtc()}
         prefill={prefill}
+        help={{
+          moreInfo: t.raw("tools.token-lock.create.help.moreInfo") as string,
+          example: t("tools.token-creator.help.example"),
+          learnMore: t("tools.token-creator.help.learnMore"),
+          guide: localePath(locale, "/token-creator/guide"),
+        }}
         links={{
           pro: localePath(locale, "/pro"),
           lockBase: localePath(locale, "/token-lock"),

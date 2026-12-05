@@ -22,6 +22,7 @@ import { fill, inputClass } from "../shared/ui";
 import { coinAmount, lockDate, percentScale, sharePercent, tokenAmount } from "./format";
 import { ScheduleChart } from "./schedule-chart";
 import type { LockCreateStrings } from "./strings";
+import { type HelpStrings, HelpProvider, InfoTip } from "../token-creator/info-tip";
 
 export interface LockChainOption {
   key: TcChainKey;
@@ -73,6 +74,7 @@ export function CreateLock({
   today,
   links,
   prefill = null,
+  help,
 }: {
   chains: LockChainOption[];
   strings: LockCreateStrings;
@@ -82,6 +84,8 @@ export function CreateLock({
   links: { pro: string; lockBase: string; tokenBase: string; mine: string };
   /** From a link (e.g. the Token Creator result page): network and token to lock, still checked like typed input. */
   prefill?: { chain: TcChainKey; token: string } | null;
+  /** Words of the "?" panels and the guide their "Learn more" links open. */
+  help: HelpStrings;
 }) {
   const router = useRouter();
   const { state, openWallet, actions } = useWallet();
@@ -324,400 +328,410 @@ export function CreateLock({
   const approveDone = result?.tested === true && !result.needsApproval;
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[1.4fr_1fr]">
-      <div className="flex min-w-0 flex-col gap-5">
-        {/* 1. Token */}
-        <Section n={1} title={s.sections.token}>
-          {chains.length > 1 && (
-            <Field id="tl-chain" label={s.network}>
-              <select
-                id="tl-chain"
-                value={chain.key}
-                onChange={(e) => setChainKey(e.target.value as TcChainKey)}
-                className={inputClass}
-              >
-                {chains.map((c) => (
-                  <option key={c.key} value={c.key}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-            </Field>
-          )}
-          <Field id="tl-token" label={s.token.label} hint={s.token.hint} error={issueText("token")}>
-            <input
-              id="tl-token"
-              value={tokenText}
-              onChange={(e) => setTokenText(e.target.value)}
-              onBlur={() => touch("token")}
-              placeholder={s.token.placeholder}
-              spellCheck={false}
-              autoComplete="off"
-              aria-describedby="tl-token-error tl-token-hint"
-              className={cn(inputClass, "technical")}
-            />
-          </Field>
-          {info.status === "loading" && (
-            <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Loader2 aria-hidden="true" className="size-4 animate-spin" />
-              {s.token.checking}
-            </p>
-          )}
-          {(info.status === "notContract" || info.status === "notToken" || info.status === "error") && (
-            <p role="alert" className="text-sm text-critical">
-              {info.status === "notContract"
-                ? fill(s.token.notContract, { network: chain.name })
-                : info.status === "notToken"
-                  ? s.token.notToken
-                  : s.token.error}
-            </p>
-          )}
-          {tokenInfo && (
-            <div className="flex flex-wrap items-center gap-4 rounded-xl border border-border bg-muted/40 p-4">
-              <span
-                aria-hidden="true"
-                className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/12 font-bold text-primary"
-              >
-                {(symbol || "?").slice(0, 1)}
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="font-semibold">
-                  <bdi>{tokenInfo.meta.name || s.token.unnamed}</bdi>{" "}
-                  {symbol && <span className="technical text-muted-foreground">{symbol}</span>}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  {tokenInfo.meta.lp
-                    ? fill(s.token.lp, { pair: `${tokenInfo.meta.lp.symbol0}/${tokenInfo.meta.lp.symbol1}` })
-                    : s.token.erc20}{" "}
-                  ·{" "}
-                  <Link
-                    href={
-                      chain.testnetExplorer
-                        ? `${chain.testnetExplorer}/token/${tokenInfo.meta.token}`
-                        : `${links.tokenBase}/${chain.key}/${tokenInfo.meta.token}`
-                    }
-                    prefetch={false}
-                    target="_blank"
-                    className="font-medium text-primary hover:underline"
-                  >
-                    {s.token.open}
-                  </Link>
-                </p>
-              </div>
-              <div className="text-end text-sm">
-                <p className="text-muted-foreground">{s.token.balance}</p>
-                <p className="technical font-semibold">
-                  {balance !== null ? `${tokenAmount(String(balance), decimals, locale)} ${symbol}` : "—"}
-                </p>
-              </div>
-              {balance === null && <p className="w-full text-xs text-muted-foreground">{s.token.balanceUnknown}</p>}
-            </div>
-          )}
-        </Section>
-
-        {/* 2. Amount */}
-        <Section n={2} title={s.sections.amount}>
-          <Field id="tl-amount" label={s.amount.label} error={issueText("amount")}>
-            <div className="relative">
+    <HelpProvider strings={help}>
+      <div className="grid items-start gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <div className="flex min-w-0 flex-col gap-5">
+          {/* 1. Token */}
+          <Section n={1} title={s.sections.token} help={{ text: s.help.token, example: s.help.tokenExample }}>
+            {chains.length > 1 && (
+              <Field id="tl-chain" label={s.network}>
+                <select
+                  id="tl-chain"
+                  value={chain.key}
+                  onChange={(e) => setChainKey(e.target.value as TcChainKey)}
+                  className={inputClass}
+                >
+                  {chains.map((c) => (
+                    <option key={c.key} value={c.key}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+            )}
+            <Field id="tl-token" label={s.token.label} hint={s.token.hint} error={issueText("token")}>
               <input
-                id="tl-amount"
-                inputMode="decimal"
-                value={amount}
-                onChange={(e) => {
-                  setAmount(e.target.value);
-                  touch("amount");
-                }}
-                placeholder="0"
+                id="tl-token"
+                value={tokenText}
+                onChange={(e) => setTokenText(e.target.value)}
+                onBlur={() => touch("token")}
+                placeholder={s.token.placeholder}
+                spellCheck={false}
                 autoComplete="off"
-                aria-describedby="tl-amount-error"
-                className={cn(inputClass, "technical h-14 pe-24 text-2xl font-semibold")}
+                aria-describedby="tl-token-error tl-token-hint"
+                className={cn(inputClass, "technical")}
               />
-              {symbol && (
-                <span className="technical pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 text-muted-foreground">
-                  {symbol}
+            </Field>
+            {info.status === "loading" && (
+              <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
+                <Loader2 aria-hidden="true" className="size-4 animate-spin" />
+                {s.token.checking}
+              </p>
+            )}
+            {(info.status === "notContract" || info.status === "notToken" || info.status === "error") && (
+              <p role="alert" className="text-sm text-critical">
+                {info.status === "notContract"
+                  ? fill(s.token.notContract, { network: chain.name })
+                  : info.status === "notToken"
+                    ? s.token.notToken
+                    : s.token.error}
+              </p>
+            )}
+            {tokenInfo && (
+              <div className="flex flex-wrap items-center gap-4 rounded-xl border border-border bg-muted/40 p-4">
+                <span
+                  aria-hidden="true"
+                  className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/12 font-bold text-primary"
+                >
+                  {(symbol || "?").slice(0, 1)}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold">
+                    <bdi>{tokenInfo.meta.name || s.token.unnamed}</bdi>{" "}
+                    {symbol && <span className="technical text-muted-foreground">{symbol}</span>}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {tokenInfo.meta.lp
+                      ? fill(s.token.lp, { pair: `${tokenInfo.meta.lp.symbol0}/${tokenInfo.meta.lp.symbol1}` })
+                      : s.token.erc20}{" "}
+                    ·{" "}
+                    <Link
+                      href={
+                        chain.testnetExplorer
+                          ? `${chain.testnetExplorer}/token/${tokenInfo.meta.token}`
+                          : `${links.tokenBase}/${chain.key}/${tokenInfo.meta.token}`
+                      }
+                      prefetch={false}
+                      target="_blank"
+                      className="font-medium text-primary hover:underline"
+                    >
+                      {s.token.open}
+                    </Link>
+                  </p>
+                </div>
+                <div className="text-end text-sm">
+                  <p className="text-muted-foreground">{s.token.balance}</p>
+                  <p className="technical font-semibold">
+                    {balance !== null ? `${tokenAmount(String(balance), decimals, locale)} ${symbol}` : "—"}
+                  </p>
+                </div>
+                {balance === null && <p className="w-full text-xs text-muted-foreground">{s.token.balanceUnknown}</p>}
+              </div>
+            )}
+          </Section>
+
+          {/* 2. Amount */}
+          <Section n={2} title={s.sections.amount} help={{ text: s.help.amount, example: s.help.amountExample }}>
+            <Field id="tl-amount" label={s.amount.label} error={issueText("amount")}>
+              <div className="relative">
+                <input
+                  id="tl-amount"
+                  inputMode="decimal"
+                  value={amount}
+                  onChange={(e) => {
+                    setAmount(e.target.value);
+                    touch("amount");
+                  }}
+                  placeholder="0"
+                  autoComplete="off"
+                  aria-describedby="tl-amount-error"
+                  className={cn(inputClass, "technical h-14 pe-24 text-2xl font-semibold")}
+                />
+                {symbol && (
+                  <span className="technical pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 text-muted-foreground">
+                    {symbol}
+                  </span>
+                )}
+              </div>
+            </Field>
+            <div className="flex flex-wrap items-center gap-2">
+              {SHARES.map((share) => (
+                <button
+                  key={share}
+                  type="button"
+                  disabled={balance === null}
+                  onClick={() =>
+                    balance !== null && setAmount(tokenAmountPlain((balance * BigInt(share)) / 100n, decimals))
+                  }
+                  className={buttonVariants({ variant: "outline", size: "sm" })}
+                >
+                  {new Intl.NumberFormat(locale, { style: "percent" }).format(share / 100)}
+                </button>
+              ))}
+              <button
+                type="button"
+                disabled={balance === null}
+                onClick={() => balance !== null && setAmount(tokenAmountPlain(balance, decimals))}
+                className={buttonVariants({ variant: "outline", size: "sm" })}
+              >
+                {s.amount.max}
+              </button>
+              {supplyShare && (
+                <span className="ms-auto text-sm text-muted-foreground">
+                  {fill(s.amount.ofSupply, { percent: supplyShare })}
                 </span>
               )}
             </div>
-          </Field>
-          <div className="flex flex-wrap items-center gap-2">
-            {SHARES.map((share) => (
-              <button
-                key={share}
-                type="button"
-                disabled={balance === null}
-                onClick={() =>
-                  balance !== null && setAmount(tokenAmountPlain((balance * BigInt(share)) / 100n, decimals))
-                }
-                className={buttonVariants({ variant: "outline", size: "sm" })}
-              >
-                {new Intl.NumberFormat(locale, { style: "percent" }).format(share / 100)}
-              </button>
-            ))}
-            <button
-              type="button"
-              disabled={balance === null}
-              onClick={() => balance !== null && setAmount(tokenAmountPlain(balance, decimals))}
-              className={buttonVariants({ variant: "outline", size: "sm" })}
-            >
-              {s.amount.max}
-            </button>
-            {supplyShare && (
-              <span className="ms-auto text-sm text-muted-foreground">
-                {fill(s.amount.ofSupply, { percent: supplyShare })}
-              </span>
-            )}
-          </div>
-        </Section>
+          </Section>
 
-        {/* 3. Unlock schedule */}
-        <Section n={3} title={s.sections.schedule}>
-          <div role="group" aria-label={s.schedule.label} className="flex w-fit rounded-lg border border-border p-1">
-            {([false, true] as const).map((g) => (
-              <button
-                key={String(g)}
-                type="button"
-                aria-pressed={gradual === g}
-                onClick={() => setGradual(g)}
-                className={cn(
-                  "h-9 rounded-md px-4 text-sm",
-                  gradual === g ? "bg-primary/12 font-semibold text-primary" : "text-muted-foreground",
-                )}
-              >
-                {g ? s.schedule.gradual : s.schedule.once}
-              </button>
-            ))}
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {gradual && (
-              <Field id="tl-start" label={s.schedule.start} error={issueText("start")}>
+          {/* 3. Unlock schedule */}
+          <Section n={3} title={s.sections.schedule} help={{ text: s.help.schedule, example: s.help.scheduleExample }}>
+            <div role="group" aria-label={s.schedule.label} className="flex w-fit rounded-lg border border-border p-1">
+              {([false, true] as const).map((g) => (
+                <button
+                  key={String(g)}
+                  type="button"
+                  aria-pressed={gradual === g}
+                  onClick={() => setGradual(g)}
+                  className={cn(
+                    "h-9 rounded-md px-4 text-sm",
+                    gradual === g ? "bg-primary/12 font-semibold text-primary" : "text-muted-foreground",
+                  )}
+                >
+                  {g ? s.schedule.gradual : s.schedule.once}
+                </button>
+              ))}
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {gradual && (
+                <Field id="tl-start" label={s.schedule.start} error={issueText("start")}>
+                  <input
+                    id="tl-start"
+                    type="date"
+                    value={start}
+                    min={secondsToDate(today + DAY)}
+                    onChange={(e) => {
+                      setStart(e.target.value);
+                      touch("start");
+                    }}
+                    aria-describedby="tl-start-error"
+                    className={inputClass}
+                  />
+                </Field>
+              )}
+              <Field id="tl-end" label={gradual ? s.schedule.end : s.schedule.unlockDate} error={issueText("end")}>
                 <input
-                  id="tl-start"
+                  id="tl-end"
                   type="date"
-                  value={start}
+                  value={endDate}
                   min={secondsToDate(today + DAY)}
                   onChange={(e) => {
-                    setStart(e.target.value);
-                    touch("start");
+                    if (gradual) setGradualEnd(e.target.value);
+                    else setEnd(e.target.value);
+                    touch("end");
                   }}
-                  aria-describedby="tl-start-error"
+                  aria-describedby="tl-end-error"
                   className={inputClass}
                 />
               </Field>
+            </div>
+            {chartTimes && (
+              <ScheduleChart
+                times={chartTimes}
+                from={today}
+                today={today}
+                todayLabel={s.schedule.today}
+                label={s.schedule.chartLabel}
+                scale={percentScale(locale)}
+                dates={{ from: fmt(today), start: fmt(chartTimes.start), end: fmt(chartTimes.end) }}
+              />
             )}
-            <Field id="tl-end" label={gradual ? s.schedule.end : s.schedule.unlockDate} error={issueText("end")}>
+            {caption && <p className="text-sm">{caption}</p>}
+            <p className="text-xs text-muted-foreground">{s.schedule.utc}</p>
+          </Section>
+
+          {/* 4. Withdrawal wallet */}
+          <Section n={4} title={s.sections.owner} help={{ text: s.help.owner, example: s.help.ownerExample }}>
+            <Field id="tl-owner" label={s.owner.label} hint={s.owner.hint} error={issueText("owner")}>
               <input
-                id="tl-end"
-                type="date"
-                value={endDate}
-                min={secondsToDate(today + DAY)}
-                onChange={(e) => {
-                  if (gradual) setGradualEnd(e.target.value);
-                  else setEnd(e.target.value);
-                  touch("end");
-                }}
-                aria-describedby="tl-end-error"
-                className={inputClass}
+                id="tl-owner"
+                value={owner}
+                onChange={(e) => setOwnerText(e.target.value)}
+                onBlur={() => touch("owner")}
+                placeholder={s.token.placeholder}
+                spellCheck={false}
+                autoComplete="off"
+                aria-describedby="tl-owner-error tl-owner-hint"
+                className={cn(inputClass, "technical")}
               />
             </Field>
-          </div>
-          {chartTimes && (
-            <ScheduleChart
-              times={chartTimes}
-              from={today}
-              today={today}
-              todayLabel={s.schedule.today}
-              label={s.schedule.chartLabel}
-              scale={percentScale(locale)}
-              dates={{ from: fmt(today), start: fmt(chartTimes.start), end: fmt(chartTimes.end) }}
-            />
-          )}
-          {caption && <p className="text-sm">{caption}</p>}
-          <p className="text-xs text-muted-foreground">{s.schedule.utc}</p>
-        </Section>
-
-        {/* 4. Withdrawal wallet */}
-        <Section n={4} title={s.sections.owner}>
-          <Field id="tl-owner" label={s.owner.label} hint={s.owner.hint} error={issueText("owner")}>
-            <input
-              id="tl-owner"
-              value={owner}
-              onChange={(e) => setOwnerText(e.target.value)}
-              onBlur={() => touch("owner")}
-              placeholder={s.token.placeholder}
-              spellCheck={false}
-              autoComplete="off"
-              aria-describedby="tl-owner-error tl-owner-hint"
-              className={cn(inputClass, "technical")}
-            />
-          </Field>
-          {address && owner.toLowerCase() !== address.toLowerCase() && (
-            <button
-              type="button"
-              onClick={() => setOwnerText(null)}
-              className="w-fit text-sm font-medium text-primary hover:underline"
-            >
-              {s.owner.useMine}
-            </button>
-          )}
-        </Section>
-      </div>
-
-      {/* Lock summary */}
-      <aside aria-label={s.summary.title} className="flex flex-col gap-4 lg:sticky lg:top-20">
-        <section className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 text-sm">
-          <h2 className="text-base font-semibold">{s.summary.title}</h2>
-          <dl>
-            <KV label={s.summary.token}>
-              {tokenInfo ? <bdi>{symbol || shortenId(tokenInfo.meta.token, 8, 6)}</bdi> : "—"}
-            </KV>
-            <KV label={s.summary.amount}>
-              {amountText ? (
-                <span className="technical font-semibold">
-                  {amountText} {symbol}
-                </span>
-              ) : (
-                "—"
-              )}
-            </KV>
-            <KV label={s.summary.unlocks}>
-              {times && times.end > today
-                ? gradual
-                  ? fill(s.summary.unlocksGradual, { start: fmt(times.start), end: fmt(times.end) })
-                  : fill(s.summary.unlocksOnce, { date: fmt(times.end) })
-                : "—"}
-            </KV>
-            <KV label={s.summary.owner}>
-              {ADDRESS.test(owner.trim()) ? (
-                <>
-                  <span className="technical">{shortenId(owner.trim(), 8, 6)}</span>
-                  {address && owner.trim().toLowerCase() === address.toLowerCase() ? ` ${s.summary.you}` : ""}
-                </>
-              ) : (
-                "—"
-              )}
-            </KV>
-            <KV label={s.summary.fee}>
-              <strong className={chain.configured ? undefined : "font-normal text-muted-foreground"}>{feeText}</strong>
-            </KV>
-            <KV label={s.summary.gas}>
-              {result?.gasCost ? (
-                fill(s.summary.gasValue, { amount: coinAmount(result.gasCost, locale), symbol: chain.symbol })
-              ) : (
-                <span className="text-muted-foreground">{s.summary.gasLater}</span>
-              )}
-            </KV>
-          </dl>
-
-          <div className="flex flex-col gap-2">
-            <h3 className="text-sm font-medium text-muted-foreground">{s.summary.stepsTitle}</h3>
-            <ol className="flex flex-col gap-2">
-              <StepItem n={1} done={approveDone} active={busy === "approve" || busy === "approving"}>
-                {fill(s.summary.stepApprove, { symbol: symbol || s.summary.token })}
-                <span className="block text-xs text-muted-foreground">
-                  {approveDone
-                    ? s.summary.stepApproveDone
-                    : fill(s.summary.stepApproveHint, { amount: amountText ? `${amountText} ${symbol}` : "—" })}
-                </span>
-              </StepItem>
-              <StepItem n={2} done={false} active={busy === "testing" || busy === "confirm" || busy === "pending"}>
-                {s.summary.stepLock}
-              </StepItem>
-            </ol>
-          </div>
-
-          {preview.status === "checking" && (
-            <p role="status" className="flex items-center gap-2 text-muted-foreground">
-              <Loader2 aria-hidden="true" className="size-4 animate-spin" />
-              {s.summary.checking}
-            </p>
-          )}
-          {result && !problem && (
-            <p role="status" className="flex items-center gap-2 rounded-lg bg-low/10 p-3 text-low">
-              <Check aria-hidden="true" className="size-4 shrink-0" />
-              {result.needsApproval ? s.summary.needsApproval : s.summary.ready}
-            </p>
-          )}
-          {problem && (
-            <div role="alert" className="flex flex-col gap-2 rounded-lg bg-critical/8 p-3">
-              <span>{problem}</span>
+            {address && owner.toLowerCase() !== address.toLowerCase() && (
               <button
                 type="button"
-                onClick={() => setRetry((n) => n + 1)}
-                className={cn(buttonVariants({ variant: "outline", size: "md" }), "self-start")}
+                onClick={() => setOwnerText(null)}
+                className="w-fit text-sm font-medium text-primary hover:underline"
               >
-                {s.summary.retest}
+                {s.owner.useMine}
               </button>
-            </div>
-          )}
+            )}
+          </Section>
+        </div>
 
-          {!chain.configured || chain.paused ? (
-            <>
-              {/* No lock contract on this network (or locking paused): the button is shown, but stays off. */}
+        {/* Lock summary */}
+        <aside aria-label={s.summary.title} className="flex flex-col gap-4 lg:sticky lg:top-20">
+          <section className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 text-sm">
+            <h2 className="text-base font-semibold">{s.summary.title}</h2>
+            <dl>
+              <KV label={s.summary.token}>
+                {tokenInfo ? <bdi>{symbol || shortenId(tokenInfo.meta.token, 8, 6)}</bdi> : "—"}
+              </KV>
+              <KV label={s.summary.amount}>
+                {amountText ? (
+                  <span className="technical font-semibold">
+                    {amountText} {symbol}
+                  </span>
+                ) : (
+                  "—"
+                )}
+              </KV>
+              <KV label={s.summary.unlocks}>
+                {times && times.end > today
+                  ? gradual
+                    ? fill(s.summary.unlocksGradual, { start: fmt(times.start), end: fmt(times.end) })
+                    : fill(s.summary.unlocksOnce, { date: fmt(times.end) })
+                  : "—"}
+              </KV>
+              <KV label={s.summary.owner}>
+                {ADDRESS.test(owner.trim()) ? (
+                  <>
+                    <span className="technical">{shortenId(owner.trim(), 8, 6)}</span>
+                    {address && owner.trim().toLowerCase() === address.toLowerCase() ? ` ${s.summary.you}` : ""}
+                  </>
+                ) : (
+                  "—"
+                )}
+              </KV>
+              <KV label={s.summary.fee}>
+                <strong className={chain.configured ? undefined : "font-normal text-muted-foreground"}>
+                  {feeText}
+                </strong>
+              </KV>
+              <KV label={s.summary.gas}>
+                {result?.gasCost ? (
+                  fill(s.summary.gasValue, { amount: coinAmount(result.gasCost, locale), symbol: chain.symbol })
+                ) : (
+                  <span className="text-muted-foreground">{s.summary.gasLater}</span>
+                )}
+              </KV>
+            </dl>
+
+            <div className="flex flex-col gap-2">
+              <h3 className="text-sm font-medium text-muted-foreground">{s.summary.stepsTitle}</h3>
+              <ol className="flex flex-col gap-2">
+                <StepItem n={1} done={approveDone} active={busy === "approve" || busy === "approving"}>
+                  {fill(s.summary.stepApprove, { symbol: symbol || s.summary.token })}
+                  <span className="block text-xs text-muted-foreground">
+                    {approveDone
+                      ? s.summary.stepApproveDone
+                      : fill(s.summary.stepApproveHint, { amount: amountText ? `${amountText} ${symbol}` : "—" })}
+                  </span>
+                </StepItem>
+                <StepItem n={2} done={false} active={busy === "testing" || busy === "confirm" || busy === "pending"}>
+                  {s.summary.stepLock}
+                </StepItem>
+              </ol>
+            </div>
+
+            {preview.status === "checking" && (
+              <p role="status" className="flex items-center gap-2 text-muted-foreground">
+                <Loader2 aria-hidden="true" className="size-4 animate-spin" />
+                {s.summary.checking}
+              </p>
+            )}
+            {result && !problem && (
+              <p role="status" className="flex items-center gap-2 rounded-lg bg-low/10 p-3 text-low">
+                <Check aria-hidden="true" className="size-4 shrink-0" />
+                {result.needsApproval ? s.summary.needsApproval : s.summary.ready}
+              </p>
+            )}
+            {problem && (
+              <div role="alert" className="flex flex-col gap-2 rounded-lg bg-critical/8 p-3">
+                <span>{problem}</span>
+                <button
+                  type="button"
+                  onClick={() => setRetry((n) => n + 1)}
+                  className={cn(buttonVariants({ variant: "outline", size: "md" }), "self-start")}
+                >
+                  {s.summary.retest}
+                </button>
+              </div>
+            )}
+
+            {!chain.configured || chain.paused ? (
+              <>
+                {/* No lock contract on this network (or locking paused): the button is shown, but stays off. */}
+                <button
+                  type="button"
+                  disabled
+                  data-testid="tl-lock"
+                  className={cn(buttonVariants({ size: "xl" }), "font-bold")}
+                >
+                  {lockLabel}
+                </button>
+                <p className={chain.paused ? "text-high" : "text-muted-foreground"}>
+                  {fill(chain.paused ? s.summary.paused : s.summary.notDeployed, { network: chain.name })}
+                </p>
+              </>
+            ) : !address ? (
               <button
                 type="button"
-                disabled
+                onClick={openWallet}
+                className={cn(buttonVariants({ size: "xl" }), "font-semibold")}
+              >
+                {s.summary.connect}
+              </button>
+            ) : (
+              <button
+                type="button"
                 data-testid="tl-lock"
+                disabled={Boolean(busy) || Boolean(problem) || preview.status === "checking"}
+                onClick={() => void lock()}
                 className={cn(buttonVariants({ size: "xl" }), "font-bold")}
               >
-                {lockLabel}
+                {busy ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
+                {busy
+                  ? s.status[busy]
+                  : onChain
+                    ? lockLabel
+                    : `${lockLabel} · ${fill(s.summary.onNetwork, { network: chain.name })}`}
               </button>
-              <p className={chain.paused ? "text-high" : "text-muted-foreground"}>
-                {fill(chain.paused ? s.summary.paused : s.summary.notDeployed, { network: chain.name })}
+            )}
+            {shown && (tokenIssue || issues.length > 0) && (
+              <p role="alert" className="text-critical">
+                {s.summary.fixForm}
               </p>
-            </>
-          ) : !address ? (
-            <button type="button" onClick={openWallet} className={cn(buttonVariants({ size: "xl" }), "font-semibold")}>
-              {s.summary.connect}
-            </button>
-          ) : (
-            <button
-              type="button"
-              data-testid="tl-lock"
-              disabled={Boolean(busy) || Boolean(problem) || preview.status === "checking"}
-              onClick={() => void lock()}
-              className={cn(buttonVariants({ size: "xl" }), "font-bold")}
-            >
-              {busy ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
-              {busy
-                ? s.status[busy]
-                : onChain
-                  ? lockLabel
-                  : `${lockLabel} · ${fill(s.summary.onNetwork, { network: chain.name })}`}
-            </button>
-          )}
-          {shown && (tokenIssue || issues.length > 0) && (
-            <p role="alert" className="text-critical">
-              {s.summary.fixForm}
+            )}
+            {error && (
+              <p role="alert" className="text-critical">
+                {error}
+              </p>
+            )}
+            {notice && (
+              <p role="status">
+                {notice}{" "}
+                <Link href={links.mine} prefetch={false} className="font-medium text-primary hover:underline">
+                  {s.summary.mine}
+                </Link>
+              </p>
+            )}
+            {passNote === "applied" && <p className="text-low">{s.summary.proApplied}</p>}
+            {passNote === "failed" && <p className="text-high">{s.errors.passFailed}</p>}
+            {passNote === "other-wallet" && <p className="text-muted-foreground">{s.summary.proOtherWallet}</p>}
+            {proWei && !isPro && (
+              <p className="text-muted-foreground">
+                {fill(s.summary.pro, { amount: coinAmount(proWei, locale), symbol: chain.symbol })}{" "}
+                <Link href={links.pro} className="font-medium text-primary hover:underline">
+                  {s.summary.seePro}
+                </Link>
+              </p>
+            )}
+            <p className="rounded-lg bg-muted/40 p-3 text-xs leading-relaxed text-muted-foreground">
+              {s.summary.final}
             </p>
-          )}
-          {error && (
-            <p role="alert" className="text-critical">
-              {error}
-            </p>
-          )}
-          {notice && (
-            <p role="status">
-              {notice}{" "}
-              <Link href={links.mine} prefetch={false} className="font-medium text-primary hover:underline">
-                {s.summary.mine}
-              </Link>
-            </p>
-          )}
-          {passNote === "applied" && <p className="text-low">{s.summary.proApplied}</p>}
-          {passNote === "failed" && <p className="text-high">{s.errors.passFailed}</p>}
-          {passNote === "other-wallet" && <p className="text-muted-foreground">{s.summary.proOtherWallet}</p>}
-          {proWei && !isPro && (
-            <p className="text-muted-foreground">
-              {fill(s.summary.pro, { amount: coinAmount(proWei, locale), symbol: chain.symbol })}{" "}
-              <Link href={links.pro} className="font-medium text-primary hover:underline">
-                {s.summary.seePro}
-              </Link>
-            </p>
-          )}
-          <p className="rounded-lg bg-muted/40 p-3 text-xs leading-relaxed text-muted-foreground">{s.summary.final}</p>
-        </section>
-      </aside>
-    </div>
+          </section>
+        </aside>
+      </div>
+    </HelpProvider>
   );
 }
 
@@ -729,7 +743,17 @@ function tokenAmountPlain(raw: bigint, decimals: number): string {
   return fraction ? `${raw / base}.${fraction}` : String(raw / base);
 }
 
-function Section({ n, title, children }: { n: number; title: string; children: ReactNode }) {
+function Section({
+  n,
+  title,
+  help,
+  children,
+}: {
+  n: number;
+  title: string;
+  help: { text: string; example: string };
+  children: ReactNode;
+}) {
   return (
     <section className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5">
       <h2 className="flex items-center gap-3 text-lg font-semibold">
@@ -739,7 +763,10 @@ function Section({ n, title, children }: { n: number; title: string; children: R
         >
           {n}
         </span>
-        {title}
+        <span>
+          {title}
+          <InfoTip id={`tl-help-${n}`} label={title} text={help.text} example={help.example} learn="lock" />
+        </span>
       </h2>
       {children}
     </section>

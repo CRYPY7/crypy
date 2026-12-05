@@ -55,7 +55,7 @@ export function weakestAccess(power: PowerFact): FunctionAccess | null {
 
 export const pct = (fraction: number) => `${(Math.round(fraction * 1000) / 10).toString()}%`;
 
-function taxSeverity(tax: number): Severity | null {
+export function taxSeverity(tax: number): Severity | null {
   if (tax >= TAX_CRITICAL) return "critical";
   if (tax >= TAX_HIGH) return "high";
   if (tax >= TAX_MEDIUM) return "medium";
@@ -71,7 +71,7 @@ const BURN = new Set(["0x0000000000000000000000000000000000000000", "0x000000000
  * A function found in the code is a capability, not an act: it is never "critical". Critical is kept for what the
  * trade test observed (selling blocked, a sell tax of 50% or more).
  */
-const POWER_SEVERITY: Record<OwnerPower, Severity> = {
+export const POWER_SEVERITY: Record<OwnerPower, Severity> = {
   mint: "high",
   fees: "high",
   blacklist: "high",

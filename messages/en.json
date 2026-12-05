@@ -1823,7 +1823,14 @@
           "supplyInfo": "The number of whole tokens created now. With a fixed supply this is the total forever; a capped supply lets the owner add more later, up to the cap you set in step 2.",
           "advancedSummary": "decimals {decimals}",
           "decimalsInfo": "Decimals set how finely one token can be split. With 18, one token can be divided into a billion billion parts, like ETH and BNB.",
-          "moreInfo": "More about: {label}"
+          "moreInfo": "More about: {label}",
+          "examples": {
+            "network": "Testing first? Pick a test network: its coins are free from a faucet and have no value.",
+            "name": "Sunrise Coin",
+            "symbol": "SUN, so 250 tokens show as \"250 SUN\".",
+            "supply": "1,000,000 creates one million whole tokens in your wallet.",
+            "decimals": "With 18 decimals, the smallest amount anyone can send is 0.000000000000000001 of a token."
+          }
         },
         "features": {
           "type": "Token type",
@@ -1880,7 +1887,45 @@
           "addExempt": "Add a wallet",
           "removeExempt": "Remove wallet {n}",
           "notAvailableTitle": "Not available, on purpose:",
-          "notAvailable": "blacklists, pausing transfers, raising taxes, hidden minting and changing the code. CRYPY templates can't do any of these."
+          "notAvailable": "blacklists, pausing transfers, raising taxes, hidden minting and changing the code. CRYPY templates can't do any of these.",
+          "info": {
+            "type": "A standard token just moves between wallets. A token with taxes takes a small share of buys and sells for wallets you choose, and can have limits and a trading start. Pick standard if you're unsure: it's simpler and buyers trust it more easily.",
+            "supplyType": "Fixed means the starting supply is the total, forever. Capped lets the owner create more tokens later, but never above the maximum you set now. Buyers usually prefer fixed.",
+            "cap": "The highest the supply can ever go. The owner can add tokens up to this number later; nobody can raise it.",
+            "burn": "Burning sends tokens to nowhere, so they're gone for good. Each holder can burn only their own tokens; the owner can't burn anyone else's.",
+            "owner": "The owner is the wallet that can use the few settings listed in the preview, like opening trading or lowering taxes. With no owner, the token can never be changed. You can keep an owner now and give it up later.",
+            "recipient": "All tokens created now go to this wallet. Leave it empty to receive them in your connected wallet.",
+            "buyTax": "A share of every purchase from the trading pool goes to your tax wallets. Buyers receive the rest.",
+            "sellTax": "A share of every sale to the trading pool goes to your tax wallets. The seller gets paid for the rest.",
+            "transferTax": "A share of every wallet-to-wallet move goes to your tax wallets, even when people move tokens between their own wallets. Most tokens leave this at 0.",
+            "taxWallets": "The wallets that receive the taxes, split by the shares you set. The shares must add up to 100%.",
+            "maxTx": "The largest amount anyone can buy or sell in one trade, as a share of the total supply. It slows down big early buyers.",
+            "maxWallet": "The most tokens one wallet can reach by buying. It never stops anyone from selling.",
+            "cooldown": "How long a wallet must wait before buying again. It slows down bots that buy many times in a row.",
+            "trading": "Trading starts closed, so nobody can buy before you've added liquidity. You open it once from the result page, and it can never be closed again.",
+            "exempt": "Wallets on this list pay no tax and have no limits, for example a marketing or team wallet. The owner is on it automatically. The list freezes when trading opens."
+          },
+          "examples": {
+            "supplyType": "Fixed 1,000,000: there will only ever be 1,000,000 tokens.",
+            "cap": "Start with 1,000,000 and a maximum of 1,500,000: the owner can add up to 500,000 more, never beyond.",
+            "burn": "A holder burns 100 tokens: the total supply goes down by 100, for good.",
+            "buyTax": "With a 3% buy tax, someone who buys 1,000 tokens receives 970; 30 go to your tax wallets.",
+            "sellTax": "With a 5% sell tax, selling 1,000 tokens sends 50 to your tax wallets; the other 950 are sold.",
+            "transferTax": "With a 1% wallet-to-wallet tax, sending 1,000 tokens to a friend delivers 990.",
+            "taxWallets": "Shares of 70% and 30%: of every 100 tokens collected, 70 go to the first wallet and 30 to the second.",
+            "maxTx": "With 1% on a supply of 1,000,000, no single buy or sell can be larger than 10,000 tokens.",
+            "maxWallet": "With 2% on a supply of 1,000,000, a wallet can't buy past 20,000 tokens.",
+            "cooldown": "With 30 seconds, a wallet that just bought must wait 30 seconds before it can buy again.",
+            "trading": "Add liquidity, check that everything looks right, then open trading a few minutes later.",
+            "exempt": "A marketing wallet on this list can move tokens without paying tax."
+          },
+          "warn": {
+            "highTax": "Buy or sell taxes above 5% are a warning sign to many buyers and scanners. Lower taxes make a token easier to trust.",
+            "transferTax": "A wallet-to-wallet tax also hits people moving tokens between their own wallets, so many buyers dislike it.",
+            "ownerKept": "Buyers will see that the token has an owner. That's normal at the start: give up ownership on the result page once setup is done.",
+            "capped": "With a capped supply, the owner can add tokens later. Buyers often see new tokens as a risk to the price.",
+            "tightLimits": "Very tight limits can block ordinary buyers. They can be loosened later, never tightened."
+          }
         },
         "preview": {
           "title": "Preview",
@@ -1974,7 +2019,22 @@
           "walletNote": "Your wallet will ask you to confirm. CRYPY never asks for your recovery phrase.",
           "switchNote": "Your wallet will first ask to switch to {network}.",
           "connect": "Connect wallet",
-          "connectNote": "Connecting doesn't send anything. You'll confirm the creation in your wallet."
+          "connectNote": "Connecting doesn't send anything. You'll confirm the creation in your wallet.",
+          "info": {
+            "supply": "Fixed means the starting supply is the total, forever. Capped lets the owner create more tokens later, but never above the maximum you set now. Buyers usually prefer fixed.",
+            "taxes": "Taxes can only be lowered after creation, never raised.",
+            "limits": "Limits can only be loosened after creation, never tightened.",
+            "trading": "Trading starts closed, so nobody can buy before you've added liquidity. You open it once from the result page, and it can never be closed again.",
+            "ownership": "The owner is the wallet that can use the few settings listed in the preview, like opening trading or lowering taxes. With no owner, the token can never be changed. You can keep an owner now and give it up later.",
+            "pay": "The CRYPY fee is fixed in the factory contract and shown before you sign. The network fee goes to the network, not to CRYPY."
+          },
+          "how": {
+            "title": "What happens when you press Create",
+            "s1": "Your wallet opens and shows the exact transaction, the CRYPY fee and the network fee.",
+            "s2": "Nothing is sent until you confirm. You can still cancel in your wallet.",
+            "s3": "After you confirm, the token is created in about a minute and the result page opens.",
+            "s4": "Its source code is published for verification automatically, and the result page lists your next steps."
+          }
         },
         "status": {
           "checking": "Checking…",
@@ -2067,6 +2127,20 @@
           "s2": "Your wallet creates the token from our verified template.",
           "s2Audited": "Your wallet creates the token from our audited template.",
           "s3": "Its source code is verified publicly within minutes."
+        },
+        "buyers": {
+          "title": "What buyers will see",
+          "intro": "How CRYPY's token scanner will describe this token once its source code is verified (usually within minutes), using the same checks and levels. Other scanners may word it differently.",
+          "levels": {
+            "pass": "Passed",
+            "low": "Low",
+            "medium": "Medium",
+            "high": "High"
+          },
+          "untilOpen": "Until you open trading",
+          "later": "Liquidity and holder checks depend on what you do after creating the token, so they aren't shown here.",
+          "madeWith": "The token page also shows \"Made with CRYPY Token Creator\": the code matches CRYPY's published template, and whether the supply is fixed.",
+          "renounceNote": "Giving up ownership later turns the owner warnings into Low notes."
         }
       },
       "done": {
@@ -2149,7 +2223,14 @@
           "lockInfo": "Locked LP tokens stay in CRYPY's lock contract until the unlock date. Nobody can take them out before then, not even CRYPY. Anyone can check the lock on its public page.",
           "lockButton": "Lock liquidity",
           "lockAfter": "Add liquidity first: the LP tokens to lock come from that step.",
-          "renounceInfo": "Without an owner, nobody can change the token's settings again: no tax changes, no new exemptions and no owner-only steps. Do this last, once everything above is set."
+          "renounceInfo": "Without an owner, nobody can change the token's settings again: no tax changes, no new exemptions and no owner-only steps. Do this last, once everything above is set.",
+          "examples": {
+            "pool": "Your pool is the address shown below. Mark it once; it stays marked.",
+            "liquidity": "Add 500,000 tokens and 1 BNB: the starting price is 1 BNB for 500,000 tokens.",
+            "trading": "Add liquidity, check everything, then open trading.",
+            "lock": "Lock all your LP tokens for 6 months: nobody can remove the liquidity before then.",
+            "renounce": "After this, taxes and limits stay exactly as they are, forever."
+          }
         },
         "hero": {
           "contract": "Contract address",
@@ -2227,7 +2308,7 @@
           "text": "Only the withdrawal wallet can take tokens out. CRYPY can’t."
         },
         "compact": {
-          "label": "Why this is safe to use",
+          "label": "What you can check yourself",
           "verified": "Verified source code",
           "oz": "OpenZeppelin v5",
           "custody": "Non-custodial",
@@ -2269,6 +2350,139 @@
           "verifiedNote": "✓ = source code verified on Sourcify. Addresses open the block explorer.",
           "noneDeployed": "The contracts aren’t on these networks yet. Their addresses will appear here once they are."
         }
+      },
+      "help": {
+        "learnMore": "Learn more",
+        "example": "Example",
+        "guide": "Read the beginner's guide",
+        "guideText": "Never made a token? The guide explains every choice in plain words, in about 8 minutes."
+      },
+      "guide": {
+        "metaTitle": "Create your first token: a beginner's guide",
+        "title": "Create your first token",
+        "intro": "A plain-words walk-through of every choice in the Token Creator, and what to do after your token exists. About 8 minutes.",
+        "onThisPage": "On this page",
+        "start": "Create a token",
+        "sections": [
+          {
+            "id": "before",
+            "title": "Before you start",
+            "text": [
+              "You need a wallet such as MetaMask or Trust Wallet, and a little of the network's coin (BNB or ETH) to pay the CRYPY fee and the network fee.",
+              "Try it on a test network first. Test coins are free from a faucet and have no value, so mistakes cost nothing.",
+              "CRYPY never asks for your seed phrase or private key. Everything is confirmed in your own wallet."
+            ]
+          },
+          {
+            "id": "basics",
+            "title": "Network, name, symbol and supply",
+            "text": [
+              "The network is the blockchain your token lives on. It can't be moved later, and buyers need a wallet on the same network.",
+              "The name is what wallets show (\"Sunrise Coin\"); the symbol is the short ticker (\"SUN\"). Neither can be changed later.",
+              "The supply is how many whole tokens are created. All of them go to your wallet, or to a wallet you choose. Decimals set how finely a token can be split; 18 is the standard."
+            ]
+          },
+          {
+            "id": "supply",
+            "title": "Fixed or capped supply, and burning",
+            "text": [
+              "Fixed: the starting supply is the total, forever. Capped: the owner can create more later, up to a maximum set now. Buyers usually prefer fixed.",
+              "Burnable: each holder can destroy their own tokens, which lowers the total supply. Nobody can burn tokens of someone else."
+            ]
+          },
+          {
+            "id": "owner",
+            "title": "The owner",
+            "text": [
+              "The owner is a wallet that can use a short list of settings, such as opening trading, marking the pool or lowering taxes. A CRYPY token's owner can never block wallets, pause transfers, raise taxes or change the code.",
+              "Most creators keep an owner during setup and give it up once everything is done. Scanners, CRYPY's included, show an active owner as a warning until then."
+            ]
+          },
+          {
+            "id": "taxes",
+            "title": "Taxes",
+            "text": [
+              "A token with taxes sends a share of each buy or sale to wallets you choose. Example: with a 5% sell tax, selling 1,000 tokens sends 50 to your tax wallets.",
+              "Taxes can only be lowered after creation, never raised. Taxes above 5% are a warning sign to many buyers. If you don't need taxes, a standard token is simpler."
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "Limits and the trading start",
+            "text": [
+              "Limits slow down big early buyers and bots: a largest trade, a largest wallet and a wait between buys. They can only be loosened later, never tightened.",
+              "A token with taxes starts with trading closed, so nobody can buy before you've added liquidity. You open it once, and it can never be closed again."
+            ]
+          },
+          {
+            "id": "liquidity",
+            "title": "Liquidity: making the token tradable",
+            "text": [
+              "A new token has no price until someone creates a trading pool for it. You do that by adding liquidity on an exchange like PancakeSwap or Uniswap: you put in some of your tokens plus BNB or ETH, and the ratio sets the starting price.",
+              "In return you get LP tokens, a receipt for your share of the pool. Whoever holds them can take the liquidity back out.",
+              "For a token with taxes, mark the pool first (one click on the result page), then add liquidity, then open trading."
+            ]
+          },
+          {
+            "id": "lock",
+            "title": "Locking the liquidity",
+            "text": [
+              "Because LP tokens can pull the liquidity out, buyers look for liquidity that is locked or burned. A lock keeps your LP tokens in a contract until a date you choose; nobody can take them out earlier, not even CRYPY.",
+              "A lock protects the pool only. It doesn't change the token's taxes or owner."
+            ]
+          },
+          {
+            "id": "renounce",
+            "title": "Giving up ownership",
+            "text": [
+              "Once setup is done, you can give up ownership. After that, nobody can change anything about the token again, and scanners no longer list owner powers as live risks.",
+              "It can't be undone, so do it last."
+            ]
+          },
+          {
+            "id": "verification",
+            "title": "Verified source code",
+            "text": [
+              "CRYPY publishes every token's source code on Sourcify within minutes, so anyone can read exactly what it does. The token page shows \"Made with CRYPY Token Creator\" once the code is matched to the published template.",
+              "Verified code shows what a token can do. It's not a promise about the project behind it."
+            ]
+          }
+        ],
+        "glossaryTitle": "Words you'll see",
+        "glossary": [
+          {
+            "term": "Liquidity",
+            "text": "The coins in a trading pool that buyers and sellers trade against."
+          },
+          {
+            "term": "LP token",
+            "text": "Your receipt for liquidity you added. Whoever holds it can withdraw that liquidity."
+          },
+          {
+            "term": "Pool",
+            "text": "The exchange contract that holds a token and BNB or ETH and sets the price between them."
+          },
+          {
+            "term": "Tax",
+            "text": "A share of a buy, sale or transfer sent to the token's tax wallets."
+          },
+          {
+            "term": "Owner",
+            "text": "The wallet that can use the token's few settings until it gives up ownership."
+          },
+          {
+            "term": "Renounce",
+            "text": "Giving up ownership for good, so nobody can change the token again."
+          },
+          {
+            "term": "Lock",
+            "text": "Holding tokens in a contract until a set date; nobody can withdraw them earlier."
+          },
+          {
+            "term": "Testnet",
+            "text": "A practice network whose coins have no value."
+          }
+        ]
       }
     },
     "token-lock": {
@@ -2478,6 +2692,17 @@
             "test-failed": "The network refused it without saying why.",
             "unknown": "The network refused it without saying why. Check your settings and try again."
           }
+        },
+        "help": {
+          "token": "Paste the address of what you want to lock: a token, or the LP token you received when you added liquidity. Locking LP tokens shows buyers the liquidity can't be pulled out early.",
+          "tokenExample": "After adding liquidity on PancakeSwap, your wallet holds LP tokens for that pool: lock those.",
+          "amount": "How many tokens go into the lock. They leave your wallet and stay in the lock contract until they unlock.",
+          "amountExample": "Lock 100% of your LP tokens to show that none of the liquidity can be removed before the unlock date.",
+          "schedule": "All at once releases everything on one date. Gradual releases a steady amount every second between two dates, like a salary.",
+          "scheduleExample": "Gradual from 1 June to 1 December: about one sixth unlocks each month.",
+          "owner": "The only wallet that can withdraw what has unlocked, make the lock longer or hand it to another wallet. Nobody else can, not even CRYPY.",
+          "ownerExample": "Use a wallet you'll still control in a year, ideally a hardware wallet.",
+          "moreInfo": "More about: {label}"
         }
       },
       "view": {
@@ -2566,6 +2791,12 @@
           "notOwner": "The connected wallet isn't this lock's withdrawal wallet.",
           "notEarlier": "The new dates must be on or after the current ones.",
           "sameWallet": "Enter a different wallet."
+        },
+        "help": {
+          "status": "Shows whether the tokens are still locked, partly unlocked or fully unlocked, read from the lock contract.",
+          "schedule": "When the tokens become free to withdraw. Nobody can withdraw before then, not even CRYPY.",
+          "owner": "The only wallet that can withdraw what has unlocked, extend the lock or move it to another wallet.",
+          "verify": "The lock is a record in CRYPY's lock contract. Anyone can check it on the block explorer."
         }
       },
       "mine": {

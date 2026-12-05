@@ -10,7 +10,7 @@ import { TOKEN_CREATOR_AUDITS, TOKEN_CREATOR_FEES, type TokenKind, factoryFor } 
 import { isLocale } from "@/i18n/locales";
 import { localePath, toolPath } from "@/lib/routes";
 import { type ChainOption, CreateFlow } from "@/modules/tools/token-creator/create-flow";
-import type { CreateStrings, TrustStrings } from "@/modules/tools/token-creator/strings";
+import type { CreateStrings, HelpTexts, ScannerChecks, TrustStrings } from "@/modules/tools/token-creator/strings";
 import { SecuritySection, TestnetBar, ToolHero, TrustStrip } from "@/modules/tools/token-creator/trust";
 import { pageAccess } from "@/server/page-guard";
 import { factoryState } from "@/server/token-creator/factories";
@@ -23,6 +23,7 @@ import {
   tcChainNames,
   testnetsOn,
 } from "@/server/token-creator/networks";
+import { templatePowers } from "@/server/token-creator/scanner-view";
 import { transparencyFacts } from "@/server/token-creator/transparency";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -107,7 +108,13 @@ async function CreateContent() {
         chains={chains}
         strings={t.raw("tools.token-creator.create") as CreateStrings}
         locale={locale}
-        links={{ pro: localePath(locale, "/pro"), doneBase: localePath(locale, "/token-creator/done") }}
+        links={{
+          pro: localePath(locale, "/pro"),
+          doneBase: localePath(locale, "/token-creator/done"),
+          guide: localePath(locale, "/token-creator/guide"),
+        }}
+        help={t.raw("tools.token-creator.help") as HelpTexts}
+        scanner={{ checks: t.raw("entity.tokenSecurity.checks") as ScannerChecks, powers: templatePowers() }}
         audited={audited}
         trustLine={trust.compact}
       />
