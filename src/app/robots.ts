@@ -3,7 +3,7 @@ import { siteUrl } from "@/config/env";
 import { locales } from "@/i18n/locales";
 
 /** Result pages that call blockchain providers on every visit. */
-const RESULT_PAGES = ["address", "tx", "token", "search", "admin", "account"];
+const RESULT_PAGES = ["address", "tx", "token", "token-creator", "search", "admin", "account"];
 
 /**
  * Crawlers may read the site, but not the infinite result pages (addresses, transactions,

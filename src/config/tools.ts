@@ -55,6 +55,7 @@ export const toolIds = [
   "contract-reader",
   "tx-preview",
   "holder-snapshot",
+  "token-creator",
 ] as const;
 export type ToolId = (typeof toolIds)[number];
 
@@ -99,7 +100,8 @@ export type ToolIconName =
   | "network"
   | "book-open-check"
   | "scan-eye"
-  | "users";
+  | "users"
+  | "factory";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -107,7 +109,7 @@ export interface ToolDefinition {
   icon: ToolIconName;
   status: ToolStatus;
   /** Roadmap milestone in which the tool becomes available. */
-  milestone: `M${number}` | `U${number}` | "revenue-a";
+  milestone: `M${number}` | `U${number}` | "revenue-a" | "revenue-b";
   /** Shown as a question tile on the home page. */
   featured?: boolean;
   requiresAccount?: boolean;
@@ -221,6 +223,8 @@ export const tools: readonly ToolDefinition[] = [
   { id: "tx-preview", category: "security", icon: "scan-eye", status: "live", milestone: "U7", isNew: true },
   // Revenue Phase A (owner decision 2026-12-04): preview free, full list with Pro or scan credits.
   { id: "holder-snapshot", category: "wallet", icon: "users", status: "live", milestone: "revenue-a", isNew: true },
+  // Revenue Phase B: stays "soon" until the factories are deployed and tested on-chain (owner's step).
+  { id: "token-creator", category: "developer", icon: "factory", status: "soon", milestone: "revenue-b" },
 ];
 
 export function getTool(id: string): ToolDefinition | undefined {

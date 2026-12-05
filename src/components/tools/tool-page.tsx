@@ -52,6 +52,7 @@ export async function ToolPage({
   locale,
   children,
   wide = false,
+  extra,
 }: {
   tool: ToolDefinition;
   locale: Locale;
@@ -59,6 +60,8 @@ export async function ToolPage({
   children?: ReactNode;
   /** Wide tools (tables) use the full content width; reading text stays at a comfortable width. */
   wide?: boolean;
+  /** Shown under the tool (or under the "not live yet" note), e.g. a fee table; for live and coming tools alike. */
+  extra?: ReactNode;
 }) {
   const t = await getTranslations();
   const features = t.raw(`tools.${tool.id}.features`) as string[];
@@ -157,12 +160,15 @@ export async function ToolPage({
             <div>
               <h2 className="font-sans text-base font-semibold">{t("toolPage.notLiveTitle")}</h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                {t("toolPage.notLiveText", { milestone: tool.milestone })}
+                {t.has(`tools.${tool.id}.notLive`)
+                  ? t(`tools.${tool.id}.notLive`)
+                  : t("toolPage.notLiveText", { milestone: tool.milestone })}
               </p>
             </div>
           </div>
         </>
       )}
+      {extra}
 
       {howTo.length > 0 && (
         <section className="mt-10 max-w-3xl">
