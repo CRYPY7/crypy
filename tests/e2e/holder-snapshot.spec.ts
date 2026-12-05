@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { asPlan } from "./test-plan";
 
 /**
  * Holder Snapshot with fixed API answers (page.route): the request that leaves the browser, following the job, the
@@ -51,58 +52,75 @@ const done = (unlocked: boolean, list: ReturnType<typeof rows>) => ({
   meta: { sources: [], fetchedAt: "2026-12-04T00:00:00Z" },
 });
 
-test("Holder Snapshot follows a job, shows the free preview and unlocks the full list", async ({ page }) => {
-  const started: unknown[] = [];
-  let polls = 0;
-  let unlocked = false;
-  await page.route("**/api/v1/holder-snapshots", async (route) => {
-    started.push(route.request().postDataJSON());
-    await route.fulfill({ json: { ok: true, data: { id: ID, shared: false }, meta: { sources: [] } } });
-  });
-  await page.route(`**/api/v1/holder-snapshots/${ID}*`, async (route) => {
-    if (route.request().method() === "POST") {
-      unlocked = true;
-      return route.fulfill({ json: { ok: true, data: { unlocked: true, credits: 2 }, meta: { sources: [] } } });
-    }
-    polls += 1;
-    if (polls === 1) {
-      return route.fulfill({
-        json: { ok: true, data: { id: ID, status: "running", transfers: 2000, pages: 2 }, meta: { sources: [] } },
-      });
-    }
-    const url = new URL(route.request().url());
-    const offset = Number(url.searchParams.get("offset") ?? 0);
-    return route.fulfill({ json: done(unlocked, unlocked ? rows(offset, 120 - offset) : rows(0, 50)) });
-  });
+test.describe("as Pro (exports are Pro only)", () => {
+  test.use(asPlan("pro"));
 
+  test("Holder Snapshot follows a job, shows the free preview and unlocks the full list", async ({ page }) => {
+    const started: unknown[] = [];
+    let polls = 0;
+    let unlocked = false;
+    await page.route("**/api/v1/holder-snapshots", async (route) => {
+      started.push(route.request().postDataJSON());
+      await route.fulfill({ json: { ok: true, data: { id: ID, shared: false }, meta: { sources: [] } } });
+    });
+    await page.route(`**/api/v1/holder-snapshots/${ID}*`, async (route) => {
+      if (route.request().method() === "POST") {
+        unlocked = true;
+        return route.fulfill({ json: { ok: true, data: { unlocked: true, credits: 2 }, meta: { sources: [] } } });
+      }
+      polls += 1;
+      if (polls === 1) {
+        return route.fulfill({
+          json: { ok: true, data: { id: ID, status: "running", transfers: 2000, pages: 2 }, meta: { sources: [] } },
+        });
+      }
+      const url = new URL(route.request().url());
+      const offset = Number(url.searchParams.get("offset") ?? 0);
+      return route.fulfill({ json: done(unlocked, unlocked ? rows(offset, 120 - offset) : rows(0, 50)) });
+    });
+
+    await page.goto(`/en/tools/holder-snapshot?chain=ethereum&token=${TOKEN}`);
+    await expect(page.getByLabel("Token contract", { exact: true })).toHaveValue(TOKEN);
+    await page.getByTestId("snapshot-start").click();
+    await expect(page.getByTestId("snapshot-progress")).toContainText("2,000 transfers");
+    const result = page.getByTestId("holder-snapshot-result");
+    await expect(result).toContainText("PEPE on Ethereum at block 21,000,000", { timeout: 10_000 });
+    expect(started).toEqual([{ chain: "ethereum", token: TOKEN }]);
+    await expect(result.getByTestId("holder-row")).toHaveCount(50);
+    // The fixed answer's holders hold far less than the supply: the page says so.
+    await expect(page.getByTestId("snapshot-missing")).toContainText("isn't held by anyone in this list");
+    await expect(result).toContainText("Liquidity pool: Uniswap v2");
+    await expect(page.getByTestId("snapshot-locked")).toContainText("Showing the 50 largest of 120 holders");
+    await expect(page.getByTestId("snapshot-export")).toHaveCount(0);
+
+    await page.getByLabel("Wallets only (hide contracts, pools, lock contracts and burn addresses)").check();
+    await expect(result.getByTestId("holder-row")).toHaveCount(49);
+    await page.getByLabel("Wallets only (hide contracts, pools, lock contracts and burn addresses)").uncheck();
+
+    await page.getByTestId("snapshot-unlock").click();
+    await expect(page.getByTestId("snapshot-locked")).toHaveCount(0);
+    await expect(page.getByTestId("snapshot-export")).toBeVisible();
+    await page.getByRole("button", { name: "Show more" }).click();
+    await expect(result.getByTestId("holder-row")).toHaveCount(120);
+
+    const download = page.waitForEvent("download");
+    await page.getByRole("button", { name: "CSV" }).click();
+    const file = await download;
+    expect(file.suggestedFilename()).toBe("crypy-holders-PEPE-ethereum-21000000.csv");
+  });
+});
+
+test("visitors: snapshots need a sign-in, and an unlocked list's exports point to Pro", async ({ page }) => {
+  await page.route("**/api/v1/holder-snapshots", (route) =>
+    route.fulfill({ json: { ok: true, data: { id: ID, shared: false }, meta: { sources: [] } } }),
+  );
+  await page.route(`**/api/v1/holder-snapshots/${ID}*`, (route) => route.fulfill({ json: done(true, rows(0, 120)) }));
   await page.goto(`/en/tools/holder-snapshot?chain=ethereum&token=${TOKEN}`);
-  await expect(page.getByLabel("Token contract", { exact: true })).toHaveValue(TOKEN);
+  await expect(page.getByText(/Holder snapshots need a free sign-in with your wallet/)).toBeVisible();
   await page.getByTestId("snapshot-start").click();
-  await expect(page.getByTestId("snapshot-progress")).toContainText("2,000 transfers");
-  const result = page.getByTestId("holder-snapshot-result");
-  await expect(result).toContainText("PEPE on Ethereum at block 21,000,000", { timeout: 10_000 });
-  expect(started).toEqual([{ chain: "ethereum", token: TOKEN }]);
-  await expect(result.getByTestId("holder-row")).toHaveCount(50);
-  // The fixed answer's holders hold far less than the supply: the page says so.
-  await expect(page.getByTestId("snapshot-missing")).toContainText("isn't held by anyone in this list");
-  await expect(result).toContainText("Liquidity pool: Uniswap v2");
-  await expect(page.getByTestId("snapshot-locked")).toContainText("Showing the 50 largest of 120 holders");
+  await expect(page.getByTestId("holder-snapshot-result")).toContainText("PEPE on Ethereum", { timeout: 10_000 });
   await expect(page.getByTestId("snapshot-export")).toHaveCount(0);
-
-  await page.getByLabel("Wallets only (hide contracts, pools, lock contracts and burn addresses)").check();
-  await expect(result.getByTestId("holder-row")).toHaveCount(49);
-  await page.getByLabel("Wallets only (hide contracts, pools, lock contracts and burn addresses)").uncheck();
-
-  await page.getByTestId("snapshot-unlock").click();
-  await expect(page.getByTestId("snapshot-locked")).toHaveCount(0);
-  await expect(page.getByTestId("snapshot-export")).toBeVisible();
-  await page.getByRole("button", { name: "Show more" }).click();
-  await expect(result.getByTestId("holder-row")).toHaveCount(120);
-
-  const download = page.waitForEvent("download");
-  await page.getByRole("button", { name: "CSV" }).click();
-  const file = await download;
-  expect(file.suggestedFilename()).toBe("crypy-holders-PEPE-ethereum-21000000.csv");
+  await expect(page.getByTestId("snapshot-export-pro")).toContainText("Exports (CSV, Excel and JSON) are part of Pro.");
 });
 
 test("Holder Snapshot checks the address and explains a refusal", async ({ page }) => {

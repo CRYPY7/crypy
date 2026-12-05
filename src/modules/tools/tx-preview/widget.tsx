@@ -63,7 +63,7 @@ export interface TxPreviewStrings {
   truncated: string;
   caveats: string[];
   always: string;
-  errors: Record<RequestError | "from" | "chain" | "rateLimited" | "unavailable", string>;
+  errors: Record<RequestError | "from" | "chain" | "rateLimited" | "unavailable" | "daily", string>;
 }
 
 type State =
@@ -188,7 +188,12 @@ export function TxPreviewWidget({
       else
         setState({
           kind: "error",
-          message: body.error.code === "RATE_LIMITED" ? strings.errors.rateLimited : strings.errors.unavailable,
+          message:
+            body.error.code === "DAILY_LIMIT"
+              ? strings.errors.daily
+              : body.error.code === "RATE_LIMITED"
+                ? strings.errors.rateLimited
+                : strings.errors.unavailable,
         });
     } catch {
       setState({ kind: "error", message: strings.errors.unavailable });

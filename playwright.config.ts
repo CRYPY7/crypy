@@ -32,6 +32,11 @@ export default defineConfig({
       PGLITE_DIR: "memory",
       // The daily token checks would add live network load to every test run; their logic has unit tests.
       CRYPY_WORKER_SKIP: "token-checks,health,prices",
+      // A few test addresses open hundreds of live pages: the daily allowances (deep checks, lookups) would end the run
+      // halfway. Plan views still apply (tests run as visitors). The allowance logic has unit tests.
+      CRYPY_TEST_NO_DAILY_CAPS: "1",
+      // Lets a test see pages as Pro with the x-crypy-test-plan header (tests/e2e/test-plan.ts); test addresses only.
+      CRYPY_TEST_PLAN_HEADER: "1",
       // The admin dashboard tests sign in with this test-only wallet.
       ADMIN_WALLETS: ADMIN_TEST_ADDRESS,
       // Outage drill for one address at a time (tests/e2e/saved-results.spec.ts); other tests aren't affected.

@@ -1909,7 +1909,7 @@
       "readContract": "Sözleşmeyi oku",
       "starAdd": "Token'ı takip et",
       "starRemove": "Takip ediliyor",
-      "starFull": "Zaten 20 token takip ediyorsunuz, bu listenin sınırı bu. Önce birini kaldırın."
+      "starFull": "{count} token takip ediyorsunuz, planınızın en fazlası bu. Önce birini kaldırın ya da 100 tokene kadar takip için Pro'ya geçin."
     },
     "tx": {
       "title": "İşlem",
@@ -4466,7 +4466,9 @@
           },
           "seePro": "Pro'yu gör",
           "privacy": "Cüzdan adresleri tokenlarını bulmak için CRYPY'nin sunucusuna ve Alchemy'ye gönderilir. Saklanmaz.",
-          "chainFailed": "Bu ağdaki cüzdanlar incelenemedi ({reason}). Birkaç dakika sonra tekrar deneyin."
+          "chainFailed": "Bu ağdaki cüzdanlar incelenemedi ({reason}). Birkaç dakika sonra tekrar deneyin.",
+          "needSignIn": "Token keşfi için cüzdanınızla ücretsiz giriş (günde bir kez 25 cüzdan, asla işlem değildir) ya da Pro (500 cüzdan) gerekir.",
+          "signIn": "Ücretsiz giriş yap"
         }
       },
       "past": {
@@ -4573,7 +4575,8 @@
       "badBlock": "Bir blok numarası girin (yalnızca rakam).",
       "badUnix": "Yalnızca rakam girin: saniye veya milisaniye.",
       "noBlock": "Bu blok bu ağda henüz yok.",
-      "failed": "Zincir şu anda okunamadı. Bir dakika sonra tekrar deneyin."
+      "failed": "Zincir şu anda okunamadı. Bir dakika sonra tekrar deneyin.",
+      "daily": "Planınızın bugünkü blok aramalarını kullandınız. 00:00 UTC'de yenilenir. Daha fazlası için ücretsiz giriş yapın ya da günlük sınır olmadan kullanmak için Pro'ya geçin."
     },
     "portfolio": {
       "loadingSaved": "Portföyünüz yükleniyor…",
@@ -4675,7 +4678,8 @@
       "watchNote": "Cüzdanınızla ücretsiz giriş gerekir (imzalanacak bir mesaj, işlem değil). En fazla 10 izlenen öğe; {count} cüzdanınızdan hangilerini seçeceğinize siz karar verirsiniz.",
       "chainsSaved": "Şu anda okunamadı, daha önceki bir okuma (en fazla 7 günlük) gösteriliyor: {chains}. Toplamlara dahildir.",
       "chainsReading": "Hâlâ okunuyor: {chains}. Toplam birazdan kendiliğinden güncellenir.",
-      "morePro": "Pro ile en fazla {max} cüzdan takip edin"
+      "morePro": "Pro ile en fazla {max} cüzdan takip edin",
+      "proTag": "Pro"
     },
     "watchlist": {
       "loading": "Yükleniyor…",
@@ -4817,11 +4821,12 @@
       "importButton": "{count} cüzdanı izle",
       "importNotNow": "Şimdi değil",
       "morePro": "İzleme listeniz planınız için dolu. CRYPY Pro en fazla 50 öğe izler.",
-      "seePro": "CRYPY Pro'yu görün"
+      "seePro": "CRYPY Pro'yu görün",
+      "checkedHourly": "Planınızda uyarılar en fazla saatte bir gönderilir. Pro, uyarıları bulunur bulunmaz gönderir."
     },
     "tokenWatch": {
       "title": "Takip edilen token'lar",
-      "intro": "Sayfalarında yıldızladığınız token'lar; yalnızca bu tarayıcıda tutulur (hesap gerekmez, en fazla {max}).",
+      "intro": "Sayfalarında yıldızladığınız tokenler, yalnızca bu tarayıcıda saklanır (hesap gerekmez, planınızda en fazla {max}).",
       "empty": "Henüz token takip etmiyorsunuz. Bir token sayfası açıp “Token'ı takip et”e basın.",
       "token": "Token",
       "price": "Fiyat",
@@ -5863,7 +5868,8 @@
         "scheme": "Yalnızca web bağlantıları (http ya da https) kontrol edilebilir.",
         "too-long": "Bu bağlantı çok uzun.",
         "rateLimited": "Kısa sürede çok fazla kontrol yapıldı. Bir dakika bekleyip yeniden deneyin.",
-        "unavailable": "Kontrol şu anda yapılamadı. Bir dakika sonra yeniden deneyin."
+        "unavailable": "Kontrol şu anda yapılamadı. Bir dakika sonra yeniden deneyin.",
+        "daily": "Planınızın bugünkü site kontrollerini kullandınız. 00:00 UTC'de yenilenir. Daha fazlası için ücretsiz giriş yapın ya da günlük sınır olmadan kullanmak için Pro'ya geçin."
       }
     },
     "addNetwork": {
@@ -5916,7 +5922,8 @@
         "no-code": "Bu ağda bu adreste sözleşme yok. Ağı kontrol edin; bir cüzdan olabilir.",
         "not-verified": "Bu sözleşmenin kaynak kodu Sourcify'da doğrulanmamış, bu yüzden fonksiyonları gösterilemiyor. Doğrulanmamış kod ekstra dikkat gerektirir.",
         "unavailable": "Sourcify'a veya ağa şu anda ulaşılamadı. Bir dakika sonra tekrar deneyin.",
-        "rate-limited": "Kısa sürede çok fazla istek. Bir dakika bekleyip tekrar deneyin."
+        "rate-limited": "Kısa sürede çok fazla istek. Bir dakika bekleyip tekrar deneyin.",
+        "daily": "Planınızın bugünkü sözleşme okumalarını kullandınız. 00:00 UTC'de yenilenir. Daha fazlası için ücretsiz giriş yapın ya da günlük sınır olmadan kullanmak için Pro'ya geçin."
       }
     },
     "txPreview": {
@@ -6015,7 +6022,8 @@
         "from": "Gönderenin adresini girin (0x ve ardından 40 karakter).",
         "chain": "İstek, CRYPY'nin henüz desteklemediği bir ağ için.",
         "rateLimited": "Kısa sürede çok fazla önizleme. Bir dakika bekleyip tekrar deneyin.",
-        "unavailable": "Simülasyon şu anda yapılamadı. Biraz sonra tekrar deneyin."
+        "unavailable": "Simülasyon şu anda yapılamadı. Biraz sonra tekrar deneyin.",
+        "daily": "Planınızın bugünkü işlem önizlemelerini kullandınız. 00:00 UTC'de yenilenir. Daha fazlası için ücretsiz giriş yapın ya da günlük sınır olmadan kullanmak için Pro'ya geçin."
       }
     },
     "holderSnapshot": {
@@ -6103,7 +6111,9 @@
         "excel": "Excel",
         "json": "JSON",
         "loading": "{total} içinden {done} hazırlanıyor…",
-        "failed": "Dışa aktarım hazırlanamadı. Tekrar deneyin."
+        "failed": "Dışa aktarım hazırlanamadı. Tekrar deneyin.",
+        "pro": "Dışa aktarmalar (CSV, Excel ve JSON) Pro'ya dahildir.",
+        "seePro": "Pro'yu gör"
       },
       "csv": {
         "rank": "Sıra",
@@ -6115,7 +6125,8 @@
       },
       "again": "Yeni anlık görüntü",
       "untyped": "Kontrol edilmedi",
-      "missing": "{amount} (arzın {share} kadarı) bu listedeki kimsede değil. Bazı token'lar standart Transfer olayı olmadan coin oluşturur veya taşır; bu yüzden onları tutan adresler transfer geçmişinde görünmez ve burada eksik olabilir."
+      "missing": "{amount} (arzın {share} kadarı) bu listedeki kimsede değil. Bazı token'lar standart Transfer olayı olmadan coin oluşturur veya taşır; bu yüzden onları tutan adresler transfer geçmişinde görünmez ve burada eksik olabilir.",
+      "needSignIn": "Sahip anlık görüntüleri için cüzdanınızla ücretsiz giriş (günde 1, asla işlem değildir) ya da Pro (günde 10) gerekir."
     },
     "portfolioActivity": {
       "title": "Son hareketler",
@@ -6527,11 +6538,11 @@
   },
   "pro": {
     "seoTitle": "CRYPY Pro: Büyük Taramalar, Kriptoyla Ödeme | CRYPY",
-    "seoDescription": "Tüm güvenlik kontrolleri ücretsiz kalır. Pro 10.000 cüzdanlık taramalar, 50 uyarı ve Excel dışa aktarımı ekler. USDT, USDC veya yerel coinlerle ödeyin.",
+    "seoDescription": "Ücretsiz: Ethereum ve BNB Chain'de günde 5 derin kontrol. Pro: 8 ağın tamamı, tam ayrıntı ve geçmiş, dışa aktarma ve günlük sınır yok.",
     "title": "CRYPY Pro",
-    "intro": "Çok sayıda cüzdanı tarayan, takip eden, izleyen ve temizleyenler için: daha yüksek limitler, daha zengin dışa aktarımlar ve ücretsiz toplu iptaller, kendi cüzdanınızdan kriptoyla ödenir.",
+    "intro": "Ücretsiz plan, Ethereum ve BNB Chain'deki temel ihtiyaçları karşılar. Pro; tüm ağları, tam ayrıntıları ve geçmişi, dışa aktarmaları ve daha büyük taramaları günlük sınır olmadan açar; ödeme kendi cüzdanınızdan kriptoyla yapılır.",
     "freeName": "Ücretsiz",
-    "freeText": "Tüm güvenlik kontrolleri; cüzdanınızla giriş yapınca daha yüksek limitler.",
+    "freeText": "Ethereum ve BNB Chain'de günlük bir kontrol hakkı; cüzdanınızla giriş yaptığınızda daha fazlası.",
     "proName": "Pro",
     "perMonth": "/ ay",
     "proText": "Çok sayıda cüzdanla çalışan araştırmacılar, yatırımcılar ve ekipler için.",
@@ -6550,18 +6561,33 @@
       "serverScanWallets": "CRYPY sunucularında tarama başına cüzdan",
       "serverScansPerDay": "Günlük sunucu taraması",
       "browserScanWallets": "Tarayıcınızda tarama başına cüzdan",
-      "richExports": "Excel ve JSON dışa aktarımı",
+      "richExports": "CSV, Excel ve JSON dışa aktarmaları",
       "freeBatchRevoke": "Ücretsiz toplu iptal",
       "portfolioWallets": "Portföy cüzdanları",
       "watchItems": "İzleme listesi ve uyarılar",
-      "activityExport": "Etkinliği CSV olarak dışa aktarma",
+      "activityExport": "Etkinlik dışa aktarma",
       "activityOlderPages": "Daha eski etkinlik sayfaları",
       "savedLists": "Haftalık yeniden tarama ve uyarılı kayıtlı listeler",
       "discoverWallets": "Token araması başına incelenen cüzdan",
       "discoveriesPerDay": "Günlük token araması",
       "pastScans": "Geçmiş bir tarih veya bloktaki bakiyeler",
       "snapshotsPerDay": "Günlük sahip anlık görüntüsü",
-      "fullHolderLists": "Tam sahip listeleri ve dışa aktarımlar"
+      "fullHolderLists": "Tam sahip listeleri",
+      "deepChecksPerDay": "Günlük derin kontrol (adres, işlem ve token sayfaları)",
+      "extraChains": "Ağlar",
+      "tokenView": "Token raporu",
+      "marketView": "Token piyasası",
+      "fullDetails": "Tam işlem açıklamaları",
+      "activityRows": "Cüzdan etkinliği",
+      "topHolders": "Gösterilen en büyük sahipler",
+      "scamClones": "Listelenen benzer tokenler",
+      "approvalHistoriesPerDay": "Günlük izin geçmişi",
+      "txPreviewsPerDay": "Günlük işlem önizlemesi",
+      "contractReadsPerDay": "Günlük sözleşme okuma",
+      "blockLookupsPerDay": "Günlük zaman ve blok araması",
+      "siteChecksPerDay": "Günlük site kontrolü",
+      "watchEveryMinutes": "İzlenen cüzdanların kontrolü",
+      "tokenWatchItems": "Token izleme listenizdeki tokenler"
     },
     "yes": "Dahil",
     "no": "Dahil değil",
@@ -6662,31 +6688,35 @@
     "faqTitle": "Pro hakkında sorular",
     "faq": [
       {
-        "q": "Neler ücretsiz kalıyor?",
-        "a": "Tüm güvenlik kontrolleri: token ve sözleşme taramaları, onay listesi, tek tek iptal, imza ve site kontrolleri, adres ve işlem sayfaları, hesap makineleri ve geliştirici araçları. Ödeme yapmak bir kontrolün sonucunu asla değiştirmez."
+        "q": "Ücretsiz kullanıcılar ne alır?",
+        "a": "Ethereum ve BNB Chain'de günde 5 derin kontrol (ücretsiz girişle 15 ve bir ağ daha), bir tokenin temel uyarıları, izin listesi, tekli iptaller ve bir cüzdanın son 20 işlemi. Ciddi uyarılar her planda gösterilir ve ödeme yapmak bir kontrolün sonucunu asla değiştirmez."
+      },
+      {
+        "q": "Derin kontrol nedir?",
+        "a": "CRYPY'nin blokzincirinden canlı okuduğu bir adres, işlem veya token sayfasını açmak. Aynı sayfayı aynı gün yeniden açmak ya da diğer sekmeleri tekrar sayılmaz. Haklar 00:00 UTC'de yenilenir."
       },
       {
         "q": "Ödemem nereye gidiyor?",
-        "a": "Doğrudan cüzdanınızdan yukarıda gösterilen CRYPY cüzdanına. CRYPY fonlarınızı asla tutmaz ve asla anahtar veya kurtarma ifadesi istemez. Planınız başlamadan önce ödeme blokzincirde kontrol edilir."
+        "a": "Doğrudan cüzdanınızdan yukarıda gösterilen CRYPY cüzdanına. CRYPY fonlarınızı asla tutmaz ve asla anahtar ya da kurtarma ifadesi istemez. Ödeme, planınız başlamadan önce blokzincirinde doğrulanır."
       },
       {
         "q": "Biraz eksik ya da geç ödersem ne olur?",
-        "a": "Hiçbir şey kaybolmaz. Ödeme, belirtilen fiyattan değeri kadar hesabınıza eklenir; bu yüzden eksik veya geç bir ödeme daha kısa bir plan ya da daha az kredi sağlar."
+        "a": "Hiçbir şey kaybolmaz. Ödeme, teklif edilen fiyattaki değeriyle hesaba geçer; eksik ya da geç bir ödeme daha kısa bir plan veya daha az kredi sağlar."
       },
       {
-        "q": "İade alabilir miyim?",
-        "a": "Blokzincirdeki ödemeler otomatik olarak geri alınamaz. Bir sorun olduysa işlem bağlantısıyla bizimle iletişime geçin."
+        "q": "Para iadesi alabilir miyim?",
+        "a": "Blokzincirindeki ödemeler otomatik olarak geri alınamaz. Bir sorun olduysa işlem bağlantısıyla bize ulaşın."
       },
       {
-        "q": "Pro otomatik olarak yenilenir mi?",
-        "a": "Hayır. Cüzdanınızdan asla bir şey alınmaz. Yeniden satın aldığınızda süre kalan sürenize eklenir."
+        "q": "Pro otomatik yenilenir mi?",
+        "a": "Hayır. Cüzdanınızdan asla bir şey alınmaz. Yeniden satın almak, kalan sürenizin üzerine ekler."
       },
       {
         "q": "Tarama kredilerinin süresi dolar mı?",
-        "a": "Hayır. Her kredi, sunucu taramasında planınızın limitinin üzerindeki bir cüzdanı karşılar."
+        "a": "Hayır. Her kredi, sunucu taramasında planınızın sınırını aşan bir cüzdanı karşılar."
       }
     ],
-    "heroTitle": "Daha büyük taramalar, daha çok cüzdan. Güvenlik ücretsiz kalır.",
+    "heroTitle": "Tüm ağlar, tam ayrıntılar, günlük sınır yok.",
     "heroCta": "Pro'ya geç",
     "compareCta": "Planları karşılaştır",
     "trust": [
@@ -6703,11 +6733,11 @@
     "save": "%{percent} tasarruf",
     "freePeriod": "her zaman",
     "freeFeatures": [
-      "Tüm token, sözleşme, imza ve site kontrolleri",
-      "Onay listesi ve tek tek iptal",
-      "Sunucularımızda 100 cüzdan tarama, günde 10 kez",
-      "10 cüzdan takibi ve uyarılarla 3 öğe izleme",
-      "CSV dışa aktarımı"
+      "Günde 5 derin kontrol (ücretsiz girişle 15)",
+      "Ethereum ve BNB Chain (girişle bir ağ daha)",
+      "Bir tokenin temel uyarıları ve son 20 işlem",
+      "İzin listesi ve tekli iptaller",
+      "3 cüzdanı takip edin ve 1 tanesini uyarılarla izleyin"
     ],
     "freeCta": "Ücretsiz araçları keşfedin",
     "proBadge": "Yoğun kullanım için",
@@ -6715,26 +6745,26 @@
     "yearlyEquivalent": "Aylık {price}, yıllık ödenir",
     "monthlyNote": "Her seferinde bir ay ödeyin",
     "proFeatures": [
+      "Günlük sınır yok ve 8 ağın tamamı aynı anda",
+      "Tam token raporları: sahipler, likidite ve piyasa geçmişi",
+      "Tam etkinlik geçmişi ve tam işlem açıklamaları",
+      "CSV, Excel ve JSON dışa aktarmaları",
       "Liste başına 10.000 cüzdana kadar tarama",
-      "Günde 50 sunucu taraması",
-      "50 cüzdan takibi ve uyarılarla 50 öğe izleme",
-      "Excel ve JSON dışa aktarımı",
-      "Tam etkinlik geçmişi",
-      "Her hafta yeniden taranan, değişiklik uyarılı kayıtlı listeler"
+      "50 cüzdanı takip edin ve 50 tanesini 5 dakikada bir uyarılarla izleyin"
     ],
     "proCta": "Pro'ya geç",
     "creditsCta": "Tarama kredisi satın al",
     "alwaysFreeTitle": "Herkes için her zaman ücretsiz",
-    "alwaysFreeText": "Güvenlik asla ücretli değildir ve ödeme yapmak bir kontrolün sonucunu asla değiştirmez.",
+    "alwaysFreeText": "Ödeme yapmak bir kontrolün sonucunu asla değiştirmez ve sizi koruyan uyarılar her planda gösterilir.",
     "alwaysFreeItems": [
-      "Token ve sözleşme kontrolleri",
-      "Onay listesi ve tek tek iptal",
-      "İmza ve site kontrolleri",
-      "Adres ve işlem sayfaları",
+      "Bir tokenin ciddi uyarıları (honeypot, satış vergisi, sahip yetkileri)",
+      "Tekli izin iptalleri",
+      "Benzer adres uyarıları",
+      "İmza kontrolleri",
       "Hesap makineleri ve geliştirici araçları",
       "ENS adları ve kendi etiketleriniz"
     ],
-    "compareText": "Her planın limitleri. Cüzdanınızla giriş yapmak ücretsizdir ve asla bir işlem değildir.",
+    "compareText": "Her planın sınırları. Günlük haklar 00:00 UTC'de yenilenir. Cüzdanınızla giriş yapmak ücretsizdir ve asla işlem değildir.",
     "tierNotes": {
       "visitor": "Giriş yok",
       "free": "Ücretsiz giriş",
@@ -6743,12 +6773,32 @@
     "groups": {
       "scanning": "Tarama",
       "tracking": "Takip ve uyarılar",
-      "exports": "Dışa aktarma ve geçmiş"
+      "exports": "Dışa aktarma ve geçmiş",
+      "checks": "Kontroller ve ayrıntılar"
     },
     "finalTitle": "Daha büyük taramalara hazır mısınız?",
     "finalText": "Bir plan seçin, cüzdanınızdan ödeyin; ödeme onaylanır onaylanmaz limitleriniz artar.",
     "finalCta": "Pro'ya geç",
-    "proBatchFeature": "Ücretsiz toplu iptaller"
+    "proBatchFeature": "Ücretsiz toplu iptaller",
+    "values": {
+      "tokenView": {
+        "warnings": "Temel uyarılar",
+        "findings": "Tüm bulgular",
+        "full": "Her şey"
+      },
+      "marketView": {
+        "price": "Fiyat",
+        "liquidity": "Fiyat ve likidite",
+        "full": "Tam geçmiş"
+      },
+      "extraChains": {
+        "some": "Ethereum, BNB Chain{count, plural, =0 {} other { + # tane daha}}",
+        "all": "8'in tamamı"
+      },
+      "everyMinutes": "{count, plural, other {# dakikada bir}}",
+      "fullHistory": "Tam geçmiş",
+      "lastRows": "Son {count}"
+    }
   },
   "account": {
     "title": "Plan ve kullanım",
@@ -7030,5 +7080,26 @@
     "disclosure": "Bu sayfadaki bazı bağlantılar satış ortaklığı bağlantılarıdır: bunlar üzerinden satın alırsanız CRYPY, size ek maliyet olmadan komisyon kazanabilir. Bu, hangi cüzdanların listelendiğini veya bu sayfada onlar hakkında yazılanları değiştirmez.",
     "noAffiliate": "CRYPY bu sayfadaki bağlantılardan hiçbir şey kazanmaz.",
     "notAdvice": "Genel bilgidir, durumunuza özel tavsiye değildir. Hiçbir donanım cüzdanı sizi tamamen güvende tutmaz: cihaz yalnızca onayladığınız şeyi imzalar, bu yüzden ekranında yazanı her zaman okuyun."
+  },
+  "plans": {
+    "gate": {
+      "dailyTitle": "Bugünkü {count, plural, other {# derin kontrolü}} kullandınız",
+      "dailyText": "Adres, işlem ve token sayfaları blokzincirinden canlı okunur, bu yüzden ücretsiz planların günlük bir hakkı vardır. 00:00 UTC'de, yaklaşık {hours, plural, other {# saat}} sonra yenilenir.",
+      "dailyVisitor": "Günde {free} hak için cüzdanınızla giriş yapın (ücretsiz, asla işlem değildir) ya da günlük sınır olmadan kullanmak için Pro'ya geçin.",
+      "dailyFree": "Günlük sınır olmadan ve 8 ağın tamamı için Pro'ya geçin.",
+      "seePro": "Pro'yu gör",
+      "signIn": "Ücretsiz giriş yap",
+      "proTag": "Pro",
+      "pickHintVisitor": "Ücretsiz planlar Ethereum ve BNB Chain'i okur. Bir ağ daha eklemek için giriş yapın ya da hepsi için Pro'ya geçin.",
+      "pickHintFree": "Ücretsiz hesabınız Ethereum ve BNB Chain'e {count, plural, other {# ağ}} ekleyebilir. Pro hepsini okur.",
+      "chainsVisitor": "Ücretsiz planda okunmayanlar: {chains}. Bir ağ eklemek için giriş yapın ya da hepsi için Pro'ya geçin.",
+      "chainsFree": "Planınızda okunmayanlar: {chains}. Ağ menüsünden {count, plural, other {# tanesini}} seçin ya da hepsi için Pro'ya geçin.",
+      "tokenWarnings": "Planınız bu tokenin temel uyarılarını gösterir. Tüm bulgular için ücretsiz giriş yapın ya da sahipler, likidite ve piyasa geçmişi için Pro'ya geçin.",
+      "tokenFindings": "Pro; sahip ve likidite kontrollerini, en büyük sahipler listesini ve tokenin tüm bilgilerini ekler.",
+      "moreClones": "Pro ile {count, plural, other {# benzer token daha}}.",
+      "marketPrice": "Planınız fiyatı gösterir. Likidite için ücretsiz giriş yapın ya da grafik, işlemler ve tam geçmiş için Pro'ya geçin.",
+      "marketLiquidity": "Pro; fiyat grafiğini, son işlemleri ve tüm işlem havuzlarını ekler.",
+      "txDetails": "Pro tam açıklamayı ekler: ilgili uygulamalar ve sözleşmeler, her eylem ve transfer ile teknik görünüm."
+    }
   }
 }

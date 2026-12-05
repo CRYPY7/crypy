@@ -165,7 +165,7 @@ export function HolderSnapshotWidget({
     if (answer.refused) {
       const time = answer.resetsAt ? new Date(answer.resetsAt).toISOString().slice(11, 16) : "00:00";
       const key = answer.refused as ErrorKey;
-      const template = s.errors[key] ?? s.errors.error;
+      const template = key === "daily" && !answer.perDay ? s.needSignIn : (s.errors[key] ?? s.errors.error);
       return setView({ kind: "form", error: fill(template, { perDay: answer.perDay ?? 0, time }) });
     }
     sessionStorage.setItem(STORE, answer.id!);
@@ -188,6 +188,7 @@ export function HolderSnapshotWidget({
         chainName={chainName(view.data.chain)}
         locale={locale}
         proHref={proHref}
+        exports={plan.limits.richExports}
         onAgain={reset}
         onUnlocked={() => follow(view.data.id, view.shared)}
       />
@@ -272,7 +273,9 @@ export function HolderSnapshotWidget({
           {busy ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Users aria-hidden="true" />}
           {view.kind === "starting" ? s.starting : s.start}
         </button>
-        <p className="text-xs text-muted-foreground">{fill(s.perDay, { count: plan.limits.snapshotsPerDay })}</p>
+        <p className="text-xs text-muted-foreground">
+          {plan.limits.snapshotsPerDay === 0 ? s.needSignIn : fill(s.perDay, { count: plan.limits.snapshotsPerDay })}
+        </p>
       </div>
       {view.kind === "running" && (
         <p role="status" className="text-sm text-muted-foreground" data-testid="snapshot-progress">
@@ -302,6 +305,7 @@ function SnapshotResult({
   chainName,
   locale,
   proHref,
+  exports,
   onAgain,
   onUnlocked,
 }: {
@@ -311,6 +315,7 @@ function SnapshotResult({
   chainName: string;
   locale: string;
   proHref: string;
+  exports: boolean;
   onAgain: () => void;
   onUnlocked: () => void;
 }) {
@@ -557,7 +562,15 @@ function SnapshotResult({
             {s.hideContracts}
           </label>
         </div>
-        {data.unlocked && (
+        {data.unlocked && !exports && (
+          <p className="text-sm text-muted-foreground" data-testid="snapshot-export-pro">
+            {s.export.pro}{" "}
+            <a href={proHref} className="font-semibold text-primary underline">
+              {s.export.seePro}
+            </a>
+          </p>
+        )}
+        {data.unlocked && exports && (
           <div className="flex flex-wrap items-center gap-2" data-testid="snapshot-export">
             {(["csv", "xlsx", "json"] as const).map((format) => (
               <button

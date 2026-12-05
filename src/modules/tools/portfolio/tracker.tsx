@@ -553,10 +553,18 @@ export default function PortfolioTracker({
               <RefreshCw className={cn("size-4", loading && "animate-spin")} aria-hidden="true" />
               {s.refresh}
             </button>
-            <button type="button" onClick={exportCsv} disabled={!summary.holdings.length} className={secondaryButton}>
-              <Download className="size-4" aria-hidden="true" />
-              {s.exportCsv}
-            </button>
+            {plan.limits.richExports ? (
+              <button type="button" onClick={exportCsv} disabled={!summary.holdings.length} className={secondaryButton}>
+                <Download className="size-4" aria-hidden="true" />
+                {s.exportCsv}
+              </button>
+            ) : (
+              <a href={`/${locale}/pro`} className={secondaryButton} data-testid="portfolio-export-pro">
+                <Download className="size-4" aria-hidden="true" />
+                {s.exportCsv}
+                <span className="rounded bg-primary/15 px-1.5 text-[11px] font-semibold text-primary">{s.proTag}</span>
+              </a>
+            )}
             <button type="button" onClick={() => setDialog({})} disabled={full} className={primaryButton}>
               <Plus className="size-4" aria-hidden="true" />
               {s.addWallet}

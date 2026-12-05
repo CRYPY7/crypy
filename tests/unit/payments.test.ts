@@ -38,12 +38,26 @@ describe("plans", () => {
   });
 
   it("limits only grow from visitor to free to Pro", () => {
+    // Views are ordered from least to most; numbers and true/false compare as they are.
+    // watchEveryMinutes: fewer minutes is more.
+    const rank = (key: string, v: unknown) =>
+      typeof v === "string"
+        ? ["warnings", "price", "findings", "liquidity", "full"].indexOf(v)
+        : key === "watchEveryMinutes"
+          ? -Number(v)
+          : Number(v);
     for (const key of Object.keys(LIMITS.visitor) as (keyof typeof LIMITS.visitor)[]) {
-      expect(Number(LIMITS.free[key])).toBeGreaterThanOrEqual(Number(LIMITS.visitor[key]));
-      expect(Number(LIMITS.pro[key])).toBeGreaterThanOrEqual(Number(LIMITS.free[key]));
+      expect(rank(key, LIMITS.free[key]), key).toBeGreaterThanOrEqual(rank(key, LIMITS.visitor[key]));
+      expect(rank(key, LIMITS.pro[key]), key).toBeGreaterThanOrEqual(rank(key, LIMITS.free[key]));
     }
-    expect(LIMITS.visitor.serverScanWallets).toBe(50);
-    expect(LIMITS.free.watchItems).toBe(3);
+    // Owner decision 2026-12-05 (plan "CRYPY — Free vs Pro limits").
+    expect(LIMITS.visitor.deepChecksPerDay).toBe(5);
+    expect(LIMITS.free.deepChecksPerDay).toBe(15);
+    expect(LIMITS.visitor.serverScanWallets).toBe(20);
+    expect(LIMITS.free.watchItems).toBe(1);
+    expect(LIMITS.free.activityRows).toBe(20);
+    expect(LIMITS.visitor.tokenView).toBe("warnings");
+    expect(LIMITS.pro.extraChains).toBe(Infinity);
     expect(LIMITS.pro.serverScanWallets).toBe(10_000);
   });
 });
@@ -410,30 +424,30 @@ describe("payments", () => {
 describe("scan cost (shared by the page and the server)", () => {
   const base = { limits: LIMITS.free, signedIn: true, credits: 0 };
   it("free while free scans last, credits only above the per-scan limit", () => {
-    expect(scanCost({ ...base, usedToday: 0, wallets: 100 })).toEqual({ ok: true, freeUse: true, credits: 0 });
-    expect(scanCost({ ...base, credits: 50, usedToday: 9, wallets: 130 })).toEqual({
+    expect(scanCost({ ...base, usedToday: 0, wallets: 50 })).toEqual({ ok: true, freeUse: true, credits: 0 });
+    expect(scanCost({ ...base, credits: 50, usedToday: 2, wallets: 80 })).toEqual({
       ok: true,
       freeUse: true,
       credits: 30,
     });
-    expect(scanCost({ ...base, credits: 10, usedToday: 0, wallets: 130 })).toEqual({
+    expect(scanCost({ ...base, credits: 10, usedToday: 0, wallets: 80 })).toEqual({
       ok: false,
       reason: "plan-limit",
       creditsNeeded: 30,
     });
   });
   it("after the free scans, every wallet costs a credit; visitors are refused", () => {
-    expect(scanCost({ ...base, credits: 5000, usedToday: 10, wallets: 6 })).toEqual({
+    expect(scanCost({ ...base, credits: 5000, usedToday: 3, wallets: 6 })).toEqual({
       ok: true,
       freeUse: false,
       credits: 6,
     });
-    expect(scanCost({ ...base, credits: 5, usedToday: 10, wallets: 6 })).toEqual({
+    expect(scanCost({ ...base, credits: 5, usedToday: 3, wallets: 6 })).toEqual({
       ok: false,
       reason: "daily-scans",
       creditsNeeded: 6,
     });
-    expect(scanCost({ limits: LIMITS.visitor, signedIn: false, credits: 0, usedToday: 3, wallets: 1 })).toMatchObject({
+    expect(scanCost({ limits: LIMITS.visitor, signedIn: false, credits: 0, usedToday: 1, wallets: 1 })).toMatchObject({
       ok: false,
       reason: "daily-scans",
     });

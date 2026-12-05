@@ -57,8 +57,8 @@ describe("holder snapshot replay", () => {
   });
 
   it("gives each plan its daily snapshots and only Pro the full lists", () => {
-    expect(LIMITS.visitor.snapshotsPerDay).toBe(2);
-    expect(LIMITS.free.snapshotsPerDay).toBe(5);
+    expect(LIMITS.visitor.snapshotsPerDay).toBe(0);
+    expect(LIMITS.free.snapshotsPerDay).toBe(1);
     expect(LIMITS.pro.snapshotsPerDay).toBe(10);
     expect(LIMITS.visitor.fullHolderLists).toBe(false);
     expect(LIMITS.free.fullHolderLists).toBe(false);

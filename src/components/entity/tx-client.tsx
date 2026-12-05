@@ -9,6 +9,8 @@ const VIEW_KEY = "crypy.txview";
 
 /** Runs before the views paint: restores Advanced view without flicker (both views are server-rendered). */
 export const txViewInitScript = `try{if(localStorage.getItem("${VIEW_KEY}")==="advanced")document.documentElement.dataset.txview="advanced"}catch(e){}`;
+/** Free plans have no technical view: clears a choice left from an earlier page, so the summary always shows. */
+export const txViewResetScript = `delete document.documentElement.dataset.txview`;
 
 function setView(advanced: boolean) {
   if (advanced) document.documentElement.dataset.txview = "advanced";

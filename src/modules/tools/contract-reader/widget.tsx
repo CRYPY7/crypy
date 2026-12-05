@@ -39,7 +39,7 @@ export interface ContractReaderStrings {
   withDecimals: string;
   argHint: string;
   results: Record<"reverted" | "bad-args" | "unknown-function" | "not-read" | "failed", string>;
-  errors: Record<"address" | "no-code" | "not-verified" | "unavailable" | "rate-limited", string>;
+  errors: Record<"address" | "no-code" | "not-verified" | "unavailable" | "rate-limited" | "daily", string>;
 }
 
 interface Loaded {
@@ -57,7 +57,7 @@ const MAX_AUTO = 40;
 const AMOUNT_NAME = /supply|balance|allowance|amount|cap|reserve/i;
 
 function errorKey(code: string | undefined): keyof ContractReaderStrings["errors"] {
-  return code === "RATE_LIMITED" ? "rate-limited" : "unavailable";
+  return code === "DAILY_LIMIT" ? "daily" : code === "RATE_LIMITED" ? "rate-limited" : "unavailable";
 }
 
 async function postReads(

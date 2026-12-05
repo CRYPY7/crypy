@@ -5,6 +5,7 @@ import { getChain } from "@/config/chains";
 import { classifyPreview } from "@/lib/outcomes/classify";
 import { MAX_DATA } from "@/lib/tx-preview/request";
 import { fail, ok } from "@/server/http/response";
+import { takeDailyLookup } from "@/server/plans/daily";
 import { observe } from "@/server/outcomes/record";
 import { clientKey, previewLimiter } from "@/server/rate-limit";
 import { SimulationUnavailable, previewTransaction } from "@/server/tx-preview/service";
@@ -51,6 +52,7 @@ export async function POST(request: NextRequest) {
   const input = parsed.data;
   const value = BigInt(input.value);
   if (value >= 2n ** 256n) return fail("INVALID_INPUT");
+  if (!(await takeDailyLookup(request, "txPreviewsPerDay"))) return fail("DAILY_LIMIT");
   try {
     const preview = await observe(
       "tx-preview",

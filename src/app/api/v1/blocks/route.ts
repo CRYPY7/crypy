@@ -3,6 +3,7 @@ import { liveChains } from "@/config/chains";
 import { registry } from "@/server/chains/registry";
 import { fail, ok } from "@/server/http/response";
 import { blocksLimiter, clientKey } from "@/server/rate-limit";
+import { takeDailyLookup } from "@/server/plans/daily";
 import { observe } from "@/server/outcomes/record";
 import { classifyDone, classifyGas } from "@/lib/outcomes/classify";
 
@@ -21,6 +22,7 @@ export async function GET(request: NextRequest) {
   try {
     if (time !== null) {
       if (!/^\d{1,11}$/.test(time)) return fail("INVALID_INPUT");
+      if (!(await takeDailyLookup(request, "blockLookupsPerDay"))) return fail("DAILY_LIMIT");
       const t = Number(time);
       const results = await observe(
         "timestamp-block",
@@ -49,6 +51,7 @@ export async function GET(request: NextRequest) {
     if (block !== null) {
       const chain = liveChains.find((c) => c.key === q.get("chain"));
       if (!chain || !/^\d{1,12}$/.test(block)) return fail("INVALID_INPUT");
+      if (!(await takeDailyLookup(request, "blockLookupsPerDay"))) return fail("DAILY_LIMIT");
       const result = await observe(
         "timestamp-block",
         async () => (await adapterFor(chain.family)?.blockTime?.(chain, Number(block))) ?? null,

@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { locale as localeParam } from "next/root-params";
 import { getTranslations } from "next-intl/server";
+import { ProNote } from "@/components/plans/plan-gate";
+import { isLocale } from "@/i18n/locales";
 import { type ChainPickerStrings, ChainPicker } from "@/components/entity/chain-picker";
 import { Notice } from "@/components/entity/entity-parts";
 import { CHAINS_PARAM, type ChainScope } from "@/lib/chains/selection";
@@ -20,6 +23,8 @@ export async function ChainScopeBar({
   safety?: boolean;
 }) {
   const t = await getTranslations();
+  const rawLocale = await localeParam();
+  const locale = isLocale(rawLocale) ? rawLocale : null;
   const name = (key: string) => t(`chains.${key}`);
   const list = (keys: string[]) => keys.map(name).join(", ");
   const link = (value: string) => `${path}?${CHAINS_PARAM}=${value}`;
@@ -33,7 +38,15 @@ export async function ChainScopeBar({
           selection={scope.selection}
           chains={scope.chains.map((c) => ({ ...c, name: name(c.key) }))}
           scanCount={scope.scan.length}
-          strings={t.raw("entity.chainScope.picker") as ChainPickerStrings}
+          strings={{
+            ...(t.raw("entity.chainScope.picker") as ChainPickerStrings),
+            pro: t("plans.gate.proTag"),
+            proHint: t(scope.extraChains > 0 ? "plans.gate.pickHintFree" : "plans.gate.pickHintVisitor", {
+              count: scope.extraChains,
+            }),
+          }}
+          locked={scope.locked.map((key) => ({ key, name: name(key) }))}
+          extraChains={scope.extraChains}
         />
         <p
           className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground"
@@ -69,6 +82,15 @@ export async function ChainScopeBar({
           )}
         </p>
       </div>
+      {scope.locked.length > 0 && locale && (
+        <ProNote
+          locale={locale}
+          text={t(scope.extraChains > 0 ? "plans.gate.chainsFree" : "plans.gate.chainsVisitor", {
+            chains: list(scope.locked),
+            count: scope.extraChains,
+          })}
+        />
+      )}
       {safety && scope.usedNotScanned.length > 0 && (
         <Notice tone="warning" title={t("entity.chainScope.leftOutTitle", { chains: list(scope.usedNotScanned) })}>
           <span className="flex flex-wrap items-center justify-between gap-3">

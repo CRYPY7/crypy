@@ -34,8 +34,12 @@ export interface ChainScope {
   usedNotScanned: string[];
   /** Chains with no sign of use that weren't scanned. */
   unusedNotScanned: string[];
-  /** Every chain the tool supports, with whether the address is used there. */
+  /** Every chain the tool supports on this plan, with whether the address is used there. */
   chains: { key: string; used: boolean }[];
+  /** Chains the tool supports that this plan doesn't include (owner decision 2026-12-05: free plans). */
+  locked: string[];
+  /** Networks this plan may add to the free ones (0 for visitors, 1 for free accounts, Infinity for Pro). */
+  extraChains: number;
 }
 
 /** `capable`: chains the tool supports (in display order); `used`: chains where the address shows any use. */
@@ -57,5 +61,7 @@ export function resolveScope(
     usedNotScanned: rest.filter((c) => used.has(c)),
     unusedNotScanned: rest.filter((c) => !used.has(c)),
     chains: capable.map((key) => ({ key, used: used.has(key) })),
+    locked: [],
+    extraChains: Infinity,
   };
 }

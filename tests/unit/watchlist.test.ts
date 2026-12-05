@@ -17,9 +17,13 @@ const svc = await import("@/server/services/watchlist");
 const OWN = "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045";
 const addr = (n: number) => `0x${n.toString(16).padStart(40, "0")}`;
 
-async function newUser() {
+/** A Pro account by default (room for several items); `free` for the free plan's limit. */
+async function newUser(plan: "pro" | "free" = "pro") {
   const db = await getDb();
-  const [user] = await db.insert(users).values({}).returning();
+  const [user] = await db
+    .insert(users)
+    .values(plan === "pro" ? { plan: "pro", planUntil: new Date(Date.now() + 30 * 86_400_000) } : {})
+    .returning();
   return { db, userId: user!.id };
 }
 
@@ -48,7 +52,7 @@ describe("watchlist", () => {
   });
 
   it("refuses duplicates, unknown chains, and more than the plan's limit", async () => {
-    const { db, userId } = await newUser();
+    const { db, userId } = await newUser("free");
     for (let i = 1; i <= LIMITS.free.watchItems; i++)
       expect((await svc.addWatchItem(userId, OWN, { kind: "address", target: addr(i), label: "" }, db)).ok).toBe(true);
     expect(await svc.addWatchItem(userId, OWN, { kind: "address", target: addr(99), label: "" }, db)).toEqual({
@@ -56,13 +60,16 @@ describe("watchlist", () => {
       reason: "full",
       max: LIMITS.free.watchItems,
     });
-    await svc.removeWatchItem(userId, (await svc.listWatchItems(userId, db))[0]!.id, db);
-    expect(await svc.addWatchItem(userId, OWN, { kind: "address", target: addr(2), label: "" }, db)).toEqual({
+    const pro = await newUser();
+    expect((await svc.addWatchItem(pro.userId, OWN, { kind: "address", target: addr(2), label: "" }, db)).ok).toBe(
+      true,
+    );
+    expect(await svc.addWatchItem(pro.userId, OWN, { kind: "address", target: addr(2), label: "" }, db)).toEqual({
       ok: false,
       reason: "duplicate",
     });
     expect(
-      await svc.addWatchItem(userId, OWN, { kind: "token", chain: "solana", target: addr(3), label: "" }, db),
+      await svc.addWatchItem(pro.userId, OWN, { kind: "token", chain: "solana", target: addr(3), label: "" }, db),
     ).toEqual({
       ok: false,
       reason: "chain",

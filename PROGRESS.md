@@ -69,6 +69,53 @@ Last updated: 2026-12-05
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
 
+## Free vs Pro limits (2026-12-05, owner-approved plan "CRYPY — Free vs Pro limits")
+
+Built: all numbers live in `src/lib/plans/plans.ts` (visitor / free account / Pro).
+
+- **Deep checks a day** (5 / 15 / no cap, fair use 1000): address pages (all tabs), token pages (both tabs) and
+  transaction pages. Each subject counts once per UTC day (`src/server/plans/page.ts`, usage table, hashed ids); a
+  used-up allowance shows a notice with "See Pro" and "Sign in free". A database problem lets the page through.
+- **Networks:** free plans read Ethereum and BNB Chain; a free account may pick one more in the chain menu; Pro reads
+  all 8. Non-Pro address scans skip the all-network discovery (fewer provider reads). Locked networks show a "Pro" tag.
+- **Activity:** last 20 transactions for free plans; older pages and CSV export are Pro.
+- **Token page:** visitors see key warnings (critical/high checks, look-alike warnings), free accounts all findings,
+  Pro everything (holders, liquidity holders, facts). Market tab: price / price and liquidity / full (chart, trades,
+  pools). Look-alike tokens listed 3 / 10 / all. Top holders 20 / 20 / full.
+- **Transaction page:** summary and warnings for free plans; app names, actions, parties, batch steps, extra transfers,
+  the technical view and the report/JSON/raw exports are Pro (the tx API is Pro only).
+- **Daily lookups** (new `DAILY_LIMIT` answer): contract reads 3 / 10, timestamp-block 3 / 10, site checks 5 / 20,
+  transaction previews 2 / 5, Pro no cap (`src/server/plans/daily.ts`).
+- **Other numbers:** server bulk scan 20×1 / 50×3 / 10,000×50; browser bulk scan 25 / 50 / 10,000; Portfolio 2 / 3 /
+  50 wallets; approval histories 1 / 3 / 30; holder snapshots: sign-in needed (1 a day) / Pro 10; token discovery:
+  sign-in needed (25 wallets once a day) / Pro 500×50; watchlist: sign-in needed (1 item) / Pro 50; token watchlist
+  3 / 10 / 100.
+- **Alerts:** free accounts get Telegram messages at most once an hour (alerts found in between go out together); Pro
+  as soon as found (better than the promised 5 minutes).
+- **Exports Pro only everywhere:** bulk scan (CSV too), Portfolio CSV, holder snapshot, activity, transaction reports.
+- Unchanged and free on every plan: single revokes, a token's serious warnings, look-alike address warnings, gas,
+  the safety card, calculators and browser-only tools (address book backup, JSON/CSV converter).
+- Texts: English plus Spanish, Portuguese, Chinese, Russian, Turkish and Vietnamese (machine-quality, native review
+  pending like the rest of wave 1). The planned languages show English for the new texts.
+- Browser tests run with `CRYPY_TEST_NO_DAILY_CAPS=1` (playwright.config.ts only) so long runs aren't stopped by the
+  daily allowances; the plan views still apply. Unit tests: `tests/unit/plan-limits.test.ts`.
+
+Checks (2026-12-05): typecheck, lint, 980 unit tests and the build pass. Browser tests: 457 passed, 3 failed,
+20 skipped. The failures aren't from this work: the outage drill in `saved-results.spec.ts` also fails on the previous
+commit (`ec99a59`, checked), and the batch revoke test (both screen sizes) stops because one live approval (ZKC) can't
+be test-run on the latest block today, so the batch is correctly refused.
+
+Not built / known gaps:
+
+- Safe multisig transactions (agreed as Pro): CRYPY doesn't list Safe transactions yet, so the Pro page doesn't show
+  the row. The `safeTransactions` limit is ready for when it is built.
+- Portfolio's "one more network" for free accounts isn't in the Portfolio screen yet: free Portfolio reads Ethereum
+  and BNB Chain (the address pages' chain menu does offer the extra network).
+- Past-date scans and saved scan lists were already Pro only.
+- The token security and market APIs are shared and edge-cached, so their plan views are applied on the page, not in
+  the API answer.
+- Activity "basic details" is the 20-row cap plus Pro-only older pages and exports; rows themselves are unchanged.
+
 ## API usage fix (2026-12-05, owner-approved roadmap U1–U18)
 
 The site ran out of provider allowances at low traffic. The cause was not Alchemy's cap (it was right) but about 100

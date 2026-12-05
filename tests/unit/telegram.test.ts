@@ -177,6 +177,18 @@ describe("delivering alerts", () => {
     expect(String(messages[0]!.body.text)).toContain("7 alerts while you were away");
   });
 
+  it("a free account gets at most one round of messages an hour; the rest wait", async () => {
+    await tg.updateQuietHours(userId, { on: false, start: 0, end: 0, timeZone: "UTC" });
+    const sentBefore = calls.filter((c) => c.method === "sendMessage").length;
+    const t0 = new Date(Date.now() + 10 * 24 * 3_600_000);
+    await enqueueAlerts([draft("h1")], db);
+    expect((await deliverQueued(t0, db, undefined, 0)).sent).toBe(1);
+    await enqueueAlerts([draft("h2"), draft("h3")], db);
+    expect(await deliverQueued(new Date(t0.getTime() + 30 * 60_000), db, undefined, 0)).toEqual({ sent: 0, held: 2 });
+    expect((await deliverQueued(new Date(t0.getTime() + 61 * 60_000), db, undefined, 0)).sent).toBe(2);
+    expect(calls.filter((c) => c.method === "sendMessage").length).toBe(sentBefore + 3);
+  });
+
   it("a blocked bot disconnects Telegram; alerts stay in the history", async () => {
     await tg.updateQuietHours(userId, { on: false, start: 0, end: 0, timeZone: "UTC" });
     blockSends = true;

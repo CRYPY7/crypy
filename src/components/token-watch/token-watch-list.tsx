@@ -3,7 +3,8 @@
 import { RefreshCw, Star, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { shortenId } from "@/lib/format/amount";
-import { TOKEN_WATCH_KEY, TOKEN_WATCH_MAX, type WatchedToken, parseWatched } from "@/lib/token-watch/list";
+import { TOKEN_WATCH_KEY, type WatchedToken, parseWatched } from "@/lib/token-watch/list";
+import { usePlan } from "@/lib/plans/use-plan";
 import { cn } from "@/lib/utils";
 
 export interface TokenWatchStrings {
@@ -63,6 +64,7 @@ export function TokenWatchList({
   chainNames: Record<string, string>;
   tokenPrefix: string;
 }) {
+  const plan = usePlan();
   const [list, setList] = useState<WatchedToken[] | null>(null);
   const [rows, setRows] = useState<Record<string, Row>>({});
   const [state, setState] = useState<"idle" | "loading" | "failed">("idle");
@@ -132,7 +134,7 @@ export function TokenWatchList({
           </button>
         )}
       </div>
-      <p className="text-sm text-muted-foreground">{fill(s.intro, { max: TOKEN_WATCH_MAX })}</p>
+      <p className="text-sm text-muted-foreground">{fill(s.intro, { max: plan.limits.tokenWatchItems })}</p>
       {list === null ? null : list.length === 0 ? (
         <p className="mt-3 text-sm" data-testid="token-watch-empty">
           {s.empty}

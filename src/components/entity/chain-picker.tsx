@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { ChainIcon } from "@/components/chain-icon";
 import { CHAINS_COOKIE, CHAINS_PARAM, type ChainSelection, formatSelection } from "@/lib/chains/selection";
+import { FREE_CHAINS } from "@/lib/plans/plans";
 import { cn } from "@/lib/utils";
 
 export interface ChainPickerStrings {
@@ -27,6 +28,9 @@ export interface ChainPickerStrings {
   remembered: string;
   /** Shown on the button while the new scan loads. */
   updating: string;
+  /** Plan limits (2026-12-05): the tag on networks the plan doesn't include, and the line under the list. */
+  pro?: string;
+  proHint?: string;
 }
 
 /**
@@ -39,11 +43,16 @@ export function ChainPicker({
   chains,
   scanCount,
   strings: s,
+  locked = [],
+  extraChains = Infinity,
 }: {
   selection: ChainSelection;
   chains: { key: string; name: string; used: boolean }[];
   scanCount: number;
   strings: ChainPickerStrings;
+  /** Networks this plan doesn't include yet; a free account may pick up to `extraChains` of them. */
+  locked?: { key: string; name: string }[];
+  extraChains?: number;
 }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -85,6 +94,11 @@ export function ChainPicker({
         ? { mode: "pick", chains: chains.map((c) => c.key).filter((k) => picked.includes(k)) }
         : null
       : { mode };
+  const extrasPicked = picked.filter((k) => !FREE_CHAINS.includes(k)).length;
+  const lockedKeys = locked.map((c) => c.key);
+  // A network outside the free ones can be ticked while the plan's allowance lasts (visitors: never).
+  const canPick = (key: string) =>
+    !lockedKeys.includes(key) && FREE_CHAINS.includes(key) ? true : picked.includes(key) || extrasPicked < extraChains;
   const count = mode === "all" ? chains.length : mode === "used" ? chains.filter((c) => c.used).length : picked.length;
 
   function apply() {
@@ -176,23 +190,40 @@ export function ChainPicker({
             {mode === "pick" && (
               <fieldset className="mx-1 mt-1 border-t pt-1">
                 <legend className="sr-only">{s.pickTitle}</legend>
-                {chains.map((c) => (
-                  <label key={c.key} className="flex cursor-pointer items-center gap-3 px-3 py-2">
-                    <input
-                      type="checkbox"
-                      checked={picked.includes(c.key)}
-                      onChange={(e) =>
-                        setPicked((p) => (e.target.checked ? [...p, c.key] : p.filter((k) => k !== c.key)))
-                      }
-                      className="accent-primary"
-                    />
-                    <ChainIcon chain={c.key} size={20} />
-                    <span className="flex-1">{c.name}</span>
-                    <span className={cn("text-xs", c.used ? "text-low" : "text-muted-foreground")}>
-                      {c.used ? s.isUsed : s.notUsed}
-                    </span>
-                  </label>
-                ))}
+                {[
+                  ...chains.map((c) => ({ ...c, isLocked: false })),
+                  ...locked.map((c) => ({ ...c, used: false, isLocked: true })),
+                ].map((c) => {
+                  const enabled = extraChains === Infinity || canPick(c.key);
+                  return (
+                    <label
+                      key={c.key}
+                      className={cn("flex items-center gap-3 px-3 py-2", enabled ? "cursor-pointer" : "opacity-60")}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={picked.includes(c.key)}
+                        disabled={!enabled}
+                        onChange={(e) =>
+                          setPicked((p) => (e.target.checked ? [...p, c.key] : p.filter((k) => k !== c.key)))
+                        }
+                        className="accent-primary"
+                      />
+                      <ChainIcon chain={c.key} size={20} />
+                      <span className="flex-1">{c.name}</span>
+                      {c.isLocked && !picked.includes(c.key) ? (
+                        <span className="rounded bg-primary/14 px-1.5 text-xs font-semibold text-primary">{s.pro}</span>
+                      ) : extraChains === Infinity ? (
+                        <span className={cn("text-xs", c.used ? "text-low" : "text-muted-foreground")}>
+                          {c.used ? s.isUsed : s.notUsed}
+                        </span>
+                      ) : null}
+                    </label>
+                  );
+                })}
+                {locked.length > 0 && s.proHint && (
+                  <p className="px-3 pt-1 text-xs text-muted-foreground">{s.proHint}</p>
+                )}
               </fieldset>
             )}
             <div className="mt-1 flex justify-end gap-2 border-t px-2 pt-2">

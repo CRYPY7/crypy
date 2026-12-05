@@ -26,7 +26,7 @@ export interface SiteCheckerStrings {
   delayNote: string;
   credit: string;
   always: string;
-  errors: Record<HostError | "rateLimited" | "unavailable", string>;
+  errors: Record<HostError | "rateLimited" | "unavailable" | "daily", string>;
 }
 
 type State =
@@ -76,7 +76,12 @@ export function SiteChecker({
       else
         setState({
           kind: "error",
-          message: body.error.code === "RATE_LIMITED" ? strings.errors.rateLimited : strings.errors.unavailable,
+          message:
+            body.error.code === "DAILY_LIMIT"
+              ? strings.errors.daily
+              : body.error.code === "RATE_LIMITED"
+                ? strings.errors.rateLimited
+                : strings.errors.unavailable,
         });
     } catch {
       setState({ kind: "error", message: strings.errors.unavailable });

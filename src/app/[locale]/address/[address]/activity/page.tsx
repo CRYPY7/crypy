@@ -16,6 +16,8 @@ import { isLocale } from "@/i18n/locales";
 import { shortenId } from "@/lib/format/amount";
 import { localePath } from "@/lib/routes";
 import { pageAccess } from "@/server/page-guard";
+import { DailyLimitNotice } from "@/components/plans/plan-gate";
+import { pageDeepCheck } from "@/server/plans/page";
 import { AddressQrButton } from "@/components/entity/address-qr";
 import { AddressIdentity } from "@/components/entity/address-identity";
 import { addressQrProps } from "@/components/entity/address-qr-props";
@@ -77,8 +79,12 @@ async function ActivityContent({
   }
   if (result.status === "unavailable") return <Notice tone="warning">{t("search.result.unavailable")}</Notice>;
   if (result.status !== "address") notFound();
+  // Owner decision 2026-12-05: one deep check per address a day (all its tabs included); free plans read their networks.
+  const { access: plan, check } = await pageDeepCheck(`address:${result.address}`);
+  if (!check.ok)
+    return <DailyLimitNotice locale={locale} tier={check.tier} perDay={check.perDay} hours={check.hours} />;
 
-  const scope = await chainScopeFor(result.address, "activity", query.chains);
+  const scope = await chainScopeFor(result.address, "activity", query.chains, plan.limits);
   const report = await observe("activity", () => cachedActivity(result.address, null, scope.scan), classifyActivity);
   const basePath = localePath(locale, `/address/${result.address}`);
   const links = result.lookups.flatMap((lookup) => {
@@ -149,8 +155,17 @@ async function ActivityContent({
         owner={result.address}
         initial={{
           chains: report.chains,
-          transfers: report.transfers,
-          next: formatCursor(report.chains),
+          // Free plans: the newest activityRows transfers; "pro" marks that more exist (shown as a Pro link).
+          transfers:
+            plan.limits.activityRows === Infinity
+              ? report.transfers
+              : report.transfers.slice(0, plan.limits.activityRows),
+          next:
+            plan.limits.activityRows === Infinity
+              ? formatCursor(report.chains)
+              : report.transfers.length > plan.limits.activityRows || formatCursor(report.chains) !== null
+                ? "pro"
+                : null,
           checkedAt: report.checkedAt,
           saved: report.saved,
           refreshing: report.refreshing,

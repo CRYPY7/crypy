@@ -19,6 +19,8 @@ import { isLocale } from "@/i18n/locales";
 import { shortenId } from "@/lib/format/amount";
 import { localePath } from "@/lib/routes";
 import { pageAccess } from "@/server/page-guard";
+import { DailyLimitNotice } from "@/components/plans/plan-gate";
+import { pageDeepCheck } from "@/server/plans/page";
 import { AddressQrButton } from "@/components/entity/address-qr";
 import { AddressIdentity } from "@/components/entity/address-identity";
 import { addressQrProps } from "@/components/entity/address-qr-props";
@@ -84,8 +86,12 @@ async function ApprovalsContent({
   }
   if (result.status === "unavailable") return <Notice tone="warning">{t("search.result.unavailable")}</Notice>;
   if (result.status !== "address") notFound();
+  // Owner decision 2026-12-05: one deep check per address a day (all its tabs included); free plans read their networks.
+  const { access: plan, check } = await pageDeepCheck(`address:${result.address}`);
+  if (!check.ok)
+    return <DailyLimitNotice locale={locale} tier={check.tier} perDay={check.perDay} hours={check.hours} />;
 
-  const scope = await chainScopeFor(result.address, "approvals", query.chains);
+  const scope = await chainScopeFor(result.address, "approvals", query.chains, plan.limits);
   const report = await observe("approvals", () => cachedApprovals(result.address, scope.scan), classifyApprovals);
   const basePath = localePath(locale, `/address/${result.address}`);
   const links = result.lookups.flatMap((lookup) => {

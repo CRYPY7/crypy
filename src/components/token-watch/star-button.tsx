@@ -10,11 +10,14 @@ export function TokenStarButton({
   chain,
   address,
   symbol,
+  max,
   labels,
 }: {
   chain: string;
   address: string;
   symbol: string;
+  /** The plan's limit (`tokenWatchItems`). */
+  max: number;
   labels: { add: string; remove: string; full: string };
 }) {
   const [watched, setWatched] = useState(false);
@@ -28,7 +31,7 @@ export function TokenStarButton({
 
   const toggle = () => {
     const list = parseWatched(localStorage.getItem(TOKEN_WATCH_KEY));
-    const next = toggleWatched(list, { chain, address, symbol }, Date.now());
+    const next = toggleWatched(list, { chain, address, symbol }, Date.now(), max);
     setFull(next.full);
     if (next.full) return;
     localStorage.setItem(TOKEN_WATCH_KEY, JSON.stringify(next.list));

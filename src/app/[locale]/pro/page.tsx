@@ -38,7 +38,25 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: { absolute: t("seoTitle") }, description: t("seoDescription"), ...pageAlternates(locale, "/pro") };
 }
 
-const GROUPS: { id: "scanning" | "tracking" | "exports"; rows: (keyof Limits)[] }[] = [
+const GROUPS: { id: "checks" | "scanning" | "tracking" | "exports"; rows: (keyof Limits)[] }[] = [
+  {
+    id: "checks",
+    rows: [
+      "deepChecksPerDay",
+      "extraChains",
+      "tokenView",
+      "marketView",
+      "fullDetails",
+      "activityRows",
+      "topHolders",
+      "scamClones",
+      "approvalHistoriesPerDay",
+      "txPreviewsPerDay",
+      "contractReadsPerDay",
+      "blockLookupsPerDay",
+      "siteChecksPerDay",
+    ],
+  },
   {
     id: "scanning",
     rows: [
@@ -53,7 +71,7 @@ const GROUPS: { id: "scanning" | "tracking" | "exports"; rows: (keyof Limits)[] 
       "fullHolderLists",
     ],
   },
-  { id: "tracking", rows: ["portfolioWallets", "watchItems"] },
+  { id: "tracking", rows: ["portfolioWallets", "watchItems", "watchEveryMinutes", "tokenWatchItems"] },
   { id: "exports", rows: ["richExports", "activityExport", "activityOlderPages", "freeBatchRevoke"] },
 ];
 const TRUST_ICONS = [Coins, CalendarClock, Wallet, ShieldCheck];
@@ -87,10 +105,16 @@ export default async function ProPage() {
       ) : (
         <Minus className="mx-auto size-4 text-muted-foreground/60" aria-label={t("pro.no")} />
       );
+    if (typeof v === "string") return t(`pro.values.${row}.${v}`);
+    if (row === "extraChains")
+      return v === Infinity ? t("pro.values.extraChains.all") : t("pro.values.extraChains.some", { count: v });
+    if (row === "watchEveryMinutes") return t("pro.values.everyMinutes", { count: v });
+    if (row === "activityRows")
+      return v === Infinity ? t("pro.values.fullHistory") : t("pro.values.lastRows", { count: v });
+    if (row === "deepChecksPerDay" && tier === "pro") return t("pro.unlimited");
     if (v === Infinity) return t("pro.unlimited");
-    if (row === "savedLists" && v === 0)
-      return <Minus className="mx-auto size-4 text-muted-foreground/60" aria-label={t("pro.no")} />;
     if (row === "watchItems" && v === 0) return <span className="text-muted-foreground">{t("pro.needsAccount")}</span>;
+    if (v === 0) return <Minus className="mx-auto size-4 text-muted-foreground/60" aria-label={t("pro.no")} />;
     return number.format(v);
   };
   const cardStrings: PlanCardStrings = {

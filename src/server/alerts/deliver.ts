@@ -1,8 +1,9 @@
 import "server-only";
-import { asc, eq, inArray } from "drizzle-orm";
+import { and, asc, eq, inArray, max } from "drizzle-orm";
 import { siteUrl } from "@/config/env";
 import { MAX_SINGLE, telegramAlert, telegramDigest, type AlertRecord } from "@/lib/alerts/format";
 import { isQuietNow } from "@/lib/alerts/quiet";
+import { LIMITS, tierOf } from "@/lib/plans/plans";
 import { getDb, type Db } from "@/server/db/client";
 import { alerts, users, watchItems } from "@/server/db/schema";
 import { unlinkTelegramUser } from "@/server/services/telegram";
@@ -25,6 +26,8 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 /**
  * Sends waiting alerts. Per person: nothing during quiet hours (they wait); muted items are skipped; more than
  * MAX_SINGLE waiting alerts go out as one summary; without Telegram connected they stay in the history only.
+ * Free accounts (owner decision 2026-12-05): at most one round of messages per `watchEveryMinutes` (hourly); alerts
+ * found in between wait and go out together. Pro: as soon as found.
  */
 export async function deliverQueued(
   now = new Date(),
@@ -71,6 +74,18 @@ export async function deliverQueued(
     if (isQuietNow(quiet, now)) {
       held += live.length;
       continue;
+    }
+    const tier = tierOf(user, now);
+    if (tier !== "pro") {
+      const [{ last } = { last: null }] = await database
+        .select({ last: max(alerts.sentAt) })
+        .from(alerts)
+        .where(and(eq(alerts.userId, user.id), eq(alerts.status, "sent")));
+      const since = last ? now.getTime() - new Date(last).getTime() : Infinity;
+      if (since >= 0 && since < LIMITS[tier].watchEveryMinutes * 60_000) {
+        held += live.length;
+        continue;
+      }
     }
     const records: AlertRecord[] = live.map((r) => ({
       kind: r.alert.kind as AlertRecord["kind"],

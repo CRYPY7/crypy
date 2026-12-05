@@ -1909,7 +1909,7 @@
       "readContract": "读取合约",
       "starAdd": "关注代币",
       "starRemove": "已关注",
-      "starFull": "你已关注 20 个代币，已达上限。请先移除一个。"
+      "starFull": "你已关注 {count} 个代币，达到你方案的上限。请先移除一个，或升级 Pro 以关注最多 100 个。"
     },
     "tx": {
       "title": "交易",
@@ -4466,7 +4466,9 @@
           },
           "seePro": "查看 Pro",
           "privacy": "钱包地址会发送到 CRYPY 的服务器和 Alchemy 以查找代币，不会被保存。",
-          "chainFailed": "无法查看此网络上的钱包（{reason}）。请几分钟后再试。"
+          "chainFailed": "无法查看此网络上的钱包（{reason}）。请几分钟后再试。",
+          "needSignIn": "代币发现需要用你的钱包免费登录（每天一次，25 个钱包，绝不会发起交易），或使用 Pro（500 个钱包）。",
+          "signIn": "免费登录"
         }
       },
       "past": {
@@ -4573,7 +4575,8 @@
       "badBlock": "请输入区块号（仅限数字）。",
       "badUnix": "请只输入数字：秒或毫秒。",
       "noBlock": "此网络上该区块尚不存在。",
-      "failed": "暂时无法读取链上数据。请一分钟后重试。"
+      "failed": "暂时无法读取链上数据。请一分钟后重试。",
+      "daily": "你今天在当前方案下的区块查询次数已用完，将在 UTC 00:00 重置。免费登录可获得更多次数，或升级 Pro 不受每日限制。"
     },
     "portfolio": {
       "loadingSaved": "正在加载您的资产组合…",
@@ -4675,7 +4678,8 @@
       "watchNote": "需要用钱包免费登录（签名一条消息，不是交易）。最多监控 10 项；您可从 {count} 个钱包中选择。",
       "chainsSaved": "目前无法读取，显示的是较早的读取结果（最多 7 天前）：{chains}。总额已包含这些数据。",
       "chainsReading": "仍在读取：{chains}。总额稍后会自动更新。",
-      "morePro": "使用 Pro 最多跟踪 {max} 个"
+      "morePro": "使用 Pro 最多跟踪 {max} 个",
+      "proTag": "Pro"
     },
     "watchlist": {
       "loading": "加载中…",
@@ -4817,11 +4821,12 @@
       "importButton": "监控 {count} 个钱包",
       "importNotNow": "以后再说",
       "morePro": "监控列表已达到您套餐的上限。CRYPY Pro 最多可监控 50 项。",
-      "seePro": "查看 CRYPY Pro"
+      "seePro": "查看 CRYPY Pro",
+      "checkedHourly": "在你的方案下，提醒每小时最多发送一次。Pro 会在发现后立即发送。"
     },
     "tokenWatch": {
       "title": "关注的代币",
-      "intro": "你在代币页面加星的代币，仅保存在此浏览器中（无需账户，最多 {max} 个）。",
+      "intro": "你在代币页面上加星标的代币，仅保存在此浏览器中（无需账户，你的方案最多 {max} 个）。",
       "empty": "尚未关注任何代币。打开代币页面并点击“关注代币”。",
       "token": "代币",
       "price": "价格",
@@ -5863,7 +5868,8 @@
         "scheme": "只能检查网页链接（http 或 https）。",
         "too-long": "这个链接太长了。",
         "rateLimited": "短时间内检查次数过多。请等一分钟再试。",
-        "unavailable": "暂时无法检查。请一分钟后再试。"
+        "unavailable": "暂时无法检查。请一分钟后再试。",
+        "daily": "你今天在当前方案下的网站检查次数已用完，将在 UTC 00:00 重置。免费登录可获得更多次数，或升级 Pro 不受每日限制。"
       }
     },
     "addNetwork": {
@@ -5916,7 +5922,8 @@
         "no-code": "该网络上这个地址没有合约。请检查网络，或者它可能是一个钱包。",
         "not-verified": "这个合约的源代码未在 Sourcify 验证，因此无法显示其函数。未验证的代码需要格外小心。",
         "unavailable": "暂时无法连接 Sourcify 或网络，请一分钟后重试。",
-        "rate-limited": "短时间内请求过多，请等一分钟再试。"
+        "rate-limited": "短时间内请求过多，请等一分钟再试。",
+        "daily": "你今天在当前方案下的合约读取次数已用完，将在 UTC 00:00 重置。免费登录可获得更多次数，或升级 Pro 不受每日限制。"
       }
     },
     "txPreview": {
@@ -6015,7 +6022,8 @@
         "from": "请输入发送方地址（0x 加 40 个字符）。",
         "chain": "该请求所属的网络 CRYPY 暂不支持。",
         "rateLimited": "短时间内预览次数过多。请等一分钟再试。",
-        "unavailable": "暂时无法进行模拟。请稍后再试。"
+        "unavailable": "暂时无法进行模拟。请稍后再试。",
+        "daily": "你今天在当前方案下的交易预览次数已用完，将在 UTC 00:00 重置。免费登录可获得更多次数，或升级 Pro 不受每日限制。"
       }
     },
     "holderSnapshot": {
@@ -6103,7 +6111,9 @@
         "excel": "Excel",
         "json": "JSON",
         "loading": "正在准备 {done} / {total}…",
-        "failed": "无法准备导出。请重试。"
+        "failed": "无法准备导出。请重试。",
+        "pro": "导出（CSV、Excel 和 JSON）属于 Pro 功能。",
+        "seePro": "查看 Pro"
       },
       "csv": {
         "rank": "排名",
@@ -6115,7 +6125,8 @@
       },
       "again": "新快照",
       "untyped": "未检查",
-      "missing": "{amount}（占供应量的 {share}）不在本名单中任何人手里。有些代币在创建或转移时不发出标准的 Transfer 事件，因此持有这些代币的地址不会出现在转账历史中，这里可能缺少它们。"
+      "missing": "{amount}（占供应量的 {share}）不在本名单中任何人手里。有些代币在创建或转移时不发出标准的 Transfer 事件，因此持有这些代币的地址不会出现在转账历史中，这里可能缺少它们。",
+      "needSignIn": "持有人快照需要用你的钱包免费登录（每天 1 次，绝不会发起交易），或使用 Pro（每天 10 次）。"
     },
     "portfolioActivity": {
       "title": "最近动态",
@@ -6527,11 +6538,11 @@
   },
   "pro": {
     "seoTitle": "CRYPY Pro：更大扫描量、更多钱包、用加密货币支付 | CRYPY",
-    "seoDescription": "CRYPY 的所有安全检查都保持免费。CRYPY Pro 增加 10,000 个钱包的扫描、50 个钱包的资产组合、50 个提醒和 Excel 导出。可用 USDT、USDC 或原生币支付。",
+    "seoDescription": "免费方案：在 Ethereum 和 BNB Chain 上每天 5 次深度检查。Pro：全部 8 个网络、完整的代币和钱包详情、完整历史、导出，且无每日限制。可用 USDT、USDC 或原生币支付。",
     "title": "CRYPY Pro",
-    "intro": "适合需要扫描、跟踪、监控和清理大量钱包的用户：更高的限额、更丰富的导出和免费批量撤销，直接从你自己的钱包用加密货币支付。",
+    "intro": "免费方案涵盖 Ethereum 和 BNB Chain 上的基本功能。Pro 开放所有网络、完整详情和历史、导出及更大规模的扫描，无每日限制，从你自己的钱包用加密货币支付。",
     "freeName": "免费",
-    "freeText": "所有安全检查，用钱包登录后还可获得更高的上限。",
+    "freeText": "在 Ethereum 和 BNB Chain 上每天有一定次数的检查，用钱包登录后次数更多。",
     "proName": "Pro",
     "perMonth": "/ 月",
     "proText": "适合需要处理大量钱包的研究者、交易者和团队。",
@@ -6550,18 +6561,33 @@
       "serverScanWallets": "在 CRYPY 服务器上每次扫描的钱包数",
       "serverScansPerDay": "每天的服务器扫描次数",
       "browserScanWallets": "在浏览器中每次扫描的钱包数",
-      "richExports": "Excel 和 JSON 导出",
+      "richExports": "CSV、Excel 和 JSON 导出",
       "freeBatchRevoke": "免手续费的批量撤销",
       "portfolioWallets": "资产组合钱包数",
       "watchItems": "监控列表和提醒",
-      "activityExport": "活动 CSV 导出",
+      "activityExport": "导出活动",
       "activityOlderPages": "更早的活动页面",
       "savedLists": "已保存的列表，每周重新扫描并提醒",
       "discoverWallets": "每次代币查找查看的钱包数",
       "discoveriesPerDay": "每天代币查找次数",
       "pastScans": "过去日期或区块时的余额",
       "snapshotsPerDay": "每天持有人快照次数",
-      "fullHolderLists": "完整持有人名单和导出"
+      "fullHolderLists": "完整持有人列表",
+      "deepChecksPerDay": "每日深度检查（地址、交易和代币页面）",
+      "extraChains": "网络",
+      "tokenView": "代币报告",
+      "marketView": "代币市场",
+      "fullDetails": "完整交易解释",
+      "activityRows": "钱包活动",
+      "topHolders": "显示的主要持有人",
+      "scamClones": "列出的仿冒代币",
+      "approvalHistoriesPerDay": "每日授权历史",
+      "txPreviewsPerDay": "每日交易预览",
+      "contractReadsPerDay": "每日合约读取",
+      "blockLookupsPerDay": "每日时间与区块查询",
+      "siteChecksPerDay": "每日网站检查",
+      "watchEveryMinutes": "关注钱包的检查频率",
+      "tokenWatchItems": "代币关注列表中的代币"
     },
     "yes": "包含",
     "no": "不包含",
@@ -6662,31 +6688,35 @@
     "faqTitle": "关于 Pro 的问题",
     "faq": [
       {
-        "q": "哪些功能保持免费？",
-        "a": "所有安全检查：代币和合约扫描、授权列表、单个撤销、签名和网站检查、地址和交易页面、计算器和开发者工具。付费绝不会改变检查结果。"
+        "q": "免费用户可以获得什么？",
+        "a": "在 Ethereum 和 BNB Chain 上每天 5 次深度检查（免费登录后 15 次并可多加一个网络）、代币的关键警告、授权列表、单个撤销授权，以及钱包最近 20 笔交易。严重警告在所有方案中都会显示，付费绝不会改变检查结果。"
       },
       {
-        "q": "我的付款会去哪里？",
-        "a": "直接从您的钱包发送到上方显示的 CRYPY 钱包。CRYPY 从不托管您的资金，也从不索要密钥或助记词。付款会先在区块链上核对，然后您的套餐才会开始。"
+        "q": "什么是深度检查？",
+        "a": "打开一个由 CRYPY 实时读取区块链的地址、交易或代币页面。同一天再次打开同一页面或其其他标签页不会重复计数。额度在 UTC 00:00 重置。"
       },
       {
-        "q": "如果我少付了一点或付晚了怎么办？",
-        "a": "不会有任何损失。付款会按报价时的价格折算价值计入，因此少付或晚付会换来更短的套餐或更少的额度。"
+        "q": "我的付款去了哪里？",
+        "a": "直接从你的钱包转到上方显示的 CRYPY 钱包。CRYPY 从不托管你的资金，也从不索要私钥或助记词。付款会先在区块链上核实，然后你的方案才会开始。"
+      },
+      {
+        "q": "如果我少付了一点或付款晚了怎么办？",
+        "a": "不会有任何损失。付款按报价时的价值入账，因此少付或晚付会得到较短的方案或较少的积分。"
       },
       {
         "q": "可以退款吗？",
-        "a": "区块链上的付款无法自动撤回。如果出现问题，请带上交易链接联系我们。"
+        "a": "区块链上的付款无法自动撤回。如果出了问题，请附上交易链接联系我们。"
       },
       {
         "q": "Pro 会自动续费吗？",
-        "a": "不会。我们绝不会从您的钱包中扣款。再次购买时，时间会叠加到剩余时间上。"
+        "a": "不会。我们绝不会从你的钱包中扣款。再次购买会在你剩余的时间上累加。"
       },
       {
-        "q": "扫描额度会过期吗？",
-        "a": "不会。每个额度可在服务器扫描中覆盖一个超出套餐上限的钱包。"
+        "q": "扫描积分会过期吗？",
+        "a": "不会。在服务器扫描中，每个积分抵扣超出你方案上限的一个钱包。"
       }
     ],
-    "heroTitle": "更大的扫描量，更多的钱包。安全检查始终免费。",
+    "heroTitle": "所有网络，完整详情，无每日限制。",
     "heroCta": "获取 Pro",
     "compareCta": "比较套餐",
     "trust": [
@@ -6703,11 +6733,11 @@
     "save": "节省 {percent}%",
     "freePeriod": "永久",
     "freeFeatures": [
-      "所有代币、合约、签名和网站检查",
-      "授权列表和单个撤销",
-      "在我们的服务器上扫描 100 个钱包，每天 10 次",
-      "跟踪 10 个钱包，并为 3 个设置提醒",
-      "CSV 导出"
+      "每天 5 次深度检查（免费登录后 15 次）",
+      "Ethereum 和 BNB Chain（登录后可再加一个网络）",
+      "代币的关键警告和最近 20 笔交易",
+      "授权列表和单个撤销授权",
+      "追踪 3 个钱包，并为 1 个设置提醒"
     ],
     "freeCta": "浏览免费工具",
     "proBadge": "适合重度用户",
@@ -6715,26 +6745,26 @@
     "yearlyEquivalent": "每月 {price}，按年支付",
     "monthlyNote": "每次支付一个月",
     "proFeatures": [
+      "无每日限制，同时使用全部 8 个网络",
+      "完整代币报告：持有人、流动性和市场历史",
+      "完整活动历史和完整交易解释",
+      "CSV、Excel 和 JSON 导出",
       "每个列表最多扫描 10,000 个钱包",
-      "每天 50 次服务器扫描",
-      "跟踪 50 个钱包，并为 50 个设置提醒",
-      "Excel 和 JSON 导出",
-      "完整的活动历史",
-      "已保存的列表，每周重新扫描并提醒变化"
+      "追踪 50 个钱包，并为 50 个设置每 5 分钟一次的提醒"
     ],
     "proCta": "获取 Pro",
     "creditsCta": "购买扫描额度",
     "alwaysFreeTitle": "对所有人始终免费",
-    "alwaysFreeText": "安全检查从不需要付费，付费也绝不会改变检查结果。",
+    "alwaysFreeText": "付费绝不会改变检查结果，保护你的警告在所有方案中都会显示。",
     "alwaysFreeItems": [
-      "代币和合约检查",
-      "授权列表和单个撤销",
-      "签名和网站检查",
-      "地址和交易页面",
+      "代币的严重警告（貔貅盘、卖出税、所有者权限）",
+      "单个撤销授权",
+      "相似地址警告",
+      "签名检查",
       "计算器和开发者工具",
-      "ENS 名称和您自己的标签"
+      "ENS 名称和你自己的标签"
     ],
-    "compareText": "各套餐的上限。用钱包登录是免费的，绝不是一笔交易。",
+    "compareText": "各方案的限制。每日额度在 UTC 00:00 重置。用钱包登录是免费的，绝不会发起交易。",
     "tierNotes": {
       "visitor": "无需登录",
       "free": "免费登录",
@@ -6743,12 +6773,32 @@
     "groups": {
       "scanning": "扫描",
       "tracking": "跟踪和提醒",
-      "exports": "导出和历史"
+      "exports": "导出和历史",
+      "checks": "检查与详情"
     },
     "finalTitle": "准备好进行更大的扫描了吗？",
     "finalText": "选择套餐，从您的钱包付款，付款一经确认，上限立即提高。",
     "finalCta": "获取 Pro",
-    "proBatchFeature": "批量撤销免费"
+    "proBatchFeature": "批量撤销免费",
+    "values": {
+      "tokenView": {
+        "warnings": "关键警告",
+        "findings": "全部发现",
+        "full": "全部内容"
+      },
+      "marketView": {
+        "price": "价格",
+        "liquidity": "价格和流动性",
+        "full": "完整历史"
+      },
+      "extraChains": {
+        "some": "Ethereum、BNB Chain{count, plural, =0 {} other { + 另外 # 个}}",
+        "all": "全部 8 个"
+      },
+      "everyMinutes": "{count, plural, other {每 # 分钟}}",
+      "fullHistory": "完整历史",
+      "lastRows": "最近 {count} 笔"
+    }
   },
   "account": {
     "title": "套餐与用量",
@@ -7030,5 +7080,26 @@
     "disclosure": "本页部分链接为推广链接：如果你通过它们购买，CRYPY 可能获得佣金，你无需额外付费。这不会影响列出哪些钱包，也不会影响本页对它们的描述。",
     "noAffiliate": "CRYPY 不会从本页链接中获得任何收入。",
     "notAdvice": "仅为一般信息，不是针对你个人情况的建议。没有任何硬件钱包能让你绝对安全：设备只会签署你批准的内容，所以请始终阅读其屏幕上的信息。"
+  },
+  "plans": {
+    "gate": {
+      "dailyTitle": "你今天的 {count, plural, other {# 次深度检查}}已用完",
+      "dailyText": "地址、交易和代币页面都实时读取区块链，因此免费方案有每日额度。额度将在 UTC 00:00 重置，大约还有 {hours, plural, other {# 小时}}。",
+      "dailyVisitor": "用你的钱包登录（免费，绝不会发起交易）每天可获得 {free} 次，或升级 Pro 不受每日限制。",
+      "dailyFree": "升级 Pro，不受每日限制，并可使用全部 8 个网络。",
+      "seePro": "查看 Pro",
+      "signIn": "免费登录",
+      "proTag": "Pro",
+      "pickHintVisitor": "免费方案读取 Ethereum 和 BNB Chain。登录可再添加一个网络，或升级 Pro 读取全部网络。",
+      "pickHintFree": "你的免费账户可在 Ethereum 和 BNB Chain 之外添加 {count, plural, other {# 个网络}}。Pro 读取全部网络。",
+      "chainsVisitor": "免费方案不读取：{chains}。登录可添加一个网络，或升级 Pro 读取全部网络。",
+      "chainsFree": "你的方案不读取：{chains}。在网络菜单中选择其中 {count, plural, other {# 个}}，或升级 Pro 读取全部网络。",
+      "tokenWarnings": "你的方案显示此代币的关键警告。免费登录可查看全部发现，或升级 Pro 查看持有人、流动性和市场历史。",
+      "tokenFindings": "Pro 增加持有人和流动性检查、主要持有人列表以及代币的完整信息。",
+      "moreClones": "升级 Pro 可查看另外 {count, plural, other {# 个仿冒代币}}。",
+      "marketPrice": "你的方案显示价格。免费登录可查看流动性，或升级 Pro 查看图表、成交记录和完整历史。",
+      "marketLiquidity": "Pro 增加价格图表、近期成交和所有交易池。",
+      "txDetails": "Pro 增加完整解释：涉及的应用和合约、每个操作和转账，以及技术视图。"
+    }
   }
 }

@@ -3,7 +3,8 @@
  * saved list, so tests can check what a damaged or hostile localStorage value turns into.
  */
 export const TOKEN_WATCH_KEY = "crypy:token-watch";
-export const TOKEN_WATCH_MAX = 20;
+/** The most any plan keeps (Pro); each plan's own limit is `tokenWatchItems` (owner decision 2026-12-05). */
+export const TOKEN_WATCH_MAX = 100;
 
 export interface WatchedToken {
   chain: string;
@@ -54,16 +55,17 @@ export function isWatched(list: readonly WatchedToken[], chain: string, address:
   return list.some((t) => t.chain === chain && t.address === a);
 }
 
-/** Adds (newest first) or removes a token; adding to a full list returns it unchanged with `full`. */
+/** Adds (newest first) or removes a token; adding to a full list (`max`: the plan's limit) returns it unchanged with `full`. */
 export function toggleWatched(
   list: readonly WatchedToken[],
   token: Omit<WatchedToken, "addedAt">,
   now: number,
+  max: number = TOKEN_WATCH_MAX,
 ): { list: WatchedToken[]; full: boolean } {
   const a = token.address.toLowerCase();
   if (isWatched(list, token.chain, a))
     return { list: list.filter((t) => !(t.chain === token.chain && t.address === a)), full: false };
-  if (list.length >= TOKEN_WATCH_MAX) return { list: [...list], full: true };
+  if (list.length >= Math.min(max, TOKEN_WATCH_MAX)) return { list: [...list], full: true };
   return { list: [{ ...token, address: a, addedAt: now }, ...list], full: false };
 }
 

@@ -42,7 +42,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const unlocked = access.limits.fullHolderLists || job.unlocked.has(access.subject);
   const rows = unlocked
     ? result.rows.slice(q.data.offset, q.data.offset + q.data.limit)
-    : result.rows.slice(0, PREVIEW_ROWS);
+    : result.rows.slice(0, Math.min(PREVIEW_ROWS, access.limits.topHolders));
   return ok(
     {
       ...base,

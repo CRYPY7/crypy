@@ -7,6 +7,7 @@ import { classifyDone } from "@/lib/outcomes/classify";
 import { getEvmClient } from "@/server/chains/evm/providers";
 import { contractAbi } from "@/server/contracts/abi";
 import { fail, ok } from "@/server/http/response";
+import { takeDailyLookup } from "@/server/plans/daily";
 import { observe } from "@/server/outcomes/record";
 import { clientKey, searchLimiter } from "@/server/rate-limit";
 
@@ -41,6 +42,7 @@ export async function POST(request: NextRequest) {
   const chain = parsed.success ? getChain(parsed.data.chain) : undefined;
   if (!parsed.success || !chain || chain.status !== "live") return fail("INVALID_INPUT");
   const { address, calls } = parsed.data;
+  if (!(await takeDailyLookup(request, "contractReadsPerDay"))) return fail("DAILY_LIMIT");
   try {
     const answers = await observe(
       "contract-read",

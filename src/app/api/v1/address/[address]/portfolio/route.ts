@@ -3,6 +3,7 @@ import { getAddress } from "viem";
 import { fail, ok } from "@/server/http/response";
 import { clientKey, portfolioLimiter } from "@/server/rate-limit";
 import { portfolioBalances, portfolioSafety } from "@/server/services/portfolio";
+import { requestAccess } from "@/server/plans/access";
 import { observe } from "@/server/outcomes/record";
 import { classifyPortfolioBalances, classifyPortfolioSafety } from "@/lib/outcomes/classify";
 
@@ -21,11 +22,13 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   if (!limit.allowed) return fail("RATE_LIMITED", { "Retry-After": String(limit.retryAfterSeconds) });
   const wallet = getAddress(address.toLowerCase());
   try {
+    // Owner decision 2026-12-05: free plans read only their networks.
+    const { limits } = await requestAccess(request);
     if (part === "safety") {
-      const report = await observe("portfolio-safety", () => portfolioSafety(wallet), classifyPortfolioSafety);
+      const report = await observe("portfolio-safety", () => portfolioSafety(wallet, limits), classifyPortfolioSafety);
       return ok(report, { sources: ["rpc", "goplus"] });
     }
-    const report = await observe("portfolio", () => portfolioBalances(wallet), classifyPortfolioBalances);
+    const report = await observe("portfolio", () => portfolioBalances(wallet, limits), classifyPortfolioBalances);
     return ok(report, { sources: ["rpc"] });
   } catch {
     return fail("UPSTREAM_UNAVAILABLE");

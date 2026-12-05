@@ -1,4 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { asPlan } from "./test-plan";
+
+// These tests cover the full (Pro) views; the free views are covered in tests/e2e/plan-limits.spec.ts.
+test.use(asPlan("pro"));
 
 /** Live data: real Ethereum and BNB Chain transactions (see tests/unit/tx-live.test.ts). */
 const ETH_TOKEN = "0xfe8a4c5234501ec188cc70010dd39c161efb36e4441c6155a210df3874c011c6";

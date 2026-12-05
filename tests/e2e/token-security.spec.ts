@@ -1,4 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { asPlan } from "./test-plan";
+
+// These tests cover the full (Pro) views; the free views are covered in tests/e2e/plan-limits.spec.ts.
+test.use(asPlan("pro"));
 
 /** Token security (live data from BNB Chain, Ethereum, GoPlus and Sourcify). */
 test("token page shows the security report with evidence labels and no safe verdict", async ({ page }) => {

@@ -1909,7 +1909,7 @@
       "readContract": "Đọc hợp đồng",
       "starAdd": "Theo dõi token",
       "starRemove": "Đang theo dõi",
-      "starFull": "Bạn đã theo dõi 20 token, mức tối đa của danh sách. Hãy bỏ bớt một token trước."
+      "starFull": "Bạn đang theo dõi {count} token, mức tối đa của gói. Hãy xoá bớt một token hoặc nâng lên Pro để theo dõi tới 100."
     },
     "tx": {
       "title": "Giao dịch",
@@ -4466,7 +4466,9 @@
           },
           "seePro": "Xem Pro",
           "privacy": "Địa chỉ ví được gửi đến máy chủ của CRYPY và Alchemy để tìm token. Chúng không được lưu lại.",
-          "chainFailed": "Không xem được các ví trên mạng này ({reason}). Hãy thử lại sau vài phút."
+          "chainFailed": "Không xem được các ví trên mạng này ({reason}). Hãy thử lại sau vài phút.",
+          "needSignIn": "Khám phá token cần đăng nhập miễn phí bằng ví (25 ví mỗi ngày một lần, không bao giờ là giao dịch) hoặc Pro (500 ví).",
+          "signIn": "Đăng nhập miễn phí"
         }
       },
       "past": {
@@ -4573,7 +4575,8 @@
       "badBlock": "Nhập số khối (chỉ chữ số).",
       "badUnix": "Chỉ nhập chữ số: giây hoặc mili giây.",
       "noBlock": "Khối này chưa tồn tại trên mạng này.",
-      "failed": "Hiện không đọc được mạng. Hãy thử lại sau một phút."
+      "failed": "Hiện không đọc được mạng. Hãy thử lại sau một phút.",
+      "daily": "Bạn đã dùng hết lượt tra cứu khối hôm nay của gói. Lượt sẽ làm mới lúc 00:00 UTC. Đăng nhập miễn phí để có thêm lượt, hoặc nâng lên Pro để không giới hạn mỗi ngày."
     },
     "portfolio": {
       "loadingSaved": "Đang tải danh mục của bạn…",
@@ -4675,7 +4678,8 @@
       "watchNote": "Cần đăng nhập miễn phí bằng ví (ký một tin nhắn, không phải giao dịch). Tối đa 10 mục theo dõi; bạn chọn ví nào trong {count} ví của mình.",
       "chainsSaved": "Không đọc được lúc này, hiển thị lần đọc trước (tối đa 7 ngày): {chains}. Tổng có bao gồm phần này.",
       "chainsReading": "Vẫn đang đọc: {chains}. Tổng sẽ tự cập nhật trong giây lát.",
-      "morePro": "Theo dõi tối đa {max} ví với Pro"
+      "morePro": "Theo dõi tối đa {max} ví với Pro",
+      "proTag": "Pro"
     },
     "watchlist": {
       "loading": "Đang tải…",
@@ -4817,11 +4821,12 @@
       "importButton": "Theo dõi {count} ví",
       "importNotNow": "Để sau",
       "morePro": "Danh sách theo dõi đã đầy với gói của bạn. CRYPY Pro theo dõi tối đa 50 mục.",
-      "seePro": "Xem CRYPY Pro"
+      "seePro": "Xem CRYPY Pro",
+      "checkedHourly": "Với gói của bạn, cảnh báo được gửi tối đa mỗi giờ một lần. Pro gửi ngay khi phát hiện."
     },
     "tokenWatch": {
       "title": "Token đang theo dõi",
-      "intro": "Các token bạn đã gắn sao trên trang của chúng, chỉ lưu trong trình duyệt này (không cần tài khoản, tối đa {max}).",
+      "intro": "Các token bạn gắn sao trên trang của chúng, chỉ lưu trong trình duyệt này (không cần tài khoản, tối đa {max} với gói của bạn).",
       "empty": "Bạn chưa theo dõi token nào. Mở trang một token và bấm “Theo dõi token”.",
       "token": "Token",
       "price": "Giá",
@@ -5863,7 +5868,8 @@
         "scheme": "Chỉ kiểm tra được liên kết web (http hoặc https).",
         "too-long": "Liên kết quá dài.",
         "rateLimited": "Kiểm tra quá nhiều trong thời gian ngắn. Đợi một phút rồi thử lại.",
-        "unavailable": "Hiện chưa kiểm tra được. Thử lại sau một phút."
+        "unavailable": "Hiện chưa kiểm tra được. Thử lại sau một phút.",
+        "daily": "Bạn đã dùng hết lượt kiểm tra trang web hôm nay của gói. Lượt sẽ làm mới lúc 00:00 UTC. Đăng nhập miễn phí để có thêm lượt, hoặc nâng lên Pro để không giới hạn mỗi ngày."
       }
     },
     "addNetwork": {
@@ -5916,7 +5922,8 @@
         "no-code": "Không có hợp đồng nào ở địa chỉ này trên mạng này. Hãy kiểm tra mạng, hoặc đó có thể là một ví.",
         "not-verified": "Mã nguồn của hợp đồng này chưa được xác minh trên Sourcify, nên không thể hiển thị các hàm. Mã chưa xác minh cần cẩn thận hơn.",
         "unavailable": "Hiện không kết nối được Sourcify hoặc mạng. Vui lòng thử lại sau một phút.",
-        "rate-limited": "Quá nhiều yêu cầu trong thời gian ngắn. Vui lòng đợi một phút rồi thử lại."
+        "rate-limited": "Quá nhiều yêu cầu trong thời gian ngắn. Vui lòng đợi một phút rồi thử lại.",
+        "daily": "Bạn đã dùng hết lượt đọc hợp đồng hôm nay của gói. Lượt sẽ làm mới lúc 00:00 UTC. Đăng nhập miễn phí để có thêm lượt, hoặc nâng lên Pro để không giới hạn mỗi ngày."
       }
     },
     "txPreview": {
@@ -6015,7 +6022,8 @@
         "from": "Nhập địa chỉ người gửi (0x và 40 ký tự).",
         "chain": "Yêu cầu dành cho một mạng CRYPY chưa hỗ trợ.",
         "rateLimited": "Quá nhiều lần xem trước trong thời gian ngắn. Đợi một phút rồi thử lại.",
-        "unavailable": "Hiện chưa chạy được mô phỏng. Hãy thử lại sau giây lát."
+        "unavailable": "Hiện chưa chạy được mô phỏng. Hãy thử lại sau giây lát.",
+        "daily": "Bạn đã dùng hết lượt xem trước giao dịch hôm nay của gói. Lượt sẽ làm mới lúc 00:00 UTC. Đăng nhập miễn phí để có thêm lượt, hoặc nâng lên Pro để không giới hạn mỗi ngày."
       }
     },
     "holderSnapshot": {
@@ -6103,7 +6111,9 @@
         "excel": "Excel",
         "json": "JSON",
         "loading": "Đang chuẩn bị {done} / {total}…",
-        "failed": "Không thể chuẩn bị bản xuất. Hãy thử lại."
+        "failed": "Không thể chuẩn bị bản xuất. Hãy thử lại.",
+        "pro": "Xuất dữ liệu (CSV, Excel và JSON) thuộc gói Pro.",
+        "seePro": "Xem Pro"
       },
       "csv": {
         "rank": "Hạng",
@@ -6115,7 +6125,8 @@
       },
       "again": "Ảnh chụp mới",
       "untyped": "Chưa kiểm tra",
-      "missing": "{amount} ({share} tổng cung) không thuộc về ai trong danh sách này. Một số token tạo hoặc chuyển coin mà không phát sự kiện Transfer chuẩn, nên các địa chỉ đang giữ chúng không xuất hiện trong lịch sử chuyển và có thể bị thiếu ở đây."
+      "missing": "{amount} ({share} tổng cung) không thuộc về ai trong danh sách này. Một số token tạo hoặc chuyển coin mà không phát sự kiện Transfer chuẩn, nên các địa chỉ đang giữ chúng không xuất hiện trong lịch sử chuyển và có thể bị thiếu ở đây.",
+      "needSignIn": "Ảnh chụp người nắm giữ cần đăng nhập miễn phí bằng ví (1 lần mỗi ngày, không bao giờ là giao dịch) hoặc Pro (10 lần mỗi ngày)."
     },
     "portfolioActivity": {
       "title": "Hoạt động gần đây",
@@ -6527,11 +6538,11 @@
   },
   "pro": {
     "seoTitle": "CRYPY Pro: quét lớn hơn, thanh toán bằng crypto | CRYPY",
-    "seoDescription": "Mọi kiểm tra an toàn vẫn miễn phí. Pro thêm quét 10.000 ví, danh mục 50 ví, 50 cảnh báo và xuất Excel. Thanh toán bằng USDT, USDC hoặc coin gốc.",
+    "seoDescription": "Miễn phí: 5 lượt kiểm tra chuyên sâu mỗi ngày trên Ethereum và BNB Chain. Pro: cả 8 mạng, chi tiết và lịch sử đầy đủ, xuất dữ liệu, không giới hạn.",
     "title": "CRYPY Pro",
-    "intro": "Dành cho người quét, theo dõi, giám sát và dọn dẹp nhiều ví: giới hạn cao hơn, xuất dữ liệu phong phú hơn và thu hồi hàng loạt không phí, thanh toán bằng crypto từ chính ví của bạn.",
+    "intro": "Gói miễn phí đáp ứng nhu cầu cơ bản trên Ethereum và BNB Chain. Pro mở mọi mạng, chi tiết và lịch sử đầy đủ, xuất dữ liệu và quét quy mô lớn hơn, không giới hạn mỗi ngày, thanh toán bằng crypto từ chính ví của bạn.",
     "freeName": "Miễn phí",
-    "freeText": "Mọi kiểm tra an toàn, cùng giới hạn cao hơn khi bạn đăng nhập bằng ví.",
+    "freeText": "Hạn mức kiểm tra mỗi ngày trên Ethereum và BNB Chain, nhiều hơn khi bạn đăng nhập bằng ví.",
     "proName": "Pro",
     "perMonth": "/ tháng",
     "proText": "Dành cho nhà nghiên cứu, nhà giao dịch và các nhóm làm việc với nhiều ví.",
@@ -6550,18 +6561,33 @@
       "serverScanWallets": "Số ví mỗi lần quét trên máy chủ của CRYPY",
       "serverScansPerDay": "Lượt quét trên máy chủ mỗi ngày",
       "browserScanWallets": "Số ví mỗi lần quét trong trình duyệt",
-      "richExports": "Xuất Excel và JSON",
+      "richExports": "Xuất CSV, Excel và JSON",
       "freeBatchRevoke": "Thu hồi hàng loạt không mất phí",
       "portfolioWallets": "Số ví trong danh mục",
       "watchItems": "Danh sách theo dõi và cảnh báo",
-      "activityExport": "Xuất hoạt động ra CSV",
+      "activityExport": "Xuất hoạt động",
       "activityOlderPages": "Các trang hoạt động cũ hơn",
       "savedLists": "Danh sách đã lưu, quét lại hằng tuần và có cảnh báo",
       "discoverWallets": "Số ví được xem mỗi lượt tìm token",
       "discoveriesPerDay": "Lượt tìm token mỗi ngày",
       "pastScans": "Số dư tại một ngày hoặc khối trong quá khứ",
       "snapshotsPerDay": "Ảnh chụp người nắm giữ mỗi ngày",
-      "fullHolderLists": "Danh sách người nắm giữ đầy đủ và bản xuất"
+      "fullHolderLists": "Danh sách người nắm giữ đầy đủ",
+      "deepChecksPerDay": "Lượt kiểm tra chuyên sâu mỗi ngày (trang địa chỉ, giao dịch và token)",
+      "extraChains": "Mạng",
+      "tokenView": "Báo cáo token",
+      "marketView": "Thị trường token",
+      "fullDetails": "Giải thích giao dịch đầy đủ",
+      "activityRows": "Hoạt động của ví",
+      "topHolders": "Số người nắm giữ lớn nhất được hiển thị",
+      "scamClones": "Số token giả mạo được liệt kê",
+      "approvalHistoriesPerDay": "Lịch sử quyền đã cấp mỗi ngày",
+      "txPreviewsPerDay": "Lượt xem trước giao dịch mỗi ngày",
+      "contractReadsPerDay": "Lượt đọc hợp đồng mỗi ngày",
+      "blockLookupsPerDay": "Lượt tra thời gian và khối mỗi ngày",
+      "siteChecksPerDay": "Lượt kiểm tra trang web mỗi ngày",
+      "watchEveryMinutes": "Tần suất kiểm tra ví đang giám sát",
+      "tokenWatchItems": "Token trong danh sách theo dõi token"
     },
     "yes": "Có",
     "no": "Không có",
@@ -6662,20 +6688,24 @@
     "faqTitle": "Câu hỏi về Pro",
     "faq": [
       {
-        "q": "Những gì vẫn miễn phí?",
-        "a": "Mọi kiểm tra an toàn: quét token và hợp đồng, danh sách phê duyệt, thu hồi từng cái, kiểm tra chữ ký và trang web, trang địa chỉ và giao dịch, máy tính và công cụ cho nhà phát triển. Trả tiền không bao giờ thay đổi kết quả kiểm tra."
+        "q": "Người dùng miễn phí nhận được gì?",
+        "a": "5 lượt kiểm tra chuyên sâu mỗi ngày trên Ethereum và BNB Chain (15 lượt và thêm một mạng khi đăng nhập miễn phí), cảnh báo chính của token, danh sách quyền đã cấp, thu hồi riêng lẻ và 20 giao dịch gần nhất của một ví. Cảnh báo nghiêm trọng hiển thị ở mọi gói, và trả phí không bao giờ thay đổi kết quả kiểm tra."
+      },
+      {
+        "q": "Kiểm tra chuyên sâu là gì?",
+        "a": "Mở một trang địa chỉ, giao dịch hoặc token mà CRYPY đọc trực tiếp từ blockchain. Mở lại cùng trang đó trong cùng ngày, hoặc các thẻ khác của trang, không bị tính thêm. Hạn mức làm mới lúc 00:00 UTC."
       },
       {
         "q": "Khoản thanh toán của tôi đi đâu?",
-        "a": "Đi thẳng từ ví của bạn đến ví của CRYPY hiển thị ở trên. CRYPY không bao giờ giữ tiền của bạn và không bao giờ hỏi khóa hay cụm từ khôi phục. Khoản thanh toán được kiểm tra trên blockchain trước khi gói của bạn bắt đầu."
+        "a": "Đi thẳng từ ví của bạn đến ví CRYPY hiển thị ở trên. CRYPY không bao giờ giữ tiền của bạn và không bao giờ hỏi khoá riêng hay cụm từ khôi phục. Khoản thanh toán được xác minh trên blockchain trước khi gói của bạn bắt đầu."
       },
       {
         "q": "Nếu tôi trả thiếu một chút hoặc trả muộn thì sao?",
-        "a": "Không mất gì cả. Khoản thanh toán được cộng theo giá trị ở mức giá đã báo, nên thanh toán thiếu hoặc muộn sẽ cho gói ngắn hơn hoặc ít tín dụng hơn."
+        "a": "Không mất gì cả. Khoản thanh toán được ghi nhận theo giá trị của nó tại mức giá đã báo, nên trả thiếu hoặc trả muộn sẽ cho gói ngắn hơn hoặc ít tín dụng hơn."
       },
       {
         "q": "Tôi có được hoàn tiền không?",
-        "a": "Thanh toán trên blockchain không thể tự động hoàn lại. Nếu có sự cố, hãy liên hệ với chúng tôi kèm liên kết giao dịch."
+        "a": "Thanh toán trên blockchain không thể tự động đảo ngược. Nếu có sự cố, hãy liên hệ với chúng tôi kèm liên kết giao dịch."
       },
       {
         "q": "Pro có tự động gia hạn không?",
@@ -6683,10 +6713,10 @@
       },
       {
         "q": "Tín dụng quét có hết hạn không?",
-        "a": "Không. Mỗi tín dụng bù cho một ví vượt giới hạn gói của bạn trong một lần quét trên máy chủ."
+        "a": "Không. Mỗi tín dụng bù cho một ví vượt quá giới hạn của gói trong một lần quét trên máy chủ."
       }
     ],
-    "heroTitle": "Quét lớn hơn, nhiều ví hơn. An toàn vẫn miễn phí.",
+    "heroTitle": "Mọi mạng, chi tiết đầy đủ, không giới hạn mỗi ngày.",
     "heroCta": "Nâng cấp Pro",
     "compareCta": "So sánh các gói",
     "trust": [
@@ -6703,11 +6733,11 @@
     "save": "Tiết kiệm {percent}%",
     "freePeriod": "mãi mãi",
     "freeFeatures": [
-      "Mọi kiểm tra token, hợp đồng, chữ ký và trang web",
-      "Danh sách phê duyệt và thu hồi từng cái",
-      "Quét 100 ví trên máy chủ của chúng tôi, 10 lần mỗi ngày",
-      "Theo dõi 10 ví và giám sát 3 mục kèm cảnh báo",
-      "Xuất CSV"
+      "5 lượt kiểm tra chuyên sâu mỗi ngày (15 khi đăng nhập miễn phí)",
+      "Ethereum và BNB Chain (thêm một mạng khi đăng nhập)",
+      "Cảnh báo chính của token và 20 giao dịch gần nhất",
+      "Danh sách quyền đã cấp và thu hồi riêng lẻ",
+      "Theo dõi 3 ví và giám sát 1 ví kèm cảnh báo"
     ],
     "freeCta": "Khám phá công cụ miễn phí",
     "proBadge": "Cho người dùng nhiều",
@@ -6715,26 +6745,26 @@
     "yearlyEquivalent": "{price} mỗi tháng, trả theo năm",
     "monthlyNote": "Trả từng tháng một",
     "proFeatures": [
-      "Quét tối đa 10.000 ví mỗi danh sách",
-      "50 lượt quét trên máy chủ mỗi ngày",
-      "Theo dõi 50 ví và giám sát 50 mục kèm cảnh báo",
-      "Xuất Excel và JSON",
-      "Toàn bộ lịch sử hoạt động",
-      "Danh sách đã lưu, quét lại hằng tuần, có cảnh báo thay đổi"
+      "Không giới hạn mỗi ngày và cả 8 mạng cùng lúc",
+      "Báo cáo token đầy đủ: người nắm giữ, thanh khoản và lịch sử thị trường",
+      "Toàn bộ lịch sử hoạt động và giải thích giao dịch đầy đủ",
+      "Xuất CSV, Excel và JSON",
+      "Quét tới 10.000 ví mỗi danh sách",
+      "Theo dõi 50 ví và giám sát 50 ví với cảnh báo mỗi 5 phút"
     ],
     "proCta": "Nâng cấp Pro",
     "creditsCta": "Mua tín dụng quét",
     "alwaysFreeTitle": "Luôn miễn phí cho mọi người",
-    "alwaysFreeText": "An toàn không bao giờ phải trả tiền, và trả tiền không bao giờ thay đổi kết quả kiểm tra.",
+    "alwaysFreeText": "Trả phí không bao giờ thay đổi kết quả kiểm tra, và các cảnh báo bảo vệ bạn hiển thị ở mọi gói.",
     "alwaysFreeItems": [
-      "Kiểm tra token và hợp đồng",
-      "Danh sách phê duyệt và thu hồi từng cái",
-      "Kiểm tra chữ ký và trang web",
-      "Trang địa chỉ và giao dịch",
+      "Cảnh báo nghiêm trọng của token (honeypot, thuế bán, quyền của chủ sở hữu)",
+      "Thu hồi từng quyền riêng lẻ",
+      "Cảnh báo địa chỉ trông giống nhau",
+      "Kiểm tra chữ ký",
       "Máy tính và công cụ cho nhà phát triển",
       "Tên ENS và nhãn của riêng bạn"
     ],
-    "compareText": "Giới hạn của từng gói. Đăng nhập bằng ví là miễn phí và không bao giờ là một giao dịch.",
+    "compareText": "Giới hạn của từng gói. Hạn mức hằng ngày làm mới lúc 00:00 UTC. Đăng nhập bằng ví là miễn phí và không bao giờ là giao dịch.",
     "tierNotes": {
       "visitor": "Không đăng nhập",
       "free": "Đăng nhập miễn phí",
@@ -6743,12 +6773,32 @@
     "groups": {
       "scanning": "Quét",
       "tracking": "Theo dõi và cảnh báo",
-      "exports": "Xuất và lịch sử"
+      "exports": "Xuất và lịch sử",
+      "checks": "Kiểm tra và chi tiết"
     },
     "finalTitle": "Sẵn sàng quét lớn hơn?",
     "finalText": "Chọn một gói, thanh toán từ ví của bạn, và giới hạn tăng ngay khi khoản thanh toán được xác nhận.",
     "finalCta": "Nâng cấp Pro",
-    "proBatchFeature": "Thu hồi hàng loạt không phí"
+    "proBatchFeature": "Thu hồi hàng loạt không phí",
+    "values": {
+      "tokenView": {
+        "warnings": "Cảnh báo chính",
+        "findings": "Mọi phát hiện",
+        "full": "Tất cả"
+      },
+      "marketView": {
+        "price": "Giá",
+        "liquidity": "Giá và thanh khoản",
+        "full": "Toàn bộ lịch sử"
+      },
+      "extraChains": {
+        "some": "Ethereum, BNB Chain{count, plural, =0 {} other { + # mạng khác}}",
+        "all": "Cả 8 mạng"
+      },
+      "everyMinutes": "{count, plural, other {Mỗi # phút}}",
+      "fullHistory": "Toàn bộ lịch sử",
+      "lastRows": "{count} giao dịch gần nhất"
+    }
   },
   "account": {
     "title": "Gói và mức dùng",
@@ -7030,5 +7080,26 @@
     "disclosure": "Một số liên kết trên trang này là liên kết tiếp thị: nếu bạn mua qua đó, CRYPY có thể nhận hoa hồng mà bạn không phải trả thêm. Điều này không thay đổi việc ví nào được liệt kê hay trang này nói gì về chúng.",
     "noAffiliate": "CRYPY không nhận được gì từ các liên kết trên trang này.",
     "notAdvice": "Thông tin chung, không phải lời khuyên cho trường hợp của bạn. Không ví cứng nào giúp bạn an toàn tuyệt đối: thiết bị chỉ ký những gì bạn chấp thuận, nên hãy luôn đọc nội dung trên màn hình của nó."
+  },
+  "plans": {
+    "gate": {
+      "dailyTitle": "Bạn đã dùng hết {count, plural, other {# lượt kiểm tra chuyên sâu}} hôm nay",
+      "dailyText": "Trang địa chỉ, giao dịch và token được đọc trực tiếp từ blockchain, nên các gói miễn phí có hạn mức mỗi ngày. Hạn mức làm mới lúc 00:00 UTC, sau khoảng {hours, plural, other {# giờ}}.",
+      "dailyVisitor": "Đăng nhập bằng ví (miễn phí, không bao giờ là giao dịch) để có {free} lượt mỗi ngày, hoặc nâng lên Pro để không giới hạn mỗi ngày.",
+      "dailyFree": "Nâng lên Pro để không giới hạn mỗi ngày và dùng cả 8 mạng.",
+      "seePro": "Xem Pro",
+      "signIn": "Đăng nhập miễn phí",
+      "proTag": "Pro",
+      "pickHintVisitor": "Gói miễn phí đọc Ethereum và BNB Chain. Đăng nhập để thêm một mạng nữa, hoặc nâng lên Pro để dùng tất cả.",
+      "pickHintFree": "Tài khoản miễn phí của bạn có thể thêm {count, plural, other {# mạng}} ngoài Ethereum và BNB Chain. Pro đọc tất cả các mạng.",
+      "chainsVisitor": "Không được đọc ở gói miễn phí: {chains}. Đăng nhập để thêm một mạng, hoặc nâng lên Pro để dùng tất cả.",
+      "chainsFree": "Không được đọc ở gói của bạn: {chains}. Chọn {count, plural, other {# mạng trong số đó}} ở menu mạng, hoặc nâng lên Pro để dùng tất cả.",
+      "tokenWarnings": "Gói của bạn hiển thị các cảnh báo chính của token này. Đăng nhập miễn phí để xem mọi phát hiện, hoặc nâng lên Pro để xem người nắm giữ, thanh khoản và lịch sử thị trường.",
+      "tokenFindings": "Pro bổ sung kiểm tra người nắm giữ và thanh khoản, danh sách người nắm giữ lớn nhất và toàn bộ thông tin của token.",
+      "moreClones": "Thêm {count, plural, other {# token giả mạo}} với Pro.",
+      "marketPrice": "Gói của bạn hiển thị giá. Đăng nhập miễn phí để xem thanh khoản, hoặc nâng lên Pro để xem biểu đồ, giao dịch và toàn bộ lịch sử.",
+      "marketLiquidity": "Pro bổ sung biểu đồ giá, các giao dịch gần đây và mọi pool giao dịch.",
+      "txDetails": "Pro bổ sung phần giải thích đầy đủ: các ứng dụng và hợp đồng liên quan, mọi hành động và chuyển khoản, cùng chế độ xem kỹ thuật."
+    }
   }
 }

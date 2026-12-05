@@ -68,14 +68,31 @@ export async function accessFor(
   };
 }
 
+/**
+ * Browser test runs only: a test can see a page as another plan with the `x-crypy-test-plan` header (Pro pages can't
+ * be bought in a test: payments are checked on-chain). Honoured only when CRYPY_TEST_PLAN_HEADER=1 (set by
+ * playwright.config.ts, never in production) and the request comes from the documentation address range
+ * 203.0.113.0/24 (TEST-NET-3, never routed on the internet) that the tests use.
+ */
+export function withTestPlan(access: Access, headers: Headers): Access {
+  if (process.env.CRYPY_TEST_PLAN_HEADER !== "1") return access;
+  if (!clientKey(headers).startsWith("203.0.113.")) return access;
+  const tier = headers.get("x-crypy-test-plan");
+  if (tier !== "visitor" && tier !== "free" && tier !== "pro") return access;
+  return { ...access, tier, limits: LIMITS[tier] };
+}
+
 /** The plan level for a request. A database problem counts the person as a visitor (never as Pro). */
 export async function requestAccess(request: NextRequest): Promise<Access> {
   const key = clientKey(request.headers);
   try {
     const user = await currentUser(request);
-    return await accessFor(user ? { userId: user.userId, address: user.address } : null, key);
+    return withTestPlan(
+      await accessFor(user ? { userId: user.userId, address: user.address } : null, key),
+      request.headers,
+    );
   } catch {
-    return accessFor(null, key);
+    return withTestPlan(await accessFor(null, key), request.headers);
   }
 }
 

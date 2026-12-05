@@ -1,4 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { asPlan } from "./test-plan";
+
+// Older pages of activity are Pro (owner decision 2026-12-05).
+test.use(asPlan("pro"));
 
 /**
  * Portfolio activity with fixed Activity API answers (page.route): nothing is read until asked, the feeds merge

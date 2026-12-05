@@ -9,6 +9,7 @@ import { shortenId } from "@/lib/format/amount";
 import { localePath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { cachedScamClone } from "@/server/services/lookups";
+import { ProNote } from "@/components/plans/plan-gate";
 
 const K = "entity.tokenSecurity.scamClone";
 const PROVIDERS: Record<string, string> = { "honeypot.is": "Honeypot.is", goplus: "GoPlus" };
@@ -21,10 +22,13 @@ export async function ScamCloneCard({
   chainKey,
   address,
   locale,
+  limit = Infinity,
 }: {
   chainKey: string;
   address: string;
   locale: Locale;
+  /** Owner decision 2026-12-05: look-alike tokens listed on this plan (the match warning itself always shows). */
+  limit?: number;
 }) {
   const t = await getTranslations();
   const k = (key: string, values?: Record<string, string | number>) =>
@@ -67,7 +71,7 @@ export async function ScamCloneCard({
           <p className="mt-1 text-sm text-muted-foreground">{k("matchMeans")}</p>
           <p className="mt-3 text-sm font-semibold">{k("evidence")}</p>
           <ul className="mt-1 flex flex-col gap-1.5 text-xs" data-testid="scam-clone-evidence">
-            {match.evidence.map((e) => (
+            {match.evidence.slice(0, limit).map((e) => (
               <li key={`${e.chain}:${e.token}`} className="rounded-lg border bg-background px-2.5 py-1.5">
                 <Link
                   href={localePath(locale, `/token/${e.chain}/${e.token}`)}
@@ -94,6 +98,13 @@ export async function ScamCloneCard({
               </li>
             ))}
           </ul>
+          {match.evidence.length > limit && (
+            <ProNote
+              locale={locale}
+              className="mt-2"
+              text={t("plans.gate.moreClones", { count: match.evidence.length - limit })}
+            />
+          )}
           <p className="mt-2 text-xs text-muted-foreground technical" dir="ltr">
             {match.fingerprint}
           </p>

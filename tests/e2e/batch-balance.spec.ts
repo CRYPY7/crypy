@@ -5,7 +5,7 @@ const BINANCE_8 = "0xF977814e90dA44bFA03b6295A0616a897441aceC";
 const DEAD = "0x000000000000000000000000000000000000dEaD";
 
 /**
- * Each test is its own visitor: a visitor has 3 server scans a day (lib/plans/plans.ts), and the suite's workers would
+ * Each test is its own visitor: a visitor has 1 server scan a day (lib/plans/plans.ts), and the suite's workers would
  * otherwise share them. The address is made from the test's name, project and retry, so a rerun is a new visitor.
  */
 function visitorIp(info: TestInfo) {
@@ -17,6 +17,15 @@ function visitorIp(info: TestInfo) {
 test.beforeEach(async ({ context }, info) => {
   await context.setExtraHTTPHeaders({ "x-forwarded-for": visitorIp(info) });
 });
+
+/**
+ * A test that needs Pro (exports, token discovery, more than one server scan): the test-only plan header, honoured
+ * from the test address range 203.0.113.0/24 only (tests/e2e/test-plan.ts).
+ */
+function proHeaders(info: TestInfo) {
+  const octet = (Number(visitorIp(info).split(".")[3]) % 200) + 20;
+  return { "x-forwarded-for": `203.0.113.${octet}`, "x-crypy-test-plan": "pro" };
+}
 
 test("checks the list before scanning: duplicates merged, typos and bad lines skipped", async ({ page }) => {
   await page.goto("/en/tools/batch-balance");
@@ -47,14 +56,10 @@ test("scans both chains, each at its own block, and never sends labels", async (
   expect(eth).not.toBe(bsc);
   expect(bodies.length).toBeGreaterThanOrEqual(1);
   expect(bodies.join(" ")).not.toContain("Secret label");
-  // CSV is built in the browser for everyone (X-07); Excel and JSON are Pro (lib/plans/plans.ts) and lead to /pro.
+  // Every export (CSV, Excel, JSON) is Pro (owner decision 2026-12-05): for a visitor each one leads to /pro.
   const menu = page.getByTestId("export-menu").filter({ visible: true }).first();
   await menu.locator("summary").click();
-  const download = page.waitForEvent("download");
-  await menu.getByRole("button", { name: "CSV" }).click();
-  expect((await download).suggestedFilename()).toMatch(/^crypy-balances-.*\.csv$/);
-  await menu.locator("summary").click();
-  for (const option of ["Excel (.xlsx)", "JSON (exact amounts)"])
+  for (const option of ["CSV", "Excel (.xlsx)", "JSON (exact amounts)"])
     await expect(menu.getByRole("link", { name: new RegExp(`^${option.replace(/[().]/g, "\\$&")}`) })).toHaveAttribute(
       "href",
       "/en/pro",
@@ -91,10 +96,11 @@ test("a scan runs on the server, shows each chain, and is found again after a re
   await expect(page.getByText("Binance 8").filter({ visible: true }).first()).toBeVisible();
 });
 
-test("starting a second scan while one runs offers to stop it", async ({ page, request, baseURL }, info) => {
-  // A scan started from this visitor's address in the background, still waiting or running.
+test("starting a second scan while one runs offers to stop it", async ({ page, context, request, baseURL }, info) => {
+  // Pro: a visitor has one server scan a day. A scan started from this address in the background, still running.
+  await context.setExtraHTTPHeaders(proHeaders(info));
   const start = await request.post("/api/v1/batch-scans", {
-    headers: { origin: new URL(baseURL!).origin, "x-forwarded-for": visitorIp(info) },
+    headers: { origin: new URL(baseURL!).origin, ...proHeaders(info) },
     data: { chains: ["ethereum", "bsc", "base", "arbitrum", "polygon"], addresses: [BINANCE_8, DEAD], tokens: {} },
   });
   test.skip(!start.ok(), "the API refused the background scan");
@@ -119,8 +125,8 @@ test("scan in my browser: a warning first, then balances read from public nodes 
   await page.goto("/en/tools/batch-balance");
   await page.getByRole("radio", { name: /In my browser/ }).check();
   await expect(page.getByText("Your IP address and wallet list go to public nodes")).toBeVisible();
-  // A visitor scans up to 100 wallets in the browser (lib/plans/plans.ts).
-  await expect(page.getByText(/\/ 100 addresses/)).toBeVisible();
+  // A visitor scans up to 25 wallets in the browser (lib/plans/plans.ts).
+  await expect(page.getByText(/\/ 25 addresses/)).toBeVisible();
   await page.getByRole("textbox", { name: /Address list/ }).fill(`${BINANCE_8},Binance 8\n${DEAD},Burn`);
   await page.getByRole("button", { name: "Scan balances" }).click();
   const done = page.getByRole("status").filter({ hasText: "Scan complete" });
@@ -169,22 +175,22 @@ test("when prices can't be loaded the total says so (never $0.00), and Try again
 test("a list above the visitor's server limit is refused with the way to more; the browser scan still takes it", async ({
   page,
 }) => {
-  const list = Array.from({ length: 51 }, (_, i) => `0x${(i + 1).toString(16).padStart(40, "0")}`).join("\n");
+  const list = Array.from({ length: 21 }, (_, i) => `0x${(i + 1).toString(16).padStart(40, "0")}`).join("\n");
   await page.goto("/en/tools/batch-balance");
   // The usage meter: today's free scans and the free wallets per scan (lib/plans/plans.ts).
   const usage = page.getByTestId("scan-usage");
-  await expect(usage).toContainText("Free scans today: 0 of 3 used");
-  await expect(usage).toContainText("Up to 50 wallets free per scan");
+  await expect(usage).toContainText("Free scans today: 0 of 1 used");
+  await expect(usage).toContainText("Up to 20 wallets free per scan");
   await page.getByRole("textbox", { name: /Address list/ }).fill(list);
-  // On CRYPY's servers a visitor scans 50: the rest is marked, with the way to more.
-  await expect(page.getByText("50 valid")).toBeVisible();
-  await expect(page.getByText("1 over your limit of 50, not scanned")).toBeVisible();
+  // On CRYPY's servers a visitor scans 20: the rest is marked, with the way to more.
+  await expect(page.getByText("20 valid")).toBeVisible();
+  await expect(page.getByText("1 over your limit of 20, not scanned")).toBeVisible();
   // Before scanning, the page says what the scan will use.
-  await expect(page.getByTestId("scan-cost")).toHaveText("Uses 1 of today's free scans (2 left after this one).");
+  await expect(page.getByTestId("scan-cost")).toHaveText("Uses 1 of today's free scans (0 left after this one).");
   await expect(page.getByRole("link", { name: "See CRYPY Pro" }).first()).toHaveAttribute("href", "/en/pro");
-  // The browser mode takes up to 100.
+  // The browser mode takes up to 25.
   await page.getByRole("radio", { name: /In my browser/ }).check();
-  await expect(page.getByText("51 valid")).toBeVisible();
+  await expect(page.getByText("21 valid")).toBeVisible();
   await expect(page.getByText(/over your limit/)).toHaveCount(0);
 });
 
@@ -204,11 +210,11 @@ test("a list the web server refuses as too large says so, instead of 'try again'
 
 test("the API refuses a list above the visitor's limit", async ({ request, baseURL }, info) => {
   const headers = { origin: new URL(baseURL!).origin, "x-forwarded-for": visitorIp(info) };
-  const many = Array.from({ length: 51 }, (_, i) => `0x${(i + 1).toString(16).padStart(40, "0")}`);
+  const many = Array.from({ length: 21 }, (_, i) => `0x${(i + 1).toString(16).padStart(40, "0")}`);
   const big = await (
     await request.post("/api/v1/batch-scans", { headers, data: { chains: ["bsc"], addresses: many } })
   ).json();
-  expect(big.data).toMatchObject({ refused: "plan-limit", tier: "visitor", maxWallets: 50 });
+  expect(big.data).toMatchObject({ refused: "plan-limit", tier: "visitor", maxWallets: 20 });
 });
 
 test("when progress answers stop arriving, the page says so and why, and keeps trying", async ({ page }) => {
@@ -232,8 +238,13 @@ test("when progress answers stop arriving, the page says so and why, and keeps t
   expect(before).toBeGreaterThan(1);
 });
 
-test("after a scan: wallets that can't pay gas, ENS names and other tokens they hold", async ({ page }) => {
+test("after a scan: wallets that can't pay gas, ENS names and other tokens they hold", async ({
+  page,
+  context,
+}, info) => {
   test.setTimeout(90_000);
+  // Token discovery needs a sign-in or Pro (owner decision 2026-12-05).
+  await context.setExtraHTTPHeaders(proHeaders(info));
   // Fixed answers for the extras (the scan itself reads live data): a fee so high no wallet can pay it, one ENS name,
   // and a token discovery run that finds one token.
   await page.route("**/api/v1/gas", (route) =>

@@ -1,6 +1,6 @@
 "use client";
 
-import { RefreshCw } from "lucide-react";
+import { RefreshCw, Sparkles } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type enMessages from "@/../messages/en.json";
@@ -10,6 +10,7 @@ import { TIMEFRAMES, type Timeframe, units } from "@/lib/market/trades";
 import { cn } from "@/lib/utils";
 import type { MarketAnswer } from "@/lib/market/answer";
 import type { LiquidityHistory } from "@/lib/market/liquidity-history";
+import type { MarketView as PlanMarketView } from "@/lib/plans/plans";
 
 export type TokenMarketStrings = (typeof enMessages)["entity"]["tokenMarket"];
 
@@ -104,7 +105,12 @@ export function TokenMarket({
   securityHref,
   addressHref,
   txHref,
+  view = "full",
+  pro,
 }: {
+  /** Owner decision 2026-12-05: free plans see the price (visitors) or price and liquidity (free accounts). */
+  view?: PlanMarketView;
+  pro?: { text: string; link: string; href: string };
   s: TokenMarketStrings;
   chain: string;
   chainName: string;
@@ -202,6 +208,8 @@ export function TokenMarket({
       securityHref={securityHref}
       addressHref={addressHref}
       txHref={txHref}
+      view={view}
+      pro={pro}
     />
   );
 }
@@ -217,7 +225,11 @@ function MarketView({
   securityHref,
   addressHref,
   txHref,
+  view,
+  pro,
 }: {
+  view: PlanMarketView;
+  pro?: { text: string; link: string; href: string };
   s: TokenMarketStrings;
   data: MarketAnswer;
   chainName: string;
@@ -320,173 +332,193 @@ function MarketView({
       )}
 
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        {cards.map((c) => (
-          <div key={c.label} className="rounded-xl border bg-card px-3 py-2.5">
-            <dt className="text-xs text-muted-foreground">{c.label}</dt>
-            <dd className={cn("mt-0.5 font-semibold tabular-nums", c.tone)}>{c.value}</dd>
-            {c.note && <dd className="text-xs text-muted-foreground tabular-nums">{c.note}</dd>}
-          </div>
-        ))}
+        {cards
+          .filter((c) => view === "full" || c.label === s.price || (view === "liquidity" && c.label === s.liquidity))
+          .map((c) => (
+            <div key={c.label} className="rounded-xl border bg-card px-3 py-2.5">
+              <dt className="text-xs text-muted-foreground">{c.label}</dt>
+              <dd className={cn("mt-0.5 font-semibold tabular-nums", c.tone)}>{c.value}</dd>
+              {c.note && <dd className="text-xs text-muted-foreground tabular-nums">{c.note}</dd>}
+            </div>
+          ))}
       </dl>
 
-      <div className="flex flex-col gap-3 rounded-2xl border bg-card p-4">
-        <div className="flex flex-wrap items-end gap-3">
-          <label className="flex min-w-0 flex-1 basis-64 flex-col gap-1 text-sm">
-            <span className="text-xs text-muted-foreground">{s.pool}</span>
-            <select
-              value={chosen.address}
-              onChange={(e) => onPool(e.target.value)}
-              className="rounded-lg border border-input bg-card px-3 py-2 text-sm"
-              data-testid="market-pool"
-            >
-              {data.pools.map((p) => (
-                <option key={p.address} value={p.address}>
-                  {fill(s.poolOption, {
-                    dex: p.dex,
-                    pair: `${tokenSymbol}/${p.quote.symbol ?? shortenId(p.quote.address)}`,
-                    fee: p.fee !== null ? ` ${number.format(p.fee / 10_000)}%` : "",
-                    liquidity: p.liquidityUsd !== null ? usd.format(p.liquidityUsd) : s.noLiquidityValue,
+      {view !== "full" && pro && (
+        <p
+          className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-dashed px-3 py-2 text-sm text-muted-foreground"
+          data-plan-gate=""
+        >
+          <Sparkles aria-hidden="true" className="size-4 shrink-0 text-primary" />
+          <span>{pro.text}</span>
+          <a href={pro.href} className="font-medium text-primary underline-offset-4 hover:underline">
+            {pro.link}
+          </a>
+        </p>
+      )}
+      {view === "full" && (
+        <>
+          <div className="flex flex-col gap-3 rounded-2xl border bg-card p-4">
+            <div className="flex flex-wrap items-end gap-3">
+              <label className="flex min-w-0 flex-1 basis-64 flex-col gap-1 text-sm">
+                <span className="text-xs text-muted-foreground">{s.pool}</span>
+                <select
+                  value={chosen.address}
+                  onChange={(e) => onPool(e.target.value)}
+                  className="rounded-lg border border-input bg-card px-3 py-2 text-sm"
+                  data-testid="market-pool"
+                >
+                  {data.pools.map((p) => (
+                    <option key={p.address} value={p.address}>
+                      {fill(s.poolOption, {
+                        dex: p.dex,
+                        pair: `${tokenSymbol}/${p.quote.symbol ?? shortenId(p.quote.address)}`,
+                        fee: p.fee !== null ? ` ${number.format(p.fee / 10_000)}%` : "",
+                        liquidity: p.liquidityUsd !== null ? usd.format(p.liquidityUsd) : s.noLiquidityValue,
+                      })}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <div role="group" aria-label={s.timeframe} className="flex flex-wrap gap-1">
+                {(Object.keys(TIMEFRAMES) as Timeframe[]).map((tf) => (
+                  <button
+                    key={tf}
+                    type="button"
+                    aria-pressed={tf === timeframe}
+                    onClick={() => onTimeframe(tf)}
+                    className={cn(
+                      "rounded-lg px-2.5 py-1.5 text-xs font-medium",
+                      tf === timeframe ? "bg-primary text-primary-foreground" : "bg-muted hover:bg-muted/70",
+                    )}
+                  >
+                    {tf}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <p className="text-xs text-muted-foreground">{fill(s.chartTitle, { quote })}</p>
+            {data.candles.length > 0 ? (
+              <Chart candles={data.candles} locale={locale} />
+            ) : (
+              <p className="py-10 text-center text-sm text-muted-foreground">{s.noTrades}</p>
+            )}
+            <ul className="flex flex-col gap-1 text-xs text-muted-foreground">
+              {data.coverage.from !== null && (
+                <li>
+                  {fill(data.coverage.complete ? s.coverageComplete : s.coveragePartial, {
+                    count: number.format(data.coverage.transfers),
+                    date: dateTime.format(new Date(data.coverage.from * 1000)),
                   })}
-                </option>
-              ))}
-            </select>
-          </label>
-          <div role="group" aria-label={s.timeframe} className="flex flex-wrap gap-1">
-            {(Object.keys(TIMEFRAMES) as Timeframe[]).map((tf) => (
-              <button
-                key={tf}
-                type="button"
-                aria-pressed={tf === timeframe}
-                onClick={() => onTimeframe(tf)}
-                className={cn(
-                  "rounded-lg px-2.5 py-1.5 text-xs font-medium",
-                  tf === timeframe ? "bg-primary text-primary-foreground" : "bg-muted hover:bg-muted/70",
-                )}
+                </li>
+              )}
+              {data.coverage.stale && (
+                <li>{fill(s.stale, { time: dateTime.format(new Date(data.coverage.readAt)) })}</li>
+              )}
+              {!stable && <li>{fill(s.usdNote, { quote })}</li>}
+              <li>{s.live}</li>
+            </ul>
+          </div>
+
+          <section className="flex flex-col gap-2">
+            <h2 className="font-heading text-lg font-semibold">{s.recentTrades}</h2>
+            {data.trades.length === 0 ? (
+              <p className="text-sm text-muted-foreground">{s.noTrades}</p>
+            ) : (
+              <div
+                className="overflow-x-auto rounded-2xl border bg-card"
+                role="group"
+                tabIndex={0}
+                aria-label={s.recentTrades}
               >
-                {tf}
-              </button>
-            ))}
-          </div>
-        </div>
-        <p className="text-xs text-muted-foreground">{fill(s.chartTitle, { quote })}</p>
-        {data.candles.length > 0 ? (
-          <Chart candles={data.candles} locale={locale} />
-        ) : (
-          <p className="py-10 text-center text-sm text-muted-foreground">{s.noTrades}</p>
-        )}
-        <ul className="flex flex-col gap-1 text-xs text-muted-foreground">
-          {data.coverage.from !== null && (
-            <li>
-              {fill(data.coverage.complete ? s.coverageComplete : s.coveragePartial, {
-                count: number.format(data.coverage.transfers),
-                date: dateTime.format(new Date(data.coverage.from * 1000)),
-              })}
-            </li>
-          )}
-          {data.coverage.stale && <li>{fill(s.stale, { time: dateTime.format(new Date(data.coverage.readAt)) })}</li>}
-          {!stable && <li>{fill(s.usdNote, { quote })}</li>}
-          <li>{s.live}</li>
-        </ul>
-      </div>
-
-      <section className="flex flex-col gap-2">
-        <h2 className="font-heading text-lg font-semibold">{s.recentTrades}</h2>
-        {data.trades.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{s.noTrades}</p>
-        ) : (
-          <div
-            className="overflow-x-auto rounded-2xl border bg-card"
-            role="group"
-            tabIndex={0}
-            aria-label={s.recentTrades}
-          >
-            <table className="w-full min-w-[40rem] text-sm">
-              <thead>
-                <tr className="border-b text-xs text-muted-foreground">
-                  <th className="px-3 py-2 text-start font-medium">{s.table.time}</th>
-                  <th className="px-3 py-2 text-start font-medium">{s.table.side}</th>
-                  <th className="px-3 py-2 text-end font-medium">{s.table.amount}</th>
-                  <th className="px-3 py-2 text-end font-medium">{s.table.value}</th>
-                  <th className="px-3 py-2 text-end font-medium">{s.table.price}</th>
-                  <th className="px-3 py-2 text-start font-medium">{s.table.party}</th>
-                  <th className="px-3 py-2 text-start font-medium">{s.table.tx}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.trades.map((t) => {
-                  const quoteAmount = units(BigInt(t.quote), chosen.quote.decimals);
-                  const value = toUsd(quoteAmount);
-                  return (
-                    <tr key={`${t.hash}`} className="border-b last:border-b-0" data-testid="market-trade">
-                      <td className="px-3 py-2 whitespace-nowrap text-muted-foreground tabular-nums">
-                        {time.format(new Date(t.time * 1000))}
-                      </td>
-                      <td className={cn("px-3 py-2 font-medium", t.side === "buy" ? "text-low" : "text-critical")}>
-                        {t.side === "buy" ? s.buy : s.sell}
-                      </td>
-                      <td className="px-3 py-2 text-end tabular-nums">
-                        {formatAmount(t.base, data.token.decimals, locale, 2)} {tokenSymbol}
-                      </td>
-                      <td className="px-3 py-2 text-end tabular-nums">
-                        {value !== null ? usdSmall.format(value) : `${formatPrice(quoteAmount, locale)} ${quote}`}
-                      </td>
-                      <td className="px-3 py-2 text-end tabular-nums">{formatPrice(t.price, locale)}</td>
-                      <td className="px-3 py-2">
-                        <a href={`${addressHref}${t.party}`} className="technical hover:underline" dir="ltr">
-                          {shortenId(t.party)}
-                        </a>
-                      </td>
-                      <td className="px-3 py-2">
-                        <a href={`${txHref}${t.hash}`} className="text-primary hover:underline">
-                          {s.viewTx}
-                        </a>
-                      </td>
+                <table className="w-full min-w-[40rem] text-sm">
+                  <thead>
+                    <tr className="border-b text-xs text-muted-foreground">
+                      <th className="px-3 py-2 text-start font-medium">{s.table.time}</th>
+                      <th className="px-3 py-2 text-start font-medium">{s.table.side}</th>
+                      <th className="px-3 py-2 text-end font-medium">{s.table.amount}</th>
+                      <th className="px-3 py-2 text-end font-medium">{s.table.value}</th>
+                      <th className="px-3 py-2 text-end font-medium">{s.table.price}</th>
+                      <th className="px-3 py-2 text-start font-medium">{s.table.party}</th>
+                      <th className="px-3 py-2 text-start font-medium">{s.table.tx}</th>
                     </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
-        <p className="text-xs text-muted-foreground">{s.partyNote}</p>
-        <p className="text-xs text-muted-foreground">{s.method}</p>
-      </section>
+                  </thead>
+                  <tbody>
+                    {data.trades.map((t) => {
+                      const quoteAmount = units(BigInt(t.quote), chosen.quote.decimals);
+                      const value = toUsd(quoteAmount);
+                      return (
+                        <tr key={`${t.hash}`} className="border-b last:border-b-0" data-testid="market-trade">
+                          <td className="px-3 py-2 whitespace-nowrap text-muted-foreground tabular-nums">
+                            {time.format(new Date(t.time * 1000))}
+                          </td>
+                          <td className={cn("px-3 py-2 font-medium", t.side === "buy" ? "text-low" : "text-critical")}>
+                            {t.side === "buy" ? s.buy : s.sell}
+                          </td>
+                          <td className="px-3 py-2 text-end tabular-nums">
+                            {formatAmount(t.base, data.token.decimals, locale, 2)} {tokenSymbol}
+                          </td>
+                          <td className="px-3 py-2 text-end tabular-nums">
+                            {value !== null ? usdSmall.format(value) : `${formatPrice(quoteAmount, locale)} ${quote}`}
+                          </td>
+                          <td className="px-3 py-2 text-end tabular-nums">{formatPrice(t.price, locale)}</td>
+                          <td className="px-3 py-2">
+                            <a href={`${addressHref}${t.party}`} className="technical hover:underline" dir="ltr">
+                              {shortenId(t.party)}
+                            </a>
+                          </td>
+                          <td className="px-3 py-2">
+                            <a href={`${txHref}${t.hash}`} className="text-primary hover:underline">
+                              {s.viewTx}
+                            </a>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            <p className="text-xs text-muted-foreground">{s.partyNote}</p>
+            <p className="text-xs text-muted-foreground">{s.method}</p>
+          </section>
 
-      <section className="flex flex-col gap-2">
-        <h2 className="font-heading text-lg font-semibold">{s.liquidityChanges}</h2>
-        {data.liquidityHistory && data.liquidityHistory.adds + data.liquidityHistory.removes > 0 && (
-          <LiquiditySummary
-            h={data.liquidityHistory}
-            s={s}
-            quote={quote}
-            quoteDecimals={chosen.quote.decimals}
-            quoteUsd={data.quoteUsd}
-            locale={locale}
-            dateTime={dateTime}
-          />
-        )}
-        {data.liquidity.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{s.noLiquidityChanges}</p>
-        ) : (
-          <ul className="flex flex-col divide-y rounded-2xl border bg-card text-sm">
-            {data.liquidity.map((l) => (
-              <li key={l.hash} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2">
-                <span className={cn("font-medium", l.kind === "add" ? "text-low" : "text-high")}>
-                  {l.kind === "add" ? s.add : s.remove}
-                </span>
-                <span className="tabular-nums">
-                  {formatAmount(l.base, data.token.decimals, locale, 2)} {tokenSymbol} +{" "}
-                  {formatAmount(l.quote, chosen.quote.decimals, locale, 4)} {quote}
-                </span>
-                <span className="text-muted-foreground tabular-nums">{time.format(new Date(l.time * 1000))}</span>
-                <a href={`${txHref}${l.hash}`} className="ms-auto text-primary hover:underline">
-                  {s.viewTx}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+          <section className="flex flex-col gap-2">
+            <h2 className="font-heading text-lg font-semibold">{s.liquidityChanges}</h2>
+            {data.liquidityHistory && data.liquidityHistory.adds + data.liquidityHistory.removes > 0 && (
+              <LiquiditySummary
+                h={data.liquidityHistory}
+                s={s}
+                quote={quote}
+                quoteDecimals={chosen.quote.decimals}
+                quoteUsd={data.quoteUsd}
+                locale={locale}
+                dateTime={dateTime}
+              />
+            )}
+            {data.liquidity.length === 0 ? (
+              <p className="text-sm text-muted-foreground">{s.noLiquidityChanges}</p>
+            ) : (
+              <ul className="flex flex-col divide-y rounded-2xl border bg-card text-sm">
+                {data.liquidity.map((l) => (
+                  <li key={l.hash} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2">
+                    <span className={cn("font-medium", l.kind === "add" ? "text-low" : "text-high")}>
+                      {l.kind === "add" ? s.add : s.remove}
+                    </span>
+                    <span className="tabular-nums">
+                      {formatAmount(l.base, data.token.decimals, locale, 2)} {tokenSymbol} +{" "}
+                      {formatAmount(l.quote, chosen.quote.decimals, locale, 4)} {quote}
+                    </span>
+                    <span className="text-muted-foreground tabular-nums">{time.format(new Date(l.time * 1000))}</span>
+                    <a href={`${txHref}${l.hash}`} className="ms-auto text-primary hover:underline">
+                      {s.viewTx}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </>
+      )}
 
       <p className="text-sm">
         {s.notSafe}{" "}

@@ -9,7 +9,7 @@ import { Suspense } from "react";
 import { EntitySkeleton, Notice } from "@/components/entity/entity-parts";
 import { Download, ExternalLink } from "lucide-react";
 import { AutoRefresh } from "@/components/entity/auto-refresh";
-import { CopyText, ShowAdvanced, ViewToggle, txViewInitScript } from "@/components/entity/tx-client";
+import { CopyText, ShowAdvanced, ViewToggle, txViewInitScript, txViewResetScript } from "@/components/entity/tx-client";
 import { TxApprovals, TxCall, TxInput, TxTransfers, type TxView } from "@/components/entity/tx-sections";
 import {
   AdvancedEvents,
@@ -37,6 +37,8 @@ import { isLocale } from "@/i18n/locales";
 import { shortenId } from "@/lib/format/amount";
 import { localePath } from "@/lib/routes";
 import { pageAccess } from "@/server/page-guard";
+import { DailyLimitNotice, ProNote } from "@/components/plans/plan-gate";
+import { pageDeepCheck } from "@/server/plans/page";
 import { SavedNotice } from "@/components/entity/freshness";
 import { cachedResolve, cachedTxDetails, explorerLink } from "@/server/services/lookups";
 import { observe } from "@/server/outcomes/record";
@@ -104,6 +106,14 @@ async function TxContent({ params, searchParams }: Props) {
     return <Notice tone="warning">{t("search.result.not-found-tx")}</Notice>;
   }
 
+  // Owner decision 2026-12-05: a transaction page is a deep check; free plans see the summary and warnings, Pro the
+  // full explanation and exports.
+  const { access: plan, check } = await pageDeepCheck(`tx:${chain.key}:${hash}`);
+  if (!check.ok)
+    return <DailyLimitNotice locale={locale} tier={check.tier} perDay={check.perDay} hours={check.hours} />;
+  const full = plan.limits.fullDetails;
+  const exports = plan.limits.richExports;
+
   let tx;
   try {
     tx = await observe("transaction", () => cachedTxDetails(chain.key, hash), classifyTransaction);
@@ -143,7 +153,7 @@ async function TxContent({ params, searchParams }: Props) {
   return (
     <div className="flex flex-col gap-5">
       {/* Restores the visitor's Simple/Advanced choice before the views paint (both are server-rendered). */}
-      <script dangerouslySetInnerHTML={{ __html: txViewInitScript }} />
+      <script dangerouslySetInnerHTML={{ __html: full ? txViewInitScript : txViewResetScript }} />
       <RecordVisit path={`/tx/${tx.hash}?chain=${chain.key}`} kind="tx" value={tx.hash} chain={chain.key} />
       {tx.status === "pending" && <AutoRefresh />}
       {tx.savedAt && (
@@ -168,36 +178,46 @@ async function TxContent({ params, searchParams }: Props) {
           ]}
         />
         <div className="flex flex-wrap items-center gap-2 sm:ms-auto">
-          <ViewToggle label={st("view.label")} simple={st("view.simple")} advanced={st("view.advanced")} />
+          {full && <ViewToggle label={st("view.label")} simple={st("view.simple")} advanced={st("view.advanced")} />}
           <CopyText
             text={summaryText(ctx, pageUrl)}
             label={st("actions.copySummary")}
             copiedLabel={st("actions.copied")}
             className="inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm hover:border-primary"
           />
-          <details className="relative">
-            <summary className="inline-flex h-9 cursor-pointer list-none items-center gap-2 rounded-lg border px-3 text-sm hover:border-primary">
-              <Download className="size-4" aria-hidden="true" />
-              {st("actions.export")}
-            </summary>
-            <div className="absolute end-0 z-20 mt-1 flex w-64 flex-col rounded-lg border bg-popover p-1 text-sm shadow-lg">
-              <a href={api("text")} className="rounded-md px-3 py-2 hover:bg-muted">
-                {st("actions.report")}
-              </a>
-              <a href={api("json")} className="rounded-md px-3 py-2 hover:bg-muted">
-                {st("actions.json")}
-              </a>
-              <a href={api("raw")} className="rounded-md px-3 py-2 hover:bg-muted">
-                {st("actions.raw")}
-              </a>
-              <CopyText
-                text={pageUrl}
-                label={st("actions.copyLink")}
-                copiedLabel={st("actions.copied")}
-                className="flex items-center gap-2 rounded-md px-3 py-2 text-start hover:bg-muted"
-              />
-            </div>
-          </details>
+          {!exports && (
+            <CopyText
+              text={pageUrl}
+              label={st("actions.copyLink")}
+              copiedLabel={st("actions.copied")}
+              className="inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm hover:border-primary"
+            />
+          )}
+          {exports && (
+            <details className="relative">
+              <summary className="inline-flex h-9 cursor-pointer list-none items-center gap-2 rounded-lg border px-3 text-sm hover:border-primary">
+                <Download className="size-4" aria-hidden="true" />
+                {st("actions.export")}
+              </summary>
+              <div className="absolute end-0 z-20 mt-1 flex w-64 flex-col rounded-lg border bg-popover p-1 text-sm shadow-lg">
+                <a href={api("text")} className="rounded-md px-3 py-2 hover:bg-muted">
+                  {st("actions.report")}
+                </a>
+                <a href={api("json")} className="rounded-md px-3 py-2 hover:bg-muted">
+                  {st("actions.json")}
+                </a>
+                <a href={api("raw")} className="rounded-md px-3 py-2 hover:bg-muted">
+                  {st("actions.raw")}
+                </a>
+                <CopyText
+                  text={pageUrl}
+                  label={st("actions.copyLink")}
+                  copiedLabel={st("actions.copied")}
+                  className="flex items-center gap-2 rounded-md px-3 py-2 text-start hover:bg-muted"
+                />
+              </div>
+            </details>
+          )}
           {explorer && (
             <a
               href={explorer}
@@ -218,19 +238,19 @@ async function TxContent({ params, searchParams }: Props) {
         <StoryHeadline {...ctx} />
         {showsRoute(ctx) ? <StoryRoute {...ctx} /> : <StoryFlow {...ctx} />}
         <StoryProgress {...ctx} />
-        <StoryProtocol {...ctx} />
+        {full && <StoryProtocol {...ctx} />}
         {hasMainColumn ? (
           <div className="grid items-start gap-4 lg:grid-cols-[1.4fr_1fr]">
             <div className="flex flex-col gap-4">
               <StoryFailure {...ctx} />
               <StoryApproval {...ctx} />
               <StoryPending {...ctx} />
-              <StoryActions {...ctx} />
+              {full && <StoryActions {...ctx} />}
               <StoryChanges {...ctx} />
             </div>
             <div className="flex flex-col gap-4">
               <StoryPermissions {...ctx} />
-              <StoryParties {...ctx} />
+              {full && <StoryParties {...ctx} />}
               <StoryCost {...ctx} />
               <StoryNotes {...ctx} />
             </div>
@@ -241,8 +261,8 @@ async function TxContent({ params, searchParams }: Props) {
             <StoryNotes {...ctx} />
           </div>
         )}
-        <StoryBatch {...ctx} />
-        {extraTransfers && (
+        {full && <StoryBatch {...ctx} />}
+        {full && extraTransfers && (
           <details className="rounded-xl border bg-card px-5 py-3.5">
             <summary className="cursor-pointer">
               <span className="font-semibold">{t("entity.tx.story.events.title", { count: tx.transfers.length })}</span>{" "}
@@ -253,26 +273,32 @@ async function TxContent({ params, searchParams }: Props) {
             </div>
           </details>
         )}
-        <ShowAdvanced title={st("view.showTechnical")} hint={st("view.showTechnicalHint")} />
+        {full ? (
+          <ShowAdvanced title={st("view.showTechnical")} hint={st("view.showTechnicalHint")} />
+        ) : (
+          <ProNote locale={locale} text={t("plans.gate.txDetails")} />
+        )}
       </div>
 
-      <div id="tx-advanced" className="tx-advanced flex flex-col gap-5">
-        <section className="rounded-xl border bg-card px-5 py-4">
-          <p className="text-sm text-muted-foreground">{t(`entity.tx.story.status.${tx.status}`)}</p>
-          <p className="mt-1 text-lg font-semibold">
-            <bdi>{headlineText(ctx).title}</bdi>
-          </p>
-        </section>
-        <StoryFailure {...ctx} />
-        <AdvancedFacts {...ctx} />
-        <StoryActions {...ctx} idSuffix="-adv" />
-        <TxTransfers {...legacy} />
-        <TxApprovals {...legacy} />
-        <TxCall {...legacy} />
-        <StoryBatch {...ctx} idSuffix="-adv" />
-        <AdvancedEvents {...ctx} />
-        <TxInput {...legacy} />
-      </div>
+      {full && (
+        <div id="tx-advanced" className="tx-advanced flex flex-col gap-5">
+          <section className="rounded-xl border bg-card px-5 py-4">
+            <p className="text-sm text-muted-foreground">{t(`entity.tx.story.status.${tx.status}`)}</p>
+            <p className="mt-1 text-lg font-semibold">
+              <bdi>{headlineText(ctx).title}</bdi>
+            </p>
+          </section>
+          <StoryFailure {...ctx} />
+          <AdvancedFacts {...ctx} />
+          <StoryActions {...ctx} idSuffix="-adv" />
+          <TxTransfers {...legacy} />
+          <TxApprovals {...legacy} />
+          <TxCall {...legacy} />
+          <StoryBatch {...ctx} idSuffix="-adv" />
+          <AdvancedEvents {...ctx} />
+          <TxInput {...legacy} />
+        </div>
+      )}
     </div>
   );
 }

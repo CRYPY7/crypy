@@ -5,6 +5,7 @@ import { sanitizeTokenText } from "@/lib/chains/sanitize";
 import { TOKEN_WATCH_MAX, change } from "@/lib/token-watch/list";
 import { sameOrigin } from "@/server/auth/request";
 import { readBodyJson } from "@/server/http/body";
+import { requestAccess } from "@/server/plans/access";
 import { fail, ok } from "@/server/http/response";
 import { clientKey, searchLimiter } from "@/server/rate-limit";
 import { cachedTokenLookup, cachedTokenQuotes, savedTokenLevel } from "@/server/services/lookups";
@@ -24,9 +25,12 @@ export async function POST(request: NextRequest) {
   if (!sameOrigin(request).ok) return fail("FORBIDDEN");
   const limit = searchLimiter(clientKey(request.headers));
   if (!limit.allowed) return fail("RATE_LIMITED", { "Retry-After": String(limit.retryAfterSeconds) });
-  const parsed = body.safeParse(await readBodyJson(request, 4_000));
+  const parsed = body.safeParse(await readBodyJson(request, 12_000));
   if (!parsed.success) return fail("INVALID_INPUT");
+  // The plan's limit (owner decision 2026-12-05): the list lives in the browser, so the server reads only that many.
+  const allowed = (await requestAccess(request)).limits.tokenWatchItems;
   const tokens = parsed.data.tokens
+    .slice(0, allowed)
     .map((t) => ({ chain: t.chain, address: t.address.toLowerCase() }))
     .filter((t) => getChain(t.chain)?.family === "evm");
   const byChain = new Map<string, string[]>();

@@ -24,6 +24,8 @@ import type { ChainHoldings } from "@/lib/portfolio/holdings";
 import { localePath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { pageAccess } from "@/server/page-guard";
+import { DailyLimitNotice } from "@/components/plans/plan-gate";
+import { pageDeepCheck } from "@/server/plans/page";
 import { AddressQrButton } from "@/components/entity/address-qr";
 import { AddressIdentity } from "@/components/entity/address-identity";
 import { addressQrProps } from "@/components/entity/address-qr-props";
@@ -114,7 +116,11 @@ async function AddressContent({
   }
   if (result.status === "unavailable") return <Notice tone="warning">{t("search.result.unavailable")}</Notice>;
   if (result.status !== "address") notFound();
-  const scope = await chainScopeFor(result.address, "tokenBalances", query.chains);
+  // Owner decision 2026-12-05: one deep check per address a day (all its tabs included); free plans read their networks.
+  const { access: plan, check } = await pageDeepCheck(`address:${result.address}`);
+  if (!check.ok)
+    return <DailyLimitNotice locale={locale} tier={check.tier} perDay={check.perDay} hours={check.hours} />;
+  const scope = await chainScopeFor(result.address, "tokenBalances", query.chains, plan.limits);
   const overview = await observe("balances", () => cachedAddressOverview(result.address, scope.scan), classifyOverview);
 
   // Only scanned chains are shown; the scope line names the rest.

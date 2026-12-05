@@ -2,6 +2,7 @@ import { type NextRequest } from "next/server";
 import { hostFromInput } from "@/lib/site-check/domain";
 import { classifyLists } from "@/lib/outcomes/classify";
 import { fail, ok } from "@/server/http/response";
+import { takeDailyLookup } from "@/server/plans/daily";
 import { observe } from "@/server/outcomes/record";
 import { clientKey, searchLimiter } from "@/server/rate-limit";
 import { checkSite } from "@/server/security/lists";
@@ -17,6 +18,7 @@ export async function GET(request: NextRequest) {
   const parsed = hostFromInput(raw);
   // A host only: anything with a path or query is refused, so no full link reaches the server by accident.
   if (!parsed.ok || raw.trim().toLowerCase() !== parsed.host) return fail("INVALID_INPUT");
+  if (!(await takeDailyLookup(request, "siteChecksPerDay"))) return fail("DAILY_LIMIT");
   try {
     const result = await observe(
       "site-check",

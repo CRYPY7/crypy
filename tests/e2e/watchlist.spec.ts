@@ -77,13 +77,26 @@ test("watch, choose alerts, rename, remove, download and delete the account", as
   await page.goto("/en/tools/watchlist");
   await signIn(page);
   const main = page.locator("#main");
-  await expect(main.getByTestId("watch-count")).toHaveText("Watching 0 of 3");
+  await expect(main.getByTestId("watch-count")).toHaveText("Watching 0 of 1");
 
   // One click watches the signed-in wallet with the own-wallet defaults.
   await main.getByRole("button", { name: /Watch my wallet/ }).click();
   const items = main.getByTestId("watch-item");
   await expect(items).toHaveCount(1);
   await expect(items.first()).toContainText("Your wallet (signed)");
+  // A free account watches 1 (owner decision 2026-12-05): full now, with the way to more, and alerts hourly.
+  await expect(main.getByTestId("watch-count")).toHaveText("Watching 1 of 1");
+  await expect(main.getByRole("button", { name: "Watch an address or token" })).toBeDisabled();
+  await expect(main.getByTestId("watch-pro").getByRole("link", { name: "See CRYPY Pro" })).toHaveAttribute(
+    "href",
+    "/en/pro",
+  );
+  await expect(main.getByText("Alerts are sent at most once an hour on your plan.", { exact: false })).toBeVisible();
+  await items
+    .first()
+    .getByRole("button", { name: /^Stop watching/ })
+    .click();
+  await expect(items).toHaveCount(0);
 
   // A seed phrase is refused and cleared before anything is sent.
   await main.getByRole("button", { name: "Watch an address or token" }).click();
@@ -97,32 +110,9 @@ test("watch, choose alerts, rename, remove, download and delete the account", as
   await target.fill(VITALIK);
   await dialog.getByRole("textbox", { name: "Label (optional)" }).fill("Vitalik");
   await dialog.getByRole("button", { name: "Watch", exact: true }).click();
-  await expect(items).toHaveCount(2);
+  await expect(items).toHaveCount(1);
   const vitalik = items.filter({ hasText: "Vitalik" });
   await expect(vitalik).toContainText("Watch-only");
-
-  // A token (USDT on Ethereum).
-  await main.getByRole("button", { name: "Watch an address or token" }).click();
-  await dialog.getByRole("radio", { name: "Token", exact: true }).click();
-  await dialog.getByRole("combobox", { name: "Network" }).selectOption("ethereum");
-  await dialog.getByRole("textbox", { name: "Token contract address" }).fill(USDT);
-  await dialog.getByRole("button", { name: "Watch", exact: true }).click();
-  await expect(items).toHaveCount(3);
-  // F-064: a newly watched token alerts on new mints by default.
-  await expect(
-    items
-      .filter({ hasText: "USDT" })
-      .or(items.last())
-      .first()
-      .getByRole("switch", { name: /New tokens minted/ }),
-  ).toHaveCount(1);
-  // A free account watches 3 (lib/plans/plans.ts): full now, with the way to more.
-  await expect(main.getByTestId("watch-count")).toHaveText("Watching 3 of 3");
-  await expect(main.getByRole("button", { name: "Watch an address or token" })).toBeDisabled();
-  await expect(main.getByTestId("watch-pro").getByRole("link", { name: "See CRYPY Pro" })).toHaveAttribute(
-    "href",
-    "/en/pro",
-  );
 
   // Change an alert choice: saved on the server (survives a reload).
   const approvals = vitalik.getByRole("switch", { name: /New approval given/ });
@@ -135,20 +125,30 @@ test("watch, choose alerts, rename, remove, download and delete the account", as
   await expect(items.filter({ hasText: /^V/ }).first()).toBeVisible();
   await page.waitForTimeout(500);
   await page.reload();
-  await expect(items).toHaveCount(3, { timeout: 30_000 });
+  await expect(items).toHaveCount(1, { timeout: 30_000 });
   const renamed = items.filter({ has: page.getByRole("link", { name: "V", exact: true }) });
   await expect(renamed.getByRole("switch", { name: /New approval given/ })).toHaveAttribute("aria-checked", "true");
 
   // Remove.
   await renamed.getByRole("button", { name: "Stop watching V" }).click();
-  await expect(items).toHaveCount(2);
+  await expect(items).toHaveCount(0);
 
-  // Download: the export holds the address and the two remaining items, nothing else personal.
+  // A token (USDT on Ethereum).
+  await main.getByRole("button", { name: "Watch an address or token" }).click();
+  await dialog.getByRole("radio", { name: "Token", exact: true }).click();
+  await dialog.getByRole("combobox", { name: "Network" }).selectOption("ethereum");
+  await dialog.getByRole("textbox", { name: "Token contract address" }).fill(USDT);
+  await dialog.getByRole("button", { name: "Watch", exact: true }).click();
+  await expect(items).toHaveCount(1);
+  // F-064: a newly watched token alerts on new mints by default.
+  await expect(items.first().getByRole("switch", { name: /New tokens minted/ })).toHaveCount(1);
+
+  // Download: the export holds the address and the remaining item, nothing else personal.
   const exported = await page.request.get("/api/v1/account/export");
   expect(exported.headers()["content-disposition"]).toContain("crypy-my-data.json");
   const data = (await exported.json()) as { wallets: { accountId: string }[]; watchlist: unknown[] };
   expect(data.wallets.map((w) => w.accountId)).toEqual([`eip155:1:${address.toLowerCase()}`]);
-  expect(data.watchlist).toHaveLength(2);
+  expect(data.watchlist).toHaveLength(1);
 
   // Delete the account: signed out, and the data is gone.
   await main.getByRole("button", { name: "Delete account" }).click();
@@ -296,8 +296,9 @@ test("Portfolio: 'Set up alerts' offers its wallets; keeping the list on the acc
   await expect(page).toHaveURL(/\/en\/tools\/watchlist\?add=portfolio$/);
   await signIn(page);
   const offer = main.getByTestId("import-portfolio");
-  await offer.getByRole("button", { name: "Watch 2 wallet(s)" }).click();
-  await expect(main.getByTestId("watch-item")).toHaveCount(2);
+  // A free account watches 1 (owner decision 2026-12-05): the offer takes as many as fit.
+  await offer.getByRole("button", { name: "Watch 1 wallet(s)" }).click();
+  await expect(main.getByTestId("watch-item")).toHaveCount(1);
   await expect(main.getByTestId("watch-item").first()).toContainText("Cold");
   await expect(page).toHaveURL(/\/en\/tools\/watchlist$/);
 

@@ -5,19 +5,59 @@
  *  - free:    signed in with a wallet (no email, no money); higher limits;
  *  - pro:     $6 a month or $49 a year; very high limits.
  *
- * Basic safety is never limited: token checks, the approvals list, single revokes, the signature and website checks,
- * address and transaction pages, calculators and developer tools. Paying never changes what a check says.
+ * Owner decision 2026-12-05 (plan "CRYPY — Free vs Pro limits"): free users get a daily allowance of deep checks
+ * (address, transaction and token pages read live), Ethereum and BNB Chain only (a signed-in free account may add one
+ * network), shorter token, transaction and activity views, and no exports; Pro removes the allowance. Never limited:
+ * single revokes, a token's serious warnings, look-alike address warnings, calculators and browser-only tools.
+ * Paying never changes what a check says.
  * Pure and browser-safe: pages show the limits, the server enforces them.
  */
 export type Tier = "visitor" | "free" | "pro";
 
+/** Networks every plan includes (owner decision 2026-12-05). */
+export const FREE_CHAINS: readonly string[] = ["ethereum", "bsc"];
+
+/** How much of a token page a plan shows: key warnings only, all findings, or everything (holders, market…). */
+export type TokenView = "warnings" | "findings" | "full";
+/** How much of a token's market a plan shows. */
+export type MarketView = "price" | "liquidity" | "full";
+
 export interface Limits {
+  /** Address, transaction and token pages read live, per UTC day (a page counts once a day however often it opens). */
+  deepChecksPerDay: number;
+  /** Networks a visitor may add to FREE_CHAINS on address pages and Portfolio (Infinity = every network). */
+  extraChains: number;
+  /** Address Activity: rows shown (newest first). */
+  activityRows: number;
+  /** Address Activity and transaction page: the full explanation (decoded calls, app names, internal transfers). */
+  fullDetails: boolean;
+  /** Token page. */
+  tokenView: TokenView;
+  marketView: MarketView;
+  /** Look-alike tokens listed by the scam-clone check (Infinity = all). */
+  scamClones: number;
+  /**
+   * Safe multisig: pending and past multisig transactions (owners and threshold are shown to everyone). Agreed for
+   * Pro, but CRYPY doesn't list Safe transactions yet, so the Pro page doesn't show this row.
+   */
+  safeTransactions: boolean;
+  /** Top holders shown on a token page (Infinity = the full list). */
+  topHolders: number;
+  /** Daily caps of single lookups that read the blockchain or a data service. */
+  contractReadsPerDay: number;
+  blockLookupsPerDay: number;
+  siteChecksPerDay: number;
+  txPreviewsPerDay: number;
+  /** Token watchlist kept in the browser. */
+  tokenWatchItems: number;
+  /** How often watched wallets are checked, in minutes. */
+  watchEveryMinutes: number;
   /** Bulk scan on CRYPY's servers: wallets per scan and scans per UTC day. */
   serverScanWallets: number;
   serverScansPerDay: number;
   /** Bulk scan in the visitor's browser (a soft limit: the code runs on their computer). */
   browserScanWallets: number;
-  /** Bulk scan exports besides CSV (Excel and JSON). */
+  /** Every export (CSV, Excel, JSON, reports) on every tool: Pro only (owner decision 2026-12-05). */
   richExports: boolean;
   /** Portfolio wallets. */
   portfolioWallets: number;
@@ -38,7 +78,7 @@ export interface Limits {
   pastScans: boolean;
   /** Holder snapshots started per UTC day (each reads a token's whole transfer history). */
   snapshotsPerDay: number;
-  /** Approval histories a day (free for everyone: basic safety). */
+  /** Approval histories a day. */
   approvalHistoriesPerDay: number;
   /** Full holder lists without spending credits (others see the 50 largest holders, or unlock with credits). */
   fullHolderLists: boolean;
@@ -46,40 +86,70 @@ export interface Limits {
 
 export const LIMITS: Record<Tier, Limits> = {
   visitor: {
-    serverScanWallets: 50,
-    serverScansPerDay: 3,
-    browserScanWallets: 100,
+    serverScanWallets: 20,
+    serverScansPerDay: 1,
+    browserScanWallets: 25,
     richExports: false,
-    portfolioWallets: 5,
+    portfolioWallets: 2,
     watchItems: 0,
     activityExport: false,
-    activityOlderPages: 2,
+    activityOlderPages: 0,
+    freeBatchRevoke: false,
+    savedLists: 0,
+    discoverWallets: 0,
+    discoveriesPerDay: 0,
+    pastScans: false,
+    snapshotsPerDay: 0,
+    approvalHistoriesPerDay: 1,
+    fullHolderLists: false,
+    deepChecksPerDay: 5,
+    extraChains: 0,
+    activityRows: 20,
+    fullDetails: false,
+    tokenView: "warnings",
+    marketView: "price",
+    scamClones: 3,
+    safeTransactions: false,
+    topHolders: 20,
+    contractReadsPerDay: 3,
+    blockLookupsPerDay: 3,
+    siteChecksPerDay: 5,
+    txPreviewsPerDay: 2,
+    tokenWatchItems: 3,
+    watchEveryMinutes: 60,
+  },
+  free: {
+    serverScanWallets: 50,
+    serverScansPerDay: 3,
+    browserScanWallets: 50,
+    richExports: false,
+    portfolioWallets: 3,
+    watchItems: 1,
+    activityExport: false,
+    activityOlderPages: 0,
     freeBatchRevoke: false,
     savedLists: 0,
     discoverWallets: 25,
-    discoveriesPerDay: 3,
+    discoveriesPerDay: 1,
     pastScans: false,
-    snapshotsPerDay: 2,
+    snapshotsPerDay: 1,
     approvalHistoriesPerDay: 3,
     fullHolderLists: false,
-  },
-  free: {
-    serverScanWallets: 100,
-    serverScansPerDay: 10,
-    browserScanWallets: 200,
-    richExports: false,
-    portfolioWallets: 10,
-    watchItems: 3,
-    activityExport: true,
-    activityOlderPages: 2,
-    freeBatchRevoke: false,
-    savedLists: 0,
-    discoverWallets: 100,
-    discoveriesPerDay: 10,
-    pastScans: false,
-    snapshotsPerDay: 5,
-    approvalHistoriesPerDay: 10,
-    fullHolderLists: false,
+    deepChecksPerDay: 15,
+    extraChains: 1,
+    activityRows: 20,
+    fullDetails: false,
+    tokenView: "findings",
+    marketView: "liquidity",
+    scamClones: 10,
+    safeTransactions: false,
+    topHolders: 20,
+    contractReadsPerDay: 10,
+    blockLookupsPerDay: 10,
+    siteChecksPerDay: 20,
+    txPreviewsPerDay: 5,
+    tokenWatchItems: 10,
+    watchEveryMinutes: 60,
   },
   pro: {
     serverScanWallets: 10_000,
@@ -98,6 +168,21 @@ export const LIMITS: Record<Tier, Limits> = {
     snapshotsPerDay: 10,
     approvalHistoriesPerDay: 30,
     fullHolderLists: true,
+    deepChecksPerDay: 1000,
+    extraChains: Infinity,
+    activityRows: Infinity,
+    fullDetails: true,
+    tokenView: "full",
+    marketView: "full",
+    scamClones: Infinity,
+    safeTransactions: true,
+    topHolders: Infinity,
+    contractReadsPerDay: Infinity,
+    blockLookupsPerDay: Infinity,
+    siteChecksPerDay: Infinity,
+    txPreviewsPerDay: Infinity,
+    tokenWatchItems: 100,
+    watchEveryMinutes: 5,
   },
 };
 
@@ -132,11 +217,21 @@ export function tierOf(user: { plan: string; planUntil: Date | string | null } |
   return user.plan === "pro" && until && until.getTime() > now.getTime() ? "pro" : "free";
 }
 
+/**
+ * The networks a plan may read for an address: every network for Pro; otherwise FREE_CHAINS plus up to
+ * `extraChains` of the ones the visitor picked, in the order picked. `capable`: networks the tool supports.
+ */
+export function planChains(limits: Limits, capable: readonly string[], picked: readonly string[] = []): string[] {
+  if (limits.extraChains === Infinity) return [...capable];
+  const extra = picked.filter((c) => capable.includes(c) && !FREE_CHAINS.includes(c)).slice(0, limits.extraChains);
+  return capable.filter((c) => FREE_CHAINS.includes(c) || extra.includes(c));
+}
+
 /** JSON-safe limits (Infinity is sent as null). */
-export function limitsJson(tier: Tier): Record<keyof Limits, number | boolean | null> {
+export function limitsJson(tier: Tier): Record<keyof Limits, number | boolean | string | null> {
   return Object.fromEntries(Object.entries(LIMITS[tier]).map(([k, v]) => [k, v === Infinity ? null : v])) as Record<
     keyof Limits,
-    number | boolean | null
+    number | boolean | string | null
   >;
 }
 

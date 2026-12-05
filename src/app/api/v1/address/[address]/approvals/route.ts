@@ -3,7 +3,8 @@ import { getAddress } from "viem";
 import { fail, ok } from "@/server/http/response";
 import { clientKey, searchLimiter } from "@/server/rate-limit";
 import { cachedApprovals } from "@/server/services/approvals";
-import { apiChains, validChainsParam } from "@/server/services/chain-scope";
+import { planApiChains, validChainsParam } from "@/server/services/chain-scope";
+import { requestAccess } from "@/server/plans/access";
 import { observe } from "@/server/outcomes/record";
 import { classifyApprovals } from "@/lib/outcomes/classify";
 
@@ -21,7 +22,9 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   if (!limit.allowed) return fail("RATE_LIMITED", { "Retry-After": String(limit.retryAfterSeconds) });
   try {
     const owner = getAddress(address.toLowerCase());
-    const chains = await apiChains(owner, "approvals", chainsParam);
+    // Owner decision 2026-12-05: free plans read only their networks.
+    const access = await requestAccess(request);
+    const chains = await planApiChains(owner, "approvals", chainsParam, access.limits);
     if (chains === null) return fail("INVALID_INPUT");
     const report = await observe("approvals", () => cachedApprovals(owner, chains), classifyApprovals);
     return ok(report, { sources: ["rpc", "goplus"] });

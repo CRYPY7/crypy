@@ -3,7 +3,8 @@ import { getAddress } from "viem";
 import { fail, ok } from "@/server/http/response";
 import { clientKey, searchLimiter } from "@/server/rate-limit";
 import { cachedActivity, formatCursor } from "@/server/services/activity";
-import { apiChains, validChainsParam } from "@/server/services/chain-scope";
+import { planApiChains, validChainsParam } from "@/server/services/chain-scope";
+import { requestAccess } from "@/server/plans/access";
 import { observe } from "@/server/outcomes/record";
 import { classifyActivity } from "@/lib/outcomes/classify";
 
@@ -23,9 +24,18 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   if (!limit.allowed) return fail("RATE_LIMITED", { "Retry-After": String(limit.retryAfterSeconds) });
   try {
     const owner = getAddress(address.toLowerCase());
-    const chains = await apiChains(owner, "activity", chainsParam);
+    // Owner decision 2026-12-05: free plans read only their networks.
+    const access = await requestAccess(request);
+    const chains = await planApiChains(owner, "activity", chainsParam, access.limits);
     if (chains === null) return fail("INVALID_INPUT");
+    // Free plans: the newest activityRows transfers only, no older pages (owner decision 2026-12-05).
+    if (cursor !== null && access.limits.activityOlderPages === 0) return fail("FORBIDDEN");
     const report = await observe("activity", () => cachedActivity(owner, cursor, chains), classifyActivity);
+    if (access.limits.activityRows !== Infinity) {
+      const transfers = report.transfers.slice(0, access.limits.activityRows);
+      const more = transfers.length < report.transfers.length || formatCursor(report.chains) !== null;
+      return ok({ ...report, transfers, next: more ? "pro" : null }, { sources: ["rpc", "alchemy"] });
+    }
     return ok({ ...report, next: formatCursor(report.chains) }, { sources: ["rpc", "alchemy"] });
   } catch {
     return fail("UPSTREAM_UNAVAILABLE");

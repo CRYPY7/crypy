@@ -20,6 +20,8 @@ import { TokenSecuritySection } from "@/components/entity/token-security";
 import { TokenMarketSection } from "@/components/entity/token-market-section";
 import { TokenStarButton } from "@/components/token-watch/star-button";
 import { pageAccess } from "@/server/page-guard";
+import { DailyLimitNotice } from "@/components/plans/plan-gate";
+import { pageDeepCheck } from "@/server/plans/page";
 import { cachedTokenLookup, explorerLink } from "@/server/services/lookups";
 
 /** The token page body: header, other chains, then the Security or Market section (tabs are links). */
@@ -61,6 +63,10 @@ export async function TokenContent({
 
   const token = lookup.token;
   const checksummed = getAddress(address.toLowerCase());
+  // Owner decision 2026-12-05: one deep check per token a day (both tabs included); free plans see a shorter report.
+  const { access: plan, check } = await pageDeepCheck(`token:${chain.key}:${checksummed}`);
+  if (!check.ok)
+    return <DailyLimitNotice locale={locale} tier={check.tier} perDay={check.perDay} hours={check.hours} />;
   const explorer = explorerLink(chain.key, "token", checksummed);
   const suspiciousName = looksLikeLink(token.name) || looksLikeLink(token.symbol);
 
@@ -116,10 +122,11 @@ export async function TokenContent({
             chain={chain.key}
             address={checksummed}
             symbol={token.symbol}
+            max={plan.limits.tokenWatchItems}
             labels={{
               add: t("entity.token.starAdd"),
               remove: t("entity.token.starRemove"),
-              full: t("entity.token.starFull"),
+              full: t("entity.token.starFull", { count: plan.limits.tokenWatchItems }),
             }}
           />
           <Link
@@ -172,10 +179,16 @@ export async function TokenContent({
             </div>
           }
         >
-          <TokenSecuritySection chainKey={chain.key} address={checksummed} locale={locale} />
+          <TokenSecuritySection
+            chainKey={chain.key}
+            address={checksummed}
+            locale={locale}
+            view={plan.limits.tokenView}
+            scamClones={plan.limits.scamClones}
+          />
         </Suspense>
       ) : (
-        <TokenMarketSection chainKey={chain.key} address={checksummed} locale={locale} />
+        <TokenMarketSection chainKey={chain.key} address={checksummed} locale={locale} view={plan.limits.marketView} />
       )}
 
       <Link

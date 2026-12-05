@@ -1909,7 +1909,7 @@
       "readContract": "Leer contrato",
       "starAdd": "Seguir token",
       "starRemove": "Siguiendo",
-      "starFull": "Ya sigues 20 tokens, el máximo de esta lista. Quita uno primero."
+      "starFull": "Sigues {count} tokens, el máximo de tu plan. Quita uno primero o hazte Pro para seguir hasta 100."
     },
     "tx": {
       "title": "Transacción",
@@ -4466,7 +4466,9 @@
           },
           "seePro": "Ver Pro",
           "privacy": "Las direcciones se envían al servidor de CRYPY y a Alchemy para buscar sus tokens. No se guardan.",
-          "chainFailed": "No se pudieron revisar las billeteras en esta red ({reason}). Inténtalo de nuevo en unos minutos."
+          "chainFailed": "No se pudieron revisar las billeteras en esta red ({reason}). Inténtalo de nuevo en unos minutos.",
+          "needSignIn": "El descubrimiento de tokens necesita un inicio de sesión gratis con tu billetera (25 billeteras una vez al día, nunca es una transacción) o Pro (500 billeteras).",
+          "signIn": "Inicia sesión gratis"
         }
       },
       "past": {
@@ -4573,7 +4575,8 @@
       "badBlock": "Escribe un número de bloque (solo dígitos).",
       "badUnix": "Escribe solo dígitos: segundos o milisegundos.",
       "noBlock": "Ese bloque todavía no existe en esta cadena.",
-      "failed": "No se pudo leer la cadena en este momento. Inténtalo de nuevo en un minuto."
+      "failed": "No se pudo leer la cadena en este momento. Inténtalo de nuevo en un minuto.",
+      "daily": "Ya usaste las búsquedas de bloques de hoy de tu plan. Vuelven a las 00:00 UTC. Inicia sesión gratis para tener más, o hazte Pro para no tener límite diario."
     },
     "portfolio": {
       "loadingSaved": "Cargando tu portafolio…",
@@ -4675,7 +4678,8 @@
       "watchNote": "Requiere iniciar sesión gratis con tu billetera (un mensaje para firmar, sin transacción). Hasta 10 elementos vigilados; tú eliges cuáles de tus {count} billeteras.",
       "chainsSaved": "No se pudo leer ahora; se muestra una lectura anterior (de hasta 7 días): {chains}. Los totales la incluyen.",
       "chainsReading": "Todavía leyendo: {chains}. El total se actualiza solo en un momento.",
-      "morePro": "Sigue hasta {max} con Pro"
+      "morePro": "Sigue hasta {max} con Pro",
+      "proTag": "Pro"
     },
     "watchlist": {
       "loading": "Cargando…",
@@ -4817,11 +4821,12 @@
       "importButton": "Seguir {count} billetera(s)",
       "importNotNow": "Ahora no",
       "morePro": "Tu lista de seguimiento está llena para tu plan. CRYPY Pro sigue hasta 50 elementos.",
-      "seePro": "Ver CRYPY Pro"
+      "seePro": "Ver CRYPY Pro",
+      "checkedHourly": "En tu plan, las alertas se envían como máximo una vez por hora. Pro las envía en cuanto se detectan."
     },
     "tokenWatch": {
       "title": "Tokens seguidos",
-      "intro": "Tokens que marcaste con estrella en sus páginas, guardados solo en este navegador (sin cuenta, hasta {max}).",
+      "intro": "Los tokens que marcaste con estrella en sus páginas, guardados solo en este navegador (sin cuenta, hasta {max} en tu plan).",
       "empty": "Aún no sigues ningún token. Abre la página de un token y pulsa “Seguir token”.",
       "token": "Token",
       "price": "Precio",
@@ -5863,7 +5868,8 @@
         "scheme": "Solo se pueden comprobar enlaces web (http o https).",
         "too-long": "Ese enlace es demasiado largo.",
         "rateLimited": "Demasiadas comprobaciones en poco tiempo. Espera un minuto y vuelve a intentarlo.",
-        "unavailable": "La comprobación no pudo hacerse ahora. Inténtalo de nuevo en un minuto."
+        "unavailable": "La comprobación no pudo hacerse ahora. Inténtalo de nuevo en un minuto.",
+        "daily": "Ya usaste las comprobaciones de sitios de hoy de tu plan. Vuelven a las 00:00 UTC. Inicia sesión gratis para tener más, o hazte Pro para no tener límite diario."
       }
     },
     "addNetwork": {
@@ -5916,7 +5922,8 @@
         "no-code": "No hay ningún contrato en esta dirección en esta red. Revisa la red, o puede que sea una billetera.",
         "not-verified": "El código fuente de este contrato no está verificado en Sourcify, así que no se pueden mostrar sus funciones. Un código no verificado merece más cuidado.",
         "unavailable": "No se pudo contactar con Sourcify o con la red. Inténtalo de nuevo en un minuto.",
-        "rate-limited": "Demasiadas solicitudes en poco tiempo. Espera un minuto e inténtalo de nuevo."
+        "rate-limited": "Demasiadas solicitudes en poco tiempo. Espera un minuto e inténtalo de nuevo.",
+        "daily": "Ya usaste las lecturas de contratos de hoy de tu plan. Vuelven a las 00:00 UTC. Inicia sesión gratis para tener más, o hazte Pro para no tener límite diario."
       }
     },
     "txPreview": {
@@ -6015,7 +6022,8 @@
         "from": "Introduce la dirección del remitente (0x seguido de 40 caracteres).",
         "chain": "La solicitud es para una red que CRYPY aún no admite.",
         "rateLimited": "Demasiadas vistas previas en poco tiempo. Espera un minuto y vuelve a intentarlo.",
-        "unavailable": "Ahora mismo no se pudo hacer la simulación. Inténtalo de nuevo en un momento."
+        "unavailable": "Ahora mismo no se pudo hacer la simulación. Inténtalo de nuevo en un momento.",
+        "daily": "Ya usaste las vistas previas de transacciones de hoy de tu plan. Vuelven a las 00:00 UTC. Inicia sesión gratis para tener más, o hazte Pro para no tener límite diario."
       }
     },
     "holderSnapshot": {
@@ -6103,7 +6111,9 @@
         "excel": "Excel",
         "json": "JSON",
         "loading": "Preparando {done} de {total}…",
-        "failed": "No se pudo preparar la exportación. Inténtalo de nuevo."
+        "failed": "No se pudo preparar la exportación. Inténtalo de nuevo.",
+        "pro": "Las exportaciones (CSV, Excel y JSON) son parte de Pro.",
+        "seePro": "Ver Pro"
       },
       "csv": {
         "rank": "Posición",
@@ -6115,7 +6125,8 @@
       },
       "again": "Nueva instantánea",
       "untyped": "No comprobado",
-      "missing": "{amount} ({share} del suministro) no lo tiene nadie de esta lista. Algunos tokens crean o mueven monedas sin el evento Transfer estándar, así que las direcciones que las tienen no aparecen en el historial de transferencias y pueden faltar aquí."
+      "missing": "{amount} ({share} del suministro) no lo tiene nadie de esta lista. Algunos tokens crean o mueven monedas sin el evento Transfer estándar, así que las direcciones que las tienen no aparecen en el historial de transferencias y pueden faltar aquí.",
+      "needSignIn": "Las instantáneas de holders necesitan un inicio de sesión gratis con tu billetera (1 al día, nunca es una transacción) o Pro (10 al día)."
     },
     "portfolioActivity": {
       "title": "Actividad reciente",
@@ -6527,11 +6538,11 @@
   },
   "pro": {
     "seoTitle": "CRYPY Pro: escaneos grandes y pago en cripto | CRYPY",
-    "seoDescription": "Todas las revisiones de seguridad siguen gratis. Pro añade escaneos de 10.000 billeteras, 50 alertas y Excel. Paga con USDT, USDC o monedas nativas.",
+    "seoDescription": "Gratis: 5 revisiones profundas al día en Ethereum y BNB Chain. Pro: las 8 redes, detalles e historial completos, exportaciones y sin límite diario.",
     "title": "CRYPY Pro",
-    "intro": "Para quienes escanean, siguen, vigilan y limpian muchas billeteras: límites mayores, exportaciones más completas y revocaciones en lote sin comisión, pagado en cripto desde tu propia billetera.",
+    "intro": "Gratis cubre lo esencial en Ethereum y BNB Chain. Pro abre todas las redes, los detalles y el historial completos, las exportaciones y escaneos más grandes, sin límite diario, pagado en cripto desde tu propia billetera.",
     "freeName": "Gratis",
-    "freeText": "Todas las revisiones de seguridad, y límites más altos cuando inicias sesión con tu billetera.",
+    "freeText": "Un número diario de revisiones en Ethereum y BNB Chain, más cuando inicias sesión con tu billetera.",
     "proName": "Pro",
     "perMonth": "/ mes",
     "proText": "Para investigadores, traders y equipos que trabajan con muchas billeteras.",
@@ -6550,18 +6561,33 @@
       "serverScanWallets": "Billeteras por escaneo en los servidores de CRYPY",
       "serverScansPerDay": "Escaneos en servidor al día",
       "browserScanWallets": "Billeteras por escaneo en tu navegador",
-      "richExports": "Exportación a Excel y JSON",
+      "richExports": "Exportaciones CSV, Excel y JSON",
       "freeBatchRevoke": "Revocaciones en lote sin comisión",
       "portfolioWallets": "Billeteras en el portafolio",
       "watchItems": "Lista de seguimiento y alertas",
-      "activityExport": "Exportar actividad a CSV",
+      "activityExport": "Exportar actividad",
       "activityOlderPages": "Páginas de actividad más antiguas",
       "savedLists": "Listas guardadas con escaneos semanales y alertas",
       "discoverWallets": "Billeteras revisadas por búsqueda de tokens",
       "discoveriesPerDay": "Búsquedas de tokens al día",
       "pastScans": "Saldos en una fecha o bloque pasados",
       "snapshotsPerDay": "Instantáneas de holders al día",
-      "fullHolderLists": "Listas completas de holders y exportaciones"
+      "fullHolderLists": "Listas completas de holders",
+      "deepChecksPerDay": "Revisiones profundas al día (páginas de direcciones, transacciones y tokens)",
+      "extraChains": "Redes",
+      "tokenView": "Informe del token",
+      "marketView": "Mercado del token",
+      "fullDetails": "Explicaciones completas de transacciones",
+      "activityRows": "Actividad de la billetera",
+      "topHolders": "Principales holders mostrados",
+      "scamClones": "Tokens imitadores listados",
+      "approvalHistoriesPerDay": "Historiales de aprobaciones al día",
+      "txPreviewsPerDay": "Vistas previas de transacciones al día",
+      "contractReadsPerDay": "Lecturas de contratos al día",
+      "blockLookupsPerDay": "Búsquedas de fecha y bloque al día",
+      "siteChecksPerDay": "Comprobaciones de sitios al día",
+      "watchEveryMinutes": "Revisión de billeteras vigiladas",
+      "tokenWatchItems": "Tokens en tu lista de seguimiento de tokens"
     },
     "yes": "Incluido",
     "no": "No incluido",
@@ -6662,16 +6688,20 @@
     "faqTitle": "Preguntas sobre Pro",
     "faq": [
       {
-        "q": "¿Qué sigue siendo gratis?",
-        "a": "Todas las revisiones de seguridad: escaneos de tokens y contratos, la lista de aprobaciones, revocaciones individuales, revisiones de firmas y sitios, páginas de direcciones y transacciones, calculadoras y herramientas para desarrolladores. Pagar nunca cambia lo que dice una revisión."
+        "q": "¿Qué obtienen los usuarios gratis?",
+        "a": "5 revisiones profundas al día en Ethereum y BNB Chain (15 y una red más con un inicio de sesión gratis), las advertencias clave de un token, la lista de aprobaciones, revocaciones individuales y las últimas 20 transacciones de una billetera. Las advertencias graves aparecen en todos los planes y pagar nunca cambia lo que dice una revisión."
+      },
+      {
+        "q": "¿Qué es una revisión profunda?",
+        "a": "Abrir una página de dirección, transacción o token que CRYPY lee en vivo desde la blockchain. Abrir de nuevo la misma página el mismo día, o sus otras pestañas, no cuenta otra vez. Los límites se renuevan a las 00:00 UTC."
       },
       {
         "q": "¿A dónde va mi pago?",
-        "a": "Directamente de tu billetera a la billetera de CRYPY que se muestra arriba. CRYPY nunca guarda tus fondos y nunca pide claves ni frases semilla. El pago se revisa en la blockchain antes de que empiece tu plan."
+        "a": "Directamente de tu billetera a la billetera de CRYPY indicada arriba. CRYPY nunca custodia tus fondos y nunca pide claves ni frases semilla. El pago se verifica en la blockchain antes de que empiece tu plan."
       },
       {
         "q": "¿Y si pago un poco menos, o tarde?",
-        "a": "No se pierde nada. Un pago se acredita según su valor al precio indicado, así que un pago corto o tardío da un plan más corto o menos créditos."
+        "a": "No se pierde nada. Un pago se acredita por su valor al precio cotizado, así que un pago menor o tardío da un plan más corto o menos créditos."
       },
       {
         "q": "¿Puedo obtener un reembolso?",
@@ -6679,14 +6709,14 @@
       },
       {
         "q": "¿Pro se renueva automáticamente?",
-        "a": "No. Nunca se toma nada de tu billetera. Si vuelves a comprar, el tiempo se suma al que te queda."
+        "a": "No. Nunca se toma nada de tu billetera. Comprar de nuevo suma el tiempo al que te queda."
       },
       {
         "q": "¿Caducan los créditos de escaneo?",
         "a": "No. Cada crédito cubre una billetera por encima del límite de tu plan en un escaneo en servidor."
       }
     ],
-    "heroTitle": "Escaneos más grandes y más billeteras. La seguridad sigue gratis.",
+    "heroTitle": "Todas las redes, detalles completos, sin límite diario.",
     "heroCta": "Obtener Pro",
     "compareCta": "Comparar planes",
     "trust": [
@@ -6703,11 +6733,11 @@
     "save": "Ahorra {percent} %",
     "freePeriod": "para siempre",
     "freeFeatures": [
-      "Todas las revisiones de tokens, contratos, firmas y sitios",
+      "5 revisiones profundas al día (15 con un inicio de sesión gratis)",
+      "Ethereum y BNB Chain (una red más con sesión iniciada)",
+      "Las advertencias clave de un token y las últimas 20 transacciones",
       "Lista de aprobaciones y revocaciones individuales",
-      "Escanea 100 billeteras en nuestros servidores, 10 veces al día",
-      "Sigue 10 billeteras y vigila 3 con alertas",
-      "Exportación a CSV"
+      "Sigue 3 billeteras y vigila 1 con alertas"
     ],
     "freeCta": "Explorar las herramientas gratis",
     "proBadge": "Para uso intensivo",
@@ -6715,26 +6745,26 @@
     "yearlyEquivalent": "{price} al mes, pagado anualmente",
     "monthlyNote": "Paga un mes cada vez",
     "proFeatures": [
+      "Sin límite diario y las 8 redes a la vez",
+      "Informes completos de tokens: holders, liquidez e historial de mercado",
+      "Historial de actividad completo y explicaciones completas de transacciones",
+      "Exportaciones CSV, Excel y JSON",
       "Escanea hasta 10.000 billeteras por lista",
-      "50 escaneos en servidor al día",
-      "Sigue 50 billeteras y vigila 50 con alertas",
-      "Exportación a Excel y JSON",
-      "Historial de actividad completo",
-      "Listas guardadas, escaneadas de nuevo cada semana, con alertas de cambios"
+      "Sigue 50 billeteras y vigila 50 con alertas cada 5 minutos"
     ],
     "proCta": "Obtener Pro",
     "creditsCta": "Comprar créditos de escaneo",
     "alwaysFreeTitle": "Siempre gratis, para todos",
-    "alwaysFreeText": "La seguridad nunca está detrás de un pago, y pagar nunca cambia lo que dice una revisión.",
+    "alwaysFreeText": "Pagar nunca cambia lo que dice una revisión, y las advertencias que te protegen aparecen en todos los planes.",
     "alwaysFreeItems": [
-      "Revisiones de tokens y contratos",
-      "Lista de aprobaciones y revocaciones individuales",
-      "Revisiones de firmas y sitios",
-      "Páginas de direcciones y transacciones",
+      "Las advertencias graves de un token (honeypot, impuesto de venta, poderes del propietario)",
+      "Revocaciones individuales",
+      "Avisos de direcciones parecidas",
+      "Comprobación de firmas",
       "Calculadoras y herramientas para desarrolladores",
       "Nombres ENS y tus propias etiquetas"
     ],
-    "compareText": "Límites de cada plan. Iniciar sesión con tu billetera es gratis y nunca es una transacción.",
+    "compareText": "Límites de cada plan. Los límites diarios se renuevan a las 00:00 UTC. Iniciar sesión con tu billetera es gratis y nunca es una transacción.",
     "tierNotes": {
       "visitor": "Sin iniciar sesión",
       "free": "Inicio de sesión gratis",
@@ -6743,12 +6773,32 @@
     "groups": {
       "scanning": "Escaneos",
       "tracking": "Seguimiento y alertas",
-      "exports": "Exportación e historial"
+      "exports": "Exportación e historial",
+      "checks": "Revisiones y detalles"
     },
     "finalTitle": "¿Listo para escaneos más grandes?",
     "finalText": "Elige un plan, paga desde tu billetera y tus límites suben en cuanto se confirma el pago.",
     "finalCta": "Obtener Pro",
-    "proBatchFeature": "Revocaciones en lote sin comisión"
+    "proBatchFeature": "Revocaciones en lote sin comisión",
+    "values": {
+      "tokenView": {
+        "warnings": "Advertencias clave",
+        "findings": "Todos los hallazgos",
+        "full": "Todo"
+      },
+      "marketView": {
+        "price": "Precio",
+        "liquidity": "Precio y liquidez",
+        "full": "Historial completo"
+      },
+      "extraChains": {
+        "some": "Ethereum, BNB Chain{count, plural, =0 {} one { + # más} other { + # más}}",
+        "all": "Las 8"
+      },
+      "everyMinutes": "{count, plural, one {Cada minuto} other {Cada # minutos}}",
+      "fullHistory": "Historial completo",
+      "lastRows": "Últimas {count}"
+    }
   },
   "account": {
     "title": "Plan y uso",
@@ -7030,5 +7080,26 @@
     "disclosure": "Algunos enlaces de esta página son de afiliado: si compras a través de ellos, CRYPY puede ganar una comisión sin coste extra para ti. Eso no cambia qué billeteras aparecen ni lo que esta página dice de ellas.",
     "noAffiliate": "CRYPY no gana nada con los enlaces de esta página.",
     "notAdvice": "Información general, no un consejo para tu situación. Ninguna billetera física te hace totalmente seguro: un dispositivo solo firma lo que tú apruebas, así que lee siempre lo que muestra su pantalla."
+  },
+  "plans": {
+    "gate": {
+      "dailyTitle": "Ya usaste {count, plural, one {la # revisión profunda} other {las # revisiones profundas}} de hoy",
+      "dailyText": "Las páginas de direcciones, transacciones y tokens se leen en vivo desde la blockchain, por eso los planes gratis tienen un límite diario. Se renueva a las 00:00 UTC, en unas {hours, plural, one {# hora} other {# horas}}.",
+      "dailyVisitor": "Inicia sesión con tu billetera (gratis, nunca es una transacción) para tener {free} al día, o hazte Pro para no tener límite diario.",
+      "dailyFree": "Hazte Pro para no tener límite diario y usar las 8 redes.",
+      "seePro": "Ver Pro",
+      "signIn": "Inicia sesión gratis",
+      "proTag": "Pro",
+      "pickHintVisitor": "Los planes gratis leen Ethereum y BNB Chain. Inicia sesión para añadir una red más, o hazte Pro para todas.",
+      "pickHintFree": "Tu cuenta gratis puede añadir {count, plural, one {# red} other {# redes}} a Ethereum y BNB Chain. Pro las lee todas.",
+      "chainsVisitor": "No se leen en el plan gratis: {chains}. Inicia sesión para añadir una red, o hazte Pro para todas.",
+      "chainsFree": "No se leen en tu plan: {chains}. Elige {count, plural, one {# de ellas} other {# de ellas}} en el menú de redes, o hazte Pro para todas.",
+      "tokenWarnings": "Tu plan muestra las advertencias clave de este token. Inicia sesión gratis para ver todos los hallazgos, o hazte Pro para holders, liquidez e historial de mercado.",
+      "tokenFindings": "Pro añade las comprobaciones de holders y liquidez, la lista de principales holders y todos los datos del token.",
+      "moreClones": "{count, plural, one {# token imitador más} other {# tokens imitadores más}} con Pro.",
+      "marketPrice": "Tu plan muestra el precio. Inicia sesión gratis para ver la liquidez, o hazte Pro para el gráfico, las operaciones y el historial completo.",
+      "marketLiquidity": "Pro añade el gráfico de precios, las operaciones recientes y todos los pools de negociación.",
+      "txDetails": "Pro añade la explicación completa: las apps y contratos implicados, cada acción y transferencia, y la vista técnica."
+    }
   }
 }

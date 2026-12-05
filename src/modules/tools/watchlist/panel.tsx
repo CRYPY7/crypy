@@ -309,7 +309,11 @@ function SignedIn({
               </p>
             )}
             <p className="text-xs text-muted-foreground">
-              {alerts.data && !alerts.data.checker.running ? s.checkerOff : s.checkedEveryMinute}
+              {alerts.data && !alerts.data.checker.running
+                ? s.checkerOff
+                : plan.tier === "pro"
+                  ? s.checkedEveryMinute
+                  : s.checkedHourly}
             </p>
             {unchecked.length > 0 && (
               <p className="mt-1 text-xs text-medium" data-testid="chains-not-checked">

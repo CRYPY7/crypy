@@ -1,4 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { asPlan } from "./test-plan";
+
+// These tests cover the full (Pro) views; the free views are covered in tests/e2e/plan-limits.spec.ts.
+test.use(asPlan("pro"));
 
 /**
  * Token Market tab with a fixed API answer (page.route): tabs, pool and candle-size requests, figures, chart, trades,

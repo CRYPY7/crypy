@@ -3,7 +3,8 @@ import { batchAssets } from "@/config/batch-assets";
 import { type ChainKey, getChain } from "@/config/chains";
 import { logTiming } from "@/server/diagnostics";
 import { goPlusToken } from "@/server/security/external";
-import { apiChains } from "./chain-scope";
+import { LIMITS, type Limits } from "@/lib/plans/plans";
+import { planApiChains } from "./chain-scope";
 import { cachedApprovals } from "./approvals";
 import { type AddressOverview, cachedAddressOverview } from "./overview";
 
@@ -86,19 +87,25 @@ async function flaggedTokens(overview: AddressOverview): Promise<PortfolioSafety
   };
 }
 
-/** Chains this wallet uses: a portfolio of 20 wallets must not scan every chain for each. */
-async function scope(address: string) {
+/**
+ * Chains this wallet uses: a portfolio of 20 wallets must not scan every chain for each. Free plans read only their
+ * networks (owner decision 2026-12-05).
+ */
+async function scope(address: string, limits: Limits) {
   const [balanceChains, approvalChains] = await Promise.all([
-    apiChains(address, "tokenBalances", "used"),
-    apiChains(address, "approvals", "used"),
+    planApiChains(address, "tokenBalances", "used", limits),
+    planApiChains(address, "approvals", "used", limits),
   ]);
   return { balanceChains: balanceChains ?? undefined, approvalChains: approvalChains ?? undefined };
 }
 
 /** Part 1: balances on the chains the wallet uses (cached: the safety part reuses the same reading). */
-export async function portfolioBalances(address: string): Promise<PortfolioBalancesReport> {
+export async function portfolioBalances(
+  address: string,
+  limits: Limits = LIMITS.pro,
+): Promise<PortfolioBalancesReport> {
   const started = Date.now();
-  const { balanceChains } = await scope(address);
+  const { balanceChains } = await scope(address, limits);
   const scoped = Date.now();
   const overview = await cachedAddressOverview(address, balanceChains);
   logTiming(`portfolio balances: chains ${scoped - started} ms, balances ${Date.now() - scoped} ms`);
@@ -108,9 +115,9 @@ export async function portfolioBalances(address: string): Promise<PortfolioBalan
 /** Part 2: approvals needing attention and GoPlus-flagged tokens, at Portfolio priority. */
 const SLOW_LOG_MS = 5_000;
 
-export async function portfolioSafety(address: string): Promise<PortfolioSafetyReport> {
+export async function portfolioSafety(address: string, limits: Limits = LIMITS.pro): Promise<PortfolioSafetyReport> {
   const started = Date.now();
-  const { balanceChains, approvalChains } = await scope(address);
+  const { balanceChains, approvalChains } = await scope(address, limits);
   let approvalsMs = -1;
   let flagsMs = -1;
   const [approvals, flagged] = await Promise.all([

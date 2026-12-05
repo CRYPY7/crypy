@@ -15,7 +15,9 @@ export type ErrorCode =
   /** M8: a state-changing request that didn't come from CRYPY's own pages. */
   | "FORBIDDEN"
   /** M8: e.g. the watchlist is full, or the item is already watched. */
-  | "CONFLICT";
+  | "CONFLICT"
+  /** Plan limit: today's free allowance of this lookup is used up (starts again at 00:00 UTC). */
+  | "DAILY_LIMIT";
 
 export interface ApiMeta {
   sources: string[];
@@ -55,6 +57,7 @@ const statusFor: Record<ErrorCode, number> = {
   INTERNAL: 500,
   UNAUTHORIZED: 401,
   FORBIDDEN: 403,
+  DAILY_LIMIT: 429,
   CONFLICT: 409,
 };
 

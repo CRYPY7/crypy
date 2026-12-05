@@ -264,13 +264,22 @@ export function Discovery({
           <h2 id="discover-title" className="font-semibold">
             {d.title}
           </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {fill(d.intro, {
-              wallets: number.format(sampleSize),
-              chains: scanChains.map(chainName).join(", "),
-            })}{" "}
-            {fill(d.perDay, { perDay: number.format(plan.limits.discoveriesPerDay) })}
-          </p>
+          {perRun === 0 ? (
+            <p className="mt-1 text-sm text-muted-foreground" data-testid="discovery-signin">
+              {d.needSignIn}{" "}
+              <a href={`/${locale}/account`} className="text-primary underline">
+                {d.signIn}
+              </a>
+            </p>
+          ) : (
+            <p className="mt-1 text-sm text-muted-foreground">
+              {fill(d.intro, {
+                wallets: number.format(sampleSize),
+                chains: scanChains.map(chainName).join(", "),
+              })}{" "}
+              {fill(d.perDay, { perDay: number.format(plan.limits.discoveriesPerDay) })}
+            </p>
+          )}
           {plan.tier !== "pro" && wallets > perRun && (
             <p className="mt-1 text-xs text-muted-foreground">
               {fill(d.sampleNote, {

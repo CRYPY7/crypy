@@ -1,4 +1,6 @@
 import "server-only";
+import { ProNote } from "@/components/plans/plan-gate";
+import type { TokenView } from "@/lib/plans/plans";
 import Link from "next/link";
 import { getChain } from "@/config/chains";
 import { getTranslations } from "next-intl/server";
@@ -189,10 +191,15 @@ export async function TokenSecuritySection({
   chainKey,
   address,
   locale,
+  view = "full",
+  scamClones = Infinity,
 }: {
   chainKey: string;
   address: string;
   locale: Locale;
+  /** Owner decision 2026-12-05: free plans see the key warnings (visitors) or all findings (free accounts). */
+  view?: TokenView;
+  scamClones?: number;
 }) {
   const t = await getTranslations();
   const chain = getChain(chainKey);
@@ -239,30 +246,37 @@ export async function TokenSecuritySection({
         report={report}
         chainKey={chainKey}
         locale={locale}
+        view={view}
         afterOwner={
-          <>
+          view !== "full" ? (
             <Suspense fallback={<div className="h-24 animate-pulse rounded-2xl border bg-muted/40" />}>
-              <ScamCloneCard chainKey={chainKey} address={address} locale={locale} />
+              <ScamCloneCard chainKey={chainKey} address={address} locale={locale} limit={scamClones} />
             </Suspense>
-            <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl border bg-muted/40" />}>
-              <ControlHistoryCard chainKey={chainKey} address={address} locale={locale} />
-            </Suspense>
-            <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl border bg-muted/40" />}>
-              <MintsCard
-                chainKey={chainKey}
-                address={address}
-                locale={locale}
-                supply={report.facts.token.totalSupply}
-                decimals={report.facts.token.decimals}
-                symbol={report.facts.token.symbol}
-                power={mintPower(report)}
-              />
-            </Suspense>
-            <Suspense fallback={<div className="h-32 animate-pulse rounded-2xl border bg-muted/40" />}>
-              <DeployerCard chainKey={chainKey} address={address} locale={locale} />
-            </Suspense>
-            <TopHoldersCard chainKey={chainKey} address={address} locale={locale} />
-          </>
+          ) : (
+            <>
+              <Suspense fallback={<div className="h-24 animate-pulse rounded-2xl border bg-muted/40" />}>
+                <ScamCloneCard chainKey={chainKey} address={address} locale={locale} limit={scamClones} />
+              </Suspense>
+              <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl border bg-muted/40" />}>
+                <ControlHistoryCard chainKey={chainKey} address={address} locale={locale} />
+              </Suspense>
+              <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl border bg-muted/40" />}>
+                <MintsCard
+                  chainKey={chainKey}
+                  address={address}
+                  locale={locale}
+                  supply={report.facts.token.totalSupply}
+                  decimals={report.facts.token.decimals}
+                  symbol={report.facts.token.symbol}
+                  power={mintPower(report)}
+                />
+              </Suspense>
+              <Suspense fallback={<div className="h-32 animate-pulse rounded-2xl border bg-muted/40" />}>
+                <DeployerCard chainKey={chainKey} address={address} locale={locale} />
+              </Suspense>
+              <TopHoldersCard chainKey={chainKey} address={address} locale={locale} />
+            </>
+          )
         }
       />
       <ShareBar
@@ -297,14 +311,25 @@ export async function TokenSecurityReportView({
   chainKey,
   locale,
   afterOwner,
+  view = "full",
 }: {
   report: SecurityReport;
   chainKey: string;
   locale: Locale;
   /** The owner and upgrade history (F-063), streamed in on the live token page. */
   afterOwner?: ReactNode;
+  /**
+   * Owner decision 2026-12-05. "warnings": the summary, trade test, restrictions, owner powers and the serious
+   * findings; "findings": every finding and the second opinion too; "full": also liquidity, holders and facts.
+   */
+  view?: TokenView;
 }) {
   const t = await getTranslations();
+  const full = view === "full";
+  const shownChecks =
+    view === "warnings"
+      ? report.checks.filter((c) => c.status === "risk" && (c.severity === "critical" || c.severity === "high"))
+      : report.checks;
   const { facts, counts, checks } = report;
   const risks = checks.filter((c) => c.status === "risk");
   const top = risks
@@ -370,13 +395,20 @@ export async function TokenSecurityReportView({
         </ul>
       </section>
 
-      <LiquidityHoldersCard
-        t={t}
-        report={report}
-        locale={locale}
-        dexes={dexes}
-        right={<ClassChip t={t} cls="verified" />}
-      />
+      {full ? (
+        <LiquidityHoldersCard
+          t={t}
+          report={report}
+          locale={locale}
+          dexes={dexes}
+          right={<ClassChip t={t} cls="verified" />}
+        />
+      ) : (
+        <ProNote
+          locale={locale}
+          text={t(view === "warnings" ? "plans.gate.tokenWarnings" : "plans.gate.tokenFindings")}
+        />
+      )}
 
       <div className="grid items-start gap-4 lg:grid-cols-[1.4fr_1fr]">
         <div className="flex flex-col gap-4">
@@ -384,25 +416,28 @@ export async function TokenSecurityReportView({
           <RestrictionsCard t={t} report={report} />
           <OwnerCard t={t} report={report} locale={locale} />
           {afterOwner}
-          <ChecksCard t={t} checks={checks} />
+          {shownChecks.length > 0 && <ChecksCard t={t} checks={shownChecks} />}
         </div>
         <div className="flex flex-col gap-4">
-          <HoldersCard t={t} report={report} locale={locale} />
-          <SecondCard t={t} report={report} />
-          <Card id="sec-facts" title={t(`${K}.facts.title`)} icon={Info}>
-            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-              <dt className="text-muted-foreground">{t(`${K}.facts.supply`)}</dt>
-              <dd className="text-end tabular-nums">
-                {formatAmount(facts.token.totalSupply, facts.token.decimals, locale, 2)} <bdi>{facts.token.symbol}</bdi>
-              </dd>
-              <dt className="text-muted-foreground">{t(`${K}.facts.decimals`)}</dt>
-              <dd className="text-end tabular-nums">{facts.token.decimals}</dd>
-              <dt className="text-muted-foreground">{t(`${K}.facts.contract`)}</dt>
-              <dd className="technical truncate text-end text-xs" dir="ltr" title={facts.address}>
-                {facts.address}
-              </dd>
-            </dl>
-          </Card>
+          {full && <HoldersCard t={t} report={report} locale={locale} />}
+          {view !== "warnings" && <SecondCard t={t} report={report} />}
+          {full && (
+            <Card id="sec-facts" title={t(`${K}.facts.title`)} icon={Info}>
+              <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+                <dt className="text-muted-foreground">{t(`${K}.facts.supply`)}</dt>
+                <dd className="text-end tabular-nums">
+                  {formatAmount(facts.token.totalSupply, facts.token.decimals, locale, 2)}{" "}
+                  <bdi>{facts.token.symbol}</bdi>
+                </dd>
+                <dt className="text-muted-foreground">{t(`${K}.facts.decimals`)}</dt>
+                <dd className="text-end tabular-nums">{facts.token.decimals}</dd>
+                <dt className="text-muted-foreground">{t(`${K}.facts.contract`)}</dt>
+                <dd className="technical truncate text-end text-xs" dir="ltr" title={facts.address}>
+                  {facts.address}
+                </dd>
+              </dl>
+            </Card>
+          )}
           <p className="text-xs leading-relaxed text-muted-foreground">{t(`${K}.disclaimer`)}</p>
         </div>
       </div>

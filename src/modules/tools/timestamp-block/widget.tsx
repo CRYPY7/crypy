@@ -70,7 +70,12 @@ export function TimestampConverter({
     setBusy(true);
     try {
       const res = await fetch(`/api/v1/blocks?time=${t}`);
-      const json = (await res.json()) as { ok: boolean; data?: { results: AtTime[]; unavailable: string[] } };
+      const json = (await res.json()) as {
+        ok: boolean;
+        data?: { results: AtTime[]; unavailable: string[] };
+        error?: { code: string };
+      };
+      if (json.error?.code === "DAILY_LIMIT") return setError(s.daily!);
       if (!json.ok || !json.data) throw new Error();
       setAtTime(json.data);
     } catch {
@@ -94,7 +99,10 @@ export function TimestampConverter({
         data?: { chain: string; block: number; time: number };
         error?: { code: string };
       };
-      if (!json.ok || !json.data) return setError(json.error?.code === "NOT_FOUND" ? s.noBlock! : s.failed!);
+      if (!json.ok || !json.data)
+        return setError(
+          json.error?.code === "NOT_FOUND" ? s.noBlock! : json.error?.code === "DAILY_LIMIT" ? s.daily! : s.failed!,
+        );
       setBlockTime(json.data);
     } catch {
       setError(s.failed!);

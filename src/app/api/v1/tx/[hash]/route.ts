@@ -6,6 +6,7 @@ import { siteUrl } from "@/config/env";
 import { defaultLocale, isLocale } from "@/i18n/locales";
 import { interpret } from "@/lib/tx/interpret";
 import { fail, ok } from "@/server/http/response";
+import { requestAccess } from "@/server/plans/access";
 import { clientKey, searchLimiter } from "@/server/rate-limit";
 import { cachedTxDetails } from "@/server/services/lookups";
 import { getEvmClient } from "@/server/chains/evm/providers";
@@ -19,7 +20,7 @@ const formatSchema = z.enum(["json", "text", "raw"]).default("json");
 /**
  * GET /api/v1/tx/<hash>?chain=<key>&format=json|text|raw[&download=1][&locale=en]
  * json: CRYPY's details and interpretation; text: readable report; raw: the node's transaction and receipt.
- * Public chain data only; rate-limited; nothing is stored.
+ * Public chain data only; rate-limited; nothing is stored. Pro only (exports): others get FORBIDDEN.
  */
 export async function GET(request: NextRequest, { params }: { params: Promise<{ hash: string }> }) {
   const limit = searchLimiter(clientKey(request.headers));
@@ -30,6 +31,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const chain = getChain(search.get("chain") ?? "");
   const format = formatSchema.safeParse(search.get("format") ?? undefined);
   if (!hashSchema.safeParse(hash).success || !chain || !format.success) return fail("INVALID_INPUT");
+  // Owner decision 2026-12-05: exports (report, JSON, raw) and the full explanation are part of Pro.
+  if (!(await requestAccess(request)).limits.richExports) return fail("FORBIDDEN");
   const localeParam = search.get("locale") ?? defaultLocale;
   const locale = isLocale(localeParam) ? localeParam : defaultLocale;
   const download = search.get("download") === "1";

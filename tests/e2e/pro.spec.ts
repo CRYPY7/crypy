@@ -8,7 +8,9 @@ const TREASURY = "0xEa59C9588E41ab0A654AA26d6849388fB597e7bb";
 test("the Pro page shows prices, what's always free, and each plan's limits", async ({ page }) => {
   await page.goto("/en/pro");
   const main = page.locator("#main");
-  await expect(main.getByRole("heading", { name: /Bigger scans and more wallets/, level: 1 })).toBeVisible();
+  await expect(
+    main.getByRole("heading", { name: "Every network, full details, no daily cap.", level: 1 }),
+  ).toBeVisible();
   // Yearly is shown first; the switch shows the monthly price.
   const pro = main.getByTestId("pro-card");
   await expect(pro).toContainText("$49");
@@ -18,11 +20,14 @@ test("the Pro page shows prices, what's always free, and each plan's limits", as
   await expect(main.getByRole("heading", { name: "Always free, for everyone" })).toBeVisible();
   const table = main.getByRole("table");
   const row = (name: string) => table.getByRole("row").filter({ has: page.getByRole("rowheader", { name }) });
-  await expect(row("Wallets per scan on CRYPY's servers")).toContainText(/50\s*100\s*10,000/);
+  await expect(row("Wallets per scan on CRYPY's servers")).toContainText(/20\s*50\s*10,000/);
+  // Owner decision 2026-12-05: a daily allowance of deep checks, and free networks.
+  await expect(row("Deep checks a day (address, transaction and token pages)")).toContainText(/5\s*15\s*Unlimited/);
+  await expect(row("Networks")).toContainText(/Ethereum, BNB Chain\s*Ethereum, BNB Chain \+ 1 more\s*All 8/);
   // "Get Pro" on the card picks the plan in the checkout below.
   await pro.getByRole("button", { name: "Get Pro" }).click();
   await expect(main.getByRole("radio", { name: /Pro, 1 month/ })).toBeChecked();
-  await expect(row("Watchlist and alerts")).toContainText(/Sign in\s*3\s*50/);
+  await expect(row("Watchlist and alerts")).toContainText(/Sign in\s*1\s*50/);
   // Batch revoke is built (X-27): a real Pro feature, no "Coming soon" anywhere.
   await expect(row("Batch revokes without a fee")).toBeVisible();
   await expect(pro).toContainText("Batch revokes at no fee");
@@ -104,7 +109,7 @@ test("Plan and usage: sign-in first, then the plan, credits, today's free scans 
   await page.getByRole("button", { name: "Test Wallet" }).click();
   await expect(main.getByTestId("account-plan")).toContainText("Free account", { timeout: 30_000 });
   await expect(main.getByTestId("account-credits")).toContainText("0");
-  await expect(main.getByTestId("account-today")).toContainText("0 of 10 free scans used");
+  await expect(main.getByTestId("account-today")).toContainText("0 of 3 free scans used");
   await expect(main.getByText("Nothing yet. Your server scans will be listed here.")).toBeVisible();
   await expect(main.getByText("No payments yet.")).toBeVisible();
 
