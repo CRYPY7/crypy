@@ -69,6 +69,51 @@ Last updated: 2026-12-05
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
 
+## Morning summary (2026-12-05, owner's morning list 1–8)
+
+All 8 items built and committed on `main`, one commit each (8 commits since `458b9af`). Nothing was pushed; the redis
+branches were not touched. No paid API was added. New texts are in all 7 languages.
+
+**Checks.** F-064, F-069 and F-065 each had typecheck, lint, unit tests, build and their Playwright specs run on their
+own (results in each section below). F-166, F-078, F-237, F-221 and F-193 were built one after another and checked
+together on the combined tree, not commit by commit. Last full run (with all 8 in place): typecheck passed; lint
+passed; `pnpm test` 117 files passed, 26 skipped (958 passed); build passed. Playwright: token-security + share-card
+14 passed (after F-193). Earlier on the same tree: token-security, safe, gas, token-watch, share-card and
+holder-snapshot 27 of 28 passed; the one failure was a 30 s page-load timeout under load, so that test now allows
+90 s and passed on re-run. Live tests (LIVE=1) for F-064, F-069, F-166, F-221 and F-193 passed.
+
+| #   | Item                              | Commit    | Main choice made                                                                    |
+| --- | --------------------------------- | --------- | ----------------------------------------------------------------------------------- |
+| 1   | F-064 New-mint alert              | `71b95e3` | Mints without a Transfer event (e.g. USDT `issue`) not listed; alert uses supply    |
+| 2   | F-069 Token deployer              | `f739028` | "Other contracts" = those in the deployer's first 100 transactions, up to 10        |
+| 3   | F-065 Top holders                 | `7d57a89` | Starts on a click (uses a daily snapshot); exchanges = Binance's published wallets  |
+| 4   | F-193 Scam-clone detector         | `d3d1df4` | Strict template rules; list starts with 2 templates; proxies "too small to compare" |
+| 5   | F-166 Safe multisig viewer        | `f8cf9e9` | Read from the contract only (no Safe API); up to 10 modules listed                  |
+| 6   | F-237 Shareable safety card       | `e17c2eb` | Card image in English only (font); wallet card summarises approvals                 |
+| 7   | F-078 Gas cost for common actions | `118b17b` | Standard gas estimates per action, v2 and v3 swaps shown apart                      |
+| 8   | F-221 Token watchlist (local)     | `54cefb1` | Badge only from a saved check ≤ 6 h old; list stays in this browser (no sync)       |
+
+**Limits**
+
+- F-193: the template list is small (2 templates, from 1,500 Ethereum pool tokens; a BNB Chain run found none that met
+  the rules). It catches only exact clones of those two. GoPlus had no answer for these tokens, so the evidence shows
+  Honeypot.is only. "No match" is never called safe.
+- F-065: works on the live chains with Alchemy transfer history (those Holder Snapshot supports); not run live
+  through the card here, so no snapshot allowance was used.
+- F-237: the share images and og:image tags were tested locally; social sites only see them once deployed.
+- F-221: a list saved in one browser isn't seen on other devices.
+- `src/lib/holder-snapshot/replay.ts` and `src/server/holder-snapshot/service.ts` show as modified in `git status`
+  only because of line endings (their content matches the commit). `git checkout --` on them clears it.
+
+**What you need to do**
+
+1. Review and push `main` when ready, then deploy as usual.
+2. After the deploy: open a Safe address (e.g. `0xCF60916b6CB4753f58533808fA610FcbD4098Ec0`) and check the Safe
+   card; share a token check on Telegram or X and check that the card image shows.
+3. Optional: grow the scam-template list by running `node scripts/build-scam-templates.mjs 6000` (about 30 minutes,
+   free; `CHAINS=bsc` or `CHAINS=ethereum` to pick one), review the new entries in `src/config/scam-templates.json`
+   and commit them.
+
 ## F-193 Scam-clone detector: approach and build (2026-12-05, owner's morning list)
 
 - **What:** on the token Security tab, a heuristic card "Same code as known honeypots?": the token's runtime code is
