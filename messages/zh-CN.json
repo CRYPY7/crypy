@@ -2780,6 +2780,29 @@
         "how": "通过读取合约在早期区块的代码，再读取该区块的交易找到。",
         "unavailable": "目前无法读取创建者。"
       },
+      "topHolders": {
+        "title": "主要持有者",
+        "intro": "当前最大的 20 个持有者：从代币的完整转账历史读取，并与代币本身核对。",
+        "start": "查看主要持有者",
+        "starting": "正在读取…",
+        "cost": "会使用你每日 Holder Snapshot 次数中的一次，除非该代币的持有者在几分钟内刚被读取过。",
+        "queued": "正在等待空闲名额…",
+        "running": "正在读取转账历史… 已读取 {transfers} 笔转账",
+        "top10": "前 10 名持有者持有 {share}",
+        "top10Note": "不计流动性池、销毁地址和锁仓合约。",
+        "top10Unknown": "无法计算前 10 名的占比（未能读取总供应量）。",
+        "holders": "{count} 个持有者",
+        "block": "区块 {block}",
+        "shared": "刚刚读取，共享结果",
+        "rank": "#",
+        "address": "持有者",
+        "share": "占比",
+        "what": "类型",
+        "fullList": "在 Holder Snapshot 中查看完整列表和导出",
+        "labelsNote": "标签说明地址是什么（交易所钱包仅来自交易所自己公布的列表）。这不是安全结论。",
+        "otherActive": "你已有一个针对其他代币的 Holder Snapshot 正在运行。完成后再试。",
+        "unavailable": "主要持有者需要代币的转账历史，CRYPY 目前还无法在该网络上读取。"
+      },
       "allChecks": "全部检查（{count}）",
       "showAll": "显示全部 {count} 项检查",
       "checks": {
@@ -5998,6 +6021,7 @@
         "pool": "流动性池",
         "locker": "锁仓合约",
         "token": "代币本身",
+        "exchange": "交易所钱包",
         "known": "已知合约"
       },
       "correctedMark": "从代币读取（与其转账记录不同）",

@@ -2780,6 +2780,29 @@
         "how": "Found by reading the contract's code at earlier blocks, then that block's transactions.",
         "unavailable": "The creator couldn't be read right now."
       },
+      "topHolders": {
+        "title": "Top holders",
+        "intro": "The 20 largest holders now, read from the token's whole transfer history and checked against the token.",
+        "start": "Show top holders",
+        "starting": "Reading…",
+        "cost": "Uses one of your daily Holder Snapshots, unless this token's holders were read in the last few minutes.",
+        "queued": "Waiting for a free slot…",
+        "running": "Reading the transfer history… {transfers} transfers so far",
+        "top10": "Top 10 holders hold {share}",
+        "top10Note": "Not counting liquidity pools, burn addresses and lock contracts.",
+        "top10Unknown": "The top-10 share couldn't be worked out (the total supply wasn't read).",
+        "holders": "{count} holders",
+        "block": "block {block}",
+        "shared": "read a moment ago, shared",
+        "rank": "#",
+        "address": "Holder",
+        "share": "Share",
+        "what": "What it is",
+        "fullList": "Full list and exports in Holder Snapshot",
+        "labelsNote": "Labels say what an address is (exchange wallets only from the exchange's own published list). They aren't a safety verdict.",
+        "otherActive": "You already have a Holder Snapshot running for another token. Try again when it's finished.",
+        "unavailable": "Top holders need the token's transfer history, which CRYPY can't read on this network yet."
+      },
       "allChecks": "All checks ({count})",
       "showAll": "Show all {count} checks",
       "checks": {
@@ -5998,6 +6021,7 @@
         "pool": "Liquidity pool",
         "locker": "Lock contract",
         "token": "The token itself",
+        "exchange": "Exchange wallet",
         "known": "Known contract"
       },
       "correctedMark": "Read from the token (differs from its transfers)",

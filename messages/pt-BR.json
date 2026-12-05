@@ -2780,6 +2780,29 @@
         "how": "Encontrado lendo o código do contrato em blocos anteriores e depois as transações desse bloco.",
         "unavailable": "Não foi possível ler o criador agora."
       },
+      "topHolders": {
+        "title": "Maiores detentores",
+        "intro": "Os 20 maiores detentores agora, lidos de todo o histórico de transferências do token e conferidos com o próprio token.",
+        "start": "Ver maiores detentores",
+        "starting": "Lendo…",
+        "cost": "Usa um dos seus Holder Snapshots diários, a menos que os detentores deste token tenham sido lidos nos últimos minutos.",
+        "queued": "Aguardando uma vaga…",
+        "running": "Lendo o histórico de transferências… {transfers} transferências até agora",
+        "top10": "Os 10 maiores detentores têm {share}",
+        "top10Note": "Sem contar pools de liquidez, endereços de queima e contratos de bloqueio.",
+        "top10Unknown": "Não foi possível calcular a fatia dos 10 maiores (o fornecimento total não foi lido).",
+        "holders": "{count} detentores",
+        "block": "bloco {block}",
+        "shared": "lido há pouco, compartilhado",
+        "rank": "#",
+        "address": "Detentor",
+        "share": "Fatia",
+        "what": "O que é",
+        "fullList": "Lista completa e exportações no Holder Snapshot",
+        "labelsNote": "Os rótulos dizem o que um endereço é (carteiras de corretora só da lista publicada pela própria corretora). Não são um veredito de segurança.",
+        "otherActive": "Você já tem um Holder Snapshot em andamento para outro token. Tente de novo quando ele terminar.",
+        "unavailable": "Os maiores detentores precisam do histórico de transferências do token, que o CRYPY ainda não consegue ler nesta rede."
+      },
       "allChecks": "Todas as verificações ({count})",
       "showAll": "Mostrar todas as {count} verificações",
       "checks": {
@@ -5998,6 +6021,7 @@
         "pool": "Pool de liquidez",
         "locker": "Contrato de bloqueio",
         "token": "O próprio token",
+        "exchange": "Carteira de corretora",
         "known": "Contrato conhecido"
       },
       "correctedMark": "Lido do token (difere das transferências)",

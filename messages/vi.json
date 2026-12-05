@@ -2780,6 +2780,29 @@
         "how": "Tìm thấy bằng cách đọc mã hợp đồng ở các khối trước, rồi các giao dịch của khối đó.",
         "unavailable": "Hiện không đọc được người tạo."
       },
+      "topHolders": {
+        "title": "Người nắm giữ lớn nhất",
+        "intro": "20 người nắm giữ lớn nhất hiện tại, đọc từ toàn bộ lịch sử chuyển của token và đối chiếu với chính token.",
+        "start": "Xem người nắm giữ lớn nhất",
+        "starting": "Đang đọc…",
+        "cost": "Dùng một lượt Holder Snapshot hằng ngày của bạn, trừ khi người nắm giữ token này vừa được đọc trong vài phút qua.",
+        "queued": "Đang chờ chỗ trống…",
+        "running": "Đang đọc lịch sử chuyển… đã có {transfers} giao dịch chuyển",
+        "top10": "10 người nắm giữ lớn nhất giữ {share}",
+        "top10Note": "Không tính pool thanh khoản, địa chỉ đốt và hợp đồng khóa.",
+        "top10Unknown": "Không tính được tỷ lệ của top 10 (chưa đọc được tổng cung).",
+        "holders": "{count} người nắm giữ",
+        "block": "khối {block}",
+        "shared": "vừa được đọc, dùng chung",
+        "rank": "#",
+        "address": "Người nắm giữ",
+        "share": "Tỷ lệ",
+        "what": "Là gì",
+        "fullList": "Danh sách đầy đủ và xuất file trong Holder Snapshot",
+        "labelsNote": "Nhãn cho biết địa chỉ là gì (ví sàn chỉ lấy từ danh sách do chính sàn công bố). Đây không phải là kết luận về an toàn.",
+        "otherActive": "Bạn đang có một Holder Snapshot chạy cho token khác. Hãy thử lại khi nó xong.",
+        "unavailable": "Người nắm giữ lớn nhất cần lịch sử chuyển của token, mà CRYPY chưa đọc được trên mạng này."
+      },
       "allChecks": "Tất cả kiểm tra ({count})",
       "showAll": "Hiện cả {count} kiểm tra",
       "checks": {
@@ -5998,6 +6021,7 @@
         "pool": "Pool thanh khoản",
         "locker": "Hợp đồng khóa",
         "token": "Chính token",
+        "exchange": "Ví sàn giao dịch",
         "known": "Hợp đồng đã biết"
       },
       "correctedMark": "Đọc từ token (khác với lịch sử chuyển)",

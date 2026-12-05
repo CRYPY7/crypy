@@ -2,6 +2,7 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import { type PublicClient, erc20Abi, getAddress } from "viem";
 import { type ChainConfig, getChain } from "@/config/chains";
+import { exchangeWallet } from "@/config/exchange-wallets";
 import { burnAddresses, knownContract } from "@/config/known-contracts";
 import { accountTypes } from "@/lib/batch-scan/read";
 import {
@@ -439,7 +440,7 @@ async function typesAt(client: PublicClient, addresses: string[], block: bigint)
   return out;
 }
 
-/** Labels for the largest holders: the token itself, its liquidity pools, lock contracts and known contracts. */
+/** Labels for the largest holders: the token itself, its liquidity pools, lock contracts, exchange wallets and known contracts. */
 async function labelsFor(
   chain: ChainConfig,
   token: string,
@@ -454,6 +455,11 @@ async function labelsFor(
     const locker = lockerAt(chain.key, a);
     if (locker) {
       out.set(a, { label: "locker", name: locker.name });
+      continue;
+    }
+    const exchange = exchangeWallet(chain.key, a);
+    if (exchange) {
+      out.set(a, { label: "exchange", name: exchange.exchange });
       continue;
     }
     const known = knownContract(chain.key, a);

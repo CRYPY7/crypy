@@ -30,6 +30,7 @@ import { LiquidityHoldersCard } from "./token-liquidity";
 import { ControlHistoryCard } from "./control-history";
 import { type MintPower, MintsCard } from "./token-mints";
 import { DeployerCard } from "./token-deployer";
+import { TopHoldersCard } from "./token-top-holders";
 import { CopyText } from "./tx-client";
 import { observe } from "@/server/outcomes/record";
 import { classifyTokenSecurity } from "@/lib/outcomes/classify";
@@ -255,6 +256,7 @@ export async function TokenSecuritySection({
             <Suspense fallback={<div className="h-32 animate-pulse rounded-2xl border bg-muted/40" />}>
               <DeployerCard chainKey={chainKey} address={address} locale={locale} />
             </Suspense>
+            <TopHoldersCard chainKey={chainKey} address={address} locale={locale} />
           </>
         }
       />

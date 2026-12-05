@@ -2780,6 +2780,29 @@
         "how": "Encontrado leyendo el código del contrato en bloques anteriores y luego las transacciones de ese bloque.",
         "unavailable": "No se pudo leer el creador en este momento."
       },
+      "topHolders": {
+        "title": "Principales titulares",
+        "intro": "Los 20 mayores titulares ahora, leídos de todo el historial de transferencias del token y comprobados con el propio token.",
+        "start": "Ver principales titulares",
+        "starting": "Leyendo…",
+        "cost": "Usa una de tus Holder Snapshots diarias, salvo que los titulares de este token se hayan leído en los últimos minutos.",
+        "queued": "Esperando un hueco libre…",
+        "running": "Leyendo el historial de transferencias… {transfers} transferencias hasta ahora",
+        "top10": "Los 10 mayores titulares tienen {share}",
+        "top10Note": "Sin contar pools de liquidez, direcciones de quema ni contratos de bloqueo.",
+        "top10Unknown": "No se pudo calcular la parte de los 10 mayores (no se leyó el suministro total).",
+        "holders": "{count} titulares",
+        "block": "bloque {block}",
+        "shared": "leído hace un momento, compartido",
+        "rank": "#",
+        "address": "Titular",
+        "share": "Parte",
+        "what": "Qué es",
+        "fullList": "Lista completa y exportaciones en Holder Snapshot",
+        "labelsNote": "Las etiquetas dicen qué es una dirección (billeteras de exchange solo de la lista publicada por el propio exchange). No son un veredicto de seguridad.",
+        "otherActive": "Ya tienes una Holder Snapshot en curso para otro token. Vuelve a intentarlo cuando termine.",
+        "unavailable": "Los principales titulares necesitan el historial de transferencias del token, que CRYPY aún no puede leer en esta red."
+      },
       "allChecks": "Todas las revisiones ({count})",
       "showAll": "Mostrar las {count} revisiones",
       "checks": {
@@ -5998,6 +6021,7 @@
         "pool": "Pool de liquidez",
         "locker": "Contrato de bloqueo",
         "token": "El propio token",
+        "exchange": "Billetera de exchange",
         "known": "Contrato conocido"
       },
       "correctedMark": "Leído del token (difiere de sus transferencias)",

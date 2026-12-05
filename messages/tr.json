@@ -2780,6 +2780,29 @@
         "how": "Sözleşmenin önceki bloklardaki kodu, ardından o bloğun işlemleri okunarak bulundu.",
         "unavailable": "Oluşturan şu anda okunamadı."
       },
+      "topHolders": {
+        "title": "En büyük sahipler",
+        "intro": "Şu anki en büyük 20 sahip: token'ın tüm transfer geçmişinden okunur ve token'ın kendisiyle kontrol edilir.",
+        "start": "En büyük sahipleri göster",
+        "starting": "Okunuyor…",
+        "cost": "Bu token'ın sahipleri son birkaç dakikada okunmadıysa günlük Holder Snapshot hakkınızdan birini kullanır.",
+        "queued": "Boş yer bekleniyor…",
+        "running": "Transfer geçmişi okunuyor… şu ana kadar {transfers} transfer",
+        "top10": "En büyük 10 sahip {share} tutuyor",
+        "top10Note": "Likidite havuzları, yakım adresleri ve kilit sözleşmeleri sayılmaz.",
+        "top10Unknown": "İlk 10'un payı hesaplanamadı (toplam arz okunamadı).",
+        "holders": "{count} sahip",
+        "block": "blok {block}",
+        "shared": "az önce okundu, paylaşıldı",
+        "rank": "#",
+        "address": "Sahip",
+        "share": "Pay",
+        "what": "Nedir",
+        "fullList": "Tam liste ve dışa aktarma Holder Snapshot'ta",
+        "labelsNote": "Etiketler bir adresin ne olduğunu söyler (borsa cüzdanları yalnızca borsanın kendi yayımladığı listeden). Güvenlik kararı değildir.",
+        "otherActive": "Başka bir token için çalışan bir Holder Snapshot'ınız var. Bittiğinde tekrar deneyin.",
+        "unavailable": "En büyük sahipler için token'ın transfer geçmişi gerekir; CRYPY bunu bu ağda henüz okuyamıyor."
+      },
       "allChecks": "Tüm kontroller ({count})",
       "showAll": "{count} kontrolün hepsini göster",
       "checks": {
@@ -5998,6 +6021,7 @@
         "pool": "Likidite havuzu",
         "locker": "Kilit sözleşmesi",
         "token": "Token'ın kendisi",
+        "exchange": "Borsa cüzdanı",
         "known": "Bilinen sözleşme"
       },
       "correctedMark": "Token'dan okundu (transferlerinden farklı)",

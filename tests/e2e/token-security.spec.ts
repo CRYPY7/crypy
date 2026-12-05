@@ -94,3 +94,71 @@ test("liquidity card: every holder with its lock or control, read on-chain (FLOK
   await card.getByText(/^ApeSwap · FLOKI/).click();
   await expect(card.getByText("Holders not found").first()).toBeVisible();
 });
+
+/** F-065: top holders start on a click and reuse Holder Snapshot (fixed API answers, so no daily snapshot is used). */
+test("top holders: 20 largest with labels, top-10 share without pools", async ({ page }) => {
+  test.setTimeout(90_000);
+  const TOKEN = "0x6982508145454Ce325dDbE47a25d4ec3d2311933";
+  const ID = "0123456789abcdef0123456789abcdef";
+  const started: unknown[] = [];
+  let polls = 0;
+  const rows = Array.from({ length: 50 }, (_, i) => ({
+    rank: i + 1,
+    address: "0x" + (i + 1).toString(16).padStart(40, "0"),
+    balance: String(1000 - i),
+    share: (1000 - i) / 1_000_000,
+    type: i < 2 ? "contract" : "wallet",
+    label: i === 0 ? "pool" : i === 1 ? "exchange" : null,
+    labelName: i === 0 ? "Uniswap v2" : i === 1 ? "Binance" : null,
+    corrected: false,
+  }));
+  await page.route("**/api/v1/holder-snapshots", async (route) => {
+    started.push(route.request().postDataJSON());
+    await route.fulfill({ json: { ok: true, data: { id: ID, shared: true }, meta: { sources: [] } } });
+  });
+  await page.route(`**/api/v1/holder-snapshots/${ID}*`, async (route) => {
+    polls += 1;
+    if (polls === 1)
+      return route.fulfill({
+        json: { ok: true, data: { id: ID, token: TOKEN.toLowerCase(), status: "running", transfers: 1200 } },
+      });
+    return route.fulfill({
+      json: {
+        ok: true,
+        data: {
+          id: ID,
+          chain: "ethereum",
+          block: "21000000",
+          status: "done",
+          token: { address: TOKEN.toLowerCase(), name: "Pepe", symbol: "PEPE", decimals: 18 },
+          summary: {
+            holders: 4321,
+            held: "1",
+            totalSupply: "1000000",
+            top10: 0.01,
+            top50: 0.05,
+            corrected: 0,
+            verified: 50,
+          },
+          rows,
+        },
+      },
+    });
+  });
+  await page.goto(`/en/token/ethereum/${TOKEN}`);
+  const card = page.getByTestId("token-top-holders");
+  await expect(page.getByRole("heading", { name: "Top holders" })).toBeVisible({ timeout: 60_000 });
+  await expect(card).toContainText("Uses one of your daily Holder Snapshots");
+  await card.getByRole("button", { name: "Show top holders" }).click();
+  await expect(card.getByTestId("top-holder-row")).toHaveCount(20, { timeout: 15_000 });
+  expect(started).toEqual([{ chain: "ethereum", token: TOKEN }]);
+  await expect(card).toContainText("Liquidity pool: Uniswap v2");
+  await expect(card).toContainText("Exchange wallet: Binance");
+  // Ranks 2–11 (the pool is skipped): 999…990 millionths = 0.99%.
+  await expect(card.getByTestId("top-holders-top10")).toHaveText("Top 10 holders hold 0.99%");
+  await expect(card).toContainText("4,321 holders");
+  await expect(card.getByRole("link", { name: "Full list and exports in Holder Snapshot" })).toHaveAttribute(
+    "href",
+    `/en/tools/holder-snapshot?chain=ethereum&token=${TOKEN}`,
+  );
+});

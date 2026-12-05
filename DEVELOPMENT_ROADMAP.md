@@ -105,6 +105,8 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
 
 31. **Token deployer (F-069)** (owner's morning list 2026-12-05): ✅ built 2026-12-05 — Security tab card with the
     creating wallet, block, transaction, factory and other contracts the wallet created.
+32. **Top holders (F-065)** (owner's morning list 2026-12-05): ✅ built 2026-12-05 — Security tab card with the 20
+    largest holders from Holder Snapshot, labelled, and the top-10 share without pools, burns and lockers.
 
 ### Stage L — later
 

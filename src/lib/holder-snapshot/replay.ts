@@ -25,7 +25,7 @@ export function applyTransfers(balances: Map<string, bigint>, transfers: readonl
 export type HolderType = "wallet" | "delegated" | "contract";
 
 /** Why an address stands out in a holder list (shown next to it; lists for airdrops often leave these out). */
-export type HolderLabel = "burn" | "pool" | "locker" | "token" | "known";
+export type HolderLabel = "burn" | "pool" | "locker" | "token" | "exchange" | "known";
 
 export interface HolderRow {
   rank: number;

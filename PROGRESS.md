@@ -42,6 +42,7 @@ Last updated: 2026-12-05
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
 | Batch Scanner: balances at a past date or block (Pro)   | ✅ Built 2026-12-04: archive reads; owner check with a Pro account after the update                |
+| F-065 Top holders                                       | ✅ Built 2026-12-05: Security tab top-20 from Holder Snapshot, labels, top-10 share                |
 | F-069 Token deployer                                    | ✅ Built 2026-12-05: Security tab card: creator, block, factory, other contracts                   |
 | F-064 New-mint alert                                    | ✅ Built 2026-12-05: Security tab mints card; Watchlist "New tokens minted" alert                  |
 | F-063 Contract owner and upgrade history                | ✅ Built 2026-12-04: Security tab card, changes traced on-chain from old-block state               |
@@ -62,6 +63,32 @@ Last updated: 2026-12-05
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## F-065 Top holders: approach (2026-12-05, owner's morning list)
+
+- **What:** a "Top holders" card on the Security tab: the 20 largest holders with their share of the supply and a
+  label (liquidity pool, lock contract, burn address, the token itself, exchange wallet, known contract, or plain
+  contract/wallet), and the top-10 share counted without pools, burn addresses and lock contracts (those don't
+  sell like a person can).
+- **Engine reused:** the card starts (or joins) a "now" Holder Snapshot through the existing
+  `/api/v1/holder-snapshots` API and reads its first 50 rows, which everyone gets without unlocking. So the caps
+  (150,000 transfers, 2 running, 10 queued), the 10-minute sharing of "now" snapshots and the plan's daily
+  snapshot limit (Free 2 a day) all apply unchanged. Snapshots that someone just took are shared and cost nothing.
+- **Choice:** the card waits for a click ("Show top holders") instead of starting by itself, because each start
+  reads the whole transfer history from Alchemy and uses one of the person's daily snapshots.
+- **Exchanges:** a new cited list, `config/exchange-wallets.ts`: the Ethereum and BNB Chain wallets Binance
+  published in its proof-of-reserves post (10 Nov 2022). Only Binance for now; other exchanges are added only from
+  their own published lists.
+- **Limits:** networks without Alchemy's transfer history say so; tokens with more than 150,000 transfers can't be
+  listed (the engine's cap, said on the card).
+
+**Built (2026-12-05):** as planned. Files: `config/exchange-wallets.ts` (27 Binance wallets, cited),
+`lib/holder-snapshot/top-holders.ts` (`concentration`), `components/entity/token-top-holders.tsx` (+ `-client.tsx`),
+the `exchange` label in the snapshot engine and the Holder Snapshot tool; texts in 7 languages. Tests: new
+`tests/unit/top-holders.test.ts` (4); e2e token-security "top holders" (fixed API answers, so no daily snapshot is
+used in tests). **Checks (owner's PC):** typecheck passed; lint passed; `pnpm test` 113 files passed, 23 skipped
+(944 passed); build passed; Playwright token-security + holder-snapshot: 14 passed. Not run live through the card
+(a real snapshot uses Alchemy allowance); the engine itself is unchanged apart from the new label.
 
 ## F-069 Token deployer: approach (2026-12-05, owner's morning list)
 

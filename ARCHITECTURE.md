@@ -1369,6 +1369,16 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
   Permit2. `cachedApprovals` is tagged `approvalsTag(owner)`; the status route calls `revalidateTag(tag, { expire: 0 })`
   once when the job is done.
 
+## 12zt. Top holders (F-065, 2026-12-05)
+
+- `TopHoldersCard` (components/entity/token-top-holders.tsx, Security tab, after the deployer card) renders a client
+  part that, on a click, calls the existing `POST /api/v1/holder-snapshots` (a "now" snapshot: shared for 10 minutes,
+  otherwise one of the plan's `snapshotsPerDay`) and polls `GET …/{id}?limit=50` (the free preview). It shows the 20
+  largest rows and `concentration()` (lib/holder-snapshot/top-holders.ts): the 10 largest holders' share, skipping
+  `pool`, `burn` and `locker` labels. Networks without Alchemy's transfer history show a plain notice.
+- New holder label `exchange` from `config/exchange-wallets.ts` (Binance's own proof-of-reserves wallets, Ethereum
+  and BNB Chain, cited), set in the snapshot's `labelsFor` before known contracts; also shown in Holder Snapshot.
+
 ## 12zs. Token deployer (F-069, 2026-12-05)
 
 - `getDeployer` (server/chains/evm/deployer.ts): the creation block by halving with `eth_getCode` at past blocks
