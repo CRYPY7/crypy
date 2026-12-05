@@ -13,20 +13,31 @@ describe("What buyers will see", () => {
     expect([...powers.tax].sort()).toEqual(["cooldown", "fees", "limits", "mint", "pause"]);
   });
 
-  it("a tax token with an owner shows the scanner's owner warnings and the closed-trading buy failure", () => {
-    const form = { ...exampleForm("bsc", "tax"), owner: "me" as const, buyTax: "2", sellTax: "2", transferTax: "0" };
+  it("a tax token with an owner shows the template's owner limits and why buying waits for trading to open", () => {
+    const form = {
+      ...exampleForm("bsc", "tax"),
+      owner: "me" as const,
+      buyTax: "2",
+      sellTax: "2",
+      transferTax: "0",
+      maxWallet: "2",
+      cooldown: "0",
+    };
     const checks = buyerChecks(form, powers.tax);
     expect(levels(checks)).toMatchObject({
-      buy: "high",
-      "power.mint": "high",
-      "power.fees": "high",
+      "power.cooldown": null,
+      buy: "medium",
+      "power.mint": null,
+      "power.fees": "low",
+      "power.limits": "low",
+      "power.pause": "low",
       owner: "low",
       buyTax: "low",
       sellTax: "low",
       transferTax: null,
     });
     expect(checks.find((c) => c.id === "buy")?.untilOpen).toBe(true);
-    expect(checks[0]?.severity).toBe("high");
+    expect(checks[0]?.severity).toBe("medium");
     expect(checks.at(-1)?.severity).toBeNull();
   });
 

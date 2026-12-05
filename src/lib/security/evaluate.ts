@@ -4,6 +4,7 @@
  */
 import { looksLikeLink } from "@/lib/chains/sanitize";
 import { liquiditySummary } from "./liquidity";
+import { templateFinding } from "./template";
 import type {
   CheckClass,
   Comparison,
@@ -130,7 +131,20 @@ export function evaluate(facts: TokenSecurityFacts): SecurityReport {
       break;
     case "buy-failed":
     case "buy-nothing":
-      add("buy", "trading", "risk", "high", "simulated", { ...venue, reason: trade.reason ?? "" });
+      // A confirmed CRYPY template whose trading isn't open yet: the cause is known (only exempt wallets can trade
+      // until the owner opens it, or until it opens by itself), so say that instead of an unexplained failure.
+      if (
+        facts.template?.tax &&
+        !facts.template.tax.tradingOpen &&
+        facts.owner.owner !== null &&
+        !facts.owner.renounced
+      )
+        add("buy", "trading", "risk", "medium", "simulated", {
+          ...venue,
+          state: "templateClosed",
+          date: facts.template.tax.autoOpenAt,
+        });
+      else add("buy", "trading", "risk", "high", "simulated", { ...venue, reason: trade.reason ?? "" });
       break;
     case "no-liquidity":
       add("tradeTest", "trading", "unchecked", null, "unsupported", { why: "noLiquidity" });
@@ -173,11 +187,29 @@ export function evaluate(facts: TokenSecurityFacts): SecurityReport {
     // A contract owner is often a timelock, multisig or staking contract: still a power, one step less severe.
     const contractOwner = live && !free && ownerActive && owner.ownerIsContract === true && power.power !== "upgrade";
     if (contractOwner) severity = LOWER[severity];
-    add(`power.${power.power}`, "owner", "risk", severity, "heuristic", {
+    const common = {
       functions: power.functions.slice(0, 3).join(", "),
-      usable: live ? (contractOwner ? "contract" : "yes") : "no",
       ...(access ? { access } : {}),
       ...(power.basis === "source" ? { basis: "source" } : {}),
+    };
+    // Confirmed CRYPY template with an active owner: the code's hard limits and the token's current settings replace
+    // the general wording. Still an owner-power finding while the owner exists; other powers keep the general rule.
+    const tpl =
+      ownerActive && !owner.roleBased && facts.template
+        ? templateFinding(power.power, facts.template, facts.token.decimals)
+        : null;
+    if (tpl) {
+      const sev = tpl.severity && owner.ownerIsContract === true ? LOWER[tpl.severity] : tpl.severity;
+      add(`power.${power.power}`, "owner", tpl.status, sev, "heuristic", {
+        ...common,
+        usable: owner.ownerIsContract === true ? "contract" : "yes",
+        ...tpl.values,
+      });
+      continue;
+    }
+    add(`power.${power.power}`, "owner", "risk", severity, "heuristic", {
+      ...common,
+      usable: live ? (contractOwner ? "contract" : "yes") : "no",
     });
   }
   if (

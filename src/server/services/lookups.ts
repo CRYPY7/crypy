@@ -268,6 +268,13 @@ export async function tokenSecurityReport(
   await chainDrill(found.chain.key, parsed.normalized);
   const getTokenSecurity = found.adapter.getTokenSecurity.bind(found.adapter);
   // S3: heavy checks share one line (server/heavy/queue.ts): pages first, background work behind.
-  const facts = await runHeavy(() => getTokenSecurity(found.chain, parsed.normalized, priority), priority);
-  return facts ? evaluate(facts) : null;
+  const [facts, template] = await Promise.all([
+    runHeavy(() => getTokenSecurity(found.chain, parsed.normalized, priority), priority),
+    // Confirmed CRYPY Token Creator templates only (factory event + template code); null for every other token, and
+    // no request at all on networks without a CRYPY factory.
+    import("@/server/token-creator/made-with")
+      .then((m) => m.crypyTemplateFacts(found.chain.key, parsed.normalized))
+      .catch(() => null),
+  ]);
+  return facts ? evaluate({ ...facts, template }) : null;
 }

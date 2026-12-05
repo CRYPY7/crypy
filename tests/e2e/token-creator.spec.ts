@@ -71,7 +71,8 @@ test("the create page checks each step, previews the token and keeps Create off 
   await expect(main.getByTestId("tc-create")).toBeDisabled();
   // "What buyers will see" previews the token scanner's own checks and levels, never a verdict.
   const buyers = main.getByRole("region", { name: "What buyers will see" });
-  await expect(buyers).toContainText("Owner can mint new tokens");
+  await expect(buyers).toContainText("Buying is blocked until trading opens");
+  await expect(buyers).toContainText("No more tokens can be minted");
   await expect(buyers).not.toContainText(/\bsafe\b/i);
   await expect(main.getByRole("heading", { name: "What happens when you press Create" })).toBeVisible();
 });

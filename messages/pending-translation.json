@@ -1,5 +1,8 @@
 [
   "tools.token-creator",
   "tools.token-lock",
-  "entity.token.madeWith"
+  "entity.token.madeWith",
+  "entity.tokenSecurity.checks.template",
+  "entity.tokenSecurity.checks.buy.templateClosed",
+  "entity.tokenSecurity.owner.template"
 ]

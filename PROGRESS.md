@@ -162,6 +162,33 @@ deployments"). The website can now run trials there:
   - A returning user's wallet shows as reconnecting until then. The owner steps say
     "Reconnecting your wallet…" instead of asking to connect.
 
+### Token scanner: precise findings for CRYPY template tokens (2026-12-05, owner-approved, local only)
+
+- Applies only to a **confirmed** CRYPY template: a TokenCreated event from a configured CRYPY factory names the token
+  AND its code matches the template byte for byte (the same gate as the "Made with CRYPY" line). Lookalikes and
+  every other token keep the general findings.
+- `server/token-creator/made-with.ts` `crypyTemplateFacts` reads the code's hard limits and the token's current
+  settings (cap and amount minted, taxes and their maxima, limits, cooldown, trading open, auto-open date); the
+  scanner passes them to `evaluate` as `facts.template`. The rule is in `lib/security/template.ts`.
+- While an owner is active, the owner-power findings say what the code allows and the value now, at Medium or Low:
+  mint up to the fixed cap with N left (Medium; passed when the cap is reached), taxes can only go down with their
+  maxima (Low), limits only loosen (Low), cooldown only shortens (Low), trading opens once and never closes
+  (Low while closed; passed once open). A setting that is off and can never be switched on is a passed check.
+  The owner finding itself always stays. A contract owner steps each down one level, like every owner power. With
+  no active owner (or with roles) the general rule applies unchanged.
+- A failed test buy on a template whose trading is closed now says why: "Buying is blocked until trading opens",
+  Medium, with the auto-open date (was an unexplained High).
+- Outside providers (GoPlus) and the comparison are unchanged; the owner card adds one line saying the limits come
+  from the template's code.
+- Step 3 "What buyers will see" uses the same rule on the form's values (`templateFactsOf` in
+  `lib/token-creator/buyers.ts`).
+- API cost: no request on networks without a CRYPY factory; otherwise one multicall of the token's settings per
+  check, after the cached confirmation.
+- Texts are English only for now (listed in `messages/pending-translation.json`).
+- Checked: `pnpm typecheck`, `pnpm lint`, `pnpm i18n:check` passed; `pnpm test` 1045 passed / 151 skipped
+  (8 new: gate with lookalike code, findings, levels, comparison unchanged, preview); `pnpm build` passed; e2e
+  token-creator, token-security, foundation and layout specs passed (desktop and mobile).
+
 ### Beginner help for the Token Creator and Token Lock (2026-12-05, local only)
 
 - **"?" on every choice.** Each field and option on the create page has a short explanation, where useful a

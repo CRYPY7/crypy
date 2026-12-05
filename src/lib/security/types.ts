@@ -247,6 +247,39 @@ export interface TokenSecurityFacts {
   external: ExternalFacts | null;
   /** Why the outside provider has no answer (rate limit, not listed…), when it doesn't. */
   externalStatus: "ok" | "unavailable" | "not-listed";
+  /**
+   * Set only for a CONFIRMED CRYPY Token Creator template: created by one of CRYPY's configured factories (its
+   * TokenCreated event) AND its code is the template's, byte for byte apart from constructor-set values. Then the
+   * owner's powers have hard limits in the code, and their current values are read from the token. Absent otherwise.
+   */
+  template?: TemplateFacts | null;
+}
+
+/** A CRYPY template token's limits and current settings, read from the token itself. Amounts: raw integer strings. */
+export interface TemplateFacts {
+  kind: "standard" | "tax";
+  /** Most tokens that can ever exist (fixed at deploy) and every token minted so far (burns don't lower it). */
+  cap: string;
+  totalMinted: string;
+  /** Tax template only. */
+  tax: {
+    /** Basis points now, and the hard maximum in the code. */
+    buyBps: number;
+    sellBps: number;
+    transferBps: number;
+    maxBuyBps: number;
+    maxSellBps: number;
+    maxTransferBps: number;
+    /** Raw amounts; null = no limit. */
+    maxTx: string | null;
+    maxWallet: string | null;
+    /** Seconds now, and the hard maximum. */
+    cooldown: number;
+    maxCooldown: number;
+    tradingOpen: boolean;
+    /** Unix seconds at which trading opens by itself. */
+    autoOpenAt: number;
+  } | null;
 }
 
 // ---------- report for the page ----------

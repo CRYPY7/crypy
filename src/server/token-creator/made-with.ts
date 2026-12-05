@@ -1,5 +1,7 @@
 import "server-only";
+import { maxUint256 } from "viem";
 import { configuredFactories } from "@/config/token-creator";
+import type { TemplateFacts } from "@/lib/security/types";
 import { taxTokenAbi } from "@/lib/token-creator/abi.generated";
 import { matchesTemplate } from "@/lib/token-creator/onchain";
 import { memoCache } from "@/server/memo";
@@ -58,4 +60,62 @@ export function madeWithCrypy(chainKey: string, token: string): Promise<MadeWith
     },
     300_000,
   );
+}
+
+/**
+ * For the token scanner: a confirmed template's code limits and current settings (TemplateFacts), read from the
+ * token. Null unless madeWithCrypy confirms the token (factory event AND template code), so lookalikes and every other
+ * token keep the scanner's general findings. The settings can change (taxes go down, trading opens), so they are read
+ * with each check; the confirmation itself is cached above.
+ */
+export async function crypyTemplateFacts(chainKey: string, token: string): Promise<TemplateFacts | null> {
+  const made = await madeWithCrypy(chainKey, token);
+  const chain = tcChain(chainKey);
+  if (!made || !chain) return null;
+  const client = tcClient(chain);
+  const address = token as `0x${string}`;
+  const read = (functionName: string) => ({ address, abi: taxTokenAbi, functionName }) as const;
+  const [cap, totalMinted] = (await client.multicall({
+    contracts: [read("cap"), read("totalMinted")] as never,
+    allowFailure: false,
+  })) as unknown[];
+  const base = { kind: made.kind, cap: String(cap), totalMinted: String(totalMinted) };
+  if (made.kind !== "tax") return { ...base, tax: null };
+  const names = [
+    "buyTaxBps",
+    "sellTaxBps",
+    "transferTaxBps",
+    "MAX_BUY_TAX_BPS",
+    "MAX_SELL_TAX_BPS",
+    "MAX_TRANSFER_TAX_BPS",
+    "maxTx",
+    "maxWallet",
+    "cooldown",
+    "MAX_COOLDOWN",
+    "tradingOpen",
+    "autoOpenAt",
+  ] as const;
+  const r = (await client.multicall({
+    contracts: names.map(read) as never,
+    allowFailure: false,
+  })) as unknown[];
+  const v = Object.fromEntries(names.map((n, i) => [n, r[i]])) as Record<(typeof names)[number], unknown>;
+  const noLimit = (x: unknown) => (BigInt(x as bigint) === maxUint256 ? null : String(x));
+  return {
+    ...base,
+    tax: {
+      buyBps: Number(v.buyTaxBps),
+      sellBps: Number(v.sellTaxBps),
+      transferBps: Number(v.transferTaxBps),
+      maxBuyBps: Number(v.MAX_BUY_TAX_BPS),
+      maxSellBps: Number(v.MAX_SELL_TAX_BPS),
+      maxTransferBps: Number(v.MAX_TRANSFER_TAX_BPS),
+      maxTx: noLimit(v.maxTx),
+      maxWallet: noLimit(v.maxWallet),
+      cooldown: Number(v.cooldown),
+      maxCooldown: Number(v.MAX_COOLDOWN),
+      tradingOpen: v.tradingOpen === true,
+      autoOpenAt: Number(v.autoOpenAt),
+    },
+  };
 }

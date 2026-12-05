@@ -1,34 +1,74 @@
 import { POWER_SEVERITY, TAX_HIGH, TAX_NOISE, taxSeverity } from "@/lib/security/evaluate";
-import type { OwnerPower, Severity } from "@/lib/security/types";
+import { templateFinding } from "@/lib/security/template";
+import type { OwnerPower, Severity, TemplateFacts } from "@/lib/security/types";
 import type { TokenForm } from "./form";
-import { percentToBps } from "./form";
+import { LIMITS, cleanWhole, percentToBps } from "./form";
 
 /**
  * "What buyers will see": how CRYPY's token scanner (src/lib/security/evaluate.ts) will describe a token made from
- * this form once its source is verified. It reuses the scanner's own thresholds and power levels, and the powers the
- * scanner's source analysis finds in the template (worked out on the server from the template's ABI and source, so a
- * template change shows up here by itself). Only the checks the form decides are listed: liquidity and holders depend
- * on what happens after creation. No overall verdict, and never a "safe" one.
+ * this form once it is created. A token from CRYPY's factory with the template's code is a confirmed CRYPY template,
+ * so this uses the scanner's own template rule (lib/security/template.ts) on the values the form will set, plus the
+ * scanner's tax bands and power levels. The powers come from the scanner's source analysis of the template (worked
+ * out on the server, so a template change shows up here by itself). Only the checks the form decides are listed:
+ * liquidity and holders depend on what happens after creation. No overall verdict, and never a "safe" one.
  */
 export interface BuyerCheck {
   /** Scanner check id: buyTax, sellTax, transferTax, buy, owner or power.<power>. */
   id: string;
   /** null = passed. */
   severity: Severity | null;
-  /** Value for the scanner's title, e.g. { tax: "5%" }. */
+  /** Values for the scanner's title, e.g. { tax: "5%" }. */
   values?: Record<string, string>;
   /** Shown only until trading opens. */
   untilOpen?: boolean;
+  /** The scanner's wording for confirmed CRYPY templates: checks.template.<power> or checks.buy.templateClosed. */
+  template?: boolean;
 }
 
 const pct = (bps: number) => `${(Math.round(bps) / 100).toString()}%`;
 
+/** The settings a token made from this form starts with, in the shape the scanner reads from a template token. */
+export function templateFactsOf(form: TokenForm): TemplateFacts {
+  const unit = 10n ** BigInt(form.decimals);
+  const initial = BigInt(cleanWhole(form.supply) ?? "0") * unit;
+  const cap = form.supplyType === "capped" ? BigInt(cleanWhole(form.cap) ?? "0") * unit : initial;
+  const limit = (value: string) => {
+    const bps = value.trim() === "" ? null : percentToBps(value);
+    return bps === null || bps >= 10_000 ? null : ((initial * BigInt(bps)) / 10_000n).toString();
+  };
+  return {
+    kind: form.kind,
+    cap: (cap > initial ? cap : initial).toString(),
+    totalMinted: initial.toString(),
+    tax:
+      form.kind === "tax"
+        ? {
+            buyBps: percentToBps(form.buyTax) ?? 0,
+            sellBps: percentToBps(form.sellTax) ?? 0,
+            transferBps: percentToBps(form.transferTax) ?? 0,
+            maxBuyBps: LIMITS.maxBuyTaxBps,
+            maxSellBps: LIMITS.maxSellTaxBps,
+            maxTransferBps: LIMITS.maxTransferTaxBps,
+            maxTx: limit(form.maxTx),
+            maxWallet: limit(form.maxWallet),
+            cooldown: Number(form.cooldown.trim() || "0") || 0,
+            maxCooldown: LIMITS.maxCooldown,
+            // No owner: the token is born with trading open.
+            tradingOpen: form.owner === "none",
+            autoOpenAt: 0,
+          }
+        : null,
+  };
+}
+
 export function buyerChecks(form: TokenForm, templatePowers: readonly OwnerPower[]): BuyerCheck[] {
   const checks: BuyerCheck[] = [];
   const ownerActive = form.owner === "me";
+  const tpl = templateFactsOf(form);
 
-  // Trading: the scanner's trade test. Before trading opens, its test buy fails.
-  if (form.kind === "tax" && ownerActive) checks.push({ id: "buy", severity: "high", untilOpen: true });
+  // Trading: before trading opens, the scanner's test buy fails and it says why (a template whose trading is closed).
+  if (form.kind === "tax" && ownerActive)
+    checks.push({ id: "buy", severity: "medium", untilOpen: true, template: true });
   const taxes =
     form.kind === "tax"
       ? ([
@@ -47,11 +87,21 @@ export function buyerChecks(form: TokenForm, templatePowers: readonly OwnerPower
     checks.push({ id, severity, values: { tax: pct(bps) } });
   }
 
-  // Owner, and the owner-only functions the scanner finds in the template.
+  // Owner, and the owner-only functions the scanner finds in the template: with an owner, the template rule says
+  // what each power is limited to; without one they can't be used (the scanner's general rule: low).
   checks.push({ id: "owner", severity: ownerActive ? "low" : null });
-  for (const power of templatePowers)
-    checks.push({ id: `power.${power}`, severity: ownerActive ? POWER_SEVERITY[power] : "low" });
+  for (const power of templatePowers) {
+    const found = ownerActive ? templateFinding(power, tpl, form.decimals) : null;
+    if (found)
+      checks.push({
+        id: `power.${power}`,
+        severity: found.status === "pass" ? null : found.severity,
+        values: Object.fromEntries(Object.entries(found.values).map(([k, v]) => [k, String(v)])),
+        template: true,
+      });
+    else checks.push({ id: `power.${power}`, severity: ownerActive ? POWER_SEVERITY[power] : "low" });
+  }
 
-  const order = { high: 0, medium: 1, low: 2 } as Record<string, number>;
-  return checks.sort((a, b) => (a.severity ? order[a.severity]! : 3) - (b.severity ? order[b.severity]! : 3));
+  const order = { critical: 0, high: 1, medium: 2, low: 3 } as Record<string, number>;
+  return checks.sort((a, b) => (a.severity ? order[a.severity]! : 4) - (b.severity ? order[b.severity]! : 4));
 }

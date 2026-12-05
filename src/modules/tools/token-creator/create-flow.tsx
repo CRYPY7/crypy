@@ -29,8 +29,8 @@ import { useWallet } from "@/wallets/wallet-root";
 import { fill, inputClass } from "../shared/ui";
 import type { CreateStrings, TrustStrings } from "./strings";
 import { HelpProvider, InfoTip } from "./info-tip";
-import type { HelpTexts, ScannerChecks, ScannerView } from "./strings";
-import { buyerChecks } from "@/lib/token-creator/buyers";
+import type { HelpTexts, ScannerView } from "./strings";
+import { type BuyerCheck, buyerChecks } from "@/lib/token-creator/buyers";
 
 export interface KindState {
   /** A CRYPY factory is configured for this network and kind. */
@@ -1584,11 +1584,19 @@ function KV({ label, help, children }: { label: string; help?: Help; children: R
 function BuyersBox({ s, form, scanner }: { s: CreateStrings; form: TokenForm; scanner: ScannerView }) {
   const b = s.buyers;
   const checks = buyerChecks(form, scanner.powers[form.kind]);
-  const titleOf = (id: string, passed: boolean): string => {
-    const [group, power] = id.split(".");
-    const entry = group === "power" ? scanner.checks.power[power as keyof ScannerChecks["power"]] : scanner.checks[group as keyof ScannerChecks];
-    const texts = entry as { risk?: { title: string }; pass?: { title: string } } | undefined;
-    return (passed ? texts?.pass?.title : texts?.risk?.title) ?? id;
+  type Texts = { risk?: { title: string }; pass?: { title: string }; templateClosed?: { title: string } };
+  const titleOf = (c: BuyerCheck): string => {
+    const passed = c.severity === null;
+    const [group, power] = c.id.split(".");
+    const all = scanner.checks as unknown as Record<string, Record<string, Texts> & Texts>;
+    // The scanner's wording for confirmed CRYPY templates (lib/security/template.ts).
+    if (c.template && c.id === "buy") return all.buy?.templateClosed?.title ?? c.id;
+    const entry: Texts | undefined = c.template
+      ? all.template?.[power!]
+      : group === "power"
+        ? all.power?.[power!]
+        : all[group!];
+    return (passed ? entry?.pass?.title : entry?.risk?.title) ?? c.id;
   };
   return (
     <section
@@ -1605,7 +1613,7 @@ function BuyersBox({ s, form, scanner }: { s: CreateStrings; form: TokenForm; sc
         {checks.map((c) => (
           <li key={c.id} className="flex flex-wrap items-center justify-between gap-2">
             <span>
-              {fill(titleOf(c.id, c.severity === null), c.values ?? {})}
+              {fill(titleOf(c), c.values ?? {})}
               {c.untilOpen && <span className="text-muted-foreground"> · {b.untilOpen}</span>}
             </span>
             <span

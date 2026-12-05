@@ -121,6 +121,16 @@ function checkValues(check: SecurityCheck, t: T): Record<string, string | number
 export function checkText(check: SecurityCheck, t: T): { title: string; detail: string } {
   const values = checkValues(check, t);
   const base = `${K}.checks.${check.id}.${check.status}`;
+  // Confirmed CRYPY template: the code's limits and the token's current values (lib/security/template.ts).
+  if (check.id === "buy" && values.state === "templateClosed")
+    return {
+      title: t(`${K}.checks.buy.templateClosed.title`),
+      detail: t(`${K}.checks.buy.templateClosed.detail`, values),
+    };
+  if (check.id.startsWith("power.") && values.template) {
+    const key = `${K}.checks.template.${check.id.slice(6)}.${check.status}`;
+    return { title: t(`${key}.title`, values), detail: t(`${key}.detail`, values) };
+  }
   if (check.id === "proxy" && values.kind === "minimal") {
     return { title: t(`${K}.checks.proxyClone.title`), detail: t(`${K}.checks.proxyClone.detail`) };
   }
@@ -670,8 +680,12 @@ function OwnerCard({ t, report, locale }: { t: T; report: SecurityReport; locale
                   <SeverityChip t={t} check={check} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-semibold">{t(`${K}.owner.power.${power}`)}</span>
-                  {sourceDetails(power).length > 0 ? (
+                  <span className="block font-semibold">
+                    {check.values?.template ? checkText(check, t).title : t(`${K}.owner.power.${power}`)}
+                  </span>
+                  {check.values?.template ? (
+                    <span className="block text-xs text-muted-foreground">{checkText(check, t).detail}</span>
+                  ) : sourceDetails(power).length > 0 ? (
                     <span className="block text-xs text-muted-foreground">
                       {t(`${K}.owner.fromSourceTitle`)}
                       {sourceDetails(power).map((d) => (
@@ -708,6 +722,9 @@ function OwnerCard({ t, report, locale }: { t: T; report: SecurityReport; locale
         </ul>
       ) : (
         <p className="mt-3 text-sm text-muted-foreground">{t(`${K}.owner.nothing`)}</p>
+      )}
+      {powers.some((c) => c.values?.template) && (
+        <p className="mt-2 text-xs text-muted-foreground">{t(`${K}.owner.template`)}</p>
       )}
       <p className="mt-2 text-xs text-muted-foreground">{t(`${K}.owner.note`)}</p>
     </Card>

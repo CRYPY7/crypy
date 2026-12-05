@@ -3813,7 +3813,8 @@
         },
         "fromSourceTitle": "From the verified source:",
         "whoCalls": "who can call it: {access}",
-        "limitLabel": "Limit written in the code:"
+        "limitLabel": "Limit written in the code:",
+        "template": "CRYPY Token Creator template: these limits are in the contract's code and the values are read from the token now. Outside providers' results are shown as they report them."
       },
       "history": {
         "title": "Owner and upgrade history",
@@ -3943,6 +3944,10 @@
           "risk": {
             "title": "Buying failed in the trade test",
             "detail": "Trading may not be open yet, or a limit applies. {reason}"
+          },
+          "templateClosed": {
+            "title": "Buying is blocked until trading opens",
+            "detail": "This is a CRYPY Token Creator token and its owner hasn't opened trading yet. Until then only the owner and the wallets it exempted can trade. It opens by itself on {date} at the latest, and once open it can never be closed."
           }
         },
         "transfer": {
@@ -4183,7 +4188,59 @@
           "title": "Anyone can call {functions}",
           "detail": "The verified source has no access check on this function, so any wallet can use it."
         },
-        "powerOthers": "Held by a role or another named account, so renouncing ownership doesn't remove it."
+        "powerOthers": "Held by a role or another named account, so renouncing ownership doesn't remove it.",
+        "template": {
+          "mint": {
+            "risk": {
+              "title": "Owner can mint up to a fixed cap: {left} tokens left",
+              "detail": "The cap of {cap} tokens was fixed when the token was created and can never be raised. Minting ends for good when ownership is given up."
+            },
+            "pass": {
+              "title": "No more tokens can be minted",
+              "detail": "The cap of {cap} tokens was fixed when the token was created and has been reached."
+            }
+          },
+          "fees": {
+            "risk": {
+              "title": "Owner can only lower taxes: now {buy} buy, {sell} sell, {transfer} transfer",
+              "detail": "The contract never lets a tax go up, and its hard maximum is {maxBuy} buy, {maxSell} sell and {maxTransfer} transfer. The owner can also change which wallets receive the tax and add wallets that pay no tax or limits."
+            },
+            "pass": {
+              "title": "No taxes, and they can never be added",
+              "detail": "The contract never lets a tax go up from zero."
+            }
+          },
+          "limits": {
+            "risk": {
+              "title": "Trade and wallet limits can only be loosened",
+              "detail": "Now: largest buy or sell {maxTx, select, none {no limit} other {{maxTx} tokens}}, largest wallet {maxWallet, select, none {no limit} other {{maxWallet} tokens}}. The contract doesn't allow lowering them."
+            },
+            "pass": {
+              "title": "No trade or wallet limits, and they can never be added",
+              "detail": "The contract only lets limits be loosened."
+            }
+          },
+          "cooldown": {
+            "risk": {
+              "title": "Trade cooldown can only get shorter: now {seconds} s",
+              "detail": "The wait between a wallet's trades is at most {max} seconds and can never get longer."
+            },
+            "pass": {
+              "title": "No trade cooldown, and it can never be added",
+              "detail": "The contract only lets the cooldown get shorter."
+            }
+          },
+          "pause": {
+            "risk": {
+              "title": "Trading isn't open yet; once open it can never be closed",
+              "detail": "The owner opens trading once, or it opens by itself on {date}. The contract has no way to pause or close it afterwards."
+            },
+            "pass": {
+              "title": "Trading is open and can never be closed again",
+              "detail": "The contract has no way to pause or close trading."
+            }
+          }
+        }
       },
       "lpStates": {
         "owner": "{owner} of the liquidity is in the owner's hands; it can be removed at any time.",
