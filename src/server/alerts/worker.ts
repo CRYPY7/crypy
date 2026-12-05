@@ -25,6 +25,7 @@ import { pruneUsageEvents } from "@/server/plans/usage";
 import { pruneTokens } from "@/server/tokens/registry";
 import { PRICE_JOB_MS, runPriceJob } from "@/server/tokens/price-job";
 import { watchVisitorOutcomes } from "@/server/outcomes/watch";
+import { watchProviderBudgets } from "@/server/health/budget-watch";
 import { refreshSecurityLists } from "@/server/security/lists";
 
 /**
@@ -136,6 +137,8 @@ export function startAlertsWorker(): void {
   // Free-plan counters saved every minute, so restarts keep the day's count and Alchemy's limit follows the month.
   // Every process saves its own counts (they are added up), so this runs in both during a switch.
   every(USAGE_MS, () => saveProviderUsage(), "usage", 5_000, false);
+  // U12: the admins hear when a provider passes 70%, 90% and 100% of today's share (owner process only).
+  every(USAGE_MS, () => watchProviderBudgets(), "budget-watch", 45_000);
   // What visitors got from each tool (stabilization S0): saved every minute; the owner hears when a tool fails for them.
   every(USAGE_MS, () => watchVisitorOutcomes(), "outcomes", 30_000);
   // Daily security checks for the curated token pages (SEO Phase 3): a few every 10 minutes, oldest first.
