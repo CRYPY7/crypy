@@ -3682,6 +3682,23 @@
       "whatNow": "Yetkilendirmeyi geri almak için cüzdanınızdaki standart hesaba dönme seçeneğini kullanın. Bunu yalnızca siz, kendi cüzdanınızdan yapabilirsiniz.",
       "whatNowDrainer": "Bu adrese coin göndermeyin: hemen çekilir. Kalan her şeyi yeni bir kurtarma ifadesine sahip yeni bir cüzdana taşıyın ve onaylarını iptal edin. Hırsız anahtarı elinde tuttuğu sürece yetkilendirmeyi geri almak işe yaramaz."
     },
+    "safe": {
+      "title": "{chain} üzerinde Safe çoklu imza",
+      "threshold": "Her işlemi {owners} imzacıdan {threshold} tanesi onaylamalı",
+      "oneSigner": "Tek bir imzacı bu Safe'in fonlarını tek başına taşıyabilir.",
+      "version": "Safe sürümü",
+      "nonce": "Yürütülen işlemler",
+      "nonceValue": "{nonce}",
+      "guard": "İşlem koruyucusu (guard)",
+      "fallback": "Yedek işleyici (fallback)",
+      "none": "Yok",
+      "owners": "İmzacılar ({count})",
+      "modules": "Modüller ({count})",
+      "modulesNone": "Modül yok: fonları yalnızca imzacılar taşıyabilir.",
+      "modulesWarning": "Her modül, imzacıların onayı olmadan bu Safe'in fonlarını taşıyabilir. Onlara güvendiğinizden emin olun.",
+      "modulesMore": "Gösterilenden daha fazla modül etkin (ilk 10'u okundu).",
+      "how": "Az önce zincirdeki Safe sözleşmesinden okundu. Bir Safe'in yapılandırması imzacılarının güvenilir olup olmadığını göstermez."
+    },
     "ens": {
       "primary": "Birincil ENS adı (sahibi tarafından ayarlanır, iki yönde de doğrulanır)"
     },

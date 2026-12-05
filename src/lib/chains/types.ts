@@ -4,6 +4,7 @@ import type { GasFacts } from "@/lib/gas/compute";
 import type { ControlHistory } from "@/lib/security/control-history";
 import type { MintHistory } from "@/lib/security/mints";
 import type { DeployerInfo } from "@/lib/security/deployer";
+import type { SafeInfo } from "@/lib/safe/types";
 import type { TokenSecurityFacts } from "@/lib/security/types";
 import type { ChainConfig, ChainFamily, ChainKey } from "@/config/chains";
 
@@ -466,4 +467,6 @@ export interface ChainFamilyAdapter {
   getMints?(chain: ChainConfig, address: string): Promise<MintHistory>;
   /** Who created a contract (F-069); chains with the tokenSecurity capability. */
   getDeployer?(chain: ChainConfig, address: string): Promise<DeployerInfo>;
+  /** Safe multisig facts (F-166) read on-chain; null when the address isn't a Safe. */
+  getSafe?(chain: ChainConfig, address: string): Promise<SafeInfo | null>;
 }

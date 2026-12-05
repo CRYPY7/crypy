@@ -3682,6 +3682,23 @@
       "whatNow": "Para deshacer una delegación, usa la opción de tu cartera para volver a una cuenta estándar. Solo tú puedes hacerlo, desde tu cartera.",
       "whatNowDrainer": "No envíes monedas a esta dirección: se las llevarán. Pasa lo que quede a una cartera nueva con una frase de recuperación nueva y revoca sus aprobaciones. Deshacer la delegación no sirve mientras el ladrón tenga la clave."
     },
+    "safe": {
+      "title": "Multifirma Safe en {chain}",
+      "threshold": "{threshold} de {owners} firmantes deben aprobar cada transacción",
+      "oneSigner": "Un solo firmante puede mover los fondos de este Safe.",
+      "version": "Versión de Safe",
+      "nonce": "Transacciones ejecutadas",
+      "nonceValue": "{nonce}",
+      "guard": "Guardia de transacciones",
+      "fallback": "Gestor de respaldo (fallback)",
+      "none": "Ninguno",
+      "owners": "Firmantes ({count})",
+      "modules": "Módulos ({count})",
+      "modulesNone": "Sin módulos: solo los firmantes pueden mover fondos.",
+      "modulesWarning": "Cada módulo puede mover los fondos de este Safe sin la aprobación de los firmantes. Comprueba que confías en ellos.",
+      "modulesMore": "Hay más módulos activos de los mostrados (se leyeron los 10 primeros).",
+      "how": "Leído ahora mismo del contrato Safe en la cadena. La configuración de un Safe no indica si sus firmantes son de confianza."
+    },
     "ens": {
       "primary": "Nombre ENS principal (lo fija el propietario y se comprueba en ambos sentidos)"
     },

@@ -42,6 +42,7 @@ Last updated: 2026-12-05
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
 | Batch Scanner: balances at a past date or block (Pro)   | ✅ Built 2026-12-04: archive reads; owner check with a Pro account after the update                |
+| F-166 Safe multisig viewer                              | ✅ Built 2026-12-05: address page card: signers, threshold, version, nonce, modules, guard         |
 | F-065 Top holders                                       | ✅ Built 2026-12-05: Security tab top-20 from Holder Snapshot, labels, top-10 share                |
 | F-069 Token deployer                                    | ✅ Built 2026-12-05: Security tab card: creator, block, factory, other contracts                   |
 | F-064 New-mint alert                                    | ✅ Built 2026-12-05: Security tab mints card; Watchlist "New tokens minted" alert                  |
@@ -63,6 +64,23 @@ Last updated: 2026-12-05
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## F-166 Safe multisig viewer: approach and build (2026-12-05, owner's morning list)
+
+- **What:** on an address page, for each chain where the address is a contract, a card when it is a Safe multisig:
+  how many signers must approve ("4 of 7"), the signers (links), Safe version, transactions executed (nonce), enabled
+  modules (warned: each can move funds without the signers), the transaction guard and the fallback handler. A Safe
+  where one signer is enough says so.
+- **Data, no paid cost:** one multicall to the contract (`VERSION`, `getThreshold`, `getOwners`, `nonce`,
+  `getModulesPaginated(0x1, 10)`) and two storage reads (Safe's guard and fallback-handler slots). An address is a
+  Safe only when the version looks like Safe's and the threshold fits the owners. Cached 5 minutes.
+
+**Built (2026-12-05):** as planned. Files: `lib/safe/types.ts`, `server/chains/evm/safe.ts` (`getEvmSafe`), adapter
+`getSafe`, `cachedSafe`, `components/entity/safe-multisig.tsx` (after the EIP-7702 notices); texts in 7 languages.
+Real result: the ENS multisig on Ethereum reads as Safe 1.1.1, 4 of 7 signers, nonce 32, no modules. Tests: new
+`tests/unit/safe.test.ts` (2), `tests/unit/safe-live.test.ts` (LIVE=1, 2 passed), e2e `safe.spec.ts` (2 passed).
+**Checks (owner's PC, run on the whole morning tree):** typecheck, lint, build passed; Playwright passed (see the
+morning summary).
 
 ## F-065 Top holders: approach (2026-12-05, owner's morning list)
 

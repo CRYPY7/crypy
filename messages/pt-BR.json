@@ -3682,6 +3682,23 @@
       "whatNow": "Para desfazer uma delegação, use a opção da sua carteira para voltar a uma conta padrão. Só você pode fazer isso, pela sua carteira.",
       "whatNowDrainer": "Não envie moedas para este endereço: elas serão levadas. Passe o que sobrou para uma carteira nova com uma nova frase de recuperação e revogue as aprovações dela. Desfazer a delegação não adianta enquanto o ladrão tiver a chave."
     },
+    "safe": {
+      "title": "Multisig Safe na {chain}",
+      "threshold": "{threshold} de {owners} signatários precisam aprovar cada transação",
+      "oneSigner": "Um único signatário pode mover os fundos deste Safe.",
+      "version": "Versão do Safe",
+      "nonce": "Transações executadas",
+      "nonceValue": "{nonce}",
+      "guard": "Guarda de transações",
+      "fallback": "Manipulador de fallback",
+      "none": "Nenhum",
+      "owners": "Signatários ({count})",
+      "modules": "Módulos ({count})",
+      "modulesNone": "Sem módulos: só os signatários podem mover fundos.",
+      "modulesWarning": "Cada módulo pode mover os fundos deste Safe sem a aprovação dos signatários. Verifique se você confia neles.",
+      "modulesMore": "Há mais módulos ativos do que os mostrados (os 10 primeiros foram lidos).",
+      "how": "Lido agora do contrato Safe na blockchain. A configuração de um Safe não mostra se os signatários são confiáveis."
+    },
     "ens": {
       "primary": "Nome ENS principal (definido pelo dono e conferido nos dois sentidos)"
     },

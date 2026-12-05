@@ -3682,6 +3682,23 @@
       "whatNow": "要撤销委托，请使用钱包里切换回标准账户的选项。只有你能在自己的钱包里操作。",
       "whatNowDrainer": "不要向这个地址转币：币会被转走。把剩余资产转到一个使用新助记词的新钱包，并撤销它的授权。只要盗贼还掌握私钥，撤销委托就没有用。"
     },
+    "safe": {
+      "title": "{chain} 上的 Safe 多签钱包",
+      "threshold": "每笔交易需 {owners} 位签名人中的 {threshold} 位批准",
+      "oneSigner": "仅一位签名人即可转移该 Safe 的资金。",
+      "version": "Safe 版本",
+      "nonce": "已执行交易数",
+      "nonceValue": "{nonce}",
+      "guard": "交易守卫（guard）",
+      "fallback": "回退处理器（fallback）",
+      "none": "无",
+      "owners": "签名人（{count}）",
+      "modules": "模块（{count}）",
+      "modulesNone": "没有模块：只有签名人能转移资金。",
+      "modulesWarning": "每个模块都可以不经签名人批准转移该 Safe 的资金。请确认你信任它们。",
+      "modulesMore": "启用的模块多于显示数量（已读取前 10 个）。",
+      "how": "刚刚从链上的 Safe 合约读取。Safe 的配置并不能说明其签名人是否可信。"
+    },
     "ens": {
       "primary": "主 ENS 名称（由所有者设置，已双向核对）"
     },

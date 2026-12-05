@@ -3682,6 +3682,23 @@
       "whatNow": "Để hủy ủy quyền, hãy dùng tùy chọn chuyển về tài khoản tiêu chuẩn trong ví. Chỉ bạn mới làm được, từ ví của mình.",
       "whatNowDrainer": "Đừng gửi coin tới địa chỉ này: chúng sẽ bị chuyển đi ngay. Chuyển mọi thứ còn lại sang ví mới với cụm từ khôi phục mới và thu hồi các quyền của ví cũ. Hủy ủy quyền vô ích khi kẻ trộm vẫn giữ khóa."
     },
+    "safe": {
+      "title": "Ví đa chữ ký Safe trên {chain}",
+      "threshold": "Cần {threshold} trên {owners} người ký phê duyệt mỗi giao dịch",
+      "oneSigner": "Chỉ một người ký cũng có thể chuyển tiền của Safe này.",
+      "version": "Phiên bản Safe",
+      "nonce": "Giao dịch đã thực hiện",
+      "nonceValue": "{nonce}",
+      "guard": "Bộ bảo vệ giao dịch (guard)",
+      "fallback": "Bộ xử lý dự phòng (fallback)",
+      "none": "Không có",
+      "owners": "Người ký ({count})",
+      "modules": "Mô-đun ({count})",
+      "modulesNone": "Không có mô-đun: chỉ người ký mới chuyển được tiền.",
+      "modulesWarning": "Mỗi mô-đun có thể chuyển tiền của Safe này mà không cần người ký phê duyệt. Hãy chắc chắn bạn tin tưởng chúng.",
+      "modulesMore": "Có nhiều mô-đun được bật hơn số hiển thị (đã đọc 10 mô-đun đầu).",
+      "how": "Vừa đọc từ hợp đồng Safe trên chuỗi. Cấu hình của Safe không cho biết người ký có đáng tin hay không."
+    },
     "ens": {
       "primary": "Tên ENS chính (do chủ sở hữu đặt, đã kiểm tra cả hai chiều)"
     },

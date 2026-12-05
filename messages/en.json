@@ -3682,6 +3682,23 @@
       "whatNow": "To undo a delegation, use your wallet's option to switch back to a standard account. Only you can do it, from your wallet.",
       "whatNowDrainer": "Don't send coins to this address: they'll be swept away. Move anything left to a new wallet with a new recovery phrase, and revoke its approvals. Undoing the delegation doesn't help while the thief has the key."
     },
+    "safe": {
+      "title": "Safe multisig on {chain}",
+      "threshold": "{threshold} of {owners} signers must approve each transaction",
+      "oneSigner": "One signer alone can move this Safe's funds.",
+      "version": "Safe version",
+      "nonce": "Transactions executed",
+      "nonceValue": "{nonce}",
+      "guard": "Transaction guard",
+      "fallback": "Fallback handler",
+      "none": "None",
+      "owners": "Signers ({count})",
+      "modules": "Modules ({count})",
+      "modulesNone": "No modules: only the signers can move funds.",
+      "modulesWarning": "Each module can move this Safe's funds without the signers' approval. Check that you trust them.",
+      "modulesMore": "More modules are enabled than shown (the first 10 were read).",
+      "how": "Read from the Safe contract on-chain just now. A Safe's setup doesn't show whether its signers are trustworthy."
+    },
     "ens": {
       "primary": "Primary ENS name (set by the owner, checked both ways)"
     },

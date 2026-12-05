@@ -12,6 +12,7 @@ import type { SecurityReport } from "@/lib/security/types";
 import type { ControlHistory } from "@/lib/security/control-history";
 import type { MintHistory } from "@/lib/security/mints";
 import type { DeployerInfo } from "@/lib/security/deployer";
+import type { SafeInfo } from "@/lib/safe/types";
 import { isEnsName } from "@/lib/search/classify";
 import { ensAddressOf } from "./ens";
 import { type ResolveResult, resolveSearch } from "./resolve";
@@ -178,6 +179,17 @@ export async function cachedDeployer(chainKey: string, address: string): Promise
   if (!parsed || parsed.checksumValid === false) return null;
   const getDeployer = found.adapter.getDeployer.bind(found.adapter);
   return runHeavy(() => getDeployer(found.chain, parsed.normalized), "page");
+}
+
+/** Safe multisig facts (F-166); short cache: owners, threshold and nonce change with the Safe's transactions. */
+export async function cachedSafe(chainKey: string, address: string): Promise<SafeInfo | null> {
+  "use cache";
+  cacheLife({ stale: 60, revalidate: 300, expire: 3_600 });
+  const found = adapterFor(chainKey);
+  if (!found?.adapter.getSafe) return null;
+  const parsed = found.adapter.parseAddress(address);
+  if (!parsed || parsed.checksumValid === false) return null;
+  return found.adapter.getSafe(found.chain, parsed.normalized);
 }
 
 /** The newest complete report at most 6 hours old: CRYPY's saved one, or the curated token's daily check. */

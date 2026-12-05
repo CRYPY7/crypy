@@ -1369,6 +1369,13 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
   Permit2. `cachedApprovals` is tagged `approvalsTag(owner)`; the status route calls `revalidateTag(tag, { expire: 0 })`
   once when the job is done.
 
+## 12zu. Safe multisig viewer (F-166, 2026-12-05)
+
+- `getSafe` (EVM adapter, server/chains/evm/safe.ts): multicall `VERSION`/`getThreshold`/`getOwners`/`nonce`/
+  `getModulesPaginated(SENTINEL, 10)` plus `getStorageAt` for the guard and fallback-handler slots (`lib/safe/types.ts`).
+  null unless the answers have Safe's shape. `cachedSafe` (5 min). `SafeCards` on the address Overview, for chains
+  where the lookup says `contract`.
+
 ## 12zt. Top holders (F-065, 2026-12-05)
 
 - `TopHoldersCard` (components/entity/token-top-holders.tsx, Security tab, after the deployer card) renders a client

@@ -96,6 +96,9 @@ make). The checklist decides the order; this registry keeps the catalog statuses
 - **Batch Scanner extras, built 2026-12-04 (owner's choice, Batch Scanner Part B):** wallets that can't pay gas, ENS
   names for the scanned wallets, and "find other tokens these wallets hold" with "Add to scan" (plan limits per search
   and per day). See ARCHITECTURE.md §12d.
+- **Safe multisig viewer, built 2026-12-05 (F-166 → Existing, owner's morning list):** an address that is a Safe
+  shows its signers, threshold, version, nonce, modules, guard and fallback handler, read on-chain. See ARCHITECTURE.md
+  §12zu.
 - **Top holders, built 2026-12-05 (F-065 → Existing, owner's morning list):** the token Security tab lists the 20
   largest holders from CRYPY's own Holder Snapshot (on a click, within the plan's daily snapshots), labelled (pool,
   lock contract, burn, exchange wallet, contract) with the top-10 share without pools, burns and lockers. See

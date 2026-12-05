@@ -6,6 +6,7 @@ import { getEvmTokenSecurity } from "./security/token-security";
 import { getEvmControlHistory } from "./control-history";
 import { getEvmMints } from "./mints";
 import { getEvmDeployer } from "./deployer";
+import { getEvmSafe } from "./safe";
 import "server-only";
 import { getEvmBalances, holdsCommonToken } from "./balances";
 import { type Hex, type PublicClient, erc20Abi, getAddress, isAddress } from "viem";
@@ -182,6 +183,10 @@ export const evmAdapter: ChainFamilyAdapter = {
     return getEvmDeployer(chain, address);
   },
 
+
+  getSafe(chain, address) {
+    return getEvmSafe(chain, address);
+  },
   async lookupTransaction(chain, hash): Promise<TxLookup | null> {
     const client = getEvmClient(chain);
     const tx = await client.getTransaction({ hash: hash as Hex }).catch((error: unknown) => {
