@@ -189,10 +189,17 @@ export function GasTracker({
                   {data.chains.map((c) => {
                     const cost = actionCost(a, c.speeds.average, c.coinUsd, c.l1Fees?.[a]);
                     return (
-                      <td key={c.chain} className="py-2.5 ps-3 text-end font-semibold whitespace-nowrap tabular-nums">
-                        {cost.usd !== null
-                          ? formatFeeUsd(cost.usd, locale)
-                          : `${cost.coin.toPrecision(2)} ${info(c.chain)?.coin}`}
+                      <td key={c.chain} className="py-2.5 ps-3 text-end whitespace-nowrap tabular-nums">
+                        {cost.usd !== null && (
+                          <span className="block font-semibold">{formatFeeUsd(cost.usd, locale)}</span>
+                        )}
+                        <span
+                          className={cn("block", cost.usd !== null ? "text-xs text-muted-foreground" : "font-semibold")}
+                          data-testid="gas-cost-coin"
+                        >
+                          {new Intl.NumberFormat(locale, { maximumSignificantDigits: 2 }).format(cost.coin)}{" "}
+                          {info(c.chain)?.coin}
+                        </span>
                       </td>
                     );
                   })}

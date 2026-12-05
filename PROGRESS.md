@@ -42,6 +42,7 @@ Last updated: 2026-12-05
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
 | Batch Scanner: balances at a past date or block (Pro)   | ✅ Built 2026-12-04: archive reads; owner check with a Pro account after the update                |
+| F-078 Gas cost for common actions                       | ✅ Built 2026-12-05: Gas Tracker table: v2 and v3 swaps apart, every cost in coin and USD          |
 | F-166 Safe multisig viewer                              | ✅ Built 2026-12-05: address page card: signers, threshold, version, nonce, modules, guard         |
 | F-065 Top holders                                       | ✅ Built 2026-12-05: Security tab top-20 from Holder Snapshot, labels, top-10 share                |
 | F-069 Token deployer                                    | ✅ Built 2026-12-05: Security tab card: creator, block, factory, other contracts                   |
@@ -64,6 +65,21 @@ Last updated: 2026-12-05
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## F-078 Gas cost for common actions: approach and build (2026-12-05, owner's morning list)
+
+- **Already there:** the Gas Tracker's "What common actions cost now" table (coin transfer 21,000, token transfer
+  65,000, approve 46,000, swap 180,000, NFT 85,000 gas, priced at the average speed, rollup data fee added).
+- **Changed:** the swap row is split into "Swap on a v2 DEX (one pool)" (120,000 gas) and "Swap on a v3 DEX (one
+  pool)" (180,000, through the v3/universal router), in the table and in the manual fee calculator's presets; every
+  cell now shows the coin amount under the dollar amount (plain digits, never e-notation). The note under the table
+  already calls these estimates.
+- **Choice made:** the gas figures are usual amounts for standard contracts, not measured per chain; tokens with
+  fees or hooks and multi-pool routes use more (said in the code comment and the table note).
+
+**Built (2026-12-05):** files `lib/gas/compute.ts`, `modules/tools/gas-tracker/{widget,workspace,manual-fee-widget}.tsx`;
+texts in 7 languages. Tests: `tests/unit/gas.test.ts` updated, e2e `gas.spec.ts` checks both swap rows and the coin
+amounts (passed).
 
 ## F-166 Safe multisig viewer: approach and build (2026-12-05, owner's morning list)
 

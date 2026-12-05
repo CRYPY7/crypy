@@ -28,7 +28,7 @@ export interface ManualFeeStrings {
   errors: Record<ManualFeeError, string>;
 }
 
-const presets = ["sendCoin", "sendToken", "approve", "swap", "sendNft"] as const;
+const presets = ["sendCoin", "sendToken", "approve", "swapV2", "swapV3", "sendNft"] as const;
 type Preset = (typeof presets)[number];
 
 export function ManualFeeCalculator({

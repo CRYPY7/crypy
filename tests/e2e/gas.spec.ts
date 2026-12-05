@@ -8,6 +8,11 @@ test("Gas Tracker shows live fees per chain, costs of common actions, and refres
   await expect(main.getByRole("heading", { name: "BNB Chain" })).toBeVisible();
   await expect(main.getByText("Average").first()).toBeVisible();
   await expect(main.getByRole("table")).toContainText("Approve or revoke a token");
+  // F-078: swaps split by exchange design; every cost also in the chain's coin (never in e-notation).
+  await expect(main.getByRole("table")).toContainText("Swap on a v2 DEX (one pool)");
+  await expect(main.getByRole("table")).toContainText("Swap on a v3 DEX (one pool)");
+  await expect(main.getByRole("table")).toContainText("120,000");
+  await expect(main.getByTestId("gas-cost-coin").first()).toHaveText(/^[\d.,]+ (ETH|BNB|POL|AVAX)$/);
   await expect(main.getByText(/How we measure/)).toBeVisible();
   // The page asks for fresh numbers by itself.
   const refresh = page.waitForResponse((r) => r.url().includes("/api/v1/gas"), { timeout: 20_000 });

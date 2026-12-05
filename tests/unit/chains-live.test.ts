@@ -58,7 +58,7 @@ describe.skipIf(!live)("new EVM chains (live)", () => {
       if (key === "polygon" || key === "avalanche" || key === "linea") expect(gas.l1Fees).toBeNull();
       else {
         expect(gas.l1Fees).not.toBeNull();
-        expect(gas.l1Fees!.swap).toBeGreaterThanOrEqual(gas.l1Fees!.sendCoin);
+        expect(gas.l1Fees!.swapV3).toBeGreaterThanOrEqual(gas.l1Fees!.sendCoin);
       }
     }, 60_000);
 

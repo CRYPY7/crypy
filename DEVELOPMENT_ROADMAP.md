@@ -109,6 +109,8 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
     largest holders from Holder Snapshot, labelled, and the top-10 share without pools, burns and lockers.
 33. **Safe multisig viewer (F-166)** (owner's morning list 2026-12-05): ✅ built 2026-12-05 — address page card
     with signers, threshold, version, nonce, modules, guard and fallback handler, read on-chain.
+34. **Gas cost for common actions (F-078)** (owner's morning list 2026-12-05): ✅ built 2026-12-05 — Gas Tracker
+    table with v2 and v3 swaps apart, each cost in coin and USD.
 
 ### Stage L — later
 

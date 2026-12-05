@@ -22,12 +22,18 @@ export interface GasSpeeds {
   baseFee: number | null;
 }
 
-/** Typical gas for common actions: estimates; the wallet shows the exact fee before confirming. */
+/**
+ * Typical gas for common actions: estimates; the wallet shows the exact fee before confirming. A coin transfer is
+ * exactly 21,000; the rest are usual amounts for standard contracts (an ERC-20 transfer to a holder, an approval, a
+ * one-pool swap through the exchange's v2 router or through its v3 router with a token in and out). Tokens with fees
+ * or hooks and multi-pool routes use more.
+ */
 export const TYPICAL_GAS = {
   sendCoin: 21_000,
   sendToken: 65_000,
   approve: 46_000,
-  swap: 180_000,
+  swapV2: 120_000,
+  swapV3: 180_000,
   sendNft: 85_000,
 } as const;
 export type GasAction = keyof typeof TYPICAL_GAS;
@@ -37,7 +43,8 @@ export const TYPICAL_BYTES: Record<GasAction, number> = {
   sendCoin: 110,
   sendToken: 180,
   approve: 180,
-  swap: 400,
+  swapV2: 360,
+  swapV3: 400,
   sendNft: 250,
 };
 

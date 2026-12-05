@@ -36,7 +36,8 @@ export async function GasTrackerWorkspace({ locale, only }: { locale: Locale; on
           sendCoin: gasStrings.action_sendCoin!,
           sendToken: gasStrings.action_sendToken!,
           approve: gasStrings.action_approve!,
-          swap: gasStrings.action_swap!,
+          swapV2: gasStrings.action_swapV2!,
+          swapV3: gasStrings.action_swapV3!,
           sendNft: gasStrings.action_sendNft!,
         }}
         coin={onlyChain?.nativeSymbol ?? t("utilities.manualFee.anyCoin")}

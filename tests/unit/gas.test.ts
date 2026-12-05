@@ -44,7 +44,7 @@ describe("gas maths", () => {
     expect(c.gas).toBe(21000);
     expect(c.coin).toBeCloseTo(0.00021);
     expect(c.usd).toBeCloseTo(0.42);
-    expect(actionCost("swap", 1, null).usd).toBeNull();
+    expect(actionCost("swapV3", 1, null).usd).toBeNull();
     expect(formatGwei(0.3544)).toBe("0.354");
     expect(formatGwei(8.34)).toBe("8.3");
     expect(formatGwei(23.6)).toBe("24");

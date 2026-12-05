@@ -1369,6 +1369,13 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
   Permit2. `cachedApprovals` is tagged `approvalsTag(owner)`; the status route calls `revalidateTag(tag, { expire: 0 })`
   once when the job is done.
 
+## 12zv. Gas cost for common actions (F-078, 2026-12-05)
+
+- `TYPICAL_GAS` / `TYPICAL_BYTES` (lib/gas/compute.ts) now have `swapV2` (120,000 gas, 360 bytes) and `swapV3`
+  (180,000, 400) instead of `swap`. The Gas Tracker table shows USD and the coin amount per chain; rollup data fees are
+  read per action as before (saved readings from before the change lack the two swap keys and add no data fee until
+  they refresh).
+
 ## 12zu. Safe multisig viewer (F-166, 2026-12-05)
 
 - `getSafe` (EVM adapter, server/chains/evm/safe.ts): multicall `VERSION`/`getThreshold`/`getOwners`/`nonce`/
