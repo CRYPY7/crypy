@@ -60,6 +60,21 @@ Last updated: 2026-12-04
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
 
+## X-13 More lockers (GemPad, Mudra, DXLock): blocked (2026-12-04, owner's overnight list)
+
+Not added. The rule for lockers is that an address goes in only when it comes from the project's own published
+source and its read methods are checked on-chain. None of the three publishes one that could be read tonight:
+
+- **GemPad (GemLock):** gempad.app and docs.gempad.app render only a title without JavaScript; no GitHub
+  organisation found (github.com/gempad-app: 404).
+- **Mudra:** mudra.website's locker docs (dated June 2021) describe the screens and fees but give no contract address
+  or read functions; the only address on the site is the MUDRA token.
+- **DXLock (dx.app, formerly DxSale):** dx.app and docs.dxsale.network describe DxLock without addresses; the old
+  DxSale locker drained in May 2026 stays untrusted.
+  Addresses on forums, press releases and explorer pages were not used. Until then, liquidity held by these contracts
+  keeps showing as held by an unidentified contract (never as locked). **Owner:** if you have the official addresses
+  (e.g. from each project's support or a verified explorer label), send them and I'll check them on-chain and add them.
+
 ## F-099 Portfolio concentration warning: approach (2026-12-04, owner's overnight list)
 
 - **What:** on the Portfolio page, a note when one holding is half or more of the portfolio's priced value (total at
