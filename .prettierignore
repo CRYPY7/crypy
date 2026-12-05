@@ -6,3 +6,5 @@ pnpm-lock.yaml
 messages
 src/components/ui
 drizzle/meta
+*.generated.ts
+*.generated.json
