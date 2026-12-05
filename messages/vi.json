@@ -1906,7 +1906,10 @@
       "linkWarningTitle": "Tên token này chứa địa chỉ web",
       "linkWarning": "Token lừa đảo thường đặt trang web trong tên để dụ người dùng. Đừng bao giờ truy cập liên kết trong tên token hay nhận token \"miễn phí\".",
       "comingSoon": "Kiểm tra bảo mật đầy đủ cho token này — honeypot, thuế, quyền chủ sở hữu và người nắm giữ — sẽ có ở giai đoạn M5.",
-      "readContract": "Đọc hợp đồng"
+      "readContract": "Đọc hợp đồng",
+      "starAdd": "Theo dõi token",
+      "starRemove": "Đang theo dõi",
+      "starFull": "Bạn đã theo dõi 20 token, mức tối đa của danh sách. Hãy bỏ bớt một token trước."
     },
     "tx": {
       "title": "Giao dịch",
@@ -4800,6 +4803,30 @@
       "importNotNow": "Để sau",
       "morePro": "Danh sách theo dõi đã đầy với gói của bạn. CRYPY Pro theo dõi tối đa 50 mục.",
       "seePro": "Xem CRYPY Pro"
+    },
+    "tokenWatch": {
+      "title": "Token đang theo dõi",
+      "intro": "Các token bạn đã gắn sao trên trang của chúng, chỉ lưu trong trình duyệt này (không cần tài khoản, tối đa {max}).",
+      "empty": "Bạn chưa theo dõi token nào. Mở trang một token và bấm “Theo dõi token”.",
+      "token": "Token",
+      "price": "Giá",
+      "change": "24 giờ",
+      "safety": "Lần kiểm tra bảo mật gần nhất",
+      "noPrice": "Không có giá",
+      "noChange": "—",
+      "noCheck": "Chưa kiểm tra trong 6 giờ qua",
+      "checkedAt": "Đã kiểm tra {time}",
+      "remove": "Bỏ theo dõi {token}",
+      "refresh": "Làm mới",
+      "loading": "Đang tải…",
+      "failed": "Hiện chưa tải được giá và kết quả kiểm tra. Hãy thử lại sau giây lát.",
+      "note": "Giá lấy từ các pool DEX trên chuỗi (biến động 24 giờ: cùng các pool đó một ngày trước). Huy hiệu là tóm tắt lần kiểm tra đầy đủ gần nhất của CRYPY, không phải bảo đảm an toàn; mở token để xem chi tiết.",
+      "levels": {
+        "serious": "Rủi ro nghiêm trọng",
+        "risks": "Phát hiện rủi ro",
+        "warnings": "Một số cảnh báo",
+        "none-found": "Không thấy rủi ro lớn"
+      }
     },
     "manualFee": {
       "title": "Tự tính phí",

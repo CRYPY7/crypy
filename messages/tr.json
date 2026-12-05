@@ -1906,7 +1906,10 @@
       "linkWarningTitle": "Bu tokenın adında bir web adresi var",
       "linkWarning": "Dolandırıcı tokenlar insanları çekmek için çoğu zaman adlarına bir site koyar. Token adlarında bulunan linkleri asla ziyaret etmeyin ve \"ücretsiz\" token talep etmeyin.",
       "comingSoon": "Bu tokenın tam güvenlik kontrolleri — honeypot, vergiler, sahip yetkileri ve sahipler — M5 aşamasında geliyor.",
-      "readContract": "Sözleşmeyi oku"
+      "readContract": "Sözleşmeyi oku",
+      "starAdd": "Token'ı takip et",
+      "starRemove": "Takip ediliyor",
+      "starFull": "Zaten 20 token takip ediyorsunuz, bu listenin sınırı bu. Önce birini kaldırın."
     },
     "tx": {
       "title": "İşlem",
@@ -4800,6 +4803,30 @@
       "importNotNow": "Şimdi değil",
       "morePro": "İzleme listeniz planınız için dolu. CRYPY Pro en fazla 50 öğe izler.",
       "seePro": "CRYPY Pro'yu görün"
+    },
+    "tokenWatch": {
+      "title": "Takip edilen token'lar",
+      "intro": "Sayfalarında yıldızladığınız token'lar; yalnızca bu tarayıcıda tutulur (hesap gerekmez, en fazla {max}).",
+      "empty": "Henüz token takip etmiyorsunuz. Bir token sayfası açıp “Token'ı takip et”e basın.",
+      "token": "Token",
+      "price": "Fiyat",
+      "change": "24 sa",
+      "safety": "Son güvenlik kontrolü",
+      "noPrice": "Fiyat yok",
+      "noChange": "—",
+      "noCheck": "Son 6 saatte kontrol edilmedi",
+      "checkedAt": "Kontrol: {time}",
+      "remove": "{token} takibini bırak",
+      "refresh": "Yenile",
+      "loading": "Yükleniyor…",
+      "failed": "Fiyatlar ve kontroller şu anda yüklenemedi. Biraz sonra tekrar deneyin.",
+      "note": "Fiyatlar zincirdeki DEX havuzlarından gelir (24 saatlik değişim: aynı havuzlar bir gün önce). Rozet, CRYPY'nin son tam kontrolünün özetidir, güvenlik garantisi değildir; ayrıntılar için token'ı açın.",
+      "levels": {
+        "serious": "Ciddi riskler",
+        "risks": "Riskler bulundu",
+        "warnings": "Bazı uyarılar",
+        "none-found": "Büyük risk bulunmadı"
+      }
     },
     "manualFee": {
       "title": "Ücreti kendiniz hesaplayın",

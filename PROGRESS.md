@@ -42,6 +42,7 @@ Last updated: 2026-12-05
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
 | Batch Scanner: balances at a past date or block (Pro)   | ✅ Built 2026-12-04: archive reads; owner check with a Pro account after the update                |
+| F-221 Token watchlist (local)                           | ✅ Built 2026-12-05: follow tokens in the browser; price, 24 h change, last-check badge            |
 | F-237 Shareable safety card                             | ✅ Built 2026-12-05: PNG cards for token checks and wallet approvals; X and Telegram share links   |
 | F-078 Gas cost for common actions                       | ✅ Built 2026-12-05: Gas Tracker table: v2 and v3 swaps apart, every cost in coin and USD          |
 | F-166 Safe multisig viewer                              | ✅ Built 2026-12-05: address page card: signers, threshold, version, nonce, modules, guard         |
@@ -66,6 +67,23 @@ Last updated: 2026-12-05
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## F-221 Token watchlist (local): approach and build (2026-12-05, owner's morning list)
+
+- **What:** a "Follow token" star on every token page; the Watchlist tool shows "Followed tokens" (up to 20) with
+  price, 24-hour change and a badge with the headline of CRYPY's last full security check. No account: the list is in
+  the browser's localStorage; the server answers for the tokens asked about and stores nothing.
+- **Data, no paid cost:** prices from on-chain DEX pools (the Portfolio's pricing), the 24-hour change from the same
+  pools read at the block of 24 hours ago (old-state node: free Alchemy, or a free node that answers them; else "—").
+- **Choice made:** the badge uses CRYPY's saved check (at most 6 hours old) and never starts a new one, so a list
+  of 20 tokens can't spend the free GoPlus allowance; tokens without a recent check say "Not checked in the last 6
+  hours" and link to their page. A list in another browser or device is separate (no sync without an account).
+
+**Built (2026-12-05):** files `lib/token-watch/list.ts` (saved-list parsing, starring, change), `server/chains/evm/
+token-quotes.ts`, adapter `getTokenQuotes`, `cachedTokenQuotes` (5 min) and `savedTokenLevel`,
+`POST /api/v1/token-watch`, `components/token-watch/{star-button,token-watch-list}.tsx`; texts in 7 languages. Real
+result: CAKE $1.276 now, $1.438 a day earlier. Tests: new `tests/unit/token-watch.test.ts` (3),
+`tests/unit/token-watch-live.test.ts` (LIVE=1, passed), e2e `token-watch.spec.ts` (star, list, remove: passed).
 
 ## F-237 Shareable safety card: approach and build (2026-12-05, owner's morning list)
 

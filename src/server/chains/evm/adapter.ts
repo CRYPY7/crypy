@@ -7,6 +7,7 @@ import { getEvmControlHistory } from "./control-history";
 import { getEvmMints } from "./mints";
 import { getEvmDeployer } from "./deployer";
 import { getEvmSafe } from "./safe";
+import { getEvmTokenQuotes } from "./token-quotes";
 import "server-only";
 import { getEvmBalances, holdsCommonToken } from "./balances";
 import { type Hex, type PublicClient, erc20Abi, getAddress, isAddress } from "viem";
@@ -183,6 +184,9 @@ export const evmAdapter: ChainFamilyAdapter = {
     return getEvmDeployer(chain, address);
   },
 
+  getTokenQuotes(chain, tokens) {
+    return getEvmTokenQuotes(chain, tokens);
+  },
 
   getSafe(chain, address) {
     return getEvmSafe(chain, address);

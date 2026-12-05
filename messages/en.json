@@ -1906,7 +1906,10 @@
       "linkWarningTitle": "This token's name contains a web address",
       "linkWarning": "Scam tokens often put a website in their name to lure people. Never visit links found in token names or claim \"free\" tokens.",
       "comingSoon": "Full security checks for this token — honeypot, taxes, owner powers and holders — arrive in milestone M5.",
-      "readContract": "Read contract"
+      "readContract": "Read contract",
+      "starAdd": "Follow token",
+      "starRemove": "Following",
+      "starFull": "You follow 20 tokens, the most this list holds. Remove one first."
     },
     "tx": {
       "title": "Transaction",
@@ -4800,6 +4803,30 @@
       "importNotNow": "Not now",
       "morePro": "Your watchlist is full for your plan. CRYPY Pro watches up to 50 items.",
       "seePro": "See CRYPY Pro"
+    },
+    "tokenWatch": {
+      "title": "Followed tokens",
+      "intro": "Tokens you starred on their pages, kept in this browser only (no account, up to {max}).",
+      "empty": "No tokens followed yet. Open a token page and press “Follow token”.",
+      "token": "Token",
+      "price": "Price",
+      "change": "24 h",
+      "safety": "Last security check",
+      "noPrice": "No price",
+      "noChange": "—",
+      "noCheck": "Not checked in the last 6 hours",
+      "checkedAt": "Checked {time}",
+      "remove": "Stop following {token}",
+      "refresh": "Refresh",
+      "loading": "Loading…",
+      "failed": "Prices and checks couldn't be loaded right now. Try again in a moment.",
+      "note": "Prices come from on-chain DEX pools (24 h change: the same pools a day ago). The badge is the headline of CRYPY's last full check, not a safety guarantee; open the token for details.",
+      "levels": {
+        "serious": "Serious risks",
+        "risks": "Risks found",
+        "warnings": "Some warnings",
+        "none-found": "No major risks found"
+      }
     },
     "manualFee": {
       "title": "Work out a fee yourself",

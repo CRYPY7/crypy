@@ -469,4 +469,9 @@ export interface ChainFamilyAdapter {
   getDeployer?(chain: ChainConfig, address: string): Promise<DeployerInfo>;
   /** Safe multisig facts (F-166) read on-chain; null when the address isn't a Safe. */
   getSafe?(chain: ChainConfig, address: string): Promise<SafeInfo | null>;
+  /** Token prices now and about 24 hours ago (F-221), keyed by lower-case address. */
+  getTokenQuotes?(
+    chain: ChainConfig,
+    tokens: string[],
+  ): Promise<Map<string, { usd: number | null; usd24h: number | null }>>;
 }

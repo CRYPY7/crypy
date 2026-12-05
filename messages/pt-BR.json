@@ -1906,7 +1906,10 @@
       "linkWarningTitle": "O nome deste token contém um endereço da web",
       "linkWarning": "Tokens golpe muitas vezes colocam um site no nome para atrair as pessoas. Nunca visite links encontrados em nomes de tokens nem resgate tokens \"grátis\".",
       "comingSoon": "As verificações de segurança completas deste token — honeypot, taxas, poderes do dono e holders — chegam no marco M5.",
-      "readContract": "Ler contrato"
+      "readContract": "Ler contrato",
+      "starAdd": "Seguir token",
+      "starRemove": "Seguindo",
+      "starFull": "Você já segue 20 tokens, o máximo desta lista. Remova um antes."
     },
     "tx": {
       "title": "Transação",
@@ -4800,6 +4803,30 @@
       "importNotNow": "Agora não",
       "morePro": "Sua lista de monitoramento está cheia para o seu plano. O CRYPY Pro monitora até 50 itens.",
       "seePro": "Ver o CRYPY Pro"
+    },
+    "tokenWatch": {
+      "title": "Tokens seguidos",
+      "intro": "Tokens que você marcou com estrela nas páginas deles, guardados só neste navegador (sem conta, até {max}).",
+      "empty": "Você ainda não segue nenhum token. Abra a página de um token e toque em “Seguir token”.",
+      "token": "Token",
+      "price": "Preço",
+      "change": "24 h",
+      "safety": "Última verificação de segurança",
+      "noPrice": "Sem preço",
+      "noChange": "—",
+      "noCheck": "Não verificado nas últimas 6 horas",
+      "checkedAt": "Verificado {time}",
+      "remove": "Deixar de seguir {token}",
+      "refresh": "Atualizar",
+      "loading": "Carregando…",
+      "failed": "Não foi possível carregar preços e verificações agora. Tente de novo em instantes.",
+      "note": "Os preços vêm de pools DEX na blockchain (variação em 24 h: os mesmos pools um dia atrás). O selo é o resumo da última verificação completa do CRYPY, não uma garantia de segurança; abra o token para detalhes.",
+      "levels": {
+        "serious": "Riscos graves",
+        "risks": "Riscos encontrados",
+        "warnings": "Alguns alertas",
+        "none-found": "Nenhum risco importante encontrado"
+      }
     },
     "manualFee": {
       "title": "Calcule uma taxa você mesmo",

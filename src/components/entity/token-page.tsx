@@ -18,6 +18,7 @@ import { localePath, toolPath } from "@/lib/routes";
 import { OtherChains } from "@/components/entity/other-chains";
 import { TokenSecuritySection } from "@/components/entity/token-security";
 import { TokenMarketSection } from "@/components/entity/token-market-section";
+import { TokenStarButton } from "@/components/token-watch/star-button";
 import { pageAccess } from "@/server/page-guard";
 import { cachedTokenLookup, explorerLink } from "@/server/services/lookups";
 
@@ -111,6 +112,16 @@ export async function TokenContent({
               strings={t.raw("wallet.add") as AddToWalletStrings}
             />
           )}
+          <TokenStarButton
+            chain={chain.key}
+            address={checksummed}
+            symbol={token.symbol}
+            labels={{
+              add: t("entity.token.starAdd"),
+              remove: t("entity.token.starRemove"),
+              full: t("entity.token.starFull"),
+            }}
+          />
           <Link
             href={`${toolPath(locale, "contract-reader")}?chain=${chain.key}&address=${checksummed}`}
             prefetch={false}

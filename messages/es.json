@@ -1906,7 +1906,10 @@
       "linkWarningTitle": "El nombre de este token contiene una dirección web",
       "linkWarning": "Los tokens estafa suelen poner un sitio web en su nombre para atraer a la gente. Nunca visites enlaces que aparezcan en nombres de tokens ni reclames tokens \"gratis\".",
       "comingSoon": "Las revisiones de seguridad completas de este token (honeypot, impuestos, poderes del dueño y holders) llegarán en la etapa M5.",
-      "readContract": "Leer contrato"
+      "readContract": "Leer contrato",
+      "starAdd": "Seguir token",
+      "starRemove": "Siguiendo",
+      "starFull": "Ya sigues 20 tokens, el máximo de esta lista. Quita uno primero."
     },
     "tx": {
       "title": "Transacción",
@@ -4800,6 +4803,30 @@
       "importNotNow": "Ahora no",
       "morePro": "Tu lista de seguimiento está llena para tu plan. CRYPY Pro sigue hasta 50 elementos.",
       "seePro": "Ver CRYPY Pro"
+    },
+    "tokenWatch": {
+      "title": "Tokens seguidos",
+      "intro": "Tokens que marcaste con estrella en sus páginas, guardados solo en este navegador (sin cuenta, hasta {max}).",
+      "empty": "Aún no sigues ningún token. Abre la página de un token y pulsa “Seguir token”.",
+      "token": "Token",
+      "price": "Precio",
+      "change": "24 h",
+      "safety": "Última comprobación de seguridad",
+      "noPrice": "Sin precio",
+      "noChange": "—",
+      "noCheck": "Sin comprobar en las últimas 6 horas",
+      "checkedAt": "Comprobado {time}",
+      "remove": "Dejar de seguir {token}",
+      "refresh": "Actualizar",
+      "loading": "Cargando…",
+      "failed": "No se pudieron cargar precios ni comprobaciones ahora. Inténtalo de nuevo en un momento.",
+      "note": "Los precios vienen de pools DEX en la cadena (cambio en 24 h: los mismos pools hace un día). La etiqueta es el titular de la última comprobación completa de CRYPY, no una garantía de seguridad; abre el token para ver detalles.",
+      "levels": {
+        "serious": "Riesgos graves",
+        "risks": "Riesgos encontrados",
+        "warnings": "Algunas advertencias",
+        "none-found": "Sin riesgos importantes encontrados"
+      }
     },
     "manualFee": {
       "title": "Calcula una comisión tú mismo",

@@ -1906,7 +1906,10 @@
       "linkWarningTitle": "此代币名称中包含网址",
       "linkWarning": "骗局代币常在名称中放网址来引诱人们。切勿访问代币名称中的链接，也不要领取\"免费\"代币。",
       "comingSoon": "此代币的完整安全检查——貔貅、税费、所有者权限和持有者——将在里程碑 M5 推出。",
-      "readContract": "读取合约"
+      "readContract": "读取合约",
+      "starAdd": "关注代币",
+      "starRemove": "已关注",
+      "starFull": "你已关注 20 个代币，已达上限。请先移除一个。"
     },
     "tx": {
       "title": "交易",
@@ -4800,6 +4803,30 @@
       "importNotNow": "以后再说",
       "morePro": "监控列表已达到您套餐的上限。CRYPY Pro 最多可监控 50 项。",
       "seePro": "查看 CRYPY Pro"
+    },
+    "tokenWatch": {
+      "title": "关注的代币",
+      "intro": "你在代币页面加星的代币，仅保存在此浏览器中（无需账户，最多 {max} 个）。",
+      "empty": "尚未关注任何代币。打开代币页面并点击“关注代币”。",
+      "token": "代币",
+      "price": "价格",
+      "change": "24 小时",
+      "safety": "最近一次安全检查",
+      "noPrice": "无价格",
+      "noChange": "—",
+      "noCheck": "过去 6 小时内未检查",
+      "checkedAt": "检查于 {time}",
+      "remove": "取消关注 {token}",
+      "refresh": "刷新",
+      "loading": "加载中…",
+      "failed": "暂时无法加载价格和检查结果，请稍后再试。",
+      "note": "价格来自链上 DEX 资金池（24 小时变化：同一资金池一天前的价格）。徽章是 CRYPY 最近一次完整检查的结论，不是安全保证；详情请打开代币页面。",
+      "levels": {
+        "serious": "严重风险",
+        "risks": "发现风险",
+        "warnings": "部分警告",
+        "none-found": "未发现重大风险"
+      }
     },
     "manualFee": {
       "title": "自己计算手续费",

@@ -1369,6 +1369,13 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
   Permit2. `cachedApprovals` is tagged `approvalsTag(owner)`; the status route calls `revalidateTag(tag, { expire: 0 })`
   once when the job is done.
 
+## 12zx. Token watchlist in the browser (F-221, 2026-12-05)
+
+- localStorage `crypy:token-watch` (`lib/token-watch/list.ts`, at most 20, parsed defensively). `TokenStarButton` in
+  the token header; `TokenWatchList` on the Watchlist tool. `POST /api/v1/token-watch` (same-origin, rate-limited):
+  `cachedTokenQuotes` per chain (`getTokenQuotes`: `getOnchainPrices` now and at `evmBlockAtTime(now − 24 h)` through
+  `oldStateClient`), `cachedTokenLookup` for names, `savedTokenLevel` (saved report ≤ 6 h; no new check).
+
 ## 12zw. Shareable safety cards (F-237, 2026-12-05)
 
 - `GET /api/v1/token/{chain}/{address}/card` and `GET /api/v1/address/{address}/card` return PNGs (`ImageResponse`,

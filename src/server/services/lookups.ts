@@ -181,6 +181,32 @@ export async function cachedDeployer(chainKey: string, address: string): Promise
   return runHeavy(() => getDeployer(found.chain, parsed.normalized), "page");
 }
 
+/**
+ * Token watchlist (F-221): prices now and 24 hours ago for up to 20 tokens on one chain (sorted, lower-case
+ * addresses joined by commas), cached 5 minutes.
+ */
+export async function cachedTokenQuotes(
+  chainKey: string,
+  joined: string,
+): Promise<Record<string, { usd: number | null; usd24h: number | null }> | null> {
+  "use cache";
+  cacheLife({ stale: 120, revalidate: 300, expire: 900 });
+  const found = adapterFor(chainKey);
+  if (!found?.adapter.getTokenQuotes) return null;
+  const tokens = joined.split(",").filter((a) => /^0x[0-9a-f]{40}$/.test(a));
+  if (tokens.length === 0) return {};
+  return Object.fromEntries(await found.adapter.getTokenQuotes(found.chain, tokens));
+}
+
+/** The headline of CRYPY's last full check of a token (at most 6 hours old), without running a new one. */
+export async function savedTokenLevel(
+  chainKey: string,
+  address: string,
+): Promise<{ level: SecurityReport["level"]; at: string } | null> {
+  const saved = await savedTokenReport(chainKey, address.toLowerCase()).catch(() => undefined);
+  return saved?.data ? { level: saved.data.level, at: saved.savedAt } : null;
+}
+
 /** Safe multisig facts (F-166); short cache: owners, threshold and nonce change with the Safe's transactions. */
 export async function cachedSafe(chainKey: string, address: string): Promise<SafeInfo | null> {
   "use cache";

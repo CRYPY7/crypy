@@ -104,6 +104,9 @@ make). The checklist decides the order; this registry keeps the catalog statuses
 - **Shareable safety card, built 2026-12-05 (F-237 → Existing, owner's morning list):** token checks and wallet
   approvals can be shared as a PNG card with real results and the check's date (never a "safe" verdict), with X and
   Telegram share links. See ARCHITECTURE.md §12zw.
+- **Token watchlist (local), built 2026-12-05 (F-221 → Existing, owner's morning list):** a star on token pages
+  follows the token in this browser; the Watchlist tool lists them with price, 24 h change and the last check's
+  headline. See ARCHITECTURE.md §12zx.
 - **Top holders, built 2026-12-05 (F-065 → Existing, owner's morning list):** the token Security tab lists the 20
   largest holders from CRYPY's own Holder Snapshot (on a click, within the plan's daily snapshots), labelled (pool,
   lock contract, burn, exchange wallet, contract) with the top-10 share without pools, burns and lockers. See
