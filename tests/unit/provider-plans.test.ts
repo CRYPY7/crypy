@@ -100,3 +100,16 @@ describe("per-second limits of the extra providers", () => {
     expect(takeProviderNow("chainstack.com", 25, 1, now + 100)).toBe(false);
   });
 });
+
+describe("background work and the extra plans (U14)", () => {
+  beforeEach(() => resetUsage());
+
+  it("stops background work at 30% of a plan's day, visitors keep the rest", async () => {
+    const { runInBackground } = await import("@/server/background");
+    const chainstack = { name: "chainstack.com", kind: "extra" as const, url: "https://x.invalid" };
+    const limit = extraLimitToday(chainstack);
+    for (let i = 0; i < Math.ceil(limit * 0.3); i++) recordUsage(chainstack, "eth_call");
+    expect(runInBackground(() => budgetExhausted(chainstack))).toBe(true);
+    expect(budgetExhausted(chainstack)).toBe(false);
+  });
+});

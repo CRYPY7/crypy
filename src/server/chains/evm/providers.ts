@@ -257,6 +257,8 @@ export function alchemyLimitToday(now = Date.now()): number {
  */
 export const ALCHEMY_ORDINARY_SHARE = 0.3;
 export const ALCHEMY_BACKGROUND_SHARE = 0.5;
+/** U14 (2026-12-05): background work (alerts, health checks, daily jobs) may use this share of each extra plan. */
+export const EXTRA_BACKGROUND_SHARE = 0.3;
 
 /**
  * Whether this provider must not take the request. `ordinary` = a read inside the rotation that another provider can
@@ -267,7 +269,9 @@ export function budgetExhausted(provider: Provider, ordinary = false): boolean {
   if (quotaRefusedToday(provider)) return true;
   const used = usageFor(budgetKey(provider));
   if (provider.kind !== "alchemy") {
-    const limit = extraLimitToday(provider);
+    let limit = extraLimitToday(provider);
+    // U14: background work stops using an extra plan at 30% of the day; public nodes take it on from there.
+    if (isBackground()) limit = Math.floor(limit * EXTRA_BACKGROUND_SHARE);
     return (planOf(provider) ? used.units : used.requests) >= limit;
   }
   const today = alchemyLimitToday();
