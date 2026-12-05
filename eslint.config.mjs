@@ -131,6 +131,10 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "playwright-report/**",
     "test-results/**",
+    // Solidity project: vendored libraries (git submodules) and Foundry build output.
+    "contracts/token-creator/lib/**",
+    "contracts/token-creator/out/**",
+    "contracts/token-creator/cache/**",
   ]),
 ]);
 
