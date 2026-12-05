@@ -35,8 +35,35 @@ test("token page shows the security report with evidence labels and no safe verd
       "href",
       /\/en\/address\/0x/,
     );
+  // F-237: share links carry the page; the card image is the token's own PNG.
+  const share = main.getByTestId("share-bar");
+  await expect(share.getByRole("link", { name: "Share on X" })).toHaveAttribute(
+    "href",
+    /^https:\/\/x\.com\/intent\/post\?/,
+  );
+  await expect(share.getByRole("link", { name: "Share on Telegram" })).toHaveAttribute(
+    "href",
+    /^https:\/\/t\.me\/share\/url\?/,
+  );
+  await expect(share.getByTestId("share-image")).toHaveAttribute(
+    "href",
+    "/api/v1/token/bsc/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82/card",
+  );
   await expect(main.getByText(/never shows a token as "safe"/)).toBeVisible();
   await expect(main.getByText(/^Safe$/)).toHaveCount(0);
+});
+
+/** F-237: the card image is a real PNG made from the token's check. */
+test("share card: the token's PNG", async ({ request }) => {
+  test.setTimeout(90_000);
+  const response = await request.get("/api/v1/token/bsc/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82/card", {
+    timeout: 80_000,
+  });
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toBe("image/png");
+  const body = await response.body();
+  expect(body.subarray(1, 4).toString()).toBe("PNG");
+  expect((await request.get("/api/v1/token/bsc/0x123/card")).status()).toBe(400);
 });
 
 test("Token Security works on the newer chains: a Base token's trade test and liquidity", async ({ page }) => {

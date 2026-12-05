@@ -1369,6 +1369,13 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
   Permit2. `cachedApprovals` is tagged `approvalsTag(owner)`; the status route calls `revalidateTag(tag, { expire: 0 })`
   once when the job is done.
 
+## 12zw. Shareable safety cards (F-237, 2026-12-05)
+
+- `GET /api/v1/token/{chain}/{address}/card` and `GET /api/v1/address/{address}/card` return PNGs (`ImageResponse`,
+  `lib/share/card-image.tsx`) from `tokenCardText`/`addressCardText` (`lib/share/card-text.ts`), fed by the cached
+  token report and approvals check. Public cache 10 / 5 minutes. Token and Approvals pages set them as og:image and
+  show `ShareBar` (plain X/Telegram intent links; nothing is posted by CRYPY).
+
 ## 12zv. Gas cost for common actions (F-078, 2026-12-05)
 
 - `TYPICAL_GAS` / `TYPICAL_BYTES` (lib/gas/compute.ts) now have `swapV2` (120,000 gas, 360 bytes) and `swapV3`

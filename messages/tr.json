@@ -3699,6 +3699,15 @@
       "modulesMore": "Gösterilenden daha fazla modül etkin (ilk 10'u okundu).",
       "how": "Az önce zincirdeki Safe sözleşmesinden okundu. Bir Safe'in yapılandırması imzacılarının güvenilir olup olmadığını göstermez."
     },
+    "share": {
+      "title": "Bu kontrolü paylaş",
+      "x": "X'te paylaş",
+      "telegram": "Telegram'da paylaş",
+      "image": "Görseli aç",
+      "note": "Görsel bu kontrolün sonuçlarını ve tarihini gösterir. Bir güvenlik garantisi değildir.",
+      "tokenText": "{chain} üzerindeki {symbol} için CRYPY güvenlik kontrolü",
+      "addressText": "{address} cüzdanı için CRYPY onay kontrolü"
+    },
     "ens": {
       "primary": "Birincil ENS adı (sahibi tarafından ayarlanır, iki yönde de doğrulanır)"
     },

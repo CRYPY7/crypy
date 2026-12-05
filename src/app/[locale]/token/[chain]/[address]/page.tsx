@@ -18,6 +18,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t("entity.token.metaTitle", { symbol, chain: chain ? t(`chains.${chain.key}`) : chainKey }),
     robots: { index: false, follow: false },
+    // F-237: the security card is the link's preview image on X and Telegram.
+    ...(chain && /^0x[0-9a-fA-F]{40}$/.test(address)
+      ? {
+          openGraph: { images: [`/api/v1/token/${chain.key}/${address}/card`] },
+          twitter: { card: "summary_large_image" as const, images: [`/api/v1/token/${chain.key}/${address}/card`] },
+        }
+      : {}),
   };
 }
 

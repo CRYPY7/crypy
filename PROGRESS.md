@@ -42,6 +42,7 @@ Last updated: 2026-12-05
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
 | Batch Scanner: balances at a past date or block (Pro)   | ✅ Built 2026-12-04: archive reads; owner check with a Pro account after the update                |
+| F-237 Shareable safety card                             | ✅ Built 2026-12-05: PNG cards for token checks and wallet approvals; X and Telegram share links   |
 | F-078 Gas cost for common actions                       | ✅ Built 2026-12-05: Gas Tracker table: v2 and v3 swaps apart, every cost in coin and USD          |
 | F-166 Safe multisig viewer                              | ✅ Built 2026-12-05: address page card: signers, threshold, version, nonce, modules, guard         |
 | F-065 Top holders                                       | ✅ Built 2026-12-05: Security tab top-20 from Holder Snapshot, labels, top-10 share                |
@@ -65,6 +66,26 @@ Last updated: 2026-12-05
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## F-237 Shareable safety card: approach and build (2026-12-05, owner's morning list)
+
+- **What:** a 1200×630 PNG made on the server with `next/og`: for a token, its security check's headline and counts
+  (critical, high, medium, not checked); for a wallet, its approvals check (approvals, needing attention, unlimited,
+  chains checked, and approvals to known scam contracts first). Each card carries the check's date and "Not a
+  guarantee: CRYPY never calls a token or wallet safe". A "Share this check" box (token Security tab, wallet
+  Approvals tab) has "Share on X", "Share on Telegram" and "Open the image"; the pages name the card as their
+  preview image, so the shared link shows it.
+- **Data:** the same cached results the pages show (`cachedTokenSecurity`, `cachedApprovals` on the chains the
+  wallet uses); no extra provider work beyond a normal page view. Rate-limited like the pages' APIs.
+- **Choices made:** the image text is English in every language (the image font covers Latin script only; the share
+  text and page are translated). The wallet card summarises approvals (the wallet's safety check) rather than
+  balances.
+
+**Built (2026-12-05):** files `lib/share/card-text.ts` (pure text, tested), `lib/share/card-image.tsx`,
+`app/api/v1/token/[chain]/[address]/card`, `app/api/v1/address/[address]/card`, `components/entity/share-bar.tsx`,
+page metadata (og:image, twitter large image); texts in 7 languages. Tests: new `tests/unit/share-card.test.ts`
+(3, including "never says safe"), e2e token-security (share links, token PNG) and new `share-card.spec.ts`
+(wallet PNG, Approvals tab box, og:image): passed.
 
 ## F-078 Gas cost for common actions: approach and build (2026-12-05, owner's morning list)
 

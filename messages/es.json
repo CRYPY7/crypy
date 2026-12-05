@@ -3699,6 +3699,15 @@
       "modulesMore": "Hay más módulos activos de los mostrados (se leyeron los 10 primeros).",
       "how": "Leído ahora mismo del contrato Safe en la cadena. La configuración de un Safe no indica si sus firmantes son de confianza."
     },
+    "share": {
+      "title": "Compartir esta comprobación",
+      "x": "Compartir en X",
+      "telegram": "Compartir en Telegram",
+      "image": "Abrir la imagen",
+      "note": "La imagen muestra los resultados y la fecha de esta comprobación. No es una garantía de seguridad.",
+      "tokenText": "Comprobación de seguridad de CRYPY de {symbol} en {chain}",
+      "addressText": "Comprobación de aprobaciones de CRYPY de la billetera {address}"
+    },
     "ens": {
       "primary": "Nombre ENS principal (lo fija el propietario y se comprueba en ambos sentidos)"
     },

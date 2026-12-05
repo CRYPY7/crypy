@@ -3699,6 +3699,15 @@
       "modulesMore": "启用的模块多于显示数量（已读取前 10 个）。",
       "how": "刚刚从链上的 Safe 合约读取。Safe 的配置并不能说明其签名人是否可信。"
     },
+    "share": {
+      "title": "分享此次检查",
+      "x": "分享到 X",
+      "telegram": "分享到 Telegram",
+      "image": "打开图片",
+      "note": "图片显示此次检查的结果和日期。它不是安全保证。",
+      "tokenText": "CRYPY 对 {chain} 上 {symbol} 的安全检查",
+      "addressText": "CRYPY 对钱包 {address} 的授权检查"
+    },
     "ens": {
       "primary": "主 ENS 名称（由所有者设置，已双向核对）"
     },

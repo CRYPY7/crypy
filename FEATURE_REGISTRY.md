@@ -101,6 +101,9 @@ make). The checklist decides the order; this registry keeps the catalog statuses
   §12zu.
 - **Gas cost for common actions, built 2026-12-05 (F-078 → Existing, owner's morning list):** the Gas Tracker's
   table now splits v2 and v3 swaps and shows each cost in the chain's coin and in USD. See ARCHITECTURE.md §12zv.
+- **Shareable safety card, built 2026-12-05 (F-237 → Existing, owner's morning list):** token checks and wallet
+  approvals can be shared as a PNG card with real results and the check's date (never a "safe" verdict), with X and
+  Telegram share links. See ARCHITECTURE.md §12zw.
 - **Top holders, built 2026-12-05 (F-065 → Existing, owner's morning list):** the token Security tab lists the 20
   largest holders from CRYPY's own Holder Snapshot (on a click, within the plan's daily snapshots), labelled (pool,
   lock contract, burn, exchange wallet, contract) with the top-10 share without pools, burns and lockers. See

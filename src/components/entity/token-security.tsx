@@ -31,6 +31,7 @@ import { ControlHistoryCard } from "./control-history";
 import { type MintPower, MintsCard } from "./token-mints";
 import { DeployerCard } from "./token-deployer";
 import { TopHoldersCard } from "./token-top-holders";
+import { ShareBar } from "./share-bar";
 import { CopyText } from "./tx-client";
 import { observe } from "@/server/outcomes/record";
 import { classifyTokenSecurity } from "@/lib/outcomes/classify";
@@ -259,6 +260,14 @@ export async function TokenSecuritySection({
             <TopHoldersCard chainKey={chainKey} address={address} locale={locale} />
           </>
         }
+      />
+      <ShareBar
+        path={localePath(locale, `/token/${chainKey}/${address}`)}
+        image={`/api/v1/token/${chainKey}/${address}/card`}
+        text={t("entity.share.tokenText", {
+          symbol: report.facts.token.symbol || t("entity.token.unnamed"),
+          chain: t(`chains.${chainKey}` as "chains.bsc"),
+        })}
       />
     </div>
   );

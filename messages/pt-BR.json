@@ -3699,6 +3699,15 @@
       "modulesMore": "Há mais módulos ativos do que os mostrados (os 10 primeiros foram lidos).",
       "how": "Lido agora do contrato Safe na blockchain. A configuração de um Safe não mostra se os signatários são confiáveis."
     },
+    "share": {
+      "title": "Compartilhar esta verificação",
+      "x": "Compartilhar no X",
+      "telegram": "Compartilhar no Telegram",
+      "image": "Abrir a imagem",
+      "note": "A imagem mostra os resultados e a data desta verificação. Não é uma garantia de segurança.",
+      "tokenText": "Verificação de segurança do CRYPY de {symbol} na {chain}",
+      "addressText": "Verificação de aprovações do CRYPY da carteira {address}"
+    },
     "ens": {
       "primary": "Nome ENS principal (definido pelo dono e conferido nos dois sentidos)"
     },

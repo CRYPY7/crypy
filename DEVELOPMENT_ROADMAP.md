@@ -111,6 +111,8 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
     with signers, threshold, version, nonce, modules, guard and fallback handler, read on-chain.
 34. **Gas cost for common actions (F-078)** (owner's morning list 2026-12-05): ✅ built 2026-12-05 — Gas Tracker
     table with v2 and v3 swaps apart, each cost in coin and USD.
+35. **Shareable safety card (F-237)** (owner's morning list 2026-12-05): ✅ built 2026-12-05 — PNG cards for token
+    checks and wallet approvals with their date, X and Telegram share links, used as the pages' preview image.
 
 ### Stage L — later
 

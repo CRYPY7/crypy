@@ -10,6 +10,7 @@ import type { ApprovalsStrings } from "@/components/entity/approvals-shared";
 import { ApprovalsView } from "@/components/entity/approvals-view";
 import { ApprovalHistory, type ApprovalHistoryStrings } from "@/components/entity/approval-history";
 import { DelegationNotices } from "@/components/entity/delegation";
+import { ShareBar } from "@/components/entity/share-bar";
 import { ChainScopeBar } from "@/components/entity/chain-scope";
 import { EntityHeader, EntitySkeleton, Notice } from "@/components/entity/entity-parts";
 import { RecordVisit } from "@/components/recent/recent";
@@ -32,7 +33,14 @@ type Props = PageProps<"/[locale]/address/[address]/approvals">;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { address } = await params;
   const t = await getTranslations("entity.approvals");
-  return { title: t("metaTitle", { short: shortenId(address) }), robots: { index: false, follow: false } };
+  // F-237: the approvals card is the link's preview image on X and Telegram.
+  const images = /^0x[0-9a-fA-F]{40}$/.test(address) ? [`/api/v1/address/${address}/card`] : undefined;
+  return {
+    title: t("metaTitle", { short: shortenId(address) }),
+    robots: { index: false, follow: false },
+    openGraph: { images },
+    twitter: { card: "summary_large_image", images },
+  };
 }
 
 export default function ApprovalsPage({ params, searchParams }: Props) {
@@ -151,6 +159,11 @@ async function ApprovalsContent({
         tokenPath={localePath(locale, "/token")}
         addressPath={localePath(locale, "/address")}
         txPath={localePath(locale, "/tx")}
+      />
+      <ShareBar
+        path={localePath(locale, `/address/${result.address}/approvals`)}
+        image={`/api/v1/address/${result.address}/card`}
+        text={t("entity.share.addressText", { address: shortenId(result.address) })}
       />
     </div>
   );

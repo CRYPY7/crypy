@@ -3699,6 +3699,15 @@
       "modulesMore": "More modules are enabled than shown (the first 10 were read).",
       "how": "Read from the Safe contract on-chain just now. A Safe's setup doesn't show whether its signers are trustworthy."
     },
+    "share": {
+      "title": "Share this check",
+      "x": "Share on X",
+      "telegram": "Share on Telegram",
+      "image": "Open the image",
+      "note": "The image shows this check's results and date. It isn't a safety guarantee.",
+      "tokenText": "CRYPY security check of {symbol} on {chain}",
+      "addressText": "CRYPY approvals check of wallet {address}"
+    },
     "ens": {
       "primary": "Primary ENS name (set by the owner, checked both ways)"
     },

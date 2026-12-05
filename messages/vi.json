@@ -3699,6 +3699,15 @@
       "modulesMore": "Có nhiều mô-đun được bật hơn số hiển thị (đã đọc 10 mô-đun đầu).",
       "how": "Vừa đọc từ hợp đồng Safe trên chuỗi. Cấu hình của Safe không cho biết người ký có đáng tin hay không."
     },
+    "share": {
+      "title": "Chia sẻ lần kiểm tra này",
+      "x": "Chia sẻ lên X",
+      "telegram": "Chia sẻ lên Telegram",
+      "image": "Mở hình ảnh",
+      "note": "Hình ảnh cho thấy kết quả và ngày của lần kiểm tra này. Đây không phải là bảo đảm an toàn.",
+      "tokenText": "Kiểm tra bảo mật của CRYPY cho {symbol} trên {chain}",
+      "addressText": "Kiểm tra phê duyệt của CRYPY cho ví {address}"
+    },
     "ens": {
       "primary": "Tên ENS chính (do chủ sở hữu đặt, đã kiểm tra cả hai chiều)"
     },
