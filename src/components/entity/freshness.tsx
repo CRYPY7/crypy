@@ -187,6 +187,23 @@ export function SavedTag({ at, locale, text, pending }: { at: string; locale: st
 let reloadPending = false;
 
 /**
+ * U7 (2026-12-05): at most MAX_RELOADS automatic reloads per page address, and only while the tab is visible. Every
+ * reload is a new page request; when providers were slow, notices that came and went could keep a page reloading.
+ * After the last one the notice stays and the visitor's own Refresh button reads again.
+ */
+const MAX_RELOADS = 3;
+const reloadsByPage = new Map<string, number>();
+
+function mayReload(): boolean {
+  if (typeof document === "undefined" || document.visibilityState !== "visible") return false;
+  const page = window.location.pathname + window.location.search;
+  const count = reloadsByPage.get(page) ?? 0;
+  if (count >= MAX_RELOADS) return false;
+  reloadsByPage.set(page, count + 1);
+  return true;
+}
+
+/**
  * State 2: shown from an earlier reading while a slow fresh read finishes on the server. The page reloads itself a
  * few seconds later and then shows the new reading (the server keeps it ready for a minute).
  */
@@ -212,7 +229,7 @@ export function CheckingNotice({
     reloadPending = true;
     const id = setTimeout(() => {
       reloadPending = false;
-      router.refresh();
+      if (mayReload()) router.refresh();
     }, RELOAD_MS);
     return () => {
       clearTimeout(id);

@@ -82,7 +82,32 @@ export function normalizeIp(ip: string): string {
     .join(":")}::/64`;
 }
 
-export const searchLimiter = createRateLimiter({ limit: 30, windowMs: 60_000 });
+/**
+ * U8 (2026-12-05): several windows at once; a request is allowed only when every window allows it. A refused request
+ * still counts in the windows it passed, so hammering stays refused.
+ */
+export function combineLimiters(...checks: ((key: string, now?: number) => RateLimitResult)[]) {
+  return function check(key: string, now = Date.now()): RateLimitResult {
+    const results = checks.map((c) => c(key, now));
+    const refused = results.filter((r) => !r.allowed);
+    return {
+      allowed: refused.length === 0,
+      remaining: Math.min(...results.map((r) => r.remaining)),
+      retryAfterSeconds: refused.length ? Math.max(...refused.map((r) => r.retryAfterSeconds)) : 0,
+    };
+  };
+}
+
+const DAY_MS = 86_400_000;
+
+/**
+ * Lookup APIs (address, token, transaction, contract…): 30 a minute and, since U8, 600 a day per visitor. One address in
+ * Cloudflare's log made 2,390 requests in a day (2026-12-05); a person rarely needs more than a few dozen.
+ */
+export const searchLimiter = combineLimiters(
+  createRateLimiter({ limit: 30, windowMs: 60_000 }),
+  createRateLimiter({ limit: 600, windowMs: DAY_MS }),
+);
 /**
  * Endpoints answered from one shared cache (Gas Tracker): nearly free per call, and an open page polls every 12 s,
  * so they get their own, larger budget instead of using up a visitor's searches.
@@ -95,7 +120,15 @@ export const bulkLookupLimiter = createRateLimiter({ limit: 240, windowMs: 60_00
 export const previewLimiter = createRateLimiter({ limit: 15, windowMs: 60_000 });
 export const blocksLimiter = createRateLimiter({ limit: 30, windowMs: 60_000 });
 export const healthLimiter = createRateLimiter({ limit: 20, windowMs: 60_000 });
-export const pageLimiter = createRateLimiter({ limit: 60, windowMs: 60_000 });
+/**
+ * Result pages that read blockchains (address, its tabs, token, transaction, search). U8 (2026-12-05): 20 a minute and
+ * 300 a day per visitor (was 60 a minute with no daily cap). Pages a visitor opens again are mostly served from caches,
+ * but each still counts here, so the numbers leave room for real browsing.
+ */
+export const pageLimiter = combineLimiters(
+  createRateLimiter({ limit: 20, windowMs: 60_000 }),
+  createRateLimiter({ limit: 300, windowMs: DAY_MS }),
+);
 /** Batch Balance Scanner: one request = up to 100 addresses on one chain; a full 500 × 2 scan is 10 requests. */
 export const batchLimiter = createRateLimiter({ limit: 40, windowMs: 60_000 });
 /** Batch scan jobs: starting a scan (the job itself is limited by the scan manager's caps). */
