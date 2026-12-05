@@ -505,8 +505,45 @@ export const tokenCreatorCursors = pgTable("token_creator_cursors", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/**
+ * Token and LP Lock events read from CRYPY's lock contracts (config/token-creator.ts) by the background worker, for a
+ * lock's history. The lock's current state is always read from the contract itself; this table is only the history.
+ */
+export const lockEvents = pgTable(
+  "lock_events",
+  {
+    chain: text("chain").notNull(),
+    /** The lock contract (lower case). */
+    lock: text("lock").notNull(),
+    lockId: text("lock_id").notNull(),
+    /** "created", "extended", "transferred" or "withdrawn". */
+    kind: text("kind").notNull(),
+    txHash: text("tx_hash").notNull(),
+    logIndex: integer("log_index").notNull(),
+    block: bigint("block", { mode: "bigint" }).notNull(),
+    /** Block time. */
+    at: timestamp("at", { withTimezone: true }).notNull(),
+    /** created / withdrawn: raw token units (decimal string). */
+    amount: text("amount"),
+    /** created / extended: unix seconds. */
+    startTime: bigint("start_time", { mode: "number" }),
+    endTime: bigint("end_time", { mode: "number" }),
+    /** created: the withdrawal wallet; transferred: the new one; withdrawn: who received. Lower case. */
+    account: text("account"),
+    /** transferred: the previous withdrawal wallet; created: the creating wallet. Lower case. */
+    fromAccount: text("from_account"),
+    /** created: the locked token (lower case). */
+    token: text("token"),
+  },
+  (t) => [
+    uniqueIndex("lock_events_log").on(t.chain, t.txHash, t.logIndex),
+    index("lock_events_lock").on(t.chain, t.lock, t.lockId, t.block),
+  ],
+);
+
 export const schema = {
   createdTokens,
+  lockEvents,
   tokenCreatorCursors,
   workerStatus,
   scanLists,

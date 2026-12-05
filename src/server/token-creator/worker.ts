@@ -1,18 +1,28 @@
 import "server-only";
-import { configuredFactories } from "@/config/token-creator";
+import { configuredFactories, configuredLocks } from "@/config/token-creator";
+import { indexLocks } from "@/server/token-lock/reader";
 import { indexChain } from "./reader";
 import { verificationRound } from "./verify";
 
 /**
  * One Token Creator round of the background worker (every minute, owner process only): read new TokenCreated events
  * from CRYPY's factories, then work through due source verifications (at most 5 tokens a round). Does nothing until a
- * factory address is configured (config/token-creator.ts).
+ * factory address is configured (config/token-creator.ts). Also reads new events of CRYPY's lock contracts (lock
+ * history), once a lock address is configured.
  */
 export async function tokenCreatorRound(): Promise<{ found: number; verified: number; errors: string[] }> {
   const chains = [...new Set(configuredFactories().map((f) => f.chain))];
-  if (chains.length === 0) return { found: 0, verified: 0, errors: [] };
+  const lockChains = configuredLocks().map((l) => l.chain);
+  if (chains.length === 0 && lockChains.length === 0) return { found: 0, verified: 0, errors: [] };
   const errors: string[] = [];
   let found = 0;
+  for (const chain of lockChains) {
+    try {
+      await indexLocks(chain);
+    } catch {
+      errors.push(`${chain}: lock events not read`);
+    }
+  }
   for (const chain of chains) {
     try {
       found += await indexChain(chain);
@@ -21,6 +31,7 @@ export async function tokenCreatorRound(): Promise<{ found: number; verified: nu
     }
   }
   let verified = 0;
+  if (chains.length === 0) return { found, verified, errors };
   try {
     verified = await verificationRound();
   } catch {
@@ -30,5 +41,5 @@ export async function tokenCreatorRound(): Promise<{ found: number; verified: nu
 }
 
 export function tokenCreatorConfigured(): boolean {
-  return configuredFactories().length > 0;
+  return configuredFactories().length > 0 || configuredLocks().length > 0;
 }
