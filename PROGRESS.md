@@ -82,10 +82,23 @@ both factories and the shared fee base). Details, results and static-analysis no
   statements, branches and functions on `src/`; Slither 0.11.6 reviewed (no bugs); gas per template
   recorded. Web `pnpm lint` and `pnpm typecheck` still pass (ESLint now ignores the Solidity libraries).
 - Not done: Aderyn (no Windows build on this machine), fork tests and testnet run, audit, the Token and
-  LP Lock (C4). Nothing deployed to any chain.
+  LP Lock (C4) (built next, see below). Nothing deployed to any chain.
 - Owner decisions (2026-12-05): hard max fees 0.2 / 0.3 BNB and 0.06 / 0.1 ETH (in the deploy script);
   factory addresses may differ per chain; one-way rule from deploy, max wallet on buys only, pools never
   exempt and renounce opens trading are approved.
+
+## Token and LP Lock (C4) contract (2026-12-05, branch `token-creator`, local only)
+
+`contracts/token-creator/src/lock/CrypyLock.sol`, in the same Foundry project so it is audited with the
+Token Creator. Fee handling moved into a shared `src/fees/CrypyFeeBase.sol` (factories unchanged).
+
+- Built: time locks and linear vesting for any ERC-20 including v2 LP tokens; no withdrawal before
+  unlock; owner can only extend or transfer a lock; fee-on-transfer amounts recorded as received; locks
+  listed by token and by owner; optional native fee with the same timelock/guardian/Pro pass design.
+- Checked: `forge test` 191 passed / 0 failed (whole project); coverage 100% lines, statements, branches
+  and functions; Slither reviewed (no bugs); gas recorded in the README.
+- Not done: v3 LP positions (NFTs), rebasing tokens, native-coin locks (out of scope); Aderyn; fork
+  and testnet tests; audit. Open owner decision: lock fee and its hard maximum.
 
 ## Free vs Pro limits (2026-12-05, owner-approved plan "CRYPY — Free vs Pro limits")
 

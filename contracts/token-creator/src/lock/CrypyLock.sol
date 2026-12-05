@@ -118,9 +118,12 @@ contract CrypyLock is CrypyFeeBase {
         _locks.push(
             Lock({
                 token: token,
+                // forge-lint: disable-next-line(unsafe-typecast)
                 startTime: uint48(startTime),
+                // forge-lint: disable-next-line(unsafe-typecast)
                 endTime: uint48(endTime),
                 owner: owner,
+                // forge-lint: disable-next-line(unsafe-typecast)
                 createdAt: uint48(block.timestamp),
                 amount: received,
                 withdrawn: 0

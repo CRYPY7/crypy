@@ -1,10 +1,11 @@
-# CRYPY Token Creator — smart contracts (Phase 1)
+# CRYPY Token Creator and Token/LP Lock — smart contracts
 
-Contracts for CRYPY's Token Creator: two token templates (Standard and Tax), one factory per
-template, and a shared fee base. Built with Foundry on OpenZeppelin Contracts.
+Contracts for CRYPY's Token Creator — two token templates (Standard and Tax) and one factory per
+template — and the Token and LP Lock (roadmap C4), all sharing one fee base, so they can be audited in
+one round. Built with Foundry on OpenZeppelin Contracts.
 
 **Status: built and tested locally only.** Nothing has been deployed to any chain, testnet included.
-Not audited yet. The Token and LP Lock (C4) is the next step and is not in this folder yet.
+Not audited yet.
 
 ## Pinned versions
 
@@ -40,11 +41,13 @@ forge fmt --check src test script
 | `src/tokens/CrypyTokenBase.sol` | Shared base: ERC20 + ERC20Permit + ERC20Burnable + Ownable2Step, capped mint, decimals, supply rules |
 | `src/tokens/CrypyStandardToken.sol` | Standard template (the base, nothing added) |
 | `src/tokens/CrypyTaxToken.sol` | Tax template: taxes, tax wallets, pools, limits, cooldown, trading start, exempt list, rescue |
-| `src/factory/CrypyFactoryBase.sol` | Shared fee base: exact fee, treasury, Pro pass (EIP-712), pause, daily limit, CREATE2 deploy |
+| `src/fees/CrypyFeeBase.sol` | Shared fee base (factories and lock): exact fee, treasury, Pro pass (EIP-712), guardian pause, daily limit |
+| `src/factory/CrypyFactoryBase.sol` | Factory base: template code store and CREATE2 deploy, `TokenCreated` event |
 | `src/factory/CrypyStandardTokenFactory.sol` | Factory for the Standard template |
 | `src/factory/CrypyTaxTokenFactory.sol` | Factory for the Tax template |
 | `src/libraries/CrypyNameRules.sol` | Name and symbol checks used by both factories |
-| `script/DeployCrypyFactories.s.sol` | Deploy script (timelock + both factories). **Not run.** |
+| `src/lock/CrypyLock.sol` | Token and LP Lock: time locks and linear vesting for any ERC-20 |
+| `script/DeployCrypyFactories.s.sol` | Deploy script (timelock, both factories, lock). **Not run.** |
 | `test/` | `unit/`, `fuzz/`, `invariant/`, `gas/`, shared `utils/Fixtures.sol` |
 
 ## Design summary
@@ -129,20 +132,49 @@ whitelist-only trading, balance changes, proxy/upgrade.
   Sourcify verify every token against the same source. A test checks the stored bytes equal the
   compiled creation code. `tokenCode` is immutable.
 
+### Token and LP Lock (`CrypyLock`)
+
+* Locks any ERC-20, including Uniswap v2 / PancakeSwap v2 LP tokens (they are ERC-20). One contract
+  holds all locks; accounting is per token, so one token can never touch another token's balance.
+* Two shapes: a **time lock** (`startTime == endTime`: everything unlocks at that time) or **linear
+  vesting** (nothing until `startTime`, then evenly until `endTime`, rounding down). `startTime` can not
+  be in the past, `endTime` must be in the future, and unlock times fit in `uint48`.
+* **Nobody can withdraw before unlock.** Only the lock owner can withdraw, and only what has unlocked.
+  The contract's owner (timelock) and guardian (Safe) only control the creation fee: there is no
+  function for them, or anyone, to move locked tokens, and no rescue function.
+* The lock owner can only `extendLock` (both start and end may only move later, so no part of the lock
+  can ever unlock sooner) or `transferLock` to another wallet. A lock can be extended after it unlocked
+  (re-lock). After an extension, tokens already withdrawn are never asked back; the next withdrawal
+  waits until the new schedule passes the amount already taken.
+* **Fee-on-transfer tokens:** the lock records the balance increase it actually received (a CRYPY Tax
+  token whose exempt list does not include the lock pays its transfer tax on the way in, too).
+* **Readable on-chain:** `getLock(id)`, `lockCount()`, `locksByToken(token, offset, limit)` (oldest
+  first, closed locks kept as history), `locksByOwner(owner, offset, limit)`, `unlockedAmount(id)`,
+  `withdrawable(id)`, `totalLocked(token)`, plus `LockCreated`, `LockExtended`, `LockTransferred` and
+  `Withdrawn` events.
+* **Fee:** optional fee in the native coin through the same `CrypyFeeBase` as the factories (exact fee,
+  48-hour timelock owner, guardian, Pro pass, `ABSOLUTE_MAX_FEE`). Pausing stops new locks only;
+  withdrawals, extensions and transfers can never be paused. No daily limit is set for the lock.
+* Not upgradeable; every state-changing function is `nonReentrant` (tested with a token that re-enters).
+* **Out of scope for now:** Uniswap v3 / PancakeSwap v3 LP positions (NFTs, ERC-721), native coins,
+  and rebasing / elastic-supply tokens (a negative rebase could leave the last lock of that token
+  short). Tokens sent to the lock directly (not through `createLock`) are not tracked and stay there.
+
 ### Contract sizes (forge build --sizes)
 
 | Contract | Runtime (B) | Init code (B) |
 |---|---|---|
 | CrypyStandardToken | 5,207 | 7,988 |
 | CrypyTaxToken | 12,479 | 20,026 |
-| CrypyStandardTokenFactory | 7,843 | 17,833 |
-| CrypyTaxTokenFactory | 8,447 | 30,475 |
+| CrypyStandardTokenFactory | 7,849 | 17,845 |
+| CrypyTaxTokenFactory | 8,453 | 30,487 |
+| CrypyLock | 10,305 | 11,889 |
 
 All under the 24,576-byte runtime limit and the 49,152-byte init code limit.
 
 ## Test results (run 2026-12-05, forge 1.10.1)
 
-`forge test`: **152 tests passed, 0 failed** in 10 suites.
+`forge test`: **191 tests passed, 0 failed** in 14 suites.
 
 | Suite | Tests |
 |---|---|
@@ -150,21 +182,27 @@ All under the 24,576-byte runtime limit and the 49,152-byte init code limit.
 | `unit/CrypyTaxToken.t.sol` | 57 |
 | `unit/CrypyFactories.t.sol` | 44 (includes the 48-hour timelock flow) |
 | `unit/CrypyNameRules.t.sol` | 6 (2 fuzz) |
+| `unit/CrypyLock.t.sol` | 32 |
 | `unit/DeployScript.t.sol` | 5 (script run inside the local test EVM only) |
 | `fuzz/CrypyFuzz.t.sol` | 9 fuzz tests × 1,000 runs |
+| `fuzz/CrypyLockFuzz.t.sol` | 5 fuzz tests × 1,000 runs |
 | `invariant/CrypyTaxTokenInvariant.t.sol` | 6 invariants, 256 runs × depth 64 |
 | `invariant/CrypyStandardTokenInvariant.t.sol` | 3 invariants, 256 runs × depth 64 |
 | `invariant/CrypyFactoryInvariant.t.sol` | 4 invariants, 256 runs × depth 64 |
-| `gas/CrypyGas.t.sol` | 1 |
+| `invariant/CrypyLockInvariant.t.sol` | 5 invariants, 256 runs × depth 64 |
+| `gas/CrypyGas.t.sol`, `gas/CrypyLockGas.t.sol` | 1 + 1 |
 
 Invariants proved under random call sequences: total supply never above the cap; sum of balances
 equals total supply; tax wallets + receiver always equal the amount sent; a holder can always sell the
 max-transaction amount; no setting tightens after launch (taxes, limits, cooldown, pool/exempt
 removals, trading stays open); the token never holds tax; factories never hold coins; every fee reaches
-the treasury; fees never exceed the hard max; factories never own or hold created tokens.
+the treasury; fees never exceed the hard max; factories never own or hold created tokens. Lock: the
+held balance of every token always covers all its open locks (and `totalLocked` equals the sum); no lock
+ever paid out more than its ORIGINAL schedule allowed at that time (extensions only delay); only lock
+owners withdraw; every lock is listed under exactly its current owner and its token; no coins held.
 
-Coverage (`forge coverage --no-match-coverage "(test|script)/"`): **100% lines (339/339), 100%
-statements (466/466), 100% branches (102/102), 100% functions (64/64)** on all CRYPY code in `src/`.
+Coverage (`forge coverage --no-match-coverage "(test|script)/"`): **100% lines (427/427), 100%
+statements (583/583), 100% branches (121/121), 100% functions (84/84)** on all CRYPY code in `src/`.
 
 Not done yet (from the plan's test list): fork tests against real PancakeSwap / Uniswap state and the
 testnet run — both need RPC access and come with the testnet milestone.
@@ -173,39 +211,48 @@ testnet run — both need RPC access and come with the testnet milestone.
 
 | Action | Gas |
 |---|---|
-| Deploy CrypyStandardTokenFactory (incl. its code store) | 3,683,333 |
-| Deploy CrypyTaxTokenFactory (incl. its code store) | 6,424,626 |
-| `createToken` Standard, fixed supply, owner | 1,312,789 |
-| `createToken` Standard, capped mint | 1,288,155 |
-| `createToken` Tax, no taxes or limits | 2,888,742 |
-| `createToken` Tax, 3 wallets, pool, limits, cooldown | 3,117,045 |
+| Deploy CrypyStandardTokenFactory (incl. its code store) | 3,684,717 |
+| Deploy CrypyTaxTokenFactory (incl. its code store) | 6,426,037 |
+| Deploy CrypyLock | 2,451,552 |
+| `createToken` Standard, fixed supply, owner | 1,312,818 |
+| `createToken` Standard, capped mint | 1,288,184 |
+| `createToken` Tax, no taxes or limits | 2,888,771 |
+| `createToken` Tax, 3 wallets, pool, limits, cooldown | 3,117,074 |
 | Standard token transfer | 51,566 |
 | Tax token buy (3% tax, 3 wallets, cooldown) | 178,752 |
 | Tax token sell (5% tax, 3 wallets, cooldown) | 107,851 |
 | Tax token wallet send (1% tax) | 100,247 |
+| `createLock` time lock (first lock of that token and owner) | 299,791 |
+| `createLock` linear vesting (later lock) | 229,103 |
+| `extendLock` | 39,115 |
+| `transferLock` | 127,433 |
+| `withdraw` vesting, part | 81,949 |
+| `withdraw` time lock, all | 98,493 |
 
 Add 21,000 base gas plus calldata for the full transaction cost. The first buy of a wallet is the most
 expensive case because it creates new storage (cooldown record and tax wallet balances).
 
 ## Static analysis
 
-**Slither 0.11.6** (`slither . --filter-paths "lib/|test/|script/"`): 13 results, all reviewed; none is a
+**Slither 0.11.6** (`slither . --filter-paths "lib/|test/|script/"`): 23 results, all reviewed; none is a
 bug. Two earlier results were fixed (unindexed event addresses; an uninitialised local).
 
 | Detector | Where | Assessment |
 |---|---|---|
-| arbitrary-send-eth, low-level-calls | `CrypyFactoryBase._settle` | False positive: the destination is the treasury, set only by the timelocked owner. The call is the last step, behind `nonReentrant`; a failed send reverts everything (tested, including a re-entering treasury). |
+| arbitrary-send-eth, low-level-calls | `CrypyFeeBase._payTreasury` | False positive: the destination is the treasury, set only by the timelocked owner. The call is the last step, behind `nonReentrant`; a failed send reverts everything (tested, including a re-entering treasury). |
 | divide-before-multiply | `CrypyTaxToken._update` | Intended: the tax is split by share and the last wallet takes the remainder, so nothing is lost (fuzz + invariant tested). |
-| unused-return | `CrypyFactoryBase._takeOrder` (`ECDSA.tryRecover`) | Intended: the third value (error argument) is not needed; the error code and the recovered address are both checked. |
-| timestamp (4) | pass expiry, daily limit, trading auto-open, cooldown | Intended. Validator drift of a few seconds does not matter for 10-minute passes, a 30-day auto-open or a ≤60 s cooldown. |
+| unused-return | `CrypyFeeBase._takeOrder` (`ECDSA.tryRecover`) | Intended: the third value (error argument) is not needed; the error code and the recovered address are both checked. |
+| timestamp (9) | pass expiry, daily limit, trading auto-open, cooldown, lock unlock and vesting | Intended. Validator drift of a few seconds does not matter for 10-minute passes, a 30-day auto-open, a ≤60 s cooldown or lock schedules. |
+| unused-return (3) | `CrypyLock.createLock` / `transferLock` (`EnumerableSet.add` / `remove`) | Intended: the id is always new for `add` and always present for `remove`; the list invariant checks this under random sequences. |
+| incorrect-equality (2) | `CrypyLock.createLock` (`received == 0`), `withdraw` (`amount == 0`) | Intended zero checks, not balance-equality assumptions. |
 | assembly | `CrypyFactoryBase._initCode` | Reviewed: `extcodecopy` + `mcopy` into a freshly allocated `bytes`; marked memory-safe; covered by tests that compare deployed addresses and stored bytecode. |
-| cyclomatic-complexity (2) | `_takeOrder`, `_update` | Informational. Both are 100% branch-covered. |
+| cyclomatic-complexity (2) | `CrypyFeeBase._takeOrder`, `CrypyTaxToken._update` | Informational. Both are 100% branch-covered. |
 | too-many-digits (2) | factory constructors | False positive: it is the `type(Token).creationCode` literal. |
 
 **forge lint** (built into Foundry 1.10.1) on `src/`: remaining notes are `require-revert-in-loop`
 (input checks, intended), `block-timestamp` (as above), `divide-before-multiply` and
 `arbitrary-send-eth` (as above) and one `reentrancy-events` on `TokenCreated` (emitted after the
-CREATE2 deploy, which it must follow to know the address; the call is `nonReentrant`). Two safe casts
+CREATE2 deploy, which it must follow to know the address; the call is `nonReentrant`). Five safe casts
 are annotated.
 
 **Aderyn: not run.** Aderyn 0.6.8 ships no Windows build, and this machine has no WSL distribution,
@@ -215,7 +262,7 @@ Docker or Rust toolchain to run or build it. Run it on Linux/macOS or in CI befo
 ## Deploying (later, by the owner — never by CRYPY's server or Claude)
 
 The script deploys a `TimelockController` (48 h, the Safe as only proposer and executor, no admin)
-and both factories owned by it, with the Safe as guardian. It reads only addresses and amounts from
+and both factories and the lock owned by it, with the Safe as guardian. It reads only addresses and amounts from
 environment variables, and the signer comes from a hardware wallet flag — no private key is ever
 read from a file or variable. See the comment at the top of
 [script/DeployCrypyFactories.s.sol](script/DeployCrypyFactories.s.sol) for the variables.
@@ -232,6 +279,10 @@ Pro is 50% off: the server signs passes for half the fee. The daily limit defaul
 factory per UTC day (`CRYPY_DAILY_LIMIT` to change it). The factory addresses are different on each
 chain because the fees are constructor arguments; the owner decided identical addresses are not
 needed, so there is no initializer.
+
+**Open owner decision — lock fee.** The lock's fee and hard maximum are read from `CRYPY_LOCK_FEE` and
+`CRYPY_LOCK_MAX_FEE` and have no default on purpose (0 = free locks; the maximum can never be raised
+later).
 
 ## Notes for the UI and the scanner
 

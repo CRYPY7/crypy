@@ -6,9 +6,10 @@ import {TimelockController} from "@openzeppelin/contracts/governance/TimelockCon
 import {FeeConfig} from "../src/fees/CrypyFeeBase.sol";
 import {CrypyStandardTokenFactory} from "../src/factory/CrypyStandardTokenFactory.sol";
 import {CrypyTaxTokenFactory} from "../src/factory/CrypyTaxTokenFactory.sol";
+import {CrypyLock} from "../src/lock/CrypyLock.sol";
 
 /// @title DeployCrypyFactories
-/// @notice Deploys the 48-hour TimelockController and both CRYPY token factories.
+/// @notice Deploys the 48-hour TimelockController, both CRYPY token factories and the Token and LP Lock.
 ///
 /// NOT RUN YET. The owner runs it later from a hardware wallet; no key is ever written here or in a file:
 ///
@@ -30,6 +31,8 @@ import {CrypyTaxTokenFactory} from "../src/factory/CrypyTaxTokenFactory.sol";
 ///   CRYPY_TREASURY        receives every fee (a Safe, never a single wallet)
 ///   CRYPY_PASS_SIGNER     address of the server key that signs Pro passes (address(0) = passes off)
 ///   CRYPY_DAILY_LIMIT     optional; tokens per UTC day per factory (default 20 for the first 2 weeks; 0 = none)
+///   CRYPY_LOCK_FEE        lock fee in wei (OPEN OWNER DECISION; 0 = free locks), no default on purpose
+///   CRYPY_LOCK_MAX_FEE    lock hard maximum fee in wei, fixed forever (OPEN OWNER DECISION), no default
 contract DeployCrypyFactories is Script {
     uint256 public constant TIMELOCK_DELAY = 48 hours;
 
@@ -44,6 +47,7 @@ contract DeployCrypyFactories is Script {
         TimelockController timelock;
         CrypyStandardTokenFactory standardFactory;
         CrypyTaxTokenFactory taxFactory;
+        CrypyLock lock;
     }
 
     /// @notice Owner-approved fees per chain. 31337 is the local test chain (BNB Chain values).
@@ -66,6 +70,8 @@ contract DeployCrypyFactories is Script {
         address payable treasury = payable(vm.envAddress("CRYPY_TREASURY"));
         address passSigner = vm.envAddress("CRYPY_PASS_SIGNER");
         uint256 dailyLimit = vm.envOr("CRYPY_DAILY_LIMIT", uint256(20));
+        uint256 lockFee = vm.envUint("CRYPY_LOCK_FEE");
+        uint256 lockMaxFee = vm.envUint("CRYPY_LOCK_MAX_FEE");
 
         uint256 id = block.chainid;
         Fees memory fees = feesFor(id);
@@ -103,11 +109,23 @@ contract DeployCrypyFactories is Script {
                 dailyLimit: dailyLimit
             })
         );
+        d.lock = new CrypyLock(
+            FeeConfig({
+                owner: address(d.timelock),
+                guardian: safe,
+                treasury: treasury,
+                passSigner: passSigner,
+                maxFee: lockMaxFee,
+                fee: lockFee,
+                dailyLimit: 0
+            })
+        );
         vm.stopBroadcast();
 
         console.log("Chain id                 :", id);
         console.log("TimelockController (48h) :", address(d.timelock));
         console.log("CrypyStandardTokenFactory:", address(d.standardFactory));
         console.log("CrypyTaxTokenFactory     :", address(d.taxFactory));
+        console.log("CrypyLock                :", address(d.lock));
     }
 }

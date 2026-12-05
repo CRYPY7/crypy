@@ -15,6 +15,8 @@ contract DeployScriptTest is Test {
         vm.setEnv("CRYPY_SAFE", vm.toString(safe));
         vm.setEnv("CRYPY_TREASURY", vm.toString(treasury));
         vm.setEnv("CRYPY_PASS_SIGNER", vm.toString(signer));
+        vm.setEnv("CRYPY_LOCK_FEE", "10000000000000000"); // 0.01, test value only
+        vm.setEnv("CRYPY_LOCK_MAX_FEE", "50000000000000000"); // 0.05, test value only
     }
 
     function test_scriptWiresEverything() public {
@@ -33,6 +35,12 @@ contract DeployScriptTest is Test {
         assertEq(d.taxFactory.maxFee(), 0.3 ether);
         assertEq(d.taxFactory.dailyLimit(), 20);
         assertEq(d.timelock.getMinDelay(), 48 hours);
+        assertEq(d.lock.owner(), address(d.timelock));
+        assertEq(d.lock.guardian(), safe);
+        assertEq(d.lock.treasury(), treasury);
+        assertEq(d.lock.fee(), 0.01 ether);
+        assertEq(d.lock.maxFee(), 0.05 ether);
+        assertEq(d.lock.dailyLimit(), 0);
         assertTrue(d.timelock.hasRole(d.timelock.PROPOSER_ROLE(), safe));
         assertTrue(d.timelock.hasRole(d.timelock.EXECUTOR_ROLE(), safe));
         assertFalse(d.timelock.hasRole(d.timelock.DEFAULT_ADMIN_ROLE(), address(s)));
