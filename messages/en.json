@@ -7363,7 +7363,8 @@
       "moreClones": "{count, plural, one {# more look-alike token} other {# more look-alike tokens}} with Pro.",
       "marketPrice": "Your plan shows the price. Sign in free for liquidity, or get Pro for the chart, trades and full history.",
       "marketLiquidity": "Pro adds the price chart, recent trades and every trading pool.",
-      "txDetails": "Pro adds the full explanation: the apps and contracts involved, every action and transfer, and the technical view."
+      "txDetails": "Pro adds the full explanation: the apps and contracts involved, every action and transfer, and the technical view.",
+      "proTitle": "Unlock more with CRYPY Pro"
     }
   }
 }

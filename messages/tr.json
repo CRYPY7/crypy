@@ -7099,7 +7099,8 @@
       "moreClones": "Pro ile {count, plural, other {# benzer token daha}}.",
       "marketPrice": "Planınız fiyatı gösterir. Likidite için ücretsiz giriş yapın ya da grafik, işlemler ve tam geçmiş için Pro'ya geçin.",
       "marketLiquidity": "Pro; fiyat grafiğini, son işlemleri ve tüm işlem havuzlarını ekler.",
-      "txDetails": "Pro tam açıklamayı ekler: ilgili uygulamalar ve sözleşmeler, her eylem ve transfer ile teknik görünüm."
+      "txDetails": "Pro tam açıklamayı ekler: ilgili uygulamalar ve sözleşmeler, her eylem ve transfer ile teknik görünüm.",
+      "proTitle": "CRYPY Pro ile daha fazlasını açın"
     }
   }
 }

@@ -7099,7 +7099,8 @@
       "moreClones": "Thêm {count, plural, other {# token giả mạo}} với Pro.",
       "marketPrice": "Gói của bạn hiển thị giá. Đăng nhập miễn phí để xem thanh khoản, hoặc nâng lên Pro để xem biểu đồ, giao dịch và toàn bộ lịch sử.",
       "marketLiquidity": "Pro bổ sung biểu đồ giá, các giao dịch gần đây và mọi pool giao dịch.",
-      "txDetails": "Pro bổ sung phần giải thích đầy đủ: các ứng dụng và hợp đồng liên quan, mọi hành động và chuyển khoản, cùng chế độ xem kỹ thuật."
+      "txDetails": "Pro bổ sung phần giải thích đầy đủ: các ứng dụng và hợp đồng liên quan, mọi hành động và chuyển khoản, cùng chế độ xem kỹ thuật.",
+      "proTitle": "Mở khoá thêm với CRYPY Pro"
     }
   }
 }

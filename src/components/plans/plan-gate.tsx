@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { Notice } from "@/components/entity/entity-parts";
+import { ProUpsell } from "./pro-upsell";
 import { LIMITS, type Tier } from "@/lib/plans/plans";
 import { localePath } from "@/lib/routes";
-import { cn } from "@/lib/utils";
 import type { Locale } from "@/i18n/locales";
 
 /**
@@ -49,26 +48,25 @@ export async function DailyLimitNotice({
   );
 }
 
-/** A short "Pro adds …" line with a link to the Pro page. */
-export async function ProNote({ locale, text, className }: { locale: Locale; text: string; className?: string }) {
+/** What Pro adds at this spot, with a button to the Pro page (see `ProUpsell`). */
+export async function ProNote({
+  locale,
+  text,
+  className,
+  compact,
+}: {
+  locale: Locale;
+  text: string;
+  className?: string;
+  compact?: boolean;
+}) {
   const t = await getTranslations("plans.gate");
   return (
-    <p
-      className={cn(
-        "flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-dashed px-3 py-2 text-sm text-muted-foreground",
-        className,
-      )}
-      data-plan-gate=""
-    >
-      <Sparkles aria-hidden="true" className="size-4 shrink-0 text-primary" />
-      <span>{text}</span>
-      <Link
-        href={localePath(locale, "/pro")}
-        prefetch={false}
-        className="font-medium text-primary underline-offset-4 hover:underline"
-      >
-        {t("seePro")}
-      </Link>
-    </p>
+    <ProUpsell
+      strings={{ title: t("proTitle"), text, cta: t("seePro"), badge: t("proTag") }}
+      href={localePath(locale, "/pro")}
+      compact={compact}
+      className={className}
+    />
   );
 }

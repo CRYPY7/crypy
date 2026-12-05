@@ -1,6 +1,7 @@
 "use client";
 
-import { RefreshCw, Sparkles } from "lucide-react";
+import { ProUpsell } from "@/components/plans/pro-upsell";
+import { RefreshCw } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type enMessages from "@/../messages/en.json";
@@ -110,7 +111,7 @@ export function TokenMarket({
 }: {
   /** Owner decision 2026-12-05: free plans see the price (visitors) or price and liquidity (free accounts). */
   view?: PlanMarketView;
-  pro?: { text: string; link: string; href: string };
+  pro?: { title: string; text: string; link: string; badge: string; href: string };
   s: TokenMarketStrings;
   chain: string;
   chainName: string;
@@ -229,7 +230,7 @@ function MarketView({
   pro,
 }: {
   view: PlanMarketView;
-  pro?: { text: string; link: string; href: string };
+  pro?: { title: string; text: string; link: string; badge: string; href: string };
   s: TokenMarketStrings;
   data: MarketAnswer;
   chainName: string;
@@ -344,16 +345,7 @@ function MarketView({
       </dl>
 
       {view !== "full" && pro && (
-        <p
-          className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-dashed px-3 py-2 text-sm text-muted-foreground"
-          data-plan-gate=""
-        >
-          <Sparkles aria-hidden="true" className="size-4 shrink-0 text-primary" />
-          <span>{pro.text}</span>
-          <a href={pro.href} className="font-medium text-primary underline-offset-4 hover:underline">
-            {pro.link}
-          </a>
-        </p>
+        <ProUpsell strings={{ title: pro.title, text: pro.text, cta: pro.link, badge: pro.badge }} href={pro.href} />
       )}
       {view === "full" && (
         <>

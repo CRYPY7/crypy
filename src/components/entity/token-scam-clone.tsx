@@ -101,7 +101,8 @@ export async function ScamCloneCard({
           {match.evidence.length > limit && (
             <ProNote
               locale={locale}
-              className="mt-2"
+              compact
+              className="mt-3"
               text={t("plans.gate.moreClones", { count: match.evidence.length - limit })}
             />
           )}

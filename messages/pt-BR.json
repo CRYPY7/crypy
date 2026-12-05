@@ -7099,7 +7099,8 @@
       "moreClones": "Mais {count, plural, one {# token imitador} other {# tokens imitadores}} com o Pro.",
       "marketPrice": "Seu plano mostra o preço. Entre grátis para ver a liquidez, ou assine o Pro para o gráfico, as negociações e o histórico completo.",
       "marketLiquidity": "O Pro adiciona o gráfico de preços, as negociações recentes e todos os pools de negociação.",
-      "txDetails": "O Pro adiciona a explicação completa: os apps e contratos envolvidos, cada ação e transferência, e a visão técnica."
+      "txDetails": "O Pro adiciona a explicação completa: os apps e contratos envolvidos, cada ação e transferência, e a visão técnica.",
+      "proTitle": "Desbloqueie mais com o CRYPY Pro"
     }
   }
 }

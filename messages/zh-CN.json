@@ -7099,7 +7099,8 @@
       "moreClones": "升级 Pro 可查看另外 {count, plural, other {# 个仿冒代币}}。",
       "marketPrice": "你的方案显示价格。免费登录可查看流动性，或升级 Pro 查看图表、成交记录和完整历史。",
       "marketLiquidity": "Pro 增加价格图表、近期成交和所有交易池。",
-      "txDetails": "Pro 增加完整解释：涉及的应用和合约、每个操作和转账，以及技术视图。"
+      "txDetails": "Pro 增加完整解释：涉及的应用和合约、每个操作和转账，以及技术视图。",
+      "proTitle": "使用 CRYPY Pro 解锁更多"
     }
   }
 }
