@@ -31,6 +31,7 @@ import { ControlHistoryCard } from "./control-history";
 import { type MintPower, MintsCard } from "./token-mints";
 import { DeployerCard } from "./token-deployer";
 import { TopHoldersCard } from "./token-top-holders";
+import { ScamCloneCard } from "./token-scam-clone";
 import { ShareBar } from "./share-bar";
 import { CopyText } from "./tx-client";
 import { observe } from "@/server/outcomes/record";
@@ -240,6 +241,9 @@ export async function TokenSecuritySection({
         locale={locale}
         afterOwner={
           <>
+            <Suspense fallback={<div className="h-24 animate-pulse rounded-2xl border bg-muted/40" />}>
+              <ScamCloneCard chainKey={chainKey} address={address} locale={locale} />
+            </Suspense>
             <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl border bg-muted/40" />}>
               <ControlHistoryCard chainKey={chainKey} address={address} locale={locale} />
             </Suspense>

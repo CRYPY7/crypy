@@ -42,6 +42,7 @@ Last updated: 2026-12-05
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
 | Batch Scanner: balances at a past date or block (Pro)   | ✅ Built 2026-12-04: archive reads; owner check with a Pro account after the update                |
+| F-193 Scam-clone detector                               | ✅ Built 2026-12-05: code fingerprint vs. cited honeypot templates (heuristic)                     |
 | F-221 Token watchlist (local)                           | ✅ Built 2026-12-05: follow tokens in the browser; price, 24 h change, last-check badge            |
 | F-237 Shareable safety card                             | ✅ Built 2026-12-05: PNG cards for token checks and wallet approvals; X and Telegram share links   |
 | F-078 Gas cost for common actions                       | ✅ Built 2026-12-05: Gas Tracker table: v2 and v3 swaps apart, every cost in coin and USD          |
@@ -67,6 +68,28 @@ Last updated: 2026-12-05
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## F-193 Scam-clone detector: approach and build (2026-12-05, owner's morning list)
+
+- **What:** on the token Security tab, a heuristic card "Same code as known honeypots?": the token's runtime code is
+  fingerprinted (Solidity/Vyper metadata removed, every PUSH20–PUSH32 constant blanked so owners, routers, wallets
+  and immutables don't matter, then keccak256) and compared with a curated list of honeypot templates. A match shows
+  the evidence: each token the template was seen in, with the provider, its answer and the date, linked to its page.
+- **The list, from verifiable sources only (`src/config/scam-templates.json`, config, rebuilt by
+  `node scripts/build-scam-templates.mjs [pools]`):** tokens from recent PancakeSwap v2 / Uniswap v2 pools (read
+  from the factory on free public nodes) are fingerprinted and checked with Honeypot.is (free). A fingerprint becomes
+  a template only when 2+ different tokens with it were flagged as honeypots, none with it passed the simulated sale,
+  the failure wasn't just a pool too small for the sale (INSUFFICIENT_* reasons ignored), and GoPlus doesn't say any
+  of them can be sold. No paid API.
+- **Choices made:** strict rules over a long list (a false "clone of a honeypot" is worse than a miss); code under
+  1,000 bytes (proxies, minimal clones) is reported as "too small to compare" instead of matched; no match is never
+  called a sign of safety; when the list is empty the card says nothing was compared. First list (2026-12-05, 1,500 tokens of Ethereum pools checked; an earlier BNB Chain run found none that met the rules): 2 templates, one shared by 9 flagged tokens (all with a 94.75% sell tax), one by 2; GoPlus had no answer for these tokens, so the evidence shows Honeypot.is only. A short list matches few tokens: re-running the script (more pools, both chains) grows it.
+
+**Built (2026-12-05):** files `lib/security/code-fingerprint.ts`, `lib/security/scam-clone.ts` (`matchTemplate`),
+`config/scam-templates.{ts,json}`, `scripts/build-scam-templates.mjs`, adapter `getCodeFingerprint`,
+`cachedScamClone` (1 day), `components/entity/token-scam-clone.tsx` (first card after the owner section); texts in
+7 languages. Tests: new `tests/unit/scam-clone.test.ts` (6), new `tests/unit/scam-clone-live.test.ts` (LIVE=1, passed: listed tokens match their template through the adapter, USDC code doesn't), e2e `token-security.spec.ts` (card shown, honest
+no-match text).
 
 ## F-221 Token watchlist (local): approach and build (2026-12-05, owner's morning list)
 

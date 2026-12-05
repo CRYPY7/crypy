@@ -1,0 +1,108 @@
+{
+  "generatedAt": "2026-12-05",
+  "method": "Tokens of recent PancakeSwap v2 (BNB Chain) and Uniswap v2 (Ethereum) pools; fingerprints shared by 2+ tokens Honeypot.is flagged as honeypots and by none that passed its sale; GoPlus checked too.",
+  "templates": [
+    {
+      "id": "tpl-0698343d",
+      "fingerprint": "0x0698343dac4a2985058468411b4497fef85cac7a060a31361c170fdd8ebb4a0d",
+      "size": 24135,
+      "flaggedTokens": 2,
+      "firstSeen": "2026-12-05",
+      "evidence": [
+        {
+          "chain": "ethereum",
+          "token": "0x77265ee3f3385749416a25075408575a05d359dd",
+          "symbol": "ANLY",
+          "checks": [
+            {
+              "provider": "honeypot.is",
+              "honeypot": true,
+              "checkedAt": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "chain": "ethereum",
+          "token": "0xd1bd83fbb502a9ee5956dca89eefd7ebec85900b",
+          "symbol": "PAVO",
+          "checks": [
+            {
+              "provider": "honeypot.is",
+              "honeypot": true,
+              "checkedAt": "2026-12-05"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tpl-b478e38f",
+      "fingerprint": "0xb478e38f77cfaee416ffc646869d2253b60ac3814b891320c143ff38ec02add8",
+      "size": 5957,
+      "flaggedTokens": 9,
+      "firstSeen": "2026-12-05",
+      "evidence": [
+        {
+          "chain": "ethereum",
+          "token": "0x369aaaad7ce52db031ee35c0ac9f95303be1ab4c",
+          "symbol": "VIVID",
+          "checks": [
+            {
+              "provider": "honeypot.is",
+              "honeypot": true,
+              "checkedAt": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "chain": "ethereum",
+          "token": "0xaab7150b8d1559e58549f9822023ec8cce725a09",
+          "symbol": "VERTE",
+          "checks": [
+            {
+              "provider": "honeypot.is",
+              "honeypot": true,
+              "checkedAt": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "chain": "ethereum",
+          "token": "0xfd46ba51505bdaba0a24cecd001be2737e70aee4",
+          "symbol": "PULSE",
+          "checks": [
+            {
+              "provider": "honeypot.is",
+              "honeypot": true,
+              "checkedAt": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "chain": "ethereum",
+          "token": "0x608f74b3f5aee38114060cd0896a063042427f89",
+          "symbol": "APEXA",
+          "checks": [
+            {
+              "provider": "honeypot.is",
+              "honeypot": true,
+              "checkedAt": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "chain": "ethereum",
+          "token": "0xbd85a4debd1e7ce05550461bdd83c3e6f58d191d",
+          "symbol": "NOVAN",
+          "checks": [
+            {
+              "provider": "honeypot.is",
+              "honeypot": true,
+              "checkedAt": "2026-12-05"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -13,6 +13,8 @@ import type { ControlHistory } from "@/lib/security/control-history";
 import type { MintHistory } from "@/lib/security/mints";
 import type { DeployerInfo } from "@/lib/security/deployer";
 import type { SafeInfo } from "@/lib/safe/types";
+import { type CloneCheck, matchTemplate } from "@/lib/security/scam-clone";
+import { scamTemplates } from "@/config/scam-templates";
 import { isEnsName } from "@/lib/search/classify";
 import { ensAddressOf } from "./ens";
 import { type ResolveResult, resolveSearch } from "./resolve";
@@ -216,6 +218,27 @@ export async function cachedSafe(chainKey: string, address: string): Promise<Saf
   const parsed = found.adapter.parseAddress(address);
   if (!parsed || parsed.checksumValid === false) return null;
   return found.adapter.getSafe(found.chain, parsed.normalized);
+}
+
+/** Scam-clone check (F-193): the token's code fingerprint against the known honeypot templates. */
+export async function cachedScamClone(chainKey: string, address: string): Promise<CloneCheck | null> {
+  "use cache";
+  cacheLife({ stale: 3_600, revalidate: 86_400, expire: 604_800 });
+  const found = adapterFor(chainKey);
+  if (!found?.adapter.getCodeFingerprint || !found.chain.capabilities.tokenSecurity) return null;
+  const parsed = found.adapter.parseAddress(address);
+  if (!parsed || parsed.checksumValid === false) return null;
+  const fp = await found.adapter.getCodeFingerprint(found.chain, parsed.normalized);
+  const base = {
+    chain: found.chain.key,
+    address: parsed.normalized.toLowerCase(),
+    checkedAt: Date.now(),
+    templates: scamTemplates.length,
+  };
+  if (fp === "no-code") return { ...base, status: "no-code", fingerprint: null, template: null };
+  if (!fp) return { ...base, status: "small", fingerprint: null, template: null };
+  const template = matchTemplate(fp, scamTemplates);
+  return { ...base, status: template ? "match" : "no-match", fingerprint: fp.hash, template };
 }
 
 /** The newest complete report at most 6 hours old: CRYPY's saved one, or the curated token's daily check. */

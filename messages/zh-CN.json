@@ -3292,6 +3292,21 @@
         "noEvidence": "未检查：交易测试无法运行，也没有外部数据。",
         "note": "“未发现”表示这些检查都没有发现，并不表示代币安全。所有者可以在检查后更改设置。",
         "noProvider": "{provider} 没有该代币的数据。"
+      },
+      "scamClone": {
+        "title": "与已知骗局代码相同",
+        "match": "该代币的代码与已知貔貅（honeypot）模板 {id} 一致，该模板见于 {count} 个被标记为貔貅的代币。",
+        "matchMeans": "用此模板创建的代币在检查时无法卖出。代码相同强烈表明是同一陷阱，但其设置可能不同。",
+        "evidence": "证据：代码相同的代币",
+        "thisToken": "本代币",
+        "checkFlagged": "{provider}：貔貅（{date}）",
+        "checkNotFlagged": "{provider}：未标记（{date}）",
+        "noMatch": "代码与 {count} 个已知貔貅模板均不一致。大多数骗局不在此列表中，因此这并不代表安全。",
+        "listEmpty": "CRYPY 的已知貔貅模板列表目前为空，因此未作比较。这并不代表安全。",
+        "small": "代码太小，无法比较（通常是运行其他代码的代理合约），因此未作比较。",
+        "noCode": "该地址没有合约代码。",
+        "unavailable": "暂时无法读取代码。",
+        "how": "比较方式：去除元数据、地址和固定值后的合约代码，与 {date} 根据 Honeypot.is 标记为貔貅的代币构建的模板进行比较（也经 GoPlus 检查）。"
       }
     },
     "tabs": {

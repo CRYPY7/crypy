@@ -2,6 +2,8 @@ import { expect, test } from "@playwright/test";
 
 /** Token security (live data from BNB Chain, Ethereum, GoPlus and Sourcify). */
 test("token page shows the security report with evidence labels and no safe verdict", async ({ page }) => {
+  // The page streams many cards; under load (or cold caches) it can take more than the default 30 s.
+  test.setTimeout(90_000);
   await page.goto("/en/token/bsc/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82");
   const main = page.locator("#main");
   await expect(main.getByRole("heading", { name: "Trade test" })).toBeVisible({ timeout: 30_000 });
@@ -35,6 +37,11 @@ test("token page shows the security report with evidence labels and no safe verd
       "href",
       /\/en\/address\/0x/,
     );
+  // F-193: CAKE's code is compared with the known honeypot templates (a heuristic; no match isn't "safe").
+  const clone = main.getByTestId("token-scam-clone");
+  await expect(main.getByRole("heading", { name: "Same code as known scams" })).toBeVisible({ timeout: 60_000 });
+  await expect(clone).toHaveAttribute("data-status", "no-match");
+  await expect(clone).toContainText(/this isn't a sign of safety|nothing was compared/);
   // F-237: share links carry the page; the card image is the token's own PNG.
   const share = main.getByTestId("share-bar");
   await expect(share.getByRole("link", { name: "Share on X" })).toHaveAttribute(

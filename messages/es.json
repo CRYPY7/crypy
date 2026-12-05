@@ -3292,6 +3292,21 @@
         "noEvidence": "Sin comprobar: la prueba de trading no pudo ejecutarse y no hay respuesta externa.",
         "note": "«No encontrado» significa que ninguna de estas comprobaciones lo encontró, no que el token sea seguro. Los propietarios pueden cambiar ajustes después de una comprobación.",
         "noProvider": "{provider} no tenía respuesta para este token."
+      },
+      "scamClone": {
+        "title": "Mismo código que estafas conocidas",
+        "match": "El código de este token coincide con la plantilla de honeypot conocida {id}, hallada en {count} tokens marcados como honeypot.",
+        "matchMeans": "Los tokens hechos con esta plantilla no se podían vender cuando se comprobaron. El mismo código sugiere con fuerza la misma trampa, aunque su configuración puede variar.",
+        "evidence": "Pruebas: tokens con el mismo código",
+        "thisToken": "este token",
+        "checkFlagged": "{provider}: honeypot ({date})",
+        "checkNotFlagged": "{provider}: no marcado ({date})",
+        "noMatch": "El código no coincide con ninguna de las {count} plantillas de honeypot conocidas. La mayoría de las estafas no están en esta lista, así que esto no es señal de seguridad.",
+        "listEmpty": "La lista de CRYPY de plantillas de honeypot conocidas está vacía ahora, así que no se comparó nada. Esto no es señal de seguridad.",
+        "small": "El código es demasiado pequeño para comparar (a menudo un proxy que ejecuta otro código), así que no se comparó.",
+        "noCode": "No hay código de contrato en esta dirección.",
+        "unavailable": "No se pudo leer el código ahora.",
+        "how": "Cómo comparamos: el código del contrato sin sus metadatos, direcciones ni valores fijos, frente a plantillas creadas el {date} a partir de tokens que Honeypot.is marcó como honeypot (también comprobados con GoPlus)."
       }
     },
     "tabs": {

@@ -3292,6 +3292,21 @@
         "noEvidence": "Chưa kiểm tra: giao dịch thử không chạy được và không có câu trả lời từ bên ngoài.",
         "note": "“Không thấy” nghĩa là không kiểm tra nào ở đây tìm thấy, không có nghĩa token an toàn. Chủ sở hữu có thể đổi cài đặt sau khi kiểm tra.",
         "noProvider": "{provider} không có câu trả lời cho token này."
+      },
+      "scamClone": {
+        "title": "Mã giống các vụ lừa đảo đã biết",
+        "match": "Mã của token này trùng với mẫu honeypot đã biết {id}, được tìm thấy ở {count} token bị đánh dấu là honeypot.",
+        "matchMeans": "Các token tạo từ mẫu này không bán được khi được kiểm tra. Cùng một mã cho thấy rất có thể là cùng một cái bẫy, dù cài đặt có thể khác.",
+        "evidence": "Bằng chứng: các token có cùng mã",
+        "thisToken": "token này",
+        "checkFlagged": "{provider}: honeypot ({date})",
+        "checkNotFlagged": "{provider}: không bị đánh dấu ({date})",
+        "noMatch": "Mã không trùng với mẫu nào trong {count} mẫu honeypot đã biết. Phần lớn các vụ lừa đảo không có trong danh sách này, nên đây không phải là dấu hiệu an toàn.",
+        "listEmpty": "Danh sách mẫu honeypot đã biết của CRYPY hiện đang trống, nên chưa so sánh được gì. Đây không phải là dấu hiệu an toàn.",
+        "small": "Mã quá nhỏ để so sánh (thường là proxy chạy mã khác), nên không được so sánh.",
+        "noCode": "Không có mã hợp đồng tại địa chỉ này.",
+        "unavailable": "Hiện không đọc được mã.",
+        "how": "Cách chúng tôi so sánh: mã của hợp đồng đã bỏ siêu dữ liệu, địa chỉ và giá trị cố định, so với các mẫu được tạo ngày {date} từ những token Honeypot.is đánh dấu là honeypot (cũng đã kiểm tra bằng GoPlus)."
       }
     },
     "tabs": {

@@ -115,6 +115,8 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
     checks and wallet approvals with their date, X and Telegram share links, used as the pages' preview image.
 36. **Token watchlist, local (F-221)** (owner's morning list 2026-12-05): ✅ built 2026-12-05 — follow tokens in
     the browser with price, 24 h change and the last security check's headline.
+37. **Scam-clone detector (F-193)** (owner's morning list 2026-12-05): ✅ built 2026-12-05 — bytecode fingerprint
+    compared with honeypot templates found by Honeypot.is and GoPlus, with the evidence; heuristic.
 
 ### Stage L — later
 

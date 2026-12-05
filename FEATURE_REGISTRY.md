@@ -107,6 +107,9 @@ make). The checklist decides the order; this registry keeps the catalog statuses
 - **Token watchlist (local), built 2026-12-05 (F-221 → Existing, owner's morning list):** a star on token pages
   follows the token in this browser; the Watchlist tool lists them with price, 24 h change and the last check's
   headline. See ARCHITECTURE.md §12zx.
+- **Scam-clone detector, built 2026-12-05 (F-193 → Existing, owner's morning list):** the token's code fingerprint
+  compared with a cited list of honeypot templates; a match shows the flagged tokens and each provider's answer.
+  See ARCHITECTURE.md §12zy.
 - **Top holders, built 2026-12-05 (F-065 → Existing, owner's morning list):** the token Security tab lists the 20
   largest holders from CRYPY's own Holder Snapshot (on a click, within the plan's daily snapshots), labelled (pool,
   lock contract, burn, exchange wallet, contract) with the top-10 share without pools, burns and lockers. See

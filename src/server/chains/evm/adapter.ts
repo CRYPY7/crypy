@@ -8,6 +8,7 @@ import { getEvmMints } from "./mints";
 import { getEvmDeployer } from "./deployer";
 import { getEvmSafe } from "./safe";
 import { getEvmTokenQuotes } from "./token-quotes";
+import { codeFingerprint } from "@/lib/security/code-fingerprint";
 import "server-only";
 import { getEvmBalances, holdsCommonToken } from "./balances";
 import { type Hex, type PublicClient, erc20Abi, getAddress, isAddress } from "viem";
@@ -191,6 +192,13 @@ export const evmAdapter: ChainFamilyAdapter = {
   getSafe(chain, address) {
     return getEvmSafe(chain, address);
   },
+
+  async getCodeFingerprint(chain, address) {
+    const code = await getEvmClient(chain).getCode({ address: getAddress(address.toLowerCase()) });
+    if (!code || code === "0x") return "no-code";
+    return codeFingerprint(code);
+  },
+
   async lookupTransaction(chain, hash): Promise<TxLookup | null> {
     const client = getEvmClient(chain);
     const tx = await client.getTransaction({ hash: hash as Hex }).catch((error: unknown) => {

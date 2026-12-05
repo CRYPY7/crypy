@@ -3292,6 +3292,21 @@
         "noEvidence": "Kontrol edilmedi: işlem testi çalışamadı ve dış kaynaktan yanıt yok.",
         "note": "“Bulunmadı”, bu kontrollerin hiçbirinin bulamadığı anlamına gelir; tokenin güvenli olduğu anlamına gelmez. Sahipler kontrolden sonra ayarları değiştirebilir.",
         "noProvider": "{provider} bu token için yanıt vermedi."
+      },
+      "scamClone": {
+        "title": "Bilinen dolandırıcılıklarla aynı kod",
+        "match": "Bu token'ın kodu, honeypot olarak işaretlenmiş {count} token'da bulunan bilinen honeypot şablonu {id} ile eşleşiyor.",
+        "matchMeans": "Bu şablonla yapılan token'lar kontrol edildiğinde satılamıyordu. Aynı kod büyük olasılıkla aynı tuzağa işaret eder, ancak ayarları farklı olabilir.",
+        "evidence": "Kanıt: aynı koda sahip token'lar",
+        "thisToken": "bu token",
+        "checkFlagged": "{provider}: honeypot ({date})",
+        "checkNotFlagged": "{provider}: işaretlenmedi ({date})",
+        "noMatch": "Kod, bilinen {count} honeypot şablonundan hiçbiriyle eşleşmiyor. Dolandırıcılıkların çoğu bu listede yok, bu yüzden bu bir güvenlik işareti değildir.",
+        "listEmpty": "CRYPY'nin bilinen honeypot şablonları listesi şu anda boş, bu yüzden hiçbir karşılaştırma yapılmadı. Bu bir güvenlik işareti değildir.",
+        "small": "Kod karşılaştırmak için çok küçük (çoğunlukla başka kodu çalıştıran bir proxy), bu yüzden karşılaştırılmadı.",
+        "noCode": "Bu adreste sözleşme kodu yok.",
+        "unavailable": "Kod şu anda okunamadı.",
+        "how": "Nasıl karşılaştırıyoruz: sözleşmenin meta verisi, adresleri ve sabit değerleri çıkarılmış kodu; Honeypot.is'in honeypot olarak işaretlediği token'lardan {date} tarihinde oluşturulan şablonlarla karşılaştırılır (GoPlus ile de kontrol edildi)."
       }
     },
     "tabs": {

@@ -3292,6 +3292,21 @@
         "noEvidence": "Not checked: the trade test couldn't run and no outside answer is available.",
         "note": "\"Not found\" means none of these checks found it, not that the token is safe. Owners can change settings after a check.",
         "noProvider": "{provider} had no answer for this token."
+      },
+      "scamClone": {
+        "title": "Same code as known scams",
+        "match": "This token's code matches known honeypot template {id}, found in {count} tokens flagged as honeypots.",
+        "matchMeans": "Tokens made from this template couldn't be sold when they were checked. The same code strongly suggests the same trap, though its settings may differ.",
+        "evidence": "Evidence: tokens with the same code",
+        "thisToken": "this token",
+        "checkFlagged": "{provider}: honeypot ({date})",
+        "checkNotFlagged": "{provider}: not flagged ({date})",
+        "noMatch": "The code doesn't match any of the {count} known honeypot templates. Most scams aren't on this list, so this isn't a sign of safety.",
+        "listEmpty": "CRYPY's list of known honeypot templates is empty right now, so nothing was compared. This isn't a sign of safety.",
+        "small": "The code is too small to compare (often a proxy that runs other code), so it wasn't compared.",
+        "noCode": "There's no contract code at this address.",
+        "unavailable": "The code couldn't be read right now.",
+        "how": "How we compare: the contract's code without its metadata, addresses and fixed values, against templates built on {date} from tokens Honeypot.is flagged as honeypots (GoPlus checked too)."
       }
     },
     "tabs": {

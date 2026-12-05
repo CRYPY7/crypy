@@ -4,6 +4,7 @@ import type { GasFacts } from "@/lib/gas/compute";
 import type { ControlHistory } from "@/lib/security/control-history";
 import type { MintHistory } from "@/lib/security/mints";
 import type { DeployerInfo } from "@/lib/security/deployer";
+import type { CodeFingerprint } from "@/lib/security/code-fingerprint";
 import type { SafeInfo } from "@/lib/safe/types";
 import type { TokenSecurityFacts } from "@/lib/security/types";
 import type { ChainConfig, ChainFamily, ChainKey } from "@/config/chains";
@@ -467,6 +468,8 @@ export interface ChainFamilyAdapter {
   getMints?(chain: ChainConfig, address: string): Promise<MintHistory>;
   /** Who created a contract (F-069); chains with the tokenSecurity capability. */
   getDeployer?(chain: ChainConfig, address: string): Promise<DeployerInfo>;
+  /** The contract's code fingerprint for the scam-clone check (F-193); "no-code" for wallets, null if too small. */
+  getCodeFingerprint?(chain: ChainConfig, address: string): Promise<CodeFingerprint | null | "no-code">;
   /** Safe multisig facts (F-166) read on-chain; null when the address isn't a Safe. */
   getSafe?(chain: ChainConfig, address: string): Promise<SafeInfo | null>;
   /** Token prices now and about 24 hours ago (F-221), keyed by lower-case address. */
