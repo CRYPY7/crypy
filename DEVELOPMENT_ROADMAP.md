@@ -563,7 +563,7 @@ Translations (wave 1, owner decision 2026-11-23: Spanish, Portuguese (Brazil), C
 
 ## After V1 — revenue phases (approved 2026-11-19)
 
-Two ways to pay for every paid feature: pay as you go (on-chain fee per transaction / prepaid credits for off-chain tools) or a monthly/yearly plan. Basic safety stays free.
+Two ways to pay for every paid feature: pay as you go (on-chain fee per transaction / prepaid credits for off-chain tools) or a monthly/yearly plan. Basic safety is always free, within daily limits (owner decision 2026-12-05; serious warnings and single revokes are never limited).
 
 - **Phase A — low-risk earnings.** Gate: V1 live + legal and tax advice. CRYPY Pro, batch revoke, holder snapshot, bulk address scan (large lists, saved lists, scheduled re-scans on top of the free M4.5 tool), hardware-wallet affiliate links, crypto payments and credits.
 - **Phase B — on-chain fee tools.** Gate: contracts independently audited + multi-sig treasury set up. Multisender (real distributions only, token scan + anti-dusting), airdrop claim pages, liquidity and token lock with vesting, wallet migration, **safe token creator** (safe template only: no hidden mint/blacklist/pause, capped fixed tax, auto-verified source, lock prompt); signed discount passes for plan holders.
