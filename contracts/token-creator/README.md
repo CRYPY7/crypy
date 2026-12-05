@@ -292,6 +292,14 @@ No private key, seed phrase or keystore password goes into any file, variable or
 2. **Deployer wallet.** A hardware wallet (Ledger or Trezor) account used only for testnets. On Ledger,
    open the Ethereum app and allow blind signing (contract deployment needs it); the same app signs
    for BSC testnet.
+
+   **Testnet only, without a hardware wallet:** a test-only wallet can sign from Foundry's encrypted
+   keystore instead. The script takes its signer from the command line (`vm.startBroadcast()` with no
+   key), so `--account <name>` works the same as `--ledger`. Import once, typing the key only into the
+   hidden prompt in your own terminal (never into a file, a variable, a chat or a command line):
+   `cast wallet import crypy-testnet --interactive`. Foundry stores it encrypted in
+   `%USERPROFILE%\.foundry\keystores` and asks for its password on each broadcast. Never use this for a
+   mainnet wallet.
 3. **Admin and treasury.**
    * Sepolia: create a test Safe in the Safe app (the same 2-of-3 shape as mainnet is a good rehearsal).
    * BSC testnet: use a test Safe if the Safe app supports the network at the time; otherwise a plain
@@ -301,8 +309,9 @@ No private key, seed phrase or keystore password goes into any file, variable or
    * Pass signer: the **address** of a new test-only server key (never the mainnet key; passes can be
      switched off by leaving it `0x0000000000000000000000000000000000000000`).
 4. **Test coins.** Get tBNB from the official BNB Chain testnet faucet and Sepolia ETH from a Sepolia
-   faucet. Deployment uses about 15 million gas in total (timelock, two factories with their code
-   stores, lock); about 0.05 tBNB / 0.05 Sepolia ETH is plenty at normal testnet gas prices.
+   faucet. Deployment uses about 15 million gas in total on BSC testnet and about 99 million on Sepolia
+   (timelock, two factories with their code stores, lock; see the dry-run results in step 7); about
+   0.05 tBNB / 0.05 Sepolia ETH is plenty at normal testnet gas prices.
 5. **Settings** (addresses only, no secrets), in the same terminal:
    ```bash
    export CRYPY_SAFE=0x...          # test Safe or test wallet (guardian + timelock proposer/executor)
@@ -321,6 +330,20 @@ No private key, seed phrase or keystore password goes into any file, variable or
 7. **Deploy:** the same command plus `--broadcast`, then confirm each transaction on the hardware
    wallet screen (4 transactions: timelock, standard factory, tax factory, lock). Add
    `--verify --verifier sourcify` to verify the source on Sourcify where the chain is supported.
+   On BSC testnet also add `--legacy --with-gas-price 1gwei`: Foundry's own estimate there is a 1-wei
+   tip, which validators may leave pending.
+
+   **Windows (PowerShell).** Foundry is in `%USERPROFILE%\.foundry\bin`. If `forge --version` isn't
+   found in a new PowerShell window, add it for your user once, then open a new window:
+   `[Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$env:USERPROFILE\.foundry\bin", "User")`.
+   Set the addresses with `$env:CRYPY_SAFE = "0x..."` (and so on) in the same window as the `forge` command.
+
+   **Dry-run results (2026-12-05, Foundry 1.10.1, simulation only):** both testnets succeed.
+   BSC testnet: about 14.2 million gas for the 4 transactions (node estimates: timelock 1.6M,
+   standard factory 3.7M, tax factory 6.5M, lock 2.5M), about 0.018 tBNB at 1 gwei. Sepolia charges
+   about 7 times more gas for contract creation (node estimates: 11.0M, 25.7M, 45.4M, 16.9M, about
+   99M in all, block limit 200M), still only about 0.0005 ETH at its gas price that day; keep at least
+   0.01 Sepolia ETH in case the price rises.
 8. **Check what was deployed** (read-only calls):
    ```bash
    cast call <standardFactory> "owner()(address)" --rpc-url <rpc>      # = timelock
