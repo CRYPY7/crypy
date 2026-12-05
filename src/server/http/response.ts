@@ -28,6 +28,15 @@ export type ApiResult<T> =
 
 const noStore = { "Cache-Control": "no-store" };
 
+/**
+ * For answers that are the same for every visitor (gas fees, a token's security report, a token's market): Cloudflare
+ * (with a Cache Rule that respects the origin's cache time) and other shared caches may keep them for `seconds`, so
+ * repeat requests never reach the server or the node providers. Browsers don't keep them (max-age=0).
+ */
+export function edgeCache(seconds: number): Record<string, string> {
+  return { "Cache-Control": `public, max-age=0, s-maxage=${seconds}, stale-while-revalidate=${seconds}` };
+}
+
 export function ok<T>(data: T, meta: Omit<ApiMeta, "fetchedAt"> & { fetchedAt?: string }, init?: ResponseInit) {
   const body: ApiResult<T> = { ok: true, data, meta: { fetchedAt: new Date().toISOString(), ...meta } };
   return Response.json(body, { ...init, headers: { ...noStore, ...init?.headers } });

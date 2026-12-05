@@ -2,7 +2,7 @@ import { type NextRequest } from "next/server";
 import { getChain } from "@/config/chains";
 import { isTimeframe } from "@/lib/market/trades";
 import { classifyMarket } from "@/lib/outcomes/classify";
-import { fail, ok } from "@/server/http/response";
+import { edgeCache, fail, ok } from "@/server/http/response";
 import { MarketUnavailable, tokenMarket } from "@/server/market/service";
 import { observe } from "@/server/outcomes/record";
 import { clientKey, sharedCacheLimiter } from "@/server/rate-limit";
@@ -33,7 +33,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       (r) => (r ? classifyMarket(r) : { outcome: "full", reasons: [] }),
     );
     if (!answer) return fail("NOT_FOUND");
-    return ok(answer, { sources: ["rpc", "alchemy-transfers"] });
+    return ok(answer, { sources: ["rpc", "alchemy-transfers"] }, { headers: edgeCache(15) });
   } catch (error) {
     if (error instanceof MarketUnavailable && error.reason !== "error") {
       return ok({ unavailable: error.reason }, { sources: [] });

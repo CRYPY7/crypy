@@ -1,6 +1,6 @@
 import { type NextRequest } from "next/server";
 import { getChain } from "@/config/chains";
-import { fail, ok } from "@/server/http/response";
+import { edgeCache, fail, ok } from "@/server/http/response";
 import { clientKey, searchLimiter } from "@/server/rate-limit";
 import { cachedTokenSecurity } from "@/server/services/lookups";
 import { observe } from "@/server/outcomes/record";
@@ -18,7 +18,12 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   try {
     const report = await observe("token-security", () => cachedTokenSecurity(chain, address), classifyTokenSecurity);
     if (!report) return fail("NOT_FOUND");
-    return ok(report, { sources: ["rpc", "simulation", ...(report.facts.external ? ["goplus"] : []), "sourcify"] });
+    return ok(
+      report,
+      { sources: ["rpc", "simulation", ...(report.facts.external ? ["goplus"] : []), "sourcify"] },
+      // A saved report shown while a fresh one is read must not be kept at the edge.
+      report.savedAt ? undefined : { headers: edgeCache(300) },
+    );
   } catch {
     return fail("UPSTREAM_UNAVAILABLE");
   }
