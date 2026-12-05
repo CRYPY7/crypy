@@ -2762,6 +2762,24 @@
         "unavailable": "Basım geçmişi şu anda okunamadı.",
         "eventNote": "Transfer olayı olmadan oluşturulan tokenlar (bazı eski tokenlar, ör. USDT'nin ihracı) burada görünmez."
       },
+      "deployer": {
+        "title": "Bu tokenı kim oluşturdu",
+        "created": "Oluşturuldu",
+        "block": "Blok {block}",
+        "dateUnknown": "Tarih bilinmiyor",
+        "creator": "Oluşturan",
+        "factory": "Bir sözleşme (fabrika) aracılığıyla",
+        "tx": "Oluşturma işlemi",
+        "creatorUnknown": "Oluşturma işlemi {block} numaralı blokta bulunamadı (olay yaymayan başka bir sözleşme tarafından oluşturuldu).",
+        "others": "Bu cüzdanın oluşturduğu diğer sözleşmeler",
+        "othersNone": "Bu cüzdanın ilk {count} işleminde oluşturduğu başka sözleşme yok.",
+        "othersMore": "Daha fazlası olabilir: bu cüzdanın yalnızca ilk {count} işlemi okundu.",
+        "othersUnavailable": "Alchemy olmadan bu cüzdanın diğer sözleşmeleri aranamaz.",
+        "noArchive": "Oluşturan burada bulunamıyor: oluşturma bloğunu bulmak, eski blokzincir durumunu saklayan bir düğüm gerektirir.",
+        "notContract": "Bu adreste sözleşme kodu yok.",
+        "how": "Sözleşmenin önceki bloklardaki kodu, ardından o bloğun işlemleri okunarak bulundu.",
+        "unavailable": "Oluşturan şu anda okunamadı."
+      },
       "allChecks": "Tüm kontroller ({count})",
       "showAll": "{count} kontrolün hepsini göster",
       "checks": {

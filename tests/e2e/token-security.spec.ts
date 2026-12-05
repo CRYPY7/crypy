@@ -26,6 +26,15 @@ test("token page shows the security report with evidence labels and no safe verd
   await expect(main.getByRole("heading", { name: "New tokens minted" })).toBeVisible({ timeout: 60_000 });
   await expect(mints).toHaveAttribute("data-coverage", /^(full|more|recent)$/);
   await expect(mints.getByTestId("mint-power")).toContainText("Who can mint:");
+  // F-069: who created CAKE (old-state reads; the page says so when no such node is configured).
+  const deployer = main.getByTestId("token-deployer");
+  await expect(main.getByRole("heading", { name: "Who created this token" })).toBeVisible({ timeout: 60_000 });
+  await expect(deployer).toHaveAttribute("data-status", /^(found|no-archive)$/);
+  if ((await deployer.getAttribute("data-status")) === "found")
+    await expect(deployer.getByTestId("deployer-creator").getByRole("link")).toHaveAttribute(
+      "href",
+      /\/en\/address\/0x/,
+    );
   await expect(main.getByText(/never shows a token as "safe"/)).toBeVisible();
   await expect(main.getByText(/^Safe$/)).toHaveCount(0);
 });

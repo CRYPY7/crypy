@@ -2762,6 +2762,24 @@
         "unavailable": "The mint history couldn't be read right now.",
         "eventNote": "Tokens created without a Transfer event (some older tokens, e.g. USDT's issue) aren't seen here."
       },
+      "deployer": {
+        "title": "Who created this token",
+        "created": "Created",
+        "block": "Block {block}",
+        "dateUnknown": "Date unknown",
+        "creator": "Created by",
+        "factory": "Through a contract (factory)",
+        "tx": "Creation transaction",
+        "creatorUnknown": "The creating transaction wasn't found in block {block} (it was made by another contract without an event).",
+        "others": "Other contracts this wallet created",
+        "othersNone": "No other contracts created by this wallet in its first {count} transactions.",
+        "othersMore": "There may be more: only this wallet's first {count} transactions were read.",
+        "othersUnavailable": "Other contracts by this wallet can't be looked up without Alchemy.",
+        "noArchive": "The creator can't be found here: finding the creation block needs a node that keeps old blockchain state.",
+        "notContract": "There is no contract code at this address.",
+        "how": "Found by reading the contract's code at earlier blocks, then that block's transactions.",
+        "unavailable": "The creator couldn't be read right now."
+      },
       "allChecks": "All checks ({count})",
       "showAll": "Show all {count} checks",
       "checks": {

@@ -2762,6 +2762,24 @@
         "unavailable": "No se pudo leer el historial de acuñaciones en este momento.",
         "eventNote": "Los tokens creados sin un evento Transfer (algunos tokens antiguos, p. ej. la emisión de USDT) no aparecen aquí."
       },
+      "deployer": {
+        "title": "Quién creó este token",
+        "created": "Creado",
+        "block": "Bloque {block}",
+        "dateUnknown": "Fecha desconocida",
+        "creator": "Creado por",
+        "factory": "A través de un contrato (fábrica)",
+        "tx": "Transacción de creación",
+        "creatorUnknown": "No se encontró la transacción de creación en el bloque {block} (lo creó otro contrato sin emitir un evento).",
+        "others": "Otros contratos que creó esta billetera",
+        "othersNone": "Ningún otro contrato creado por esta billetera en sus primeras {count} transacciones.",
+        "othersMore": "Puede haber más: solo se leyeron las primeras {count} transacciones de esta billetera.",
+        "othersUnavailable": "Sin Alchemy no se pueden buscar otros contratos de esta billetera.",
+        "noArchive": "Aquí no se puede encontrar al creador: hallar el bloque de creación requiere un nodo que conserve el estado antiguo de la blockchain.",
+        "notContract": "No hay código de contrato en esta dirección.",
+        "how": "Encontrado leyendo el código del contrato en bloques anteriores y luego las transacciones de ese bloque.",
+        "unavailable": "No se pudo leer el creador en este momento."
+      },
       "allChecks": "Todas las revisiones ({count})",
       "showAll": "Mostrar las {count} revisiones",
       "checks": {

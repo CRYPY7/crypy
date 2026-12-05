@@ -42,6 +42,7 @@ Last updated: 2026-12-05
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
 | Batch Scanner: balances at a past date or block (Pro)   | ✅ Built 2026-12-04: archive reads; owner check with a Pro account after the update                |
+| F-069 Token deployer                                    | ✅ Built 2026-12-05: Security tab card: creator, block, factory, other contracts                   |
 | F-064 New-mint alert                                    | ✅ Built 2026-12-05: Security tab mints card; Watchlist "New tokens minted" alert                  |
 | F-063 Contract owner and upgrade history                | ✅ Built 2026-12-04: Security tab card, changes traced on-chain from old-block state               |
 | F-099 Portfolio concentration warning                   | ✅ Built 2026-12-04: Portfolio note when one holding is half or more of the value                  |
@@ -61,6 +62,29 @@ Last updated: 2026-12-05
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## F-069 Token deployer: approach (2026-12-05, owner's morning list)
+
+- **What:** a "Who created this token" card on the Security tab: the creation block and date, the creating wallet
+  (link to its address page) and transaction, the factory contract when the token was made by another contract, and
+  other contracts that wallet created itself. It says plainly when something can't be found.
+- **Data, no paid cost:** the creation block by halving the range with `eth_getCode` at past blocks (about 27 reads,
+  old-state node: free Alchemy, or a free node that answers them); that block's receipts (`eth_getBlockReceipts`, one
+  request) give the creating transaction: the receipt whose `contractAddress` is the token, or else the one whose logs
+  the token emitted (made by a factory). Other contracts: Alchemy's Transfers API, the wallet's first 100 outgoing
+  transactions, those with no recipient (contract creations), and their receipts (at most 10). Cached 1 day.
+- **Limits:** without an old-state node nothing can be found (said on the page); a token made by a factory without
+  an event in its creation transaction shows its block only.
+
+**Built (2026-12-05):** as planned. Files: `lib/security/deployer.ts` (`creationReceipt`, `firstBlockWith`),
+`server/chains/evm/deployer.ts` (`getEvmDeployer`, `parseReceipts`, `creationHashes`), adapter `getDeployer`,
+`cachedDeployer` (1 day, heavy line), `components/entity/token-deployer.tsx` (after the mints card); texts in 7
+languages. **Choice made:** "other contracts" are those the wallet created itself among its first 100 transactions
+(deployers usually deploy early); up to 10 listed, with "there may be more". Real results: PEPE created in block
+17046105 by 0xfbfe…8c9a directly (transaction 0x2afae776…); CAKE on BNB Chain found with its creating wallet. Tests:
+new `tests/unit/token-deployer.test.ts` (6), `tests/unit/token-deployer-live.test.ts` (LIVE=1, 2 passed); e2e
+token-security checks the card on CAKE. **Checks (owner's PC):** typecheck passed; lint passed; `pnpm test` 112
+files passed, 23 skipped (940 passed); build passed; Playwright token-security: 8 passed.
 
 ## F-064 New-mint alert: approach (2026-12-05, owner's morning list)
 

@@ -1369,6 +1369,14 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
   Permit2. `cachedApprovals` is tagged `approvalsTag(owner)`; the status route calls `revalidateTag(tag, { expire: 0 })`
   once when the job is done.
 
+## 12zs. Token deployer (F-069, 2026-12-05)
+
+- `getDeployer` (server/chains/evm/deployer.ts): the creation block by halving with `eth_getCode` at past blocks
+  (`firstBlockWith`, ~27 reads, `oldStateClient`), then `eth_getBlockReceipts` for that block: `creationReceipt`
+  takes the receipt whose `contractAddress` is the token, else the one whose logs the token emitted (factory = that
+  transaction's `to`). Other contracts: Alchemy Transfers (`external`, from the creator, first 100) with no recipient,
+  then each one's receipt (≤ 10). Status `no-archive` / `not-contract` shown as such. Cached 1 day.
+
 ## 12zr. New tokens minted (F-064, 2026-12-05)
 
 - `getMints` (EVM adapter, server/chains/evm/mints.ts): Alchemy's Transfers API with `fromAddress` = zero address

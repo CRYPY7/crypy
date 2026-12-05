@@ -103,6 +103,9 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
 30. **New-mint alert (F-064)** (owner's morning list 2026-12-05): ✅ built 2026-12-05 — Security tab mints card (launch,
     later and recent mints, who can mint) and a Watchlist "New tokens minted" alert.
 
+31. **Token deployer (F-069)** (owner's morning list 2026-12-05): ✅ built 2026-12-05 — Security tab card with the
+    creating wallet, block, transaction, factory and other contracts the wallet created.
+
 ### Stage L — later
 
 The 156 "Later" rows of the checklist, among them: more EVM chains (R6), Token Market Stage 2 (long history),

@@ -2762,6 +2762,24 @@
         "unavailable": "Não foi possível ler o histórico de cunhagens agora.",
         "eventNote": "Tokens criados sem um evento Transfer (alguns tokens antigos, por exemplo a emissão do USDT) não aparecem aqui."
       },
+      "deployer": {
+        "title": "Quem criou este token",
+        "created": "Criado",
+        "block": "Bloco {block}",
+        "dateUnknown": "Data desconhecida",
+        "creator": "Criado por",
+        "factory": "Por meio de um contrato (fábrica)",
+        "tx": "Transação de criação",
+        "creatorUnknown": "A transação de criação não foi encontrada no bloco {block} (foi feita por outro contrato sem emitir um evento).",
+        "others": "Outros contratos que esta carteira criou",
+        "othersNone": "Nenhum outro contrato criado por esta carteira nas suas primeiras {count} transações.",
+        "othersMore": "Pode haver mais: só as primeiras {count} transações desta carteira foram lidas.",
+        "othersUnavailable": "Sem a Alchemy não é possível buscar outros contratos desta carteira.",
+        "noArchive": "Não é possível encontrar o criador aqui: achar o bloco de criação exige um nó que guarde o estado antigo da blockchain.",
+        "notContract": "Não há código de contrato neste endereço.",
+        "how": "Encontrado lendo o código do contrato em blocos anteriores e depois as transações desse bloco.",
+        "unavailable": "Não foi possível ler o criador agora."
+      },
       "allChecks": "Todas as verificações ({count})",
       "showAll": "Mostrar todas as {count} verificações",
       "checks": {

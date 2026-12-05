@@ -29,6 +29,7 @@ import { Notice } from "./entity-parts";
 import { LiquidityHoldersCard } from "./token-liquidity";
 import { ControlHistoryCard } from "./control-history";
 import { type MintPower, MintsCard } from "./token-mints";
+import { DeployerCard } from "./token-deployer";
 import { CopyText } from "./tx-client";
 import { observe } from "@/server/outcomes/record";
 import { classifyTokenSecurity } from "@/lib/outcomes/classify";
@@ -250,6 +251,9 @@ export async function TokenSecuritySection({
                 symbol={report.facts.token.symbol}
                 power={mintPower(report)}
               />
+            </Suspense>
+            <Suspense fallback={<div className="h-32 animate-pulse rounded-2xl border bg-muted/40" />}>
+              <DeployerCard chainKey={chainKey} address={address} locale={locale} />
             </Suspense>
           </>
         }

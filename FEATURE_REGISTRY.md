@@ -96,6 +96,9 @@ make). The checklist decides the order; this registry keeps the catalog statuses
 - **Batch Scanner extras, built 2026-12-04 (owner's choice, Batch Scanner Part B):** wallets that can't pay gas, ENS
   names for the scanned wallets, and "find other tokens these wallets hold" with "Add to scan" (plan limits per search
   and per day). See ARCHITECTURE.md §12d.
+- **Token deployer, built 2026-12-05 (F-069 → Existing, owner's morning list):** the token Security tab shows who
+  created the token, when, through which factory, and other contracts the same wallet created. See ARCHITECTURE.md
+  §12zs.
 - **New-mint alert, built 2026-12-05 (F-064 → Existing, owner's morning list):** the token Security tab lists mints
   (transfers from the zero address) with launch, later and recent mints and who can mint; watched tokens can alert
   when the total supply grows. See ARCHITECTURE.md §12zr.

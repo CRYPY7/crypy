@@ -2762,6 +2762,24 @@
         "unavailable": "目前无法读取铸造历史。",
         "eventNote": "未通过 Transfer 事件创建的代币（部分旧代币，例如 USDT 的增发）不会在此显示。"
       },
+      "deployer": {
+        "title": "谁创建了这个代币",
+        "created": "创建时间",
+        "block": "区块 {block}",
+        "dateUnknown": "日期未知",
+        "creator": "创建者",
+        "factory": "通过合约（工厂）",
+        "tx": "创建交易",
+        "creatorUnknown": "在区块 {block} 中未找到创建交易（由另一个合约创建且未发出事件）。",
+        "others": "该钱包创建的其他合约",
+        "othersNone": "该钱包的前 {count} 笔交易中没有创建其他合约。",
+        "othersMore": "可能还有更多：只读取了该钱包的前 {count} 笔交易。",
+        "othersUnavailable": "没有 Alchemy 无法查询该钱包的其他合约。",
+        "noArchive": "此处无法找到创建者：查找创建区块需要保存旧区块链状态的节点。",
+        "notContract": "该地址没有合约代码。",
+        "how": "通过读取合约在早期区块的代码，再读取该区块的交易找到。",
+        "unavailable": "目前无法读取创建者。"
+      },
       "allChecks": "全部检查（{count}）",
       "showAll": "显示全部 {count} 项检查",
       "checks": {

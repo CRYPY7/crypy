@@ -3,6 +3,7 @@ import type { ApprovalsFacts, ApprovalLead } from "@/lib/approvals/types";
 import type { GasFacts } from "@/lib/gas/compute";
 import type { ControlHistory } from "@/lib/security/control-history";
 import type { MintHistory } from "@/lib/security/mints";
+import type { DeployerInfo } from "@/lib/security/deployer";
 import type { TokenSecurityFacts } from "@/lib/security/types";
 import type { ChainConfig, ChainFamily, ChainKey } from "@/config/chains";
 
@@ -463,4 +464,6 @@ export interface ChainFamilyAdapter {
   getControlHistory?(chain: ChainConfig, address: string): Promise<ControlHistory>;
   /** A token's mints, newest first (F-064); chains with the tokenSecurity capability. */
   getMints?(chain: ChainConfig, address: string): Promise<MintHistory>;
+  /** Who created a contract (F-069); chains with the tokenSecurity capability. */
+  getDeployer?(chain: ChainConfig, address: string): Promise<DeployerInfo>;
 }

@@ -11,6 +11,7 @@ import { evaluate } from "@/lib/security/evaluate";
 import type { SecurityReport } from "@/lib/security/types";
 import type { ControlHistory } from "@/lib/security/control-history";
 import type { MintHistory } from "@/lib/security/mints";
+import type { DeployerInfo } from "@/lib/security/deployer";
 import { isEnsName } from "@/lib/search/classify";
 import { ensAddressOf } from "./ens";
 import { type ResolveResult, resolveSearch } from "./resolve";
@@ -165,6 +166,18 @@ export async function cachedMints(chainKey: string, address: string): Promise<Mi
   const parsed = found.adapter.parseAddress(address);
   if (!parsed || parsed.checksumValid === false) return null;
   return found.adapter.getMints.bind(found.adapter)(found.chain, parsed.normalized);
+}
+
+/** Who created a contract (F-069), cached 1 day (it never changes; other contracts by the same wallet rarely). */
+export async function cachedDeployer(chainKey: string, address: string): Promise<DeployerInfo | null> {
+  "use cache";
+  cacheLife({ stale: 3_600, revalidate: 86_400, expire: 604_800 });
+  const found = adapterFor(chainKey);
+  if (!found?.adapter.getDeployer || !found.chain.capabilities.tokenSecurity) return null;
+  const parsed = found.adapter.parseAddress(address);
+  if (!parsed || parsed.checksumValid === false) return null;
+  const getDeployer = found.adapter.getDeployer.bind(found.adapter);
+  return runHeavy(() => getDeployer(found.chain, parsed.normalized), "page");
 }
 
 /** The newest complete report at most 6 hours old: CRYPY's saved one, or the curated token's daily check. */
