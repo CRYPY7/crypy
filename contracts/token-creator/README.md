@@ -1,0 +1,237 @@
+# CRYPY Token Creator — smart contracts (Phase 1)
+
+Contracts for CRYPY's Token Creator: two token templates (Standard and Tax), one factory per
+template, and a shared fee base. Built with Foundry on OpenZeppelin Contracts.
+
+**Status: built and tested locally only.** Nothing has been deployed to any chain, testnet included.
+Not audited yet. The Token and LP Lock (C4) is the next step and is not in this folder yet.
+
+## Pinned versions
+
+| Item | Version |
+|---|---|
+| Solidity | 0.8.39 (exact pragma) |
+| EVM version | `cancun` (supported by BNB Smart Chain and Ethereum) |
+| Optimizer | on, 200 runs, `via_ir = false`, `bytecode_hash = "ipfs"` |
+| OpenZeppelin Contracts | v5.7.0 (git submodule, commit `cab19933c33c2ad1d4c7a84864a3601dddfd16f3`) |
+| forge-std | v1.17.0 (git submodule, commit `f3dae6e6ee381f25eb6a246f7da9b85c91a68219`) |
+| Foundry used for the results below | forge 1.10.1 (`7c15a1d`) |
+
+All settings are in [foundry.toml](foundry.toml).
+
+## Build and test
+
+Install [Foundry](https://getfoundry.sh), then from this folder:
+
+```bash
+git submodule update --init --recursive   # first time only (run from the repository root)
+forge build --sizes                        # build and show contract sizes
+forge test                                 # unit, fuzz and invariant tests
+FOUNDRY_PROFILE=deep forge test            # longer fuzz (20,000 runs) and invariant runs
+forge coverage --no-match-coverage "(test|script)/"
+forge test --match-path "test/gas/*" -vv   # gas per template
+forge fmt --check src test script
+```
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `src/tokens/CrypyTokenBase.sol` | Shared base: ERC20 + ERC20Permit + ERC20Burnable + Ownable2Step, capped mint, decimals, supply rules |
+| `src/tokens/CrypyStandardToken.sol` | Standard template (the base, nothing added) |
+| `src/tokens/CrypyTaxToken.sol` | Tax template: taxes, tax wallets, pools, limits, cooldown, trading start, exempt list, rescue |
+| `src/factory/CrypyFactoryBase.sol` | Shared fee base: exact fee, treasury, Pro pass (EIP-712), pause, daily limit, CREATE2 deploy |
+| `src/factory/CrypyStandardTokenFactory.sol` | Factory for the Standard template |
+| `src/factory/CrypyTaxTokenFactory.sol` | Factory for the Tax template |
+| `src/libraries/CrypyNameRules.sol` | Name and symbol checks used by both factories |
+| `script/DeployCrypyFactories.s.sol` | Deploy script (timelock + both factories). **Not run.** |
+| `test/` | `unit/`, `fuzz/`, `invariant/`, `gas/`, shared `utils/Fixtures.sol` |
+
+## Design summary
+
+### Token rules (both templates)
+
+| Setting | Rule in the contract |
+|---|---|
+| Name | 1–40 characters: letters, digits, single spaces and `. , - _ & ( ) ! ' + :`; no leading/trailing space; ASCII only (no look-alike Unicode). Checked by the factory. |
+| Symbol | 1–11 characters, `A–Z` and `0–9` only. Checked by the factory. |
+| Decimals | 6–18 (the page defaults to 18). |
+| Supply | 1 to 10^15 whole tokens, minted to `recipient` (never the zero address). |
+| Owner | The creator, or none. With no owner the token is born renounced. Handover is two-step (`transferOwnership` + `acceptOwnership`). Through the factory the owner can only be the caller or nobody. |
+| Mint | Off (fixed supply) or capped: the cap is set at deploy, above the supply and at most 2x the supply, never raised. The cap counts every token ever minted, so burnt tokens can not be minted again. Mint needs an owner and ends forever on renounce. |
+| Burn | On or off at deploy (immutable). Holders burn only their own tokens, or tokens they are approved to spend. |
+| Permit | EIP-2612, OpenZeppelin code. |
+| Upgrades | None. No proxy, no delegatecall. |
+
+### Tax template extras
+
+| Setting | Hard limit |
+|---|---|
+| Buy tax / sell tax | 0–10% each (basis points, max 1000) |
+| Transfer tax | 0–5% (max 500) |
+| Tax wallets | 0–3 wallets, shares sum to exactly 100%; at least one wallet while any tax is above 0; never the zero address or the token. Can be changed (every change emits `TaxWalletsUpdated`). |
+| Pools | At most 5. A transfer **to** a pool is a sell, **from** a pool is a buy, anything else is a wallet send. |
+| Max transaction | Applies to buys and sells. At least 0.5% of the starting supply; 0 = no limit. |
+| Max wallet | Checked on buys. At least 1% of the starting supply; 0 = no limit. |
+| Cooldown | 0–60 s between a wallet's buys/sells. |
+| Trading start | Closed until the owner opens it once (`openTrading`); opens by itself 30 days after deploy; can never close. Renouncing opens it if still closed. With no owner it is open from birth. While closed, only transfers with an exempt side work (so the owner can add liquidity). |
+| Exempt list | At most 10 (the owner is added automatically). Exempt wallets pay no tax and skip limits. A pool can never be exempt. |
+| Rescue | Owner can return OTHER tokens and forced BNB/ETH; never the token itself. The token has no `receive` function, so plain coin sends fail. |
+
+**One-way rule (stricter than the plan asked).** From deploy on — not only after trading opens —
+every setting can only move in buyers' favour: taxes only go down, max transaction and max wallet
+only go up (or are removed), the cooldown only gets shorter (or is removed). A removed feature can
+never come back. After trading opens the pool and exempt lists can only grow (removals would let the
+owner put limits or a different tax on someone). Renouncing freezes everything.
+
+**Tax handling.** Tax is computed as `amount * bps / 10000`, split by share, and the **last wallet gets
+the remainder**, so the tax wallets plus the receiver always get exactly the amount sent. Tax is sent
+straight to the tax wallets inside the same transfer; the token never holds tax and never calls a DEX
+router, so a sale can not fail because of a swap.
+
+**Selling can not be blocked by the token.** Once trading is open, any holder can sell up to the
+max-transaction amount after their cooldown (at most 60 s). Max wallet is checked on buys only, so a
+pool the owner forgot to mark is just a wallet send (transfer tax, no limits) — never a trap.
+
+Not in the code, on purpose: blacklist, pause after launch, tax increase, uncapped or hidden mint,
+whitelist-only trading, balance changes, proxy/upgrade.
+
+### Factories and fee base
+
+* `createToken(params[, config], salt, pass)` is `payable` and `nonReentrant`. It checks name and
+  symbol, requires `params.owner` to be the caller or `address(0)`, works out the fee (standard fee
+  or a Pro pass fee), **requires `msg.value == fee` exactly**, deploys a full copy of the template with
+  CREATE2, emits `TokenCreated(token, creator, template, chainId, feePaid, passUsed)` and then sends
+  the fee straight to the treasury. If that send fails, everything reverts.
+* The CREATE2 salt is `keccak256(abi.encode(creator, salt))`, so nobody can front-run a creator's
+  address. `predictAddress(...)` returns the address in advance.
+* The factory keeps no balance (no `receive`), no list of tokens, and no role on any token: it is
+  not the owner, not pending owner, not exempt, and holds no tokens (tested).
+* **Fee settings.** `ABSOLUTE_MAX_FEE = 1 ether` (1 BNB or 1 ETH) is a constant; each factory also
+  has its own `maxFee`, fixed at deploy and at most that constant. `setFee`, `setTreasury` and
+  `setGuardian` are `onlyOwner`; the owner will be a `TimelockController` with a 48-hour delay whose
+  only proposer and executor is the CRYPY Safe. Renouncing the factory is disabled.
+* **Guardian (the Safe) acts at once** — the plan's "Safe can stop new creations at once / replace the
+  signer at once": `setCreationPaused` (new creations only; existing tokens are never affected),
+  `setPassSigner` and `setDailyLimit` (owner decision: 20 tokens a day per chain for the first 2 weeks;
+  the limit is per factory, 0 = none).
+* **Pro discount pass**: EIP-712 `DiscountPass(address wallet,uint256 fee,uint256 nonce,uint256 expiry)`;
+  the domain binds chain id and factory address. Rules: signer must be the current `passSigner`;
+  `wallet` must be `msg.sender`; `fee` at most the current fee; expiry not passed and at most 10 minutes
+  ahead; nonce single use (nonces are per factory, not per wallet, so the server must use random
+  256-bit nonces). Replacing the signer kills all its open passes at once. The worst case of a stolen
+  signer key is free tokens, never lost funds.
+* **Why a code store.** The Tax template's creation code (about 20 KB) plus the factory would exceed
+  the 24 KB contract limit, so each factory's constructor writes the template's creation code once into
+  a code-only contract (`tokenCode`, SSTORE2 layout: a `0x00` STOP byte + the exact
+  `type(Token).creationCode`). Tokens are then deployed with CREATE2 from those bytes plus the
+  ABI-encoded constructor arguments — exactly the same init code as `new Token(...)`, so explorers and
+  Sourcify verify every token against the same source. A test checks the stored bytes equal the
+  compiled creation code. `tokenCode` is immutable.
+
+### Contract sizes (forge build --sizes)
+
+| Contract | Runtime (B) | Init code (B) |
+|---|---|---|
+| CrypyStandardToken | 5,207 | 7,988 |
+| CrypyTaxToken | 12,479 | 20,026 |
+| CrypyStandardTokenFactory | 7,843 | 17,833 |
+| CrypyTaxTokenFactory | 8,447 | 30,475 |
+
+All under the 24,576-byte runtime limit and the 49,152-byte init code limit.
+
+## Test results (run 2026-12-05, forge 1.10.1)
+
+`forge test`: **150 tests passed, 0 failed** in 10 suites.
+
+| Suite | Tests |
+|---|---|
+| `unit/CrypyStandardToken.t.sol` | 27 |
+| `unit/CrypyTaxToken.t.sol` | 57 |
+| `unit/CrypyFactories.t.sol` | 44 (includes the 48-hour timelock flow) |
+| `unit/CrypyNameRules.t.sol` | 6 (2 fuzz) |
+| `unit/DeployScript.t.sol` | 3 (script run inside the local test EVM only) |
+| `fuzz/CrypyFuzz.t.sol` | 9 fuzz tests × 1,000 runs |
+| `invariant/CrypyTaxTokenInvariant.t.sol` | 6 invariants, 256 runs × depth 64 |
+| `invariant/CrypyStandardTokenInvariant.t.sol` | 3 invariants, 256 runs × depth 64 |
+| `invariant/CrypyFactoryInvariant.t.sol` | 4 invariants, 256 runs × depth 64 |
+| `gas/CrypyGas.t.sol` | 1 |
+
+Invariants proved under random call sequences: total supply never above the cap; sum of balances
+equals total supply; tax wallets + receiver always equal the amount sent; a holder can always sell the
+max-transaction amount; no setting tightens after launch (taxes, limits, cooldown, pool/exempt
+removals, trading stays open); the token never holds tax; factories never hold coins; every fee reaches
+the treasury; fees never exceed the hard max; factories never own or hold created tokens.
+
+Coverage (`forge coverage --no-match-coverage "(test|script)/"`): **100% lines (339/339), 100%
+statements (466/466), 100% branches (102/102), 100% functions (64/64)** on all CRYPY code in `src/`.
+
+Not done yet (from the plan's test list): fork tests against real PancakeSwap / Uniswap state and the
+testnet run — both need RPC access and come with the testnet milestone.
+
+## Gas (test EVM, execution gas of the call)
+
+| Action | Gas |
+|---|---|
+| Deploy CrypyStandardTokenFactory (incl. its code store) | 3,683,333 |
+| Deploy CrypyTaxTokenFactory (incl. its code store) | 6,424,626 |
+| `createToken` Standard, fixed supply, owner | 1,312,789 |
+| `createToken` Standard, capped mint | 1,288,155 |
+| `createToken` Tax, no taxes or limits | 2,888,742 |
+| `createToken` Tax, 3 wallets, pool, limits, cooldown | 3,117,045 |
+| Standard token transfer | 51,566 |
+| Tax token buy (3% tax, 3 wallets, cooldown) | 178,752 |
+| Tax token sell (5% tax, 3 wallets, cooldown) | 107,851 |
+| Tax token wallet send (1% tax) | 100,247 |
+
+Add 21,000 base gas plus calldata for the full transaction cost. The first buy of a wallet is the most
+expensive case because it creates new storage (cooldown record and tax wallet balances).
+
+## Static analysis
+
+**Slither 0.11.6** (`slither . --filter-paths "lib/|test/|script/"`): 13 results, all reviewed; none is a
+bug. Two earlier results were fixed (unindexed event addresses; an uninitialised local).
+
+| Detector | Where | Assessment |
+|---|---|---|
+| arbitrary-send-eth, low-level-calls | `CrypyFactoryBase._settle` | False positive: the destination is the treasury, set only by the timelocked owner. The call is the last step, behind `nonReentrant`; a failed send reverts everything (tested, including a re-entering treasury). |
+| divide-before-multiply | `CrypyTaxToken._update` | Intended: the tax is split by share and the last wallet takes the remainder, so nothing is lost (fuzz + invariant tested). |
+| unused-return | `CrypyFactoryBase._takeOrder` (`ECDSA.tryRecover`) | Intended: the third value (error argument) is not needed; the error code and the recovered address are both checked. |
+| timestamp (4) | pass expiry, daily limit, trading auto-open, cooldown | Intended. Validator drift of a few seconds does not matter for 10-minute passes, a 30-day auto-open or a ≤60 s cooldown. |
+| assembly | `CrypyFactoryBase._initCode` | Reviewed: `extcodecopy` + `mcopy` into a freshly allocated `bytes`; marked memory-safe; covered by tests that compare deployed addresses and stored bytecode. |
+| cyclomatic-complexity (2) | `_takeOrder`, `_update` | Informational. Both are 100% branch-covered. |
+| too-many-digits (2) | factory constructors | False positive: it is the `type(Token).creationCode` literal. |
+
+**forge lint** (built into Foundry 1.10.1) on `src/`: remaining notes are `require-revert-in-loop`
+(input checks, intended), `block-timestamp` (as above), `divide-before-multiply` and
+`arbitrary-send-eth` (as above) and one `reentrancy-events` on `TokenCreated` (emitted after the
+CREATE2 deploy, which it must follow to know the address; the call is `nonReentrant`). Two safe casts
+are annotated.
+
+**Aderyn: not run.** Aderyn 0.6.8 ships no Windows build, and this machine has no WSL distribution,
+Docker or Rust toolchain to run or build it. Run it on Linux/macOS or in CI before the audit:
+`aderyn .` from this folder.
+
+## Deploying (later, by the owner — never by CRYPY's server or Claude)
+
+The script deploys a `TimelockController` (48 h, the Safe as only proposer and executor, no admin)
+and both factories owned by it, with the Safe as guardian. It reads only addresses and amounts from
+environment variables, and the signer comes from a hardware wallet flag — no private key is ever
+read from a file or variable. See the comment at the top of
+[script/DeployCrypyFactories.s.sol](script/DeployCrypyFactories.s.sol) for the variables.
+
+Planned values (owner decision 2026-12-05, set at deploy, not hard-coded): Standard 0.1 BNB /
+0.03 ETH, Tax 0.15 BNB / 0.05 ETH, Pro 50% off (the server signs passes for half the fee).
+**Open owner decisions:** the per-factory hard maximum fee (suggestion: 2x the planned fee), and
+whether the factories must have the same address on both chains — the constructor arguments differ
+per chain (fees), so identical addresses would need a different setup (for example a one-time
+initializer), which is not built.
+
+## Notes for the UI and the scanner
+
+* A token with no owner has trading open from birth and nobody is exempt, so adding liquidity from
+  the recipient is a normal sell (tax and max transaction apply). The page should suggest putting the
+  recipient in the exempt list in that case.
+* The exempt list keeps the first owner after a handover; the new owner is not added automatically.
+* Use the `TokenCreated` event of the official factory addresses to mark "Made with CRYPY"; never trust
+  a token's own claims.

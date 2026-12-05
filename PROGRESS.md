@@ -69,6 +69,22 @@ Last updated: 2026-12-05
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
 
+## Token Creator contracts, Phase 1 (2026-12-05, branch `token-creator`, local only)
+
+Foundry project in `contracts/token-creator/` (roadmap step C0 plus the Standard and Tax templates,
+both factories and the shared fee base). Details, results and static-analysis notes:
+`contracts/token-creator/README.md`.
+
+- Built: CrypyStandardToken, CrypyTaxToken (taxes, limits and the one-way rule), one factory per template,
+  shared fee base (exact fee to treasury, EIP-712 Pro pass, guardian pause, daily limit, 48 h timelock
+  owner), deploy script (not run).
+- Checked: `forge test` 150 passed / 0 failed (unit, fuzz, invariant); `forge coverage` 100% lines,
+  statements, branches and functions on `src/`; Slither 0.11.6 reviewed (no bugs); gas per template
+  recorded. Web `pnpm lint` and `pnpm typecheck` still pass (ESLint now ignores the Solidity libraries).
+- Not done: Aderyn (no Windows build on this machine), fork tests and testnet run, audit, the Token and
+  LP Lock (C4). Nothing deployed to any chain. Open owner decisions: hard maximum fee per factory; same
+  factory address on both chains.
+
 ## Free vs Pro limits (2026-12-05, owner-approved plan "CRYPY — Free vs Pro limits")
 
 Built: all numbers live in `src/lib/plans/plans.ts` (visitor / free account / Pro).
