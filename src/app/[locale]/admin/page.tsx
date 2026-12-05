@@ -530,7 +530,7 @@ async function Dashboard({ locale, address, show }: { locale: Locale; address: s
                       {p.limit
                         ? t("admin.providers.usage", {
                             used: n.format(used),
-                            limit: `${n.format(p.limit)} ${p.units !== undefined ? t("admin.providers.units") : t("admin.providers.requests")}`,
+                            limit: `${n.format(p.limit)} ${p.unit ?? (p.units !== undefined ? t("admin.providers.units") : t("admin.providers.requests"))}`,
                           })
                         : t("admin.providers.usageNoLimit", { used: n.format(p.requests) })}
                     </span>
@@ -549,6 +549,22 @@ async function Dashboard({ locale, address, show }: { locale: Locale; address: s
                         style={{ width: `${Math.max(1, share * 100)}%` }}
                       />
                     </span>
+                  )}
+                  {(p.plan || p.quotaRefused) && (
+                    <div className="flex flex-col gap-1 text-xs text-muted-foreground">
+                      {p.plan && (
+                        <span>
+                          {t(p.plan.period === "day" ? "admin.providers.planDay" : "admin.providers.planMonth", {
+                            amount: n.format(p.plan.amount),
+                            unit: p.unit ?? "",
+                            earlier:
+                              p.plan.usedEarlierThisMonth === null ? "?" : n.format(p.plan.usedEarlierThisMonth),
+                            requests: n.format(p.requests),
+                          })}
+                        </span>
+                      )}
+                      {p.quotaRefused && <span className="text-critical">{t("admin.providers.quotaRefused")}</span>}
+                    </div>
                   )}
                   {p.alchemy && (
                     <div className="flex flex-col gap-1 text-xs text-muted-foreground">

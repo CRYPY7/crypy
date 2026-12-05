@@ -6623,6 +6623,9 @@
       "alchemyMonth": "Today's limit: 90% of the monthly plan ({monthly}) minus {earlier} already spent this month, spread over the days left (at most twice a normal day). Your PC uses the same key and isn't counted here: compare with Alchemy's dashboard now and then.",
       "alchemyMonthUnknown": "Earlier use this month not read yet: a normal day is the limit until it is.",
       "alchemyFixed": "Fixed daily limit set by ALCHEMY_DAILY_CU in .env.local.",
+      "planMonth": "Free plan: {amount} {unit} a month. Today's share: 90% of the plan minus {earlier} already spent this month, spread over the days left. {requests} requests today.",
+      "planDay": "Free plan: {amount} {unit} a day; CRYPY uses 90% of it. {requests} requests today.",
+      "quotaRefused": "The provider said its free plan is used up: skipped until midnight UTC.",
       "kind": {
         "alchemy": "main provider",
         "extra": "extra provider",

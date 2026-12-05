@@ -3,6 +3,8 @@ import { AlchemyBusyError, noteAlchemyLimited, takeAlchemyNow, waitForAlchemy } 
 import { limitedFetch } from "@/server/http/limit";
 import { isBackground } from "@/server/background";
 import { alchemyDailyLimit } from "./alchemy-budget";
+import { PROVIDER_PLANS, type ProviderPlan, planCost, planLimitToday } from "./provider-plans";
+import { ProviderBusyError, takeProviderNow, waitForProvider } from "./provider-pace";
 import { recordOutcome } from "./provider-health";
 import {
   type Chain,
@@ -22,11 +24,12 @@ import { serverEnv } from "@/server/env";
  * Free blockchain providers, tried in order, each with a daily budget (zero-API-cost rule).
  *
  *   1. Alchemy free plan (budget in compute units, ~1/30 of the monthly allowance per day)
- *   2. Extra free providers from <CHAIN>_RPC_URLS (ETH, BSC, BASE, ARBITRUM, POLYGON) (dRPC, Ankr, Chainstack, Infura…; budget in requests)
+ *   2. Extra free providers from <CHAIN>_RPC_URLS (dRPC, Ankr, Chainstack, NodeReal, Infura…): each with its own free
+ *      plan in its own units (provider-plans.ts); an unknown provider gets RPC_DAILY_REQUESTS requests a day
  *   3. Free public nodes (no budget; they rate-limit on their own)
  *
- * When a provider's budget for the day is used up it is skipped until midnight UTC, so no free plan
- * runs out and a busy day can't use up the month. Usage is kept in memory per server (shared store at launch).
+ * When a provider's budget for the day is used up (or it says its quota is used up) it is skipped until midnight UTC,
+ * so no free plan runs out and a busy day can't use up the month. Counts are shared through the database each minute.
  */
 
 const viemChains: Record<ChainKey, Chain> = {
@@ -168,6 +171,70 @@ export function setAlchemyMonthUsage(day: string, usedEarlier: number): void {
   monthHolder[monthKey] = { day, usedEarlier };
 }
 
+/** Units each extra provider spent earlier this month (from the database), like Alchemy's. */
+const planMonthKey = Symbol.for("crypy.planMonth");
+const planMonthHolder = globalThis as unknown as Record<symbol, Map<string, MonthState> | undefined>;
+const planMonth: Map<string, MonthState> = (planMonthHolder[planMonthKey] ??= new Map());
+
+export function setPlanMonthUsage(day: string, provider: string, usedEarlier: number): void {
+  planMonth.set(provider, { day, usedEarlier });
+}
+
+/** The free plan of this provider, when it is one we know (provider-plans.ts). */
+export function planOf(provider: Provider): ProviderPlan | null {
+  return provider.kind === "extra" ? (PROVIDER_PLANS[provider.name] ?? null) : null;
+}
+
+/** Today's limit of an extra provider in its own units (requests for an unknown provider). */
+export function extraLimitToday(provider: Provider, now = Date.now()): number {
+  const plan = planOf(provider);
+  if (!plan) return serverEnv.RPC_DAILY_REQUESTS;
+  const month = planMonth.get(provider.name);
+  const known = month && month.day === new Date(now).toISOString().slice(0, 10) ? month.usedEarlier : null;
+  return planLimitToday(plan, known, now);
+}
+
+/**
+ * U11: the provider itself said its quota is used up (HTTP 402, or a "limit reached" message): skip it for the rest of
+ * the UTC day, whatever our own count says. Per budget key (one account covers every chain).
+ */
+const quotaKey = Symbol.for("crypy.quotaUsedUp");
+const quotaHolder = globalThis as unknown as Record<symbol, Map<string, string> | undefined>;
+const quotaUsedUp: Map<string, string> = (quotaHolder[quotaKey] ??= new Map());
+const QUOTA_PATTERN =
+  /quota|daily (?:request |credit )?limit|monthly (?:request |credit )?limit|(?:credit|compute unit)s? (?:limit|exhausted)|out of (?:credits|compute units)|exceeded (?:your|the) (?:plan|daily|monthly)|upgrade your plan/i;
+
+/** Whether an error means "your plan's allowance is used up" (not a per-second limit). Exported for tests. */
+export function isQuotaRefusal(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  const status = (error as { status?: number }).status;
+  if (status === 402) return true;
+  const details = (error as { details?: unknown }).details;
+  return QUOTA_PATTERN.test(`${error.message} ${typeof details === "string" ? details : ""}`);
+}
+
+export function noteQuotaUsedUp(provider: Provider, now = Date.now()): void {
+  if (provider.kind === "public") return;
+  const key = budgetKey(provider);
+  const day = new Date(now).toISOString().slice(0, 10);
+  if (quotaUsedUp.get(key) !== day) console.warn(`[crypy] ${provider.name} says its free plan is used up today`);
+  quotaUsedUp.set(key, day);
+}
+
+function quotaRefusedToday(provider: Provider, now = Date.now()): boolean {
+  return quotaUsedUp.get(budgetKey(provider)) === new Date(now).toISOString().slice(0, 10);
+}
+
+/** Share of today's budget used (0–1+); 0 for public nodes. For scans and alerts that keep to a part of it. */
+export function budgetShareUsed(provider: Provider): number {
+  if (provider.kind === "public") return 0;
+  if (quotaRefusedToday(provider)) return 1;
+  const used = usageFor(budgetKey(provider));
+  const limit = provider.kind === "alchemy" ? alchemyLimitToday() : extraLimitToday(provider);
+  const spent = provider.kind === "alchemy" || planOf(provider) ? used.units : used.requests;
+  return limit > 0 ? spent / limit : 1;
+}
+
 /**
  * Today's Alchemy limit in compute units: a fixed ALCHEMY_DAILY_CU when set, otherwise what is left of the monthly
  * plan spread over the days left (alchemy-budget.ts).
@@ -196,8 +263,12 @@ export const ALCHEMY_BACKGROUND_SHARE = 0.5;
  */
 export function budgetExhausted(provider: Provider, ordinary = false): boolean {
   if (provider.kind === "public") return false;
+  if (quotaRefusedToday(provider)) return true;
   const used = usageFor(budgetKey(provider));
-  if (provider.kind !== "alchemy") return used.requests >= serverEnv.RPC_DAILY_REQUESTS;
+  if (provider.kind !== "alchemy") {
+    const limit = extraLimitToday(provider);
+    return (planOf(provider) ? used.units : used.requests) >= limit;
+  }
   const today = alchemyLimitToday();
   let limit = today;
   if (isBackground()) limit = Math.min(limit, today * ALCHEMY_BACKGROUND_SHARE);
@@ -214,7 +285,19 @@ export function recordUsage(provider: Provider, method: string): void {
   const used = usageFor(budgetKey(provider));
   used.requests += 1;
   used.own.requests += 1;
-  if (provider.kind !== "alchemy") return;
+  if (provider.kind === "public") return;
+  if (provider.kind === "extra") {
+    const plan = planOf(provider);
+    if (!plan) return;
+    const cost = planCost(plan, method);
+    used.units += cost;
+    used.own.units += cost;
+    if (isBackground()) {
+      used.backgroundUnits += cost;
+      used.own.backgroundUnits += cost;
+    }
+    return;
+  }
   const units = alchemyUnits(method);
   used.units += units;
   used.own.units += units;
@@ -252,6 +335,11 @@ export function usageSnapshot(): {
   requests: number;
   units?: number;
   limit: number | null;
+  /** Extra providers with a known plan: its unit and plan. */
+  unit?: ProviderPlan["unit"];
+  plan?: { period: ProviderPlan["period"]; amount: number; usedEarlierThisMonth: number | null };
+  /** The provider said its quota is used up today (U11). */
+  quotaRefused?: boolean;
   alchemy?: AlchemyBreakdown;
 }[] {
   const day = today();
@@ -278,14 +366,37 @@ export function usageSnapshot(): {
           }
         : provider.startsWith("public:")
           ? { provider, requests: value.requests, limit: null }
-          : { provider, requests: value.requests, limit: serverEnv.RPC_DAILY_REQUESTS },
+          : extraSnapshot(provider, value),
     );
+}
+
+function extraSnapshot(name: string, value: Usage) {
+  const provider: Provider = { name, kind: "extra", url: "" };
+  const plan = planOf(provider);
+  const quotaRefused = quotaRefusedToday(provider);
+  if (!plan) return { provider: name, requests: value.requests, limit: extraLimitToday(provider), quotaRefused };
+  const month = planMonth.get(name);
+  return {
+    provider: name,
+    requests: value.requests,
+    units: value.units,
+    limit: extraLimitToday(provider),
+    unit: plan.unit,
+    plan: {
+      period: plan.period,
+      amount: plan.amount,
+      usedEarlierThisMonth: month && month.day === today() ? month.usedEarlier : null,
+    },
+    quotaRefused,
+  };
 }
 
 /** Test helper: forget all usage. */
 export function resetUsage(): void {
   usage.clear();
   delete monthHolder[monthKey];
+  planMonth.clear();
+  quotaUsedUp.clear();
 }
 
 /** Today's counts per budget key, for saving (usage-store.ts). */
@@ -696,6 +807,14 @@ export function meteredHttp(provider: Provider, timeout = 5_000, pace: AlchemyPa
           if (pace === "skip") {
             if (!takeAlchemyNow(units)) throw new AlchemyBusyError();
           } else await waitForAlchemy(units, ALCHEMY_MAX_WAIT_MS);
+        } else {
+          const plan = planOf(provider);
+          if (plan?.perSecond) {
+            const units = planCost(plan, args.method);
+            if (pace === "skip") {
+              if (!takeProviderNow(provider.name, plan.perSecond, units)) throw new ProviderBusyError(provider.name);
+            } else await waitForProvider(provider.name, plan.perSecond, units, ALCHEMY_MAX_WAIT_MS);
+          }
         }
         recordUsage(provider, args.method);
         const started = Date.now();
@@ -713,6 +832,12 @@ export function meteredHttp(provider: Provider, timeout = 5_000, pace: AlchemyPa
           return result;
         } catch (error) {
           const ms = Date.now() - started;
+          if (provider.kind !== "public" && isQuotaRefusal(error)) {
+            // U11: the plan's allowance is used up: skip this provider until midnight UTC, without a minute's rest.
+            noteQuotaUsedUp(provider);
+            recordOutcome(provider.url, args.method, "limited", ms);
+            throw error;
+          }
           // Alchemy's "too many requests" is about this second, not an outage: pause it briefly instead of a minute.
           if (provider.kind === "alchemy" && isTooManyRequests(error)) {
             noteAlchemyLimited();

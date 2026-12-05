@@ -3,7 +3,8 @@ import { and, eq, gte, lt, sql } from "drizzle-orm";
 import { getDb } from "@/server/db/client";
 import { providerUsage } from "@/server/db/schema";
 import { monthDays } from "./alchemy-budget";
-import { setAlchemyMonthUsage, syncUsage, usageToSave } from "./providers";
+import { PROVIDER_PLANS } from "./provider-plans";
+import { setAlchemyMonthUsage, setPlanMonthUsage, syncUsage, usageToSave } from "./providers";
 
 /**
  * Keeps the free-plan counters in the database (provider_usage), saved every minute by every process. Each process
@@ -12,17 +13,21 @@ import { setAlchemyMonthUsage, syncUsage, usageToSave } from "./providers";
  * Alchemy's limit couldn't follow the monthly plan. Numbers and host names only.
  */
 
-/** Units Alchemy spent before today this month, as saved; also tells the meter. */
+/** Units each provider spent before today this month, as saved; also tells the meter (Alchemy and the extra plans). */
 async function refreshMonth(now: number): Promise<void> {
   const { today, monthStart } = monthDays(now);
   const db = await getDb();
-  const [row] = await db
-    .select({ units: sql<string | number | null>`coalesce(sum(${providerUsage.units}), 0)` })
+  const rows = await db
+    .select({
+      provider: providerUsage.provider,
+      units: sql<string | number | null>`coalesce(sum(${providerUsage.units}), 0)`,
+    })
     .from(providerUsage)
-    .where(
-      and(eq(providerUsage.provider, "alchemy"), gte(providerUsage.day, monthStart), lt(providerUsage.day, today)),
-    );
-  setAlchemyMonthUsage(today, Number(row?.units ?? 0));
+    .where(and(gte(providerUsage.day, monthStart), lt(providerUsage.day, today)))
+    .groupBy(providerUsage.provider);
+  const byProvider = new Map(rows.map((row) => [row.provider, Number(row.units ?? 0)]));
+  setAlchemyMonthUsage(today, byProvider.get("alchemy") ?? 0);
+  for (const name of Object.keys(PROVIDER_PLANS)) setPlanMonthUsage(today, name, byProvider.get(name) ?? 0);
 }
 
 /** Adds this process's new counts, takes today's totals of all processes back, and refreshes the month. */

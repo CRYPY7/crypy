@@ -42,7 +42,7 @@ const schema = z.object({
    * B-035: "off" stops reading a wallet's tokens with Alchemy's Portfolio API (all chains in one list) and uses the
    * per-chain token list instead.
    */
-  /** Requests per day per extra provider. */
+  /** Requests per day for an extra provider whose free plan CRYPY doesn't know (known plans: provider-plans.ts). */
   RPC_DAILY_REQUESTS: z.coerce.number().int().positive().default(50_000),
   /**
    * Batch scans on the server (BATCH_SCANNER_DESIGN.md §7). Limits are settings so plans can differ later: scans

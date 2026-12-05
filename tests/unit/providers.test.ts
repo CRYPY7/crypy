@@ -40,9 +40,9 @@ describe("provider rotation", () => {
 
   it("skips a provider once its daily budget is used, but never a public node", () => {
     const alchemy = { name: "alchemy", kind: "alchemy" as const, url: "https://x.invalid" };
-    const extra = { name: "ankr.com", kind: "extra" as const, url: "https://x.invalid" };
+    const extra = { name: "custom.example", kind: "extra" as const, url: "https://x.invalid" };
     const pub = { name: "public:publicnode.com", kind: "public" as const, url: "https://x.invalid" };
-    // Defaults: a normal day of the monthly plan for Alchemy and 50,000 requests per provider per day.
+    // Defaults: a normal day of the monthly plan for Alchemy and 50,000 requests a day for an unknown extra provider.
     const calls = Math.ceil(alchemyLimitToday() / 26);
     for (let i = 0; i < calls; i++) recordUsage(alchemy, "eth_call");
     expect(budgetExhausted(alchemy)).toBe(true);

@@ -9,9 +9,9 @@ import {
   clientFor,
   isTooManyRequests,
   providersFor,
-  requestsToday,
+  budgetShareUsed,
 } from "@/server/chains/evm/providers";
-import { serverEnv } from "@/server/env";
+import { ProviderBusyError } from "@/server/chains/evm/provider-pace";
 
 /**
  * Server readers for batch scans: one per node provider of a chain, Alchemy excluded (its daily units are kept for
@@ -33,7 +33,7 @@ const inFlight: Map<string, number> = (holder[inFlightKey] ??= new Map());
 /** Whether scans may use this provider right now; exported for tests. */
 export function scanCanUse(provider: Provider): boolean {
   if ((inFlight.get(provider.url) ?? 0) >= SCAN_IN_FLIGHT) return false;
-  if (provider.kind === "extra" && requestsToday(provider) >= serverEnv.RPC_DAILY_REQUESTS * SCAN_DAILY_SHARE) {
+  if (provider.kind === "extra" && budgetShareUsed(provider) >= SCAN_DAILY_SHARE) {
     return false;
   }
   return true;
@@ -47,6 +47,7 @@ export function toReadError(error: unknown): ReadError {
   if (error instanceof NoStateError) return new ReadError("rate-limited", NO_STATE_REST_MS);
   if (error instanceof BudgetExhaustedError) return new ReadError("rate-limited", 10 * 60_000);
   if (error instanceof ProviderCoolingDownError) return new ReadError("rate-limited", 30_000);
+  if (error instanceof ProviderBusyError) return new ReadError("rate-limited", 2_000);
   if (isTooManyRequests(error)) {
     const header = (error as { headers?: Headers }).headers?.get?.("retry-after");
     const seconds = Number(header);
