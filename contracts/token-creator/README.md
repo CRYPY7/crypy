@@ -270,19 +270,69 @@ read from a file or variable. See the comment at the top of
 Approved values (owner decisions 2026-12-05), written into the script's `feesFor` per chain (the
 contracts themselves hard-code no fee):
 
-| Chain | Standard fee | Standard hard max | Tax fee | Tax hard max |
-|---|---|---|---|---|
-| BNB Smart Chain (56) and BSC testnet (97) | 0.1 BNB | 0.2 BNB | 0.15 BNB | 0.3 BNB |
-| Ethereum (1) and Sepolia (11155111) | 0.03 ETH | 0.06 ETH | 0.05 ETH | 0.1 ETH |
+| Chain | Standard fee (hard max) | Tax fee (hard max) | Lock fee (hard max) |
+|---|---|---|---|
+| BNB Smart Chain (56) and BSC testnet (97) | 0.1 BNB (0.2) | 0.15 BNB (0.3) | 0.05 BNB (0.1) |
+| Ethereum (1) and Sepolia (11155111) | 0.03 ETH (0.06) | 0.05 ETH (0.1) | 0.015 ETH (0.03) |
 
-Pro is 50% off: the server signs passes for half the fee. The daily limit defaults to 20 tokens per
+Pro is 50% off for tokens and locks: the server signs passes for half the fee. The daily limit defaults to 20 tokens per
 factory per UTC day (`CRYPY_DAILY_LIMIT` to change it). The factory addresses are different on each
 chain because the fees are constructor arguments; the owner decided identical addresses are not
 needed, so there is no initializer.
 
-**Open owner decision — lock fee.** The lock's fee and hard maximum are read from `CRYPY_LOCK_FEE` and
-`CRYPY_LOCK_MAX_FEE` and have no default on purpose (0 = free locks; the maximum can never be raised
-later).
+The lock has no daily limit at deploy (the guardian can set one).
+
+### Testnet deployment checklist (BSC testnet and Sepolia) — prepared, NOT run
+
+The owner does this from their own wallet. CRYPY's server and Claude never deploy and never see a key.
+No private key, seed phrase or keystore password goes into any file, variable or command line.
+
+1. **Tools.** Install Foundry, then from the repository root `git submodule update --init --recursive`.
+   In `contracts/token-creator/` run `forge build` and `forge test` — all tests must pass.
+2. **Deployer wallet.** A hardware wallet (Ledger or Trezor) account used only for testnets. On Ledger,
+   open the Ethereum app and allow blind signing (contract deployment needs it); the same app signs
+   for BSC testnet.
+3. **Admin and treasury.**
+   * Sepolia: create a test Safe in the Safe app (the same 2-of-3 shape as mainnet is a good rehearsal).
+   * BSC testnet: use a test Safe if the Safe app supports the network at the time; otherwise a plain
+     test wallet you control. (The script only insists on deployed Safe contracts on mainnet: chains 56
+     and 1.)
+   * Treasury: the test Safe, or a separate test wallet.
+   * Pass signer: the **address** of a new test-only server key (never the mainnet key; passes can be
+     switched off by leaving it `0x0000000000000000000000000000000000000000`).
+4. **Test coins.** Get tBNB from the official BNB Chain testnet faucet and Sepolia ETH from a Sepolia
+   faucet. Deployment uses about 15 million gas in total (timelock, two factories with their code
+   stores, lock); about 0.05 tBNB / 0.05 Sepolia ETH is plenty at normal testnet gas prices.
+5. **Settings** (addresses only, no secrets), in the same terminal:
+   ```bash
+   export CRYPY_SAFE=0x...          # test Safe or test wallet (guardian + timelock proposer/executor)
+   export CRYPY_TREASURY=0x...      # receives fees
+   export CRYPY_PASS_SIGNER=0x...   # test pass-signer address, or the zero address
+   export CRYPY_DAILY_LIMIT=0       # optional; 0 = no limit on testnet (default 20)
+   ```
+   Fees come from the script itself for chain 97 and 11155111 (table above).
+6. **Dry run first (simulation only, nothing is sent):**
+   ```bash
+   forge script script/DeployCrypyFactories.s.sol      --rpc-url https://data-seed-prebsc-1-s1.bnbchain.org:8545      --ledger --sender <your hardware wallet address>
+   ```
+   For Sepolia use a Sepolia RPC URL, for example `https://ethereum-sepolia-rpc.publicnode.com`.
+   Read the printed addresses and the estimated cost. For Trezor use `--trezor` instead of `--ledger`;
+   for another account index add `--mnemonic-indexes <n>` (or `--hd-paths "m/44'/60'/0'/0/<n>"`).
+7. **Deploy:** the same command plus `--broadcast`, then confirm each transaction on the hardware
+   wallet screen (4 transactions: timelock, standard factory, tax factory, lock). Add
+   `--verify --verifier sourcify` to verify the source on Sourcify where the chain is supported.
+8. **Check what was deployed** (read-only calls):
+   ```bash
+   cast call <standardFactory> "owner()(address)" --rpc-url <rpc>      # = timelock
+   cast call <standardFactory> "guardian()(address)" --rpc-url <rpc>   # = CRYPY_SAFE
+   cast call <standardFactory> "fee()(uint256)" --rpc-url <rpc>        # 0.1 tBNB / 0.03 ETH in wei
+   cast call <lock> "fee()(uint256)" --rpc-url <rpc>                   # 0.05 tBNB / 0.015 ETH in wei
+   cast call <timelock> "getMinDelay()(uint256)" --rpc-url <rpc>       # 172800 (48 h)
+   ```
+9. **Record** the four addresses per chain in the project docs (the website reads factory addresses
+   from config only). The `broadcast/` folder Foundry writes is git-ignored; do not commit it.
+10. **Then** the plan's testnet run: at least 20 tokens of each template through the site in testnet
+    mode, locks created and withdrawn, swaps on the testnet DEXes, scans by CRYPY — before the audit.
 
 ## Notes for the UI and the scanner
 

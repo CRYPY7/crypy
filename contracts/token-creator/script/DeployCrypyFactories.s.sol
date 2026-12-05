@@ -18,9 +18,9 @@ import {CrypyLock} from "../src/lock/CrypyLock.sol";
 ///
 /// Fees are the owner-approved values for each chain (decision 2026-12-05), see `feesFor`:
 ///
-///   | Chain                         | Standard fee | Standard max | Tax fee   | Tax max  |
-///   | BNB Chain (56) / testnet (97) | 0.1 BNB      | 0.2 BNB      | 0.15 BNB  | 0.3 BNB  |
-///   | Ethereum (1) / Sepolia        | 0.03 ETH     | 0.06 ETH     | 0.05 ETH  | 0.1 ETH  |
+///   | Chain                         | Standard fee | Standard max | Tax fee  | Tax max | Lock fee  | Lock max |
+///   | BNB Chain (56) / testnet (97) | 0.1 BNB      | 0.2 BNB      | 0.15 BNB | 0.3 BNB | 0.05 BNB  | 0.1 BNB  |
+///   | Ethereum (1) / Sepolia        | 0.03 ETH     | 0.06 ETH     | 0.05 ETH | 0.1 ETH | 0.015 ETH | 0.03 ETH |
 ///
 /// The maximum is fixed forever; the fee can later change only through the 48-hour timelock.
 /// Factory addresses differ per chain (the fees are constructor arguments); this is the approved choice.
@@ -31,8 +31,6 @@ import {CrypyLock} from "../src/lock/CrypyLock.sol";
 ///   CRYPY_TREASURY        receives every fee (a Safe, never a single wallet)
 ///   CRYPY_PASS_SIGNER     address of the server key that signs Pro passes (address(0) = passes off)
 ///   CRYPY_DAILY_LIMIT     optional; tokens per UTC day per factory (default 20 for the first 2 weeks; 0 = none)
-///   CRYPY_LOCK_FEE        lock fee in wei (OPEN OWNER DECISION; 0 = free locks), no default on purpose
-///   CRYPY_LOCK_MAX_FEE    lock hard maximum fee in wei, fixed forever (OPEN OWNER DECISION), no default
 contract DeployCrypyFactories is Script {
     uint256 public constant TIMELOCK_DELAY = 48 hours;
 
@@ -41,6 +39,8 @@ contract DeployCrypyFactories is Script {
         uint256 standardMax;
         uint256 taxFee;
         uint256 taxMax;
+        uint256 lockFee;
+        uint256 lockMax;
     }
 
     struct Deployed {
@@ -53,14 +53,24 @@ contract DeployCrypyFactories is Script {
     /// @notice Owner-approved fees per chain. 31337 is the local test chain (BNB Chain values).
     function feesFor(uint256 chainId) public pure returns (Fees memory) {
         if (chainId == 56 || chainId == 97 || chainId == 31337) {
-            return
-                Fees({standardFee: 0.1 ether, standardMax: 0.2 ether, taxFee: 0.15 ether, taxMax: 0.3 ether});
+            return Fees({
+                standardFee: 0.1 ether,
+                standardMax: 0.2 ether,
+                taxFee: 0.15 ether,
+                taxMax: 0.3 ether,
+                lockFee: 0.05 ether,
+                lockMax: 0.1 ether
+            });
         }
         if (chainId == 1 || chainId == 11155111) {
-            return
-                Fees({
-                    standardFee: 0.03 ether, standardMax: 0.06 ether, taxFee: 0.05 ether, taxMax: 0.1 ether
-                });
+            return Fees({
+                standardFee: 0.03 ether,
+                standardMax: 0.06 ether,
+                taxFee: 0.05 ether,
+                taxMax: 0.1 ether,
+                lockFee: 0.015 ether,
+                lockMax: 0.03 ether
+            });
         }
         revert("CRYPY: unsupported chain");
     }
@@ -70,8 +80,6 @@ contract DeployCrypyFactories is Script {
         address payable treasury = payable(vm.envAddress("CRYPY_TREASURY"));
         address passSigner = vm.envAddress("CRYPY_PASS_SIGNER");
         uint256 dailyLimit = vm.envOr("CRYPY_DAILY_LIMIT", uint256(20));
-        uint256 lockFee = vm.envUint("CRYPY_LOCK_FEE");
-        uint256 lockMaxFee = vm.envUint("CRYPY_LOCK_MAX_FEE");
 
         uint256 id = block.chainid;
         Fees memory fees = feesFor(id);
@@ -115,8 +123,8 @@ contract DeployCrypyFactories is Script {
                 guardian: safe,
                 treasury: treasury,
                 passSigner: passSigner,
-                maxFee: lockMaxFee,
-                fee: lockFee,
+                maxFee: fees.lockMax,
+                fee: fees.lockFee,
                 dailyLimit: 0
             })
         );

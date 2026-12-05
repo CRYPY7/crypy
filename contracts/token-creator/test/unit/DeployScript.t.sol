@@ -15,8 +15,6 @@ contract DeployScriptTest is Test {
         vm.setEnv("CRYPY_SAFE", vm.toString(safe));
         vm.setEnv("CRYPY_TREASURY", vm.toString(treasury));
         vm.setEnv("CRYPY_PASS_SIGNER", vm.toString(signer));
-        vm.setEnv("CRYPY_LOCK_FEE", "10000000000000000"); // 0.01, test value only
-        vm.setEnv("CRYPY_LOCK_MAX_FEE", "50000000000000000"); // 0.05, test value only
     }
 
     function test_scriptWiresEverything() public {
@@ -38,8 +36,8 @@ contract DeployScriptTest is Test {
         assertEq(d.lock.owner(), address(d.timelock));
         assertEq(d.lock.guardian(), safe);
         assertEq(d.lock.treasury(), treasury);
-        assertEq(d.lock.fee(), 0.01 ether);
-        assertEq(d.lock.maxFee(), 0.05 ether);
+        assertEq(d.lock.fee(), 0.05 ether);
+        assertEq(d.lock.maxFee(), 0.1 ether);
         assertEq(d.lock.dailyLimit(), 0);
         assertTrue(d.timelock.hasRole(d.timelock.PROPOSER_ROLE(), safe));
         assertTrue(d.timelock.hasRole(d.timelock.EXECUTOR_ROLE(), safe));
@@ -53,12 +51,16 @@ contract DeployScriptTest is Test {
         assertEq(bnb.standardMax, 0.2 ether);
         assertEq(bnb.taxFee, 0.15 ether);
         assertEq(bnb.taxMax, 0.3 ether);
+        assertEq(bnb.lockFee, 0.05 ether);
+        assertEq(bnb.lockMax, 0.1 ether);
         assertEq(s.feesFor(97).taxMax, 0.3 ether);
         DeployCrypyFactories.Fees memory eth = s.feesFor(1);
         assertEq(eth.standardFee, 0.03 ether);
         assertEq(eth.standardMax, 0.06 ether);
         assertEq(eth.taxFee, 0.05 ether);
         assertEq(eth.taxMax, 0.1 ether);
+        assertEq(eth.lockFee, 0.015 ether);
+        assertEq(eth.lockMax, 0.03 ether);
         assertEq(s.feesFor(11155111).standardFee, 0.03 ether);
     }
 
@@ -70,6 +72,8 @@ contract DeployScriptTest is Test {
         assertEq(d.standardFactory.maxFee(), 0.06 ether);
         assertEq(d.taxFactory.fee(), 0.05 ether);
         assertEq(d.taxFactory.maxFee(), 0.1 ether);
+        assertEq(d.lock.fee(), 0.015 ether);
+        assertEq(d.lock.maxFee(), 0.03 ether);
     }
 
     function test_mainnetNeedsSafeContracts() public {

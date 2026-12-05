@@ -98,7 +98,10 @@ Token Creator. Fee handling moved into a shared `src/fees/CrypyFeeBase.sol` (fac
 - Checked: `forge test` 191 passed / 0 failed (whole project); coverage 100% lines, statements, branches
   and functions; Slither reviewed (no bugs); gas recorded in the README.
 - Not done: v3 LP positions (NFTs), rebasing tokens, native-coin locks (out of scope); Aderyn; fork
-  and testnet tests; audit. Open owner decision: lock fee and its hard maximum.
+  and testnet tests; audit.
+- Owner decision (2026-12-05): lock fee 0.05 BNB (hard max 0.1) / 0.015 ETH (hard max 0.03), Pro
+  half price; set in the deploy script. Testnet deployment checklist (BSC testnet, Sepolia) is in the
+  contracts README — prepared, not run; the owner deploys from their own hardware wallet.
 
 ## Free vs Pro limits (2026-12-05, owner-approved plan "CRYPY — Free vs Pro limits")
 
