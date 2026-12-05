@@ -30,7 +30,8 @@ export async function TokenMarketSection({
       txHref={localePath(locale, "/tx/")}
       view={view}
       pro={{
-        title: t("plans.gate.proTitle"),
+        title: t("plans.gate.lockTitle"),
+        heading: t("plans.gate.lockMarketHeading"),
         badge: t("plans.gate.proTag"),
         text: t(view === "price" ? "plans.gate.marketPrice" : "plans.gate.marketLiquidity"),
         link: t("plans.gate.seePro"),

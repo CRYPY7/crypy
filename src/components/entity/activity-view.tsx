@@ -1,5 +1,6 @@
 "use client";
 
+import { ProLocked, ProLockedLink } from "@/components/plans/pro-locked";
 import { usePlan } from "@/lib/plans/use-plan";
 import {
   ArrowDown,
@@ -299,14 +300,13 @@ export function ActivityView({
                 {s.exportCsv}
               </button>
             ) : (
-              <a
+              <ProLockedLink
                 href={proHref}
+                label={s.exportCsv!}
+                badge={s.proTag!}
                 className={buttonVariants({ variant: "outline", size: "sm" })}
-                data-testid="activity-csv-signin"
-              >
-                <Download aria-hidden="true" />
-                {s.exportCsvSignIn}
-              </a>
+                testId="activity-csv-pro"
+              />
             )}
             <button
               type="button"
@@ -417,16 +417,22 @@ export function ActivityView({
           </div>
         )}
 
+        {next && !pagesLeft && (
+          <ProLocked
+            id="activity-older-locked"
+            heading={s.olderTitle!}
+            rows={3}
+            strings={{
+              title: s.lockTitle!,
+              text: fill(s.olderText!, { count: rated.length }),
+              cta: s.seePro!,
+              badge: s.proTag!,
+            }}
+            href={proHref}
+            className="border-dashed"
+          />
+        )}
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          {next && !pagesLeft && (
-            <a
-              href={proHref}
-              className={buttonVariants({ variant: "outline", size: "sm" })}
-              data-testid="activity-more-pro"
-            >
-              {s.morePro}
-            </a>
-          )}
           {next && pagesLeft && (
             <button
               type="button"

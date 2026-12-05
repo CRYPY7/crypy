@@ -1,5 +1,6 @@
 "use client";
 
+import { ProLockedLink } from "@/components/plans/pro-locked";
 import { Download, Loader2, Lock, Search, Users } from "lucide-react";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { ChainIcon } from "@/components/chain-icon";
@@ -563,12 +564,18 @@ function SnapshotResult({
           </label>
         </div>
         {data.unlocked && !exports && (
-          <p className="text-sm text-muted-foreground" data-testid="snapshot-export-pro">
-            {s.export.pro}{" "}
-            <a href={proHref} className="font-semibold text-primary underline">
-              {s.export.seePro}
-            </a>
-          </p>
+          <div className="flex flex-wrap items-center gap-2" data-testid="snapshot-export-pro">
+            {(["csv", "excel", "json"] as const).map((format) => (
+              <ProLockedLink
+                key={format}
+                href={proHref}
+                label={s.export[format]}
+                badge={s.export.proTag}
+                className={buttonVariants({ variant: "outline", size: "sm" })}
+              />
+            ))}
+            <span className="text-xs text-muted-foreground">{s.export.pro}</span>
+          </div>
         )}
         {data.unlocked && exports && (
           <div className="flex flex-wrap items-center gap-2" data-testid="snapshot-export">

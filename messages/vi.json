@@ -3564,8 +3564,11 @@
         "noInternal": "Trên {chains}, coin được chuyển bên trong hợp đồng (chuyển nội bộ) không có trong nguồn miễn phí của chúng tôi, nên khoản thanh toán từ hợp đồng có thể bị thiếu.",
         "statRecent": "chỉ vài giờ qua",
         "howRecent": "Khi không có nguồn lịch sử, CRYPY đọc trực tiếp từ mạng các lần chuyển token trong vài giờ qua, chỉ với những token ví này đang giữ.",
-        "exportCsvSignIn": "Xuất CSV (đăng nhập miễn phí)",
-        "morePro": "Xem hoạt động cũ hơn với CRYPY Pro"
+        "olderTitle": "Hoạt động cũ hơn",
+        "olderText": "Gói của bạn hiển thị {count} giao dịch chuyển mới nhất. Pro hiển thị toàn bộ lịch sử.",
+        "lockTitle": "Có trong CRYPY Pro",
+        "seePro": "Xem Pro",
+        "proTag": "Pro"
       }
     },
     "suspicious": {
@@ -6113,7 +6116,8 @@
         "loading": "Đang chuẩn bị {done} / {total}…",
         "failed": "Không thể chuẩn bị bản xuất. Hãy thử lại.",
         "pro": "Xuất dữ liệu (CSV, Excel và JSON) thuộc gói Pro.",
-        "seePro": "Xem Pro"
+        "seePro": "Xem Pro",
+        "proTag": "Pro"
       },
       "csv": {
         "rank": "Hạng",
@@ -7100,7 +7104,11 @@
       "marketPrice": "Gói của bạn hiển thị giá. Đăng nhập miễn phí để xem thanh khoản, hoặc nâng lên Pro để xem biểu đồ, giao dịch và toàn bộ lịch sử.",
       "marketLiquidity": "Pro bổ sung biểu đồ giá, các giao dịch gần đây và mọi pool giao dịch.",
       "txDetails": "Pro bổ sung phần giải thích đầy đủ: các ứng dụng và hợp đồng liên quan, mọi hành động và chuyển khoản, cùng chế độ xem kỹ thuật.",
-      "proTitle": "Mở khoá thêm với CRYPY Pro"
+      "proTitle": "Mở khoá thêm với CRYPY Pro",
+      "lockTitle": "Có trong CRYPY Pro",
+      "lockHolders": "Pro hiển thị các holder lớn nhất, lịch sử chủ sở hữu và nâng cấp, token mới được mint và người tạo token.",
+      "lockTxHeading": "Giải thích đầy đủ",
+      "lockMarketHeading": "Biểu đồ giá, giao dịch và pool"
     }
   }
 }

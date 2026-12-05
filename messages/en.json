@@ -3564,8 +3564,11 @@
         "noInternal": "On {chains}, coins moved inside contracts (internal transfers) aren't in our free source, so a payment from a contract may be missing.",
         "statRecent": "last few hours only",
         "howRecent": "Without the history source, CRYPY reads the last few hours of token transfers straight from the chain, only for tokens this wallet holds now.",
-        "exportCsvSignIn": "Export CSV (free sign-in)",
-        "morePro": "See older activity with CRYPY Pro"
+        "olderTitle": "Older activity",
+        "olderText": "Your plan shows the newest {count} transfers. Pro shows the full history.",
+        "lockTitle": "Included with CRYPY Pro",
+        "seePro": "See Pro",
+        "proTag": "Pro"
       }
     },
     "suspicious": {
@@ -6113,7 +6116,8 @@
         "loading": "Preparing {done} of {total}…",
         "failed": "The export couldn't be prepared. Try again.",
         "pro": "Exports (CSV, Excel and JSON) are part of Pro.",
-        "seePro": "See Pro"
+        "seePro": "See Pro",
+        "proTag": "Pro"
       },
       "csv": {
         "rank": "Rank",
@@ -7364,7 +7368,11 @@
       "marketPrice": "Your plan shows the price. Sign in free for liquidity, or get Pro for the chart, trades and full history.",
       "marketLiquidity": "Pro adds the price chart, recent trades and every trading pool.",
       "txDetails": "Pro adds the full explanation: the apps and contracts involved, every action and transfer, and the technical view.",
-      "proTitle": "Unlock more with CRYPY Pro"
+      "proTitle": "Unlock more with CRYPY Pro",
+      "lockTitle": "Included with CRYPY Pro",
+      "lockHolders": "Pro shows the top holders, the owner and upgrade history, newly minted tokens and who created the token.",
+      "lockTxHeading": "Full explanation",
+      "lockMarketHeading": "Price chart, trades and pools"
     }
   }
 }

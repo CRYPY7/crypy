@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { Notice } from "@/components/entity/entity-parts";
 import { ProUpsell } from "./pro-upsell";
+import { ProLocked } from "./pro-locked";
 import { LIMITS, type Tier } from "@/lib/plans/plans";
 import { localePath } from "@/lib/routes";
 import type { Locale } from "@/i18n/locales";
@@ -66,6 +67,38 @@ export async function ProNote({
       strings={{ title: t("proTitle"), text, cta: t("seePro"), badge: t("proTag") }}
       href={localePath(locale, "/pro")}
       compact={compact}
+      className={className}
+    />
+  );
+}
+
+/** A whole section a free plan doesn't show: its title, a blurred placeholder and what Pro adds (see `ProLocked`). */
+export async function ProLockedSection({
+  locale,
+  id,
+  heading,
+  text,
+  shape,
+  rows,
+  className,
+}: {
+  locale: Locale;
+  id: string;
+  heading: string;
+  text: string;
+  shape?: "rows" | "chart";
+  rows?: number;
+  className?: string;
+}) {
+  const t = await getTranslations("plans.gate");
+  return (
+    <ProLocked
+      id={id}
+      heading={heading}
+      strings={{ title: t("lockTitle"), text, cta: t("seePro"), badge: t("proTag") }}
+      href={localePath(locale, "/pro")}
+      shape={shape}
+      rows={rows}
       className={className}
     />
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { ProUpsell } from "@/components/plans/pro-upsell";
+import { ProLocked } from "@/components/plans/pro-locked";
 import { RefreshCw } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -111,7 +111,7 @@ export function TokenMarket({
 }: {
   /** Owner decision 2026-12-05: free plans see the price (visitors) or price and liquidity (free accounts). */
   view?: PlanMarketView;
-  pro?: { title: string; text: string; link: string; badge: string; href: string };
+  pro?: { title: string; heading: string; text: string; link: string; badge: string; href: string };
   s: TokenMarketStrings;
   chain: string;
   chainName: string;
@@ -230,7 +230,7 @@ function MarketView({
   pro,
 }: {
   view: PlanMarketView;
-  pro?: { title: string; text: string; link: string; badge: string; href: string };
+  pro?: { title: string; heading: string; text: string; link: string; badge: string; href: string };
   s: TokenMarketStrings;
   data: MarketAnswer;
   chainName: string;
@@ -345,7 +345,13 @@ function MarketView({
       </dl>
 
       {view !== "full" && pro && (
-        <ProUpsell strings={{ title: pro.title, text: pro.text, cta: pro.link, badge: pro.badge }} href={pro.href} />
+        <ProLocked
+          id="market-locked"
+          heading={pro.heading}
+          shape="chart"
+          strings={{ title: pro.title, text: pro.text, cta: pro.link, badge: pro.badge }}
+          href={pro.href}
+        />
       )}
       {view === "full" && (
         <>

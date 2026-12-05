@@ -3564,8 +3564,11 @@
         "noInternal": "{chains} üzerinde kontratların içinde taşınan coinler (dahili transferler) ücretsiz kaynağımızda yok, bu yüzden bir kontrattan gelen ödeme eksik olabilir.",
         "statRecent": "yalnızca son birkaç saat",
         "howRecent": "Geçmiş kaynağı olmadan CRYPY son birkaç saatin token transferlerini doğrudan zincirden, yalnızca bu cüzdanın şu anda tuttuğu tokenlar için okur.",
-        "exportCsvSignIn": "CSV olarak dışa aktar (ücretsiz giriş)",
-        "morePro": "Daha eski etkinlikleri CRYPY Pro ile görün"
+        "olderTitle": "Eski hareketler",
+        "olderText": "Planınız en yeni {count} transferi gösterir. Pro tüm geçmişi gösterir.",
+        "lockTitle": "CRYPY Pro'ya dahil",
+        "seePro": "Pro'yu gör",
+        "proTag": "Pro"
       }
     },
     "suspicious": {
@@ -6113,7 +6116,8 @@
         "loading": "{total} içinden {done} hazırlanıyor…",
         "failed": "Dışa aktarım hazırlanamadı. Tekrar deneyin.",
         "pro": "Dışa aktarmalar (CSV, Excel ve JSON) Pro'ya dahildir.",
-        "seePro": "Pro'yu gör"
+        "seePro": "Pro'yu gör",
+        "proTag": "Pro"
       },
       "csv": {
         "rank": "Sıra",
@@ -7100,7 +7104,11 @@
       "marketPrice": "Planınız fiyatı gösterir. Likidite için ücretsiz giriş yapın ya da grafik, işlemler ve tam geçmiş için Pro'ya geçin.",
       "marketLiquidity": "Pro; fiyat grafiğini, son işlemleri ve tüm işlem havuzlarını ekler.",
       "txDetails": "Pro tam açıklamayı ekler: ilgili uygulamalar ve sözleşmeler, her eylem ve transfer ile teknik görünüm.",
-      "proTitle": "CRYPY Pro ile daha fazlasını açın"
+      "proTitle": "CRYPY Pro ile daha fazlasını açın",
+      "lockTitle": "CRYPY Pro'ya dahil",
+      "lockHolders": "Pro en büyük sahipleri, sahiplik ve yükseltme geçmişini, yeni basılan tokenları ve tokenı kimin oluşturduğunu gösterir.",
+      "lockTxHeading": "Tam açıklama",
+      "lockMarketHeading": "Fiyat grafiği, işlemler ve havuzlar"
     }
   }
 }

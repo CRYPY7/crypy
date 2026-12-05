@@ -7,6 +7,7 @@ import {
   Copy,
   Download,
   FilePen,
+  Lock,
   Fuel,
   RotateCcw,
   Search,
@@ -1058,8 +1059,9 @@ function ExportMenu({
       >
         {(["xlsx", "csv", "json"] as const).map((format) =>
           !limits.richExports ? (
-            <a key={format} href={proHref} className={cn(item, "flex items-center justify-between gap-2")}>
-              {s.exportFormats[format]}
+            <a key={format} href={proHref} className={cn(item, "flex items-center gap-2")}>
+              <Lock className="size-4 text-muted-foreground" aria-hidden="true" />
+              <span className="flex-1">{s.exportFormats[format]}</span>
               <span className="rounded bg-primary/15 px-1.5 text-[11px] font-semibold text-primary">{s.proBadge}</span>
             </a>
           ) : (

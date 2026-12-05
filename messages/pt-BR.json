@@ -3564,8 +3564,11 @@
         "noInternal": "Na {chains}, as moedas movidas dentro de contratos (transferências internas) não estão na nossa fonte gratuita, então um pagamento vindo de um contrato pode faltar.",
         "statRecent": "só as últimas horas",
         "howRecent": "Sem a fonte do histórico, o CRYPY lê direto da rede as transferências de tokens das últimas horas, só para os tokens que esta carteira tem agora.",
-        "exportCsvSignIn": "Exportar CSV (login gratuito)",
-        "morePro": "Ver atividades mais antigas com o CRYPY Pro"
+        "olderTitle": "Atividade anterior",
+        "olderText": "Seu plano mostra as {count} transferências mais recentes. O Pro mostra o histórico completo.",
+        "lockTitle": "Incluído no CRYPY Pro",
+        "seePro": "Ver Pro",
+        "proTag": "Pro"
       }
     },
     "suspicious": {
@@ -6113,7 +6116,8 @@
         "loading": "Preparando {done} de {total}…",
         "failed": "Não foi possível preparar a exportação. Tente de novo.",
         "pro": "As exportações (CSV, Excel e JSON) fazem parte do Pro.",
-        "seePro": "Ver o Pro"
+        "seePro": "Ver o Pro",
+        "proTag": "Pro"
       },
       "csv": {
         "rank": "Posição",
@@ -7100,7 +7104,11 @@
       "marketPrice": "Seu plano mostra o preço. Entre grátis para ver a liquidez, ou assine o Pro para o gráfico, as negociações e o histórico completo.",
       "marketLiquidity": "O Pro adiciona o gráfico de preços, as negociações recentes e todos os pools de negociação.",
       "txDetails": "O Pro adiciona a explicação completa: os apps e contratos envolvidos, cada ação e transferência, e a visão técnica.",
-      "proTitle": "Desbloqueie mais com o CRYPY Pro"
+      "proTitle": "Desbloqueie mais com o CRYPY Pro",
+      "lockTitle": "Incluído no CRYPY Pro",
+      "lockHolders": "O Pro mostra os maiores holders, o histórico de dono e de atualizações, os tokens recém-criados e quem criou o token.",
+      "lockTxHeading": "Explicação completa",
+      "lockMarketHeading": "Gráfico de preço, negociações e pools"
     }
   }
 }

@@ -1,5 +1,5 @@
 import "server-only";
-import { ProNote } from "@/components/plans/plan-gate";
+import { ProLockedSection } from "@/components/plans/plan-gate";
 import type { TokenView } from "@/lib/plans/plans";
 import Link from "next/link";
 import { getChain } from "@/config/chains";
@@ -249,9 +249,17 @@ export async function TokenSecuritySection({
         view={view}
         afterOwner={
           view !== "full" ? (
-            <Suspense fallback={<div className="h-24 animate-pulse rounded-2xl border bg-muted/40" />}>
-              <ScamCloneCard chainKey={chainKey} address={address} locale={locale} limit={scamClones} />
-            </Suspense>
+            <>
+              <Suspense fallback={<div className="h-24 animate-pulse rounded-2xl border bg-muted/40" />}>
+                <ScamCloneCard chainKey={chainKey} address={address} locale={locale} limit={scamClones} />
+              </Suspense>
+              <ProLockedSection
+                locale={locale}
+                id="sec-top-holders-locked"
+                heading={t(`${K}.topHolders.title`)}
+                text={t("plans.gate.lockHolders")}
+              />
+            </>
           ) : (
             <>
               <Suspense fallback={<div className="h-24 animate-pulse rounded-2xl border bg-muted/40" />}>
@@ -404,8 +412,10 @@ export async function TokenSecurityReportView({
           right={<ClassChip t={t} cls="verified" />}
         />
       ) : (
-        <ProNote
+        <ProLockedSection
           locale={locale}
+          id="sec-lp-locked"
+          heading={t(`${K}.lp.title`)}
           text={t(view === "warnings" ? "plans.gate.tokenWarnings" : "plans.gate.tokenFindings")}
         />
       )}

@@ -37,7 +37,8 @@ import { isLocale } from "@/i18n/locales";
 import { shortenId } from "@/lib/format/amount";
 import { localePath } from "@/lib/routes";
 import { pageAccess } from "@/server/page-guard";
-import { DailyLimitNotice, ProNote } from "@/components/plans/plan-gate";
+import { DailyLimitNotice, ProLockedSection } from "@/components/plans/plan-gate";
+import { ProLockedLink } from "@/components/plans/pro-locked";
 import { pageDeepCheck } from "@/server/plans/page";
 import { SavedNotice } from "@/components/entity/freshness";
 import { cachedResolve, cachedTxDetails, explorerLink } from "@/server/services/lookups";
@@ -193,6 +194,15 @@ async function TxContent({ params, searchParams }: Props) {
               className="inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm hover:border-primary"
             />
           )}
+          {!exports && (
+            <ProLockedLink
+              href={localePath(locale, "/pro")}
+              label={st("actions.export")}
+              badge={t("plans.gate.proTag")}
+              className="inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm hover:border-primary"
+              testId="tx-export-pro"
+            />
+          )}
           {exports && (
             <details className="relative">
               <summary className="inline-flex h-9 cursor-pointer list-none items-center gap-2 rounded-lg border px-3 text-sm hover:border-primary">
@@ -276,7 +286,13 @@ async function TxContent({ params, searchParams }: Props) {
         {full ? (
           <ShowAdvanced title={st("view.showTechnical")} hint={st("view.showTechnicalHint")} />
         ) : (
-          <ProNote locale={locale} text={t("plans.gate.txDetails")} />
+          <ProLockedSection
+            locale={locale}
+            id="tx-full-locked"
+            heading={t("plans.gate.lockTxHeading")}
+            text={t("plans.gate.txDetails")}
+            rows={5}
+          />
         )}
       </div>
 

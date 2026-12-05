@@ -3564,8 +3564,11 @@
         "noInternal": "En {chains}, las monedas movidas dentro de contratos (transferencias internas) no están en nuestra fuente gratuita, así que puede faltar un pago hecho por un contrato.",
         "statRecent": "solo las últimas horas",
         "howRecent": "Sin la fuente del historial, CRYPY lee directamente de la cadena las últimas horas de transferencias de tokens, solo de los tokens que esta billetera tiene ahora.",
-        "exportCsvSignIn": "Exportar CSV (inicio de sesión gratis)",
-        "morePro": "Ver actividad más antigua con CRYPY Pro"
+        "olderTitle": "Actividad anterior",
+        "olderText": "Tu plan muestra las {count} transferencias más recientes. Pro muestra el historial completo.",
+        "lockTitle": "Incluido en CRYPY Pro",
+        "seePro": "Ver Pro",
+        "proTag": "Pro"
       }
     },
     "suspicious": {
@@ -6113,7 +6116,8 @@
         "loading": "Preparando {done} de {total}…",
         "failed": "No se pudo preparar la exportación. Inténtalo de nuevo.",
         "pro": "Las exportaciones (CSV, Excel y JSON) son parte de Pro.",
-        "seePro": "Ver Pro"
+        "seePro": "Ver Pro",
+        "proTag": "Pro"
       },
       "csv": {
         "rank": "Posición",
@@ -7100,7 +7104,11 @@
       "marketPrice": "Tu plan muestra el precio. Inicia sesión gratis para ver la liquidez, o hazte Pro para el gráfico, las operaciones y el historial completo.",
       "marketLiquidity": "Pro añade el gráfico de precios, las operaciones recientes y todos los pools de negociación.",
       "txDetails": "Pro añade la explicación completa: las apps y contratos implicados, cada acción y transferencia, y la vista técnica.",
-      "proTitle": "Desbloquea más con CRYPY Pro"
+      "proTitle": "Desbloquea más con CRYPY Pro",
+      "lockTitle": "Incluido en CRYPY Pro",
+      "lockHolders": "Pro muestra los principales holders, el historial de propietario y actualizaciones, los tokens recién creados y quién creó el token.",
+      "lockTxHeading": "Explicación completa",
+      "lockMarketHeading": "Gráfico de precio, operaciones y pools"
     }
   }
 }

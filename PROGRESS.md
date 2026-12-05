@@ -116,6 +116,18 @@ Not built / known gaps:
   the API answer.
 - Activity "basic details" is the 20-row cap plus Pro-only older pages and exports; rows themselves are unchanged.
 
+### Locked Pro sections (2026-12-05, owner-approved design "CRYPY locked Pro sections")
+
+- Where a free plan stops, the section keeps its real title and shows a heavily blurred placeholder of shapes only
+  (no text, no numbers, no data; hidden from screen readers) under a lock card with what Pro adds and "See Pro"
+  (`src/components/plans/pro-locked.tsx`, server wrapper `ProLockedSection` in `plan-gate.tsx`).
+- Used on: token page (who holds the liquidity, top holders), market tab (chart, trades and pools), transaction page
+  (full explanation), activity (older activity after the newest 20).
+- Export buttons free plans can't use keep their place with a lock and a Pro badge (`ProLockedLink`): activity,
+  portfolio, transaction page, holder snapshot, batch scanner menu.
+- Not locked as sections (kept as notices): daily limit, networks note, more look-alike tokens. Token facts, owner
+  history, mints and creator are covered by the "Top holders" lock text rather than separate cards.
+
 ## API usage fix (2026-12-05, owner-approved roadmap U1–U18)
 
 The site ran out of provider allowances at low traffic. The cause was not Alchemy's cap (it was right) but about 100

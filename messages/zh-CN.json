@@ -3564,8 +3564,11 @@
         "noInternal": "在 {chains} 上，合约内部转移的原生币（内部转账）不在我们的免费数据源中，因此来自合约的付款可能遗漏。",
         "statRecent": "仅最近几小时",
         "howRecent": "没有历史数据源时，CRYPY 直接从链上读取最近几小时的代币转账，且仅限此钱包当前持有的代币。",
-        "exportCsvSignIn": "导出 CSV（免费登录）",
-        "morePro": "使用 CRYPY Pro 查看更早的活动"
+        "olderTitle": "更早的活动",
+        "olderText": "您的方案显示最新的 {count} 笔转账。Pro 显示完整历史。",
+        "lockTitle": "CRYPY Pro 包含此功能",
+        "seePro": "查看 Pro",
+        "proTag": "Pro"
       }
     },
     "suspicious": {
@@ -6113,7 +6116,8 @@
         "loading": "正在准备 {done} / {total}…",
         "failed": "无法准备导出。请重试。",
         "pro": "导出（CSV、Excel 和 JSON）属于 Pro 功能。",
-        "seePro": "查看 Pro"
+        "seePro": "查看 Pro",
+        "proTag": "Pro"
       },
       "csv": {
         "rank": "排名",
@@ -7100,7 +7104,11 @@
       "marketPrice": "你的方案显示价格。免费登录可查看流动性，或升级 Pro 查看图表、成交记录和完整历史。",
       "marketLiquidity": "Pro 增加价格图表、近期成交和所有交易池。",
       "txDetails": "Pro 增加完整解释：涉及的应用和合约、每个操作和转账，以及技术视图。",
-      "proTitle": "使用 CRYPY Pro 解锁更多"
+      "proTitle": "使用 CRYPY Pro 解锁更多",
+      "lockTitle": "CRYPY Pro 包含此功能",
+      "lockHolders": "Pro 显示前几大持有者、所有者与升级历史、新铸造的代币以及代币的创建者。",
+      "lockTxHeading": "完整解读",
+      "lockMarketHeading": "价格图表、交易和资金池"
     }
   }
 }
