@@ -2733,6 +2733,35 @@
         "recent": "Alterações nos últimos 30 dias: {count}. Uma mudança recente de proprietário ou de código merece uma análise mais atenta.",
         "unavailable": "Não foi possível ler o histórico de proprietário e atualizações agora."
       },
+      "mints": {
+        "title": "Novos tokens cunhados",
+        "none": "Nenhuma cunhagem encontrada: nenhuma transferência a partir do endereço zero para este token.",
+        "noneRecent": "Nenhuma cunhagem nos últimos {blocks} blocos.",
+        "total": "Cunhagens encontradas: {count}. Lançamento: {date}.",
+        "totalNoLaunch": "Cunhagens encontradas: {count}.",
+        "afterLaunch": "Cunhagens após o lançamento: {count}, somando {amount} {symbol} ({share} do suprimento atual).",
+        "noneAfterLaunch": "Nenhuma cunhagem após o lançamento (mais de um dia depois da primeira).",
+        "recent": "Cunhado nos últimos 30 dias: {amount} {symbol} ({share} do suprimento atual). Novos tokens podem diluir os holders; veja quem os recebeu.",
+        "launch": "Lançamento",
+        "later": "Após o lançamento",
+        "tx": "Transação",
+        "block": "Bloco {block}",
+        "dateUnknown": "Data desconhecida",
+        "shown": "Mostrando as {shown} mais recentes de {count}.",
+        "coverage": {
+          "full": "Todas as transferências a partir do endereço zero para este token, do índice de transferências da Alchemy.",
+          "more": "Só as {count} cunhagens mais recentes foram lidas; as mais antigas (incluindo o lançamento) não aparecem.",
+          "recent": "Sem a Alchemy, só os últimos {blocks} blocos foram pesquisados; cunhagens mais antigas não aparecem."
+        },
+        "power": {
+          "yes": "Quem pode cunhar: o código tem uma função de cunhagem que o proprietário pode usar ({functions}).",
+          "contract": "Quem pode cunhar: o código tem uma função de cunhagem, controlada por um contrato proprietário ({functions}).",
+          "no": "Quem pode cunhar: existe uma função de cunhagem ({functions}), mas a propriedade foi renunciada.",
+          "none": "Quem pode cunhar: nenhuma função de cunhagem foi encontrada no código."
+        },
+        "unavailable": "Não foi possível ler o histórico de cunhagens agora.",
+        "eventNote": "Tokens criados sem um evento Transfer (alguns tokens antigos, por exemplo a emissão do USDT) não aparecem aqui."
+      },
       "allChecks": "Todas as verificações ({count})",
       "showAll": "Mostrar todas as {count} verificações",
       "checks": {
@@ -4610,6 +4639,8 @@
       "ruleSecurityHint": "Por exemplo: a venda começa a falhar, ou surge um novo poder do dono",
       "ruleLiquidity": "Fim do bloqueio de liquidez ou liquidez removida",
       "ruleLiquidityHint": "Verificado a cada hora",
+      "ruleMint": "Novos tokens cunhados",
+      "ruleMintHint": "O suprimento total cresceu desde a última verificação horária",
       "anyAmount": "Qualquer valor",
       "above": "Só acima de {amount}",
       "amountFor": "{rule}: valor mínimo para {name}",

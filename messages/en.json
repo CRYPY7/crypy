@@ -2733,6 +2733,35 @@
         "recent": "Changed in the last 30 days: {count}. A recent change of owner or code deserves a closer look.",
         "unavailable": "The owner and upgrade history couldn't be read right now."
       },
+      "mints": {
+        "title": "New tokens minted",
+        "none": "No mints found: no transfer from the zero address for this token.",
+        "noneRecent": "No mints in the last {blocks} blocks.",
+        "total": "Mints found: {count}. Launch: {date}.",
+        "totalNoLaunch": "Mints found: {count}.",
+        "afterLaunch": "Mints after launch: {count}, totalling {amount} {symbol} ({share} of today's supply).",
+        "noneAfterLaunch": "No mints after launch (more than a day after the first one).",
+        "recent": "Minted in the last 30 days: {amount} {symbol} ({share} of today's supply). New tokens can dilute holders; check who received them.",
+        "launch": "Launch",
+        "later": "After launch",
+        "tx": "Transaction",
+        "block": "Block {block}",
+        "dateUnknown": "Date unknown",
+        "shown": "Showing the newest {shown} of {count}.",
+        "coverage": {
+          "full": "Every transfer from the zero address for this token, from Alchemy's transfer index.",
+          "more": "Only the newest {count} mints were read; older ones (including the launch) aren't listed.",
+          "recent": "Without Alchemy only the last {blocks} blocks were searched; older mints aren't listed."
+        },
+        "power": {
+          "yes": "Who can mint: the code has a mint function the owner can use ({functions}).",
+          "contract": "Who can mint: the code has a mint function, held by a contract owner ({functions}).",
+          "no": "Who can mint: a mint function exists ({functions}), but ownership is renounced.",
+          "none": "Who can mint: no mint function was found in the code."
+        },
+        "unavailable": "The mint history couldn't be read right now.",
+        "eventNote": "Tokens created without a Transfer event (some older tokens, e.g. USDT's issue) aren't seen here."
+      },
       "allChecks": "All checks ({count})",
       "showAll": "Show all {count} checks",
       "checks": {
@@ -4610,6 +4639,8 @@
       "ruleSecurityHint": "For example: selling starts failing, or a new owner power appears",
       "ruleLiquidity": "Liquidity lock ends or liquidity is removed",
       "ruleLiquidityHint": "Checked every hour",
+      "ruleMint": "New tokens minted",
+      "ruleMintHint": "The total supply grew since the last hourly check",
       "anyAmount": "Any amount",
       "above": "Only above {amount}",
       "amountFor": "{rule}: minimum amount for {name}",

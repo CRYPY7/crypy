@@ -2733,6 +2733,35 @@
         "recent": "最近 30 天内的变更：{count}。所有者或代码近期发生变更，值得仔细查看。",
         "unavailable": "目前无法读取所有者与升级历史。"
       },
+      "mints": {
+        "title": "新增铸造的代币",
+        "none": "未发现铸造：该代币没有来自零地址的转账。",
+        "noneRecent": "最近 {blocks} 个区块中没有铸造。",
+        "total": "发现的铸造：{count} 次。上线：{date}。",
+        "totalNoLaunch": "发现的铸造：{count} 次。",
+        "afterLaunch": "上线后的铸造：{count} 次，共 {amount} {symbol}（占当前供应量的 {share}）。",
+        "noneAfterLaunch": "上线后没有铸造（首次铸造一天以后）。",
+        "recent": "最近 30 天铸造：{amount} {symbol}（占当前供应量的 {share}）。新代币可能稀释持有者的份额，请查看接收方。",
+        "launch": "上线",
+        "later": "上线后",
+        "tx": "交易",
+        "block": "区块 {block}",
+        "dateUnknown": "日期未知",
+        "shown": "显示 {count} 次中最新的 {shown} 次。",
+        "coverage": {
+          "full": "来自 Alchemy 转账索引的该代币所有零地址转出记录。",
+          "more": "只读取了最新的 {count} 次铸造；更早的（包括上线时）未列出。",
+          "recent": "没有 Alchemy，仅搜索了最近 {blocks} 个区块；更早的铸造未列出。"
+        },
+        "power": {
+          "yes": "谁能铸造：代码中有所有者可以使用的铸造函数（{functions}）。",
+          "contract": "谁能铸造：代码中有铸造函数，由合约所有者控制（{functions}）。",
+          "no": "谁能铸造：存在铸造函数（{functions}），但所有权已放弃。",
+          "none": "谁能铸造：代码中未发现铸造函数。"
+        },
+        "unavailable": "目前无法读取铸造历史。",
+        "eventNote": "未通过 Transfer 事件创建的代币（部分旧代币，例如 USDT 的增发）不会在此显示。"
+      },
       "allChecks": "全部检查（{count}）",
       "showAll": "显示全部 {count} 项检查",
       "checks": {
@@ -4610,6 +4639,8 @@
       "ruleSecurityHint": "例如：卖出开始失败，或出现新的所有者权限",
       "ruleLiquidity": "流动性锁定到期或流动性被撤出",
       "ruleLiquidityHint": "每小时检查一次",
+      "ruleMint": "新增铸造代币",
+      "ruleMintHint": "总供应量自上次每小时检查以来增加",
       "anyAmount": "任意金额",
       "above": "仅超过 {amount}",
       "amountFor": "{rule}：{name} 的最低金额",

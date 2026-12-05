@@ -108,6 +108,14 @@ test("watch, choose alerts, rename, remove, download and delete the account", as
   await dialog.getByRole("textbox", { name: "Token contract address" }).fill(USDT);
   await dialog.getByRole("button", { name: "Watch", exact: true }).click();
   await expect(items).toHaveCount(3);
+  // F-064: a newly watched token alerts on new mints by default.
+  await expect(
+    items
+      .filter({ hasText: "USDT" })
+      .or(items.last())
+      .first()
+      .getByRole("switch", { name: /New tokens minted/ }),
+  ).toHaveCount(1);
   // A free account watches 3 (lib/plans/plans.ts): full now, with the way to more.
   await expect(main.getByTestId("watch-count")).toHaveText("Watching 3 of 3");
   await expect(main.getByRole("button", { name: "Watch an address or token" })).toBeDisabled();

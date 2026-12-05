@@ -5,7 +5,7 @@
  * "CRYPY" bot asking for either is easy to spot (said on the page too).
  */
 export type AlertKind =
-  "sent" | "received" | "moved" | "approval" | "value-drop" | "security" | "liquidity" | "poisoning";
+  "sent" | "received" | "moved" | "approval" | "value-drop" | "security" | "liquidity" | "poisoning" | "mint";
 export type AlertSeverity = "info" | "good" | "warn" | "danger";
 
 export interface AlertDetails {
@@ -41,6 +41,7 @@ const ICON: Record<AlertKind, string> = {
   security: "⚠️",
   liquidity: "⚠️",
   poisoning: "🚩",
+  mint: "🪙",
 };
 
 export function escapeHtml(text: string): string {

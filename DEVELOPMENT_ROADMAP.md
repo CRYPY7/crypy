@@ -100,6 +100,9 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
     tab card with every ownership, implementation and proxy-admin change found by reading old state; full history with
     an archive node (the server's free Alchemy key), else the last 5,000 blocks' events.
 
+30. **New-mint alert (F-064)** (owner's morning list 2026-12-05): ✅ built 2026-12-05 — Security tab mints card (launch,
+    later and recent mints, who can mint) and a Watchlist "New tokens minted" alert.
+
 ### Stage L — later
 
 The 156 "Later" rows of the checklist, among them: more EVM chains (R6), Token Market Stage 2 (long history),

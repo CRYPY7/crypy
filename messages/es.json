@@ -2733,6 +2733,35 @@
         "recent": "Cambios en los últimos 30 días: {count}. Un cambio reciente de propietario o de código merece una revisión más atenta.",
         "unavailable": "No se pudo leer el historial de propietario y actualizaciones en este momento."
       },
+      "mints": {
+        "title": "Nuevos tokens acuñados",
+        "none": "No se encontraron acuñaciones: ninguna transferencia desde la dirección cero para este token.",
+        "noneRecent": "No hay acuñaciones en los últimos {blocks} bloques.",
+        "total": "Acuñaciones encontradas: {count}. Lanzamiento: {date}.",
+        "totalNoLaunch": "Acuñaciones encontradas: {count}.",
+        "afterLaunch": "Acuñaciones después del lanzamiento: {count}, con un total de {amount} {symbol} ({share} del suministro actual).",
+        "noneAfterLaunch": "No hay acuñaciones después del lanzamiento (más de un día después de la primera).",
+        "recent": "Acuñado en los últimos 30 días: {amount} {symbol} ({share} del suministro actual). Los tokens nuevos pueden diluir a los holders; revisa quién los recibió.",
+        "launch": "Lanzamiento",
+        "later": "Después del lanzamiento",
+        "tx": "Transacción",
+        "block": "Bloque {block}",
+        "dateUnknown": "Fecha desconocida",
+        "shown": "Se muestran las {shown} más recientes de {count}.",
+        "coverage": {
+          "full": "Todas las transferencias desde la dirección cero para este token, del índice de transferencias de Alchemy.",
+          "more": "Solo se leyeron las {count} acuñaciones más recientes; las anteriores (incluido el lanzamiento) no aparecen.",
+          "recent": "Sin Alchemy solo se buscaron los últimos {blocks} bloques; las acuñaciones anteriores no aparecen."
+        },
+        "power": {
+          "yes": "Quién puede acuñar: el código tiene una función de acuñación que el propietario puede usar ({functions}).",
+          "contract": "Quién puede acuñar: el código tiene una función de acuñación, en manos de un contrato propietario ({functions}).",
+          "no": "Quién puede acuñar: existe una función de acuñación ({functions}), pero se renunció a la propiedad.",
+          "none": "Quién puede acuñar: no se encontró ninguna función de acuñación en el código."
+        },
+        "unavailable": "No se pudo leer el historial de acuñaciones en este momento.",
+        "eventNote": "Los tokens creados sin un evento Transfer (algunos tokens antiguos, p. ej. la emisión de USDT) no aparecen aquí."
+      },
       "allChecks": "Todas las revisiones ({count})",
       "showAll": "Mostrar las {count} revisiones",
       "checks": {
@@ -4610,6 +4639,8 @@
       "ruleSecurityHint": "Por ejemplo: la venta empieza a fallar o aparece un nuevo poder del dueño",
       "ruleLiquidity": "Termina un bloqueo de liquidez o se retira liquidez",
       "ruleLiquidityHint": "Se revisa cada hora",
+      "ruleMint": "Nuevos tokens acuñados",
+      "ruleMintHint": "El suministro total creció desde la última comprobación horaria",
       "anyAmount": "Cualquier cantidad",
       "above": "Solo por encima de {amount}",
       "amountFor": "{rule}: cantidad mínima para {name}",

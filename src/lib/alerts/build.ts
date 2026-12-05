@@ -506,6 +506,40 @@ export function liquidityChanges(before: LiquiditySnapshot, after: LiquiditySnap
   return changes;
 }
 
+/** A watched token's total supply grew since the last hourly reading (F-064): new tokens were minted. */
+export function mintAlert(
+  item: { itemId: string; userId: string; label: string; chain: string; address: string },
+  chain: ChainInfo,
+  token: { symbol: string; decimals: number },
+  increase: bigint,
+  supply: bigint,
+): AlertDraft {
+  const name = item.label || token.symbol || shortenId(item.address);
+  const amount = formatAmount(increase.toString(), token.decimals, "en", 2);
+  const before = supply - increase;
+  const share = before > 0n ? Number((increase * 10_000n) / before) / 100 : null;
+  return {
+    userId: item.userId,
+    itemId: item.itemId,
+    kind: "mint",
+    severity: "warn",
+    chain: chain.key,
+    title: `${name}: ${amount} ${token.symbol} new tokens minted`,
+    details: {
+      summary: `Total supply grew · ${chain.name}`,
+      lines: [
+        share === null
+          ? `Supply grew by ${amount} ${token.symbol}`
+          : `Supply grew by ${amount} ${token.symbol} (+${share}%)`,
+        "Read on-chain: the token's total supply compared with the last hourly reading.",
+      ],
+      path: `/token/${chain.key}/${item.address}`,
+      muteItemId: item.itemId,
+    },
+    dedupeKey: `mint:${item.itemId}:${supply.toString()}`,
+  };
+}
+
 export function tokenAlert(
   kind: "security" | "liquidity",
   item: { itemId: string; userId: string; label: string; chain: string; address: string },

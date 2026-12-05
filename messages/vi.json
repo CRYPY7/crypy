@@ -2733,6 +2733,35 @@
         "recent": "Số thay đổi trong 30 ngày qua: {count}. Thay đổi gần đây về chủ sở hữu hoặc mã đáng được xem kỹ hơn.",
         "unavailable": "Hiện không đọc được lịch sử chủ sở hữu và nâng cấp."
       },
+      "mints": {
+        "title": "Token mới được đúc",
+        "none": "Không tìm thấy lần đúc nào: không có giao dịch chuyển từ địa chỉ 0 cho token này.",
+        "noneRecent": "Không có lần đúc nào trong {blocks} khối gần nhất.",
+        "total": "Số lần đúc tìm thấy: {count}. Ra mắt: {date}.",
+        "totalNoLaunch": "Số lần đúc tìm thấy: {count}.",
+        "afterLaunch": "Số lần đúc sau khi ra mắt: {count}, tổng cộng {amount} {symbol} ({share} nguồn cung hiện tại).",
+        "noneAfterLaunch": "Không có lần đúc nào sau khi ra mắt (hơn một ngày sau lần đầu).",
+        "recent": "Đã đúc trong 30 ngày qua: {amount} {symbol} ({share} nguồn cung hiện tại). Token mới có thể làm loãng phần của người nắm giữ; hãy xem ai đã nhận.",
+        "launch": "Ra mắt",
+        "later": "Sau khi ra mắt",
+        "tx": "Giao dịch",
+        "block": "Khối {block}",
+        "dateUnknown": "Không rõ ngày",
+        "shown": "Đang hiển thị {shown} lần mới nhất trong {count}.",
+        "coverage": {
+          "full": "Mọi giao dịch chuyển từ địa chỉ 0 cho token này, từ chỉ mục chuyển khoản của Alchemy.",
+          "more": "Chỉ đọc {count} lần đúc mới nhất; các lần cũ hơn (kể cả lúc ra mắt) không được liệt kê.",
+          "recent": "Không có Alchemy nên chỉ tìm trong {blocks} khối gần nhất; các lần đúc cũ hơn không được liệt kê."
+        },
+        "power": {
+          "yes": "Ai có thể đúc: mã có hàm đúc mà chủ sở hữu có thể dùng ({functions}).",
+          "contract": "Ai có thể đúc: mã có hàm đúc, do một hợp đồng chủ sở hữu nắm giữ ({functions}).",
+          "no": "Ai có thể đúc: có hàm đúc ({functions}), nhưng quyền sở hữu đã bị từ bỏ.",
+          "none": "Ai có thể đúc: không tìm thấy hàm đúc trong mã."
+        },
+        "unavailable": "Hiện không đọc được lịch sử đúc.",
+        "eventNote": "Token được tạo mà không có sự kiện Transfer (một số token cũ, ví dụ việc phát hành USDT) không hiển thị ở đây."
+      },
       "allChecks": "Tất cả kiểm tra ({count})",
       "showAll": "Hiện cả {count} kiểm tra",
       "checks": {
@@ -4610,6 +4639,8 @@
       "ruleSecurityHint": "Ví dụ: bán bắt đầu thất bại, hoặc xuất hiện quyền chủ sở hữu mới",
       "ruleLiquidity": "Khóa thanh khoản hết hạn hoặc thanh khoản bị rút",
       "ruleLiquidityHint": "Kiểm tra mỗi giờ",
+      "ruleMint": "Token mới được đúc",
+      "ruleMintHint": "Tổng cung đã tăng kể từ lần kiểm tra hằng giờ gần nhất",
       "anyAmount": "Bất kỳ số lượng",
       "above": "Chỉ trên {amount}",
       "amountFor": "{rule}: số lượng tối thiểu cho {name}",

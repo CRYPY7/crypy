@@ -1,6 +1,6 @@
 # CRYPY — Progress
 
-Last updated: 2026-12-04
+Last updated: 2026-12-05
 
 ## Milestones
 
@@ -42,6 +42,7 @@ Last updated: 2026-12-04
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
 | Batch Scanner: balances at a past date or block (Pro)   | ✅ Built 2026-12-04: archive reads; owner check with a Pro account after the update                |
+| F-064 New-mint alert                                    | ✅ Built 2026-12-05: Security tab mints card; Watchlist "New tokens minted" alert                  |
 | F-063 Contract owner and upgrade history                | ✅ Built 2026-12-04: Security tab card, changes traced on-chain from old-block state               |
 | F-099 Portfolio concentration warning                   | ✅ Built 2026-12-04: Portfolio note when one holding is half or more of the value                  |
 | F-115 Liquidity add/remove history                      | ✅ Built 2026-12-04: Market tab summary and large-removal warning (estimate)                       |
@@ -60,6 +61,32 @@ Last updated: 2026-12-04
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## F-064 New-mint alert: approach (2026-12-05, owner's morning list)
+
+- **What:** a "New tokens minted" card on the token Security tab: every mint found (a Transfer from the zero address),
+  newest first, with amount, share of today's supply, recipient, date and transaction; which mints came after launch
+  (more than a day after the first mint), with a warning for those in the last 30 days; and who can still mint (the
+  existing owner-power check). Watchlist: a new "New tokens minted" switch on watched tokens; the hourly check
+  compares the total supply with the last reading and alerts when it grew.
+- **Data:** Alchemy's Transfers API, filtered to transfers from the zero address for this token (one request of up to
+  100 mints, newest first; free plan). Without Alchemy, the last 5,000 blocks' Transfer-from-zero events from free
+  nodes, and the card says so. The Watchlist alert uses the supply the hourly security report already reads: no
+  extra reads.
+- **Limits:** a token that mints without a Transfer event (non-standard) isn't seen by the history; the supply
+  comparison still catches it for watched tokens. Cached 1 hour per token.
+
+**Built (2026-12-05):** as planned. Files: `lib/security/mints.ts` (`summarizeMints`, `shareOfSupply`,
+`supplyIncrease`), `server/chains/evm/mints.ts` (Alchemy or recent events), new shared
+`server/chains/evm/alchemy-transfers.ts`, adapter `getMints`, `cachedMints` (1 h), `components/entity/token-mints.tsx`
+(after the history card); Watchlist: rule `mint` (`mintOn`: on for new items, off for items saved before),
+`mintAlert` (alerts/build.ts), `supply` kept in the item's state by the hourly check, Telegram icon 🪙; texts in 7
+languages. **Choice made:** tokens that create supply without a Transfer event (e.g. USDT's `issue`) aren't listed;
+the card says so, and the Watchlist alert still catches them through the supply. Tests: new
+`tests/unit/token-mints.test.ts` (8), `tests/unit/token-mints-live.test.ts` (LIVE=1, 2 passed: USDC mints listed,
+USDT none); e2e token-security (mints card on CAKE) and watchlist (switch on a new token). **Checks (owner's PC):**
+typecheck passed; lint passed; `pnpm test` 111 files passed, 22 skipped (934 passed); build passed; Playwright
+token-security + watchlist: 18 passed, 2 skipped (Telegram tests need the stand-in server).
 
 ## Morning summary (2026-12-04, owner's overnight list 1–8)
 

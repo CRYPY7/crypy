@@ -28,6 +28,7 @@ import { CheckingNotice, NotCheckedNotice, SavedNotice } from "./freshness";
 import { Notice } from "./entity-parts";
 import { LiquidityHoldersCard } from "./token-liquidity";
 import { ControlHistoryCard } from "./control-history";
+import { type MintPower, MintsCard } from "./token-mints";
 import { CopyText } from "./tx-client";
 import { observe } from "@/server/outcomes/record";
 import { classifyTokenSecurity } from "@/lib/outcomes/classify";
@@ -235,13 +236,37 @@ export async function TokenSecuritySection({
         chainKey={chainKey}
         locale={locale}
         afterOwner={
-          <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl border bg-muted/40" />}>
-            <ControlHistoryCard chainKey={chainKey} address={address} locale={locale} />
-          </Suspense>
+          <>
+            <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl border bg-muted/40" />}>
+              <ControlHistoryCard chainKey={chainKey} address={address} locale={locale} />
+            </Suspense>
+            <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl border bg-muted/40" />}>
+              <MintsCard
+                chainKey={chainKey}
+                address={address}
+                locale={locale}
+                supply={report.facts.token.totalSupply}
+                decimals={report.facts.token.decimals}
+                symbol={report.facts.token.symbol}
+                power={mintPower(report)}
+              />
+            </Suspense>
+          </>
         }
       />
     </div>
   );
+}
+
+/** The owner-power check for minting (heuristic), for the mints card. */
+function mintPower(report: SecurityReport): MintPower | null {
+  const check = report.checks.find((c) => c.id === "power.mint");
+  if (!check) return null;
+  const usable = check.values?.usable;
+  return {
+    functions: String(check.values?.functions ?? ""),
+    usable: usable === "no" || usable === "contract" ? usable : "yes",
+  };
 }
 
 /**

@@ -17,6 +17,7 @@ import {
   addValuePoint,
   approvalAlerts,
   liquidityChanges,
+  mintAlert,
   peersFromActivity,
   poisoningAlerts,
   rememberPeers,
@@ -40,7 +41,8 @@ import { readSavedForSubjects, saveResults } from "@/server/saved/store";
 import type { SavedActivity } from "@/server/services/activity";
 import { liquiditySummary } from "@/lib/security/liquidity";
 import type { SecurityReport } from "@/lib/security/types";
-import type { AddressRules, TokenRules } from "@/lib/watchlist/rules";
+import { type AddressRules, type TokenRules, mintOn } from "@/lib/watchlist/rules";
+import { supplyIncrease } from "@/lib/security/mints";
 import { coinTransfersInRange } from "@/server/chains/evm/activity";
 import { getOnchainPrices } from "@/server/chains/evm/prices";
 import { evmTokenDetails } from "@/server/chains/evm/token-details";
@@ -185,6 +187,8 @@ interface ItemState {
   values?: ValuePoint[];
   security?: SecuritySnapshot;
   liquidity?: LiquiditySnapshot;
+  /** Total supply at the last hourly check (F-064), a BigInt string. */
+  supply?: string;
   checkedAt?: number;
 }
 
@@ -691,7 +695,7 @@ export async function hourlyChecks(watched: Watched, db: Db, now = Date.now()): 
       .filter((a) => a.target.rules.valueDrop.on)
       .map((a) => ({ kind: "address" as const, at: a.state.checkedAt ?? 0, a })),
     ...watched.tokens
-      .filter((t) => t.rules.security.on || t.rules.liquidity.on)
+      .filter((t) => t.rules.security.on || t.rules.liquidity.on || mintOn(t.rules))
       .map((t) => ({ kind: "token" as const, at: t.checkedAt, t })),
   ]
     .filter((d) => now - d.at >= HOURLY_MS)
@@ -736,6 +740,12 @@ export async function hourlyChecks(watched: Watched, db: Db, now = Date.now()): 
         }
         next.liquidity = liquidity;
       }
+      // F-064: the supply grew since the last reading → new tokens were minted.
+      const supply = report.facts.token.totalSupply;
+      const increase = supplyIncrease(t.state.supply, supply);
+      if (increase !== null && mintOn(t.rules))
+        drafts.push(mintAlert(t, info, report.facts.token, increase, BigInt(supply)));
+      if (/^\d+$/.test(supply)) next.supply = supply;
     }
     await db.update(watchItems).set({ state: next }).where(eq(watchItems.id, t.itemId));
   }

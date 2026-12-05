@@ -2,6 +2,7 @@ import type { ChainActivity, Transfer } from "@/lib/activity/types";
 import type { ApprovalsFacts, ApprovalLead } from "@/lib/approvals/types";
 import type { GasFacts } from "@/lib/gas/compute";
 import type { ControlHistory } from "@/lib/security/control-history";
+import type { MintHistory } from "@/lib/security/mints";
 import type { TokenSecurityFacts } from "@/lib/security/types";
 import type { ChainConfig, ChainFamily, ChainKey } from "@/config/chains";
 
@@ -460,4 +461,6 @@ export interface ChainFamilyAdapter {
   ): Promise<TokenSecurityFacts | null>;
   /** A contract's owner and upgrade history (F-063), read on-chain; chains with the tokenSecurity capability. */
   getControlHistory?(chain: ChainConfig, address: string): Promise<ControlHistory>;
+  /** A token's mints, newest first (F-064); chains with the tokenSecurity capability. */
+  getMints?(chain: ChainConfig, address: string): Promise<MintHistory>;
 }

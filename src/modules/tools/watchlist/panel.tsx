@@ -20,7 +20,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } fr
 import { checkWalletInput, cleanLabel } from "@/lib/portfolio/input";
 import { PORTFOLIO_KEY, type SavedWallet, parsePortfolio } from "@/lib/portfolio/storage";
 import { cn } from "@/lib/utils";
-import { type AddressRules, type TokenRules, type WatchItem, poisoningOn } from "@/lib/watchlist/rules";
+import { type AddressRules, type TokenRules, type WatchItem, mintOn, poisoningOn } from "@/lib/watchlist/rules";
 import { LIMITS } from "@/lib/plans/plans";
 import { usePlan } from "@/lib/plans/use-plan";
 import { Panel, fill, inputClass } from "@/modules/tools/shared/ui";
@@ -547,6 +547,12 @@ function ItemRow({
             hint={s.ruleLiquidityHint!}
             checked={(item.rules as TokenRules).liquidity.on}
             onChange={(on) => onRules({ ...(item.rules as TokenRules), liquidity: { on } })}
+          />
+          <RuleSwitch
+            label={s.ruleMint!}
+            hint={s.ruleMintHint!}
+            checked={mintOn(item.rules as TokenRules)}
+            onChange={(on) => onRules({ ...(item.rules as TokenRules), mint: { on } })}
           />
         </div>
       )}

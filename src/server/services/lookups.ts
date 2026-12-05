@@ -10,6 +10,7 @@ import { registry } from "@/server/chains/registry";
 import { evaluate } from "@/lib/security/evaluate";
 import type { SecurityReport } from "@/lib/security/types";
 import type { ControlHistory } from "@/lib/security/control-history";
+import type { MintHistory } from "@/lib/security/mints";
 import { isEnsName } from "@/lib/search/classify";
 import { ensAddressOf } from "./ens";
 import { type ResolveResult, resolveSearch } from "./resolve";
@@ -153,6 +154,17 @@ export async function cachedControlHistory(chainKey: string, address: string): P
   if (!parsed || parsed.checksumValid === false) return null;
   const getControlHistory = found.adapter.getControlHistory.bind(found.adapter);
   return runHeavy(() => getControlHistory(found.chain, parsed.normalized), "page");
+}
+
+/** A token's mints (F-064), cached 1 hour per token. null when the chain can't do it or the address isn't valid. */
+export async function cachedMints(chainKey: string, address: string): Promise<MintHistory | null> {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 3_600, expire: 21_600 });
+  const found = adapterFor(chainKey);
+  if (!found?.adapter.getMints || !found.chain.capabilities.tokenSecurity) return null;
+  const parsed = found.adapter.parseAddress(address);
+  if (!parsed || parsed.checksumValid === false) return null;
+  return found.adapter.getMints.bind(found.adapter)(found.chain, parsed.normalized);
 }
 
 /** The newest complete report at most 6 hours old: CRYPY's saved one, or the curated token's daily check. */

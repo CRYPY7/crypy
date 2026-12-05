@@ -1369,6 +1369,16 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
   Permit2. `cachedApprovals` is tagged `approvalsTag(owner)`; the status route calls `revalidateTag(tag, { expire: 0 })`
   once when the job is done.
 
+## 12zr. New tokens minted (F-064, 2026-12-05)
+
+- `getMints` (EVM adapter, server/chains/evm/mints.ts): Alchemy's Transfers API with `fromAddress` = zero address
+  for the token (one page, ≤ 100, newest first; `assetTransfersPage` in alchemy-transfers.ts, metered); without
+  Alchemy, the last 5,000 blocks' Transfer(0x0, …) events. `summarizeMints` (lib/security/mints.ts) finds the launch
+  (oldest mint, only when the whole list was read), mints more than a day after it, and the last 30 days' mints.
+  `MintsCard` adds who can mint from the `power.mint` check (heuristic).
+- Watchlist: token rule `mint` (optional; missing = off). The hourly token check keeps the total supply in the item's
+  state and sends a `mint` alert when it grew (`supplyIncrease`, `mintAlert`); no extra reads.
+
 ## 12zq. Contract owner and upgrade history (F-063, 2026-12-04)
 
 - Free nodes refuse wide event searches, so history is read from state at past blocks: `changePoints(read, head,

@@ -2733,6 +2733,35 @@
         "recent": "Son 30 gündeki değişiklikler: {count}. Sahibin veya kodun yakın zamanda değişmesi daha yakından incelenmeyi hak eder.",
         "unavailable": "Sahip ve güncelleme geçmişi şu anda okunamadı."
       },
+      "mints": {
+        "title": "Yeni basılan tokenlar",
+        "none": "Basım bulunamadı: bu token için sıfır adresinden transfer yok.",
+        "noneRecent": "Son {blocks} blokta basım yok.",
+        "total": "Bulunan basımlar: {count}. Lansman: {date}.",
+        "totalNoLaunch": "Bulunan basımlar: {count}.",
+        "afterLaunch": "Lansmandan sonraki basımlar: {count}, toplam {amount} {symbol} (bugünkü arzın {share} kadarı).",
+        "noneAfterLaunch": "Lansmandan sonra basım yok (ilkinden bir günden fazla sonra).",
+        "recent": "Son 30 günde basılan: {amount} {symbol} (bugünkü arzın {share} kadarı). Yeni tokenlar sahiplerin payını sulandırabilir; kimin aldığını kontrol edin.",
+        "launch": "Lansman",
+        "later": "Lansmandan sonra",
+        "tx": "İşlem",
+        "block": "Blok {block}",
+        "dateUnknown": "Tarih bilinmiyor",
+        "shown": "{count} basımın en yeni {shown} tanesi gösteriliyor.",
+        "coverage": {
+          "full": "Bu token için sıfır adresinden yapılan tüm transferler, Alchemy'nin transfer dizininden.",
+          "more": "Yalnızca en yeni {count} basım okundu; daha eskileri (lansman dahil) listelenmiyor.",
+          "recent": "Alchemy olmadan yalnızca son {blocks} blok arandı; daha eski basımlar listelenmiyor."
+        },
+        "power": {
+          "yes": "Kim basabilir: kodda sahibin kullanabileceği bir basım fonksiyonu var ({functions}).",
+          "contract": "Kim basabilir: kodda bir basım fonksiyonu var, sahibi bir sözleşme ({functions}).",
+          "no": "Kim basabilir: bir basım fonksiyonu var ({functions}), ancak sahiplikten vazgeçilmiş.",
+          "none": "Kim basabilir: kodda basım fonksiyonu bulunamadı."
+        },
+        "unavailable": "Basım geçmişi şu anda okunamadı.",
+        "eventNote": "Transfer olayı olmadan oluşturulan tokenlar (bazı eski tokenlar, ör. USDT'nin ihracı) burada görünmez."
+      },
       "allChecks": "Tüm kontroller ({count})",
       "showAll": "{count} kontrolün hepsini göster",
       "checks": {
@@ -4610,6 +4639,8 @@
       "ruleSecurityHint": "Örneğin: satış başarısız olmaya başlar veya yeni bir sahip yetkisi ortaya çıkar",
       "ruleLiquidity": "Likidite kilidi biter veya likidite çekilir",
       "ruleLiquidityHint": "Saatte bir kontrol edilir",
+      "ruleMint": "Yeni token basıldı",
+      "ruleMintHint": "Toplam arz son saatlik kontrolden bu yana arttı",
       "anyAmount": "Herhangi bir tutar",
       "above": "Yalnızca {amount} üzeri",
       "amountFor": "{rule}: {name} için alt tutar",

@@ -26,6 +26,8 @@ export const addressRulesSchema = z.strictObject({
 export const tokenRulesSchema = z.strictObject({
   security: z.strictObject({ on: z.boolean() }),
   liquidity: z.strictObject({ on: z.boolean() }),
+  /** New tokens minted (F-064). Missing on items saved before it existed: off (see mintOn). */
+  mint: z.strictObject({ on: z.boolean() }).optional(),
 });
 
 export type AddressRules = z.infer<typeof addressRulesSchema>;
@@ -55,7 +57,10 @@ export const watchOnlyDefaults: AddressRules = {
  */
 export const poisoningOn = (rules: AddressRules) => rules.poisoning?.on ?? rules.approvals.on;
 
-export const tokenDefaults: TokenRules = { security: { on: true }, liquidity: { on: true } };
+export const tokenDefaults: TokenRules = { security: { on: true }, liquidity: { on: true }, mint: { on: true } };
+
+/** Are new-mint alerts on? Items saved before the choice existed: off (it wasn't offered when they were added). */
+export const mintOn = (rules: TokenRules) => rules.mint?.on ?? false;
 
 export const watchItemInput = z.discriminatedUnion("kind", [
   z.strictObject({

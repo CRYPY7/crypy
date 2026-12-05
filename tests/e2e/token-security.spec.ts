@@ -21,6 +21,11 @@ test("token page shows the security report with evidence labels and no safe verd
   await expect(history).toHaveAttribute("data-coverage", /^(full|partial|recent)$/);
   await expect(history.getByText("Owner", { exact: true })).toBeVisible();
   await expect(history.getByText(/by reading the contract's state|weren't read|events were searched/)).toBeVisible();
+  // F-064: CAKE is minted by its MasterChef: the mints card lists them and says who can mint.
+  const mints = main.getByTestId("token-mints");
+  await expect(main.getByRole("heading", { name: "New tokens minted" })).toBeVisible({ timeout: 60_000 });
+  await expect(mints).toHaveAttribute("data-coverage", /^(full|more|recent)$/);
+  await expect(mints.getByTestId("mint-power")).toContainText("Who can mint:");
   await expect(main.getByText(/never shows a token as "safe"/)).toBeVisible();
   await expect(main.getByText(/^Safe$/)).toHaveCount(0);
 });
