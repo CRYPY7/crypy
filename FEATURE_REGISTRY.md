@@ -96,6 +96,9 @@ make). The checklist decides the order; this registry keeps the catalog statuses
 - **Batch Scanner extras, built 2026-12-04 (owner's choice, Batch Scanner Part B):** wallets that can't pay gas, ENS
   names for the scanned wallets, and "find other tokens these wallets hold" with "Add to scan" (plan limits per search
   and per day). See ARCHITECTURE.md §12d.
+- **F-051 follow-ups, built 2026-12-04 (owner's overnight list):** the Watchlist poisoning check keeps watched wallets'
+  real contacts in the database (survives restarts; seeded from saved activity), and the address Overview shows the
+  suspicious-transfer card from the saved Activity reading. See ARCHITECTURE.md §12zn.
 - **NFT approval discovery, built 2026-12-04 (F-041 → Existing, owner's overnight list):** single-item ERC-721
   approvals in the Approvals tab (GoPlus and approval-history leads, confirmed with `ownerOf` + `getApproved`), with
   revoke. See ARCHITECTURE.md §12zm.

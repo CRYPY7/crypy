@@ -1,4 +1,6 @@
+import { rateTransfers } from "@/lib/activity/evaluate";
 import { DUST_USD, imitatedSymbol, looksAlike } from "@/lib/activity/suspicious";
+import type { Transfer } from "@/lib/activity/types";
 import { formatAmount, shortenId } from "@/lib/format/amount";
 import { type AddressRules, poisoningOn } from "@/lib/watchlist/rules";
 import type { AlertDetails, AlertKind, AlertSeverity } from "./format";
@@ -175,14 +177,18 @@ const isGenuine = (m: PricedMovement, chain: string) =>
   (m.usd === null || m.usd >= DUST_USD) &&
   !(m.standard === "erc20" && imitatedSymbol(chain, m.token ?? null, m.symbol));
 
-/** Remembers the real counterparties of watched wallets in these movements (before checking for look-alikes). */
+/**
+ * Remembers the real counterparties of watched wallets in these movements (before checking for look-alikes). Returns
+ * the wallets that gained a contact they didn't have (the checker saves those).
+ */
 export function rememberPeers(
   memory: PeerMemory,
   chain: string,
   movements: PricedMovement[],
   watched: ReadonlySet<string>,
   now: number,
-): void {
+): Set<string> {
+  const gained = new Set<string>();
   for (const m of movements) {
     if (!isGenuine(m, chain)) continue;
     for (const [me, other] of [
@@ -191,12 +197,38 @@ export function rememberPeers(
     ] as const) {
       if (!watched.has(me) || me === other) continue;
       const peers = memory.get(me) ?? new Map<string, number>();
+      if (!peers.has(other)) gained.add(me);
       peers.set(other, now);
       for (const [peer, at] of peers) if (at < now - PEER_DAYS * 86_400_000) peers.delete(peer);
       while (peers.size > MAX_PEERS) peers.delete(peers.keys().next().value!);
       memory.set(me, peers);
     }
   }
+  return gained;
+}
+
+/**
+ * A wallet's real contacts from its saved Activity reading (seed after a restart, F-051 follow-up): counterparties of
+ * transfers that are not spam, not suspicious, not zero or dust, within the last PEER_DAYS. Newest kept first.
+ */
+export function peersFromActivity(owner: string, transfers: Transfer[], now: number): Map<string, number> {
+  const me = owner.toLowerCase();
+  const since = now - PEER_DAYS * 86_400_000;
+  const peers = new Map<string, number>();
+  const rated = rateTransfers(me, transfers).sort((a, b) => (b.time ?? 0) - (a.time ?? 0));
+  for (const t of rated) {
+    if (t.direction === "self" || t.spam || t.suspicion || t.time === null) continue;
+    if (t.amount === null || /^0*$/.test(t.amount)) continue;
+    if (t.valueNowUsd !== null && t.valueNowUsd < DUST_USD) continue;
+    if (t.kind === "nft" && t.direction === "in") continue;
+    const at = t.time * 1000;
+    if (at < since) continue;
+    const other = (t.direction === "in" ? t.from : t.to).toLowerCase();
+    if (other === me || peers.has(other)) continue;
+    peers.set(other, at);
+    if (peers.size >= MAX_PEERS) break;
+  }
+  return peers;
 }
 
 /**

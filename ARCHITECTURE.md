@@ -1369,6 +1369,18 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
   Permit2. `cachedApprovals` is tagged `approvalsTag(owner)`; the status route calls `revalidateTag(tag, { expire: 0 })`
   once when the job is done.
 
+## 12zn. F-051 follow-ups: saved contacts, Overview card (2026-12-04)
+
+- Saved kind `peer-contacts` (subject = watched wallet, chain = network, data `{ peers: [address, lastSeenMs][] }`,
+  kept 30 days, pruned with the long-kept kinds). The checker (`server/alerts/checker.ts`) loads them once per wallet
+  and network per worker run (`loadPeers`, one query via `readSavedForSubjects`); a wallet with none is seeded from its
+  saved `activity` reading with `peersFromActivity` (lib/alerts/build.ts: real, non-spam, non-suspicious transfers of
+  the last 30 days). `rememberPeers` returns wallets that gained a contact; `savePeers` saves those at once and the rest
+  at most every 6 hours.
+- Overview tab: `SavedSuspiciousCard` (components/entity/saved-suspicious.tsx, server, in Suspense) rates the saved
+  first-page activity of the scanned networks with `rateTransfers` and shows counts, the reading's time and a link to
+  the Activity tab. Nothing saved or nothing found renders nothing.
+
 ## 12zm. Single-NFT approvals (F-041, 2026-12-04)
 
 - `ApprovalKind` gains `nft-one` (ERC-721 `approve(spender, id)`; `ApprovalFact.tokenId`). Leads: GoPlus's

@@ -10,6 +10,7 @@ import { Suspense } from "react";
 import { AddressTabs } from "@/components/entity/address-tabs";
 import { ChainScopeBar } from "@/components/entity/chain-scope";
 import { DelegationNotices } from "@/components/entity/delegation";
+import { SavedSuspiciousCard } from "@/components/entity/saved-suspicious";
 import { EntityHeader, EntitySkeleton, Notice } from "@/components/entity/entity-parts";
 import { CheckingNotice, FreshLine, NotCheckedNotice, SavedNotice, SavedTag } from "@/components/entity/freshness";
 import { ChainHoldingsSection, TotalValue } from "@/components/entity/holdings";
@@ -195,6 +196,18 @@ async function AddressContent({
 
       <Suspense fallback={null}>
         <DelegationNotices lookups={result.lookups.filter((l) => scope.scan.includes(l.chain))} locale={locale} />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <SavedSuspiciousCard
+          owner={result.address}
+          chains={scope.scan}
+          hiddenTokens={overview.chains.flatMap((c) =>
+            c.hidden.flatMap((h) => (h.kind === "token" && h.address ? [h.address] : [])),
+          )}
+          locale={locale}
+          t={t}
+        />
       </Suspense>
 
       {scope.scan.length > 0 && (

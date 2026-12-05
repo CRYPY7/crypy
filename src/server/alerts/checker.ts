@@ -17,6 +17,7 @@ import {
   addValuePoint,
   approvalAlerts,
   liquidityChanges,
+  peersFromActivity,
   poisoningAlerts,
   rememberPeers,
   securityChanges,
@@ -35,6 +36,8 @@ import {
   topicFor,
 } from "@/lib/alerts/events";
 import { sanitizeTokenText } from "@/lib/chains/sanitize";
+import { readSavedForSubjects, saveResults } from "@/server/saved/store";
+import type { SavedActivity } from "@/server/services/activity";
 import { liquiditySummary } from "@/lib/security/liquidity";
 import type { SecurityReport } from "@/lib/security/types";
 import type { AddressRules, TokenRules } from "@/lib/watchlist/rules";
@@ -109,8 +112,12 @@ interface ChainMemory {
   step: bigint;
   /** Last coin balance seen per watched wallet, and the block it was read at. */
   coin: Map<string, { balance: bigint; block: bigint }>;
-  /** Real counterparties of watched wallets lately, for the poisoning look-alike check (F-051; lost on restart). */
+  /** Real counterparties of watched wallets lately, for the poisoning look-alike check (F-051), saved in the database. */
   peers: PeerMemory;
+  /** Wallets whose saved contacts were loaded (or found missing) since the worker started. */
+  peersLoaded?: Set<string>;
+  /** When each wallet's contacts were last saved (ms). */
+  peersSavedAt?: Map<string, number>;
 }
 const memoryKey = Symbol.for("crypy.alertChecker");
 const memory = ((globalThis as typeof globalThis & { [memoryKey]?: Map<string, ChainMemory> })[memoryKey] ??=
@@ -405,7 +412,9 @@ export async function scanChain(chain: ChainConfig, watched: Watched, db: Db): P
     );
   drafts.push(...transferAlerts(info, priced, watched.addresses, (a) => knownContract(chain.key, a)?.name ?? null));
   // Poisoning attempts (F-051): real counterparties are remembered first, so a look-alike in the same round counts.
-  rememberPeers(mem.peers, chain.key, priced, new Set(addresses), Date.now());
+  await loadPeers(mem, chain.key, addresses);
+  const gained = rememberPeers(mem.peers, chain.key, priced, new Set(addresses), Date.now());
+  savePeers(mem, chain.key, addresses, gained, Date.now());
   drafts.push(...poisoningAlerts(info, priced, watched.addresses, mem.peers, Date.now()));
   drafts.push(
     ...approvalAlerts(
@@ -417,6 +426,57 @@ export async function scanChain(chain: ChainConfig, watched: Watched, db: Db): P
 
   await saveCursor(reached);
   return drafts;
+}
+
+/** Saved contacts are refreshed at least this often while a wallet has any (so they outlive restarts). */
+const PEERS_SAVE_MS = 6 * 3_600_000;
+
+/**
+ * Contacts saved before a restart (F-051 follow-up). A wallet with none saved is seeded from its saved Activity reading
+ * (no chain reads). Loaded once per wallet and network per worker run; a database problem leaves memory as it was.
+ */
+async function loadPeers(mem: ChainMemory, chain: string, addresses: readonly string[]): Promise<void> {
+  const loaded = (mem.peersLoaded ??= new Set());
+  const missing = addresses.filter((a) => !loaded.has(a));
+  if (missing.length === 0) return;
+  const now = Date.now();
+  const saved = await readSavedForSubjects<{ peers: [string, number][] }>("peer-contacts", missing, chain, now);
+  const unsaved = missing.filter((a) => !saved.has(a));
+  const activity = await readSavedForSubjects<SavedActivity>("activity", unsaved, chain, now);
+  for (const wallet of missing) {
+    loaded.add(wallet);
+    const fromDb = saved.get(wallet)?.data.peers;
+    const restored = Array.isArray(fromDb)
+      ? new Map(
+          fromDb.filter(
+            (p): p is [string, number] =>
+              Array.isArray(p) && /^0x[0-9a-f]{40}$/.test(String(p[0])) && Number.isFinite(p[1]),
+          ),
+        )
+      : peersFromActivity(wallet, activity.get(wallet)?.data.transfers ?? [], now);
+    if (restored.size === 0) continue;
+    const peers = mem.peers.get(wallet) ?? new Map<string, number>();
+    for (const [peer, at] of restored) if (!peers.has(peer) || peers.get(peer)! < at) peers.set(peer, at);
+    mem.peers.set(wallet, peers);
+  }
+}
+
+/** Saves the contacts of wallets that gained one, and of the rest at most every PEERS_SAVE_MS. Best-effort. */
+function savePeers(
+  mem: ChainMemory,
+  chain: string,
+  addresses: readonly string[],
+  gained: ReadonlySet<string>,
+  now: number,
+): void {
+  const savedAt = (mem.peersSavedAt ??= new Map());
+  for (const wallet of addresses) {
+    const peers = mem.peers.get(wallet);
+    if (!peers?.size) continue;
+    if (!gained.has(wallet) && now - (savedAt.get(wallet) ?? 0) < PEERS_SAVE_MS) continue;
+    savedAt.set(wallet, now);
+    void saveResults("peer-contacts", wallet, [{ chain, data: { peers: [...peers] } }]);
+  }
 }
 
 async function readCoinBalances(

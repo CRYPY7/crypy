@@ -17,7 +17,8 @@ export interface ActivityReport extends ActivityFacts {
   refreshing?: Record<string, string>;
 }
 
-interface SavedActivity {
+/** One chain's saved first page of activity (kind "activity"). */
+export interface SavedActivity {
   chain: ChainActivity;
   transfers: ActivityFacts["transfers"];
 }

@@ -88,6 +88,8 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
 25. **NFT approval discovery (F-041)** (owner's overnight list 2026-12-04): ✅ built 2026-12-04 — single-item ERC-721
     approvals in the Approvals tab from GoPlus and history leads, confirmed on-chain, with revoke (`approve(0x0, id)`).
     Not yet: a live check with a wallet that has an active single-item approval.
+26. **F-051 follow-ups** (owner's overnight list 2026-12-04): ✅ built 2026-12-04 — watched wallets' real contacts saved
+    in the database (seeded from saved activity after a restart); Overview card from saved activity.
 
 ### Stage L — later
 

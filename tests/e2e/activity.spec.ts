@@ -28,6 +28,19 @@ test("activity tab lists transfers newest first, with filters, export and an hon
   }
   await main.getByRole("button", { name: "NFTs" }).click();
   await expect(main.getByRole("button", { name: "NFTs" })).toHaveAttribute("aria-pressed", "true");
+  // F-051 follow-up: when this reading found suspicious transfers, the Overview tab repeats it from the saved reading
+  // (no extra reads); when it found none, the Overview never shows the card.
+  const flagged = await main.getByTestId("suspicious-card").isVisible();
+  await page.goto(`/en/address/${OWNER}`);
+  await expect(main.getByRole("navigation", { name: "Address sections" })).toBeVisible({ timeout: 60_000 });
+  if (flagged) {
+    const card = main.getByTestId("overview-suspicious");
+    await expect(card).toBeVisible({ timeout: 30_000 });
+    await expect(card.getByRole("link", { name: "See them on the Activity tab" })).toHaveAttribute(
+      "href",
+      `/en/address/${OWNER}/activity`,
+    );
+  }
 });
 
 test("Address Analyzer tool page opens the activity tab", async ({ page }) => {

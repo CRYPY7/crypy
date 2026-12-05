@@ -25,7 +25,9 @@ export type SavedKind =
   /** R4: a wallet's first transfer on a chain (never changes once found). */
   | "first-activity"
   /** Approval history (2026-12-04): (kind, token, spender) the wallet once approved, re-read by the Approvals list. */
-  | "approval-leads";
+  | "approval-leads"
+  /** F-051 follow-up: a watched wallet's real contacts (address → last seen, ms), for the Watchlist poisoning check. */
+  | "peer-contacts";
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -47,6 +49,8 @@ export const MAX_AGE_MS: Record<SavedKind, number> = {
   "first-activity": 365 * DAY,
   /** Only places to look: every lead is read on-chain again each time the list is checked. */
   "approval-leads": 90 * DAY,
+  /** Contacts are forgotten after 30 days (PEER_DAYS), saved or not. */
+  "peer-contacts": 30 * DAY,
 };
 
 /** Deleted this long after the subject was last looked up. */
@@ -164,6 +168,33 @@ export async function readSaved<T>(
   return out;
 }
 
+/** One chain's saved results for many subjects (lower-case subject → result), young enough to show. Never throws. */
+export async function readSavedForSubjects<T>(
+  kind: SavedKind,
+  subjects: readonly string[],
+  chain: string,
+  now = Date.now(),
+): Promise<Map<string, Saved<T>>> {
+  const out = new Map<string, Saved<T>>();
+  if (subjects.length === 0) return out;
+  const keys = [...new Set(subjects.map((s) => s.toLowerCase()))];
+  const rows = await withTimeout(
+    (async () => {
+      const db = await getDb();
+      return db
+        .select()
+        .from(savedResults)
+        .where(and(eq(savedResults.kind, kind), eq(savedResults.chain, chain), inArray(savedResults.subject, keys)));
+    })(),
+    READ_TIMEOUT_MS,
+    [],
+  );
+  for (const row of rows)
+    if (now - row.savedAt.getTime() <= MAX_AGE_MS[kind])
+      out.set(row.subject, { data: row.data as T, savedAt: row.savedAt.toISOString() });
+  return out;
+}
+
 /** One chain's saved result, or undefined. */
 export async function readSavedOne<T>(
   kind: SavedKind,
@@ -177,7 +208,7 @@ export async function readSavedOne<T>(
 /** Deletes results not looked up for 7 days (the activity map: 30 days); run with the hourly housekeeping. */
 export async function pruneSaved(now = Date.now()): Promise<void> {
   const db = await getDb();
-  const longKept: SavedKind[] = ["wallet-chains", "first-activity", "approval-leads"];
+  const longKept: SavedKind[] = ["wallet-chains", "first-activity", "approval-leads", "peer-contacts"];
   await db
     .delete(savedResults)
     .where(and(notInArray(savedResults.kind, longKept), lt(savedResults.usedAt, new Date(now - KEEP_MS))));

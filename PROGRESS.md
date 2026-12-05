@@ -42,6 +42,7 @@ Last updated: 2026-12-04
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
 | Batch Scanner: balances at a past date or block (Pro)   | ✅ Built 2026-12-04: archive reads; owner check with a Pro account after the update                |
+| F-051 follow-ups: saved contacts, Overview card         | ✅ Built 2026-12-04: Watchlist contacts survive restarts; Overview card from saved activity        |
 | F-041 NFT approval discovery                            | ✅ Built 2026-12-04: single-item NFT approvals with revoke; live active case not yet seen          |
 | F-053 Transfer restrictions check                       | ✅ Built 2026-12-04: Token Security card, 7 kinds with labelled evidence                           |
 | F-049 Risky contracts check                             | ✅ Built 2026-12-04: Activity tab card from drainer/scam lists, heuristic                          |
@@ -56,6 +57,29 @@ Last updated: 2026-12-04
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## F-051 follow-ups: saved contacts for the Watchlist checker, Overview card: approach (2026-12-04, owner's overnight list)
+
+- **Contacts in the database:** the Watchlist checker's "real contacts" of each watched wallet (used to spot
+  look-alike addresses) were kept only in the worker's memory and lost on restart. They are now saved per wallet and
+  network in the existing saved-results table (kind `peer-contacts`: only public addresses and when they were last
+  seen, kept 30 days like the memory). After a restart the checker loads them; a wallet with nothing saved is seeded
+  from its saved Activity reading (real, non-spam, non-suspicious transfers of the last 30 days). Saved when a new
+  contact appears, otherwise at most every 6 hours. No extra chain reads.
+- **Overview card:** the address Overview tab shows a short warning when the wallet's saved Activity readings (any
+  scanned network, at most 7 days old) contain suspicious transfers, with the counts, the reading's time and a link to
+  the Activity tab. Nothing saved, or nothing found: no card (never "safe"). No extra reads.
+
+**Built (2026-12-04):** as planned. Files: `lib/alerts/build.ts` (`peersFromActivity`, `rememberPeers` now returns
+new-contact wallets), `server/alerts/checker.ts` (`loadPeers`, `savePeers`), `server/saved/store.ts`
+(`peer-contacts`, `readSavedForSubjects`), `components/entity/saved-suspicious.tsx` on the Overview page; texts
+`entity.suspicious.overviewTitle/overviewFrom/overviewLink` in 7 languages. Tests: new
+`tests/unit/peer-contacts.test.ts` (3), a PGlite test in `saved-results.test.ts`, and `tests/e2e/activity.spec.ts`
+now checks the Overview card when the Activity reading flags transfers (live data: the branch runs only when the test
+wallet has flagged transfers). The checker's load/save path is not covered by an automated test (it needs the worker
+and a database round); it uses the tested store functions. **Checks (owner's PC):** typecheck passed; lint passed;
+`pnpm test` 107 files passed, 20 skipped (913 passed, 140 skipped); build passed; Playwright activity + foundation +
+watchlist: 48 passed.
 
 ## F-041 NFT approval discovery: approach (2026-12-04, owner's overnight list)
 

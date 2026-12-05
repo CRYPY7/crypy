@@ -57,4 +57,16 @@ describe("saved results (PGlite in memory, real migrations)", () => {
     expect((await store.readSaved("balances", "0xaaa", ["bsc"], now)).size).toBe(0);
     expect((await store.readSaved("balances", "0xbbb", ["bsc"], now)).size).toBe(1);
   });
+
+  it("reads one network's results for many wallets at once (watched wallets' contacts), kept 30 days", async () => {
+    const now = Date.now();
+    await store.saveResults("peer-contacts", "0xCCC", [{ chain: "bsc", data: { peers: [["0x1", now]] } }]);
+    await store.saveResults("peer-contacts", "0xddd", [
+      { chain: "bsc", data: { peers: [] }, at: now - 31 * 24 * HOUR },
+    ]);
+    await store.saveResults("peer-contacts", "0xeee", [{ chain: "ethereum", data: { peers: [] } }]);
+    const read = await store.readSavedForSubjects("peer-contacts", ["0xccc", "0xDDD", "0xeee", "0xfff"], "bsc", now);
+    expect([...read.keys()]).toEqual(["0xccc"]);
+    expect(store.MAX_AGE_MS["peer-contacts"]).toBe(30 * 24 * HOUR);
+  });
 });
