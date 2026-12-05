@@ -557,8 +557,7 @@ async function Dashboard({ locale, address, show }: { locale: Locale; address: s
                           {t(p.plan.period === "day" ? "admin.providers.planDay" : "admin.providers.planMonth", {
                             amount: n.format(p.plan.amount),
                             unit: p.unit ?? "",
-                            earlier:
-                              p.plan.usedEarlierThisMonth === null ? "?" : n.format(p.plan.usedEarlierThisMonth),
+                            earlier: p.plan.usedEarlierThisMonth === null ? "?" : n.format(p.plan.usedEarlierThisMonth),
                             requests: n.format(p.requests),
                           })}
                         </span>
@@ -617,7 +616,59 @@ async function Dashboard({ locale, address, show }: { locale: Locale; address: s
               <span className="text-muted-foreground">{t("admin.providers.rateLimit")}</span>
               <b className="ms-auto">{n.format(health.counters["rateLimit.refused"])}</b>
             </li>
+            <li className="flex flex-col gap-1 border-t px-4 py-3 text-sm">
+              <span className="text-muted-foreground">{t("admin.providers.pagesWho")}</span>
+              <b>
+                {t("admin.providers.pagesWhoValue", {
+                  browser: n.format(health.counters["pages.browser"]),
+                  noScript: n.format(health.counters["pages.noScript"]),
+                  crawler: n.format(health.counters["pages.crawler"]),
+                  limited: n.format(health.counters["pages.limited"]),
+                })}
+              </b>
+            </li>
           </ul>
+          <div className="border-t px-4 py-4">
+            <h3 className="text-sm font-semibold">{t("admin.providers.workTitle")}</h3>
+            <p className="text-xs text-muted-foreground">{t("admin.providers.workSub")}</p>
+          </div>
+          {health.work.length === 0 ? (
+            <p className="border-t px-4 py-3 text-sm text-muted-foreground">{t("admin.providers.workNone")}</p>
+          ) : (
+            <div className="overflow-x-auto border-t">
+              <table className="w-full text-sm">
+                <thead className="text-xs text-muted-foreground">
+                  <tr>
+                    <th className="px-4 py-2 text-start font-medium">{t("admin.providers.workTool")}</th>
+                    <th className="px-2 py-2 text-end font-medium">{t("admin.providers.workVisits")}</th>
+                    <th className="px-2 py-2 text-end font-medium">{t("admin.providers.workPublic")}</th>
+                    <th className="px-2 py-2 text-end font-medium">{t("admin.providers.workExtra")}</th>
+                    <th className="px-2 py-2 text-end font-medium">{t("admin.providers.workAlchemy")}</th>
+                    <th className="px-4 py-2 text-end font-medium">{t("admin.providers.workPerVisit")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {health.work.slice(0, 20).map((w) => {
+                    const total = w.publicRequests + w.extraRequests + w.alchemyRequests;
+                    return (
+                      <tr key={w.label} className="border-t">
+                        <td className="px-4 py-2">{w.label}</td>
+                        <td className="px-2 py-2 text-end">{n.format(w.visits)}</td>
+                        <td className="px-2 py-2 text-end">{n.format(w.publicRequests)}</td>
+                        <td className="px-2 py-2 text-end">{n.format(w.extraRequests)}</td>
+                        <td className="px-2 py-2 text-end">
+                          {n.format(w.alchemyRequests)} / {n.format(w.alchemyUnits)}
+                        </td>
+                        <td className="px-4 py-2 text-end">
+                          {w.visits > 0 ? n.format(Math.round(total / w.visits)) : "—"}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
         </section>
 
         <section aria-labelledby="server-title" className={cn(card, "overflow-hidden")}>

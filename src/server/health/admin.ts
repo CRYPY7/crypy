@@ -9,6 +9,7 @@ import { getDb } from "@/server/db/client";
 import { serverEnv } from "@/server/env";
 import { telegramConfigured } from "@/server/telegram/api";
 import { todayCounts } from "./counters";
+import { workSnapshot } from "@/server/usage/work";
 import { adminChats } from "./notify";
 import { recentResults } from "./runner";
 
@@ -51,6 +52,8 @@ export interface AdminHealth {
   } & ProviderHealth)[];
   alchemyConfigured: boolean;
   counters: ReturnType<typeof todayCounts>;
+  /** U1: node requests per tool today (this process). */
+  work: ReturnType<typeof workSnapshot>;
   databaseBytes: number | null;
   uptimeHours: number;
   telegram: { bot: boolean; chats: number };
@@ -128,6 +131,7 @@ export async function adminHealth(now = Date.now()): Promise<AdminHealth> {
     providerHealth: providerHealthTable(now),
     alchemyConfigured: Boolean(serverEnv.ALCHEMY_API_KEY),
     counters: todayCounts(now),
+    work: workSnapshot(),
     databaseBytes: dbBytes,
     uptimeHours: process.uptime() / 3_600,
     telegram: { bot: telegramConfigured(), chats: chats.length },

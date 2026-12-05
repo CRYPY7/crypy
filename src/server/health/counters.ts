@@ -4,7 +4,25 @@ import "server-only";
  * Today's counts for the admin dashboard (M9 Part 5): GoPlus calls sent and held back, requests refused by the rate
  * limit. Numbers only, nothing about who asked. Kept in memory per server process and reset at midnight UTC.
  */
-export type CounterName = "goplus.sent" | "goplus.heldBack" | "rateLimit.refused";
+export type CounterName =
+  | "goplus.sent"
+  | "goplus.heldBack"
+  | "rateLimit.refused"
+  // U2: result pages (address, token, transaction, search) by who asked
+  | "pages.browser"
+  | "pages.noScript"
+  | "pages.crawler"
+  | "pages.limited";
+
+const NAMES: readonly CounterName[] = [
+  "goplus.sent",
+  "goplus.heldBack",
+  "rateLimit.refused",
+  "pages.browser",
+  "pages.noScript",
+  "pages.crawler",
+  "pages.limited",
+];
 
 const key = Symbol.for("crypy.dailyCounters");
 const store = globalThis as typeof globalThis & { [key]?: { day: string; counts: Map<CounterName, number> } };
@@ -24,11 +42,7 @@ export function countToday(name: CounterName, now = Date.now()): void {
 
 export function todayCounts(now = Date.now()): Record<CounterName, number> {
   const { counts } = current(now);
-  return {
-    "goplus.sent": counts.get("goplus.sent") ?? 0,
-    "goplus.heldBack": counts.get("goplus.heldBack") ?? 0,
-    "rateLimit.refused": counts.get("rateLimit.refused") ?? 0,
-  };
+  return Object.fromEntries(NAMES.map((name) => [name, counts.get(name) ?? 0])) as Record<CounterName, number>;
 }
 
 /** Test helper. */

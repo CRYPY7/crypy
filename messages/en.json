@@ -6634,7 +6634,18 @@
       "none": "No provider calls yet today.",
       "goplus": "GoPlus security data",
       "goplusValue": "{sent} sent · {held} held back today (pace 30 a minute)",
-      "rateLimit": "Requests refused by the rate limit today"
+      "rateLimit": "Requests refused by the rate limit today",
+      "pagesWho": "Result pages today (address, token, transaction, search), by who asked",
+      "pagesWhoValue": "{browser} browsers that ran our scripts · {noScript} without (bots, or a visitor's first page) · {crawler} known crawlers (no lookups) · {limited} over the limit",
+      "workTitle": "Node requests by tool today",
+      "workSub": "What each tool cost on the providers since midnight UTC (this server process; restarts reset it). Background = alerts, health checks and daily jobs; other = reads outside a tool, such as page caches refreshing.",
+      "workNone": "No node requests yet today.",
+      "workTool": "Tool",
+      "workVisits": "Visits",
+      "workPublic": "Public nodes",
+      "workExtra": "Free plans",
+      "workAlchemy": "Alchemy (requests / units)",
+      "workPerVisit": "Requests per visit"
     },
     "server": {
       "title": "Server",

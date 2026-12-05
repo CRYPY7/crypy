@@ -6,6 +6,7 @@ import { alchemyDailyLimit } from "./alchemy-budget";
 import { PROVIDER_PLANS, type ProviderPlan, planCost, planLimitToday } from "./provider-plans";
 import { ProviderBusyError, takeProviderNow, waitForProvider } from "./provider-pace";
 import { recordOutcome } from "./provider-health";
+import { noteNodeRequest } from "@/server/usage/work";
 import {
   type Chain,
   type EIP1193RequestFn,
@@ -285,9 +286,10 @@ export function recordUsage(provider: Provider, method: string): void {
   const used = usageFor(budgetKey(provider));
   used.requests += 1;
   used.own.requests += 1;
-  if (provider.kind === "public") return;
+  if (provider.kind === "public") return noteNodeRequest("public", 0);
   if (provider.kind === "extra") {
     const plan = planOf(provider);
+    noteNodeRequest("extra", plan ? planCost(plan, method) : 1);
     if (!plan) return;
     const cost = planCost(plan, method);
     used.units += cost;
@@ -299,6 +301,7 @@ export function recordUsage(provider: Provider, method: string): void {
     return;
   }
   const units = alchemyUnits(method);
+  noteNodeRequest("alchemy", units);
   used.units += units;
   used.own.units += units;
   used.byMethod.set(method, (used.byMethod.get(method) ?? 0) + units);

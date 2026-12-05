@@ -1,6 +1,7 @@
 import "server-only";
 import { type Classified, type Outcome, type OutcomeTool, errorOutcome } from "@/lib/outcomes/classify";
 import { redactKeys } from "@/server/redact";
+import { noteVisit, withWork } from "@/server/usage/work";
 
 /**
  * Counts what visitors got from each tool (stabilization S0), in 5-minute buckets, in memory; saved to the database
@@ -71,7 +72,13 @@ export async function observe<T>(
 ): Promise<T> {
   const started = Date.now();
   try {
-    const value = await run();
+    noteVisit(tool);
+  } catch {
+    // Counting must never break a page.
+  }
+  try {
+    // U1: node requests made while answering are counted for this tool.
+    const value = await withWork(tool, run);
     try {
       recordOutcome(tool, classify(value), Date.now() - started);
     } catch {
