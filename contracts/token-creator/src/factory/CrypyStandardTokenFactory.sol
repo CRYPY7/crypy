@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.39;
+
+import {CrypyFactoryBase, DiscountPass, FactoryConfig} from "./CrypyFactoryBase.sol";
+import {CrypyNameRules} from "../libraries/CrypyNameRules.sol";
+import {CrypyStandardToken} from "../tokens/CrypyStandardToken.sol";
+import {TokenParams} from "../tokens/CrypyTokenBase.sol";
+
+/// @title CrypyStandardTokenFactory
+/// @notice Deploys a full copy of CrypyStandardToken for the caller, for the exact fee.
+contract CrypyStandardTokenFactory is CrypyFactoryBase {
+    bytes32 public constant TEMPLATE = "CRYPY_STANDARD_V1";
+
+    error OwnerMustBeCreatorOrNone();
+
+    constructor(FactoryConfig memory cfg)
+        CrypyFactoryBase("CRYPY Standard Token Factory", type(CrypyStandardToken).creationCode, cfg)
+    {}
+
+    /// @notice Create a token. `params.owner` must be the caller or address(0) (no owner).
+    /// @param salt Any value; it is combined with the caller's address for CREATE2.
+    /// @param pass A Pro discount pass, or an empty signature for the standard fee.
+    function createToken(TokenParams calldata params, bytes32 salt, DiscountPass calldata pass)
+        external
+        payable
+        nonReentrant
+        returns (address token)
+    {
+        CrypyNameRules.checkName(params.name);
+        CrypyNameRules.checkSymbol(params.symbol);
+        if (params.owner != address(0) && params.owner != msg.sender) revert OwnerMustBeCreatorOrNone();
+
+        (uint256 due, bool passUsed) = _takeOrder(pass);
+        token = _deployToken(msg.sender, salt, abi.encode(params));
+        _settle(token, TEMPLATE, due, passUsed);
+    }
+
+    /// @notice The address `createToken` will deploy to for this creator, settings and salt.
+    function predictAddress(address creator, TokenParams calldata params, bytes32 salt)
+        external
+        view
+        returns (address)
+    {
+        return _predict(creator, salt, abi.encode(params));
+    }
+}
