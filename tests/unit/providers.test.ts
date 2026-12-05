@@ -140,25 +140,39 @@ describe("speed ranking", () => {
   const extra = { name: "extra", kind: "extra" as const, url: "https://extra.test" };
   const pub = { name: "public", kind: "public" as const, url: "https://public.test" };
 
-  it("keeps the configured preference until speeds are measured", async () => {
+  it("asks the cheapest first: public nodes, then keyed free plans, then Alchemy (U5)", async () => {
     const { rankProviders, resetSpeeds, resetCoolDown, resetUsage } = await import("@/server/chains/evm/providers");
     resetSpeeds();
     resetCoolDown();
     resetUsage();
-    expect(rankProviders([pub, extra, alchemy]).map((p) => p.name)).toEqual(["alchemy", "extra", "public"]);
+    expect(rankProviders([alchemy, extra, pub]).map((p) => p.name)).toEqual(["public", "extra", "alchemy"]);
   });
 
-  it("puts the fastest measured provider first and forgets old measurements", async () => {
+  it("puts the fastest measured provider of a tier first and forgets old measurements", async () => {
     const { rankProviders, recordLatency, resetSpeeds, resetUsage } = await import("@/server/chains/evm/providers");
     resetSpeeds();
     resetUsage();
+    const pub2 = { name: "public2", kind: "public" as const, url: "https://public2.test" };
     const now = 1_000_000;
-    recordLatency(alchemy, 2_500, now);
-    recordLatency(pub, 450, now);
-    expect(rankProviders([alchemy, extra, pub], now).map((p) => p.name)).toEqual(["extra", "public", "alchemy"]);
-    // Ten minutes later the slow measurement is forgotten and Alchemy gets another chance.
-    expect(rankProviders([alchemy, pub], now + 11 * 60_000).map((p) => p.name)).toEqual(["alchemy", "public"]);
+    recordLatency(pub, 2_500, now);
+    recordLatency(pub2, 300, now);
+    expect(rankProviders([alchemy, extra, pub, pub2], now).map((p) => p.name)).toEqual([
+      "public2",
+      "public",
+      "extra",
+      "alchemy",
+    ]);
+    // Ten minutes later the slow measurement is forgotten: both back to their starting estimate (450 ms).
+    expect(rankProviders([pub2, pub], now + 11 * 60_000).map((p) => p.name)).toEqual(["public2", "public"]);
     resetSpeeds();
+  });
+
+  it("hedges to a provider with a quota only after a long silence (U6)", async () => {
+    const { hedgeDelayBefore, METERED_HEDGE_MS, resetSpeeds } = await import("@/server/chains/evm/providers");
+    resetSpeeds();
+    expect(hedgeDelayBefore(pub, pub)).toBeLessThan(METERED_HEDGE_MS);
+    expect(hedgeDelayBefore(pub, extra)).toBe(METERED_HEDGE_MS);
+    expect(hedgeDelayBefore(pub, alchemy)).toBe(METERED_HEDGE_MS);
   });
 
   it("averages measurements so one slow answer doesn't flip the order", async () => {

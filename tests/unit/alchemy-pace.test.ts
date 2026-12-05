@@ -11,6 +11,7 @@ import {
 } from "@/server/chains/evm/alchemy-pace";
 import {
   type Provider,
+  coolDownFor,
   isCoolingDown,
   rankedFallback,
   resetCoolDown,
@@ -112,12 +113,15 @@ describe("provider rotation with the Alchemy budget", () => {
     expect(isCoolingDown(alchemy)).toBe(false);
   });
 
-  it("with budget available, Alchemy answers", async () => {
+  it("with budget available, Alchemy answers when the free public node can't", async () => {
+    // U5: public nodes go first; resting it makes Alchemy the first choice.
+    coolDownFor(pub, 10_000);
     expect(await ask([alchemy, pub])).toBe("alchemy");
   });
 
   it("Alchemy's 'too many requests' pauses it for about 2 s, not the minute used for outages", async () => {
     status.alchemy = 429;
+    coolDownFor(pub, 10_000);
     expect(await ask([alchemy, pub])).toBe("public");
     expect(isCoolingDown(alchemy)).toBe(false);
     expect(takeAlchemyNow(10)).toBe(false);

@@ -611,13 +611,22 @@ export function expectedLatency(provider: Provider, now = Date.now()): number {
   return speed && now - speed.at < SPEED_MEMORY_MS ? speed.ms : PRIOR_MS[provider.kind];
 }
 
-/** Providers in the order to try: fastest expected first; cooling-down or over-budget ones last. */
+/**
+ * U5 (2026-12-05): cheapest first. Free public nodes have no quota, so they take ordinary reads first; the keyed free
+ * plans come next and Alchemy last (its units are kept for what only Alchemy does: token lists, history, old blocks).
+ * Within a tier the fastest measured provider goes first. Before U5 the fastest went first whatever it cost, so the
+ * limited plans ran out by the morning while public nodes had room.
+ */
+const COST_TIER: Record<Provider["kind"], number> = { public: 0, extra: 1, alchemy: 2 };
+
+/** Providers in the order to try: cheapest tier first, fastest within it; cooling-down or over-budget ones last. */
 export function rankProviders(providers: Provider[], now = Date.now(), method?: string): Provider[] {
   const usable = (p: Provider) => !isCoolingDown(p, now, method) && !budgetExhausted(p, true);
   return [...providers].sort((a, b) => {
     const ua = usable(a);
     const ub = usable(b);
     if (ua !== ub) return ua ? -1 : 1;
+    if (COST_TIER[a.kind] !== COST_TIER[b.kind]) return COST_TIER[a.kind] - COST_TIER[b.kind];
     return expectedLatency(a, now) - expectedLatency(b, now);
   });
 }
@@ -626,6 +635,21 @@ export function rankProviders(providers: Provider[], now = Date.now(), method?: 
 export function hedgeDelay(provider: Provider, now = Date.now()): number {
   return Math.min(2_500, Math.max(700, Math.round(expectedLatency(provider, now) * 2.5)));
 }
+
+/**
+ * U6: asking a second node while the first is still busy costs the second one a request. A free public node is asked
+ * after the usual hedge delay; a provider with a quota only when the first has been silent for this long (close to
+ * the 5 s timeout), so a stuck node still can't hold a page.
+ */
+export const METERED_HEDGE_MS = 3_500;
+
+export function hedgeDelayBefore(current: Provider, next: Provider | undefined, now = Date.now()): number {
+  const delay = hedgeDelay(current, now);
+  return next && next.kind !== "public" ? Math.max(delay, METERED_HEDGE_MS) : delay;
+}
+
+/** U6: a "not found" lookup asks at most this many more providers (public ones first), not every one at once. */
+export const NOT_FOUND_EXTRA_ASKS = 2;
 
 /** Test helper. */
 export function resetSpeeds(): void {
@@ -733,15 +757,17 @@ export function rankedFallback(providers: Provider[]): Transport {
             const provider = ordered[next++]!;
             const transport = transports.get(provider.url)!;
             inFlight += 1;
-            const hedge = setTimeout(start, hedgeDelay(provider));
+            const hedge = setTimeout(start, hedgeDelayBefore(provider, ordered[next]));
             (transport.request as (a: typeof args) => Promise<unknown>)(args).then(
               (value) => {
                 clearTimeout(hedge);
                 inFlight -= 1;
                 if (settled) return;
-                // "I don't have it" from one node isn't final for lookups: nodes lag behind or disagree. Ask every
-                // remaining provider at once; answer null only when none of them has it.
+                // "I don't have it" from one node isn't final for lookups: nodes lag behind or disagree. Ask a few
+                // more providers at once (U6: at most NOT_FOUND_EXTRA_ASKS, cheapest first, not all of them); answer
+                // null only when none of them has it.
                 if (value === null && NOT_FOUND_IS_NOT_FINAL.has(args.method)) {
+                  if (!sawNull) ordered.splice(next + NOT_FOUND_EXTRA_ASKS);
                   sawNull = true;
                   while (next < ordered.length) start();
                   if (inFlight > 0) return; // wait for the others
