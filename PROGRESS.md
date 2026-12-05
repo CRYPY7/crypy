@@ -103,6 +103,48 @@ Token Creator. Fee handling moved into a shared `src/fees/CrypyFeeBase.sol` (fac
   half price; set in the deploy script. Testnet deployment checklist (BSC testnet, Sepolia) is in the
   contracts README — prepared, not run; the owner deploys from their own hardware wallet.
 
+## Token and LP Lock website (2026-12-05, branch `token-creator`, local only)
+
+Built to the owner-approved designs "Lock — create a lock" and "Lock — lock details page" (approved 17:29 UTC with
+"make it more professional looking"). The tool `token-lock` stays `status: "soon"` (category Developer, next to the
+Token Creator): nothing links to the lock form until the lock contract is deployed (owner's step) and the tool is
+switched on. No lock address is configured, so every Lock button is off.
+
+- Pages: landing `/tools/token-lock` (approved fee per network: 0.05 BNB / 0.015 ETH, Pro half; what every lock
+  guarantees; how-to; FAQ); lock form `/token-lock/new` (1 token with detected name, symbol, LP pair and balance;
+  2 amount with 10/15/25/50%/Max of the balance and "% of total supply"; 3 schedule, all at once or gradual, with
+  chart and caption; 4 withdrawal wallet; sticky summary with fee read from the contract, gas estimate and the two
+  wallet steps); lock page `/token-lock/<chain>/<id>` (public: amount, status, countdown, tiles, schedule chart with
+  Today marker, details, history, guarantees, owner-only Withdraw / Make longer / Move); My locks
+  `/token-lock/mine`; "Locked with CRYPY" on the token page from `locksByToken` (nothing without a lock address).
+  Form, lock and My locks pages are noindex and `/token-lock` is disallowed in robots.txt.
+- Trust chips: "Non-custodial" and "No early unlock, ever". "Audited contract" appears only when
+  `LOCK_AUDIT_REPORT_URL` (config/token-creator.ts) is set to a real report, and links to it. It is null now.
+  "Lock contract · verified" from the design is left out until verification can be checked.
+- Wallet: `wallets/evm/token-lock.ts` builds and re-checks every transaction: approve only the configured lock for
+  exactly the amount (a lower non-zero allowance is first reset to 0), never unlimited; createLock only to the
+  configured lock with its fee or a lower Pro pass fee; owner steps to the lock with value 0.
+  `token-lock-runner.ts` tests each step with `eth_call` first and checks the lock owner before owner steps.
+  ESLint and the signing-files unit test allow only `sendTransaction` there.
+- Server: `server/token-lock/` reads lock state from the contract only; the worker reads the lock's events into
+  `lock_events` (migration 0015) for history, once a lock address is set; APIs `token-lock/token` and
+  `token-lock/mine` (60/min per visitor). Pro pass API accepts `kind: "lock"` (EIP-712 name "CRYPY Lock").
+- API cost (Free; paid by the lock fee): form page 1 multicall per lock per minute (cached); token facts
+  `getCode` + 1–2 multicalls + balance + fee per token entered; lock page 2 multicalls (cached 15 s) plus the
+  database; My locks 3 reads + 2 multicalls per network; token page nothing on networks without a lock, else
+  3 reads + 2 multicalls; event reader at most 20 log requests per network per minute.
+- Texts: `tools.token-lock` in en.json, listed in pending-translation.json.
+- Not done / owner's steps: deploy the lock (then set `lock` and `fromBlock` in config/token-creator.ts), test on
+  chain, then switch the tool on. History shows events a few minutes after each transaction (worker).
+
+**Checks (as run):** typecheck passed; lint passed; `pnpm test` 126 files passed, 26 skipped (1020 tests passed,
+151 skipped); build passed (CSS 84,283 bytes, within the 82 KB budget); Playwright, after the last build:
+token-lock, token-creator, foundation, seo, layout, tx and saved-results specs: 85 passed, 1 failed, 15 skipped, 3
+did not run (the rest of the serial saved-results file); the full suite
+earlier had 468 passed, 3 failed. The sidebar overflow failure was this work (the tool was in the Security group)
+and is fixed. The mobile tx test passed on re-run. `saved-results.spec` still fails: a known failure that also
+happens before this work (see API usage fix).
+
 ## Token Creator website (2026-12-05, branch `token-creator`, local only)
 
 Built to the owner-approved designs (Features step, Review and create, result page, My tokens, phone) and the plan
