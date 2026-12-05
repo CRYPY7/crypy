@@ -147,3 +147,13 @@ export const authLimiter = createRateLimiter({ limit: 20, windowMs: 60_000 });
 export const sessionLimiter = createRateLimiter({ limit: 120, windowMs: 60_000 });
 /** M8: a signed-in person's own data (watchlist, account). */
 export const accountLimiter = createRateLimiter({ limit: 60, windowMs: 60_000 });
+/**
+ * Token Creator Pro passes: each is a signature by CRYPY's pass key, valid once for 8 minutes. A person needs one per
+ * creation, so 5 a minute and 30 a day per visitor (and the same per account) is ample.
+ */
+export const passLimiter = combineLimiters(
+  createRateLimiter({ limit: 5, windowMs: 60_000 }),
+  createRateLimiter({ limit: 30, windowMs: DAY_MS }),
+);
+/** Token Creator status checks (result page polls every few seconds) and "My tokens" (read from CRYPY's database). */
+export const tokenCreatorLimiter = createRateLimiter({ limit: 60, windowMs: 60_000 });

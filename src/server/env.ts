@@ -118,6 +118,25 @@ const schema = z.object({
         : [],
     )
     .pipe(z.array(z.string().regex(/^0x[0-9a-f]{40}$/, "ADMIN_WALLETS must list 0x addresses"))),
+  /**
+   * Token Creator: the key that signs Pro discount passes (EIP-712, 10-minute life, one use). Its address is set as
+   * `passSigner` on the factories and the lock; it holds no money and can only grant the Pro price. Without it, Pro
+   * passes are off and everyone pays the standard fee.
+   */
+  TOKEN_CREATOR_PASS_SIGNER_KEY: z
+    .string()
+    .regex(/^0x[0-9a-fA-F]{64}$/, "TOKEN_CREATOR_PASS_SIGNER_KEY must be 0x followed by 64 hex characters")
+    .optional(),
+  /** Etherscan API V2 key (covers Etherscan and BscScan), used only for source verification of created tokens. */
+  ETHERSCAN_API_KEY: z
+    .string()
+    .regex(/^[A-Za-z0-9]{20,64}$/, "ETHERSCAN_API_KEY looks malformed")
+    .optional(),
+  /**
+   * Token Creator verification on Etherscan / BscScan. Stays "off" until the owner confirms Etherscan's terms allow
+   * it for CRYPY (DEVELOPMENT_ROADMAP.md); Sourcify verification always runs.
+   */
+  TOKEN_CREATOR_EXPLORER_VERIFY: z.enum(["on", "off"]).default("off"),
 });
 
 const parsed = schema.safeParse({
@@ -146,6 +165,9 @@ const parsed = schema.safeParse({
   TELEGRAM_API_URL: process.env.TELEGRAM_API_URL || undefined,
   CRYPY_WORKER: process.env.CRYPY_WORKER || undefined,
   ADMIN_WALLETS: process.env.ADMIN_WALLETS || undefined,
+  TOKEN_CREATOR_PASS_SIGNER_KEY: process.env.TOKEN_CREATOR_PASS_SIGNER_KEY || undefined,
+  ETHERSCAN_API_KEY: process.env.ETHERSCAN_API_KEY || undefined,
+  TOKEN_CREATOR_EXPLORER_VERIFY: process.env.TOKEN_CREATOR_EXPLORER_VERIFY || undefined,
 });
 
 if (!parsed.success) {

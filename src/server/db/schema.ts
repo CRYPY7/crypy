@@ -457,7 +457,57 @@ export const workerStatus = pgTable("worker_status", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/**
+ * Tokens made with the CRYPY Token Creator, read from the TokenCreated events of CRYPY's own factories (never from a
+ * browser's word): for "My tokens", the scanner's "Made with CRYPY Token Creator" line and automatic source
+ * verification. Public on-chain facts only. Addresses are lowercase 0x strings; chain is the chain key.
+ */
+export const createdTokens = pgTable(
+  "created_tokens",
+  {
+    chain: text("chain").notNull(),
+    token: text("token").notNull(),
+    creator: text("creator").notNull(),
+    /** "standard" or "tax". */
+    kind: text("kind").notNull(),
+    factory: text("factory").notNull(),
+    txHash: text("tx_hash").notNull(),
+    block: bigint("block", { mode: "bigint" }).notNull(),
+    /** Fee paid in wei (decimal string). */
+    feePaid: text("fee_paid").notNull(),
+    passUsed: boolean("pass_used").notNull(),
+    /** Block time of the creation. */
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull(),
+    /** Sourcify: "pending", "verified" or "failed" (gave up after 24 hours). */
+    sourcify: text("sourcify").notNull().default("pending"),
+    /** Etherscan / BscScan: "off" (setting off), "pending", "submitted", "verified" or "failed". */
+    explorer: text("explorer").notNull().default("off"),
+    /** Etherscan's job id while a submission is checked. */
+    explorerGuid: text("explorer_guid"),
+    attempts: integer("attempts").notNull().default(0),
+    /** When the verification job looks at this token next; null = nothing left to do. */
+    nextTryAt: timestamp("next_try_at", { withTimezone: true }),
+    /** Short, key-free reason of the last failed attempt (admin page). */
+    lastError: text("last_error"),
+    seenAt: timestamp("seen_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("created_tokens_token").on(t.chain, t.token),
+    index("created_tokens_creator").on(t.creator, t.createdAt),
+    index("created_tokens_due").on(t.nextTryAt),
+  ],
+);
+
+/** How far the Token Creator event reader got, per chain. */
+export const tokenCreatorCursors = pgTable("token_creator_cursors", {
+  chain: text("chain").primaryKey(),
+  lastBlock: bigint("last_block", { mode: "bigint" }).notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 export const schema = {
+  createdTokens,
+  tokenCreatorCursors,
   workerStatus,
   scanLists,
   scanResults,

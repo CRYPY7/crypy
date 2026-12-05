@@ -27,6 +27,7 @@ import { PRICE_JOB_MS, runPriceJob } from "@/server/tokens/price-job";
 import { watchVisitorOutcomes } from "@/server/outcomes/watch";
 import { watchProviderBudgets } from "@/server/health/budget-watch";
 import { refreshSecurityLists } from "@/server/security/lists";
+import { tokenCreatorConfigured, tokenCreatorRound } from "@/server/token-creator/worker";
 
 /**
  * Runs the alerts inside the always-on server process (approved: a background checker about every minute):
@@ -191,6 +192,19 @@ export function startAlertsWorker(): void {
       },
       "pro-reminders",
       120_000,
+    );
+  // Token Creator: new tokens from CRYPY's factories, and their automatic source verification (only once a factory
+  // address is configured).
+  if (!skip.has("token-creator") && tokenCreatorConfigured())
+    every(
+      60_000,
+      async () => {
+        const { found, errors } = await tokenCreatorRound();
+        if (found) console.log(`[crypy] token creator: ${found} new token(s)`);
+        if (errors.length) throw new Error(errors.join("; "));
+      },
+      "token-creator",
+      50_000,
     );
   // Payments (X-26): reported transactions checked on-chain until they are deep enough; old quotes expired.
   if (!skip.has("payments"))

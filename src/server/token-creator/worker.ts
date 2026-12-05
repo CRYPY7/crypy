@@ -1,0 +1,34 @@
+import "server-only";
+import { configuredFactories } from "@/config/token-creator";
+import { indexChain } from "./reader";
+import { verificationRound } from "./verify";
+
+/**
+ * One Token Creator round of the background worker (every minute, owner process only): read new TokenCreated events
+ * from CRYPY's factories, then work through due source verifications (at most 5 tokens a round). Does nothing until a
+ * factory address is configured (config/token-creator.ts).
+ */
+export async function tokenCreatorRound(): Promise<{ found: number; verified: number; errors: string[] }> {
+  const chains = [...new Set(configuredFactories().map((f) => f.chain))];
+  if (chains.length === 0) return { found: 0, verified: 0, errors: [] };
+  const errors: string[] = [];
+  let found = 0;
+  for (const chain of chains) {
+    try {
+      found += await indexChain(chain);
+    } catch {
+      errors.push(`${chain}: events not read`);
+    }
+  }
+  let verified = 0;
+  try {
+    verified = await verificationRound();
+  } catch {
+    errors.push("verification round failed");
+  }
+  return { found, verified, errors };
+}
+
+export function tokenCreatorConfigured(): boolean {
+  return configuredFactories().length > 0;
+}

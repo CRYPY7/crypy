@@ -19,6 +19,7 @@ import { OtherChains } from "@/components/entity/other-chains";
 import { TokenSecuritySection } from "@/components/entity/token-security";
 import { TokenMarketSection } from "@/components/entity/token-market-section";
 import { TokenStarButton } from "@/components/token-watch/star-button";
+import { MadeWithCrypyLine } from "@/components/entity/made-with-crypy";
 import { pageAccess } from "@/server/page-guard";
 import { DailyLimitNotice } from "@/components/plans/plan-gate";
 import { pageDeepCheck } from "@/server/plans/page";
@@ -141,6 +142,10 @@ export async function TokenContent({
 
       <Suspense fallback={<div className="h-12 animate-pulse rounded-xl bg-muted" />}>
         <OtherChains address={checksummed} current={chain.key} locale={locale} />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <MadeWithCrypyLine chain={chain.key} address={checksummed} />
       </Suspense>
 
       {suspiciousName && (
