@@ -1,0 +1,252 @@
+/**
+ * Runs Token Creator transactions in the user's wallet. Reviewed module: besides the revoke, payment, batch revoke and
+ * sign-in runners, the only one allowed to ask the wallet for anything (eslint.config.mjs), and it may only send the
+ * transactions create-token.ts built and checked. Every step:
+ *   1. the connected account must be the creator (or the token's owner, for next steps);
+ *   2. the wallet must be on the right network (the wallet asks to switch; nothing is signed);
+ *   3. the calldata is built and checked by create-token.ts (CRYPY factory from config, exact value);
+ *   4. the exact transaction is tested first with eth_call; if it would fail, the wallet isn't opened;
+ *   5. the user confirms one transaction in their wallet;
+ *   6. after the receipt (following a sped-up or replaced transaction), the TokenCreated event is read from the
+ *      factory's own log in that receipt.
+ */
+import type { Config } from "wagmi";
+import {
+  call,
+  estimateGas,
+  getConnection,
+  getGasPrice,
+  readContract,
+  sendTransaction,
+  switchChain,
+  waitForTransactionReceipt,
+} from "wagmi/actions";
+import { type Hex, decodeErrorResult, getAddress } from "viem";
+import { standardFactoryAbi, taxFactoryAbi, taxTokenAbi } from "@/lib/token-creator/abi.generated";
+import { decodeTokenCreated } from "@/lib/token-creator/onchain";
+import type {
+  CreateFailure,
+  CreateOrder,
+  CreateOutcome,
+  CreatePreview,
+  CreateStep,
+  OwnerActionOutcome,
+  TokenOwnerAction,
+} from "../types";
+import { buildCreate, buildOwnerAction } from "./create-token";
+
+type ChainId = Config["chains"][number]["id"];
+
+/** How long to wait for a receipt before handing over to the result page (which keeps checking). */
+const RECEIPT_TIMEOUT_MS = 180_000;
+
+function isRejection(error: unknown): boolean {
+  let e = error as { name?: string; code?: number; cause?: unknown } | undefined;
+  for (let i = 0; e && i < 6; i++) {
+    if (e.name === "UserRejectedRequestError" || e.code === 4001) return true;
+    e = e.cause as typeof e;
+  }
+  return false;
+}
+
+const errorAbi = [...standardFactoryAbi, ...taxFactoryAbi, ...taxTokenAbi].filter((item) => item.type === "error");
+
+/** The contract's error name, "insufficient-funds", or null when unknown. */
+export function failureReason(error: unknown): string | null {
+  let e = error as { data?: unknown; message?: unknown; cause?: unknown; details?: unknown } | undefined;
+  for (let i = 0; e && i < 8; i++) {
+    const text = `${String(e.message ?? "")} ${String(e.details ?? "")}`;
+    if (/insufficient funds/i.test(text)) return "insufficient-funds";
+    const data = typeof e.data === "string" ? e.data : (e.data as { data?: unknown } | undefined)?.data;
+    if (typeof data === "string" && /^0x[0-9a-fA-F]{8,}$/.test(data)) {
+      try {
+        return decodeErrorResult({ abi: errorAbi, data: data as Hex }).errorName;
+      } catch {
+        return null;
+      }
+    }
+    e = e.cause as typeof e;
+  }
+  return null;
+}
+
+function failure(error: unknown): { status: CreateFailure; reason?: string } {
+  if (isRejection(error)) return { status: "rejected" };
+  const reason = failureReason(error);
+  if (reason === "insufficient-funds") return { status: "insufficient-funds" };
+  return reason ? { status: "test-failed", reason } : { status: "test-failed" };
+}
+
+export async function previewCreateToken(config: Config, order: CreateOrder): Promise<CreatePreview> {
+  const empty: CreatePreview = { tested: false, token: null, fee: null, gasCost: null, reason: null };
+  let tx;
+  try {
+    tx = buildCreate(order);
+  } catch {
+    return { ...empty, reason: "invalid-order" };
+  }
+  const chainId = order.chainId as ChainId;
+  const account = getAddress(order.creator);
+  let fee: string | null = null;
+  try {
+    const abi = order.args.kind === "standard" ? standardFactoryAbi : taxFactoryAbi;
+    fee = String(await readContract(config, { chainId, address: tx.to, abi, functionName: "fee" }));
+  } catch {
+    return { ...empty, reason: "unreachable" };
+  }
+  // The fee changed since the page read it (the owner's timelock): the order must be made again.
+  if (!order.pass && fee !== order.fee) return { ...empty, fee, reason: "fee-changed" };
+  try {
+    const result = await call(config, { chainId, account, to: tx.to, data: tx.data, value: tx.value });
+    const token = result.data && result.data.length >= 66 ? getAddress(`0x${result.data.slice(26, 66)}`) : null;
+    let gasCost: string | null = null;
+    try {
+      const [gas, price] = await Promise.all([
+        estimateGas(config, { chainId, account, to: tx.to, data: tx.data, value: tx.value }),
+        getGasPrice(config, { chainId }),
+      ]);
+      gasCost = String(gas * price);
+    } catch {
+      // Tested but no estimate: the page says the gas couldn't be estimated.
+    }
+    return { tested: true, token, fee, gasCost, reason: null };
+  } catch (error) {
+    return { ...empty, fee, reason: failureReason(error) ?? "test-failed" };
+  }
+}
+
+async function onRightNetwork(config: Config, chainId: number): Promise<boolean> {
+  if (getConnection(config).chainId === chainId) return true;
+  try {
+    await switchChain(config, { chainId: chainId as ChainId });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Waits for the receipt, following a transaction the wallet sped up or replaced. */
+async function receiptOf(config: Config, chainId: number, hash: Hex) {
+  let final = hash;
+  let cancelled = false;
+  const receipt = await waitForTransactionReceipt(config, {
+    chainId: chainId as ChainId,
+    hash,
+    timeout: RECEIPT_TIMEOUT_MS,
+    onReplaced: (replacement) => {
+      final = replacement.transaction.hash;
+      // "cancelled": the wallet sent a zero-value transaction to itself instead; nothing was created.
+      if (replacement.reason === "cancelled") cancelled = true;
+    },
+  });
+  return { receipt, hash: final, cancelled };
+}
+
+export async function runCreateToken(
+  config: Config,
+  order: CreateOrder,
+  onStep: (step: CreateStep) => void,
+): Promise<CreateOutcome> {
+  onStep("checking");
+  let tx;
+  try {
+    tx = buildCreate(order);
+  } catch {
+    return { status: "failed", reason: "invalid-order" };
+  }
+  const connection = getConnection(config);
+  if (connection.status !== "connected" || !connection.address) return { status: "wrong-account" };
+  if (connection.address.toLowerCase() !== order.creator.toLowerCase()) return { status: "wrong-account" };
+  if (connection.chainId !== order.chainId) {
+    onStep("switching");
+    if (!(await onRightNetwork(config, order.chainId))) return { status: "wrong-network" };
+  }
+  const account = getAddress(order.creator);
+  const chainId = order.chainId as ChainId;
+
+  onStep("testing");
+  try {
+    await call(config, { chainId, account, to: tx.to, data: tx.data, value: tx.value });
+  } catch (error) {
+    return failure(error);
+  }
+
+  onStep("confirm");
+  let hash: Hex;
+  try {
+    hash = await sendTransaction(config, { chainId, account, to: tx.to, data: tx.data, value: tx.value });
+  } catch (error) {
+    const f = failure(error);
+    return f.status === "test-failed" ? { status: "failed" } : f;
+  }
+
+  onStep("pending");
+  let result;
+  try {
+    result = await receiptOf(config, order.chainId, hash);
+  } catch {
+    // Not mined yet (or the node didn't answer): the result page keeps checking this transaction.
+    return { status: "sent", hash };
+  }
+  if (result.cancelled || result.receipt.status !== "success") return { status: "reverted", hash: result.hash };
+  const created = result.receipt.logs
+    .filter((log) => log.address.toLowerCase() === tx.to.toLowerCase())
+    .map((log) => decodeTokenCreated(log))
+    .find((c) => c !== null && c.creator.toLowerCase() === account.toLowerCase());
+  if (!created) return { status: "sent", hash: result.hash };
+  return { status: "created", hash: result.hash, token: created.token, block: result.receipt.blockNumber.toString() };
+}
+
+export async function runTokenOwnerAction(
+  config: Config,
+  action: TokenOwnerAction,
+  onStep: (step: CreateStep) => void,
+): Promise<OwnerActionOutcome> {
+  onStep("checking");
+  let tx;
+  try {
+    tx = buildOwnerAction(action);
+  } catch {
+    return { status: "failed", reason: "invalid-order" };
+  }
+  const connection = getConnection(config);
+  if (connection.status !== "connected" || !connection.address) return { status: "wrong-account" };
+  if (connection.address.toLowerCase() !== action.owner.toLowerCase()) return { status: "wrong-account" };
+  if (connection.chainId !== action.chainId) {
+    onStep("switching");
+    if (!(await onRightNetwork(config, action.chainId))) return { status: "wrong-network" };
+  }
+  const chainId = action.chainId as ChainId;
+  const account = getAddress(action.owner);
+  try {
+    const owner = await readContract(config, { chainId, address: tx.to, abi: taxTokenAbi, functionName: "owner" });
+    if (owner.toLowerCase() !== account.toLowerCase()) return { status: "not-owner" };
+  } catch {
+    return { status: "failed", reason: "unreachable" };
+  }
+
+  onStep("testing");
+  try {
+    await call(config, { chainId, account, to: tx.to, data: tx.data, value: 0n });
+  } catch (error) {
+    return failure(error);
+  }
+
+  onStep("confirm");
+  let hash: Hex;
+  try {
+    hash = await sendTransaction(config, { chainId, account, to: tx.to, data: tx.data, value: 0n });
+  } catch (error) {
+    const f = failure(error);
+    return f.status === "test-failed" ? { status: "failed" } : f;
+  }
+
+  onStep("pending");
+  try {
+    const result = await receiptOf(config, action.chainId, hash);
+    if (result.cancelled || result.receipt.status !== "success") return { status: "reverted", hash: result.hash };
+    return { status: "done", hash: result.hash };
+  } catch {
+    return { status: "failed", hash };
+  }
+}

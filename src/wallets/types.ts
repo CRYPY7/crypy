@@ -1,5 +1,6 @@
 import type { PayQuote } from "./evm/payment";
 import type { TokenToAdd, WalletAddOutcome } from "./evm/wallet-add";
+import type { CreateArgs } from "@/lib/token-creator/form";
 /** Wallet state shared with the whole app. Family-neutral so Tron/Solana wallets can join later. */
 export interface WalletState {
   status: "disconnected" | "connecting" | "reconnecting" | "connected";
@@ -101,7 +102,62 @@ export interface WalletActions {
     fee: PayQuote | null,
     onStep: (step: RevokeStep) => void,
   ): Promise<BatchRevokeOutcome>;
+  /** Token Creator: test the exact creation (eth_call) and estimate gas. Nothing is signed. */
+  previewCreateToken(order: CreateOrder): Promise<CreatePreview>;
+  /** Token Creator: one transaction to the CRYPY factory (create-token-runner.ts). On click only. */
+  createToken(order: CreateOrder, onStep: (step: CreateStep) => void): Promise<CreateOutcome>;
+  /** Token Creator next steps: mark the pool, open trading or renounce, on the token just created. On click only. */
+  tokenOwnerAction(action: TokenOwnerAction, onStep: (step: CreateStep) => void): Promise<OwnerActionOutcome>;
 }
+
+/** One Token Creator order: the exact arguments, the network, the fee read from the factory and an optional Pro pass. */
+export interface CreateOrder {
+  chainId: number;
+  creator: string;
+  args: CreateArgs;
+  /** 32-byte hex chosen in the browser; with the arguments it fixes the token's address in advance. */
+  salt: string;
+  /** The factory's fee in wei (decimal string), as read from the factory. */
+  fee: string;
+  /** A Pro discount pass from CRYPY's server (decimal strings, 65-byte signature), or null. */
+  pass: { fee: string; nonce: string; expiry: string; signature: string } | null;
+}
+
+export type CreateStep = "checking" | "switching" | "testing" | "confirm" | "pending";
+
+export type CreateFailure =
+  "wrong-account" | "wrong-network" | "rejected" | "test-failed" | "insufficient-funds" | "failed" | "reverted";
+
+export interface CreatePreview {
+  /** The exact transaction was tested (eth_call) and would succeed. */
+  tested: boolean;
+  /** The token address it will create (from the factory), when tested. */
+  token: string | null;
+  /** The factory's fee right now (wei). */
+  fee: string | null;
+  /** Estimated network fee in wei, when the node answered. */
+  gasCost: string | null;
+  /** The contract's error name when the test failed (e.g. "WrongFee", "CreationIsPaused"), or a CRYPY code. */
+  reason: string | null;
+}
+
+export type CreateOutcome =
+  | { status: "created"; hash: string; token: string; block: string }
+  | { status: "sent"; hash: string }
+  | { status: CreateFailure; hash?: string; reason?: string };
+
+export interface TokenOwnerAction {
+  chainId: number;
+  token: string;
+  /** The wallet that owns the token (checked against the token before anything is sent). */
+  owner: string;
+  action: "setPool" | "openTrading" | "renounceOwnership";
+  /** setPool only. */
+  pool?: string;
+}
+
+export type OwnerActionOutcome =
+  { status: "done"; hash: string } | { status: CreateFailure | "not-owner"; hash?: string; reason?: string };
 
 export type BatchRevokeOutcome =
   | { status: "revoked"; hash: string; block: string; cleared: boolean[] }
