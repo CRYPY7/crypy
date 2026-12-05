@@ -162,6 +162,32 @@ deployments"). The website can now run trials there:
   - A returning user's wallet shows as reconnecting until then. The owner steps say
     "Reconnecting your wallet…" instead of asking to connect.
 
+### Token Lock: professional redesign (2026-12-05, local only)
+
+- **Token picker** on the lock form: tabs "My CRYPY tokens" (tokens the wallet created with the Token Creator, and
+  the v2 LP tokens it holds for them), "LP tokens", "My wallet" and "Paste". Each row: avatar, name, symbol, Token /
+  LP chip, "Made with CRYPY", balance and "x% already locked with CRYPY"; a search box. Picking only fills the token
+  field: the form checks it like a typed address. A link's `?token=` still opens on "Paste". Test networks work (their
+  wallet list isn't available, which the picker says).
+  - Server: `server/token-lock/candidates.ts` and `GET /api/v1/token-lock/candidates`. LP tokens are found by
+    CREATE2 address arithmetic against the coin and the main stablecoins on the network's main v2 exchange (no
+    index), then one multicall each for balances, names and totals locked.
+  - API cost: Free. The wallet list is read only when the "LP tokens" or "My wallet" tab opens, through the address
+    pages' cached balance service, and counts as one deep check of that wallet (the same daily allowance as its
+    address page). Over the allowance the list says so and the other tabs keep working.
+- **Create form**: quick unlock-date choices (3 and 6 months, 1 and 2 years) and "Load example", which fills only the
+  schedule (6 months, then gradual for a year), never a token or an amount.
+- **Lock page**: hero with a lock icon, title (token name or "PAIR LP"), large status chip, a live countdown (days,
+  hours, minutes), "Copy link" and the explorer link; an unlock progress bar (withdrawn, unlocked and withdrawable,
+  still locked); share of total supply (or of the LP supply); details with lock ID, the creating transaction and the
+  lock contract's Sourcify tick (only with Sourcify's answer); "Check it yourself" with on-chain links (how to call
+  getLock on the explorer); "Other locks for this token" with the total locked; a "?" on the owner actions.
+- **My locks**: cards with icon, status, amount, progress bar, countdown and "View lock".
+- Checked: typecheck, lint, i18n check passed; `pnpm test` 1048 passed / 151 skipped (3 new); `pnpm build`
+  passed; e2e token-lock (picker and "Load example" added), token-creator, foundation (performance budget), layout and
+  token-security specs: 72 passed, 8 skipped. No lock exists on a test network yet, so the lock page and My locks were
+  checked visually with a temporary local sample (removed) and a mocked list response in the test browser.
+
 ### Token scanner: precise findings for CRYPY template tokens (2026-12-05, owner-approved, local only)
 
 - Applies only to a **confirmed** CRYPY template: a TokenCreated event from a configured CRYPY factory names the token

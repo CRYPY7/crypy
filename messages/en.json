@@ -2588,7 +2588,16 @@
           "captionOnce": "Nothing unlocks until {date}, then everything unlocks at once.",
           "captionGradual": "Nothing unlocks until {start}, then about {perMonth} {symbol} each month until everything is unlocked on {end}.",
           "captionGradualShort": "Nothing unlocks until {start}, then a steady amount every second until {end}.",
-          "utc": "Dates are midnight UTC."
+          "utc": "Dates are midnight UTC.",
+          "presets": "Quick choice",
+          "preset": {
+            "m3": "3 months",
+            "m6": "6 months",
+            "y1": "1 year",
+            "y2": "2 years"
+          },
+          "example": "Load example",
+          "exampleNote": "Example schedule filled in: nothing unlocks for 6 months, then a little every day for a year. The token and amount are always yours to choose."
         },
         "owner": {
           "label": "Wallet that can withdraw",
@@ -2703,6 +2712,40 @@
           "owner": "The only wallet that can withdraw what has unlocked, make the lock longer or hand it to another wallet. Nobody else can, not even CRYPY.",
           "ownerExample": "Use a wallet you'll still control in a year, ideally a hardware wallet.",
           "moreInfo": "More about: {label}"
+        },
+        "picker": {
+          "label": "Choose the token to lock",
+          "tabs": {
+            "crypy": "My CRYPY tokens",
+            "lp": "LP tokens",
+            "wallet": "My wallet",
+            "paste": "Paste"
+          },
+          "search": "Search by name, symbol or address",
+          "connect": "Connect your wallet to see the tokens you can lock, or paste an address.",
+          "connectButton": "Connect wallet",
+          "loading": "Reading your tokens…",
+          "error": "Your tokens couldn't be read right now.",
+          "retry": "Try again",
+          "empty": {
+            "crypy": "This wallet hasn't created a token with CRYPY Token Creator on this network yet.",
+            "lp": "No liquidity-pool (LP) tokens found in this wallet on this network.",
+            "wallet": "No tokens found in this wallet on this network."
+          },
+          "noMatch": "Nothing matches your search.",
+          "pasteInstead": "Paste an address instead",
+          "lpHint": "LP tokens are found for your CRYPY tokens and your other tokens, paired with the network's coin and main stablecoins on its main exchange. Not listed? Paste its address.",
+          "walletTestnet": "Wallet lists aren't available on test networks: your CRYPY tokens and their LP tokens are shown.",
+          "walletLimit": "You've used today's free wallet reads, so only your CRYPY tokens and their LP tokens are shown. Paste any other address, or see CRYPY Pro for more.",
+          "walletUnavailable": "Your wallet's other tokens couldn't be read right now. Paste an address instead.",
+          "chipToken": "Token",
+          "chipLp": "LP",
+          "chipCrypy": "Made with CRYPY",
+          "balance": "Your balance",
+          "locked": "{percent} already locked with CRYPY",
+          "lpName": "{pair} · {exchange} LP",
+          "lpNameNoExchange": "{pair} LP",
+          "unnamed": "Unnamed token"
         }
       },
       "view": {
@@ -2744,7 +2787,10 @@
           "token": "Token contract",
           "lockContract": "Lock contract",
           "created": "Created",
-          "network": "Network"
+          "network": "Network",
+          "id": "Lock ID",
+          "createdTx": "Created in",
+          "verified": "Source code verified on Sourcify"
         },
         "historyTitle": "History",
         "historyEmpty": "The history appears here a few minutes after each transaction.",
@@ -2796,8 +2842,48 @@
           "status": "Shows whether the tokens are still locked, partly unlocked or fully unlocked, read from the lock contract.",
           "schedule": "When the tokens become free to withdraw. Nobody can withdraw before then, not even CRYPY.",
           "owner": "The only wallet that can withdraw what has unlocked, extend the lock or move it to another wallet.",
-          "verify": "The lock is a record in CRYPY's lock contract. Anyone can check it on the block explorer."
-        }
+          "verify": "The lock is a record in CRYPY's lock contract. Anyone can check it on the block explorer.",
+          "manage": "Only the withdrawal wallet sees these actions. Withdrawing takes out only what has unlocked. Making the lock longer and moving it to another wallet can't be undone."
+        },
+        "lockNumber": "Lock #{id} on {network}",
+        "lpTitle": "{pair} LP",
+        "lpSupplyShare": "{percent} of the LP token supply",
+        "units": {
+          "d": "days",
+          "h": "hours",
+          "m": "min"
+        },
+        "share": "Copy link",
+        "copied": "Link copied",
+        "viewOnExplorer": "View on {explorer}",
+        "progress": {
+          "title": "Unlock progress",
+          "withdrawn": "Withdrawn",
+          "available": "Unlocked, can be withdrawn",
+          "locked": "Still locked",
+          "unlocked": "{percent} unlocked"
+        },
+        "proof": {
+          "title": "Check it yourself",
+          "intro": "Everything here is read from the blockchain. You don't have to trust CRYPY: anyone can check it.",
+          "lock": "The lock contract on {explorer}",
+          "lockHow": "Open Read Contract, find getLock and enter {id}.",
+          "source": "The lock contract's source code on Sourcify",
+          "token": "The locked token on {explorer}",
+          "created": "The transaction that created this lock"
+        },
+        "others": {
+          "title": "Other locks for this token",
+          "total": "Locked with CRYPY in total: {amount} {symbol}",
+          "totalShare": "{percent} of the supply, in {count} locks",
+          "none": "This is the only CRYPY lock for this token.",
+          "more": "Showing the newest {n} locks.",
+          "lock": "Lock",
+          "amount": "Amount",
+          "unlocks": "Unlocks",
+          "status": "Status"
+        },
+        "openLock": "View lock"
       },
       "mine": {
         "metaTitle": "My locks",

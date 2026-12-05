@@ -7,7 +7,7 @@ import { getTool } from "@/config/tools";
 import { isLocale } from "@/i18n/locales";
 import { localePath, toolPath } from "@/lib/routes";
 import { type ListedLock, MyLocks } from "@/modules/tools/token-lock/my-locks";
-import type { LockMineStrings } from "@/modules/tools/token-lock/strings";
+import type { LockMineStrings, LockViewStrings } from "@/modules/tools/token-lock/strings";
 import { tcChainNames } from "@/server/token-creator/networks";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -46,6 +46,12 @@ export default async function MyLocksPage() {
         }
         chainNames={tcChainNames(t as (key: string) => string)}
         locale={locale}
+        view={{
+          countdown: t.raw("tools.token-lock.view.countdown") as LockViewStrings["countdown"],
+          progress: t.raw("tools.token-lock.view.progress") as LockViewStrings["progress"],
+          lpTitle: t.raw("tools.token-lock.view.lpTitle") as string,
+          openLock: t("tools.token-lock.view.openLock"),
+        }}
         links={{
           create: live ? localePath(locale, "/token-lock/new") : null,
           lockBase: localePath(locale, "/token-lock"),

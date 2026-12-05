@@ -30,6 +30,23 @@ test("the lock form checks its fields, draws the schedule and keeps Lock off wit
   for (const n of ["Token", "Amount", "Unlock schedule", "Withdrawal wallet"])
     await expect(main.getByRole("heading", { name: n, level: 2 })).toBeVisible();
 
+  // The picker: without a wallet it starts on "Paste"; the other tabs ask for a wallet.
+  const picker = main.getByRole("group", { name: "Choose the token to lock" });
+  for (const tab of ["My CRYPY tokens", "LP tokens", "My wallet", "Paste"])
+    await expect(picker.getByRole("button", { name: tab })).toBeVisible();
+  await picker.getByRole("button", { name: "My CRYPY tokens" }).click();
+  await expect(main.getByText("Connect your wallet to see the tokens you can lock")).toBeVisible();
+  await picker.getByRole("button", { name: "Paste" }).click();
+
+  // "Load example" fills the schedule only, never a token or an amount.
+  await main.getByRole("button", { name: "Load example" }).click();
+  await expect(main.getByText(/Example schedule filled in/)).toBeVisible();
+  await expect(main.getByLabel("Token or LP token address")).toHaveValue("");
+  await expect(main.getByLabel("Amount to lock")).toHaveValue("");
+  await main.getByRole("button", { name: "All at once" }).click();
+  await main.getByRole("button", { name: "1 year" }).click();
+  await expect(main.getByRole("button", { name: "1 year" })).toHaveAttribute("aria-pressed", "true");
+
   await main.getByLabel("Token or LP token address").fill("0x1234");
   await main.getByLabel("Token or LP token address").blur();
   await expect(main.getByText("Enter a valid contract address (0x followed by 40 characters).")).toBeVisible();

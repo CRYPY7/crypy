@@ -23,6 +23,7 @@ import { coinAmount, lockDate, percentScale, sharePercent, tokenAmount } from ".
 import { ScheduleChart } from "./schedule-chart";
 import type { LockCreateStrings } from "./strings";
 import { type HelpStrings, HelpProvider, InfoTip } from "../token-creator/info-tip";
+import { type PickerTab, TokenPicker } from "./token-picker";
 
 export interface LockChainOption {
   key: TcChainKey;
@@ -103,6 +104,9 @@ export function CreateLock({
   const [end, setEnd] = useState(() => secondsToDate(today + 182 * DAY));
   const [gradualEnd, setGradualEnd] = useState(() => secondsToDate(today + 547 * DAY));
   const [ownerText, setOwnerText] = useState<string | null>(null);
+  // null: the picker chooses (a link's token shows as pasted; a connected wallet starts on its CRYPY tokens).
+  const [pickerTab, setPickerTab] = useState<PickerTab | null>(null);
+  const [exampleNote, setExampleNote] = useState(false);
   const [shown, setShown] = useState(false);
   // A field shows its problem once it was edited, or for every field after a Lock attempt.
   const [touched, setTouched] = useState<ReadonlySet<Field>>(new Set());
@@ -114,6 +118,7 @@ export function CreateLock({
   const [retry, setRetry] = useState(0);
 
   const owner = ownerText ?? address ?? "";
+  const tab: PickerTab = pickerTab ?? (prefill || !address ? "paste" : "crypy");
   const endDate = gradual ? gradualEnd : end;
   const token = tokenText.trim();
   const validToken = ADDRESS.test(token);
@@ -349,19 +354,39 @@ export function CreateLock({
                 </select>
               </Field>
             )}
-            <Field id="tl-token" label={s.token.label} hint={s.token.hint} error={issueText("token")}>
-              <input
-                id="tl-token"
-                value={tokenText}
-                onChange={(e) => setTokenText(e.target.value)}
-                onBlur={() => touch("token")}
-                placeholder={s.token.placeholder}
-                spellCheck={false}
-                autoComplete="off"
-                aria-describedby="tl-token-error tl-token-hint"
-                className={cn(inputClass, "technical")}
-              />
-            </Field>
+            <TokenPicker
+              chain={chain.key}
+              wallet={address}
+              tab={tab}
+              onTab={setPickerTab}
+              selected={token}
+              onPick={(picked) => {
+                setTokenText(picked);
+                touch("token");
+              }}
+              onConnect={openWallet}
+              strings={s.picker}
+              locale={locale}
+            >
+              <Field id="tl-token" label={s.token.label} hint={s.token.hint} error={issueText("token")}>
+                <input
+                  id="tl-token"
+                  value={tokenText}
+                  onChange={(e) => setTokenText(e.target.value)}
+                  onBlur={() => touch("token")}
+                  placeholder={s.token.placeholder}
+                  spellCheck={false}
+                  autoComplete="off"
+                  aria-describedby="tl-token-error tl-token-hint"
+                  className={cn(inputClass, "technical")}
+                />
+              </Field>
+            </TokenPicker>
+            {tab !== "paste" && issueText("token") && (
+              <p role="alert" className="text-sm text-critical">
+                {issueText("token")}
+              </p>
+            )}
             {info.status === "loading" && (
               <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Loader2 aria-hidden="true" className="size-4 animate-spin" />
@@ -476,22 +501,77 @@ export function CreateLock({
 
           {/* 3. Unlock schedule */}
           <Section n={3} title={s.sections.schedule} help={{ text: s.help.schedule, example: s.help.scheduleExample }}>
-            <div role="group" aria-label={s.schedule.label} className="flex w-fit rounded-lg border border-border p-1">
-              {([false, true] as const).map((g) => (
-                <button
-                  key={String(g)}
-                  type="button"
-                  aria-pressed={gradual === g}
-                  onClick={() => setGradual(g)}
-                  className={cn(
-                    "h-9 rounded-md px-4 text-sm",
-                    gradual === g ? "bg-primary/12 font-semibold text-primary" : "text-muted-foreground",
-                  )}
-                >
-                  {g ? s.schedule.gradual : s.schedule.once}
-                </button>
-              ))}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div
+                role="group"
+                aria-label={s.schedule.label}
+                className="flex w-fit rounded-lg border border-border p-1"
+              >
+                {([false, true] as const).map((g) => (
+                  <button
+                    key={String(g)}
+                    type="button"
+                    aria-pressed={gradual === g}
+                    onClick={() => setGradual(g)}
+                    className={cn(
+                      "h-9 rounded-md px-4 text-sm",
+                      gradual === g ? "bg-primary/12 font-semibold text-primary" : "text-muted-foreground",
+                    )}
+                  >
+                    {g ? s.schedule.gradual : s.schedule.once}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  // Fills the schedule only: never a token or an amount it can't check.
+                  setGradual(true);
+                  setStart(secondsToDate(today + 182 * DAY));
+                  setGradualEnd(secondsToDate(today + 547 * DAY));
+                  setExampleNote(true);
+                }}
+                className={buttonVariants({ variant: "outline", size: "sm" })}
+              >
+                {s.schedule.example}
+              </button>
             </div>
+            <div role="group" aria-label={s.schedule.presets} className="flex flex-wrap items-center gap-2">
+              <span className="text-sm text-muted-foreground">{s.schedule.presets}</span>
+              {(
+                [
+                  ["m3", 91],
+                  ["m6", 182],
+                  ["y1", 365],
+                  ["y2", 730],
+                ] as const
+              ).map(([key, days]) => {
+                const date = secondsToDate(today + days * DAY);
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    aria-pressed={endDate === date}
+                    onClick={() => {
+                      if (gradual) setGradualEnd(date);
+                      else setEnd(date);
+                      touch("end");
+                    }}
+                    className={cn(
+                      buttonVariants({ variant: "outline", size: "sm" }),
+                      endDate === date && "border-primary bg-primary/8 text-primary",
+                    )}
+                  >
+                    {s.schedule.preset[key]}
+                  </button>
+                );
+              })}
+            </div>
+            {exampleNote && (
+              <p role="status" className="text-sm text-low">
+                {s.schedule.exampleNote}
+              </p>
+            )}
             <div className="grid gap-4 sm:grid-cols-2">
               {gradual && (
                 <Field id="tl-start" label={s.schedule.start} error={issueText("start")}>
