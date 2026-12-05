@@ -69,6 +69,47 @@ Last updated: 2026-12-05
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
 
+## API usage fix (2026-12-05, owner-approved roadmap U1–U18)
+
+The site ran out of provider allowances at low traffic. The cause was not Alchemy's cap (it was right) but about 100
+node requests per page view: all-chain scans, routing to the fastest provider instead of the cheapest, hedged second
+requests, automatic reloads and short discovery waits; plus one shared 50,000-a-day cap for every extra provider, which
+matched none of their real plans. Built on `main`, one commit per step, not pushed (`5aad183` … `9a7578b` and the docs
+commit):
+
+- **U3, U4, U11** `provider-plans.ts`: each free plan in its own units (dRPC, Ankr, Chainstack, NodeReal, Infura),
+  monthly plans spread over the days left, per-second limits (`provider-pace.ts`), and a provider that answers "quota
+  used up" is skipped until midnight UTC.
+- **U5, U6** cheapest first (public nodes, free keyed plans, Alchemy last); a quota provider is hedged to only after
+  3.5 s; "not found" answers are asked of at most 2 more providers.
+- **U7, U8** at most 6 automatic reloads per page, each waiting longer (5 s up to 38 s, about 100 s in all), only while
+  the tab is visible; result pages 20 a minute and 300 a day per
+  IP, search 30 a minute and 600 a day.
+- **U1, U2** Site health shows node requests by tool, and result pages by who asked (browser, no script, crawler,
+  limited). Uses a `crypy_js=1` cookie (no personal data) to tell browsers from scripts.
+- **U9, U10** wallet chain discovery waits 4 s (was 2 s) before widening; search and full overviews kept 5 minutes,
+  token security 15 minutes.
+- **Edge caching** gas (10 s), token security (5 min) and token market (15 s) answers carry `CDN-Cache-Control`, so
+  Cloudflare can keep them; browsers still keep nothing (`Cache-Control: no-store`).
+- **U12** Telegram message to admins at 70%, 90% and 100% of a provider's daily share. **U14** background work uses at
+  most 30% of each extra plan (50% of Alchemy, as before).
+
+**Not built (owner's decision):** U15–U17 (moving more heavy features to Pro). Most heavy features are already Pro-
+limited; limiting address or transaction pages would break the 2026-12-03 rule that they stay free. **U13** (more free
+providers: OnFinality, BlockPI, GetBlock) needs the owner's sign-ups.
+
+**What the owner needs to do:** push and deploy; in Cloudflare add a Cache Rule for `/api/v1/gas*` and
+`/api/v1/token/*` that respects the origin cache time, turn on Bot Fight Mode and the free rate-limiting rule; decide
+U15–U17; sign up for U13 providers if wanted.
+
+**Checks (final tree):** typecheck passed; lint passed; `pnpm test` 121 files passed, 26 skipped (972 passed);
+build passed; Playwright 444 passed, 7 failed, 20 skipped. Re-run alone, 5 of the 7 passed. Still failing: `address.spec`
+"real balances on both chains" and `saved-results.spec` (both also fail on the tree before this work, `bf75df7`:
+vitalik.eth and the Binance wallet take 20+ s to read cold), and `address.spec` "chain filter" (same live-data wait;
+passed once on re-run). The browser run found two problems in this work, both fixed: 3 reloads stopped slow wallets
+from filling in (now 6, spaced out), and a shared `Cache-Control` on the gas answer held a second browser request open
+(now `CDN-Cache-Control`). Also fixed an old test locator (`u4-tools.spec` "Name" matched the header search).
+
 ## Morning summary (2026-12-05, owner's morning list 1–8)
 
 All 8 items built and committed on `main`, one commit each (8 commits since `458b9af`). Nothing was pushed; the redis

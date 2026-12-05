@@ -75,7 +75,7 @@ test("address book: save, recognise, catch a look-alike, refuse a recovery phras
   const requests = trackRequests(page);
   const saved = "0x1111aaaa2222bbbb3333cccc4444dddd5555eeee";
   await page.getByRole("textbox", { name: "Address", exact: true }).fill(saved);
-  await page.getByRole("textbox", { name: "Name" }).fill("Exchange deposit");
+  await page.getByRole("textbox", { name: "Name", exact: true }).fill("Exchange deposit");
   await page.getByRole("button", { name: "Add to address book" }).click();
   await expect(page.getByText("Saved: Exchange deposit")).toBeVisible();
   const check = page.getByRole("textbox", { name: "Address you're about to use" });
@@ -86,7 +86,7 @@ test("address book: save, recognise, catch a look-alike, refuse a recovery phras
   await page
     .getByRole("textbox", { name: "Address", exact: true })
     .fill("legal winner thank year wave sausage worth useful legal winner thank yellow");
-  await page.getByRole("textbox", { name: "Name" }).fill("x");
+  await page.getByRole("textbox", { name: "Name", exact: true }).fill("x");
   await page.getByRole("button", { name: "Add to address book" }).click();
   await expect(page.getByRole("alert").filter({ hasText: /looks like a recovery phrase/ })).toBeVisible();
   expect(requests).toEqual([]);

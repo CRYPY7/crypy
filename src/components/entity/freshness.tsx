@@ -187,20 +187,27 @@ export function SavedTag({ at, locale, text, pending }: { at: string; locale: st
 let reloadPending = false;
 
 /**
- * U7 (2026-12-05): at most MAX_RELOADS automatic reloads per page address, and only while the tab is visible. Every
- * reload is a new page request; when providers were slow, notices that came and went could keep a page reloading.
- * After the last one the notice stays and the visitor's own Refresh button reads again.
+ * U7 (2026-12-05): at most MAX_RELOADS automatic reloads per page address, each waiting longer than the one before
+ * (5 s, 7.5 s, 11 s, 17 s, 25 s, 38 s: about 100 s in all), and only while the tab is visible; a hidden tab reloads when
+ * it is shown again. Every reload is a new page request; before U7 a slow read reloaded the page every 5 s for as long
+ * as it took. After the last one the notice stays and the visitor's own Refresh button reads again.
  */
-const MAX_RELOADS = 3;
+const MAX_RELOADS = 6;
 const reloadsByPage = new Map<string, number>();
 
-function mayReload(): boolean {
-  if (typeof document === "undefined" || document.visibilityState !== "visible") return false;
-  const page = window.location.pathname + window.location.search;
-  const count = reloadsByPage.get(page) ?? 0;
-  if (count >= MAX_RELOADS) return false;
-  reloadsByPage.set(page, count + 1);
-  return true;
+function currentPage(): string {
+  return window.location.pathname + window.location.search;
+}
+
+/** How long to wait before the next automatic reload of this page, or null when it has had them all. */
+function nextReloadDelay(): number | null {
+  const count = reloadsByPage.get(currentPage()) ?? 0;
+  return count >= MAX_RELOADS ? null : Math.round(RELOAD_MS * 1.5 ** count);
+}
+
+function countReload(): void {
+  const page = currentPage();
+  reloadsByPage.set(page, (reloadsByPage.get(page) ?? 0) + 1);
 }
 
 /**
@@ -226,13 +233,25 @@ export function CheckingNotice({
   const router = useRouter();
   useEffect(() => {
     if (reloadPending) return;
+    const delay = nextReloadDelay();
+    if (delay === null) return;
     reloadPending = true;
-    const id = setTimeout(() => {
+    const reload = () => {
+      document.removeEventListener("visibilitychange", whenShown);
       reloadPending = false;
-      if (mayReload()) router.refresh();
-    }, RELOAD_MS);
+      countReload();
+      router.refresh();
+    };
+    const whenShown = () => {
+      if (document.visibilityState === "visible") reload();
+    };
+    const id = setTimeout(() => {
+      if (document.visibilityState === "visible") reload();
+      else document.addEventListener("visibilitychange", whenShown);
+    }, delay);
     return () => {
       clearTimeout(id);
+      document.removeEventListener("visibilitychange", whenShown);
       reloadPending = false;
     };
   }, [router]);
