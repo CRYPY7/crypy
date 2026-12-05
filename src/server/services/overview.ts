@@ -55,7 +55,8 @@ const nativeNames: Record<ChainKey, string> = {
 export async function cachedAddressOverview(address: string, only?: readonly string[]): Promise<AddressOverview> {
   "use cache";
   const overview = await pageOverview(address, only);
-  // A full, fresh answer is kept 30 minutes (refreshed in the background); one with a chain missing or shown from a
+  // A full, fresh answer is kept 30 minutes and re-read in the background at most every 5 minutes (U10, 2026-12-05;
+  // was every minute: a busy wallet page re-read every chain each minute); one with a chain missing or shown from a
   // saved reading only for a second, so "Try again" and the page's own reload read again.
   if (
     overview.unavailable.length > 0 ||
@@ -65,7 +66,7 @@ export async function cachedAddressOverview(address: string, only?: readonly str
     overview.pending
   )
     cacheLife({ stale: 0, revalidate: 1, expire: 1 });
-  else cacheLife({ stale: 30, revalidate: 60, expire: 1800 });
+  else cacheLife({ stale: 30, revalidate: 300, expire: 1800 });
   return overview;
 }
 

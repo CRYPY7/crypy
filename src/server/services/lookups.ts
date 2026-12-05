@@ -25,7 +25,8 @@ import { type ResolveResult, resolveSearch } from "./resolve";
  */
 export async function cachedResolve(input: string): Promise<ResolveResult> {
   "use cache";
-  cacheLife({ stale: 30, revalidate: 60, expire: 1800 });
+  // U10 (2026-12-05): re-read at most every 5 minutes (was every minute); each read asks every chain.
+  cacheLife({ stale: 30, revalidate: 300, expire: 1800 });
   return resolveSearch(input, registry);
 }
 
@@ -119,8 +120,8 @@ export function explorerLink(chainKey: string, kind: "address" | "tx" | "token",
 }
 
 /**
- * Token security report, cached 5 minutes per token (owners can switch fees or trading at any time, so it stays
- * short). The adapter supplies facts; the shared rules turn them into checks.
+ * Token security report, cached 15 minutes per token (U10, 2026-12-05; was 5). Owners can switch fees or trading at
+ * any time, so it stays short; the page shows when the report was read. The adapter supplies facts; the shared rules turn them into checks.
  */
 export async function cachedTokenSecurity(chainKey: string, address: string): Promise<SecurityReport | null> {
   "use cache";
@@ -141,7 +142,7 @@ export async function cachedTokenSecurity(chainKey: string, address: string): Pr
     cacheLife({ stale: 0, revalidate: 1, expire: 1 });
     return result.value && { ...result.value, savedAt: result.savedAt, refreshing: result.refreshing };
   }
-  cacheLife({ stale: 60, revalidate: 300, expire: 900 });
+  cacheLife({ stale: 60, revalidate: 900, expire: 3_600 });
   return result.value;
 }
 

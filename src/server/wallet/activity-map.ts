@@ -28,8 +28,12 @@ export interface WalletChains {
 }
 
 export const FRESH_MS = 6 * 3_600_000;
-/** A first discovery waits at most this long; whatever isn't answered by then counts as unknown (scanned). */
-export const FIRST_WAIT_MS = 2_000;
+/**
+ * A first discovery waits at most this long; whatever isn't answered by then counts as unknown (scanned). U9
+ * (2026-12-05): was 2 s. A discovery that missed it made the page scan all 8 chains, about 8 times the node requests
+ * of a usual wallet, while the discovery itself usually needs 2–3 s when providers are busy.
+ */
+export const FIRST_WAIT_MS = 4_000;
 const RPC_CHECK_MS = 1_500;
 const MEMORY_MAX = 20_000;
 

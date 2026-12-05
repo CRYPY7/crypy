@@ -134,7 +134,8 @@ describe("admin dashboard data", () => {
     counters.countToday("goplus.sent", T0);
     counters.countToday("goplus.sent", T0);
     counters.countToday("rateLimit.refused", T0);
-    expect(counters.todayCounts(T0)).toEqual({ "goplus.sent": 2, "goplus.heldBack": 0, "rateLimit.refused": 1 });
+    expect(counters.todayCounts(T0)).toMatchObject({ "goplus.sent": 2, "goplus.heldBack": 0, "rateLimit.refused": 1 });
+    expect(counters.todayCounts(T0)["pages.browser"]).toBe(0);
     expect(counters.todayCounts(T0 + 13 * 3_600_000)["goplus.sent"]).toBe(0);
     counters.resetCounters();
   });
