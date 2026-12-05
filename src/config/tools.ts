@@ -56,6 +56,7 @@ export const toolIds = [
   "tx-preview",
   "holder-snapshot",
   "token-creator",
+  "token-lock",
 ] as const;
 export type ToolId = (typeof toolIds)[number];
 
@@ -101,7 +102,8 @@ export type ToolIconName =
   | "book-open-check"
   | "scan-eye"
   | "users"
-  | "factory";
+  | "factory"
+  | "lock";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -225,6 +227,8 @@ export const tools: readonly ToolDefinition[] = [
   { id: "holder-snapshot", category: "wallet", icon: "users", status: "live", milestone: "revenue-a", isNew: true },
   // Revenue Phase B: stays "soon" until the factories are deployed and tested on-chain (owner's step).
   { id: "token-creator", category: "developer", icon: "factory", status: "soon", milestone: "revenue-b" },
+  // Revenue Phase B: stays "soon" until the lock contract is deployed and tested on-chain (owner's step).
+  { id: "token-lock", category: "developer", icon: "lock", status: "soon", milestone: "revenue-b" },
 ];
 
 export function getTool(id: string): ToolDefinition | undefined {

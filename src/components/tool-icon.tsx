@@ -29,6 +29,7 @@ import {
   Fuel,
   KeyRound,
   Layers,
+  Lock,
   type LucideProps,
   Percent,
   Scale,
@@ -84,6 +85,7 @@ const icons = {
   "scan-eye": ScanEye,
   users: Users,
   factory: Factory,
+  lock: Lock,
 } satisfies Record<ToolIconName, React.ComponentType<LucideProps>>;
 
 /** Server-rendered tool icon. Decorative: the tool name is always shown as text. */

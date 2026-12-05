@@ -2128,6 +2128,338 @@
         "open": "Details",
         "unnamed": "Unnamed token"
       }
+    },
+    "token-lock": {
+      "name": "Token and LP Lock",
+      "shortName": "Token Lock",
+      "question": "How do I lock tokens or liquidity so nobody can take them out early?",
+      "description": "Lock any BEP-20 or ERC-20 token, or the LP tokens of a liquidity pool, in CRYPY's open-source lock contract on BNB Smart Chain or Ethereum. Unlock everything on one date or gradually over time. Nobody can take the tokens out before they unlock, including you and CRYPY, and anyone can check the lock on its public page.",
+      "input": "The token or LP token to lock, and a wallet with enough BNB or ETH for the fee and the network fee",
+      "cta": "Lock tokens",
+      "notLive": "Token and LP Lock opens once its contract is live and tested on BNB Smart Chain and Ethereum. Until then, you can read how it works and what it will cost.",
+      "seoTitle": "Token and LP Lock: Lock Tokens and Liquidity | CRYPY",
+      "seoDescription": "Lock tokens or LP tokens on BNB Smart Chain or Ethereum with a fixed date or gradual unlock. No early unlock, ever, and a public page anyone can check.",
+      "features": [
+        "Lock any token or the LP tokens of a liquidity pool",
+        "Unlock everything on one date, or gradually between two dates",
+        "Your wallet approves the exact amount only, never an unlimited amount",
+        "A public page for every lock with its schedule, countdown and full history",
+        "The withdrawal wallet can withdraw what has unlocked, make the lock longer, or move it to another wallet"
+      ],
+      "howTo": [
+        "Enter the token or LP token address and how much to lock.",
+        "Choose when it unlocks: all at once on a date, or gradually between two dates.",
+        "Choose the wallet that can withdraw, then confirm the two steps in your wallet."
+      ],
+      "faq": [
+        {
+          "q": "Can anyone take the tokens out early?",
+          "a": "No. The lock contract has no function that releases tokens before they unlock, not for you, the withdrawal wallet or CRYPY. A lock can only be made longer, never shorter."
+        },
+        {
+          "q": "Does CRYPY hold my tokens or my keys?",
+          "a": "No. The tokens sit in the lock contract, and only the withdrawal wallet can take out what has unlocked. CRYPY never asks for your recovery phrase or private key."
+        },
+        {
+          "q": "Why are there two wallet steps?",
+          "a": "First your wallet allows the lock contract to take exactly the amount you lock, never more. Then you confirm the lock itself and pay the fee."
+        },
+        {
+          "q": "Does a lock mean the project is safe?",
+          "a": "No. A lock only shows that these tokens can't move before the unlock date. It says nothing about the people behind a project or the rest of its supply. CRYPY's scanner checks every token the same way."
+        }
+      ],
+      "landing": {
+        "feesTitle": "What it costs",
+        "feesText": "One fee paid in the same transaction that creates the lock, plus the network fees. CRYPY Pro members pay half.",
+        "network": "Network",
+        "fee": "Lock fee",
+        "guaranteesTitle": "What every lock guarantees",
+        "guarantees": [
+          "No early unlock, ever: not for you, the withdrawal wallet or CRYPY",
+          "The unlock date can only move later, never earlier",
+          "Only the withdrawal wallet can take out tokens, and only what has unlocked",
+          "Your wallet approves the exact amount only, never an unlimited amount"
+        ],
+        "start": "Lock tokens",
+        "mine": "My locks"
+      },
+      "chips": {
+        "audited": "Audited contract",
+        "nonCustodial": "Non-custodial",
+        "noEarlyUnlock": "No early unlock, ever"
+      },
+      "create": {
+        "metaTitle": "Lock tokens",
+        "title": "Lock tokens or liquidity",
+        "intro": "Lock a token or LP token until a date you choose. Anyone can check the lock on its public page.",
+        "network": "Network",
+        "sections": {
+          "token": "Token",
+          "amount": "Amount",
+          "schedule": "Unlock schedule",
+          "owner": "Withdrawal wallet"
+        },
+        "token": {
+          "label": "Token or LP token address",
+          "placeholder": "0x…",
+          "hint": "Paste the contract address of the token, or of the pool's LP token.",
+          "checking": "Reading the token…",
+          "erc20": "Token",
+          "lp": "LP token · {pair}",
+          "balance": "Your balance",
+          "balanceUnknown": "Connect your wallet to see your balance",
+          "notContract": "No contract was found at this address on {network}.",
+          "notToken": "This contract doesn't answer like a token, so it can't be locked here.",
+          "error": "The token couldn't be read right now. Please try again in a minute.",
+          "unnamed": "Unnamed token",
+          "open": "Token page"
+        },
+        "amount": {
+          "label": "Amount to lock",
+          "max": "Max",
+          "ofSupply": "{percent} of total supply"
+        },
+        "schedule": {
+          "label": "How it unlocks",
+          "once": "All at once",
+          "gradual": "Gradual (vesting)",
+          "start": "Starts unlocking",
+          "end": "Fully unlocked",
+          "unlockDate": "Unlock date",
+          "chartLabel": "Unlock schedule chart",
+          "today": "Today",
+          "captionOnce": "Nothing unlocks until {date}, then everything unlocks at once.",
+          "captionGradual": "Nothing unlocks until {start}, then about {perMonth} {symbol} each month until everything is unlocked on {end}.",
+          "captionGradualShort": "Nothing unlocks until {start}, then a steady amount every second until {end}.",
+          "utc": "Dates are midnight UTC."
+        },
+        "owner": {
+          "label": "Wallet that can withdraw",
+          "hint": "Only this wallet can withdraw what has unlocked, make the lock longer or move it. It can be your connected wallet or another wallet you control.",
+          "useMine": "Use my wallet"
+        },
+        "summary": {
+          "title": "Lock summary",
+          "token": "Token",
+          "amount": "Amount",
+          "unlocks": "Unlocks",
+          "unlocksOnce": "All on {date}",
+          "unlocksGradual": "{start} to {end}",
+          "owner": "Withdrawal wallet",
+          "you": "(you)",
+          "fee": "CRYPY fee",
+          "feeValue": "{amount} {symbol}",
+          "feeUnknown": "Couldn't be read",
+          "gas": "Network gas",
+          "gasLater": "Estimated before signing",
+          "gasValue": "about {amount} {symbol}",
+          "stepsTitle": "Two steps in your wallet",
+          "stepApprove": "Allow the lock to take your {symbol}",
+          "stepApproveHint": "Exactly {amount}, never unlimited.",
+          "stepApproveDone": "Already allowed",
+          "stepLock": "Confirm the lock and pay the fee",
+          "lockButton": "Lock {amount} {symbol}",
+          "lockButtonEmpty": "Lock tokens",
+          "connect": "Connect wallet",
+          "onNetwork": "on {network}",
+          "pro": "Pro members pay {amount} {symbol}.",
+          "seePro": "See Pro",
+          "proApplied": "Your Pro discount is applied.",
+          "proOtherWallet": "Your Pro discount applies only to the wallet your account is signed in with.",
+          "final": "Once locked, nobody can take these tokens out before they unlock, including you and CRYPY. You can only make the lock longer.",
+          "notDeployed": "The lock contract isn't live on {network} yet, so locking is turned off. You can still try the form.",
+          "paused": "Locking is paused on {network} for now. Please try again later.",
+          "fixForm": "Fix the highlighted fields first.",
+          "checking": "Checking the lock…",
+          "ready": "Checked: the lock will work as shown.",
+          "needsApproval": "Checked: your wallet will first ask to allow exactly this amount.",
+          "retest": "Check again",
+          "sent": "Your lock was sent. It appears in My locks once the network confirms it.",
+          "mine": "My locks"
+        },
+        "status": {
+          "checking": "Checking…",
+          "switching": "Switching network…",
+          "approving": "Resetting the old allowance…",
+          "approve": "Allow in your wallet…",
+          "testing": "Testing the lock…",
+          "confirm": "Confirm the lock in your wallet…",
+          "pending": "Waiting for the network…"
+        },
+        "errors": {
+          "amountRequired": "Enter how much to lock.",
+          "amountNumber": "Enter a plain number, with no more decimals than the token has.",
+          "amountZero": "The amount must be above zero.",
+          "amountTooMany": "That amount is too large.",
+          "amountBalance": "That's more than your wallet holds.",
+          "dateRequired": "Pick a date.",
+          "datePast": "The date must be in the future.",
+          "dateTooFar": "The date must be within 100 years.",
+          "dateOrder": "Full unlock must be after the unlock start.",
+          "ownerAddress": "Enter a valid wallet address (0x followed by 40 characters).",
+          "tokenRequired": "Enter a token address first.",
+          "tokenAddress": "Enter a valid contract address (0x followed by 40 characters).",
+          "rejected": "You declined in your wallet. Nothing was locked.",
+          "insufficientFunds": "This wallet doesn't have enough {symbol} for the fee and the network fee.",
+          "wrongAccount": "Your wallet switched to another account. Check again with the account you want to use.",
+          "wrongNetwork": "Switch your wallet to {network} to continue.",
+          "reverted": "The network refused the transaction. Your tokens weren't locked.",
+          "failed": "Something went wrong. Nothing was locked. Please try again.",
+          "feeChanged": "The fee changed. Check again to see the new fee.",
+          "unreachable": "The network couldn't be reached. Please try again in a minute.",
+          "notEnoughTokens": "This wallet holds fewer tokens than the amount to lock.",
+          "passFailed": "Your Pro discount couldn't be applied right now. You can lock at the normal fee.",
+          "testFailed": "The check failed: {reason}",
+          "reasons": {
+            "InvalidToken": "This token can't be locked.",
+            "InvalidLockOwner": "The withdrawal wallet isn't valid.",
+            "InvalidTimes": "The unlock dates aren't accepted. Pick dates in the future.",
+            "ZeroAmount": "The amount must be above zero.",
+            "NothingReceived": "The lock received no tokens. Tokens that take a fee on transfer may not work.",
+            "CreationIsPaused": "Locking is paused on this network for now. Please try again later.",
+            "DailyLimitReached": "Today's limit of new locks was reached. Please try again tomorrow.",
+            "WrongFee": "The fee changed. Check again to see the new fee.",
+            "PassExpired": "The Pro discount ran out of time. Check again for a new one.",
+            "PassNonceUsed": "This Pro discount was already used. Check again for a new one.",
+            "InvalidPassSignature": "The Pro discount wasn't accepted. Check again, or lock at the normal fee.",
+            "PassAboveFee": "The Pro discount wasn't accepted. Check again, or lock at the normal fee.",
+            "PassesDisabled": "Pro discounts are turned off on this network for now. You can still lock at the normal fee.",
+            "TreasuryTransferFailed": "The fee couldn't be paid. Check again.",
+            "UnknownLock": "This lock doesn't exist.",
+            "NotLockOwner": "Only the withdrawal wallet can do this.",
+            "NothingToWithdraw": "Nothing has unlocked yet.",
+            "UnlockCanNotBeEarlier": "A lock can only be made longer, never shorter.",
+            "InvalidAddress": "One of the addresses isn't valid.",
+            "invalid-order": "Something in the form isn't valid. Check every field.",
+            "approve-failed": "The token refused the allowance.",
+            "test-failed": "The network refused it without saying why.",
+            "unknown": "The network refused it without saying why. Check your settings and try again."
+          }
+        }
+      },
+      "view": {
+        "metaTitle": "Lock #{id} on {network}",
+        "breadcrumb": "Lock #{id}",
+        "notFound": "There is no lock #{id} on {network}.",
+        "notDeployed": "The lock contract isn't live on {network} yet.",
+        "error": "This lock couldn't be read right now. Please try again in a minute.",
+        "status": {
+          "locked": "Locked",
+          "unlocking": "Unlocking",
+          "unlocked": "Unlocked",
+          "closed": "Fully withdrawn"
+        },
+        "gradualBadge": "Gradual unlock",
+        "onceBadge": "Unlocks at once",
+        "lpBadge": "LP token",
+        "supplyShare": "{percent} of total supply",
+        "openToken": "Open token page",
+        "countdown": {
+          "startsIn": "Starts unlocking in",
+          "fullyIn": "Fully unlocked in",
+          "unlocksIn": "Unlocks in",
+          "done": "Fully unlocked since",
+          "days": "{n} days",
+          "hours": "{n} hours",
+          "lessThanHour": "less than an hour"
+        },
+        "tiles": {
+          "locked": "Still locked",
+          "unlocked": "Unlocked so far",
+          "withdrawn": "Withdrawn",
+          "fullyUnlocked": "Fully unlocked"
+        },
+        "scheduleTitle": "Unlock schedule",
+        "detailsTitle": "Details",
+        "details": {
+          "owner": "Withdrawal wallet",
+          "token": "Token contract",
+          "lockContract": "Lock contract",
+          "created": "Created",
+          "network": "Network"
+        },
+        "historyTitle": "History",
+        "historyEmpty": "The history appears here a few minutes after each transaction.",
+        "historyLag": "Recent transactions can take a few minutes to appear.",
+        "history": {
+          "event": "Event",
+          "amount": "Amount",
+          "date": "Date",
+          "transaction": "Transaction",
+          "created": "Locked",
+          "extended": "Made longer",
+          "transferred": "Moved to another wallet",
+          "withdrawn": "Withdrawn",
+          "extendedTo": "until {date}",
+          "transferredTo": "to {wallet}"
+        },
+        "guaranteesTitle": "What this lock guarantees",
+        "guarantees": [
+          "Nobody can take these tokens out before they unlock, including the withdrawal wallet and CRYPY.",
+          "The unlock date can only move later, never earlier.",
+          "Only the withdrawal wallet can withdraw, and only what has unlocked."
+        ],
+        "guaranteesNote": "Read from the blockchain. Not a judgement of the project.",
+        "readAt": "Read from the chain at {time}.",
+        "manage": {
+          "title": "Manage your lock",
+          "onlyOwner": "Shown only to the withdrawal wallet.",
+          "connect": "Is this your lock? Connect the withdrawal wallet to manage it.",
+          "connectButton": "Connect wallet",
+          "withdraw": "Withdraw {amount} {symbol}",
+          "withdrawNothing": "Nothing unlocked yet",
+          "withdrawDone": "Everything was withdrawn",
+          "extend": "Make lock longer",
+          "extendTitle": "Make the lock longer",
+          "extendHint": "The new dates must be on or after the current ones. This can't be undone.",
+          "extendConfirm": "Make longer",
+          "transfer": "Move to another wallet",
+          "transferTitle": "Move the lock to another wallet",
+          "transferHint": "The new wallet becomes the only one that can withdraw and manage this lock. Check the address carefully: this can't be undone.",
+          "transferLabel": "New withdrawal wallet",
+          "transferConfirm": "Move lock",
+          "cancel": "Cancel",
+          "done": "Done. The page shows the new state in a moment.",
+          "notOwner": "The connected wallet isn't this lock's withdrawal wallet.",
+          "notEarlier": "The new dates must be on or after the current ones.",
+          "sameWallet": "Enter a different wallet."
+        }
+      },
+      "mine": {
+        "metaTitle": "My locks",
+        "title": "My locks",
+        "intro": "Locks your connected wallet can withdraw from, read from CRYPY's lock contract on each network.",
+        "connect": "Connect your wallet to see its locks.",
+        "connectButton": "Connect wallet",
+        "loading": "Loading your locks…",
+        "empty": "This wallet has no CRYPY locks yet.",
+        "create": "Lock tokens",
+        "error": "Your locks couldn't be loaded right now. Please try again in a minute.",
+        "retry": "Try again",
+        "more": "Only the newest 50 locks per network are shown.",
+        "unavailable": "Some networks couldn't be read right now: {networks}.",
+        "columns": {
+          "lock": "Lock",
+          "token": "Token",
+          "amount": "Amount",
+          "unlocks": "Unlocks",
+          "status": "Status"
+        },
+        "open": "Details"
+      },
+      "onToken": {
+        "title": "Locked with CRYPY",
+        "summary": "{amount} {symbol} locked in {count} locks with CRYPY's lock contract.",
+        "columns": {
+          "lock": "Lock",
+          "amount": "Amount",
+          "unlocks": "Unlocks",
+          "status": "Status"
+        },
+        "more": "Showing the newest 50 locks.",
+        "note": "Read from CRYPY's lock contract. A lock doesn't mean the project is safe."
+      }
     }
   },
   "toolPage": {

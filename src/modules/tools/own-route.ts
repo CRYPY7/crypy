@@ -41,4 +41,5 @@ export const ownRouteTools: readonly ToolId[] = [
   "holder-snapshot",
   "tx-preview",
   "token-creator",
+  "token-lock",
 ];

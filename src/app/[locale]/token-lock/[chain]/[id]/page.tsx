@@ -1,0 +1,363 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { locale as localeParam } from "next/root-params";
+import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
+import { Check, ExternalLink } from "lucide-react";
+import { EntitySkeleton, Notice } from "@/components/entity/entity-parts";
+import { Breadcrumbs } from "@/components/layout/breadcrumbs";
+import { getChain } from "@/config/chains";
+import { TOKEN_CREATOR_CHAINS, lockFor } from "@/config/token-creator";
+import { isLocale } from "@/i18n/locales";
+import { shortenId } from "@/lib/format/amount";
+import { localePath, toolPath } from "@/lib/routes";
+import { LockManage } from "@/modules/tools/token-lock/lock-manage";
+import {
+  fillText,
+  lockDate,
+  nowSeconds,
+  percentScale,
+  sharePercent,
+  todayUtc,
+  tokenAmount,
+} from "@/modules/tools/token-lock/format";
+import { ScheduleChart } from "@/modules/tools/token-lock/schedule-chart";
+import type { LockCreateStrings, LockManageStrings, LockViewStrings } from "@/modules/tools/token-lock/strings";
+import { pageAccess } from "@/server/page-guard";
+import { type LockState, lockState } from "@/server/token-lock/state";
+import { type LockEventRow, lockHistory } from "@/server/token-lock/store";
+
+type Props = PageProps<"/[locale]/token-lock/[chain]/[id]">;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { chain, id } = await params;
+  const t = await getTranslations();
+  const network = getChain(chain) ? t(`chains.${getChain(chain)!.key}`) : chain;
+  return {
+    title: fillText(t.raw("tools.token-lock.view.metaTitle") as string, { id: id.slice(0, 20), network }),
+    robots: { index: false, follow: false },
+  };
+}
+
+/**
+ * A lock's public page (approved design "Lock — lock details page"). Everything is read from CRYPY's lock contract
+ * (getLock) at request time; the history comes from the contract's events as read by the worker. The owner-only actions
+ * appear only for the connected withdrawal wallet.
+ */
+export default function LockPage(props: Props) {
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <Suspense fallback={<EntitySkeleton />}>
+        <LockContent {...props} />
+      </Suspense>
+    </div>
+  );
+}
+
+async function LockContent({ params }: Props) {
+  const [{ chain: chainKey, id }, locale] = await Promise.all([params, localeParam()]);
+  if (!isLocale(locale)) notFound();
+  const chain = getChain(chainKey);
+  if (!chain || !TOKEN_CREATOR_CHAINS.includes(chain.key) || !/^\d{1,30}$/.test(id)) notFound();
+  const t = await getTranslations();
+  const v = t.raw("tools.token-lock.view") as LockViewStrings;
+  const network = t(`chains.${chain.key}`);
+
+  const crumbs = (
+    <Breadcrumbs
+      label={t("nav.breadcrumb")}
+      items={[
+        { label: t("nav.home"), href: localePath(locale) },
+        { label: t("tools.token-lock.name"), href: toolPath(locale, "token-lock") },
+        { label: fillText(v.breadcrumb, { id }) },
+      ]}
+    />
+  );
+  const lockAddress = lockFor(chain.key);
+  if (!lockAddress)
+    return (
+      <div className="flex flex-col gap-5">
+        {crumbs}
+        <Notice tone="info">{fillText(v.notDeployed, { network })}</Notice>
+      </div>
+    );
+
+  const access = await pageAccess();
+  if (access !== "ok")
+    return <Notice tone="warning">{t(access === "crawler" ? "entity.crawler" : "entity.rateLimited")}</Notice>;
+
+  // Read first (no JSX inside try: render errors must reach the error boundary, not this catch).
+  let lock: LockState | null = null;
+  let failed = false;
+  try {
+    lock = await lockState(chain.key, id);
+  } catch {
+    failed = true;
+  }
+  if (failed || !lock)
+    return (
+      <div className="flex flex-col gap-5">
+        {crumbs}
+        <Notice tone={failed ? "warning" : "info"}>{failed ? v.error : fillText(v.notFound, { id, network })}</Notice>
+      </div>
+    );
+  // The history is a nicety: without it the page still shows the lock.
+  const history = await lockHistory(chain.key, lockAddress, id).catch(() => [] as LockEventRow[]);
+
+  const now = nowSeconds();
+  const today = todayUtc();
+  const { meta } = lock;
+  const decimals = meta.decimals;
+  const symbol = meta.symbol;
+  const amount = BigInt(lock.amount);
+  const withdrawn = BigInt(lock.withdrawn);
+  const unlocked = BigInt(lock.unlocked);
+  const gradual = lock.startTime !== lock.endTime;
+  const fmt = (raw: bigint | string) => tokenAmount(String(raw), decimals, locale);
+  const supplyShare = sharePercent(amount, BigInt(meta.totalSupply), locale);
+  const tokenHref = localePath(locale, `/token/${chain.key}/${lock.token}`);
+  const explorer = chain.explorer.url;
+
+  const remaining = (until: number) => {
+    const seconds = until - now;
+    if (seconds >= 2 * 86_400) return fillText(v.countdown.days, { n: Math.floor(seconds / 86_400) });
+    if (seconds >= 3_600) return fillText(v.countdown.hours, { n: Math.floor(seconds / 3_600) });
+    return v.countdown.lessThanHour;
+  };
+  const countdown =
+    now < lock.startTime
+      ? {
+          label: gradual ? v.countdown.startsIn : v.countdown.unlocksIn,
+          value: remaining(lock.startTime),
+          date: lock.startTime,
+        }
+      : now < lock.endTime
+        ? { label: v.countdown.fullyIn, value: remaining(lock.endTime), date: lock.endTime }
+        : { label: v.countdown.done, value: lockDate(lock.endTime, locale), date: null };
+  const statusTone =
+    lock.status === "locked"
+      ? "bg-low/10 text-low"
+      : lock.status === "closed"
+        ? "bg-muted"
+        : "bg-primary/12 text-primary";
+  const badge = "rounded-full px-3 py-1 text-xs font-semibold";
+
+  return (
+    <div className="flex flex-col gap-6">
+      {crumbs}
+
+      {/* Hero */}
+      <section className="flex flex-wrap items-center gap-6 rounded-2xl border border-border bg-card p-6">
+        <span
+          aria-hidden="true"
+          className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary/12 text-xl font-bold text-primary"
+        >
+          {(symbol || "?").slice(0, 1)}
+        </span>
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <ul className="flex flex-wrap gap-2">
+            <li className={`${badge} ${statusTone}`}>{v.status[lock.status]}</li>
+            <li className={`${badge} bg-muted`}>{gradual ? v.gradualBadge : v.onceBadge}</li>
+            {meta.lp && <li className={`${badge} bg-muted`}>{v.lpBadge}</li>}
+          </ul>
+          <h1 className="text-3xl font-bold">
+            <span className="technical">{fmt(amount)}</span> <bdi>{symbol}</bdi>
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            <bdi>{meta.name || symbol}</bdi>
+            {meta.lp ? ` · ${meta.lp.symbol0}/${meta.lp.symbol1}` : ""}
+            {supplyShare ? ` · ${fillText(v.supplyShare, { percent: supplyShare })}` : ""} ·{" "}
+            <Link href={tokenHref} prefetch={false} className="font-medium text-primary hover:underline">
+              {v.openToken}
+            </Link>
+          </p>
+        </div>
+        <div className="text-end">
+          <p className="text-sm text-muted-foreground">{countdown.label}</p>
+          <p className="text-2xl font-bold">{countdown.value}</p>
+          {countdown.date !== null && (
+            <p className="text-sm text-muted-foreground">{lockDate(countdown.date, locale)}</p>
+          )}
+        </div>
+      </section>
+
+      {/* Tiles */}
+      <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { label: v.tiles.locked, value: `${fmt(amount - unlocked)} ${symbol}` },
+          { label: v.tiles.unlocked, value: `${fmt(unlocked)} ${symbol}` },
+          { label: v.tiles.withdrawn, value: `${fmt(withdrawn)} ${symbol}` },
+          { label: v.tiles.fullyUnlocked, value: lockDate(lock.endTime, locale) },
+        ].map((tile) => (
+          <div key={tile.label} className="rounded-2xl border border-border bg-card p-5">
+            <dt className="text-sm text-muted-foreground">{tile.label}</dt>
+            <dd className="technical mt-1 text-lg font-semibold">{tile.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="grid items-start gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <div className="flex min-w-0 flex-col gap-6">
+          <section className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5">
+            <h2 className="text-lg font-semibold">{v.scheduleTitle}</h2>
+            <ScheduleChart
+              times={{ start: lock.startTime, end: lock.endTime }}
+              from={Math.min(lock.createdAt, lock.startTime)}
+              today={now}
+              todayLabel={t("tools.token-lock.create.schedule.today")}
+              label={v.scheduleTitle}
+              scale={percentScale(locale)}
+              dates={{
+                from: lockDate(Math.min(lock.createdAt, lock.startTime), locale),
+                start: lockDate(lock.startTime, locale),
+                end: lockDate(lock.endTime, locale),
+              }}
+            />
+          </section>
+
+          <section className="rounded-2xl border border-border bg-card p-5 text-sm">
+            <h2 className="mb-2 text-lg font-semibold">{v.detailsTitle}</h2>
+            <dl>
+              <Row label={v.details.owner}>
+                <Link
+                  href={localePath(locale, `/address/${lock.owner}`)}
+                  prefetch={false}
+                  className="technical text-primary hover:underline"
+                >
+                  {shortenId(lock.owner, 10, 8)}
+                </Link>
+              </Row>
+              <Row label={v.details.token}>
+                <Link href={tokenHref} prefetch={false} className="technical text-primary hover:underline">
+                  {shortenId(lock.token, 10, 8)}
+                </Link>
+              </Row>
+              <Row label={v.details.lockContract}>
+                <a
+                  href={`${explorer}/address/${lockAddress}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="technical inline-flex items-center gap-1 text-primary hover:underline"
+                >
+                  {shortenId(lockAddress, 10, 8)}
+                  <ExternalLink aria-hidden="true" className="size-3.5" />
+                </a>
+              </Row>
+              <Row label={v.details.network}>{network}</Row>
+              <Row label={v.details.created}>{lockDate(lock.createdAt, locale)}</Row>
+            </dl>
+          </section>
+
+          <section className="rounded-2xl border border-border bg-card p-5 text-sm">
+            <h2 className="mb-2 text-lg font-semibold">{v.historyTitle}</h2>
+            {history.length === 0 ? (
+              <p className="text-muted-foreground">{v.historyEmpty}</p>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead>
+                    <tr className="border-b text-muted-foreground">
+                      <th scope="col" className="py-2 text-start font-medium">
+                        {v.history.event}
+                      </th>
+                      <th scope="col" className="py-2 text-end font-medium">
+                        {v.history.amount}
+                      </th>
+                      <th scope="col" className="py-2 text-start font-medium">
+                        {v.history.date}
+                      </th>
+                      <th scope="col" className="py-2 text-start font-medium">
+                        {v.history.transaction}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {history.map((event) => (
+                      <tr key={`${event.txHash}-${event.logIndex}`} className="border-b last:border-b-0">
+                        <td className="py-2.5">
+                          {v.history[event.kind as "created" | "extended" | "transferred" | "withdrawn"] ?? event.kind}
+                          {event.kind === "extended" && event.endTime !== null && (
+                            <span className="block text-xs text-muted-foreground">
+                              {fillText(v.history.extendedTo, { date: lockDate(event.endTime, locale) })}
+                            </span>
+                          )}
+                          {event.kind === "transferred" && event.account && (
+                            <span className="technical block text-xs text-muted-foreground">
+                              {fillText(v.history.transferredTo, { wallet: shortenId(event.account, 8, 6) })}
+                            </span>
+                          )}
+                        </td>
+                        <td className="technical py-2.5 text-end">
+                          {event.amount ? `${fmt(event.amount)} ${symbol}` : "—"}
+                        </td>
+                        <td className="py-2.5">{lockDate(Math.floor(event.at.getTime() / 1000), locale)}</td>
+                        <td className="py-2.5">
+                          <a
+                            href={`${explorer}/tx/${event.txHash}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="technical text-primary hover:underline"
+                          >
+                            {shortenId(event.txHash, 8, 6)}
+                          </a>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            <p className="mt-2 text-xs text-muted-foreground">{v.historyLag}</p>
+          </section>
+        </div>
+
+        <aside className="flex flex-col gap-6 lg:sticky lg:top-20">
+          <section className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 text-sm">
+            <h2 className="text-lg font-semibold">{v.guaranteesTitle}</h2>
+            <ul className="flex flex-col gap-2">
+              {v.guarantees.map((item) => (
+                <li key={item} className="flex items-start gap-2">
+                  <Check className="mt-0.5 size-4 shrink-0 text-low" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs text-muted-foreground">{v.guaranteesNote}</p>
+          </section>
+          <section className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5">
+            <h2 className="text-lg font-semibold">{v.manage.title}</h2>
+            <LockManage
+              lock={{
+                chainId: chain.evmChainId,
+                chainName: network,
+                coin: chain.nativeSymbol,
+                id: lock.id,
+                owner: lock.owner,
+                symbol,
+                withdrawable: fmt(lock.withdrawable),
+                canWithdraw: BigInt(lock.withdrawable) > 0n,
+                closed: lock.status === "closed",
+                startTime: lock.startTime,
+                endTime: lock.endTime,
+              }}
+              strings={v.manage as LockManageStrings}
+              errors={t.raw("tools.token-lock.create.errors") as LockCreateStrings["errors"]}
+              steps={t.raw("tools.token-lock.create.status") as LockCreateStrings["status"]}
+              today={today}
+            />
+          </section>
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-border py-2.5 first:border-t-0">
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className="text-end">{children}</dd>
+    </div>
+  );
+}

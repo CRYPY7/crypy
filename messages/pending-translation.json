@@ -1,4 +1,5 @@
 [
   "tools.token-creator",
+  "tools.token-lock",
   "entity.token.madeWith"
 ]

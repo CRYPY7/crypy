@@ -20,6 +20,7 @@ import { TokenSecuritySection } from "@/components/entity/token-security";
 import { TokenMarketSection } from "@/components/entity/token-market-section";
 import { TokenStarButton } from "@/components/token-watch/star-button";
 import { MadeWithCrypyLine } from "@/components/entity/made-with-crypy";
+import { TokenLocksSection } from "@/components/entity/token-locks";
 import { pageAccess } from "@/server/page-guard";
 import { DailyLimitNotice } from "@/components/plans/plan-gate";
 import { pageDeepCheck } from "@/server/plans/page";
@@ -146,6 +147,10 @@ export async function TokenContent({
 
       <Suspense fallback={null}>
         <MadeWithCrypyLine chain={chain.key} address={checksummed} />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <TokenLocksSection chain={chain.key} address={checksummed} locale={locale} />
       </Suspense>
 
       {suspiciousName && (
