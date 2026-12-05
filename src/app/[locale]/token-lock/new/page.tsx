@@ -4,9 +4,10 @@ import { locale as localeParam } from "next/root-params";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { Lock } from "lucide-react";
+import { isAddress } from "viem";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { EntitySkeleton, Notice } from "@/components/entity/entity-parts";
-import { TOKEN_CREATOR_FEES, lockFor } from "@/config/token-creator";
+import { TOKEN_CREATOR_FEES, type TcChainKey, lockFor } from "@/config/token-creator";
 import { isLocale } from "@/i18n/locales";
 import { localePath, toolPath } from "@/lib/routes";
 import { LockChips } from "@/modules/tools/token-lock/chips";
@@ -37,17 +38,19 @@ export async function generateMetadata(): Promise<Metadata> {
  * steps. The browser builds the exact transactions to the configured lock contract (an approval for exactly the amount,
  * then createLock), tests them with read-only calls, and only then asks the wallet to confirm.
  */
-export default function CreateLockPage() {
+type Props = PageProps<"/[locale]/token-lock/new">;
+
+export default function CreateLockPage({ searchParams }: Props) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <Suspense fallback={<EntitySkeleton />}>
-        <CreateContent />
+        <CreateContent searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
-async function CreateContent() {
+async function CreateContent({ searchParams }: Pick<Props, "searchParams">) {
   const locale = await localeParam();
   if (!isLocale(locale)) notFound();
   const t = await getTranslations();
@@ -75,6 +78,15 @@ async function CreateContent() {
       };
     }),
   );
+
+  // A link may name the network and token to lock (the Token Creator result page does); anything else is ignored.
+  const query = await searchParams;
+  const qChain = typeof query.chain === "string" ? query.chain : "";
+  const qToken = typeof query.token === "string" ? query.token : "";
+  const prefill =
+    chains.some((c) => c.key === qChain) && isAddress(qToken, { strict: false })
+      ? { chain: qChain as TcChainKey, token: qToken }
+      : null;
 
   const facts = await transparencyFacts(["lock", "timelock"]);
   const trust = t.raw("tools.token-creator.trust") as TrustStrings;
@@ -106,6 +118,7 @@ async function CreateContent() {
         strings={t.raw("tools.token-lock.create") as LockCreateStrings}
         locale={locale}
         today={todayUtc()}
+        prefill={prefill}
         links={{
           pro: localePath(locale, "/pro"),
           lockBase: localePath(locale, "/token-lock"),

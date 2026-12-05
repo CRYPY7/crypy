@@ -251,3 +251,24 @@ export async function verifyOne(row: CreatedToken, now = new Date()): Promise<vo
     lastError,
   });
 }
+
+const nudging = new Set<string>();
+
+/**
+ * The result page's own nudge: when a token's verification is due, it runs once in the background after the page is
+ * sent. So it finishes even where the worker is off or hasn't come round yet; the retry waits above still apply, so
+ * reloading the page doesn't send more requests to Sourcify.
+ */
+export async function verifyIfDue(row: CreatedToken, now = new Date()): Promise<void> {
+  if (!row.nextTryAt || row.nextTryAt.getTime() > now.getTime()) return;
+  const key = `${row.chain}|${row.token}`;
+  if (nudging.has(key)) return;
+  nudging.add(key);
+  try {
+    await verifyOne(row, now);
+  } catch {
+    // The worker tries again later.
+  } finally {
+    nudging.delete(key);
+  }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, CircleHelp, Loader2, Plus, Sparkles, X } from "lucide-react";
+import { Check, Loader2, Plus, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
@@ -28,6 +28,7 @@ import type { CreateOrder, CreatePreview, CreateStep } from "@/wallets/types";
 import { useWallet } from "@/wallets/wallet-root";
 import { fill, inputClass } from "../shared/ui";
 import type { CreateStrings, TrustStrings } from "./strings";
+import { InfoTip } from "./info-tip";
 
 export interface KindState {
   /** A CRYPY factory is configured for this network and kind. */
@@ -330,32 +331,6 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
       <span>{label}</span>
       <span className="text-end">{children}</span>
     </div>
-  );
-}
-
-/**
- * A "?" next to a label: shows a longer plain explanation under it (a real button, so it works with keyboard,
- * screen readers and touch, unlike a hover tooltip).
- */
-function InfoTip({ id, label, text, moreInfo }: { id: string; label: string; text: string; moreInfo: string }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={`${id}-info`}
-        aria-label={fill(moreInfo, { label })}
-        title={fill(moreInfo, { label })}
-        onClick={() => setOpen((v) => !v)}
-        className="ms-1.5 inline-flex size-6 items-center justify-center rounded-full align-middle text-muted-foreground hover:text-foreground"
-      >
-        <CircleHelp aria-hidden="true" className="size-4" />
-      </button>
-      <span id={`${id}-info`} hidden={!open} className="mt-1 block rounded-lg bg-muted p-3 text-xs font-normal">
-        {text}
-      </span>
-    </>
   );
 }
 

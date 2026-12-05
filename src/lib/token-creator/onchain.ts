@@ -153,3 +153,23 @@ export function mainPool(
   if (!ex) return null;
   return { address: v2PairAddress(ex, token, ex.wrapped), exchange: ex.exchange, pairedWith: ex.wrappedSymbol };
 }
+
+/**
+ * The exchange's own "add liquidity" page for the token and the chain's coin, opened in a new tab (an outside site:
+ * the user checks and confirms everything there). Null where no page is known; the result page then explains the steps.
+ */
+export function addLiquidityUrl(chain: string, token: string): string | null {
+  const address = getAddress(token);
+  switch (chain as TcChainKey) {
+    case "bsc":
+      return `https://pancakeswap.finance/v2/add/BNB/${address}?chain=bsc`;
+    case "bsc-testnet":
+      return `https://pancakeswap.finance/v2/add/BNB/${address}?chain=bscTestnet`;
+    case "ethereum":
+      return `https://app.uniswap.org/positions/create/v2?chain=ethereum&currencyA=NATIVE&currencyB=${address}`;
+    case "sepolia":
+      return `https://app.uniswap.org/positions/create/v2?chain=sepolia&currencyA=NATIVE&currencyB=${address}`;
+    default:
+      return null;
+  }
+}

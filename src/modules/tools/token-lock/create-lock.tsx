@@ -72,6 +72,7 @@ export function CreateLock({
   locale,
   today,
   links,
+  prefill = null,
 }: {
   chains: LockChainOption[];
   strings: LockCreateStrings;
@@ -79,15 +80,19 @@ export function CreateLock({
   /** Midnight UTC of today, in seconds (from the server, so the form's default dates are stable). */
   today: number;
   links: { pro: string; lockBase: string; tokenBase: string; mine: string };
+  /** From a link (e.g. the Token Creator result page): network and token to lock, still checked like typed input. */
+  prefill?: { chain: TcChainKey; token: string } | null;
 }) {
   const router = useRouter();
   const { state, openWallet, actions } = useWallet();
   const plan = usePlan();
   const address = state.status === "connected" ? state.address : undefined;
 
-  const [chainKey, setChainKey] = useState<TcChainKey>(chains[0]?.key ?? "bsc");
+  const [chainKey, setChainKey] = useState<TcChainKey>(
+    chains.some((c) => c.key === prefill?.chain) ? prefill!.chain : (chains[0]?.key ?? "bsc"),
+  );
   const chain = chains.find((c) => c.key === chainKey) ?? chains[0]!;
-  const [tokenText, setTokenText] = useState("");
+  const [tokenText, setTokenText] = useState(prefill?.token ?? "");
   const [amount, setAmount] = useState("");
   const [gradual, setGradual] = useState(false);
   const [start, setStart] = useState(() => secondsToDate(today + 182 * DAY));

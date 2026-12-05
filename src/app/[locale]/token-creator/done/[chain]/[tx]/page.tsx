@@ -1,27 +1,34 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { after } from "next/server";
 import { locale as localeParam } from "next/root-params";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { Check, Clock, ExternalLink, X } from "lucide-react";
 import { getAddress } from "viem";
 import { AutoRefresh } from "@/components/entity/auto-refresh";
+import { CopyButton } from "@/components/entity/copy-button";
 import { EntitySkeleton, Notice } from "@/components/entity/entity-parts";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
-import { configuredFactories } from "@/config/token-creator";
+import { buttonVariants } from "@/components/ui/button-variants";
+import { configuredFactories, lockFor } from "@/config/token-creator";
 import { isLocale } from "@/i18n/locales";
 import { formatAmount, shortenId } from "@/lib/format/amount";
 import { localePath, toolPath } from "@/lib/routes";
-import { NextSteps } from "@/modules/tools/token-creator/next-steps";
-import type { CreateStrings, DoneStrings } from "@/modules/tools/token-creator/strings";
-import type { AddToWalletStrings } from "@/wallets/add-to-wallet";
+import { mainPool } from "@/lib/token-creator/onchain";
+import { cn } from "@/lib/utils";
+import { NextSteps, ShareButton } from "@/modules/tools/token-creator/next-steps";
+import type { CreateStrings, DoneStrings, TrustStrings } from "@/modules/tools/token-creator/strings";
+import { TestnetBar } from "@/modules/tools/token-creator/trust";
+import { AddToWallet, type AddToWalletStrings } from "@/wallets/add-to-wallet";
 import { pageAccess } from "@/server/page-guard";
-import { tokenFacts } from "@/server/token-creator/facts";
+import { poolHasLiquidity, tokenFacts } from "@/server/token-creator/facts";
 import { madeWithCrypy } from "@/server/token-creator/made-with";
 import { tcChain, tcChainName, tcExplorerLink } from "@/server/token-creator/networks";
 import { creationFromTx } from "@/server/token-creator/reader";
 import { type CreatedToken, findCreatedByTx } from "@/server/token-creator/store";
+import { verifyIfDue } from "@/server/token-creator/verify";
 import { viewOf } from "@/server/token-creator/view";
 
 type Props = PageProps<"/[locale]/token-creator/done/[chain]/[tx]">;
@@ -37,7 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default function TokenCreatedPage(props: Props) {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <Suspense fallback={<EntitySkeleton />}>
         <DoneContent {...props} />
       </Suspense>
@@ -121,7 +128,12 @@ async function DoneContent({ params }: Props) {
 
   const view = viewOf(row);
   const token = getAddress(view.token);
-  const facts = (await tokenFacts(chain.key, [{ token, kind: view.kind }]).catch(() => null))?.get(token.toLowerCase());
+  const [facts, liquidity] = await Promise.all([
+    tokenFacts(chain.key, [{ token, kind: view.kind }])
+      .then((all) => all.get(token.toLowerCase()))
+      .catch(() => undefined),
+    poolHasLiquidity(chain.key, token),
+  ]);
   const name = facts?.name || t("entity.token.unnamed");
   const symbol = facts?.symbol ?? "";
   const tokenExplorer = tcExplorerLink(chain, "token", token);
@@ -130,132 +142,198 @@ async function DoneContent({ params }: Props) {
   const madeWith = chain.testnet ? await madeWithCrypy(chain.key, token).catch(() => null) : null;
   const tokenPage = chain.testnet ? null : localePath(locale, `/token/${chain.key}/${token}`);
   const verifying = view.verification.sourcify === "pending" || view.verification.explorer === "pending";
+  // Verification also runs from here, after the page is sent: it finishes even where the worker is off.
+  if (verifying) after(() => verifyIfDue(row));
+  const pool = mainPool(chain.key, token);
+  const lockUrl =
+    pool && lockFor(chain.key)
+      ? `${localePath(locale, "/token-lock/new")}?chain=${chain.key}&token=${pool.address}`
+      : null;
+  const trust = t.raw("tools.token-creator.trust") as TrustStrings;
+  const sourcifyLink = `https://repo.sourcify.dev/${chain.evmChainId}/${token}`;
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
       {crumbs}
       {verifying && <AutoRefresh seconds={30} />}
       {chain.testnet && (
-        <Notice tone="warning" title={t("tools.token-creator.testnets.badge")}>
-          {t("tools.token-creator.testnets.notice")} {t("tools.token-creator.testnets.noTokenPage")}
-        </Notice>
+        <TestnetBar tag={t("tools.token-creator.testnets.badge")} text={t("tools.token-creator.testnets.notice")} />
       )}
-      <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold">
-          {t("tools.token-creator.done.createdTitle", { name, network: chainName })}
-        </h1>
-        <p className="text-muted-foreground">{s.createdText}</p>
-      </header>
 
-      <div className="grid items-start gap-5 lg:grid-cols-[1.4fr_1fr]">
-        <section aria-labelledby="tc-facts" className="rounded-2xl border border-border bg-card p-5 text-sm">
-          <h2 id="tc-facts" className="mb-2 text-lg font-semibold">
-            {s.facts.title}
-          </h2>
-          <dl>
-            <Fact label={s.facts.contract}>
-              <span className="technical break-all">{token}</span>
-            </Fact>
-            <Fact label={s.facts.network}>{chainName}</Fact>
-            <Fact label={s.facts.type}>{view.kind === "tax" ? s.facts.tax : s.facts.standard}</Fact>
-            {facts && (
-              <Fact label={s.facts.supply}>
-                <span className="technical">
-                  {formatAmount(facts.totalSupply, facts.decimals, locale)} {symbol}
-                </span>
-              </Fact>
-            )}
-            {facts && (
-              <Fact label={s.facts.owner}>
-                {facts.owner ? <span className="technical">{shortenId(facts.owner, 8, 6)}</span> : s.facts.noOwner}
-              </Fact>
-            )}
-            {facts && view.kind === "tax" && facts.tradingOpen !== null && (
-              <Fact label={s.facts.trading}>{facts.tradingOpen ? s.facts.tradingOpen : s.facts.tradingClosed}</Fact>
-            )}
-            <Fact label={s.facts.creator}>
-              <span className="technical">{shortenId(getAddress(view.creator), 8, 6)}</span>
-            </Fact>
-            <Fact label={s.transaction}>
-              {txExplorer ? (
-                <a
-                  href={txExplorer}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="technical text-primary hover:underline"
-                >
-                  {shortenId(view.txHash, 10, 6)}
-                </a>
-              ) : (
-                <span className="technical">{shortenId(view.txHash, 10, 6)}</span>
-              )}
-            </Fact>
-          </dl>
+      <section
+        aria-labelledby="tc-created"
+        className="flex flex-col gap-5 rounded-2xl border border-border bg-card p-5 sm:p-6"
+      >
+        <div className="flex items-center gap-4">
+          <span
+            aria-hidden="true"
+            className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xl font-bold text-primary"
+          >
+            {(symbol || name).slice(0, 1).toUpperCase()}
+          </span>
+          <div className="min-w-0">
+            <h1 id="tc-created" className="text-3xl font-bold tracking-tight">
+              {t("tools.token-creator.done.createdTitle", { name, network: chainName })}
+            </h1>
+            <p className="mt-1 text-muted-foreground">{s.createdText}</p>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-3 rounded-xl bg-muted p-3">
+          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span className="text-xs text-muted-foreground">{s.hero.contract}</span>
+            <span className="technical text-sm break-all">{token}</span>
+          </div>
+          <CopyButton value={token} label={s.hero.copy} copiedLabel={s.hero.copied} />
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          {facts && (
+            <AddToWallet
+              chain={chain.key}
+              token={{ address: token, symbol, decimals: facts.decimals }}
+              strings={t.raw("wallet.add") as AddToWalletStrings}
+            />
+          )}
           {tokenExplorer && (
             <a
               href={tokenExplorer}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-2 text-primary hover:underline"
+              className={buttonVariants({ variant: "outline", size: "md" })}
             >
-              <ExternalLink aria-hidden="true" className="size-4" />
+              <ExternalLink aria-hidden="true" />
               {t("tools.token-creator.done.facts.explorer", { explorer: chain.explorer.name })}
             </a>
           )}
-        </section>
+          {tokenPage && (
+            <Link href={tokenPage} prefetch={false} className={buttonVariants({ variant: "outline", size: "md" })}>
+              {s.next.tokenPage}
+            </Link>
+          )}
+          <ShareButton label={s.hero.share} copiedLabel={s.hero.shareCopied} />
+          <Link
+            href={localePath(locale, "/token-creator/mine")}
+            prefetch={false}
+            className={buttonVariants({ variant: "ghost", size: "md" })}
+          >
+            {s.next.mine}
+          </Link>
+        </div>
+      </section>
 
-        <section aria-labelledby="tc-verify" className="rounded-2xl border border-border bg-card p-5 text-sm">
-          <h2 id="tc-verify" className="text-lg font-semibold">
-            {s.verification.title}
-          </h2>
-          <p className="mt-1 text-muted-foreground">{s.verification.text}</p>
-          <ul className="mt-3 flex flex-col gap-2">
-            <VerifyRow name={s.verification.sourcify} state={view.verification.sourcify} s={s} />
-            {view.verification.explorer && (
-              <VerifyRow name={view.verification.explorerName} state={view.verification.explorer} s={s} />
+      <div className="grid items-start gap-5 lg:grid-cols-[1.6fr_1fr]">
+        {facts ? (
+          <NextSteps
+            chain={chain.key}
+            chainName={chainName}
+            nativeSymbol={chain.nativeSymbol}
+            evmChainId={chain.evmChainId}
+            token={token}
+            symbol={symbol}
+            kind={view.kind}
+            owner={facts.owner}
+            tradingOpen={facts.tradingOpen}
+            pool={facts.pool}
+            liquidity={liquidity}
+            strings={s.next}
+            moreInfo={t.raw("tools.token-creator.create.details.moreInfo") as string}
+            status={t.raw("tools.token-creator.create.status") as CreateStrings["status"]}
+            errors={t.raw("tools.token-creator.create.errors") as CreateStrings["errors"]}
+            lockUrl={lockUrl}
+          />
+        ) : (
+          <Notice tone="warning">{t("search.result.unavailable")}</Notice>
+        )}
+
+        <div className="flex flex-col gap-5">
+          <section aria-labelledby="tc-facts" className="rounded-2xl border border-border bg-card p-5 text-sm">
+            <h2 id="tc-facts" className="mb-2 text-lg font-semibold">
+              {s.facts.title}
+            </h2>
+            <dl>
+              <Fact label={s.facts.network}>{chainName}</Fact>
+              <Fact label={s.facts.type}>{view.kind === "tax" ? s.facts.tax : s.facts.standard}</Fact>
+              {facts && (
+                <Fact label={s.facts.supply}>
+                  <span className="technical">
+                    {formatAmount(facts.totalSupply, facts.decimals, locale)} {symbol}
+                  </span>
+                </Fact>
+              )}
+              {facts && (
+                <Fact label={s.facts.owner}>
+                  {facts.owner ? <span className="technical">{shortenId(facts.owner, 8, 6)}</span> : s.facts.noOwner}
+                </Fact>
+              )}
+              {facts && view.kind === "tax" && facts.tradingOpen !== null && (
+                <Fact label={s.facts.trading}>{facts.tradingOpen ? s.facts.tradingOpen : s.facts.tradingClosed}</Fact>
+              )}
+              <Fact label={s.facts.creator}>
+                <span className="technical">{shortenId(getAddress(view.creator), 8, 6)}</span>
+              </Fact>
+              <Fact label={s.transaction}>
+                {txExplorer ? (
+                  <a
+                    href={txExplorer}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="technical text-primary hover:underline"
+                  >
+                    {shortenId(view.txHash, 10, 6)}
+                  </a>
+                ) : (
+                  <span className="technical">{shortenId(view.txHash, 10, 6)}</span>
+                )}
+              </Fact>
+            </dl>
+          </section>
+
+          <section aria-labelledby="tc-verify" className="rounded-2xl border border-border bg-card p-5 text-sm">
+            <h2 id="tc-verify" className="text-lg font-semibold">
+              {s.verification.title}
+            </h2>
+            <p className="mt-1 text-muted-foreground">{s.verification.text}</p>
+            <ul className="mt-3 flex flex-col gap-2.5">
+              <VerifyRow
+                name={s.verification.sourcify}
+                state={view.verification.sourcify}
+                s={s}
+                link={view.verification.sourcify === "verified" ? sourcifyLink : null}
+              />
+              {view.verification.explorer && (
+                <VerifyRow name={view.verification.explorerName} state={view.verification.explorer} s={s} link={null} />
+              )}
+              {chain.testnet && (
+                <VerifyRow
+                  name={t("tools.token-creator.testnets.madeWith")}
+                  state={madeWith ? "verified" : "pending"}
+                  s={s}
+                  link={null}
+                />
+              )}
+            </ul>
+            {(view.verification.sourcify === "failed" || view.verification.explorer === "failed") && (
+              <p className="mt-3 text-muted-foreground">{s.verification.failed}</p>
             )}
             {chain.testnet && (
-              <VerifyRow
-                name={t("tools.token-creator.testnets.madeWith")}
-                state={madeWith ? "verified" : "pending"}
-                s={s}
-              />
+              <p className="mt-3 text-muted-foreground">
+                {t(madeWith ? "tools.token-creator.testnets.madeWithYes" : "tools.token-creator.testnets.madeWithNo")}
+              </p>
             )}
-          </ul>
-          {chain.testnet && (
-            <p className="mt-3 text-muted-foreground">
-              {t(madeWith ? "tools.token-creator.testnets.madeWithYes" : "tools.token-creator.testnets.madeWithNo")}
-            </p>
-          )}
-        </section>
-      </div>
+          </section>
 
-      {facts ? (
-        <NextSteps
-          chain={chain.key}
-          chainName={chainName}
-          nativeSymbol={chain.nativeSymbol}
-          evmChainId={chain.evmChainId}
-          token={token}
-          symbol={symbol}
-          decimals={facts.decimals}
-          kind={view.kind}
-          owner={facts.owner}
-          tradingOpen={facts.tradingOpen}
-          pool={facts.pool}
-          strings={s.next}
-          status={t.raw("tools.token-creator.create.status") as CreateStrings["status"]}
-          errors={t.raw("tools.token-creator.create.errors") as CreateStrings["errors"]}
-          addStrings={t.raw("wallet.add") as AddToWalletStrings}
-          links={{ tokenPage, mine: localePath(locale, "/token-creator/mine") }}
-        />
-      ) : (
-        tokenPage && (
-          <Link href={tokenPage} prefetch={false} className="font-medium text-primary hover:underline">
-            {s.next.tokenPage}
-          </Link>
-        )
-      )}
+          <section className="rounded-2xl border border-border bg-card p-5 text-sm">
+            <h2 className="font-semibold">{trust.compact.label}</h2>
+            <ul className="mt-3 flex flex-col gap-2">
+              {[trust.compact.verified, trust.compact.oz, trust.compact.custody, trust.compact.timelock].map((line) => (
+                <li key={line} className="flex items-start gap-2">
+                  <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-low" />
+                  {line}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </div>
     </div>
   );
 }
@@ -269,22 +347,40 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
   );
 }
 
-function VerifyRow({ name, state, s }: { name: string; state: "pending" | "verified" | "failed"; s: DoneStrings }) {
+function VerifyRow({
+  name,
+  state,
+  s,
+  link,
+}: {
+  name: string;
+  state: "pending" | "verified" | "failed";
+  s: DoneStrings;
+  link: string | null;
+}) {
   const Icon = state === "verified" ? Check : state === "failed" ? X : Clock;
   return (
-    <li className="flex items-center justify-between gap-3">
+    <li className="flex flex-wrap items-center justify-between gap-2">
       <span className="font-medium">{name}</span>
-      <span
-        className={
-          state === "verified"
-            ? "flex items-center gap-1.5 text-low"
-            : state === "failed"
-              ? "flex items-center gap-1.5 text-high"
-              : "flex items-center gap-1.5 text-muted-foreground"
-        }
-      >
-        <Icon aria-hidden="true" className="size-4" />
-        {s.verification[state]}
+      <span className="flex items-center gap-2">
+        {link && (
+          <a href={link} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+            {s.verification.view}
+          </a>
+        )}
+        <span
+          className={cn(
+            "flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold",
+            state === "verified"
+              ? "bg-low/15 text-low"
+              : state === "failed"
+                ? "bg-high/15 text-high"
+                : "bg-muted text-muted-foreground",
+          )}
+        >
+          <Icon aria-hidden="true" className="size-3.5" />
+          {state === "failed" ? s.verification.failedChip : s.verification[state]}
+        </span>
       </span>
     </li>
   );

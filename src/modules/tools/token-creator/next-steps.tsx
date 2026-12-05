@@ -1,26 +1,26 @@
 "use client";
 
-import { Check, Loader2 } from "lucide-react";
+import { Check, ExternalLink, Link2, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useState } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
 import type { TcChainKey } from "@/config/token-creator";
 import { shortenId } from "@/lib/format/amount";
-import { mainPool } from "@/lib/token-creator/onchain";
+import { addLiquidityUrl, mainPool } from "@/lib/token-creator/onchain";
 import { cn } from "@/lib/utils";
-import { AddToWallet, type AddToWalletStrings } from "@/wallets/add-to-wallet";
 import type { CreateStep, TokenOwnerAction } from "@/wallets/types";
 import { useWallet } from "@/wallets/wallet-root";
 import { fill } from "../shared/ui";
+import { InfoTip } from "./info-tip";
 import type { CreateStrings, DoneStrings } from "./strings";
 
 type Action = TokenOwnerAction["action"];
 
 /**
- * The result page's next steps: add the token to the wallet, open its page, and for the owner the one-time setup
- * actions (mark the main pool, open trading, give up ownership). Each action is checked against the token's current
- * owner, tested with a read-only call, and only then sent to the wallet for confirmation.
+ * The result page's next steps, as a numbered checklist. Every tick is read from the chain (pool marked, pool has
+ * liquidity, trading open, owner gone), never remembered by the browser. The owner's actions are checked against the
+ * token's current owner, tested with a read-only call, and only then sent to the wallet for confirmation.
  */
 export function NextSteps({
   chain,
@@ -29,16 +29,16 @@ export function NextSteps({
   evmChainId,
   token,
   symbol,
-  decimals,
   kind,
   owner,
   tradingOpen,
   pool,
+  liquidity,
   strings: s,
+  moreInfo,
   status,
   errors,
-  addStrings,
-  links,
+  lockUrl,
 }: {
   chain: TcChainKey;
   chainName: string;
@@ -46,18 +46,19 @@ export function NextSteps({
   evmChainId: number;
   token: string;
   symbol: string;
-  decimals: number;
   kind: "standard" | "tax";
   /** Current owner, null when there is none. */
   owner: string | null;
   tradingOpen: boolean | null;
   pool: { address: string; exchange: string; pairedWith: string; marked: boolean } | null;
+  /** Whether the main pool holds liquidity (null: couldn't be read). */
+  liquidity: boolean | null;
   strings: DoneStrings["next"];
+  moreInfo: string;
   status: CreateStrings["status"];
   errors: CreateStrings["errors"];
-  addStrings: AddToWalletStrings;
-  /** tokenPage: null on a test network (no token page there). */
-  links: { tokenPage: string | null; mine: string };
+  /** The lock form, prefilled with the pool's LP token; null where the lock isn't on this network. */
+  lockUrl: string | null;
 }) {
   const router = useRouter();
   const { state, actions, openWallet } = useWallet();
@@ -65,11 +66,13 @@ export function NextSteps({
   const [message, setMessage] = useState<{ text: string; tone: "ok" | "error" } | null>(null);
   const [confirmRenounce, setConfirmRenounce] = useState(false);
   const connected = state.status === "connected" ? state.address : undefined;
+  const restoring = state.status === "reconnecting" || state.status === "connecting";
   const isOwner = Boolean(owner && connected && owner.toLowerCase() === connected.toLowerCase());
-  // The pool to mark is worked out here from the token's address (CREATE2), never taken from the server's answer.
+  // The pool is worked out here from the token's address (CREATE2), never taken from the server's answer.
   const expectedPool = mainPool(chain, token);
   const poolToMark =
     pool && expectedPool && pool.address.toLowerCase() === expectedPool.address.toLowerCase() ? expectedPool : null;
+  const liquidityLink = addLiquidityUrl(chain, token);
 
   async function run(action: Action) {
     if (!actions || !owner) return;
@@ -107,87 +110,159 @@ export function NextSteps({
       type="button"
       disabled={disabled || busy !== null || !isOwner}
       onClick={() => void run(action)}
-      className={cn(buttonVariants({ variant: "outline", size: "md" }), "self-start")}
+      className={cn(buttonVariants({ size: "md" }), "self-start font-semibold")}
     >
       {busy?.action === action ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
       {busy?.action === action ? status[busy.step] : label}
     </button>
   );
 
+  const exchange = expectedPool?.exchange ?? "";
+  const steps: StepProps[] = [];
+  if (kind === "tax" && pool && poolToMark)
+    steps.push({
+      id: "pool",
+      title: s.poolTitle,
+      info: s.poolInfo,
+      done: pool.marked,
+      doneText: s.poolDone,
+      body: (
+        <>
+          <p>{fill(s.poolText, { exchange: poolToMark.exchange, pair: `${symbol}/${poolToMark.pairedWith}` })}</p>
+          <p className="technical text-xs break-all">{poolToMark.address}</p>
+          {button("setPool", s.poolButton)}
+        </>
+      ),
+    });
+  if (expectedPool)
+    steps.push({
+      id: "liquidity",
+      title: s.liquidityTitle,
+      info: s.liquidityInfo,
+      done: liquidity === true,
+      doneText: s.liquidityDone,
+      body: (
+        <>
+          <p>{fill(s.liquidityText, { coin: nativeSymbol, exchange })}</p>
+          {liquidityLink ? (
+            <>
+              <a
+                href={liquidityLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(buttonVariants({ variant: "outline", size: "md" }), "self-start")}
+              >
+                <ExternalLink aria-hidden="true" />
+                {fill(s.liquidityButton, { exchange })}
+              </a>
+              <p className="text-xs">{fill(s.liquidityExternal, { exchange })}</p>
+            </>
+          ) : (
+            <p>{fill(s.liquidityManual, { exchange })}</p>
+          )}
+        </>
+      ),
+    });
+  if (kind === "tax" && tradingOpen !== null)
+    steps.push({
+      id: "trading",
+      title: s.tradingTitle,
+      info: s.tradingInfo,
+      done: tradingOpen,
+      doneText: s.tradingDone,
+      body: (
+        <>
+          <p>{s.tradingText}</p>
+          {button("openTrading", s.tradingButton)}
+        </>
+      ),
+    });
+  if (lockUrl && expectedPool)
+    steps.push({
+      id: "lock",
+      title: s.lockTitle,
+      info: s.lockInfo,
+      optional: true,
+      done: false,
+      doneText: "",
+      body: (
+        <>
+          <p>{s.lockText}</p>
+          {liquidity === true ? (
+            <Link
+              href={lockUrl}
+              prefetch={false}
+              className={cn(buttonVariants({ variant: "outline", size: "md" }), "self-start")}
+            >
+              {s.lockButton}
+            </Link>
+          ) : (
+            <p className="text-xs">{s.lockAfter}</p>
+          )}
+        </>
+      ),
+    });
+  steps.push({
+    id: "renounce",
+    title: s.renounceTitle,
+    info: s.renounceInfo,
+    optional: true,
+    done: owner === null,
+    doneText: s.renounceDone,
+    body: (
+      <>
+        <p>{s.renounceText}</p>
+        <label className="flex items-start gap-3">
+          <input
+            type="checkbox"
+            checked={confirmRenounce}
+            onChange={(e) => setConfirmRenounce(e.target.checked)}
+            className="mt-0.5 size-4 shrink-0"
+          />
+          {s.renounceConfirm}
+        </label>
+        {button("renounceOwnership", s.renounceButton, !confirmRenounce)}
+      </>
+    ),
+  });
+
   return (
-    <section aria-labelledby="tc-next" className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5">
-      <h2 id="tc-next" className="text-lg font-semibold">
-        {s.title}
-      </h2>
-      <div className="flex flex-wrap gap-3">
-        <AddToWallet chain={chain} token={{ address: token, symbol, decimals }} strings={addStrings} />
-        {links.tokenPage && (
-          <Link href={links.tokenPage} prefetch={false} className={buttonVariants({ variant: "outline", size: "md" })}>
-            {s.tokenPage}
-          </Link>
-        )}
-        <Link href={links.mine} prefetch={false} className={buttonVariants({ variant: "ghost", size: "md" })}>
-          {s.mine}
-        </Link>
+    <section
+      aria-labelledby="tc-next"
+      className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 sm:p-6"
+    >
+      <div>
+        <h2 id="tc-next" className="text-xl font-semibold">
+          {s.title}
+        </h2>
+        <p className="mt-1 text-sm text-muted-foreground">{s.intro}</p>
       </div>
 
-      {owner && (
-        <>
-          {!isOwner && (
-            <div className="flex flex-wrap items-center gap-3 rounded-lg bg-muted/60 p-3 text-sm">
+      {owner && !isOwner && (
+        <div role="status" className="flex flex-wrap items-center gap-3 rounded-lg bg-muted p-3 text-sm">
+          {restoring ? (
+            <span className="flex items-center gap-2">
+              <Loader2 aria-hidden="true" className="size-4 animate-spin" />
+              {s.reconnecting}
+            </span>
+          ) : (
+            <>
               <span>{fill(s.ownerOnly, { owner: shortenId(owner, 6, 4) })}</span>
               {!connected && (
                 <button type="button" onClick={openWallet} className={buttonVariants({ size: "sm" })}>
                   {s.connect}
                 </button>
               )}
-            </div>
+            </>
           )}
-
-          {kind === "tax" && pool && poolToMark && (
-            <Step title={s.poolTitle} done={pool.marked} doneText={s.poolDone}>
-              <p className="text-sm text-muted-foreground">
-                {fill(s.poolText, { exchange: poolToMark.exchange, pair: `${symbol}/${poolToMark.pairedWith}` })}
-              </p>
-              <p className="technical text-xs text-muted-foreground">{poolToMark.address}</p>
-              {button("setPool", s.poolButton)}
-            </Step>
-          )}
-
-          {kind === "tax" && tradingOpen === false && (
-            <Step title={s.tradingTitle} done={false} doneText={s.tradingDone}>
-              <p className="text-sm text-muted-foreground">{s.tradingText}</p>
-              {button("openTrading", s.tradingButton)}
-            </Step>
-          )}
-          {kind === "tax" && tradingOpen === true && (
-            <p className="flex items-center gap-2 text-sm text-low">
-              <Check aria-hidden="true" className="size-4" />
-              {s.tradingDone}
-            </p>
-          )}
-
-          <Step title={s.renounceTitle} done={false} doneText={s.renounceDone}>
-            <p className="text-sm text-muted-foreground">{s.renounceText}</p>
-            <label className="flex items-start gap-3 text-sm">
-              <input
-                type="checkbox"
-                checked={confirmRenounce}
-                onChange={(e) => setConfirmRenounce(e.target.checked)}
-                className="mt-0.5 size-4 shrink-0"
-              />
-              {s.renounceConfirm}
-            </label>
-            {button("renounceOwnership", s.renounceButton, !confirmRenounce)}
-          </Step>
-        </>
+        </div>
       )}
-      {!owner && (
-        <p className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Check aria-hidden="true" className="size-4 text-low" />
-          {s.renounceDone}
-        </p>
-      )}
+
+      <ol className="flex flex-col gap-4">
+        {steps.map((step, i) => (
+          <Step key={step.id} n={i + 1} {...step} s={s} moreInfo={moreInfo} />
+        ))}
+      </ol>
 
       {message && (
         <p
@@ -201,28 +276,78 @@ export function NextSteps({
   );
 }
 
-function Step({
-  title,
-  done,
-  doneText,
-  children,
-}: {
+interface StepProps {
+  id: string;
   title: string;
+  info: string;
+  optional?: boolean;
   done: boolean;
   doneText: string;
-  children: ReactNode;
-}) {
+  body: ReactNode;
+}
+
+function Step({
+  n,
+  id,
+  title,
+  info,
+  optional,
+  done,
+  doneText,
+  body,
+  s,
+  moreInfo,
+}: StepProps & { n: number; s: DoneStrings["next"]; moreInfo: string }) {
   return (
-    <div className="flex flex-col gap-2 border-t border-border pt-4">
-      <h3 className="font-semibold">{title}</h3>
-      {done ? (
-        <p className="flex items-center gap-2 text-sm text-low">
-          <Check aria-hidden="true" className="size-4" />
-          {doneText}
-        </p>
-      ) : (
-        children
-      )}
-    </div>
+    <li className="flex gap-4 border-t border-border pt-4 first:border-t-0 first:pt-0">
+      <span
+        className={cn(
+          "flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-bold",
+          done ? "bg-low/15 text-low" : "bg-muted text-muted-foreground",
+        )}
+      >
+        {done ? <Check aria-hidden="true" className="size-4" /> : <span aria-hidden="true">{n}</span>}
+        <span className="sr-only">{done ? s.stepDone : s.stepOpen}</span>
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-2 text-sm">
+        <h3 className="font-semibold">
+          {title}
+          {optional && (
+            <span className="ms-2 rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+              {s.optional}
+            </span>
+          )}
+          <InfoTip id={`tc-step-${id}`} label={title} text={info} moreInfo={moreInfo} />
+        </h3>
+        {done ? (
+          <p className="text-low">{doneText}</p>
+        ) : (
+          <div className="flex flex-col gap-2 text-muted-foreground">{body}</div>
+        )}
+      </div>
+    </li>
+  );
+}
+
+/** Copies the page's own address, to share the result. */
+export function ShareButton({ label, copiedLabel }: { label: string; copiedLabel: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button
+      type="button"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2000);
+        } catch {
+          // Clipboard blocked: the address bar has the link.
+        }
+      }}
+      className={buttonVariants({ variant: "ghost", size: "md" })}
+    >
+      {copied ? <Check aria-hidden="true" className="text-low" /> : <Link2 aria-hidden="true" />}
+      <span aria-live="polite">{copied ? copiedLabel : label}</span>
+    </button>
   );
 }

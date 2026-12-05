@@ -78,3 +78,40 @@ export async function tokenFacts(
   }
   return out;
 }
+
+const reservesAbi = [
+  {
+    type: "function",
+    name: "getReserves",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [
+      { name: "reserve0", type: "uint112" },
+      { name: "reserve1", type: "uint112" },
+      { name: "blockTimestampLast", type: "uint32" },
+    ],
+  },
+] as const;
+
+/**
+ * Whether the token's main pool (with the chain's wrapped coin) holds liquidity: true / false, or null when it
+ * couldn't be read. No contract at the pool address yet means nobody has added liquidity.
+ */
+export async function poolHasLiquidity(chainKey: string, token: string): Promise<boolean | null> {
+  const chain = tcChain(chainKey);
+  const pool = mainPool(chainKey, token);
+  if (!chain || !pool) return null;
+  try {
+    const client = tcClient(chain);
+    const code = await client.getCode({ address: pool.address });
+    if (!code || code === "0x") return false;
+    const [reserve0, reserve1] = await client.readContract({
+      address: pool.address,
+      abi: reservesAbi,
+      functionName: "getReserves",
+    });
+    return reserve0 > 0n && reserve1 > 0n;
+  } catch {
+    return null;
+  }
+}

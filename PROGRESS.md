@@ -112,9 +112,55 @@ deployments"). The website can now run trials there:
   - The browser now tries every testnet RPC in turn. dRPC refused testnet calls, so it was replaced: BSC testnet uses publicnode and two bnbchain seed nodes; Sepolia uses publicnode, Tenderly and 1RPC.
   - The "test networks" notice no longer names the developer setting.
   - A real contract revert was already shown as its specific reason, not as "couldn't be reached".
-- **Not done.** No token or lock has been created on a testnet yet. The owner does that in the
-  wallet. The wallet dialog calls a testnet an "unsupported network", which is expected: testnets
-  are not site chains.
+- **First testnet token.** The owner created a tax token, "CRYPY.org", on BSC testnet
+  (0x701a181dc607448D6a8c0c8aE45bdf9A9cA1b0bA). Template check: verified. Sourcify: exact match.
+  The wallet dialog calls a testnet an "unsupported network", which is expected: testnets are not
+  site chains.
+
+### Create page, result page and Token Lock trust section (2026-12-05, local only)
+
+- **Create page ("CreatePro" design, approved by the owner).**
+  - Header with an icon, and a trust strip with only checkable facts: source verified on
+    Sourcify (with link), OpenZeppelin v5, non-custodial. The audit badge and card appear only
+    when `TOKEN_CREATOR_AUDITS` lists a real report.
+  - Test network bar.
+  - "Load example" and "Tax token example" only fill the form. The tax example leaves the tax
+    wallet empty on purpose.
+  - A "?" button with a longer explanation for each field.
+  - Network cards with logos, a larger supply input with a readout, and a preview card with a
+    "can never" box.
+  - "How it works" and a compact trust line by the Create button.
+  - A "Security and transparency" section: tests and review, rules CRYPY can't break, and the
+    contract addresses per network. Each ✓ is Sourcify's answer, kept for 6 hours
+    (`src/server/token-creator/transparency.ts`).
+  - The Token Lock create page has the same strip and section.
+- **Result page.**
+  - Success hero: avatar, copyable address, Add to wallet, explorer and Share.
+  - Token details card and a verification card with status chips (Sourcify links to its page
+    once verified).
+  - A numbered "Next steps" checklist with "?" help. Each tick is read from the chain:
+    - pool marked;
+    - pool has liquidity (`poolHasLiquidity`);
+    - trading open;
+    - owner gone.
+  - Add liquidity links to the exchange's own page (`addLiquidityUrl`; PancakeSwap and Uniswap,
+    testnets included).
+  - "Lock the liquidity" opens the lock form prefilled with the pool's LP token
+    (`/token-lock/new?chain=&token=`, checked like typed input).
+- **Sourcify stayed "In progress" on the owner's machine.** Cause: `.env.local` has
+  `CRYPY_WORKER=off`, so the job that submits new tokens never ran. Now the result page runs a due
+  verification itself after the page is sent (`verifyIfDue` with `after()`). The retry waits still
+  apply, so reloads send nothing extra. Checked live: the owner's token went from "In progress"
+  to "Verified".
+- **Wallet showed "Connect wallet" on the result page.** I couldn't reproduce this with a test
+  wallet on BSC testnet: the session survived client navigation, a reload and opening the result
+  page as the owner. Two weak spots were fixed:
+  - Right after a page load, the bridge passed on wagmi's "disconnected" before reconnect began.
+    This showed "Connect wallet" for a moment, and if the page changed in that moment it erased
+    the saved-session flag, so the next page never reconnected. The bridge now waits for wagmi's
+    answer (at most 5 s).
+  - A returning user's wallet shows as reconnecting until then. The owner steps say
+    "Reconnecting your wallet…" instead of asking to connect.
 
 ## Token Creator contracts, Phase 1 (2026-12-05, branch `token-creator`, local only)
 

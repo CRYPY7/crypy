@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { exampleForm, validateForm } from "@/lib/token-creator/form";
 
 const ME = "0x1111111111111111111111111111111111111111";
@@ -18,5 +18,32 @@ describe("Token Creator examples", () => {
     // Once the user adds their own wallet, the example is a valid tax token.
     const filled = { ...form, taxWallets: [{ address: ME, share: "100" }] };
     expect(validateForm(filled, ME)).toEqual([]);
+  });
+});
+
+describe("Token Creator result page helpers", () => {
+  const TOKEN = "0x701a181dc607448d6a8c0c8ae45bdf9a9ca1b0ba";
+
+  it("link to each exchange's own add-liquidity page, testnets included", async () => {
+    const { addLiquidityUrl } = await import("@/lib/token-creator/onchain");
+    const checksummed = "0x701a181dc607448D6a8c0c8aE45bdf9A9cA1b0bA";
+    expect(addLiquidityUrl("bsc-testnet", TOKEN)).toBe(
+      `https://pancakeswap.finance/v2/add/BNB/${checksummed}?chain=bscTestnet`,
+    );
+    expect(addLiquidityUrl("bsc", TOKEN)).toContain("?chain=bsc");
+    expect(addLiquidityUrl("sepolia", TOKEN)).toContain("chain=sepolia");
+    expect(addLiquidityUrl("ethereum", TOKEN)).toContain(`currencyB=${checksummed}`);
+    expect(addLiquidityUrl("base", TOKEN)).toBeNull();
+  });
+
+  it("only nudge a verification that is due, so reloading the page sends nothing extra", async () => {
+    process.env.PGLITE_DIR = "memory";
+    const { verifyIfDue } = await import("@/server/token-creator/verify");
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const row = { chain: "bsc-testnet", token: TOKEN, nextTryAt: new Date(Date.now() + 60_000) };
+    await verifyIfDue(row as never);
+    await verifyIfDue({ ...row, nextTryAt: null } as never);
+    expect(fetchSpy).not.toHaveBeenCalled();
+    fetchSpy.mockRestore();
   });
 });

@@ -1,7 +1,7 @@
 "use client";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { WagmiProvider, useConnection } from "wagmi";
 import { WALLET_FLAG_KEY, type WalletActions, type WalletState, type WalletStrings } from "../types";
 import { createWalletConfig } from "./config";
@@ -65,11 +65,24 @@ export default function EvmWalletRuntime(props: RuntimeProps) {
   );
 }
 
+/** How long wagmi gets to start restoring a saved session before "disconnected" is believed. */
+const RESTORE_GRACE_MS = 5_000;
+
 function StateBridge({ onStateChange }: { onStateChange: (state: WalletState) => void }) {
   const connection = useConnection();
   const lastKey = useRef("");
+  // Right after loading, wagmi reads "disconnected" until its reconnect starts. Passing that on would show
+  // "Connect wallet" for a moment and forget the saved session (the flag below) if the page changed in that moment.
+  const answered = useRef(false);
+  const [graceOver, setGraceOver] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => setGraceOver(true), RESTORE_GRACE_MS);
+    return () => clearTimeout(id);
+  }, []);
 
   useEffect(() => {
+    if (connection.status !== "disconnected") answered.current = true;
+    if (!answered.current && !graceOver) return;
     const next: WalletState =
       connection.status === "connected"
         ? {
@@ -90,7 +103,7 @@ function StateBridge({ onStateChange }: { onStateChange: (state: WalletState) =>
     } catch {
       // Storage unavailable (private mode): the user simply reconnects next time.
     }
-  }, [connection.status, connection.address, connection.chainId, connection.connector?.name, onStateChange]);
+  }, [connection.status, connection.address, connection.chainId, connection.connector?.name, onStateChange, graceOver]);
 
   return null;
 }

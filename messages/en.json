@@ -2106,7 +2106,9 @@
           "sourcify": "Sourcify",
           "pending": "In progress",
           "verified": "Verified",
-          "failed": "Didn't finish; CRYPY's team will look at it"
+          "failed": "Didn't finish; CRYPY's team will look at it",
+          "view": "View",
+          "failedChip": "Didn't finish"
         },
         "next": {
           "title": "Next steps",
@@ -2127,7 +2129,34 @@
           "renounceDone": "This token has no owner.",
           "ownerOnly": "Only the owner wallet ({owner}) can do these steps. Connect it to continue.",
           "connect": "Connect wallet",
-          "sent": "Done. The page will update in a moment."
+          "sent": "Done. The page will update in a moment.",
+          "intro": "Do these in order. Each step is read from the blockchain, so the ticks appear by themselves once a step is done.",
+          "optional": "Optional",
+          "stepDone": "Done",
+          "stepOpen": "Not done yet",
+          "reconnecting": "Reconnecting your wallet…",
+          "poolInfo": "A token with taxes only charges tax on trades through pools it knows. Marking the pool tells the token which address is the exchange pool. You can mark it before the pool exists.",
+          "liquidityTitle": "Add liquidity",
+          "liquidityText": "Put some of your tokens and {coin} into the {exchange} pool, so people can buy and sell. The amounts you add set the starting price.",
+          "liquidityInfo": "Liquidity is the pair of coins a pool trades from. You get LP tokens back, which prove your share of the pool. Whoever holds the LP tokens can take the liquidity out again, which is why many projects lock them.",
+          "liquidityButton": "Add liquidity on {exchange}",
+          "liquidityExternal": "Opens {exchange}, an outside site. Check that the token address matches before you confirm.",
+          "liquidityManual": "Open {exchange}, choose Add liquidity, and paste your token address.",
+          "liquidityDone": "The pool has liquidity.",
+          "tradingInfo": "Until trading opens, only you and the wallets without tax can move the token. This stops bots from buying the moment liquidity appears. Once open, trading can never be closed again.",
+          "lockTitle": "Lock the liquidity",
+          "lockText": "Lock your LP tokens until a date you choose, so buyers can see the liquidity can't be pulled out early.",
+          "lockInfo": "Locked LP tokens stay in CRYPY's lock contract until the unlock date. Nobody can take them out before then, not even CRYPY. Anyone can check the lock on its public page.",
+          "lockButton": "Lock liquidity",
+          "lockAfter": "Add liquidity first: the LP tokens to lock come from that step.",
+          "renounceInfo": "Without an owner, nobody can change the token's settings again: no tax changes, no new exemptions and no owner-only steps. Do this last, once everything above is set."
+        },
+        "hero": {
+          "contract": "Contract address",
+          "copy": "Copy contract address",
+          "copied": "Address copied",
+          "share": "Share",
+          "shareCopied": "Link copied"
         }
       },
       "mine": {

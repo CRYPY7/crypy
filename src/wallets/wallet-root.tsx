@@ -1,6 +1,16 @@
 "use client";
 
-import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import {
+  createContext,
+  lazy,
+  Suspense,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { WALLET_FLAG_KEY, type WalletActions, type WalletState, type WalletStrings } from "./types";
 
 // The wallet runtime (wagmi, viem, WalletConnect) is downloaded only when it's needed.
@@ -25,6 +35,8 @@ const WalletContext = createContext<WalletContextValue>({
 export function useWallet() {
   return useContext(WalletContext);
 }
+
+const noSubscribe = () => () => {};
 
 function wasUsedBefore(): boolean {
   try {
@@ -67,7 +79,24 @@ export function WalletRoot({
 
   const closeWallet = useCallback(() => setDialogOpen(false), []);
 
-  const value = useMemo(() => ({ state, openWallet, closeWallet, actions }), [state, openWallet, closeWallet, actions]);
+  // Until the runtime first answers, a returning user's wallet shows as reconnecting, never as "Connect wallet".
+  const usedBefore = useSyncExternalStore(noSubscribe, wasUsedBefore, () => false);
+  const [answered, setAnswered] = useState(false);
+  const onStateChange = useCallback((next: WalletState) => {
+    setAnswered(true);
+    setState(next);
+  }, []);
+  const restoring = usedBefore && !answered && state.status === "disconnected";
+
+  const value = useMemo(
+    () => ({
+      state: restoring ? ({ status: "reconnecting" } as WalletState) : state,
+      openWallet,
+      closeWallet,
+      actions,
+    }),
+    [restoring, state, openWallet, closeWallet, actions],
+  );
 
   return (
     <WalletContext.Provider value={value}>
@@ -79,7 +108,7 @@ export function WalletRoot({
             locale={locale}
             dialogOpen={dialogOpen}
             onDialogOpenChange={setDialogOpen}
-            onStateChange={setState}
+            onStateChange={onStateChange}
             onActions={setActions}
           />
         </Suspense>
