@@ -25,16 +25,30 @@ test("the create page checks each step, previews the token and keeps Create off 
 }) => {
   await page.goto("/en/token-creator/new");
   const main = page.locator("#main");
-  await expect(main.getByRole("heading", { name: "Create a token", level: 1 })).toBeVisible();
+  await expect(main.getByRole("heading", { name: "Create your token", level: 1 })).toBeVisible();
+  // The trust strip and the transparency section state only checkable facts: no audit claim without a report.
+  await expect(main.getByRole("list", { name: "Why you can trust this tool" })).toContainText("Built on OpenZeppelin");
+  await expect(main.getByText("Independently audited")).toHaveCount(0);
+  await expect(main.getByRole("heading", { name: "Security and transparency", level: 2 })).toBeVisible();
+  // "Load example" only fills the form.
+  await main.getByRole("button", { name: "Load example" }).click();
+  await expect(main.getByLabel("Token name", { exact: true })).toHaveValue("Sunrise Coin");
+  await expect(main.getByText("1 million tokens")).toBeVisible();
+  // The "?" explains a field in more words.
+  await main.getByRole("button", { name: "More about: Symbol" }).click();
+  await expect(main.getByText(/Wallets and exchanges show the symbol/)).toBeVisible();
+  // A fresh form for the step checks below.
+  await page.reload();
+  await expect(main.getByLabel("Token name", { exact: true })).toHaveValue("");
   // Step 1: nothing filled in yet.
   await main.getByRole("button", { name: "Next" }).click();
   await expect(main.getByText("Fill this in.").first()).toBeVisible();
-  await main.getByLabel("Token name").fill("Sunrise Coin");
-  await main.getByLabel("Symbol").fill("SU-N");
-  await main.getByLabel("Starting supply").fill("1000000");
+  await main.getByLabel("Token name", { exact: true }).fill("Sunrise Coin");
+  await main.getByLabel("Symbol", { exact: true }).fill("SU-N");
+  await main.getByLabel("Starting supply", { exact: true }).fill("1000000");
   await main.getByRole("button", { name: "Next" }).click();
   await expect(main.getByText("Use capital letters A–Z and numbers only.")).toBeVisible();
-  await main.getByLabel("Symbol").fill("SUN");
+  await main.getByLabel("Symbol", { exact: true }).fill("SUN");
   // The live preview follows the form.
   const preview = main.getByRole("complementary", { name: "Preview" });
   await expect(preview).toContainText("Sunrise Coin");
@@ -44,12 +58,12 @@ test("the create page checks each step, previews the token and keeps Create off 
   await expect(main.getByRole("heading", { name: /Step 2/ })).toBeVisible();
   await main.getByRole("radio", { name: /Token with taxes/ }).check();
   await main.getByLabel("Buy tax (%)").fill("12");
-  await main.getByRole("button", { name: "Review", exact: true }).click();
+  await main.getByRole("button", { name: "Next: Review" }).click();
   await expect(main.getByText("The buy tax can be at most 10%.")).toBeVisible();
   await main.getByLabel("Buy tax (%)").fill("0");
   await expect(preview).toContainText("This token can never");
   await expect(preview).toContainText("block anyone from selling");
-  await main.getByRole("button", { name: "Review", exact: true }).click();
+  await main.getByRole("button", { name: "Next: Review" }).click();
 
   // Step 3: no factory is deployed, so Create stays off and nothing asks the wallet.
   await expect(main.getByRole("heading", { name: /Step 3/ })).toBeVisible();

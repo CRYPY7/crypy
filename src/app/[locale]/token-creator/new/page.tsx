@@ -3,16 +3,27 @@ import { notFound } from "next/navigation";
 import { locale as localeParam } from "next/root-params";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
+import { Coins } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { EntitySkeleton, Notice } from "@/components/entity/entity-parts";
-import { TOKEN_CREATOR_FEES, type TokenKind, factoryFor } from "@/config/token-creator";
+import { TOKEN_CREATOR_AUDITS, TOKEN_CREATOR_FEES, type TokenKind, factoryFor } from "@/config/token-creator";
 import { isLocale } from "@/i18n/locales";
 import { localePath, toolPath } from "@/lib/routes";
 import { type ChainOption, CreateFlow } from "@/modules/tools/token-creator/create-flow";
-import type { CreateStrings } from "@/modules/tools/token-creator/strings";
+import type { CreateStrings, TrustStrings } from "@/modules/tools/token-creator/strings";
+import { SecuritySection, TestnetBar, ToolHero, TrustStrip } from "@/modules/tools/token-creator/trust";
 import { pageAccess } from "@/server/page-guard";
 import { factoryState } from "@/server/token-creator/factories";
-import { tcChain, tcChainKeys, tcChainName, testnetsOn } from "@/server/token-creator/networks";
+import {
+  tcChain,
+  tcChainIcon,
+  tcChainIcons,
+  tcChainKeys,
+  tcChainName,
+  tcChainNames,
+  testnetsOn,
+} from "@/server/token-creator/networks";
+import { transparencyFacts } from "@/server/token-creator/transparency";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("tools.token-creator.create");
@@ -56,6 +67,11 @@ async function CreateContent() {
       return {
         key,
         name: tcChainName(t as (key: string) => string, key),
+        shortName: chain.testnet
+          ? t(`tools.token-creator.testnets.short.${key}`)
+          : tcChainName(t as (key: string) => string, key),
+        icon: tcChainIcon(key),
+        testnet: chain.testnet,
         symbol: chain.nativeSymbol,
         evmChainId: chain.evmChainId,
         kinds: { standard, tax },
@@ -63,6 +79,10 @@ async function CreateContent() {
       };
     }),
   );
+
+  const facts = await transparencyFacts(["standard", "tax", "lock", "timelock"]);
+  const trust = t.raw("tools.token-creator.trust") as TrustStrings;
+  const audited = TOKEN_CREATOR_AUDITS.length > 0;
 
   return (
     <div className="flex flex-col gap-6">
@@ -74,16 +94,29 @@ async function CreateContent() {
           { label: t("tools.token-creator.create.title") },
         ]}
       />
-      <header>
-        <h1 className="text-3xl font-bold">{t("tools.token-creator.create.title")}</h1>
-        <p className="mt-2 text-muted-foreground">{t("tools.token-creator.create.intro")}</p>
-      </header>
-      {testnetsOn() && <Notice tone="warning">{t("tools.token-creator.testnets.notice")}</Notice>}
+      <ToolHero
+        icon={<Coins className="size-6" />}
+        title={t("tools.token-creator.create.title")}
+        intro={t(audited ? "tools.token-creator.create.introAudited" : "tools.token-creator.create.intro")}
+      />
+      <TrustStrip facts={facts} s={trust} variant="create" />
+      {testnetsOn() && (
+        <TestnetBar tag={t("tools.token-creator.testnets.tag")} text={t("tools.token-creator.testnets.notice")} />
+      )}
       <CreateFlow
         chains={chains}
         strings={t.raw("tools.token-creator.create") as CreateStrings}
         locale={locale}
         links={{ pro: localePath(locale, "/pro"), doneBase: localePath(locale, "/token-creator/done") }}
+        audited={audited}
+        trustLine={trust.compact}
+      />
+      <SecuritySection
+        facts={facts}
+        s={trust}
+        variant="create"
+        chainNames={tcChainNames(t as (key: string) => string)}
+        chainIcons={tcChainIcons()}
       />
     </div>
   );

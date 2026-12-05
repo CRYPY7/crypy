@@ -114,3 +114,15 @@ export function tcChainNames(t: (key: string) => string): Record<string, string>
 export function tcExplorerLink(chain: TcChain, kind: "address" | "tx" | "token", id: string): string {
   return `${chain.explorer.url}/${kind}/${id}`;
 }
+
+/** The logo for a network (/public/chains): a test network shows its mainnet's logo. */
+export function tcChainIcon(key: string): string {
+  return testnetConfig(key)?.mainnet ?? key;
+}
+
+/** Logos for every network these tools may list. */
+export function tcChainIcons(): Record<string, string> {
+  return Object.fromEntries(
+    [...TOKEN_CREATOR_CHAINS, ...TOKEN_CREATOR_TESTNETS.map((n) => n.key)].map((key) => [key, tcChainIcon(key)]),
+  );
+}

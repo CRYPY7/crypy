@@ -55,7 +55,7 @@ export function retryDelayMs(attempts: number): number {
 
 // ---- Sourcify ----
 
-async function sourcifyStatus(chainId: number, token: string): Promise<"verified" | "missing"> {
+export async function sourcifyStatus(chainId: number, token: string): Promise<"verified" | "missing"> {
   const response = await limitedFetch(`${SOURCIFY}/v2/contract/${chainId}/${getAddress(token)}`, {
     signal: AbortSignal.timeout(TIMEOUT_MS),
     headers: { accept: "application/json" },

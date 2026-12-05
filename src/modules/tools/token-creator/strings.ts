@@ -6,3 +6,4 @@ type TokenCreatorMessages = (typeof enMessages)["tools"]["token-creator"];
 export type CreateStrings = TokenCreatorMessages["create"];
 export type DoneStrings = TokenCreatorMessages["done"];
 export type MineStrings = TokenCreatorMessages["mine"];
+export type TrustStrings = TokenCreatorMessages["trust"];

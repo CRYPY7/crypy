@@ -1,10 +1,11 @@
 "use client";
 
-import { Check, Loader2, Plus, X } from "lucide-react";
+import { Check, CircleHelp, Loader2, Plus, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { formatEther } from "viem";
+import { ChainIcon } from "@/components/chain-icon";
 import { buttonVariants } from "@/components/ui/button-variants";
 import type { TcChainKey, TokenKind } from "@/config/token-creator";
 import { shortenId } from "@/lib/format/amount";
@@ -16,6 +17,7 @@ import {
   cannotList,
   cleanWhole,
   emptyForm,
+  exampleForm,
   ownerPowers,
   percentToBps,
   toCreateArgs,
@@ -25,7 +27,7 @@ import { cn } from "@/lib/utils";
 import type { CreateOrder, CreatePreview, CreateStep } from "@/wallets/types";
 import { useWallet } from "@/wallets/wallet-root";
 import { fill, inputClass } from "../shared/ui";
-import type { CreateStrings } from "./strings";
+import type { CreateStrings, TrustStrings } from "./strings";
 
 export interface KindState {
   /** A CRYPY factory is configured for this network and kind. */
@@ -38,6 +40,11 @@ export interface KindState {
 export interface ChainOption {
   key: TcChainKey;
   name: string;
+  /** Name inside the network picker (a test network is grouped and tagged, so "BNB Chain" is enough). */
+  shortName: string;
+  /** Logo key (/public/chains). */
+  icon: string;
+  testnet: boolean;
   symbol: string;
   evmChainId: number;
   kinds: Record<TokenKind, KindState>;
@@ -71,11 +78,16 @@ export function CreateFlow({
   strings: s,
   locale,
   links,
+  audited,
+  trustLine,
 }: {
   chains: ChainOption[];
   strings: CreateStrings;
   locale: string;
   links: { pro: string; doneBase: string };
+  /** A real audit report is configured (TOKEN_CREATOR_AUDITS): only then may the page say "audited". */
+  audited: boolean;
+  trustLine: TrustStrings["compact"];
 }) {
   const router = useRouter();
   const wallet = useWallet();
@@ -84,6 +96,7 @@ export function CreateFlow({
   const [form, setForm] = useState<TokenForm>(() => emptyForm(chains[0]?.key ?? "bsc"));
   const [shown, setShown] = useState<Record<1 | 2, boolean>>({ 1: false, 2: false });
   const [salt] = useState(randomSalt);
+  const [exampleNote, setExampleNote] = useState<string | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   const chain = chains.find((c) => c.key === form.chain) ?? chains[0]!;
@@ -112,39 +125,88 @@ export function CreateFlow({
   const feeWei = kindState.fee;
   const proWei = feeWei ? String(BigInt(feeWei) / 2n) : null;
 
+  // "Load example": fills the form only (never sends anything). The tax example leaves the tax wallet empty on purpose.
+  const loadExample = (kind: TokenKind) => {
+    setForm((old) => exampleForm(old.chain, kind));
+    setShown({ 1: false, 2: false });
+    setExampleNote(kind === "tax" ? s.example.taxLoaded : s.example.loaded);
+  };
+
   return (
     <div className="flex flex-col gap-6">
-      <ol aria-label={s.steps.label} className="flex flex-wrap gap-2">
-        {([1, 2, 3] as const).map((n) => {
-          const label = n === 1 ? s.steps.details : n === 2 ? s.steps.features : s.steps.review;
-          const done = n < step;
-          return (
-            <li key={n} aria-current={n === step ? "step" : undefined}>
-              <button
-                type="button"
-                disabled={n > step}
-                onClick={() => go(n)}
-                className={cn(
-                  "flex h-10 items-center gap-2 rounded-full border px-4 text-sm",
-                  n === step ? "border-primary bg-primary/12 font-semibold" : "border-border text-muted-foreground",
-                )}
-              >
-                {done && <Check aria-hidden="true" className="size-4 text-low" />}
-                <span>
-                  {n} {label}
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ol>
-
-      <div className="grid items-start gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid items-start gap-6 lg:grid-cols-[1.6fr_1fr]">
         <div className="flex min-w-0 flex-1 flex-col gap-5">
+          <ol aria-label={s.steps.label} className="flex items-center gap-2">
+            {([1, 2, 3] as const).map((n) => {
+              const label = n === 1 ? s.steps.details : n === 2 ? s.steps.features : s.steps.review;
+              const done = n < step;
+              return (
+                <li
+                  key={n}
+                  aria-current={n === step ? "step" : undefined}
+                  className={cn("flex items-center gap-2", n < 3 && "flex-1")}
+                >
+                  <button
+                    type="button"
+                    disabled={n > step}
+                    onClick={() => go(n)}
+                    className={cn(
+                      "flex min-h-11 items-center gap-2 text-sm",
+                      n === step ? "font-semibold" : "text-muted-foreground",
+                    )}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-bold",
+                        n === step
+                          ? "bg-primary text-primary-foreground"
+                          : done
+                            ? "bg-low/15 text-low"
+                            : "bg-muted text-muted-foreground",
+                      )}
+                    >
+                      {done ? <Check className="size-4" /> : n}
+                    </span>
+                    <span className={cn(n !== step && "hidden sm:inline")}>{label}</span>
+                  </button>
+                  {n < 3 && <span aria-hidden="true" className="flex-1 border-t border-border" />}
+                </li>
+              );
+            })}
+          </ol>
           <h2 ref={headingRef} tabIndex={-1} className="text-xl font-semibold outline-none">
             {fill(s.steps.stepOf, { n: step })}:{" "}
             {step === 1 ? s.steps.details : step === 2 ? s.steps.features : s.steps.review}
           </h2>
+
+          {step !== 3 && (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/8 p-4 text-sm">
+              <p className="min-w-0 grow basis-64">
+                <strong>{s.example.title}</strong> <span className="text-muted-foreground">{s.example.text}</span>
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => loadExample("standard")}
+                  className={cn(buttonVariants({ variant: "outline", size: "md" }), "font-semibold")}
+                >
+                  <Sparkles aria-hidden="true" />
+                  {s.example.load}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => loadExample("tax")}
+                  className={buttonVariants({ variant: "ghost", size: "md" })}
+                >
+                  {s.example.loadTax}
+                </button>
+              </div>
+              <p role="status" className="w-full text-low empty:hidden">
+                {exampleNote}
+              </p>
+            </div>
+          )}
 
           {step === 1 && (
             <DetailsStep
@@ -178,6 +240,7 @@ export function CreateFlow({
               issues={issues}
               onEdit={(n) => go(n)}
               onDone={(chainKey, hash) => router.push(`${links.doneBase}/${chainKey}/${hash}`)}
+              trustLine={trustLine}
             />
           )}
 
@@ -199,45 +262,62 @@ export function CreateFlow({
                 onClick={() => go((step + 1) as Step)}
                 className={cn(buttonVariants({ size: "md" }), "font-semibold")}
               >
-                {step === 2 ? s.nav.toReview : s.nav.next}
+                {step === 2 ? s.nav.toReview : s.nav.toFeatures}
               </button>
             </div>
           )}
         </div>
 
         <aside aria-label={s.preview.title} className="flex flex-col gap-4 lg:sticky lg:top-20">
-          <PreviewCard s={s} form={form} chain={chain} locale={locale} />
-          {step !== 3 && (
-            <section className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-5 text-sm">
-              <h3 className="text-sm font-medium text-muted-foreground">{s.cost.title}</h3>
-              <Row label={s.cost.fee}>
-                {!kindState.configured ? (
-                  <span className="text-muted-foreground">
-                    {fill(s.cost.feeValue, { amount: chain.approved[form.kind], symbol: chain.symbol })}
-                  </span>
-                ) : feeWei ? (
-                  <strong>{fill(s.cost.feeValue, { amount: coin(feeWei), symbol: chain.symbol })}</strong>
-                ) : (
-                  <span className="text-muted-foreground">{s.cost.feeUnknown}</span>
+          <PreviewCard s={s} form={form} chain={chain} locale={locale}>
+            {step !== 3 && (
+              <div className="flex flex-col gap-2 border-t border-border pt-3">
+                <h4 className="sr-only">{s.cost.title}</h4>
+                <Row label={s.cost.fee}>
+                  {!kindState.configured ? (
+                    <span className="text-muted-foreground">
+                      {fill(s.cost.feeValue, { amount: chain.approved[form.kind], symbol: chain.symbol })}
+                    </span>
+                  ) : feeWei ? (
+                    <strong>{fill(s.cost.feeValue, { amount: coin(feeWei), symbol: chain.symbol })}</strong>
+                  ) : (
+                    <span className="text-muted-foreground">{s.cost.feeUnknown}</span>
+                  )}
+                </Row>
+                <Row label={s.cost.gas}>
+                  <span className="text-muted-foreground">{s.cost.gasLater}</span>
+                </Row>
+                {!kindState.configured && (
+                  <p className="text-muted-foreground">{fill(s.cost.notDeployed, { network: chain.name })}</p>
                 )}
-              </Row>
-              <Row label={s.cost.gas}>
-                <span className="text-muted-foreground">{s.cost.gasLater}</span>
-              </Row>
-              {!kindState.configured && (
-                <p className="text-muted-foreground">{fill(s.cost.notDeployed, { network: chain.name })}</p>
-              )}
-              {kindState.paused && <p className="text-high">{fill(s.cost.paused, { network: chain.name })}</p>}
-              {proWei && !isPro && (
-                <p className="text-muted-foreground">
-                  {fill(s.cost.pro, { amount: coin(proWei), symbol: chain.symbol })}{" "}
-                  <Link href={links.pro} className="font-medium text-primary hover:underline">
-                    {s.cost.seePro}
-                  </Link>
-                </p>
-              )}
-            </section>
-          )}
+                {kindState.paused && <p className="text-high">{fill(s.cost.paused, { network: chain.name })}</p>}
+                {proWei && !isPro && (
+                  <p className="text-muted-foreground">
+                    {fill(s.cost.pro, { amount: coin(proWei), symbol: chain.symbol })}{" "}
+                    <Link href={links.pro} className="font-medium text-primary hover:underline">
+                      {s.cost.seePro}
+                    </Link>
+                  </p>
+                )}
+              </div>
+            )}
+          </PreviewCard>
+          <section className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 text-sm">
+            <h3 className="font-semibold">{s.how.title}</h3>
+            <ol className="flex flex-col gap-2.5">
+              {[s.how.s1, audited ? s.how.s2Audited : s.how.s2, s.how.s3].map((line, i) => (
+                <li key={line} className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/12 text-xs font-bold text-primary"
+                  >
+                    {i + 1}
+                  </span>
+                  <span className="pt-0.5">{line}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
         </aside>
       </div>
     </div>
@@ -253,24 +333,54 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
+/**
+ * A "?" next to a label: shows a longer plain explanation under it (a real button, so it works with keyboard,
+ * screen readers and touch, unlike a hover tooltip).
+ */
+function InfoTip({ id, label, text, moreInfo }: { id: string; label: string; text: string; moreInfo: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={`${id}-info`}
+        aria-label={fill(moreInfo, { label })}
+        title={fill(moreInfo, { label })}
+        onClick={() => setOpen((v) => !v)}
+        className="ms-1.5 inline-flex size-6 items-center justify-center rounded-full align-middle text-muted-foreground hover:text-foreground"
+      >
+        <CircleHelp aria-hidden="true" className="size-4" />
+      </button>
+      <span id={`${id}-info`} hidden={!open} className="mt-1 block rounded-lg bg-muted p-3 text-xs font-normal">
+        {text}
+      </span>
+    </>
+  );
+}
+
 function Field({
   id,
   label,
   hint,
   error,
+  info,
   children,
 }: {
   id: string;
   label: string;
   hint?: string;
   error?: string;
+  /** Longer explanation behind a "?" button. */
+  info?: { text: string; moreInfo: string };
   children: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium">
-        {label}
-      </label>
+    <div className="flex min-w-0 flex-col gap-1.5">
+      <div className="text-sm font-medium">
+        <label htmlFor={id}>{label}</label>
+        {info && <InfoTip id={id} label={label} text={info.text} moreInfo={info.moreInfo} />}
+      </div>
       {children}
       {hint && (
         <p id={`${id}-hint`} className="text-xs text-muted-foreground">
@@ -305,81 +415,136 @@ function DetailsStep({
   const reading =
     supply && BigInt(supply) > 0n && BigInt(supply) <= 10n ** 15n
       ? fill(s.details.supplyReading, {
-          number: new Intl.NumberFormat(locale).format(Number(supply)),
           words: new Intl.NumberFormat(locale, { notation: "compact", compactDisplay: "long" }).format(Number(supply)),
         })
       : "";
+  const d = s.details;
+  const info = (text: string) => ({ text, moreInfo: d.moreInfo });
+  const groups = [
+    { key: "main", title: d.mainnets, list: chains.filter((c) => !c.testnet) },
+    { key: "test", title: d.testnets, list: chains.filter((c) => c.testnet) },
+  ].filter((g) => g.list.length > 0);
   return (
-    <div className="flex flex-col gap-5 rounded-2xl border border-border bg-card p-5">
-      <fieldset className="flex flex-col gap-2">
-        <legend className="mb-2 text-sm font-medium">{s.details.network}</legend>
-        <div className="grid gap-2 sm:grid-cols-2">
-          {chains.map((c) => (
-            <label
-              key={c.key}
-              className={cn(
-                "flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border p-3",
-                form.chain === c.key ? "border-primary bg-primary/8" : "border-border",
-              )}
-            >
-              <input
-                type="radio"
-                name="tc-chain"
-                value={c.key}
-                checked={form.chain === c.key}
-                onChange={() => set("chain", c.key)}
-                className="size-4"
-              />
-              <span className="font-medium">{c.name}</span>
-            </label>
-          ))}
-        </div>
+    <div className="flex flex-col gap-6 rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <fieldset className="flex min-w-0 flex-col gap-3">
+        <legend className="mb-1 text-sm font-medium">
+          {d.network}
+          <InfoTip id="tc-network" label={d.network} text={d.networkInfo} moreInfo={d.moreInfo} />
+          <span className="block text-xs font-normal text-muted-foreground">{d.networkHint}</span>
+        </legend>
+        {groups.map((g) => (
+          <div key={g.key} className="flex flex-col gap-2">
+            {groups.length > 1 && (
+              <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{g.title}</span>
+            )}
+            <div className="grid gap-2 sm:grid-cols-2">
+              {g.list.map((c) => (
+                <label
+                  key={c.key}
+                  className={cn(
+                    "flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 py-3",
+                    form.chain === c.key ? "border-primary bg-primary/8" : "border-border hover:bg-muted",
+                  )}
+                >
+                  <input
+                    type="radio"
+                    name="tc-chain"
+                    value={c.key}
+                    checked={form.chain === c.key}
+                    onChange={() => set("chain", c.key)}
+                    className="size-4"
+                  />
+                  <ChainIcon chain={c.icon} size={24} />
+                  <span className="font-medium">{c.shortName}</span>
+                  {c.testnet && (
+                    <span className="ms-auto rounded-full bg-high/15 px-2 py-0.5 text-xs font-semibold text-high">
+                      {d.testnetTag}
+                    </span>
+                  )}
+                </label>
+              ))}
+            </div>
+          </div>
+        ))}
       </fieldset>
-      <Field id="tc-name" label={s.details.name} hint={s.details.nameHint} error={issueFor("name")}>
-        <input
-          id="tc-name"
-          value={form.name}
-          maxLength={60}
-          autoComplete="off"
-          aria-invalid={Boolean(issueFor("name")) || undefined}
-          aria-describedby={describedBy("tc-name", true)}
-          onChange={(e) => set("name", e.target.value)}
-          className={inputClass}
-        />
-      </Field>
-      <Field id="tc-symbol" label={s.details.symbol} hint={s.details.symbolHint} error={issueFor("symbol")}>
-        <input
-          id="tc-symbol"
-          value={form.symbol}
-          maxLength={16}
-          autoComplete="off"
-          dir="ltr"
-          aria-invalid={Boolean(issueFor("symbol")) || undefined}
-          aria-describedby={describedBy("tc-symbol", true)}
-          onChange={(e) => set("symbol", e.target.value.toUpperCase())}
-          className={cn(inputClass, "technical")}
-        />
-      </Field>
-      <Field id="tc-supply" label={s.details.supply} hint={s.details.supplyHint} error={issueFor("supply")}>
-        <input
-          id="tc-supply"
-          value={form.supply}
-          inputMode="numeric"
-          autoComplete="off"
-          dir="ltr"
-          aria-invalid={Boolean(issueFor("supply")) || undefined}
-          aria-describedby={`${describedBy("tc-supply", true)} tc-supply-reading`}
-          onChange={(e) => set("supply", e.target.value)}
-          className={cn(inputClass, "technical")}
-        />
+      <div className="flex flex-col gap-5 sm:flex-row">
+        <div className="min-w-0 flex-1">
+          <Field id="tc-name" label={d.name} hint={d.nameHint} error={issueFor("name")} info={info(d.nameInfo)}>
+            <input
+              id="tc-name"
+              value={form.name}
+              maxLength={60}
+              autoComplete="off"
+              aria-invalid={Boolean(issueFor("name")) || undefined}
+              aria-describedby={describedBy("tc-name", true)}
+              onChange={(e) => set("name", e.target.value)}
+              className={inputClass}
+            />
+          </Field>
+        </div>
+        <div className="sm:w-48">
+          <Field
+            id="tc-symbol"
+            label={d.symbol}
+            hint={d.symbolHint}
+            error={issueFor("symbol")}
+            info={info(d.symbolInfo)}
+          >
+            <input
+              id="tc-symbol"
+              value={form.symbol}
+              maxLength={16}
+              autoComplete="off"
+              dir="ltr"
+              aria-invalid={Boolean(issueFor("symbol")) || undefined}
+              aria-describedby={describedBy("tc-symbol", true)}
+              onChange={(e) => set("symbol", e.target.value.toUpperCase())}
+              className={cn(inputClass, "technical")}
+            />
+          </Field>
+        </div>
+      </div>
+      <Field id="tc-supply" label={d.supply} hint={d.supplyNote} error={issueFor("supply")} info={info(d.supplyInfo)}>
+        <div className="relative">
+          <input
+            id="tc-supply"
+            value={form.supply}
+            inputMode="numeric"
+            autoComplete="off"
+            dir="ltr"
+            aria-invalid={Boolean(issueFor("supply")) || undefined}
+            aria-describedby={`${describedBy("tc-supply", true)} tc-supply-reading`}
+            onChange={(e) => set("supply", e.target.value)}
+            className={cn(inputClass, "technical h-14 pe-24 text-xl font-semibold")}
+          />
+          {form.symbol && (
+            <span
+              aria-hidden="true"
+              className="technical pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 font-semibold text-muted-foreground"
+            >
+              {form.symbol}
+            </span>
+          )}
+        </div>
         <p id="tc-supply-reading" aria-live="polite" className="text-sm font-medium text-low empty:hidden">
           {reading}
         </p>
       </Field>
       <details className="rounded-xl border border-border px-4 py-3">
-        <summary className="cursor-pointer text-sm font-medium">{s.details.advanced}</summary>
+        <summary className="cursor-pointer text-sm font-medium">
+          {d.advanced}{" "}
+          <span className="font-normal text-muted-foreground">
+            · {fill(d.advancedSummary, { decimals: form.decimals })}
+          </span>
+        </summary>
         <div className="mt-3">
-          <Field id="tc-decimals" label={s.details.decimals} hint={s.details.decimalsHint} error={issueFor("decimals")}>
+          <Field
+            id="tc-decimals"
+            label={d.decimals}
+            hint={d.decimalsHint}
+            error={issueFor("decimals")}
+            info={info(d.decimalsInfo)}
+          >
             <select
               id="tc-decimals"
               value={form.decimals}
@@ -811,11 +976,14 @@ function PreviewCard({
   form,
   chain,
   locale,
+  children,
 }: {
   s: CreateStrings;
   form: TokenForm;
   chain: ChainOption;
   locale: string;
+  /** Cost rows, under the token summary. */
+  children?: ReactNode;
 }) {
   const p = s.preview;
   const supply = cleanWhole(form.supply);
@@ -832,20 +1000,28 @@ function PreviewCard({
       : fill(p.capped, { cap: cleanWhole(form.cap) ? nf.format(Number(cleanWhole(form.cap))) : "?" });
   return (
     <section className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 text-sm">
-      <div>
-        <h3 className="text-sm font-medium text-muted-foreground">{p.title}</h3>
-        <p className="mt-1.5 text-lg font-bold">
-          <bdi>{form.name || p.placeholderName}</bdi>{" "}
-          <span className="technical font-medium text-muted-foreground">{form.symbol}</span>
-        </p>
-        <p className="text-xs text-muted-foreground">
-          {fill(p.supplyLine, {
-            supply: supply ? nf.format(Number(supply)) : "?",
-            symbol: form.symbol || "",
-            supplyType,
-            network: chain.name,
-          })}
-        </p>
+      <h3 className="text-sm font-medium text-muted-foreground">{p.title}</h3>
+      <div className="flex items-center gap-3">
+        <span
+          aria-hidden="true"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/12 text-base font-bold text-primary"
+        >
+          {(form.symbol || form.name || "?").slice(0, 1).toUpperCase()}
+        </span>
+        <div className="min-w-0">
+          <p className="truncate text-lg font-bold">
+            <bdi>{form.name || p.placeholderName}</bdi>{" "}
+            <span className="technical font-medium text-muted-foreground">{form.symbol}</span>
+          </p>
+          <p className="text-xs text-muted-foreground">
+            {fill(p.supplyLine, {
+              supply: supply ? nf.format(Number(supply)) : "?",
+              symbol: form.symbol || "",
+              supplyType,
+              network: chain.name,
+            })}
+          </p>
+        </div>
       </div>
       <div className="flex flex-col gap-1">
         <strong className="text-xs">
@@ -874,17 +1050,18 @@ function PreviewCard({
           <span className="text-xs text-low">{p.oneWay}</span>
         </>
       )}
-      <div className="flex flex-col gap-1.5 border-t border-border pt-3">
+      <div className="flex flex-col gap-2 rounded-xl border border-low/40 bg-low/8 p-3">
         <strong className="text-xs">{p.cannotTitle}</strong>
-        <ul className="flex flex-col gap-1">
+        <ul className="grid gap-x-3 gap-y-1.5 text-xs grid-cols-2">
           {cannot.map((k) => (
-            <li key={k} className="flex items-center gap-2">
-              <Check aria-hidden="true" className="size-4 text-low" />
+            <li key={k} className="flex items-start gap-1.5">
+              <Check aria-hidden="true" className="mt-px size-4 shrink-0 text-low" />
               {p.cannot[k]}
             </li>
           ))}
         </ul>
       </div>
+      {children}
       <p className="text-xs text-muted-foreground">{p.verifiedNote}</p>
     </section>
   );
@@ -903,6 +1080,7 @@ function ReviewStep({
   issues,
   onEdit,
   onDone,
+  trustLine,
 }: {
   s: CreateStrings;
   form: TokenForm;
@@ -914,6 +1092,7 @@ function ReviewStep({
   issues: FormIssue[];
   onEdit: (step: Step) => void;
   onDone: (chain: string, hash: string) => void;
+  trustLine: TrustStrings["compact"];
 }) {
   const r = s.review;
   const { state, openWallet, actions } = useWallet();
@@ -1229,6 +1408,17 @@ function ReviewStep({
         {sentHash && !busy && error && (
           <p className="technical text-xs text-muted-foreground">{shortenId(sentHash, 10, 8)}</p>
         )}
+        <ul
+          aria-label={trustLine.label}
+          className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 border-t border-border pt-3 text-xs text-muted-foreground"
+        >
+          {[trustLine.verified, trustLine.oz, trustLine.custody, trustLine.timelock].map((line) => (
+            <li key={line} className="flex items-center gap-1.5">
+              <Check aria-hidden="true" className="size-3.5 text-low" />
+              {line}
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );

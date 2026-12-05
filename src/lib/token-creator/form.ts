@@ -91,6 +91,27 @@ export function emptyForm(chain: TcChainKey): TokenForm {
   };
 }
 
+/**
+ * Sample values for the "Load example" button: they only fill the form, nothing is sent. The tax example leaves the
+ * tax wallet empty on purpose, so a sample address can never end up receiving someone's tax.
+ */
+export function exampleForm(chain: TcChainKey, kind: TokenKind): TokenForm {
+  if (kind === "tax")
+    return {
+      ...emptyForm(chain),
+      kind: "tax",
+      name: "Sunrise Coin",
+      symbol: "SUN",
+      supply: "1000000000",
+      owner: "me",
+      buyTax: "2",
+      sellTax: "2",
+      transferTax: "0",
+      taxWallets: [{ address: "", share: "100" }],
+    };
+  return { ...emptyForm(chain), name: "Sunrise Coin", symbol: "SUN", supply: "1000000", burnable: true, owner: "none" };
+}
+
 export type FormField =
   | "name"
   | "symbol"

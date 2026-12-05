@@ -79,18 +79,21 @@ export interface TokenCreatorDeployment {
   standardFactory: `0x${string}` | "";
   taxFactory: `0x${string}` | "";
   lock: `0x${string}` | "";
+  /** The 48-hour TimelockController that owns the factories and the lock (shown on the pages for transparency). */
+  timelock: `0x${string}` | "";
   fromBlock: number;
 }
 
 export const tokenCreatorDeployments: readonly TokenCreatorDeployment[] = [
-  { chain: "bsc", standardFactory: "", taxFactory: "", lock: "", fromBlock: 0 },
-  { chain: "ethereum", standardFactory: "", taxFactory: "", lock: "", fromBlock: 0 },
+  { chain: "bsc", standardFactory: "", taxFactory: "", lock: "", timelock: "", fromBlock: 0 },
+  { chain: "ethereum", standardFactory: "", taxFactory: "", lock: "", timelock: "", fromBlock: 0 },
   // Test networks (deployed 2026-12-05 by the owner; contracts/token-creator/README.md, "Testnet deployments").
   {
     chain: "bsc-testnet",
     standardFactory: "0x641fAE188fAA69F0Ab396F75ed15ee65A551C78F",
     taxFactory: "0x87675B087b30171042A7259D766578b0f6674241",
     lock: "0x86609dE460cF494Edc5728d14141E89F4Ddb29c9",
+    timelock: "0x725034baD3a164A731BDe252a6344eE56fe104f1",
     fromBlock: 146766275,
   },
   {
@@ -98,6 +101,7 @@ export const tokenCreatorDeployments: readonly TokenCreatorDeployment[] = [
     standardFactory: "0x641fAE188fAA69F0Ab396F75ed15ee65A551C78F",
     taxFactory: "0x87675B087b30171042A7259D766578b0f6674241",
     lock: "0x86609dE460cF494Edc5728d14141E89F4Ddb29c9",
+    timelock: "0x725034baD3a164A731BDe252a6344eE56fe104f1",
     fromBlock: 12278011,
   },
 ];
@@ -166,3 +170,18 @@ export function configuredLocks(): { chain: TcChainKey; address: `0x${string}`; 
  * leave it null until a real audit report exists.
  */
 export const LOCK_AUDIT_REPORT_URL: string | null = null;
+
+/**
+ * Independent audit reports of the Token Creator and Token Lock contracts. The "Independently audited" badge, the word
+ * "Audited" and the Audits card appear ONLY when this list has a real report: leave it empty until one exists.
+ */
+export interface AuditReport {
+  firm: string;
+  /** ISO date of the report, e.g. "2027-02-14". */
+  date: string;
+  url: string;
+}
+export const TOKEN_CREATOR_AUDITS: readonly AuditReport[] = [];
+
+/** Facts shown in "Tested and reviewed" (contracts/token-creator/README.md, test results of 2026-12-05). */
+export const CONTRACT_TESTS = { tests: 191, coveragePercent: 100 } as const;

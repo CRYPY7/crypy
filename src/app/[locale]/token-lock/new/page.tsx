@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { locale as localeParam } from "next/root-params";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
+import { Lock } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { EntitySkeleton, Notice } from "@/components/entity/entity-parts";
 import { TOKEN_CREATOR_FEES, lockFor } from "@/config/token-creator";
@@ -12,9 +13,19 @@ import { LockChips } from "@/modules/tools/token-lock/chips";
 import { CreateLock, type LockChainOption } from "@/modules/tools/token-lock/create-lock";
 import { todayUtc } from "@/modules/tools/token-lock/format";
 import type { LockChipStrings, LockCreateStrings } from "@/modules/tools/token-lock/strings";
+import type { TrustStrings } from "@/modules/tools/token-creator/strings";
+import { SecuritySection, TestnetBar, ToolHero, TrustStrip } from "@/modules/tools/token-creator/trust";
 import { pageAccess } from "@/server/page-guard";
 import { factoryState } from "@/server/token-creator/factories";
-import { tcChain, tcChainKeys, tcChainName, testnetsOn } from "@/server/token-creator/networks";
+import {
+  tcChain,
+  tcChainIcons,
+  tcChainKeys,
+  tcChainName,
+  tcChainNames,
+  testnetsOn,
+} from "@/server/token-creator/networks";
+import { transparencyFacts } from "@/server/token-creator/transparency";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("tools.token-lock.create");
@@ -65,6 +76,9 @@ async function CreateContent() {
     }),
   );
 
+  const facts = await transparencyFacts(["lock", "timelock"]);
+  const trust = t.raw("tools.token-creator.trust") as TrustStrings;
+
   return (
     <div className="flex flex-col gap-6">
       <Breadcrumbs
@@ -75,12 +89,18 @@ async function CreateContent() {
           { label: t("tools.token-lock.create.title") },
         ]}
       />
-      <header className="flex flex-col gap-3">
-        <h1 className="text-3xl font-bold">{t("tools.token-lock.create.title")}</h1>
-        <p className="text-muted-foreground">{t("tools.token-lock.create.intro")}</p>
+      <div className="flex flex-col gap-3">
+        <ToolHero
+          icon={<Lock className="size-6" />}
+          title={t("tools.token-lock.create.title")}
+          intro={t("tools.token-lock.create.intro")}
+        />
         <LockChips strings={t.raw("tools.token-lock.chips") as LockChipStrings} />
-      </header>
-      {testnetsOn() && <Notice tone="warning">{t("tools.token-creator.testnets.notice")}</Notice>}
+      </div>
+      <TrustStrip facts={facts} s={trust} variant="lock" />
+      {testnetsOn() && (
+        <TestnetBar tag={t("tools.token-creator.testnets.tag")} text={t("tools.token-creator.testnets.notice")} />
+      )}
       <CreateLock
         chains={chains}
         strings={t.raw("tools.token-lock.create") as LockCreateStrings}
@@ -92,6 +112,13 @@ async function CreateContent() {
           tokenBase: localePath(locale, "/token"),
           mine: localePath(locale, "/token-lock/mine"),
         }}
+      />
+      <SecuritySection
+        facts={facts}
+        s={trust}
+        variant="lock"
+        chainNames={tcChainNames(t as (key: string) => string)}
+        chainIcons={tcChainIcons()}
       />
     </div>
   );
