@@ -1369,6 +1369,13 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
   Permit2. `cachedApprovals` is tagged `approvalsTag(owner)`; the status route calls `revalidateTag(tag, { expire: 0 })`
   once when the job is done.
 
+## 12zp. Portfolio concentration note (F-099, 2026-12-04)
+
+- `lib/portfolio/concentration.ts` (pure, browser-safe): from the combined holdings, the largest priced holding's share
+  of the priced total; shown when the share is ≥ 50% and the total ≥ $100. Level "note" for a chain's coin or a
+  well-known asset (keys `native:` / `asset:`), "warning" otherwise, with a link to the token's security page.
+  Information only, never advice. No extra reads.
+
 ## 12zo. Liquidity add/remove history on the Market tab (F-115, 2026-12-04)
 
 - `lib/market/liquidity-history.ts` (pure): `liquidityHistory(changes, quoteReserve, now, coverage)` → counts, last add /

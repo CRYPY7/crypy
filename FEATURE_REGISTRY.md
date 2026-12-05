@@ -96,6 +96,9 @@ make). The checklist decides the order; this registry keeps the catalog statuses
 - **Batch Scanner extras, built 2026-12-04 (owner's choice, Batch Scanner Part B):** wallets that can't pay gas, ENS
   names for the scanned wallets, and "find other tokens these wallets hold" with "Add to scan" (plan limits per search
   and per day). See ARCHITECTURE.md §12d.
+- **Portfolio concentration warning, built 2026-12-04 (F-099 → Existing, owner's overnight list):** the Portfolio page
+  notes when one holding is half or more of the priced value, with a warning and a security-check link when it's a
+  token CRYPY doesn't know. Information, not advice. See ARCHITECTURE.md §12zp.
 - **Liquidity add/remove history, built 2026-12-04 (F-115 → Existing, owner's overnight list):** the Market tab
   summarises liquidity added and removed in the chosen pool's history and warns when much of the paired side left in
   the last 7 days (estimate, heuristic). See ARCHITECTURE.md §12zo.

@@ -42,6 +42,7 @@ Last updated: 2026-12-04
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
 | Batch Scanner: balances at a past date or block (Pro)   | ✅ Built 2026-12-04: archive reads; owner check with a Pro account after the update                |
+| F-099 Portfolio concentration warning                   | ✅ Built 2026-12-04: Portfolio note when one holding is half or more of the value                  |
 | F-115 Liquidity add/remove history                      | ✅ Built 2026-12-04: Market tab summary and large-removal warning (estimate)                       |
 | F-051 follow-ups: saved contacts, Overview card         | ✅ Built 2026-12-04: Watchlist contacts survive restarts; Overview card from saved activity        |
 | F-041 NFT approval discovery                            | ✅ Built 2026-12-04: single-item NFT approvals with revoke; live active case not yet seen          |
@@ -58,6 +59,24 @@ Last updated: 2026-12-04
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## F-099 Portfolio concentration warning: approach (2026-12-04, owner's overnight list)
+
+- **What:** on the Portfolio page, a note when one holding is half or more of the portfolio's priced value (total at
+  least $100): "{share} of this portfolio's value is in {symbol}". When that holding is not a chain's own coin and not
+  on CRYPY's checked list of well-known tokens, the note is a warning and links to the token's security page. The
+  text states a fact and a risk, never advice ("information, not investment advice").
+- **Data:** the combined holdings the page already computes (`combinePortfolio`); a pure rule in
+  `lib/portfolio/concentration.ts`. No extra reads.
+
+**Built (2026-12-04):** as planned. Files: `lib/portfolio/concentration.ts` (`concentration`, `isKnownHolding`),
+`modules/tools/portfolio/tracker.tsx` (note in the summary panel, `data-testid="portfolio-concentration"`); texts
+`utilities.portfolio.concentration*` in 7 languages. Tests: new `tests/unit/portfolio-concentration.test.ts` (3);
+`tests/e2e/portfolio.spec.ts` checks the note when the live total shows one. **Checks (owner's PC):** typecheck
+passed; lint passed; `pnpm test` 109 files passed, 20 skipped (919 passed); build passed; Playwright portfolio: 4
+passed, 2 failed — both "two wallets…" ("Top holdings" not shown yet: live balance reads still running), the same
+known failure recorded under F-051 (it fails on the commit before that work too). On re-run desktop passed; mobile
+failed the same way twice, before reaching the new check.
 
 ## F-115 Liquidity add/remove history: approach (2026-12-04, owner's overnight list)
 

@@ -5,6 +5,7 @@ import {
   Download,
   KeyRound,
   Pencil,
+  PieChart,
   Plus,
   RefreshCw,
   ShieldAlert,
@@ -19,6 +20,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } fr
 import { formatUsd } from "@/lib/format/money";
 import type { ChainHoldings } from "@/lib/portfolio/holdings";
 import { type WalletOverview, combinePortfolio, portfolioCsv } from "@/lib/portfolio/combine";
+import { concentration } from "@/lib/portfolio/concentration";
 import { checkWalletInput, cleanLabel } from "@/lib/portfolio/input";
 import { LIMITS } from "@/lib/plans/plans";
 import { usePlan } from "@/lib/plans/use-plan";
@@ -331,6 +333,7 @@ export default function PortfolioTracker({
     [data, loads],
   );
   const summary = useMemo(() => combinePortfolio(overviews), [overviews]);
+  const concentrated = useMemo(() => concentration(summary), [summary]);
   const loading = (data?.wallets ?? []).some((w) => !loads[w.address] || loads[w.address]!.status === "loading");
   const failed = (data?.wallets ?? []).filter((w) => loads[w.address]?.status === "error");
   const allLoaded = !!data && data.wallets.length > 0 && !loading && failed.length === 0;
@@ -614,6 +617,51 @@ export default function PortfolioTracker({
                 </li>
               ))}
             </ul>
+          </div>
+        )}
+
+        {concentrated && !loading && (
+          <div
+            role="note"
+            data-testid="portfolio-concentration"
+            data-level={concentrated.level}
+            className={cn(
+              "mt-5 flex items-start gap-2 rounded-xl border p-3 text-sm",
+              concentrated.level === "warning" ? "border-high/50 bg-high/8" : "border-border bg-muted/40",
+            )}
+          >
+            <PieChart
+              className={cn(
+                "mt-0.5 size-4 shrink-0",
+                concentrated.level === "warning" ? "text-high" : "text-muted-foreground",
+              )}
+              aria-hidden="true"
+            />
+            <div className="flex flex-col gap-1">
+              <p className="font-medium">
+                {fill(s.concentrationTitle!, {
+                  share: `${Math.round(concentrated.share * 100)}%`,
+                  symbol: concentrated.holding.symbol,
+                })}
+              </p>
+              <p className="text-muted-foreground">
+                {s.concentrationBody}{" "}
+                {concentrated.level === "warning" && (
+                  <>
+                    {s.concentrationUnknown}{" "}
+                    {concentrated.holding.link && (
+                      <a
+                        className="font-medium text-primary hover:underline"
+                        href={`${tokenPrefix}${concentrated.holding.link.chain}/${concentrated.holding.link.address}`}
+                      >
+                        {s.concentrationCheck}
+                      </a>
+                    )}
+                  </>
+                )}
+              </p>
+              <p className="text-xs text-muted-foreground">{s.concentrationNote}</p>
+            </div>
           </div>
         )}
 

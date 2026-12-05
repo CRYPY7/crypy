@@ -93,6 +93,9 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
 27. **Liquidity add/remove history (F-115)** (owner's overnight list 2026-12-04): ✅ built 2026-12-04 — Market tab
     summary of liquidity changes and a warning for large removals in the last 7 days (estimate). Chosen pool only.
 
+28. **Portfolio concentration warning (F-099)** (owner's overnight list 2026-12-04): ✅ built 2026-12-04 — a note on
+    the Portfolio page when one holding is half or more of the priced value; a warning for unknown tokens.
+
 ### Stage L — later
 
 The 156 "Later" rows of the checklist, among them: more EVM chains (R6), Token Market Stage 2 (long history),

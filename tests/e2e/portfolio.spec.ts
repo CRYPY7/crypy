@@ -64,6 +64,13 @@ test("two wallets: combined total, wallet rows, holdings, kept after reload, rem
   await expect(main.getByRole("heading", { name: "Top holdings" })).toBeVisible();
   await expect(main.getByRole("cell", { name: /^ETH/ }).first()).toBeVisible();
   await expect(main.getByText(/^Safe$/)).toHaveCount(0);
+  // F-099: shown only when one holding is at least half of the live total; when shown, it's information, not advice.
+  const concentrated = main.getByTestId("portfolio-concentration");
+  if ((await concentrated.count()) > 0) {
+    await expect(concentrated).toHaveAttribute("data-level", /^(warning|note)$/);
+    await expect(concentrated.getByText(/^\d+% of this portfolio's value is in /)).toBeVisible();
+    await expect(concentrated.getByText(/not investment advice/)).toBeVisible();
+  }
   // The last total is kept for "since you last looked", once every wallet shows fresh numbers. Since R2 a wallet can
   // show its stored balances first and the fresh ones a few seconds later (read again quietly), so this is awaited.
   await expect
