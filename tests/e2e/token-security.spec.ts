@@ -8,6 +8,12 @@ test("token page shows the security report with evidence labels and no safe verd
   await expect(main.getByText("Worked").first()).toBeVisible();
   await expect(main.getByRole("heading", { name: "What the owner can do" })).toBeVisible();
   await expect(main.getByText("Simulated").first()).toBeVisible();
+  // F-053: every kind of transfer restriction is listed with its state; CAKE's sale worked in the trade test.
+  const restrictions = main.getByTestId("token-restrictions");
+  await expect(main.getByRole("heading", { name: "Transfer restrictions" })).toBeVisible();
+  await expect(restrictions.locator(":scope > li")).toHaveCount(7);
+  await expect(restrictions.getByText("The trade test bought, sent and sold without being refused.")).toBeVisible();
+  await expect(restrictions.getByText(/^(Seen in test|Possible|Not found|Not checked)$/).first()).toBeVisible();
   await expect(main.getByText(/never shows a token as "safe"/)).toBeVisible();
   await expect(main.getByText(/^Safe$/)).toHaveCount(0);
 });

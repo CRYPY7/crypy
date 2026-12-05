@@ -2673,6 +2673,7 @@
           "mint": "Đúc thêm token mới",
           "fees": "Thay đổi phí mua và bán",
           "blacklist": "Chặn ví giao dịch",
+          "whitelist": "Chỉ cho ví trong danh sách giao dịch",
           "pause": "Tạm dừng hoặc mở giao dịch",
           "limits": "Giới hạn lượng một ví có thể mua hoặc giữ",
           "cooldown": "Thêm thời gian chờ giữa các giao dịch",
@@ -2793,6 +2794,12 @@
             "risk": {
               "title": "Chủ sở hữu có thể chặn ví",
               "detail": "Ví bị chặn không thể giao dịch hay chuyển token."
+            }
+          },
+          "whitelist": {
+            "risk": {
+              "title": "Chủ sở hữu có thể giới hạn giao dịch cho ví trong danh sách",
+              "detail": "Ví không có trong danh sách có thể không mua hoặc bán được."
             }
           },
           "pause": {
@@ -2983,7 +2990,8 @@
           "mintable": "có thể đúc thêm",
           "proxy": "proxy có thể nâng cấp",
           "blacklist": "có thể chặn ví",
-          "renounced": "đã từ bỏ quyền sở hữu"
+          "renounced": "đã từ bỏ quyền sở hữu",
+          "whitelist": "danh sách trắng"
         },
         "diff": "{what}: CRYPY {ours}, {provider} {theirs}"
       },
@@ -3106,7 +3114,75 @@
         },
         "tiny": "Thêm {count, plural, one {# người nắm giữ} other {# người nắm giữ}}, mỗi người dưới 0,05% (cộng lại {share}), được tính trong mọi tổng."
       },
-      "notOnChain": "Kiểm tra bảo mật token chưa có trên {chain}: CRYPY sẽ bổ sung khi phép thử giao dịch và kiểm tra thanh khoản được xác minh ở đó. Thông tin token ở trên được đọc từ mạng."
+      "notOnChain": "Kiểm tra bảo mật token chưa có trên {chain}: CRYPY sẽ bổ sung khi phép thử giao dịch và kiểm tra thanh khoản được xác minh ở đó. Thông tin token ở trên được đọc từ mạng.",
+      "restrictions": {
+        "title": "Hạn chế chuyển token",
+        "intro": "Các cách token này có thể ngăn người nắm giữ bán hoặc gửi nó, dựa trên giao dịch thử, mã hợp đồng và {provider}.",
+        "state": {
+          "observed": "Thấy trong thử nghiệm",
+          "possible": "Có thể",
+          "not-found": "Không thấy",
+          "not-checked": "Chưa kiểm tra"
+        },
+        "kind": {
+          "sell": {
+            "title": "Bị chặn bán hoặc gửi",
+            "about": "Token từ chối một lệnh bán hoặc một lần chuyển."
+          },
+          "blacklist": {
+            "title": "Danh sách đen",
+            "about": "Ví trong danh sách chặn không thể giao dịch hay chuyển token."
+          },
+          "whitelist": {
+            "title": "Chỉ giao dịch theo danh sách trắng",
+            "about": "Chỉ ví trong danh sách cho phép mới giao dịch được, ít nhất trong một thời gian."
+          },
+          "limits": {
+            "title": "Giới hạn mỗi giao dịch hoặc mỗi ví",
+            "about": "Giao dịch vượt một mức bị từ chối, hoặc một ví không thể giữ quá một giới hạn."
+          },
+          "cooldown": {
+            "title": "Thời gian chờ giữa các giao dịch",
+            "about": "Ví phải chờ trước khi giao dịch tiếp."
+          },
+          "tradingSwitch": {
+            "title": "Công tắc bật/tắt giao dịch",
+            "about": "Giao dịch có thể bị giữ đóng hoặc bị tắt."
+          },
+          "pause": {
+            "title": "Có thể tạm dừng chuyển",
+            "about": "Mọi lần chuyển có thể bị tạm dừng."
+          }
+        },
+        "evidence": {
+          "tradeBlocked": {
+            "sell": "Lệnh bán trong giao dịch thử bị từ chối.",
+            "transfer": "Lần chuyển giữa hai ví trong giao dịch thử bị từ chối."
+          },
+          "tradeOk": "Giao dịch thử đã mua, gửi và bán mà không bị từ chối.",
+          "source": "Trong mã nguồn đã công bố: {functions}.",
+          "code": "Tìm thấy trong mã đã biên dịch: {functions}.",
+          "externalYes": "{provider} báo: {what}.",
+          "externalNo": "{provider} không báo điều này ({what}: không)."
+        },
+        "external": {
+          "honeypot": "honeypot (không bán được)",
+          "cannotSellAll": "không bán được toàn bộ số dư",
+          "cannotBuy": "không mua được",
+          "blacklist": "có danh sách đen",
+          "whitelist": "có danh sách trắng",
+          "antiWhale": "có giới hạn mỗi giao dịch hoặc mỗi ví",
+          "antiWhaleModifiable": "các giới hạn đó có thể thay đổi",
+          "tradingCooldown": "có thời gian chờ giữa các giao dịch",
+          "transferPausable": "việc chuyển có thể bị tạm dừng"
+        },
+        "sourceChip": "Mã nguồn đã xác minh",
+        "sourceTip": "Đọc từ mã nguồn đã công bố và khớp trên Sourcify. Cho thấy hàm tồn tại và ai có thể gọi, không cho thấy hàm có được dùng hay không.",
+        "codeNone": "Không tìm thấy hàm phù hợp trong mã của hợp đồng.",
+        "noEvidence": "Chưa kiểm tra: giao dịch thử không chạy được và không có câu trả lời từ bên ngoài.",
+        "note": "“Không thấy” nghĩa là không kiểm tra nào ở đây tìm thấy, không có nghĩa token an toàn. Chủ sở hữu có thể đổi cài đặt sau khi kiểm tra.",
+        "noProvider": "{provider} không có câu trả lời cho token này."
+      }
     },
     "tabs": {
       "label": "Các phần của địa chỉ",

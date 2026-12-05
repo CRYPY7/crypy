@@ -82,6 +82,9 @@ Next: Stage P (#10–#13) once its gate is met (legal and tax advice, Safe walle
 23. **Risky contracts check (F-049)** (owner's overnight list 2026-12-04): ✅ built 2026-12-04 — Activity tab card for
     history addresses and tokens on drainer / scam lists. Not yet: unverified or very new contacts, exploited
     protocols (needs a free list with checked addresses).
+24. **Transfer restrictions check (F-053)** (owner's overnight list 2026-12-04): ✅ built 2026-12-04 — Token
+    Security card: sell block, blacklist, whitelist, max tx / wallet, cooldown, trading switch, pause, each with trade
+    test / source / code / GoPlus evidence. Not yet: current limit values.
 
 ### Stage L — later
 

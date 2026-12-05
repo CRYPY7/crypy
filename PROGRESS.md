@@ -42,6 +42,7 @@ Last updated: 2026-12-04
 | Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
 | Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
 | Batch Scanner: balances at a past date or block (Pro)   | ✅ Built 2026-12-04: archive reads; owner check with a Pro account after the update                |
+| F-053 Transfer restrictions check                       | ✅ Built 2026-12-04: Token Security card, 7 kinds with labelled evidence                           |
 | F-049 Risky contracts check                             | ✅ Built 2026-12-04: Activity tab card from drainer/scam lists, heuristic                          |
 | Transaction explainer part 2 (F-034, F-033)             | ✅ Built 2026-12-04: /tx app names, batch calls, risky calls flagged                               |
 | F-051 Suspicious transfer warnings (address poisoning)  | ✅ Built 2026-12-04: Activity, Portfolio activity, /tx warning, Watchlist alert; owner check live  |
@@ -54,6 +55,31 @@ Last updated: 2026-12-04
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## F-053 Transfer restrictions check: approach (2026-12-04, owner's overnight list)
+
+- **What:** a "Transfer restrictions" card in Token Security, one row per kind of restriction that can stop a holder
+  from selling or sending: selling blocked (the trade test), blacklist, whitelist-only trading, max transaction /
+  max wallet limits, cooldowns between trades, a trading on/off switch, and pausable transfers.
+- **Evidence per row, each labelled:** the trade test (simulated, observed in a read-only call), functions read from
+  verified source with who may call them (verified source, but whether they're used is still a possibility), functions
+  found in compiled code (heuristic), and GoPlus's fields (`is_blacklisted`, `is_whitelisted`, `transfer_pausable`,
+  `trading_cooldown`, `is_anti_whale`, `anti_whale_modifiable`, `cannot_sell_all`, `cannot_buy`) shown with GoPlus's
+  name. A row with nothing found says "not found in these checks", never "safe"; a row nobody could check is
+  "not checked".
+- **Data:** only what the token check already reads (code, Sourcify source, trade simulation, the GoPlus answer it
+  already fetches). New: whitelist function names in the code/source lists, and the trading switch is split from
+  pause by name. No extra network reads, no paid API. GoPlus fields are optional, so saved answers keep working.
+- **Not in scope:** reading the current value of each limit (max-tx amounts, cooldown seconds) from storage, since
+  names and storage layouts vary per contract.
+
+**Built (2026-12-04):** `lib/security/restrictions.ts` (pure `transferRestrictions`) and a "Transfer restrictions"
+card under the trade test in `components/entity/token-security.tsx` (7 rows, state chip, one evidence line per
+source with its label). GoPlus's restriction fields parsed in `server/security/external.ts`; new `whitelist` owner
+power in `bytecode.ts` and `source.ts` (also shown in the owner card and compared with GoPlus). Texts in 7 languages.
+Tests: new `tests/unit/token-restrictions.test.ts` (9); `tests/e2e/token-security.spec.ts` checks the card on CAKE.
+**Checks (owner's PC):** typecheck passed; lint passed; `pnpm test` 105 files passed, 20 skipped (903 passed, 140
+skipped); build passed; Playwright token-security: 8 passed.
 
 ## F-049 Risky contracts check: approach (2026-12-04, owner's overnight list)
 

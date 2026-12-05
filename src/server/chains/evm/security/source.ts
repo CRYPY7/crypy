@@ -28,6 +28,10 @@ const NAME_RULES: { power: Exclude<OwnerPower, "selfdestruct">; test: RegExp }[]
     test: /^(?!.*(lister|listers)$).*(black ?list|blocklist|^setBots?$|^addBots?$|blockAddress|^ban\w*)/i,
   },
   {
+    power: "whitelist",
+    test: /^(set|add|remove|update|enable|disable|toggle)\w*(white ?list|allow ?list)\w*$|^(white|allow)list\w*$/i,
+  },
+  {
     power: "pause",
     test: /^(pause|setPaused|pauseTrading|enableTrading|openTrading|startTrading|launch|setTrading\w*|tradingStatus|setTradingOpen|toggleTrading)$/i,
   },

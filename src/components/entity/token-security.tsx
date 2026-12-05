@@ -9,6 +9,7 @@ import {
   FlaskConical,
   Info,
   ListChecks,
+  OctagonMinus,
   ShieldAlert,
   ShieldCheck,
   Users,
@@ -18,6 +19,7 @@ import type { Locale } from "@/i18n/locales";
 import { formatAmount, shortenId } from "@/lib/format/amount";
 import { localePath } from "@/lib/routes";
 import { pct } from "@/lib/security/evaluate";
+import { type Restriction, type RestrictionEvidence, transferRestrictions } from "@/lib/security/restrictions";
 import type { CheckClass, SecurityCheck, SecurityReport } from "@/lib/security/types";
 import { cn } from "@/lib/utils";
 import { dexDeployments } from "@/server/chains/evm/security/dex-registry";
@@ -322,6 +324,7 @@ export async function TokenSecurityReportView({
       <div className="grid items-start gap-4 lg:grid-cols-[1.4fr_1fr]">
         <div className="flex flex-col gap-4">
           <TradeCard t={t} report={report} locale={locale} dexes={dexes} />
+          <RestrictionsCard t={t} report={report} />
           <OwnerCard t={t} report={report} locale={locale} />
           <ChecksCard t={t} checks={checks} />
         </div>
@@ -432,6 +435,95 @@ function TradeCard({ t, report, locale, dexes }: { t: T; report: SecurityReport;
           )}
         </p>
       )}
+    </Card>
+  );
+}
+
+const restrictionTone: Record<Restriction["state"], string> = {
+  observed: severityTone.critical,
+  possible: severityTone.medium,
+  "not-found": severityTone.pass,
+  "not-checked": severityTone.unchecked,
+};
+
+export function evidenceText(t: T, e: RestrictionEvidence): string {
+  const R = `${K}.restrictions.evidence`;
+  switch (e.source) {
+    case "trade":
+      return t(e.found ? `${R}.tradeBlocked.${e.step}` : `${R}.tradeOk`);
+    case "source":
+    case "code": {
+      let text = t(`${R}.${e.source}`, { functions: e.functions.join(", ") });
+      if (e.access) text += ` ${t(`${K}.owner.whoCalls`, { access: t(`${K}.owner.access.${e.access}`) })}.`;
+      if (e.usable === "no") text += ` ${t(`${K}.owner.notUsable`)}`;
+      if (e.usable === "contract") text += ` ${t(`${K}.owner.byContract`)}`;
+      return text;
+    }
+    case "external":
+      return t(e.found ? `${R}.externalYes` : `${R}.externalNo`, {
+        provider: e.provider,
+        what: t(`${K}.restrictions.external.${e.field}`),
+      });
+  }
+}
+
+/** F-053: what could stop a holder from selling or sending, per kind, with the evidence for each. */
+function RestrictionsCard({ t, report }: { t: T; report: SecurityReport }) {
+  const rows = transferRestrictions(report);
+  const provider = report.facts.external?.provider ?? "GoPlus";
+  const R = `${K}.restrictions`;
+  return (
+    <Card id="sec-restrictions" title={t(`${R}.title`)} icon={OctagonMinus}>
+      <p className="mb-2 text-sm text-muted-foreground">{t(`${R}.intro`, { provider })}</p>
+      <ul className="divide-y border-t" data-testid="token-restrictions">
+        {rows.map((row) => (
+          <li key={row.kind} className="flex items-start gap-3 py-3 text-sm" data-state={row.state}>
+            <span className="w-24 shrink-0">
+              <span
+                className={cn(
+                  "rounded-md px-2 py-0.5 text-xs font-semibold whitespace-nowrap",
+                  restrictionTone[row.state],
+                )}
+              >
+                {t(`${R}.state.${row.state}`)}
+              </span>
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold">{t(`${R}.kind.${row.kind}.title`)}</span>
+              <span className="block text-muted-foreground">{t(`${R}.kind.${row.kind}.about`)}</span>
+              {row.evidence.length > 0 ? (
+                <ul className="mt-1.5 flex flex-col gap-1">
+                  {row.evidence.map((e, i) => (
+                    <li key={i} className="flex flex-wrap items-start gap-x-2 gap-y-1 text-xs">
+                      {e.source === "source" ? (
+                        <span
+                          title={t(`${R}.sourceTip`)}
+                          className={cn(
+                            "shrink-0 rounded-full border px-2 py-0.5 text-[11px] leading-4 whitespace-nowrap",
+                            classTone.verified,
+                          )}
+                        >
+                          {t(`${R}.sourceChip`)}
+                        </span>
+                      ) : (
+                        <ClassChip t={t} cls={e.class} provider={e.source === "external" ? e.provider : undefined} />
+                      )}
+                      <bdi className="min-w-0 flex-1">{evidenceText(t, e)}</bdi>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <span className="mt-1 block text-xs text-muted-foreground">
+                  {t(row.state === "not-checked" ? `${R}.noEvidence` : `${R}.codeNone`)}
+                </span>
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-xs text-muted-foreground">
+        {t(`${R}.note`)} {!report.facts.external && t(`${R}.noProvider`, { provider })}
+      </p>
     </Card>
   );
 }

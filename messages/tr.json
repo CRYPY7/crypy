@@ -2673,6 +2673,7 @@
           "mint": "Yeni token basmak",
           "fees": "Alım ve satım ücretlerini değiştirmek",
           "blacklist": "Cüzdanların işlem yapmasını engellemek",
+          "whitelist": "Yalnızca listedeki cüzdanların işlem yapmasına izin verme",
           "pause": "Alım satımı duraklatmak veya açmak",
           "limits": "Bir cüzdanın alabileceği veya tutabileceği miktarı sınırlamak",
           "cooldown": "İşlemler arasına bekleme süresi eklemek",
@@ -2793,6 +2794,12 @@
             "risk": {
               "title": "Sahip cüzdanları engelleyebilir",
               "detail": "Engellenen cüzdanlar tokenla işlem yapamaz veya onu taşıyamaz."
+            }
+          },
+          "whitelist": {
+            "risk": {
+              "title": "Sahip, işlemleri listedeki cüzdanlarla sınırlayabilir",
+              "detail": "Listede olmayan cüzdanlar alım veya satım yapamayabilir."
             }
           },
           "pause": {
@@ -2983,7 +2990,8 @@
           "mintable": "basılabilir",
           "proxy": "yükseltilebilir proxy",
           "blacklist": "cüzdan engelleyebilir",
-          "renounced": "sahiplikten vazgeçilmiş"
+          "renounced": "sahiplikten vazgeçilmiş",
+          "whitelist": "beyaz liste"
         },
         "diff": "{what}: CRYPY {ours}, {provider} {theirs}"
       },
@@ -3106,7 +3114,75 @@
         },
         "tiny": "Her biri %0,05'ten az olan {count, plural, one {# sahip daha} other {# sahip daha}} (birlikte {share}), tüm toplamlara sayıldı."
       },
-      "notOnChain": "Token güvenlik kontrolleri {chain} üzerinde henüz kullanılamıyor: CRYPY, işlem testi ve likidite kontrolleri orada doğrulandığında bunları ekleyecek. Yukarıdaki token ayrıntıları zincirden okunur."
+      "notOnChain": "Token güvenlik kontrolleri {chain} üzerinde henüz kullanılamıyor: CRYPY, işlem testi ve likidite kontrolleri orada doğrulandığında bunları ekleyecek. Yukarıdaki token ayrıntıları zincirden okunur.",
+      "restrictions": {
+        "title": "Transfer kısıtlamaları",
+        "intro": "Bu tokenin bir sahibini satmaktan veya göndermekten alıkoyabileceği yollar: işlem testi, kontratın kodu ve {provider} verilerine göre.",
+        "state": {
+          "observed": "Testte görüldü",
+          "possible": "Olası",
+          "not-found": "Bulunmadı",
+          "not-checked": "Kontrol edilmedi"
+        },
+        "kind": {
+          "sell": {
+            "title": "Satış veya gönderim engelli",
+            "about": "Token bir satışı veya transferi reddediyor."
+          },
+          "blacklist": {
+            "title": "Kara liste",
+            "about": "Engel listesindeki cüzdanlar tokenle işlem yapamaz veya onu taşıyamaz."
+          },
+          "whitelist": {
+            "title": "Yalnızca beyaz listeyle işlem",
+            "about": "En azından bir süre yalnızca izin listesindeki cüzdanlar işlem yapabilir."
+          },
+          "limits": {
+            "title": "İşlem başına veya cüzdan başına üst sınır",
+            "about": "Belli bir büyüklüğün üstündeki işlemler reddedilir ya da bir cüzdan sınırdan fazlasını tutamaz."
+          },
+          "cooldown": {
+            "title": "İşlemler arası bekleme",
+            "about": "Bir cüzdan tekrar işlem yapmadan önce beklemek zorundadır."
+          },
+          "tradingSwitch": {
+            "title": "İşlem açma/kapama anahtarı",
+            "about": "İşlemler kapalı tutulabilir veya kapatılabilir."
+          },
+          "pause": {
+            "title": "Duraklatılabilir transferler",
+            "about": "Tüm transferler duraklatılabilir."
+          }
+        },
+        "evidence": {
+          "tradeBlocked": {
+            "sell": "İşlem testindeki satış reddedildi.",
+            "transfer": "İşlem testindeki iki cüzdan arası transfer reddedildi."
+          },
+          "tradeOk": "İşlem testi reddedilmeden aldı, gönderdi ve sattı.",
+          "source": "Yayımlanan kaynak kodda: {functions}.",
+          "code": "Derlenmiş kodda bulundu: {functions}.",
+          "externalYes": "{provider} bildiriyor: {what}.",
+          "externalNo": "{provider} bunu bildirmiyor ({what}: hayır)."
+        },
+        "external": {
+          "honeypot": "honeypot (satılamıyor)",
+          "cannotSellAll": "bakiyenin tamamı satılamıyor",
+          "cannotBuy": "satın alınamıyor",
+          "blacklist": "kara listesi var",
+          "whitelist": "beyaz listesi var",
+          "antiWhale": "işlem veya cüzdan başına üst sınırları var",
+          "antiWhaleModifiable": "bu sınırlar değiştirilebilir",
+          "tradingCooldown": "işlemler arası bekleme var",
+          "transferPausable": "transferler duraklatılabilir"
+        },
+        "sourceChip": "Doğrulanmış kaynak",
+        "sourceTip": "Sourcify'da yayımlanmış ve eşleşmiş kaynak koddan okundu. Fonksiyonun var olduğunu ve kimin çağırabileceğini gösterir, kullanılıp kullanılmadığını değil.",
+        "codeNone": "Kontratın kodunda eşleşen fonksiyon bulunmadı.",
+        "noEvidence": "Kontrol edilmedi: işlem testi çalışamadı ve dış kaynaktan yanıt yok.",
+        "note": "“Bulunmadı”, bu kontrollerin hiçbirinin bulamadığı anlamına gelir; tokenin güvenli olduğu anlamına gelmez. Sahipler kontrolden sonra ayarları değiştirebilir.",
+        "noProvider": "{provider} bu token için yanıt vermedi."
+      }
     },
     "tabs": {
       "label": "Adres bölümleri",

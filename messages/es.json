@@ -2673,6 +2673,7 @@
           "mint": "Emitir nuevos tokens",
           "fees": "Cambiar las comisiones de compra y venta",
           "blacklist": "Impedir que ciertas billeteras operen",
+          "whitelist": "Permitir operar solo a carteras de una lista",
           "pause": "Pausar o activar el trading",
           "limits": "Limitar cuánto puede comprar o tener una billetera",
           "cooldown": "Añadir tiempo de espera entre operaciones",
@@ -2793,6 +2794,12 @@
             "risk": {
               "title": "El dueño puede bloquear billeteras",
               "detail": "Las billeteras bloqueadas no pueden operar ni mover el token."
+            }
+          },
+          "whitelist": {
+            "risk": {
+              "title": "El propietario puede limitar el trading a carteras de una lista",
+              "detail": "Las carteras fuera de la lista quizá no puedan comprar ni vender."
             }
           },
           "pause": {
@@ -2983,7 +2990,8 @@
           "mintable": "puede emitir",
           "proxy": "proxy actualizable",
           "blacklist": "puede bloquear billeteras",
-          "renounced": "propiedad renunciada"
+          "renounced": "propiedad renunciada",
+          "whitelist": "lista blanca"
         },
         "diff": "{what}: CRYPY {ours}, {provider} {theirs}"
       },
@@ -3106,7 +3114,75 @@
         },
         "tiny": "{count, plural, one {# holder más} other {# holders más}} con menos del 0,05 % cada uno (el {share} en conjunto), contados en todos los totales."
       },
-      "notOnChain": "Las revisiones de seguridad de tokens todavía no están disponibles en {chain}: CRYPY las añade cuando su prueba de compraventa y sus revisiones de liquidez están verificadas ahí. Los datos del token de arriba se leen de la cadena."
+      "notOnChain": "Las revisiones de seguridad de tokens todavía no están disponibles en {chain}: CRYPY las añade cuando su prueba de compraventa y sus revisiones de liquidez están verificadas ahí. Los datos del token de arriba se leen de la cadena.",
+      "restrictions": {
+        "title": "Restricciones de transferencia",
+        "intro": "Formas en que este token podría impedir a un titular venderlo o enviarlo, según la prueba de trading, el código del contrato y {provider}.",
+        "state": {
+          "observed": "Visto en la prueba",
+          "possible": "Posible",
+          "not-found": "No encontrado",
+          "not-checked": "Sin comprobar"
+        },
+        "kind": {
+          "sell": {
+            "title": "Venta o envío bloqueados",
+            "about": "El token rechaza una venta o una transferencia."
+          },
+          "blacklist": {
+            "title": "Lista negra",
+            "about": "Las carteras de una lista de bloqueo no pueden operar ni mover el token."
+          },
+          "whitelist": {
+            "title": "Trading solo con lista blanca",
+            "about": "Solo las carteras de una lista permitida pueden operar, al menos durante un tiempo."
+          },
+          "limits": {
+            "title": "Máximo por transacción o por cartera",
+            "about": "Se rechazan operaciones por encima de un tamaño, o una cartera no puede tener más de un límite."
+          },
+          "cooldown": {
+            "title": "Espera entre operaciones",
+            "about": "Una cartera debe esperar antes de volver a operar."
+          },
+          "tradingSwitch": {
+            "title": "Interruptor de trading",
+            "about": "El trading puede mantenerse cerrado o apagarse."
+          },
+          "pause": {
+            "title": "Transferencias pausables",
+            "about": "Todas las transferencias pueden pausarse."
+          }
+        },
+        "evidence": {
+          "tradeBlocked": {
+            "sell": "Se rechazó la venta de la prueba de trading.",
+            "transfer": "Se rechazó la transferencia entre dos carteras de la prueba de trading."
+          },
+          "tradeOk": "La prueba de trading compró, envió y vendió sin ser rechazada.",
+          "source": "En el código fuente publicado: {functions}.",
+          "code": "Encontrado en el código compilado: {functions}.",
+          "externalYes": "{provider} informa: {what}.",
+          "externalNo": "{provider} no lo informa ({what}: no)."
+        },
+        "external": {
+          "honeypot": "honeypot (no se puede vender)",
+          "cannotSellAll": "no se puede vender todo el saldo",
+          "cannotBuy": "no se puede comprar",
+          "blacklist": "tiene lista negra",
+          "whitelist": "tiene lista blanca",
+          "antiWhale": "tiene límites de máximo por transacción o por cartera",
+          "antiWhaleModifiable": "esos límites se pueden cambiar",
+          "tradingCooldown": "tiene espera entre operaciones",
+          "transferPausable": "las transferencias se pueden pausar"
+        },
+        "sourceChip": "Código verificado",
+        "sourceTip": "Leído del código fuente publicado y verificado en Sourcify. Muestra que la función existe y quién puede llamarla, no si se usa.",
+        "codeNone": "No se encontraron funciones de este tipo en el código del contrato.",
+        "noEvidence": "Sin comprobar: la prueba de trading no pudo ejecutarse y no hay respuesta externa.",
+        "note": "«No encontrado» significa que ninguna de estas comprobaciones lo encontró, no que el token sea seguro. Los propietarios pueden cambiar ajustes después de una comprobación.",
+        "noProvider": "{provider} no tenía respuesta para este token."
+      }
     },
     "tabs": {
       "label": "Secciones de la dirección",

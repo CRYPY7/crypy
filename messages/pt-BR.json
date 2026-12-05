@@ -2673,6 +2673,7 @@
           "mint": "Emitir novos tokens",
           "fees": "Mudar as taxas de compra e venda",
           "blacklist": "Impedir carteiras de negociar",
+          "whitelist": "Permitir negociar só carteiras de uma lista",
           "pause": "Pausar ou liberar a negociação",
           "limits": "Limitar quanto uma carteira pode comprar ou ter",
           "cooldown": "Impor um tempo de espera entre negociações",
@@ -2793,6 +2794,12 @@
             "risk": {
               "title": "O dono pode bloquear carteiras",
               "detail": "Carteiras bloqueadas não podem negociar nem mover o token."
+            }
+          },
+          "whitelist": {
+            "risk": {
+              "title": "O dono pode limitar as negociações a carteiras de uma lista",
+              "detail": "Carteiras fora da lista podem não conseguir comprar ou vender."
             }
           },
           "pause": {
@@ -2983,7 +2990,8 @@
           "mintable": "pode emitir",
           "proxy": "proxy atualizável",
           "blacklist": "pode bloquear carteiras",
-          "renounced": "propriedade renunciada"
+          "renounced": "propriedade renunciada",
+          "whitelist": "lista branca"
         },
         "diff": "{what}: CRYPY {ours}, {provider} {theirs}"
       },
@@ -3106,7 +3114,75 @@
         },
         "tiny": "{count, plural, one {Mais # holder} other {Mais # holders}} com menos de 0,05% cada ({share} juntos), contados em todos os totais."
       },
-      "notOnChain": "As verificações de segurança de tokens ainda não estão disponíveis na {chain}: o CRYPY as acrescenta quando o teste de negociação e as verificações de liquidez forem verificados lá. Os detalhes do token acima são lidos da rede."
+      "notOnChain": "As verificações de segurança de tokens ainda não estão disponíveis na {chain}: o CRYPY as acrescenta quando o teste de negociação e as verificações de liquidez forem verificados lá. Os detalhes do token acima são lidos da rede.",
+      "restrictions": {
+        "title": "Restrições de transferência",
+        "intro": "Formas como este token poderia impedir um detentor de vendê-lo ou enviá-lo, pelo teste de negociação, pelo código do contrato e pela {provider}.",
+        "state": {
+          "observed": "Visto no teste",
+          "possible": "Possível",
+          "not-found": "Não encontrado",
+          "not-checked": "Não verificado"
+        },
+        "kind": {
+          "sell": {
+            "title": "Venda ou envio bloqueados",
+            "about": "O token recusa uma venda ou uma transferência."
+          },
+          "blacklist": {
+            "title": "Lista negra",
+            "about": "Carteiras numa lista de bloqueio não podem negociar nem mover o token."
+          },
+          "whitelist": {
+            "title": "Negociação só com lista branca",
+            "about": "Só carteiras de uma lista permitida podem negociar, ao menos por um tempo."
+          },
+          "limits": {
+            "title": "Máximo por transação ou por carteira",
+            "about": "Negociações acima de um tamanho são recusadas, ou uma carteira não pode ter mais que um limite."
+          },
+          "cooldown": {
+            "title": "Espera entre negociações",
+            "about": "Uma carteira precisa esperar antes de negociar de novo."
+          },
+          "tradingSwitch": {
+            "title": "Liga/desliga das negociações",
+            "about": "As negociações podem ficar fechadas ou ser desligadas."
+          },
+          "pause": {
+            "title": "Transferências pausáveis",
+            "about": "Todas as transferências podem ser pausadas."
+          }
+        },
+        "evidence": {
+          "tradeBlocked": {
+            "sell": "A venda do teste de negociação foi recusada.",
+            "transfer": "A transferência entre duas carteiras do teste de negociação foi recusada."
+          },
+          "tradeOk": "O teste de negociação comprou, enviou e vendeu sem ser recusado.",
+          "source": "No código-fonte publicado: {functions}.",
+          "code": "Encontrado no código compilado: {functions}.",
+          "externalYes": "{provider} informa: {what}.",
+          "externalNo": "{provider} não informa isso ({what}: não)."
+        },
+        "external": {
+          "honeypot": "honeypot (não dá para vender)",
+          "cannotSellAll": "não dá para vender o saldo inteiro",
+          "cannotBuy": "não dá para comprar",
+          "blacklist": "tem lista negra",
+          "whitelist": "tem lista branca",
+          "antiWhale": "tem limites de máximo por transação ou por carteira",
+          "antiWhaleModifiable": "esses limites podem ser alterados",
+          "tradingCooldown": "tem espera entre negociações",
+          "transferPausable": "as transferências podem ser pausadas"
+        },
+        "sourceChip": "Código verificado",
+        "sourceTip": "Lido do código-fonte publicado e conferido no Sourcify. Mostra que a função existe e quem pode chamá-la, não se é usada.",
+        "codeNone": "Nenhuma função desse tipo foi encontrada no código do contrato.",
+        "noEvidence": "Não verificado: o teste de negociação não pôde rodar e não há resposta externa.",
+        "note": "“Não encontrado” quer dizer que nenhuma destas verificações encontrou, não que o token seja seguro. Os donos podem mudar configurações depois de uma verificação.",
+        "noProvider": "A {provider} não tinha resposta para este token."
+      }
     },
     "tabs": {
       "label": "Seções do endereço",

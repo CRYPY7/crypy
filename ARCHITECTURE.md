@@ -1369,6 +1369,19 @@ Texts in `hardwareWallets.*`; footer link `nav.hardwareWallets`; sitemap entry.
   Permit2. `cachedApprovals` is tagged `approvalsTag(owner)`; the status route calls `revalidateTag(tag, { expire: 0 })`
   once when the job is done.
 
+## 12zl. Transfer restrictions in Token Security (F-053, 2026-12-04)
+
+- `lib/security/restrictions.ts` (pure): `transferRestrictions(report)` → one row per kind (`sell`, `blacklist`,
+  `whitelist`, `limits`, `cooldown`, `tradingSwitch`, `pause`) with its evidence and a state: `observed` (the trade
+  test was refused), `possible` (a function or an outside "yes"), `not-found` or `not-checked`. Never a pass.
+- Evidence classes: trade test = simulated; functions in Sourcify-verified source = verified (with who may call them);
+  functions found by selector in compiled code = heuristic; GoPlus fields (`is_whitelisted`, `transfer_pausable`,
+  `trading_cooldown`, `is_anti_whale`, `anti_whale_modifiable`, `cannot_sell_all`, `cannot_buy`, plus honeypot and
+  blacklist) = external, parsed into the optional `ExternalFacts.restrictions` (older saved answers lack it).
+- New owner power `whitelist` (bytecode signatures + source name rule, severity medium); the trading switch is split
+  from `pause` by function name. The card `RestrictionsCard` sits under the trade test. No extra network reads.
+- Not covered: the current values of limits and cooldowns (storage layouts vary per contract).
+
 ## 12zk. Risky contacts on the Activity tab (F-049, 2026-12-04)
 
 - `lib/activity/risky.ts` (pure): `contactsToCheck(owner, transfers)` (counterparties and token contracts, unique,

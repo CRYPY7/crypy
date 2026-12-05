@@ -59,6 +59,15 @@ export function parseGoPlus(entry: Record<string, unknown>, fetchedAt: number): 
       typeof entry.creator_address === "string" && /^0x[0-9a-fA-F]{40}$/.test(entry.creator_address)
         ? entry.creator_address
         : null,
+    restrictions: {
+      whitelist: flag(entry.is_whitelisted),
+      transferPausable: flag(entry.transfer_pausable),
+      tradingCooldown: flag(entry.trading_cooldown),
+      antiWhale: flag(entry.is_anti_whale),
+      antiWhaleModifiable: flag(entry.anti_whale_modifiable),
+      cannotSellAll: flag(entry.cannot_sell_all),
+      cannotBuy: flag(entry.cannot_buy),
+    },
     holders: holdersList.length
       ? {
           count: Number.isFinite(count) && entry.holder_count !== "" ? count : null,

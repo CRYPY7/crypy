@@ -2673,6 +2673,7 @@
           "mint": "Mint new tokens",
           "fees": "Change buy and sell fees",
           "blacklist": "Block wallets from trading",
+          "whitelist": "Allow only listed wallets to trade",
           "pause": "Pause or enable trading",
           "limits": "Limit how much a wallet can buy or hold",
           "cooldown": "Add waiting time between trades",
@@ -2793,6 +2794,12 @@
             "risk": {
               "title": "Owner can block wallets",
               "detail": "Blocked wallets can't trade or move the token."
+            }
+          },
+          "whitelist": {
+            "risk": {
+              "title": "Owner can limit trading to listed wallets",
+              "detail": "Wallets not on the list may be unable to buy or sell."
             }
           },
           "pause": {
@@ -2983,7 +2990,8 @@
           "mintable": "can mint",
           "proxy": "upgradeable proxy",
           "blacklist": "can block wallets",
-          "renounced": "ownership renounced"
+          "renounced": "ownership renounced",
+          "whitelist": "whitelist"
         },
         "diff": "{what}: CRYPY {ours}, {provider} {theirs}"
       },
@@ -3106,7 +3114,75 @@
         },
         "tiny": "{count, plural, one {# more holder} other {# more holders}} with under 0.05% each ({share} together), counted in every total."
       },
-      "notOnChain": "Token Security checks aren't available on {chain} yet: CRYPY adds them once its trade test and liquidity checks are verified there. The token's details above are read from the chain."
+      "notOnChain": "Token Security checks aren't available on {chain} yet: CRYPY adds them once its trade test and liquidity checks are verified there. The token's details above are read from the chain.",
+      "restrictions": {
+        "title": "Transfer restrictions",
+        "intro": "Ways this token could stop a holder from selling or sending it, from the trade test, the contract's code and {provider}.",
+        "state": {
+          "observed": "Seen in test",
+          "possible": "Possible",
+          "not-found": "Not found",
+          "not-checked": "Not checked"
+        },
+        "kind": {
+          "sell": {
+            "title": "Selling or sending blocked",
+            "about": "The token refuses a sale or a transfer."
+          },
+          "blacklist": {
+            "title": "Blacklist",
+            "about": "Wallets on a block list can't trade or move the token."
+          },
+          "whitelist": {
+            "title": "Whitelist-only trading",
+            "about": "Only wallets on an allow list can trade, at least for a while."
+          },
+          "limits": {
+            "title": "Max transaction or max wallet",
+            "about": "Trades above a size are refused, or a wallet can't hold more than a limit."
+          },
+          "cooldown": {
+            "title": "Cooldown between trades",
+            "about": "A wallet has to wait before it can trade again."
+          },
+          "tradingSwitch": {
+            "title": "Trading on/off switch",
+            "about": "Trading can be kept closed or switched off."
+          },
+          "pause": {
+            "title": "Pausable transfers",
+            "about": "All transfers can be paused."
+          }
+        },
+        "evidence": {
+          "tradeBlocked": {
+            "sell": "The trade test's sale was refused.",
+            "transfer": "The trade test's transfer between two wallets was refused."
+          },
+          "tradeOk": "The trade test bought, sent and sold without being refused.",
+          "source": "In the published source: {functions}.",
+          "code": "Found in the compiled code: {functions}.",
+          "externalYes": "{provider} reports: {what}.",
+          "externalNo": "{provider} doesn't report it ({what}: no)."
+        },
+        "external": {
+          "honeypot": "honeypot (can't sell)",
+          "cannotSellAll": "can't sell the whole balance",
+          "cannotBuy": "can't be bought",
+          "blacklist": "has a blacklist",
+          "whitelist": "has a whitelist",
+          "antiWhale": "has max transaction or max wallet limits",
+          "antiWhaleModifiable": "those limits can be changed",
+          "tradingCooldown": "has a trading cooldown",
+          "transferPausable": "transfers can be paused"
+        },
+        "sourceChip": "Verified source",
+        "sourceTip": "Read from source code published and matched on Sourcify. It shows the function exists and who may call it, not whether it is used.",
+        "codeNone": "No matching functions found in the contract's code.",
+        "noEvidence": "Not checked: the trade test couldn't run and no outside answer is available.",
+        "note": "\"Not found\" means none of these checks found it, not that the token is safe. Owners can change settings after a check.",
+        "noProvider": "{provider} had no answer for this token."
+      }
     },
     "tabs": {
       "label": "Address sections",

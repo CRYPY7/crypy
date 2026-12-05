@@ -75,6 +75,7 @@ const POWER_SEVERITY: Record<OwnerPower, Severity> = {
   mint: "high",
   fees: "high",
   blacklist: "high",
+  whitelist: "medium",
   pause: "medium",
   limits: "medium",
   cooldown: "low",
@@ -343,6 +344,14 @@ export function compare(facts: TokenSecurityFacts): Comparison | null {
     theirs: ext.blacklist === null ? null : yesNo(ext.blacklist),
     same: eq,
   });
+  const whitelist = ext.restrictions?.whitelist ?? null;
+  if (whitelist !== null)
+    rows.push({
+      id: "whitelist",
+      ours: yesNo(facts.powers.some((p) => p.power === "whitelist")),
+      theirs: yesNo(whitelist),
+      same: eq,
+    });
   if (facts.owner.owner !== null) {
     rows.push({
       id: "renounced",

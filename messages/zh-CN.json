@@ -2673,6 +2673,7 @@
           "mint": "增发新代币",
           "fees": "更改买卖费用",
           "blacklist": "禁止钱包交易",
+          "whitelist": "只允许名单内的钱包交易",
           "pause": "暂停或开启交易",
           "limits": "限制钱包可买入或持有的数量",
           "cooldown": "在交易之间增加等待时间",
@@ -2793,6 +2794,12 @@
             "risk": {
               "title": "所有者可以封锁钱包",
               "detail": "被封锁的钱包无法交易或转移该代币。"
+            }
+          },
+          "whitelist": {
+            "risk": {
+              "title": "所有者可以把交易限制为名单内的钱包",
+              "detail": "不在名单上的钱包可能无法买入或卖出。"
             }
           },
           "pause": {
@@ -2983,7 +2990,8 @@
           "mintable": "可增发",
           "proxy": "可升级代理",
           "blacklist": "可封锁钱包",
-          "renounced": "已放弃所有权"
+          "renounced": "已放弃所有权",
+          "whitelist": "白名单"
         },
         "diff": "{what}：CRYPY {ours}，{provider} {theirs}"
       },
@@ -3106,7 +3114,75 @@
         },
         "tiny": "另有 {count, plural, one {# 个持有者} other {# 个持有者}}每个低于 0.05%（合计 {share}），已计入所有合计。"
       },
-      "notOnChain": "{chain} 上暂不提供代币安全检查：CRYPY 会在其交易测试和流动性检查在那里验证后加入。上方的代币详情从链上读取。"
+      "notOnChain": "{chain} 上暂不提供代币安全检查：CRYPY 会在其交易测试和流动性检查在那里验证后加入。上方的代币详情从链上读取。",
+      "restrictions": {
+        "title": "转账限制",
+        "intro": "根据交易测试、合约代码和 {provider} 的数据，列出这个代币可能阻止持有者卖出或转出的方式。",
+        "state": {
+          "observed": "测试中出现",
+          "possible": "可能",
+          "not-found": "未发现",
+          "not-checked": "未检查"
+        },
+        "kind": {
+          "sell": {
+            "title": "卖出或转出被阻止",
+            "about": "代币拒绝卖出或转账。"
+          },
+          "blacklist": {
+            "title": "黑名单",
+            "about": "被列入封锁名单的钱包无法交易或转移代币。"
+          },
+          "whitelist": {
+            "title": "仅限白名单交易",
+            "about": "只有允许名单内的钱包可以交易，至少在一段时间内如此。"
+          },
+          "limits": {
+            "title": "单笔或单钱包上限",
+            "about": "超过一定规模的交易会被拒绝，或钱包持有量不能超过上限。"
+          },
+          "cooldown": {
+            "title": "交易冷却时间",
+            "about": "钱包需要等待一段时间才能再次交易。"
+          },
+          "tradingSwitch": {
+            "title": "交易开关",
+            "about": "交易可以保持关闭或被关闭。"
+          },
+          "pause": {
+            "title": "可暂停转账",
+            "about": "所有转账都可以被暂停。"
+          }
+        },
+        "evidence": {
+          "tradeBlocked": {
+            "sell": "交易测试中的卖出被拒绝。",
+            "transfer": "交易测试中两个钱包之间的转账被拒绝。"
+          },
+          "tradeOk": "交易测试完成了买入、转账和卖出，没有被拒绝。",
+          "source": "已发布的源代码中：{functions}。",
+          "code": "在编译后的代码中找到：{functions}。",
+          "externalYes": "{provider} 报告：{what}。",
+          "externalNo": "{provider} 未报告（{what}：否）。"
+        },
+        "external": {
+          "honeypot": "貔貅盘（无法卖出）",
+          "cannotSellAll": "无法卖出全部余额",
+          "cannotBuy": "无法买入",
+          "blacklist": "有黑名单",
+          "whitelist": "有白名单",
+          "antiWhale": "有单笔或单钱包上限",
+          "antiWhaleModifiable": "这些上限可以修改",
+          "tradingCooldown": "有交易冷却时间",
+          "transferPausable": "转账可以被暂停"
+        },
+        "sourceChip": "已验证源码",
+        "sourceTip": "读取自在 Sourcify 上发布并匹配的源代码。它说明该函数存在以及谁可以调用，不说明是否被使用。",
+        "codeNone": "在合约代码中没有找到相应函数。",
+        "noEvidence": "未检查：交易测试无法运行，也没有外部数据。",
+        "note": "“未发现”表示这些检查都没有发现，并不表示代币安全。所有者可以在检查后更改设置。",
+        "noProvider": "{provider} 没有该代币的数据。"
+      }
     },
     "tabs": {
       "label": "地址分区",

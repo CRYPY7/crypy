@@ -85,7 +85,8 @@ export interface TradeFacts {
   feeRejected?: number | null;
 }
 
-export type OwnerPower = "mint" | "fees" | "blacklist" | "pause" | "limits" | "cooldown" | "upgrade" | "selfdestruct";
+export type OwnerPower =
+  "mint" | "fees" | "blacklist" | "whitelist" | "pause" | "limits" | "cooldown" | "upgrade" | "selfdestruct";
 
 /** Who may call a function, read from verified source: the owner, a role, another named account, anyone, or not
  * recognised. */
@@ -214,6 +215,19 @@ export interface ExternalFacts {
   ownerRenounced: boolean | null;
   creator: string | null;
   holders: ExternalHolders | null;
+  /** Transfer restrictions the provider reports (F-053). Absent in answers saved before it was added. */
+  restrictions?: ExternalRestrictions;
+}
+
+/** GoPlus's transfer-restriction fields; null = not answered. */
+export interface ExternalRestrictions {
+  whitelist: boolean | null;
+  transferPausable: boolean | null;
+  tradingCooldown: boolean | null;
+  antiWhale: boolean | null;
+  antiWhaleModifiable: boolean | null;
+  cannotSellAll: boolean | null;
+  cannotBuy: boolean | null;
 }
 
 export interface TokenSecurityFacts {
