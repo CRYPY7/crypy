@@ -305,12 +305,13 @@ crypy/
 
 ## 8. Internationalization
 
-- 12 locales registered: en (default), wave 1 `es`, `pt-BR`, `zh-CN`, `ru`, `tr`, `vi` (owner decision 2026-11-23), and
-  later `ur`, `ar` (RTL), `hi`, `fr`, `de`. Each has a status in `src/i18n/locales.ts`:
+- The site offers 7 languages: en (default) and wave 1 `es`, `pt-BR`, `zh-CN`, `ru`, `tr`, `vi` (owner decision
+  2026-11-23). Owner decision 2026-12-06: no further languages for now; `ur`, `ar` (RTL), `hi`, `fr`, `de` stay
+  registered as hidden (`planned`) so the RTL support keeps working. Each has a status in `src/i18n/locales.ts`:
   - `complete`: indexed (sitemap, hreflang) and offered by language detection;
-  - `beta`: fully translated, in the language menu and footer, shows the "Beta translation" notice, `noindex`, not
-    in the sitemap or hreflang, never auto-detected; becomes `complete` after a native speaker's review;
-  - `planned`: hidden (reachable by URL for testing only).
+  - `beta`: fully translated, in the language menu and footer, `noindex`, not in the sitemap or hreflang, never
+    auto-detected. No label or notice is shown to visitors (owner rule 2026-12-06);
+  - `planned`: hidden (reachable by URL for testing only, with a "still being translated" notice).
 - Localized routes, `hreflang`, cookie → Accept-Language → en.
 - One dictionary per locale (`messages/<locale>.json`), deep-merged over English so missing keys fall back; ESLint `i18next/no-literal-string` blocks hard-coded UI text.
 - `pnpm i18n:check` (`scripts/check-translations.ts`, `messageShape()`): no unknown or wrongly typed keys anywhere; a
@@ -324,7 +325,7 @@ crypy/
   character as half a word.
 - Translations are resolved on the server (`next-intl/server` with `next/root-params`); client components receive ready-made strings as props, so no i18n code ships to the browser.
 - Pages are built in advance only for `builtLocales` (complete + Beta); hidden (planned) locales render on request.
-- `src/proxy.ts` redirects un-prefixed URLs using the saved `NEXT_LOCALE` cookie, then `Accept-Language`, choosing only `complete` locales. Unreviewed locales are reachable by URL for testing, show a notice and are `noindex`.
+- `src/proxy.ts` redirects un-prefixed URLs using the saved `NEXT_LOCALE` cookie, then `Accept-Language`, choosing only `complete` locales. Other locales are reachable by URL and are `noindex`.
 - RTL via logical utilities; `TechnicalText` for addresses/hashes of every family.
 - bigint-safe amounts with per-asset decimals; `Intl` formatting.
 - Fonts: Inter (all subsets self-hosted, incl. Cyrillic and Vietnamese) for text; Space Grotesk headings, switched to Inter for Russian (`:root:lang(ru)`, no Cyrillic in Space Grotesk); Chinese uses system fonts. Later: Urdu Nastaliq for text, Naskh for tables.
@@ -498,7 +499,9 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000   # production: https://crypy.org
 
 ## 12. Known limitations
 
-- V1 implements only the EVM family (Ethereum, BNB Chain); other chains are shown only after their adapter passes contract tests and verification.
+- Only the EVM family is implemented: Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea
+  (`config/chains.ts`; which tools run on each follows its capabilities). Other families are shown only after their
+  adapter passes the shared adapter tests and verification.
 - Feature parity across families is not possible (e.g. Bitcoin has no token approvals); unsupported features are hidden or labelled per chain.
 - Provider coverage limits token discovery, prices and security findings; gaps are shown, never estimated.
 - Unknown addresses answer 404 (SEO Phase 1): `/<locale>/tools/<unknown>` and `/<locale>/learn/<unknown>` are
@@ -866,7 +869,8 @@ DEX decoders, per chain family:                      (one per DEX design)
 - Watchlist: `lib/watchlist/rules.ts` (zod rules and defaults, 10 items), `server/services/watchlist.ts`,
   `/api/v1/watchlist` and `/api/v1/watchlist/{id}`. Watch items keep `chain` empty for addresses (every chain).
 - UI: `modules/tools/watchlist/widget.tsx` lazy-loads `panel.tsx`; the personal part loads only in the browser after
-  the session check. Tool status `beta` = working page with a named missing part (sidebar label "Beta").
+  the session check. Tool status `beta` = working page with a named missing part (no label for visitors since
+  2026-12-06; only `soon` tools carry a sidebar label).
 - Single-server for now: the background checker (Part 3) runs in the always-on server process.
 
 ## 12k. Alerts (M8 Part 3)
@@ -1006,7 +1010,9 @@ DEX decoders, per chain family:                      (one per DEX design)
   and `/search` route there too).
 - Outage drill (`server/fault.ts`): `CRYPY_FAULT_CHAINS` (staging: chains down for everyone) and `CRYPY_FAULT_FILE`
   (browser tests: lines `chain` or `chain:address` = down, `slow:chain:address` = 4 s late), both operator-only
-  settings; never set in production.
+  settings; never set in production. A balance reading kept in memory for a page's reload (`fresh-or-saved.ts`,
+  60 s) that finished before the drill file changed is dropped for a drilled chain and address
+  (`chainDrilledSince`, `forgetKeptReading`), so a drill set right after a visit is seen at once.
 - Date → block (`server/chains/evm/block-time.ts`, B-014): header reads in parallel rounds (newest; block 1 and
   decades back; then the interpolated block ±1, ±8, ±64 steps of 1/256 of the bracket) until two neighbouring
   blocks remain; about 5 rounds.
@@ -1551,6 +1557,29 @@ current)` (lib/security/control-history.ts, pure) halves the range between block
   `scripts/tx-fixture.mjs <chain> <hash> <name>`): Uniswap v3 (SwapRouter02 multicall), Universal Router ETH swap,
   1inch v6 swap, Aave v3 supply and ETH gateway deposit, three Seaport trades, a Multicall3 `aggregate3Value` batch
   and a Safe MultiSend; e2e in `tests/e2e/tx.spec.ts` (Aave supply headline, Safe multi-send calls).
+
+## 12zz. Token Creator and Token Lock (branch `token-creator`, 2026-12-05/06; not deployed)
+
+- **Contracts** (`contracts/token-creator/`, Foundry, solc 0.8.39): fixed templates (standard and tax token, no hidden
+  mint, blacklist, pause or tax switch), the factories that deploy them, and the Token/LP Lock. A shared fee base sends
+  the exact fee to the treasury in the same transaction; an EIP-712 Pro pass can lower it; a guardian can pause new
+  creations; fee changes wait 48 hours (timelock); `ABSOLUTE_MAX_FEE` is 1 coin. Deploy script:
+  `script/DeployCrypyFactories.s.sol` (per-chain fees, Safe owner check on mainnets, chains whose fees aren't approved
+  are refused). Launch steps: `MAINNET-LAUNCH.md`.
+- **Config** (`config/token-creator.ts`): deployments per network (empty until the owner deploys), fees for display,
+  test networks (`TOKEN_CREATOR_TESTNETS=on` only), `tcChainVisible`: Base and Arbitrum stay hidden until a factory or
+  lock address is set; Polygon is blocked by the 1-coin fee cap.
+- **Server** (`server/token-creator/`): `networks.ts` (mainnets through the provider rotation; testnets through their
+  public RPCs, never reaching other tools), `factories.ts` (fee, pause, pass support; 60 s), `reader.ts` (TokenCreated
+  events from CRYPY's factories only, never a browser's word), `store.ts`, `verify.ts` (Sourcify always; explorers only
+  when enabled), `facts.ts`, `made-with.ts` (scanner line only when the event and the template's code both match),
+  `transparency.ts` (Sourcify ticks; no tick without Sourcify's answer), `pass.ts` (server-signed Pro pass, key held by
+  the server only), `worker.ts` (one round a minute in the worker).
+- **Pages:** `/token-creator` (landing, `new`, `done`, `mine`, `guide`) and `/token-lock` (landing, `new`, `mine`,
+  `[chain]`), with APIs under `/api/v1/token-creator/*` and `/api/v1/token-lock/*`. The wallet signs every creation
+  and lock itself; the site never sends a transaction. After creating, `lib/token-creator/onchain.ts` lists the
+  exchanges per network (v2 pools can be locked; v3/v4 shown as not lockable; tax tokens only on exchanges that handle
+  them).
 
 ## 13. Performance budget
 

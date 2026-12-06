@@ -4,70 +4,71 @@ Last updated: 2026-12-06
 
 ## Milestones
 
-| Milestone                                               | Status                                                                                             |
-| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| M0 Setup and design approval                            | ✅ Done                                                                                            |
-| M1 Foundation                                           | ✅ Done (2026-11-19)                                                                               |
-| M2 Multi-chain core, search routing, wallet connection  | ✅ Done (2026-11-20)                                                                               |
-| M2.5 Free utilities                                     | ✅ Done (2026-11-20)                                                                               |
-| M3 Address overview (Balance Scanner)                   | ✅ Built (2026-11-20); owner check with Alchemy pending                                            |
-| Desktop sidebar layout, chain icons, recently viewed    | ✅ Done (2026-11-20, design approved)                                                              |
-| M4 Transaction page                                     | ✅ Done (2026-11-20)                                                                               |
-| M4.1 Transaction Intelligence                           | ✅ Done (2026-11-20, design approved)                                                              |
-| M4.2 Transaction Intelligence V2, Part 1                | ✅ Built (2026-11-20, design approved with owner's conditions)                                     |
-| M4.5 Batch Balance Scanner                              | ✅ Built (2026-11-20, design approved)                                                             |
-| M5 Token Security                                       | 🟡 Built, not complete: parts deferred (see roadmap "Deferred parts")                              |
-| M5.2 Token Security: finishing parts                    | 🟡 Built 2026-11-20; explorer source check needs owner decision; 3 lockers pending addresses       |
-| M5.1 Liquidity holders ("Who holds the liquidity")      | 🟡 Built 2026-11-20 (design approved, boards 21–23); parts deferred (see roadmap)                  |
-| M5.5 Token Market & Charts (own on-chain data)          | Planned (approved 2026-11-20)                                                                      |
-| M6 Approvals and safe revoke                            | 🟡 Built 2026-11-21 (design approved, boards 24–27); parts deferred (see roadmap)                  |
-| M7 Activity tab (Address Analyzer)                      | 🟡 Built 2026-11-21 (design approved, boards 28–30); Alchemy path needs the owner's live test      |
-| M7 Gas Tracker, Timestamp & Block Converter             | ✅ Built 2026-11-21 (designs approved, boards 31–33); owner live checks passed                     |
-| M7 Chain picker (address tools)                         | ✅ Built 2026-11-21 (design approved, boards 34–35)                                                |
-| M7 Base, Arbitrum, Polygon                              | 🟡 Built 2026-11-21: every tool incl. Token Security; some lockers and pool designs deferred       |
-| M8 Part 1 Portfolio (Tool 7)                            | 🟡 Built 2026-11-21 (design approved, boards 36–38); sync and alerts added in Parts 2–3            |
-| Alchemy per-second pacing                               | ✅ Built 2026-11-22; owner PC check pending                                                        |
-| M8 Part 2 Wallet sign-in, database, Watchlist (Tool 8)  | 🟡 Built 2026-11-22 (boards 39–41)                                                                 |
-| M8 Part 3 Alerts and Telegram                           | 🟡 Built 2026-11-22; owner's real Telegram test passed; parts deferred (see roadmap)               |
-| M9 Part 1 Security review                               | ✅ Done 2026-11-22: 6 findings fixed, launch requirements written (ARCHITECTURE.md §10d)           |
-| M9 Part 2 Accessibility and speed                       | 🟡 Built 2026-11-22: 0 axe violations, CLS 0; data pages below 90 in simulation (see roadmap)      |
-| M9 Part 3 Online (friends preview)                      | ✅ Live 2026-11-22 on crypy.org (DigitalOcean + Cloudflare), abuse protection verified             |
-| M9 Part 4 Public beta                                   | 🟡 Built 2026-11-22: open to search engines; legal pages await a lawyer (see roadmap)              |
-| SEO Phase 1 Technical and on-page                       | ✅ Built 2026-11-22 (SEO_ROADMAP.md); Search Console setup by the owner pending                    |
-| SEO Phase 2 Learn hub (12 guides)                       | ✅ Built 2026-11-22 (design approved, boards 42–45)                                                |
-| SEO Phase 3 Gas by chain, token checks                  | ✅ Built 2026-11-22 (design approved, boards 46–50); daily checks start on the server              |
-| M9 Part 5 Monitoring: health checks, status, admin      | ✅ Built 2026-11-23 (designs approved, boards 51–54); owner sets ADMIN_WALLETS on the server       |
-| Languages wave 1 (6 Beta languages)                     | 🟡 Built 2026-11-23: all text and 12 guides translated; native review pending for each             |
-| Stabilization S0–S6 (owner decision 2026-11-24)         | 🟡 In progress: S0, S1 started; S2 built; S3 started 2026-11-25; features paused until S6          |
-| Wallet-safety batch 1 (checklist "make first" #1–#4)    | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists       |
-| Free-tools batch 2 (checklist "make first" #5–#9)       | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export            |
-| Batch Scanner: balances at a past date or block (Pro)   | ✅ Built 2026-12-04: archive reads; owner check with a Pro account after the update                |
-| F-193 Scam-clone detector                               | ✅ Built 2026-12-05: code fingerprint vs. cited honeypot templates (heuristic)                     |
-| F-221 Token watchlist (local)                           | ✅ Built 2026-12-05: follow tokens in the browser; price, 24 h change, last-check badge            |
-| F-237 Shareable safety card                             | ✅ Built 2026-12-05: PNG cards for token checks and wallet approvals; X and Telegram share links   |
-| F-078 Gas cost for common actions                       | ✅ Built 2026-12-05: Gas Tracker table: v2 and v3 swaps apart, every cost in coin and USD          |
-| F-166 Safe multisig viewer                              | ✅ Built 2026-12-05: address page card: signers, threshold, version, nonce, modules, guard         |
-| F-065 Top holders                                       | ✅ Built 2026-12-05: Security tab top-20 from Holder Snapshot, labels, top-10 share                |
-| F-069 Token deployer                                    | ✅ Built 2026-12-05: Security tab card: creator, block, factory, other contracts                   |
-| F-064 New-mint alert                                    | ✅ Built 2026-12-05: Security tab mints card; Watchlist "New tokens minted" alert                  |
-| F-063 Contract owner and upgrade history                | ✅ Built 2026-12-04: Security tab card, changes traced on-chain from old-block state               |
-| F-099 Portfolio concentration warning                   | ✅ Built 2026-12-04: Portfolio note when one holding is half or more of the value                  |
-| F-115 Liquidity add/remove history                      | ✅ Built 2026-12-04: Market tab summary and large-removal warning (estimate)                       |
-| F-051 follow-ups: saved contacts, Overview card         | ✅ Built 2026-12-04: Watchlist contacts survive restarts; Overview card from saved activity        |
-| F-041 NFT approval discovery                            | ✅ Built 2026-12-04: single-item NFT approvals with revoke; live active case not yet seen          |
-| F-053 Transfer restrictions check                       | ✅ Built 2026-12-04: Token Security card, 7 kinds with labelled evidence                           |
-| F-049 Risky contracts check                             | ✅ Built 2026-12-04: Activity tab card from drainer/scam lists, heuristic                          |
-| Transaction explainer part 2 (F-034, F-033)             | ✅ Built 2026-12-04: /tx app names, batch calls, risky calls flagged                               |
-| F-051 Suspicious transfer warnings (address poisoning)  | ✅ Built 2026-12-04: Activity, Portfolio activity, /tx warning, Watchlist alert; owner check live  |
-| Fixes: disconnect signs out, Pay without wallet         | ✅ Built 2026-12-04; token discovery error being diagnosed (see below)                             |
-| Batch Scanner extras (gas, ENS, token discovery)        | ✅ Built 2026-12-04: after a scan; discovery needs Alchemy (server check by the owner)             |
-| Transaction Preview (simulate before signing)           | ✅ Built 2026-12-03: new tool `tx-preview`, 5 chains, free public nodes                            |
-| Paid features Part 1: limits, payments, CRYPY Pro (#10) | 🟡 Built 2026-12-03: plan limits, crypto payments, /pro; owner's real payment test pending         |
-| S4: background worker as its own service                | 🟡 Built 2026-12-03: crypy-worker service; first live update pending                               |
-| Paid features Part 4: hardware wallets page (#13)       | ✅ Built 2026-12-03: /hardware-wallets; owner adds affiliate links when approved                   |
-| Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
-| Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
-| M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+| Milestone                                                | Status                                                                                                              |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| M0 Setup and design approval                             | ✅ Done                                                                                                             |
+| M1 Foundation                                            | ✅ Done (2026-11-19)                                                                                                |
+| M2 Multi-chain core, search routing, wallet connection   | ✅ Done (2026-11-20)                                                                                                |
+| M2.5 Free utilities                                      | ✅ Done (2026-11-20)                                                                                                |
+| M3 Address overview (Balance Scanner)                    | ✅ Built (2026-11-20); owner check with Alchemy pending                                                             |
+| Desktop sidebar layout, chain icons, recently viewed     | ✅ Done (2026-11-20, design approved)                                                                               |
+| M4 Transaction page                                      | ✅ Done (2026-11-20)                                                                                                |
+| M4.1 Transaction Intelligence                            | ✅ Done (2026-11-20, design approved)                                                                               |
+| M4.2 Transaction Intelligence V2, Part 1                 | ✅ Built (2026-11-20, design approved with owner's conditions)                                                      |
+| M4.5 Batch Balance Scanner                               | ✅ Built (2026-11-20, design approved)                                                                              |
+| M5 Token Security                                        | 🟡 Built, not complete: parts deferred (see roadmap "Deferred parts")                                               |
+| M5.2 Token Security: finishing parts                     | 🟡 Built 2026-11-20; explorer source check needs owner decision; 3 lockers pending addresses                        |
+| M5.1 Liquidity holders ("Who holds the liquidity")       | 🟡 Built 2026-11-20 (design approved, boards 21–23); parts deferred (see roadmap)                                   |
+| M5.5 Token Market & Charts (own on-chain data)           | 🟡 Stage 1 built 2026-12-04 (Market tab from own on-chain reads); later stages after V1                             |
+| M6 Approvals and safe revoke                             | 🟡 Built 2026-11-21 (design approved, boards 24–27); parts deferred (see roadmap)                                   |
+| M7 Activity tab (Address Analyzer)                       | 🟡 Built 2026-11-21 (design approved, boards 28–30); Alchemy path needs the owner's live test                       |
+| M7 Gas Tracker, Timestamp & Block Converter              | ✅ Built 2026-11-21 (designs approved, boards 31–33); owner live checks passed                                      |
+| M7 Chain picker (address tools)                          | ✅ Built 2026-11-21 (design approved, boards 34–35)                                                                 |
+| M7 Base, Arbitrum, Polygon                               | 🟡 Built 2026-11-21: every tool incl. Token Security; some lockers and pool designs deferred                        |
+| M8 Part 1 Portfolio (Tool 7)                             | 🟡 Built 2026-11-21 (design approved, boards 36–38); sync and alerts added in Parts 2–3                             |
+| Alchemy per-second pacing                                | ✅ Built 2026-11-22; owner PC check pending                                                                         |
+| M8 Part 2 Wallet sign-in, database, Watchlist (Tool 8)   | 🟡 Built 2026-11-22 (boards 39–41)                                                                                  |
+| M8 Part 3 Alerts and Telegram                            | 🟡 Built 2026-11-22; owner's real Telegram test passed; parts deferred (see roadmap)                                |
+| M9 Part 1 Security review                                | ✅ Done 2026-11-22: 6 findings fixed, launch requirements written (ARCHITECTURE.md §10d)                            |
+| M9 Part 2 Accessibility and speed                        | 🟡 Built 2026-11-22: 0 axe violations, CLS 0; data pages below 90 in simulation (see roadmap)                       |
+| M9 Part 3 Online (friends preview)                       | ✅ Live 2026-11-22 on crypy.org (DigitalOcean + Cloudflare), abuse protection verified                              |
+| M9 Part 4 Public site                                    | ✅ Built 2026-11-22: open to search engines; legal pages published                                                  |
+| SEO Phase 1 Technical and on-page                        | ✅ Built 2026-11-22 (SEO_ROADMAP.md); Search Console setup by the owner pending                                     |
+| SEO Phase 2 Learn hub (12 guides)                        | ✅ Built 2026-11-22 (design approved, boards 42–45)                                                                 |
+| SEO Phase 3 Gas by chain, token checks                   | ✅ Built 2026-11-22 (design approved, boards 46–50); daily checks start on the server                               |
+| M9 Part 5 Monitoring: health checks, status, admin       | ✅ Built 2026-11-23 (designs approved, boards 51–54); owner sets ADMIN_WALLETS on the server                        |
+| Languages wave 1 (6 languages beside English)            | ✅ Built 2026-11-23: all text and 12 guides translated; the site stays on these 7 languages                         |
+| Stabilization S0–S6 (owner decision 2026-11-24)          | 🟡 S0–S3 built; S4 built (first live worker update pending); S5–S6 ongoing beside new features                      |
+| Wallet-safety batch 1 (checklist "make first" #1–#4)     | ✅ Built 2026-12-02: Signature Safety Checker, Website Safety Check, EIP-7702, drainer lists                        |
+| Free-tools batch 2 (checklist "make first" #5–#9)        | ✅ Built 2026-12-02: labels, Add Network/Token, ENS, Contract Reader, Excel/JSON export                             |
+| Batch Scanner: balances at a past date or block (Pro)    | ✅ Built 2026-12-04: archive reads; owner check with a Pro account after the update                                 |
+| F-193 Scam-clone detector                                | ✅ Built 2026-12-05: code fingerprint vs. cited honeypot templates (heuristic)                                      |
+| F-221 Token watchlist (local)                            | ✅ Built 2026-12-05: follow tokens in the browser; price, 24 h change, last-check badge                             |
+| F-237 Shareable safety card                              | ✅ Built 2026-12-05: PNG cards for token checks and wallet approvals; X and Telegram share links                    |
+| F-078 Gas cost for common actions                        | ✅ Built 2026-12-05: Gas Tracker table: v2 and v3 swaps apart, every cost in coin and USD                           |
+| F-166 Safe multisig viewer                               | ✅ Built 2026-12-05: address page card: signers, threshold, version, nonce, modules, guard                          |
+| F-065 Top holders                                        | ✅ Built 2026-12-05: Security tab top-20 from Holder Snapshot, labels, top-10 share                                 |
+| F-069 Token deployer                                     | ✅ Built 2026-12-05: Security tab card: creator, block, factory, other contracts                                    |
+| F-064 New-mint alert                                     | ✅ Built 2026-12-05: Security tab mints card; Watchlist "New tokens minted" alert                                   |
+| F-063 Contract owner and upgrade history                 | ✅ Built 2026-12-04: Security tab card, changes traced on-chain from old-block state                                |
+| F-099 Portfolio concentration warning                    | ✅ Built 2026-12-04: Portfolio note when one holding is half or more of the value                                   |
+| F-115 Liquidity add/remove history                       | ✅ Built 2026-12-04: Market tab summary and large-removal warning (estimate)                                        |
+| F-051 follow-ups: saved contacts, Overview card          | ✅ Built 2026-12-04: Watchlist contacts survive restarts; Overview card from saved activity                         |
+| F-041 NFT approval discovery                             | ✅ Built 2026-12-04: single-item NFT approvals with revoke; live active case not yet seen                           |
+| F-053 Transfer restrictions check                        | ✅ Built 2026-12-04: Token Security card, 7 kinds with labelled evidence                                            |
+| F-049 Risky contracts check                              | ✅ Built 2026-12-04: Activity tab card from drainer/scam lists, heuristic                                           |
+| Transaction explainer part 2 (F-034, F-033)              | ✅ Built 2026-12-04: /tx app names, batch calls, risky calls flagged                                                |
+| F-051 Suspicious transfer warnings (address poisoning)   | ✅ Built 2026-12-04: Activity, Portfolio activity, /tx warning, Watchlist alert; owner check live                   |
+| Fixes: disconnect signs out, Pay without wallet          | ✅ Built 2026-12-04; token discovery error being diagnosed (see below)                                              |
+| Batch Scanner extras (gas, ENS, token discovery)         | ✅ Built 2026-12-04: after a scan; discovery needs Alchemy (server check by the owner)                              |
+| Transaction Preview (simulate before signing)            | ✅ Built 2026-12-03: new tool `tx-preview`, 5 chains, free public nodes                                             |
+| Paid features Part 1: limits, payments, CRYPY Pro (#10)  | 🟡 Built 2026-12-03: plan limits, crypto payments, /pro; owner's real payment test pending                          |
+| S4: background worker as its own service                 | 🟡 Built 2026-12-03: crypy-worker service; first live update pending                                                |
+| Paid features Part 4: hardware wallets page (#13)        | ✅ Built 2026-12-03: /hardware-wallets; owner adds affiliate links when approved                                    |
+| Paid features Part 3: Bulk scan Pro (#12)                | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending                  |
+| Paid features Part 2: batch revoke (#11)                 | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending                        |
+| Token Creator and Token Lock (TC-1, BNB Chain, Ethereum) | 🟡 Built 2026-12-05/06 on branch `token-creator` (local): contracts tested, site ready; mainnet deploy by the owner |
+| Token Creator and Token Lock TC-2 (Base, Arbitrum)       | 🟡 Prepared 2026-12-06 (local): hidden until deployed; fees await the owner; Polygon blocked by the fee cap         |
 
 ## Token Creator and Token Lock: TC-2 prepared — Base and Arbitrum (2026-12-06, branch `token-creator`, local only)
 
@@ -107,7 +108,7 @@ Nothing was deployed or sent. All of this is local, and the owner signs every ma
   - limits and cooldown
   - LP time and vesting locks
   - the guardian pause, on both factories and the lock
-  The default `forge test` is unchanged: 191 passed.
+    The default `forge test` is unchanged: 191 passed.
 - **Mainnet dry run** on forks: the script succeeds on chains 56 and 1. It needs about 18.4M gas with forge's margin, about
   0.0009 BNB / 0.0047 ETH at that day's prices. Glamsterdam (EIP-8037) makes Ethereum contract creation about 7x more
   gas, measured on Sepolia; the advice is to deploy on Ethereum before it goes live.
