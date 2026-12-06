@@ -1726,6 +1726,1117 @@
       ],
       "seoTitle": "代币持有人快照：任意区块的全部持有人 | CRYPY",
       "seoDescription": "获取代币在任意区块或日期的全部持有人，经链上核对：持有人数量和前 50 名免费，完整名单和 CSV 需 Pro。支持 Ethereum、BNB Chain 等网络。"
+    },
+    "token-creator": {
+      "name": "代币创建器",
+      "shortName": "代币创建器",
+      "question": "如何无需代码创建自己的代币？",
+      "description": "使用 CRYPY 固定的开源模板，在 BNB Smart Chain 或 Ethereum 上创建 BEP-20 或 ERC-20 代币，没有隐藏的增发、黑名单、暂停或税费开关。您只需在自己的钱包中确认一笔交易，代币从第一个区块起就属于您。",
+      "input": "一个有足够 BNB 或 ETH 支付服务费和网络费的钱包",
+      "cta": "创建代币",
+      "notLive": "代币创建器将在其合约于 BNB Smart Chain 和 Ethereum 上线并测试完成后开放。在此之前，您可以了解它的工作方式和费用。",
+      "features": [
+        "标准代币，或带有可选买卖税、限制以及由您控制开启交易时间的代币",
+        "付款前实时预览所有者能做和不能做的事情",
+        "在钱包请求您确认之前，先在网络上免费测试",
+        "自动公开源代码以供验证",
+        "清晰的后续步骤页面，以及您钱包创建的所有代币列表"
+      ],
+      "howTo": [
+        "选择网络，填写名称、符号和初始供应量。",
+        "选择功能：供应类型、所有者，带税代币还需设置税费、限制和税费钱包。",
+        "连接钱包，检查确认信息和费用，然后在钱包中确认。"
+      ],
+      "faq": [
+        {
+          "q": "CRYPY 会持有我的代币或密钥吗？",
+          "a": "不会。由您的钱包发送交易并接收供应量。CRYPY 绝不会索要您的助记词或私钥，代币创建后也对其没有任何控制权。"
+        },
+        {
+          "q": "所有者以后能修改什么？",
+          "a": "只能修改预览中列出的内容：例如降低税费、放宽限制、一次性开启交易，或在您设定的上限内增加代币。税费永远不能提高，也永远没有人会被禁止卖出。所有者可以随时放弃所有权。"
+        },
+        {
+          "q": "代码经过验证吗？",
+          "a": "每个代币都使用同一个公开模板。创建后，CRYPY 会自动将源代码提交到 Sourcify，代币页面会显示验证是否已完成。"
+        },
+        {
+          "q": "CRYPY 代币就代表项目安全吗？",
+          "a": "不代表。模板排除了代码中的隐藏开关，但无法说明项目背后的人或其流动性如何处理。CRYPY 的扫描器会以同样的方式检查每个代币。"
+        }
+      ],
+      "seoTitle": "代币创建器：无需代码创建 BEP-20 和 ERC-20 | CRYPY",
+      "seoDescription": "使用开源模板创建 BEP-20 或 ERC-20 代币，没有隐藏的增发、黑名单或税费开关。您只需用自己的钱包签署一笔交易。",
+      "landing": {
+        "feesTitle": "费用",
+        "feesText": "一笔服务费，在创建代币的同一笔交易中支付，另加网络费。CRYPY Pro 会员只需支付一半。",
+        "network": "网络",
+        "standard": "标准代币",
+        "tax": "带税代币",
+        "neverTitle": "CRYPY 代币永远不能做的事",
+        "never": [
+          "阻止任何人卖出（无黑名单，无暂停）",
+          "创建后提高税费",
+          "创建隐藏代币：增发要么关闭，要么限制在您设定的上限内",
+          "修改代码：没有升级或代理合约"
+        ],
+        "start": "创建代币",
+        "mine": "我的代币"
+      },
+      "create": {
+        "metaTitle": "创建代币",
+        "title": "创建您的代币",
+        "intro": "开源、已验证的合约。三个简单步骤。在您于自己的钱包中确认之前，不会发送任何内容。",
+        "steps": {
+          "label": "步骤",
+          "details": "基本信息",
+          "features": "功能",
+          "review": "确认并创建",
+          "stepOf": "第 {n} 步"
+        },
+        "nav": {
+          "back": "返回",
+          "next": "下一步",
+          "toReview": "下一步：确认",
+          "toFeatures": "下一步：功能"
+        },
+        "details": {
+          "network": "网络",
+          "name": "代币名称",
+          "nameHint": "人们在钱包中看到的完整名称，例如“Sunrise Coin”。最多 40 个字符。之后无法更改。",
+          "symbol": "符号",
+          "symbolHint": "简短的代码，例如 BTC 或 ETH。大写字母和数字，最多 11 个。",
+          "supply": "初始供应量",
+          "supplyHint": "现在要创建多少个完整代币。全部发送到您的钱包（或您选择的钱包）。",
+          "supplyReading": "{words} 个代币",
+          "advanced": "高级",
+          "decimals": "小数位数",
+          "decimalsHint": "18 是常用选择，在所有地方都适用。除非您确定需要，否则不要更改。",
+          "networkHint": "您的代币所在的网络。您的钱包必须在同一网络上。",
+          "networkInfo": "每个网络都是一条独立的区块链。您的代币只存在于您在此选择的网络上，创建需要支付该网络的币。之后无法转移到其他网络。",
+          "mainnets": "主网",
+          "testnets": "测试网",
+          "testnetTag": "测试网",
+          "nameInfo": "允许使用字母、数字、单个空格以及 . , - _ & ( ) ! ' + :。请选择一个不容易与现有项目混淆的名称。",
+          "symbolInfo": "钱包和交易所会在数量旁边显示符号，例如“250 SUN”。之后无法更改。",
+          "supplyNote": "全部发送到您的钱包，或您在第 2 步中选择的钱包。",
+          "supplyInfo": "现在创建的完整代币数量。固定供应时，这就是永久的总量；有上限供应时，所有者以后可以增发，但不超过您在第 2 步中设定的上限。",
+          "advancedSummary": "小数位数 {decimals}",
+          "decimalsInfo": "小数位数决定一个代币可以被拆分得多细。设为 18 时，一个代币可以分成一百亿亿份，与 ETH 和 BNB 相同。",
+          "moreInfo": "了解更多：{label}",
+          "examples": {
+            "network": "想先测试？选择测试网：测试币可从水龙头免费领取，没有价值。",
+            "name": "Sunrise Coin",
+            "symbol": "SUN，这样 250 个代币会显示为“250 SUN”。",
+            "supply": "1,000,000 会在您的钱包中创建一百万个完整代币。",
+            "decimals": "小数位数为 18 时，任何人能发送的最小数量是 0.000000000000000001 个代币。"
+          }
+        },
+        "features": {
+          "type": "代币类型",
+          "standard": "标准代币",
+          "standardHint": "普通代币：转账永远不会被收税或限制。",
+          "tax": "带税代币",
+          "taxHint": "可选的买卖税、限制，以及由您控制的开启交易时间。",
+          "supplyTitle": "供应量",
+          "supplyType": "供应类型",
+          "supplyTypeHint": "固定：永远不能增加代币。有上限：所有者以后可以增加代币，但不超过现在设定的上限。",
+          "fixed": "固定",
+          "capped": "有上限",
+          "cap": "最大供应量",
+          "capHint": "必须大于初始供应量，且最多为其两倍。永远不能提高。",
+          "burn": "持有人可以销毁自己的代币",
+          "burnHint": "销毁会将代币从供应量中永久移除。每个持有人只能销毁自己的代币。",
+          "owner": "所有者",
+          "ownerHint": "所有者只能做预览中列出的事情。没有所有者时，任何人都无法更改任何内容。",
+          "ownerMe": "我已连接的钱包",
+          "ownerNone": "无所有者",
+          "recipient": "接收供应量的钱包（可选）",
+          "recipientHint": "留空则发送到您已连接的钱包。",
+          "taxesTitle": "税费",
+          "taxesHint": "将任一税率设为 0 即可关闭。创建后，税费只能降低，永远不能提高。",
+          "buyTax": "买入税 (%)",
+          "sellTax": "卖出税 (%)",
+          "transferTax": "钱包间转账税 (%)",
+          "limitBuy": "最多 10%",
+          "limitSell": "最多 10%",
+          "limitTransfer": "最多 5%",
+          "taxWallets": "税费钱包",
+          "taxWalletsHint": "最多 3 个接收税费的钱包，份额合计为 100%。",
+          "wallet": "税费钱包 {n}",
+          "share": "税费钱包 {n} 的份额 (%)",
+          "addWallet": "添加钱包",
+          "removeWallet": "移除钱包 {n}",
+          "limitsTitle": "限制",
+          "limitsHint": "可选的限制，用于防止早期大额买入。留空表示不限制。之后只能放宽，永远不能收紧。",
+          "maxTx": "单笔最大买入或卖出（占供应量 %）",
+          "maxTxHint": "至少 0.5%。适用于买入和卖出。",
+          "maxWallet": "单钱包最大持有（占供应量 %）",
+          "maxWalletHint": "至少 1%。只适用于买入，因此永远不会有人被禁止卖出。",
+          "cooldown": "买入间隔",
+          "cooldownHint": "每个钱包 0 到 60 秒。0 表示关闭。",
+          "seconds": "秒",
+          "tradingTitle": "开启交易",
+          "tradingText": "交易初始为关闭状态，方便您先添加流动性。您只能开启一次，开启后永远不能再关闭。",
+          "tradingNoOwner": "没有所有者时，交易从一开始就是开放的。",
+          "tradingOpen": "从一开始就开放",
+          "tradingClosed": "关闭，直到您开启",
+          "exempt": "免税和免限制的钱包",
+          "exemptHint": "例如团队或营销钱包。所有者会自动包含在内。交易开启后，此列表将被冻结。",
+          "exemptWallet": "钱包 {n}",
+          "addExempt": "添加钱包",
+          "removeExempt": "移除钱包 {n}",
+          "notAvailableTitle": "特意不提供：",
+          "notAvailable": "黑名单、暂停转账、提高税费、隐藏增发以及修改代码。CRYPY 模板无法做到其中任何一项。",
+          "info": {
+            "type": "标准代币只在钱包之间转移。带税代币会从买卖中抽取一小部分给您选择的钱包，并可以设置限制和开启交易时间。如果不确定，请选择标准代币：它更简单，买家也更容易信任。",
+            "supplyType": "固定表示初始供应量就是永久的总量。有上限表示所有者以后可以创建更多代币，但永远不会超过您现在设定的上限。买家通常更喜欢固定供应。",
+            "cap": "供应量能达到的最高值。所有者以后可以在此数量内增加代币；任何人都无法提高它。",
+            "burn": "销毁会将代币发送到无人能用的地方，使其永久消失。每个持有人只能销毁自己的代币；所有者无法销毁其他人的代币。",
+            "owner": "所有者是可以使用预览中列出的少数设置的钱包，例如开启交易或降低税费。没有所有者时，代币永远无法更改。您可以现在保留所有者，以后再放弃。",
+            "recipient": "现在创建的所有代币都会发送到这个钱包。留空则发送到您已连接的钱包。",
+            "buyTax": "每次从交易池买入时，一部分会进入您的税费钱包。买家收到其余部分。",
+            "sellTax": "每次卖给交易池时，一部分会进入您的税费钱包。卖家按其余部分获得付款。",
+            "transferTax": "每次钱包间转移都有一部分进入您的税费钱包，即使是在自己的钱包之间转移代币也一样。大多数代币将其设为 0。",
+            "taxWallets": "接收税费的钱包，按您设定的份额分配。份额合计必须为 100%。",
+            "maxTx": "任何人单笔交易可以买入或卖出的最大数量，以占总供应量的比例表示。它可以减缓早期大户的买入。",
+            "maxWallet": "单个钱包通过买入最多能持有的代币数量。它永远不会阻止任何人卖出。",
+            "cooldown": "钱包再次买入前必须等待的时间。它可以减缓连续多次买入的机器人。",
+            "trading": "交易初始为关闭状态，因此在您添加流动性之前没有人能买入。您可以在结果页面开启一次，开启后永远不能再关闭。",
+            "exempt": "此列表中的钱包不缴税也不受限制，例如营销或团队钱包。所有者会自动加入。交易开启后，此列表将被冻结。"
+          },
+          "examples": {
+            "supplyType": "固定 1,000,000：永远只会有 1,000,000 个代币。",
+            "cap": "初始 1,000,000，上限 1,500,000：所有者最多还能增加 500,000 个，永远不能更多。",
+            "burn": "持有人销毁 100 个代币：总供应量永久减少 100。",
+            "buyTax": "买入税为 3% 时，买入 1,000 个代币的人会收到 970 个；30 个进入您的税费钱包。",
+            "sellTax": "卖出税为 5% 时，卖出 1,000 个代币会有 50 个进入您的税费钱包；另外 950 个被卖出。",
+            "transferTax": "钱包间转账税为 1% 时，给朋友发送 1,000 个代币，对方会收到 990 个。",
+            "taxWallets": "份额为 70% 和 30%：每收取 100 个代币，70 个进入第一个钱包，30 个进入第二个。",
+            "maxTx": "供应量为 1,000,000 且设为 1% 时，任何单笔买入或卖出都不能超过 10,000 个代币。",
+            "maxWallet": "供应量为 1,000,000 且设为 2% 时，一个钱包买入后持有不能超过 20,000 个代币。",
+            "cooldown": "设为 30 秒时，刚买入的钱包必须等待 30 秒才能再次买入。",
+            "trading": "添加流动性，检查一切是否正常，几分钟后再开启交易。",
+            "exempt": "此列表中的营销钱包转移代币时无需缴税。"
+          },
+          "warn": {
+            "highTax": "买入或卖出税高于 5%，对许多买家和扫描工具来说都是警示信号。较低的税费让代币更容易获得信任。",
+            "transferTax": "钱包间转账税也会影响在自己钱包之间转移代币的人，所以很多买家不喜欢它。",
+            "ownerKept": "买家会看到代币有所有者。这在初期很正常：设置完成后，在结果页面放弃所有权即可。",
+            "capped": "有上限供应时，所有者以后可以增加代币。买家常常将新增代币视为对价格的风险。",
+            "tightLimits": "过严的限制可能会阻止普通买家。之后只能放宽，永远不能收紧。"
+          }
+        },
+        "preview": {
+          "title": "预览",
+          "placeholderName": "您的代币",
+          "supplyLine": "{supply} {symbol} · {supplyType} · {network}",
+          "fixed": "固定供应",
+          "capped": "上限 {cap}",
+          "ownerPowers": "所有者可以（{count}）",
+          "noOwnerTitle": "无所有者",
+          "noOwner": "创建后任何人都无法更改任何内容。",
+          "powers": {
+            "mint": "在上限内增加代币",
+            "lowerTaxes": "降低税费",
+            "loosenLimits": "放宽限制",
+            "openTrading": "开启交易（仅一次）",
+            "changeTaxWallets": "更换税费钱包",
+            "markPools": "标记交易池",
+            "exempt": "在上线前添加免税钱包",
+            "rescue": "退回误转到此处的其他代币"
+          },
+          "buy": "买入",
+          "sell": "卖出",
+          "transfer": "转账",
+          "oneWay": "只能降低",
+          "cannotTitle": "此代币永远不能",
+          "cannot": {
+            "blockSelling": "阻止任何人卖出",
+            "pause": "暂停转账",
+            "raiseTaxes": "提高税费",
+            "mint": "创建更多代币",
+            "changeCode": "修改代码"
+          },
+          "verifiedNote": "创建后会自动公开其源代码以供验证。"
+        },
+        "cost": {
+          "title": "费用",
+          "fee": "CRYPY 服务费",
+          "feeValue": "{amount} {symbol}",
+          "gas": "网络费",
+          "gasLater": "确认前显示",
+          "gasUnknown": "无法估算；您的钱包会显示",
+          "total": "合计",
+          "pro": "使用 CRYPY Pro：{amount} {symbol}。",
+          "seePro": "查看 Pro",
+          "proApplied": "已应用 Pro 折扣：服务费减半。",
+          "proOtherWallet": "您的 Pro 折扣只适用于登录 Pro 账户的那个钱包。",
+          "treasuryNote": "服务费在创建代币的同一笔交易中支付给 CRYPY。如果创建失败，除网络费外不会支付任何费用。",
+          "notDeployed": "{network} 上尚未开放代币创建。",
+          "paused": "{network} 上的代币创建暂时暂停。请稍后再试。",
+          "feeUnknown": "暂时无法读取"
+        },
+        "review": {
+          "tokenTitle": "您的代币",
+          "edit": "编辑",
+          "network": "网络",
+          "nameSymbol": "名称和符号",
+          "supply": "供应量",
+          "fixed": "（固定）",
+          "cappedAt": "（上限 {cap}）",
+          "decimals": "小数位数",
+          "recipient": "供应量发送至",
+          "connectedWallet": "您已连接的钱包",
+          "you": "您",
+          "type": "类型",
+          "typeStandard": "标准代币",
+          "typeTax": "带税代币",
+          "burnable": "持有人可以销毁",
+          "notBurnable": "不可销毁",
+          "powersTitle": "所有者可以做什么",
+          "powersNone": "无所有者：任何人都无法更改任何内容。",
+          "mint": "增加代币",
+          "mintValue": "总量最多 {cap} {symbol}",
+          "taxes": "税费",
+          "taxesValue": "买入 {buy} · 卖出 {sell} · 转账 {transfer}",
+          "limits": "限制",
+          "limitsValue": "单笔最大买卖 {tx} · 单钱包最大持有 {wallet}",
+          "noLimit": "无",
+          "cooldownValue": "买入间隔 {seconds} 秒",
+          "trading": "交易",
+          "tradingClosed": "关闭，直到您开启",
+          "ownership": "所有权",
+          "ownershipMe": "您可以随时放弃",
+          "pay": "您需支付",
+          "testing": "正在网络上测试您的代币…",
+          "tested": "测试通过。您的代币地址将是",
+          "testFailed": "测试未通过：{reason}",
+          "retest": "重新测试",
+          "understand": "我了解名称、符号、供应规则和功能在创建后无法更改，且代币创建后服务费不予退还。",
+          "create": "创建代币",
+          "onNetwork": "切换到 {network}",
+          "walletNote": "您的钱包会请您确认。CRYPY 绝不会索要您的助记词。",
+          "switchNote": "您的钱包会先请求切换到 {network}。",
+          "connect": "连接钱包",
+          "connectNote": "连接不会发送任何内容。您将在钱包中确认创建。",
+          "info": {
+            "supply": "固定表示初始供应量就是永久的总量。有上限表示所有者以后可以创建更多代币，但永远不会超过您现在设定的上限。买家通常更喜欢固定供应。",
+            "taxes": "创建后税费只能降低，永远不能提高。",
+            "limits": "创建后限制只能放宽，永远不能收紧。",
+            "trading": "交易初始为关闭状态，因此在您添加流动性之前没有人能买入。您可以在结果页面开启一次，开启后永远不能再关闭。",
+            "ownership": "所有者是可以使用预览中列出的少数设置的钱包，例如开启交易或降低税费。没有所有者时，代币永远无法更改。您可以现在保留所有者，以后再放弃。",
+            "pay": "CRYPY 服务费固定写在工厂合约中，并在您签名前显示。网络费支付给网络，而不是 CRYPY。"
+          },
+          "how": {
+            "title": "按下“创建”后会发生什么",
+            "s1": "您的钱包会打开，并显示确切的交易、CRYPY 服务费和网络费。",
+            "s2": "在您确认之前不会发送任何内容。您仍可以在钱包中取消。",
+            "s3": "确认后，代币会在大约一分钟内创建完成，并打开结果页面。",
+            "s4": "其源代码会自动公开以供验证，结果页面会列出您的后续步骤。"
+          }
+        },
+        "status": {
+          "checking": "正在检查…",
+          "switching": "正在切换网络…",
+          "testing": "正在测试…",
+          "confirm": "请在钱包中确认…",
+          "pending": "正在等待网络…"
+        },
+        "errors": {
+          "required": "请填写此项。",
+          "nameChars": "请使用字母、数字、空格和简单标点（. , - _ & ( ) ! ' + :）。",
+          "nameSpaces": "请删除开头或结尾的空格，以及任何连续空格。",
+          "nameLength": "最多使用 40 个字符。",
+          "symbolChars": "只能使用大写字母 A–Z 和数字。",
+          "symbolLength": "最多使用 11 个字符。",
+          "supplyNumber": "请输入整数，例如 1000000。",
+          "supplyRange": "请输入 1 到 1,000,000,000,000,000 之间的数字。",
+          "decimalsRange": "请选择 6 到 18 之间的数字。",
+          "capNumber": "请输入整数。",
+          "capRange": "最大供应量必须大于初始供应量，且最多为其两倍。",
+          "address": "请输入有效的钱包地址（0x 后跟 40 个字符）。",
+          "taxNumber": "请输入百分比，例如 2 或 2.5。",
+          "taxBuyMax": "买入税最多为 10%。",
+          "taxSellMax": "卖出税最多为 10%。",
+          "taxTransferMax": "钱包间转账税最多为 5%。",
+          "taxWalletsNeeded": "请至少添加一个接收税费的钱包。",
+          "taxWalletsMax": "最多使用 3 个税费钱包。",
+          "taxWalletDuplicate": "每个税费钱包只能出现一次。",
+          "sharesSum": "份额合计必须正好为 100%。",
+          "shareNumber": "请为每个税费钱包设置大于 0% 的份额。",
+          "maxTxMin": "单笔最大买卖必须至少为供应量的 0.5%。",
+          "maxWalletMin": "单钱包最大持有必须至少为供应量的 1%。",
+          "limitNumber": "请输入占供应量的百分比，例如 1 或 2.5，或留空表示不限制。",
+          "cooldownRange": "请输入 0 到 60 之间的整数秒数。",
+          "exemptMax": "此处最多使用 10 个钱包（包括所有者）。",
+          "exemptDuplicate": "每个钱包只能出现一次（所有者已包含在内）。",
+          "fixForm": "在创建代币之前，有些信息需要修正。请返回检查已标记的字段。",
+          "rejected": "您在钱包中拒绝了。未发送任何内容。",
+          "insufficientFunds": "您的钱包没有足够的 {symbol} 支付服务费和网络费。",
+          "wrongAccount": "您的钱包切换了账户。请连接您开始时使用的钱包，然后重试。",
+          "wrongNetwork": "您的钱包不在 {network} 上。请在钱包中切换网络，然后重试。",
+          "failed": "出了点问题。除非您的钱包显示已发送交易，否则不会扣除任何费用。",
+          "reverted": "交易已被打包但执行失败，因此没有创建代币。只花费了网络费。",
+          "feeChanged": "自页面加载以来服务费已变化。请刷新页面查看新的服务费。",
+          "unreachable": "无法连接到网络。请检查您的网络连接，然后重试。",
+          "passFailed": "无法准备 Pro 折扣，因此按正常服务费收取。您可以稍后再试。",
+          "reasons": {
+            "CreationIsPaused": "此网络上的代币创建暂时暂停。请稍后再试。",
+            "DailyLimitReached": "此钱包今天创建新代币的数量已达上限。请明天再试。",
+            "WrongFee": "服务费已变化。请重新测试以查看新的服务费。",
+            "PassExpired": "Pro 折扣已超时。请重新测试以获取新的折扣。",
+            "PassNonceUsed": "此 Pro 折扣已被使用。请重新测试以获取新的折扣。",
+            "InvalidPassSignature": "Pro 折扣未被接受。请重新测试，或按正常服务费创建。",
+            "PassAboveFee": "Pro 折扣未被接受。请重新测试，或按正常服务费创建。",
+            "PassesDisabled": "此网络上的 Pro 折扣暂时关闭。您仍可以按正常服务费创建。",
+            "OwnerMustBeCreatorOrNone": "所有者必须是您已连接的钱包，或者没有所有者。",
+            "InvalidName": "名称不被接受。请使用字母、数字和简单标点。",
+            "InvalidSymbol": "符号不被接受。只能使用大写字母和数字。",
+            "InvalidSupply": "供应量超出允许范围。",
+            "InvalidDecimals": "小数位数必须在 6 到 18 之间。",
+            "InvalidMintCap": "最大供应量必须大于初始供应量，且最多为其两倍。",
+            "InvalidRecipient": "接收供应量的钱包无效。",
+            "InvalidTaxWallets": "请检查税费钱包：地址必须有效，且份额合计为 100%。",
+            "TaxTooHigh": "有一项税费超过了允许的最大值。",
+            "MaxTxTooLow": "单笔最大买卖低于允许的最小值（供应量的 0.5%）。",
+            "MaxWalletTooLow": "单钱包最大持有低于允许的最小值（供应量的 1%）。",
+            "CooldownTooLong": "交易间隔最多为 60 秒。",
+            "ListFull": "免税和免限制的钱包过多（最多 10 个）。",
+            "AlreadyListed": "某个钱包在列表中出现了两次。",
+            "InvalidAddress": "其中一个地址无效。",
+            "FailedDeployment": "网络无法创建代币。请重新测试。",
+            "TreasuryTransferFailed": "服务费无法支付。请重新测试。",
+            "OwnableUnauthorizedAccount": "只有代币的所有者才能执行此操作。",
+            "TradingAlreadyOpen": "交易已经开启。",
+            "unknown": "网络拒绝了请求，但没有说明原因。请检查您的设置，然后重试。"
+          }
+        },
+        "introAudited": "经过审计的开源合约。三个简单步骤。在您于自己的钱包中确认之前，不会发送任何内容。",
+        "example": {
+          "title": "第一次使用？",
+          "text": "用示例代币填写表单，看看它如何运作。您可以更改任何内容。",
+          "load": "加载示例",
+          "loadTax": "带税代币示例",
+          "loaded": "示例已加载。浏览每个步骤，随意更改任何内容。",
+          "taxLoaded": "带税示例已加载。请在第 2 步中添加您自己的税费钱包：示例特意将其留空，这样任何示例地址都不可能收到您的税费。"
+        },
+        "how": {
+          "title": "工作原理",
+          "s1": "您填写基本信息并选择功能。",
+          "s2": "您的钱包使用我们已验证的模板创建代币。",
+          "s2Audited": "您的钱包使用我们经过审计的模板创建代币。",
+          "s3": "其源代码会在几分钟内公开验证。"
+        },
+        "buyers": {
+          "title": "买家会看到什么",
+          "intro": "源代码验证完成后（通常在几分钟内），CRYPY 的代币扫描器将如何描述此代币，使用相同的检查项和等级。其他扫描工具的措辞可能不同。",
+          "levels": {
+            "pass": "通过",
+            "low": "低",
+            "medium": "中",
+            "high": "高"
+          },
+          "untilOpen": "直到您开启交易",
+          "later": "流动性和持有人检查取决于您创建代币后的操作，因此这里不显示。",
+          "madeWith": "代币页面还会显示“使用 CRYPY 代币创建器制作”：代码与 CRYPY 公开的模板一致，以及供应量是否固定。",
+          "renounceNote": "以后放弃所有权，所有者相关的警告会变为“低”级提示。"
+        }
+      },
+      "done": {
+        "metaTitle": "您的新代币",
+        "title": "您的新代币",
+        "pendingTitle": "正在等待网络",
+        "pendingText": "您的交易已发送。交易进入区块后此页面会自动更新，通常在一分钟内。",
+        "failedTitle": "未创建代币",
+        "failedText": "交易已被打包但执行失败，因此没有创建代币，也没有支付 CRYPY 服务费。只花费了网络费。",
+        "notCreationTitle": "这不是代币创建器的交易",
+        "notCreationText": "此交易中没有通过 CRYPY 工厂合约创建代币。",
+        "notFoundTitle": "未找到交易",
+        "notFoundText": "它可能尚未到达网络，或者链接属于其他网络。请等待一分钟后刷新。",
+        "notOpen": "{network} 上尚未开放代币创建。",
+        "createdTitle": "{name} 已在 {network} 上线",
+        "createdText": "您的代币已创建。以下是接下来要做的事。",
+        "transaction": "交易",
+        "facts": {
+          "title": "代币详情",
+          "contract": "合约地址",
+          "network": "网络",
+          "type": "类型",
+          "standard": "标准代币",
+          "tax": "带税代币",
+          "supply": "总供应量",
+          "owner": "所有者",
+          "noOwner": "无所有者",
+          "creator": "创建者",
+          "trading": "交易",
+          "tradingOpen": "已开启",
+          "tradingClosed": "已关闭",
+          "explorer": "在 {explorer} 上查看"
+        },
+        "verification": {
+          "title": "源代码验证",
+          "text": "CRYPY 会自动公开您代币的源代码，任何人都可以准确了解它的功能。",
+          "sourcify": "Sourcify",
+          "pending": "进行中",
+          "verified": "已验证",
+          "failed": "未完成；CRYPY 团队会进行处理",
+          "view": "查看",
+          "failedChip": "未完成"
+        },
+        "next": {
+          "title": "后续步骤",
+          "tokenPage": "打开代币页面",
+          "mine": "查看我的所有代币",
+          "poolTitle": "标记交易池",
+          "poolText": "买卖的税费和限制只对您标记的池子生效。现在就标记 {exchange} {pair} 池子；即使池子还没有流动性也可以标记。",
+          "poolButton": "标记池子",
+          "poolDone": "池子已标记",
+          "tradingTitle": "开启交易",
+          "tradingText": "在交易开启之前，只有您和免税钱包可以转移代币。请先添加流动性，然后开启交易。开启后无法再关闭。",
+          "tradingButton": "开启交易",
+          "tradingDone": "交易已开启",
+          "renounceTitle": "放弃所有权",
+          "renounceText": "永久移除所有者的全部权限。对于带税代币，这也会开启交易。",
+          "renounceConfirm": "我了解此操作无法撤销。",
+          "renounceButton": "放弃所有权",
+          "renounceDone": "此代币没有所有者。",
+          "ownerOnly": "只有所有者钱包（{owner}）可以执行这些步骤。请连接该钱包以继续。",
+          "connect": "连接钱包",
+          "sent": "完成。页面稍后会更新。",
+          "intro": "请按顺序完成。每个步骤都从区块链读取，因此步骤完成后会自动打勾。",
+          "optional": "可选",
+          "stepDone": "已完成",
+          "stepOpen": "尚未完成",
+          "reconnecting": "正在重新连接您的钱包…",
+          "poolInfo": "带税代币只对通过其已知池子进行的交易收税。标记池子就是告诉代币哪个地址是交易所池子。您可以在池子创建之前就标记它。",
+          "liquidityTitle": "添加流动性",
+          "liquidityText": "将部分代币和 {coin} 放入 {exchange} 池子，这样大家就可以买卖。您添加的数量决定初始价格。",
+          "liquidityInfo": "流动性是池子用于交易的一对币。您会收到 LP 代币，用来证明您在池子中的份额。持有 LP 代币的人可以再次撤出流动性，这就是许多项目会锁定它们的原因。",
+          "liquidityButton": "在 {exchange} 上添加流动性",
+          "liquidityExternal": "将打开 {exchange}，这是一个外部网站。确认前请检查代币地址是否一致。",
+          "liquidityManual": "{exchange} 打开时不会自动选择您的代币：请先选择币种，然后将您的代币地址粘贴为第二个代币。",
+          "liquidityDone": "池子已有流动性。",
+          "tradingInfo": "在交易开启之前，只有您和免税钱包可以转移代币。这可以防止机器人在流动性出现的瞬间买入。交易一旦开启，就永远不能再关闭。",
+          "lockTitle": "锁定流动性",
+          "lockText": "将您的 LP 代币锁定到您选择的日期，让买家看到流动性无法被提前撤出。",
+          "lockInfo": "锁定的 LP 代币会留在 CRYPY 的锁定合约中，直到解锁日期。在此之前任何人都无法取出，包括 CRYPY。任何人都可以在公开页面上查看该锁定。",
+          "lockButton": "锁定流动性",
+          "lockAfter": "请先添加流动性：要锁定的 LP 代币来自那一步。",
+          "renounceInfo": "没有所有者后，任何人都无法再更改代币的设置：不能修改税费，不能新增免税钱包，也不能执行仅限所有者的步骤。请在以上所有设置完成后最后再做这一步。",
+          "examples": {
+            "pool": "您的池子是下方显示的地址。标记一次即可；会一直保持标记状态。",
+            "liquidity": "添加 500,000 个代币和 1 BNB：初始价格为 1 BNB 兑 500,000 个代币。",
+            "trading": "添加流动性，检查一切，然后开启交易。",
+            "lock": "将您所有的 LP 代币锁定 6 个月：在此之前任何人都无法撤出流动性。",
+            "renounce": "此后，税费和限制将永远保持现状。"
+          },
+          "exchangeTitle": "大家会在哪里交易您的代币？",
+          "exchangeHint": "为您的第一个池子选择交易所。下面的步骤会根据您的选择调整。",
+          "exchangeInfo": "交易所池子是大家买卖您代币的地方。v2 类池子（PancakeSwap v2、Uniswap v2、SushiSwap v2）会给您可以在 CRYPY 中锁定的 LP 代币。价格区间池子（v3/v4）则会给您一个 NFT 头寸：交易成本通常更低，但 CRYPY 暂时还无法锁定它们。",
+          "recommended": "推荐",
+          "hasLiquidity": "已有流动性",
+          "lockable": "可在 CRYPY 中锁定",
+          "notLockable": "暂时无法在 CRYPY 中锁定",
+          "notForTax": "不适用于带税代币",
+          "taxConcentrated": "带税代币只能在 v2 类池子中使用：价格区间池子（v3/v4）会拒绝到账数量少于发送数量的代币，因此卖出会失败。",
+          "concentratedNote": "{exchange} 使用价格区间头寸（NFT）。CRYPY 暂时无法检查它们，所以此步骤不会打勾：您的头寸会显示在 {exchange} 上。",
+          "lockConcentrated": "{exchange} 上的流动性暂时无法在 CRYPY 中锁定。要锁定流动性，请在上方选择 v2 交易所。",
+          "poolMore": "使用多个交易所？请在上方逐个选择，并分别标记其池子（最多 5 个池子）。"
+        },
+        "hero": {
+          "contract": "合约地址",
+          "copy": "复制合约地址",
+          "copied": "地址已复制",
+          "share": "分享",
+          "shareCopied": "链接已复制"
+        }
+      },
+      "mine": {
+        "metaTitle": "我的代币",
+        "title": "我的代币",
+        "intro": "您的钱包使用 CRYPY 代币创建器创建的代币，从各网络的工厂合约读取。",
+        "connect": "连接您的钱包，查看它创建的代币。",
+        "connectButton": "连接钱包",
+        "loading": "正在加载您的代币…",
+        "empty": "此钱包尚未使用 CRYPY 创建任何代币。",
+        "create": "创建代币",
+        "error": "暂时无法加载您的代币。请稍后再试。",
+        "retry": "重试",
+        "lag": "刚创建的代币可能需要几分钟才会显示在这里。",
+        "columns": {
+          "token": "代币",
+          "network": "网络",
+          "type": "类型",
+          "created": "创建时间",
+          "verification": "源代码"
+        },
+        "standard": "标准",
+        "tax": "带税",
+        "verified": "已验证",
+        "pending": "进行中",
+        "failed": "未验证",
+        "open": "详情",
+        "unnamed": "未命名代币"
+      },
+      "testnets": {
+        "bsc-testnet": "BNB Chain Testnet",
+        "sepolia": "Sepolia（Ethereum 测试网）",
+        "badge": "测试网",
+        "notice": "测试网上的币和代币没有价值。仅用于试用。",
+        "noTokenPage": "测试网代币没有 CRYPY 代币页面、价格或资产组合记录。请改在区块浏览器上打开该代币。",
+        "explorer": "在 {explorer} 上查看",
+        "madeWith": "模板检查",
+        "madeWithYes": "代币代码与 CRYPY 模板逐字节一致。在主网上，代币扫描器会将其显示为“使用 CRYPY 代币创建器制作”。",
+        "madeWithNo": "尚未确认：创建记录仍在读取中，或代码与模板不一致。",
+        "tag": "测试网",
+        "short": {
+          "bsc-testnet": "BNB Chain",
+          "sepolia": "Sepolia"
+        }
+      },
+      "networkHelp": {
+        "title": "为 {chain} 准备好您的钱包",
+        "infoLabel": "测试网和水龙头",
+        "info": "测试网是区块链的练习副本。上面的币免费且没有价值，因此您可以无风险地尝试每个步骤。水龙头是发放这些免费测试币的网站，通常每天可领取少量一次。您的钱包必须在同一网络上才能使用它们。",
+        "walletOn": "您的钱包在 {network} 上。",
+        "unknownNetwork": "网络 {id}",
+        "onRight": "您的钱包在 {chain} 上。",
+        "switch": "将钱包切换到 {chain}",
+        "switchHint": "如果您的钱包还没有这个网络，会先请求添加。不会签署任何内容。",
+        "working": "请查看您的钱包…",
+        "added": "已将 {chain} 添加到您的钱包并选中。",
+        "switched": "您的钱包现在在 {chain} 上。",
+        "rejected": "您在钱包中取消了。没有任何更改。",
+        "unsupported": "您的钱包无法从这里切换。请在钱包的网络设置中添加 {chain}（链 ID {id}）。",
+        "failed": "您的钱包没有响应。请重试，或在钱包中选择该网络。",
+        "connect": "连接您的钱包，检查其网络和测试币。",
+        "connectButton": "连接钱包",
+        "checking": "正在检查您的测试币…",
+        "balance": "您有 {amount} {symbol}。",
+        "balanceError": "暂时无法读取您的测试币余额。",
+        "recheck": "重新检查",
+        "needs": {
+          "create": "创建大约需要 {amount} {symbol}（CRYPY 服务费），另加少量网络费。",
+          "lock": "锁定大约需要 {amount} {symbol}（CRYPY 服务费），另加少量网络费。"
+        },
+        "low": "目前还不够。请从下方的水龙头免费领取测试 {symbol}，然后再回来。",
+        "ready": "已就绪：您的钱包在 {chain} 上，有 {amount} {symbol}。",
+        "faucetsTitle": "免费领取测试 {symbol}",
+        "faucetNote": "将打开外部网站。水龙头是免费的：永远不要付款，也永远不要分享您的助记词。",
+        "mainnetBalance": "要求在 BNB Chain 主网上有少量 BNB 余额。",
+        "newTab": "（在新标签页中打开）"
+      },
+      "trust": {
+        "label": "为什么您可以信任这个工具",
+        "audited": {
+          "title": "独立审计",
+          "text": "{count} 份审计报告",
+          "link": "阅读报告"
+        },
+        "verified": {
+          "title": "源代码已验证",
+          "text": "在 Sourcify 上公开",
+          "link": "查看"
+        },
+        "oz": {
+          "title": "基于 OpenZeppelin 构建",
+          "text": "行业标准库，v5"
+        },
+        "custody": {
+          "title": "非托管",
+          "text": "代币归您所有。CRYPY 绝不持有它。"
+        },
+        "lockCustody": {
+          "title": "非托管",
+          "text": "只有提取钱包可以取出代币。CRYPY 不能。"
+        },
+        "compact": {
+          "label": "您可以自己核实的内容",
+          "verified": "已验证的源代码",
+          "oz": "OpenZeppelin v5",
+          "custody": "非托管",
+          "timelock": "费用变更需等待 48 小时"
+        },
+        "section": {
+          "title": "安全与透明",
+          "intro": "以下所有内容都是公开的，任何人都可以在区块链上核实。",
+          "audits": "审计",
+          "report": "报告",
+          "auditCovers": "涵盖代币模板、工厂合约和锁定合约。",
+          "rulesTitle": "CRYPY 无法违反的规则",
+          "rules": {
+            "noUpgrade": "合约无法升级或替换",
+            "noControl": "CRYPY 对您的代币没有任何控制权",
+            "feeDelay": "费用变更需先公开等待 48 小时",
+            "feeMax": "费用在代码中有硬性上限",
+            "template": "每个代币都会对照已验证的模板进行检查"
+          },
+          "lockRules": {
+            "noUpgrade": "锁定合约无法升级或替换",
+            "noControl": "CRYPY 无法转移、解锁或冻结已锁定的代币",
+            "schedule": "只有提取钱包可以提取，且只能按计划提取",
+            "feeDelay": "费用变更需先公开等待 48 小时",
+            "feeMax": "费用在代码中有硬性上限"
+          },
+          "testedTitle": "测试与审查",
+          "tests": "{count} 项合约测试，全部通过",
+          "coverage": "测试覆盖了 {percent}% 的合约代码",
+          "forkTested": "已在 BNB Chain 和 Ethereum 的副本上，使用真实的 PancakeSwap、Uniswap 和 SushiSwap 池子完成测试",
+          "review": "内部安全审查：自动化分析，每项发现都经过人工核查",
+          "testedNote": "测试和审查由 CRYPY 完成。",
+          "addressesTitle": "合约地址",
+          "contract": "合约",
+          "standard": "标准工厂合约",
+          "tax": "带税工厂合约",
+          "lock": "锁定合约",
+          "timelock": "时间锁（所有者）",
+          "verifiedMark": "源代码已在 Sourcify 上验证",
+          "verifiedNote": "✓ = 源代码已在 Sourcify 上验证。点击地址可打开区块浏览器。",
+          "noneDeployed": "合约尚未部署到这些网络。部署后，其地址会显示在这里。"
+        }
+      },
+      "help": {
+        "learnMore": "了解更多",
+        "example": "示例",
+        "guide": "阅读新手指南",
+        "guideText": "从没创建过代币？本指南用通俗的语言解释每一个选择，大约需要 8 分钟。"
+      }
+    },
+    "token-lock": {
+      "name": "代币与 LP 锁定",
+      "shortName": "代币锁定",
+      "question": "如何锁定代币或流动性，让任何人都无法提前取出？",
+      "description": "将任意 BEP-20 或 ERC-20 代币，或流动性池的 LP 代币，锁定在 CRYPY 位于 BNB Smart Chain 或 Ethereum 上的开源锁定合约中。可以在某个日期一次性全部解锁，也可以随时间逐步解锁。在解锁之前，任何人都无法取出代币，包括您和 CRYPY，而且任何人都可以在公开页面上查看该锁定。",
+      "input": "要锁定的代币或 LP 代币，以及一个有足够 BNB 或 ETH 支付服务费和网络费的钱包",
+      "cta": "锁定代币",
+      "notLive": "代币与 LP 锁定将在其合约于 BNB Smart Chain 和 Ethereum 上线并测试完成后开放。在此之前，您可以了解它的工作方式和费用。",
+      "seoTitle": "代币与 LP 锁定：锁定代币和流动性 | CRYPY",
+      "seoDescription": "在 BNB Smart Chain 或 Ethereum 上锁定代币或 LP 代币，可选固定日期或逐步解锁。永远无法提前解锁，并提供任何人都可查看的公开页面。",
+      "features": [
+        "锁定任意代币或流动性池的 LP 代币",
+        "在某个日期全部解锁，或在两个日期之间逐步解锁",
+        "您的钱包只授权确切数量，绝不是无限授权",
+        "每个锁定都有公开页面，显示其计划、倒计时和完整历史",
+        "提取钱包可以提取已解锁的部分、延长锁定期，或将其转移给另一个钱包"
+      ],
+      "howTo": [
+        "输入代币或 LP 代币地址以及要锁定的数量。",
+        "选择解锁方式：在某个日期一次性全部解锁，或在两个日期之间逐步解锁。",
+        "选择可以提取的钱包，然后在钱包中确认两个步骤。"
+      ],
+      "faq": [
+        {
+          "q": "有人能提前取出代币吗？",
+          "a": "不能。锁定合约没有任何在解锁前释放代币的函数，无论是您、提取钱包还是 CRYPY。锁定期只能延长，永远不能缩短。"
+        },
+        {
+          "q": "CRYPY 会持有我的代币或密钥吗？",
+          "a": "不会。代币存放在锁定合约中，只有提取钱包可以取出已解锁的部分。CRYPY 绝不会索要您的助记词或私钥。"
+        },
+        {
+          "q": "为什么需要在钱包中操作两步？",
+          "a": "首先，您的钱包允许锁定合约取走您要锁定的确切数量，绝不会更多。然后，您确认锁定本身并支付服务费。"
+        },
+        {
+          "q": "锁定就代表项目安全吗？",
+          "a": "不代表。锁定只表明这些代币在解锁日期之前无法转移。它无法说明项目背后的人或其其余供应量的情况。CRYPY 的扫描器会以同样的方式检查每个代币。"
+        }
+      ],
+      "landing": {
+        "feesTitle": "费用",
+        "feesText": "一笔服务费，在创建锁定的同一笔交易中支付，另加网络费。CRYPY Pro 会员只需支付一半。",
+        "network": "网络",
+        "fee": "锁定服务费",
+        "guaranteesTitle": "每个锁定都保证",
+        "guarantees": [
+          "永远无法提前解锁：您、提取钱包和 CRYPY 都不行",
+          "解锁日期只能推后，永远不能提前",
+          "只有提取钱包可以取出代币，且只能取出已解锁的部分",
+          "您的钱包只授权确切数量，绝不是无限授权"
+        ],
+        "start": "锁定代币",
+        "mine": "我的锁定"
+      },
+      "chips": {
+        "audited": "已审计合约",
+        "nonCustodial": "非托管",
+        "noEarlyUnlock": "永远无法提前解锁"
+      },
+      "create": {
+        "metaTitle": "锁定代币",
+        "title": "锁定代币或流动性",
+        "intro": "将代币或 LP 代币锁定到您选择的日期。任何人都可以在公开页面上查看该锁定。",
+        "network": "网络",
+        "sections": {
+          "token": "代币",
+          "amount": "数量",
+          "schedule": "解锁计划",
+          "owner": "提取钱包"
+        },
+        "token": {
+          "label": "代币或 LP 代币地址",
+          "placeholder": "0x…",
+          "hint": "粘贴代币的合约地址，或池子 LP 代币的合约地址。",
+          "checking": "正在读取代币…",
+          "erc20": "代币",
+          "lp": "LP 代币 · {pair}",
+          "balance": "您的余额",
+          "balanceUnknown": "连接您的钱包以查看余额",
+          "notContract": "在 {network} 上的此地址未找到合约。",
+          "notToken": "此合约的响应不像代币，因此无法在这里锁定。",
+          "error": "暂时无法读取该代币。请稍后再试。",
+          "unnamed": "未命名代币",
+          "open": "代币页面"
+        },
+        "amount": {
+          "label": "锁定数量",
+          "max": "最大",
+          "ofSupply": "占总供应量的 {percent}"
+        },
+        "schedule": {
+          "label": "解锁方式",
+          "once": "一次性全部解锁",
+          "gradual": "逐步解锁（归属期）",
+          "start": "开始解锁",
+          "end": "全部解锁",
+          "unlockDate": "解锁日期",
+          "chartLabel": "解锁计划图表",
+          "today": "今天",
+          "captionOnce": "{date} 之前不会解锁任何部分，届时全部一次性解锁。",
+          "captionGradual": "{start} 之前不会解锁任何部分，之后每月解锁约 {perMonth} {symbol}，直到 {end} 全部解锁。",
+          "captionGradualShort": "{start} 之前不会解锁任何部分，之后每秒稳定解锁，直到 {end}。",
+          "utc": "日期均为 UTC 午夜。",
+          "presets": "快速选择",
+          "preset": {
+            "m3": "3 个月",
+            "m6": "6 个月",
+            "y1": "1 年",
+            "y2": "2 年"
+          },
+          "example": "加载示例",
+          "exampleNote": "已填入示例计划：前 6 个月不解锁，之后一年内每天解锁一点。代币和数量始终由您自己选择。"
+        },
+        "owner": {
+          "label": "可以提取的钱包",
+          "hint": "只有这个钱包可以提取已解锁的部分、延长锁定期或转移锁定。它可以是您已连接的钱包，也可以是您控制的另一个钱包。",
+          "useMine": "使用我的钱包"
+        },
+        "summary": {
+          "title": "锁定摘要",
+          "token": "代币",
+          "amount": "数量",
+          "unlocks": "解锁",
+          "unlocksOnce": "{date} 全部解锁",
+          "unlocksGradual": "{start} 至 {end}",
+          "owner": "提取钱包",
+          "you": "（您）",
+          "fee": "CRYPY 服务费",
+          "feeValue": "{amount} {symbol}",
+          "feeUnknown": "无法读取",
+          "gas": "网络 Gas 费",
+          "gasLater": "签名前估算",
+          "gasValue": "约 {amount} {symbol}",
+          "stepsTitle": "在钱包中操作两步",
+          "stepApprove": "允许锁定合约取走您的 {symbol}",
+          "stepApproveHint": "确切为 {amount}，绝不是无限授权。",
+          "stepApproveDone": "已授权",
+          "stepLock": "确认锁定并支付服务费",
+          "lockButton": "锁定 {amount} {symbol}",
+          "lockButtonEmpty": "锁定代币",
+          "connect": "连接钱包",
+          "onNetwork": "在 {network} 上",
+          "pro": "Pro 会员支付 {amount} {symbol}。",
+          "seePro": "查看 Pro",
+          "proApplied": "已应用您的 Pro 折扣。",
+          "proOtherWallet": "您的 Pro 折扣只适用于您账户登录所用的钱包。",
+          "final": "一旦锁定，在解锁之前任何人都无法取出这些代币，包括您和 CRYPY。您只能延长锁定期。",
+          "notDeployed": "锁定合约尚未在 {network} 上线，因此锁定功能已关闭。您仍可以试用表单。",
+          "paused": "{network} 上的锁定功能暂时暂停。请稍后再试。",
+          "fixForm": "请先修正高亮显示的字段。",
+          "checking": "正在检查锁定…",
+          "ready": "已检查：锁定将按显示的方式运作。",
+          "needsApproval": "已检查：您的钱包会先请求授权确切的这个数量。",
+          "retest": "重新检查",
+          "sent": "您的锁定已发送。网络确认后会显示在“我的锁定”中。",
+          "mine": "我的锁定"
+        },
+        "status": {
+          "checking": "正在检查…",
+          "switching": "正在切换网络…",
+          "approving": "正在重置旧的授权额度…",
+          "approve": "请在钱包中授权…",
+          "testing": "正在测试锁定…",
+          "confirm": "请在钱包中确认锁定…",
+          "pending": "正在等待网络…"
+        },
+        "errors": {
+          "amountRequired": "请输入要锁定的数量。",
+          "amountNumber": "请输入普通数字，小数位数不能超过该代币的小数位数。",
+          "amountZero": "数量必须大于零。",
+          "amountTooMany": "该数量过大。",
+          "amountBalance": "超过了您钱包中的持有量。",
+          "dateRequired": "请选择日期。",
+          "datePast": "日期必须在未来。",
+          "dateTooFar": "日期必须在 100 年以内。",
+          "dateOrder": "全部解锁日期必须晚于开始解锁日期。",
+          "ownerAddress": "请输入有效的钱包地址（0x 后跟 40 个字符）。",
+          "tokenRequired": "请先输入代币地址。",
+          "tokenAddress": "请输入有效的合约地址（0x 后跟 40 个字符）。",
+          "rejected": "您在钱包中拒绝了。未锁定任何代币。",
+          "insufficientFunds": "此钱包没有足够的 {symbol} 支付服务费和网络费。",
+          "wrongAccount": "您的钱包切换到了另一个账户。请使用您要使用的账户重新检查。",
+          "wrongNetwork": "请将钱包切换到 {network} 以继续。",
+          "reverted": "网络拒绝了该交易。您的代币未被锁定。",
+          "failed": "出了点问题。未锁定任何代币。请重试。",
+          "feeChanged": "服务费已变化。请重新检查以查看新的服务费。",
+          "unreachable": "无法连接到网络。请稍后再试。",
+          "notEnoughTokens": "此钱包持有的代币少于要锁定的数量。",
+          "passFailed": "暂时无法应用您的 Pro 折扣。您可以按正常服务费锁定。",
+          "testFailed": "检查失败：{reason}",
+          "reasons": {
+            "InvalidToken": "此代币无法锁定。",
+            "InvalidLockOwner": "提取钱包无效。",
+            "InvalidTimes": "解锁日期不被接受。请选择未来的日期。",
+            "ZeroAmount": "数量必须大于零。",
+            "NothingReceived": "锁定合约没有收到任何代币。转账时收取费用的代币可能无法使用。",
+            "CreationIsPaused": "此网络上的锁定功能暂时暂停。请稍后再试。",
+            "DailyLimitReached": "今天新建锁定的数量已达上限。请明天再试。",
+            "WrongFee": "服务费已变化。请重新检查以查看新的服务费。",
+            "PassExpired": "Pro 折扣已超时。请重新检查以获取新的折扣。",
+            "PassNonceUsed": "此 Pro 折扣已被使用。请重新检查以获取新的折扣。",
+            "InvalidPassSignature": "Pro 折扣未被接受。请重新检查，或按正常服务费锁定。",
+            "PassAboveFee": "Pro 折扣未被接受。请重新检查，或按正常服务费锁定。",
+            "PassesDisabled": "此网络上的 Pro 折扣暂时关闭。您仍可以按正常服务费锁定。",
+            "TreasuryTransferFailed": "服务费无法支付。请重新检查。",
+            "UnknownLock": "此锁定不存在。",
+            "NotLockOwner": "只有提取钱包才能执行此操作。",
+            "NothingToWithdraw": "尚无任何部分解锁。",
+            "UnlockCanNotBeEarlier": "锁定期只能延长，永远不能缩短。",
+            "InvalidAddress": "其中一个地址无效。",
+            "invalid-order": "表单中有内容无效。请检查每个字段。",
+            "approve-failed": "代币拒绝了授权。",
+            "test-failed": "网络拒绝了请求，但没有说明原因。",
+            "unknown": "网络拒绝了请求，但没有说明原因。请检查您的设置，然后重试。"
+          }
+        },
+        "help": {
+          "token": "粘贴您要锁定的资产地址：代币，或您添加流动性时收到的 LP 代币。锁定 LP 代币可以向买家表明流动性无法被提前撤出。",
+          "tokenExample": "在 PancakeSwap 上添加流动性后，您的钱包会持有该池子的 LP 代币：锁定这些代币。",
+          "amount": "放入锁定的代币数量。它们会离开您的钱包，留在锁定合约中直到解锁。",
+          "amountExample": "锁定 100% 的 LP 代币，表明在解锁日期之前任何流动性都无法被撤出。",
+          "schedule": "一次性全部解锁会在某个日期释放全部代币。逐步解锁会在两个日期之间每秒稳定释放，就像工资一样。",
+          "scheduleExample": "从 6 月 1 日到 12 月 1 日逐步解锁：每月大约解锁六分之一。",
+          "owner": "唯一可以提取已解锁部分、延长锁定期或将锁定转交给另一个钱包的钱包。其他任何人都不行，即使是 CRYPY。",
+          "ownerExample": "请使用一年后您仍能控制的钱包，最好是硬件钱包。",
+          "moreInfo": "了解更多：{label}"
+        },
+        "picker": {
+          "label": "选择要锁定的代币",
+          "tabs": {
+            "crypy": "我的 CRYPY 代币",
+            "lp": "LP 代币",
+            "wallet": "我的钱包",
+            "paste": "粘贴"
+          },
+          "search": "按名称、符号或地址搜索",
+          "connect": "连接您的钱包以查看可锁定的代币，或粘贴地址。",
+          "connectButton": "连接钱包",
+          "loading": "正在读取您的代币…",
+          "error": "暂时无法读取您的代币。",
+          "retry": "重试",
+          "empty": {
+            "crypy": "此钱包尚未在此网络上使用 CRYPY 代币创建器创建代币。",
+            "lp": "在此网络上的此钱包中未找到流动性池（LP）代币。",
+            "wallet": "在此网络上的此钱包中未找到代币。"
+          },
+          "noMatch": "没有符合搜索条件的结果。",
+          "pasteInstead": "改为粘贴地址",
+          "lpHint": "会为您的 CRYPY 代币和其他代币查找 LP 代币，配对对象为该网络的原生币以及其主要交易所上的主流稳定币。没有列出？请粘贴其地址。",
+          "walletTestnet": "测试网上无法使用钱包列表：仅显示您的 CRYPY 代币及其 LP 代币。",
+          "walletLimit": "您已用完今天的免费钱包读取次数，因此仅显示您的 CRYPY 代币及其 LP 代币。可以粘贴任何其他地址，或查看 CRYPY Pro 获取更多次数。",
+          "walletUnavailable": "暂时无法读取您钱包中的其他代币。请改为粘贴地址。",
+          "chipToken": "代币",
+          "chipLp": "LP",
+          "chipCrypy": "使用 CRYPY 制作",
+          "balance": "您的余额",
+          "locked": "已有 {percent} 通过 CRYPY 锁定",
+          "lpName": "{pair} · {exchange} LP",
+          "lpNameNoExchange": "{pair} LP",
+          "unnamed": "未命名代币"
+        }
+      },
+      "view": {
+        "metaTitle": "{network} 上的锁定 #{id}",
+        "breadcrumb": "锁定 #{id}",
+        "notFound": "{network} 上不存在锁定 #{id}。",
+        "notDeployed": "锁定合约尚未在 {network} 上线。",
+        "error": "暂时无法读取此锁定。请稍后再试。",
+        "status": {
+          "locked": "已锁定",
+          "unlocking": "解锁中",
+          "unlocked": "已解锁",
+          "closed": "已全部提取"
+        },
+        "gradualBadge": "逐步解锁",
+        "onceBadge": "一次性解锁",
+        "lpBadge": "LP 代币",
+        "supplyShare": "占总供应量的 {percent}",
+        "openToken": "打开代币页面",
+        "countdown": {
+          "startsIn": "距离开始解锁",
+          "fullyIn": "距离全部解锁",
+          "unlocksIn": "距离解锁",
+          "done": "已全部解锁，自",
+          "days": "{n} 天",
+          "hours": "{n} 小时",
+          "lessThanHour": "不到一小时"
+        },
+        "tiles": {
+          "locked": "仍锁定",
+          "unlocked": "目前已解锁",
+          "withdrawn": "已提取",
+          "fullyUnlocked": "全部解锁"
+        },
+        "scheduleTitle": "解锁计划",
+        "detailsTitle": "详情",
+        "details": {
+          "owner": "提取钱包",
+          "token": "代币合约",
+          "lockContract": "锁定合约",
+          "created": "创建时间",
+          "network": "网络",
+          "id": "锁定 ID",
+          "createdTx": "创建交易",
+          "verified": "源代码已在 Sourcify 上验证"
+        },
+        "historyTitle": "历史记录",
+        "historyEmpty": "每笔交易完成几分钟后，历史记录会显示在这里。",
+        "historyLag": "最近的交易可能需要几分钟才会显示。",
+        "history": {
+          "event": "事件",
+          "amount": "数量",
+          "date": "日期",
+          "transaction": "交易",
+          "created": "已锁定",
+          "extended": "已延长",
+          "transferred": "已转移到另一个钱包",
+          "withdrawn": "已提取",
+          "extendedTo": "至 {date}",
+          "transferredTo": "至 {wallet}"
+        },
+        "guaranteesTitle": "此锁定保证",
+        "guarantees": [
+          "在解锁之前，任何人都无法取出这些代币，包括提取钱包和 CRYPY。",
+          "解锁日期只能推后，永远不能提前。",
+          "只有提取钱包可以提取，且只能提取已解锁的部分。"
+        ],
+        "guaranteesNote": "从区块链读取。不代表对项目的评价。",
+        "readAt": "于 {time} 从链上读取。",
+        "manage": {
+          "title": "管理您的锁定",
+          "onlyOwner": "仅向提取钱包显示。",
+          "connect": "这是您的锁定吗？请连接提取钱包进行管理。",
+          "connectButton": "连接钱包",
+          "withdraw": "提取 {amount} {symbol}",
+          "withdrawNothing": "尚无已解锁的部分",
+          "withdrawDone": "已全部提取",
+          "extend": "延长锁定期",
+          "extendTitle": "延长锁定期",
+          "extendHint": "新日期必须等于或晚于当前日期。此操作无法撤销。",
+          "extendConfirm": "延长",
+          "transfer": "转移到另一个钱包",
+          "transferTitle": "将锁定转移到另一个钱包",
+          "transferHint": "新钱包将成为唯一可以提取和管理此锁定的钱包。请仔细检查地址：此操作无法撤销。",
+          "transferLabel": "新的提取钱包",
+          "transferConfirm": "转移锁定",
+          "cancel": "取消",
+          "done": "完成。页面稍后会显示新状态。",
+          "notOwner": "已连接的钱包不是此锁定的提取钱包。",
+          "notEarlier": "新日期必须等于或晚于当前日期。",
+          "sameWallet": "请输入另一个钱包。"
+        },
+        "help": {
+          "status": "显示代币是仍处于锁定、部分解锁还是全部解锁，数据从锁定合约读取。",
+          "schedule": "代币何时可以提取。在此之前任何人都无法提取，即使是 CRYPY。",
+          "owner": "唯一可以提取已解锁部分、延长锁定期或将其转移到另一个钱包的钱包。",
+          "verify": "锁定是 CRYPY 锁定合约中的一条记录。任何人都可以在区块浏览器上查看。",
+          "manage": "只有提取钱包能看到这些操作。提取只会取出已解锁的部分。延长锁定期和转移到另一个钱包都无法撤销。"
+        },
+        "lockNumber": "{network} 上的锁定 #{id}",
+        "lpTitle": "{pair} LP",
+        "lpSupplyShare": "占 LP 代币供应量的 {percent}",
+        "units": {
+          "d": "天",
+          "h": "小时",
+          "m": "分钟"
+        },
+        "share": "复制链接",
+        "copied": "链接已复制",
+        "viewOnExplorer": "在 {explorer} 上查看",
+        "progress": {
+          "title": "解锁进度",
+          "withdrawn": "已提取",
+          "available": "已解锁，可提取",
+          "locked": "仍锁定",
+          "unlocked": "已解锁 {percent}"
+        },
+        "proof": {
+          "title": "自己核实",
+          "intro": "这里的所有内容都从区块链读取。您无需信任 CRYPY：任何人都可以核实。",
+          "lock": "{explorer} 上的锁定合约",
+          "lockHow": "打开 Read Contract，找到 getLock 并输入 {id}。",
+          "source": "Sourcify 上的锁定合约源代码",
+          "token": "{explorer} 上被锁定的代币",
+          "created": "创建此锁定的交易"
+        },
+        "others": {
+          "title": "此代币的其他锁定",
+          "total": "通过 CRYPY 锁定的总量：{amount} {symbol}",
+          "totalShare": "占供应量的 {percent}，共 {count} 个锁定",
+          "none": "这是此代币唯一的 CRYPY 锁定。",
+          "more": "显示最新的 {n} 个锁定。",
+          "lock": "锁定",
+          "amount": "数量",
+          "unlocks": "解锁",
+          "status": "状态"
+        },
+        "openLock": "查看锁定"
+      },
+      "mine": {
+        "metaTitle": "我的锁定",
+        "title": "我的锁定",
+        "intro": "您已连接的钱包可以提取的锁定，从各网络上 CRYPY 的锁定合约读取。",
+        "connect": "连接您的钱包以查看其锁定。",
+        "connectButton": "连接钱包",
+        "loading": "正在加载您的锁定…",
+        "empty": "此钱包还没有 CRYPY 锁定。",
+        "create": "锁定代币",
+        "error": "暂时无法加载您的锁定。请稍后再试。",
+        "retry": "重试",
+        "more": "每个网络只显示最新的 50 个锁定。",
+        "unavailable": "暂时无法读取部分网络：{networks}。",
+        "columns": {
+          "lock": "锁定",
+          "token": "代币",
+          "amount": "数量",
+          "unlocks": "解锁",
+          "status": "状态"
+        },
+        "open": "详情"
+      },
+      "onToken": {
+        "title": "通过 CRYPY 锁定",
+        "summary": "{amount} {symbol} 已通过 CRYPY 的锁定合约锁定，共 {count} 个锁定。",
+        "columns": {
+          "lock": "锁定",
+          "amount": "数量",
+          "unlocks": "解锁",
+          "status": "状态"
+        },
+        "more": "显示最新的 50 个锁定。",
+        "note": "从 CRYPY 的锁定合约读取。锁定并不代表项目安全。"
+      }
     }
   },
   "toolPage": {
@@ -1909,7 +3020,16 @@
       "readContract": "读取合约",
       "starAdd": "关注代币",
       "starRemove": "已关注",
-      "starFull": "你已关注 {count} 个代币，达到你方案的上限。请先移除一个，或升级 Pro 以关注最多 100 个。"
+      "starFull": "你已关注 {count} 个代币，达到你方案的上限。请先移除一个，或升级 Pro 以关注最多 100 个。",
+      "madeWith": {
+        "title": "使用 CRYPY 代币创建器制作（{template}）",
+        "text": "此代币的代码与 CRYPY 公开的模板一致，已在链上核对。这只说明代码本身：并不是背书，本页面上的其他所有检查仍然适用。",
+        "kindTax": "带税代币",
+        "kindStandard": "标准代币",
+        "capped": "供应量可以增加，但不超过固定上限。",
+        "fixed": "固定供应：永远不能再创建更多代币。",
+        "burnable": "持有人可以销毁自己的代币。"
+      }
     },
     "tx": {
       "title": "交易",
@@ -2697,7 +3817,8 @@
         },
         "fromSourceTitle": "来自已验证的源代码：",
         "whoCalls": "谁可以调用：{access}",
-        "limitLabel": "代码中写明的限制："
+        "limitLabel": "代码中写明的限制：",
+        "template": "CRYPY 代币创建器模板：这些限制写在合约代码中，数值是当前从代币读取的。外部数据提供方的结果按其报告原样显示。"
       },
       "history": {
         "title": "所有者与升级历史",
@@ -2827,6 +3948,10 @@
           "risk": {
             "title": "交易测试中买入失败",
             "detail": "交易可能尚未开放，或存在限制。{reason}"
+          },
+          "templateClosed": {
+            "title": "在交易开启之前无法买入",
+            "detail": "这是 CRYPY 代币创建器创建的代币，其所有者尚未开启交易。在此之前，只有所有者和其豁免的钱包可以交易。交易最迟会在 {date} 自动开启，一旦开启就永远无法关闭。"
           }
         },
         "transfer": {
@@ -3067,7 +4192,59 @@
           "title": "任何人都可以调用 {functions}",
           "detail": "已验证的源代码中此函数没有访问控制，因此任何钱包都可以使用它。"
         },
-        "powerOthers": "由某个角色或其他指定账户持有，因此放弃所有权并不能移除它。"
+        "powerOthers": "由某个角色或其他指定账户持有，因此放弃所有权并不能移除它。",
+        "template": {
+          "mint": {
+            "risk": {
+              "title": "所有者可以在固定上限内增发：还剩 {left} 个代币",
+              "detail": "{cap} 个代币的上限在代币创建时已固定，永远不能提高。放弃所有权后，增发将永久结束。"
+            },
+            "pass": {
+              "title": "无法再增发代币",
+              "detail": "{cap} 个代币的上限在代币创建时已固定，且已达到。"
+            }
+          },
+          "fees": {
+            "risk": {
+              "title": "所有者只能降低税费：当前买入 {buy}，卖出 {sell}，转账 {transfer}",
+              "detail": "合约永远不允许提高税费，其硬性上限为买入 {maxBuy}、卖出 {maxSell}、转账 {maxTransfer}。所有者还可以更改接收税费的钱包，并添加免税和免限制的钱包。"
+            },
+            "pass": {
+              "title": "没有税费，且永远无法添加",
+              "detail": "合约永远不允许税费从零提高。"
+            }
+          },
+          "limits": {
+            "risk": {
+              "title": "交易和钱包限制只能放宽",
+              "detail": "当前：单笔最大买卖 {maxTx, select, none {无限制} other {{maxTx} 个代币}}，单钱包最大持有 {maxWallet, select, none {无限制} other {{maxWallet} 个代币}}。合约不允许降低这些限制。"
+            },
+            "pass": {
+              "title": "没有交易或钱包限制，且永远无法添加",
+              "detail": "合约只允许放宽限制。"
+            }
+          },
+          "cooldown": {
+            "risk": {
+              "title": "交易冷却时间只能缩短：当前 {seconds} 秒",
+              "detail": "钱包两次交易之间的等待时间最多为 {max} 秒，且永远不能延长。"
+            },
+            "pass": {
+              "title": "没有交易冷却时间，且永远无法添加",
+              "detail": "合约只允许缩短冷却时间。"
+            }
+          },
+          "pause": {
+            "risk": {
+              "title": "交易尚未开启；一旦开启就永远无法关闭",
+              "detail": "所有者可开启一次交易，否则交易会在 {date} 自动开启。之后合约没有任何方式暂停或关闭交易。"
+            },
+            "pass": {
+              "title": "交易已开启，且永远无法再关闭",
+              "detail": "合约没有任何方式暂停或关闭交易。"
+            }
+          }
+        }
       },
       "lpStates": {
         "owner": "{owner} 的流动性在所有者手中；随时可以撤出。",

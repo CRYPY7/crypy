@@ -1726,6 +1726,1117 @@
       ],
       "seoTitle": "Token Sahip Anlık Görüntüsü: Her Blokta Tüm Sahipler",
       "seoDescription": "Bir token'ın bir blok veya tarihteki tüm sahipleri, zincirde doğrulanmış: sayı ve ilk 50 ücretsiz, tam liste ve CSV Pro ile. Ethereum, BNB Chain ve dahası."
+    },
+    "token-creator": {
+      "name": "Token Oluşturucu",
+      "shortName": "Token Oluşturucu",
+      "question": "Kod yazmadan kendi tokenımı nasıl oluştururum?",
+      "description": "CRYPY'nin sabit, açık kaynak şablonlarından BNB Smart Chain veya Ethereum üzerinde bir BEP-20 veya ERC-20 token oluşturun; gizli basım, kara liste, duraklatma veya vergi anahtarı yoktur. Kendi cüzdanınızda tek bir işlemi onaylarsınız ve token ilk bloğundan itibaren sizindir.",
+      "input": "Ücret ve ağ ücreti için yeterli BNB veya ETH olan bir cüzdan",
+      "cta": "Token oluştur",
+      "notLive": "Token Oluşturucu, sözleşmeleri BNB Smart Chain ve Ethereum üzerinde yayında olup test edildiğinde açılır. O zamana kadar nasıl çalıştığını ve ne kadar tutacağını okuyabilirsiniz.",
+      "features": [
+        "Standart bir token ya da isteğe bağlı alım ve satım vergileri, sınırlar ve sizin kontrol ettiğiniz bir alım satım başlangıcı olan bir token",
+        "Ödeme yapmadan önce sahibin tam olarak neyi yapıp neyi yapamayacağının canlı önizlemesi",
+        "Cüzdanınız onay istemeden önce ağ üzerinde ücretsiz bir test",
+        "Kaynak kod doğrulama için otomatik olarak yayımlanır",
+        "Net bir sonraki adımlar sayfası ve cüzdanınızın oluşturduğu tüm tokenların listesi"
+      ],
+      "howTo": [
+        "Ağı seçin ve adı, sembolü ve başlangıç arzını girin.",
+        "Özellikleri seçin: arz türü, sahip ve vergili tokenlar için vergiler, sınırlar ve vergi cüzdanları.",
+        "Cüzdanınızı bağlayın, özeti ve maliyeti kontrol edin, sonra cüzdanınızda onaylayın."
+      ],
+      "faq": [
+        {
+          "q": "CRYPY tokenımı veya anahtarlarımı tutar mı?",
+          "a": "Hayır. İşlemi cüzdanınız gönderir ve arzı cüzdanınız alır. CRYPY kurtarma ifadenizi veya özel anahtarınızı asla istemez ve token oluşturulduktan sonra üzerinde hiçbir yetkisi yoktur."
+        },
+        {
+          "q": "Sahip daha sonra neyi değiştirebilir?",
+          "a": "Yalnızca önizlemede listelenenleri: örneğin vergileri düşürmek, sınırları gevşetmek, alım satımı bir kez açmak veya belirlediğiniz bir tavana kadar token eklemek. Vergiler asla artırılamaz ve hiç kimse satış yapmaktan asla engellenemez. Sahip istediği zaman sahiplikten vazgeçebilir."
+        },
+        {
+          "q": "Kod doğrulanmış mı?",
+          "a": "Her token aynı yayımlanmış şablonu kullanır. CRYPY, oluşturmadan sonra kaynak kodu otomatik olarak Sourcify'a gönderir ve token sayfası doğrulamanın tamamlanıp tamamlanmadığını gösterir."
+        },
+        {
+          "q": "CRYPY tokenı olması projenin güvenli olduğu anlamına mı gelir?",
+          "a": "Hayır. Şablon koddaki gizli anahtarları dışlar, ancak projenin arkasındaki kişiler veya likiditesinin nasıl yönetildiği hakkında hiçbir şey söylemez. CRYPY'nin tarayıcısı her tokenı aynı şekilde kontrol eder."
+        }
+      ],
+      "seoTitle": "Token Oluşturucu: Kod Yazmadan BEP-20 ve ERC-20 | CRYPY",
+      "seoDescription": "Gizli basım, kara liste veya vergi anahtarı olmayan açık kaynak şablonlardan bir BEP-20 veya ERC-20 token oluşturun. Kendi cüzdanınızdan tek bir işlem imzalarsınız.",
+      "landing": {
+        "feesTitle": "Maliyeti ne kadar",
+        "feesText": "Tokenınızı oluşturan aynı işlemde ödenen tek bir ücret, artı ağ ücreti. CRYPY Pro üyeleri yarısını öder.",
+        "network": "Ağ",
+        "standard": "Standart token",
+        "tax": "Vergili token",
+        "neverTitle": "Bir CRYPY tokenının asla yapamayacakları",
+        "never": [
+          "Kimsenin satış yapmasını engellemek (kara liste yok, duraklatma yok)",
+          "Oluşturulduktan sonra vergilerini artırmak",
+          "Gizli token oluşturmak: basım ya kapalıdır ya da belirlediğiniz bir azami miktarla sınırlıdır",
+          "Kodunun değiştirilmesi: yükseltme veya proxy yoktur"
+        ],
+        "start": "Token oluştur",
+        "mine": "Tokenlarım"
+      },
+      "create": {
+        "metaTitle": "Token oluştur",
+        "title": "Tokenınızı oluşturun",
+        "intro": "Açık kaynak, doğrulanmış sözleşmeler. Üç kısa adım. Kendi cüzdanınızda onaylayana kadar hiçbir şey gönderilmez.",
+        "steps": {
+          "label": "Adımlar",
+          "details": "Ayrıntılar",
+          "features": "Özellikler",
+          "review": "Kontrol et ve oluştur",
+          "stepOf": "Adım {n}"
+        },
+        "nav": {
+          "back": "Geri",
+          "next": "İleri",
+          "toReview": "İleri: Kontrol",
+          "toFeatures": "İleri: Özellikler"
+        },
+        "details": {
+          "network": "Ağ",
+          "name": "Token adı",
+          "nameHint": "İnsanların cüzdanlarda gördüğü tam ad, ör. \"Sunrise Coin\". En fazla 40 karakter. Daha sonra değiştirilemez.",
+          "symbol": "Sembol",
+          "symbolHint": "BTC veya ETH gibi kısa kod. Büyük harfler ve rakamlar, en fazla 11.",
+          "supply": "Başlangıç arzı",
+          "supplyHint": "Şimdi kaç tam token oluşturulacağı. Hepsi cüzdanınıza (veya seçtiğiniz cüzdana) gider.",
+          "supplyReading": "{words} token",
+          "advanced": "Gelişmiş",
+          "decimals": "Ondalık sayısı",
+          "decimalsHint": "18 olağan seçimdir ve her yerde çalışır. Yalnızca gerektiğini biliyorsanız değiştirin.",
+          "networkHint": "Tokenınızın bulunacağı yer. Cüzdanınız aynı ağda olmalıdır.",
+          "networkInfo": "Her ağ ayrı bir blokzincirdir. Tokenınız yalnızca burada seçtiğiniz ağda bulunur ve oluşturmanın maliyeti o ağın coin'iyle ödenir. Daha sonra başka bir ağa taşınamaz.",
+          "mainnets": "Ana ağlar",
+          "testnets": "Test ağları",
+          "testnetTag": "Testnet",
+          "nameInfo": "Harfler, rakamlar, tek boşluklar ve . , - _ & ( ) ! ' + : kullanılabilir. Mevcut bir projeyle kolayca karıştırılamayacak bir ad seçin.",
+          "symbolInfo": "Cüzdanlar ve borsalar sembolü tutarların yanında gösterir, örneğin \"250 SUN\". Daha sonra değiştirilemez.",
+          "supplyNote": "Hepsi cüzdanınıza veya 2. adımda seçtiğiniz bir cüzdana gider.",
+          "supplyInfo": "Şimdi oluşturulan tam token sayısı. Sabit arzda bu, sonsuza dek toplamdır; tavanlı arz, sahibin daha sonra 2. adımda belirlediğiniz tavana kadar ekleme yapmasına izin verir.",
+          "advancedSummary": "ondalık {decimals}",
+          "decimalsInfo": "Ondalık sayısı, bir tokenın ne kadar küçük parçalara bölünebileceğini belirler. 18 ile bir token, ETH ve BNB gibi milyar kere milyar parçaya bölünebilir.",
+          "moreInfo": "Daha fazla bilgi: {label}",
+          "examples": {
+            "network": "Önce test mi edeceksiniz? Bir test ağı seçin: coin'leri bir faucet'ten ücretsizdir ve hiçbir değeri yoktur.",
+            "name": "Sunrise Coin",
+            "symbol": "SUN; böylece 250 token \"250 SUN\" olarak görünür.",
+            "supply": "1.000.000, cüzdanınızda bir milyon tam token oluşturur.",
+            "decimals": "18 ondalıkla herkesin gönderebileceği en küçük miktar, bir tokenın 0,000000000000000001'idir."
+          }
+        },
+        "features": {
+          "type": "Token türü",
+          "standard": "Standart token",
+          "standardHint": "Sade bir token: transferler asla vergilendirilmez veya sınırlanmaz.",
+          "tax": "Vergili token",
+          "taxHint": "Alım ve satımlarda isteğe bağlı vergiler, sınırlar ve sizin kontrol ettiğiniz bir alım satım başlangıcı.",
+          "supplyTitle": "Arz",
+          "supplyType": "Arz türü",
+          "supplyTypeHint": "Sabit: hiçbir zaman token eklenemez. Tavanlı: sahip daha sonra, şimdi belirlenen bir azami miktara kadar token ekleyebilir.",
+          "fixed": "Sabit",
+          "capped": "Tavanlı",
+          "cap": "Azami arz",
+          "capHint": "Başlangıç arzından fazla ve en çok onun iki katı. Asla artırılamaz.",
+          "burn": "Token sahipleri kendi tokenlarını yakabilir",
+          "burnHint": "Yakma, tokenları arzdan kalıcı olarak çıkarır. Her token sahibi yalnızca kendi tokenlarını yakabilir.",
+          "owner": "Sahip",
+          "ownerHint": "Sahip yalnızca önizlemede listelenen şeyleri yapabilir. Sahip yoksa kimse hiçbir şeyi değiştiremez.",
+          "ownerMe": "Bağlı cüzdanım",
+          "ownerNone": "Sahip yok",
+          "recipient": "Arzı alacak cüzdan (isteğe bağlı)",
+          "recipientHint": "Bağlı cüzdanınızda almak için boş bırakın.",
+          "taxesTitle": "Vergiler",
+          "taxesHint": "Bir vergiyi kapatmak için 0 yapın. Oluşturulduktan sonra vergiler yalnızca düşürülebilir, asla artırılamaz.",
+          "buyTax": "Alım vergisi (%)",
+          "sellTax": "Satım vergisi (%)",
+          "transferTax": "Cüzdandan cüzdana vergi (%)",
+          "limitBuy": "En fazla %10",
+          "limitSell": "En fazla %10",
+          "limitTransfer": "En fazla %5",
+          "taxWallets": "Vergi cüzdanları",
+          "taxWalletsHint": "Vergileri alan en fazla 3 cüzdan; payların toplamı %100 olmalı.",
+          "wallet": "Vergi cüzdanı {n}",
+          "share": "Vergi cüzdanı {n} payı (%)",
+          "addWallet": "Cüzdan ekle",
+          "removeWallet": "Cüzdan {n} kaldır",
+          "limitsTitle": "Sınırlar",
+          "limitsHint": "Büyük erken alımlara karşı isteğe bağlı sınırlar. Sınır olmaması için boş bırakın. Daha sonra yalnızca gevşetilebilir, asla sıkılaştırılamaz.",
+          "maxTx": "En büyük alım veya satım (arzın %'si)",
+          "maxTxHint": "En az %0,5. Alım ve satımlara uygulanır.",
+          "maxWallet": "En büyük cüzdan (arzın %'si)",
+          "maxWalletHint": "En az %1. Yalnızca alımlara uygulanır, böylece hiç kimse satış yapmaktan asla engellenmez.",
+          "cooldown": "Alımlar arası bekleme",
+          "cooldownHint": "Cüzdan başına 0 ile 60 saniye. 0 bunu kapatır.",
+          "seconds": "saniye",
+          "tradingTitle": "Alım satım başlangıcı",
+          "tradingText": "Alım satım kapalı başlar, böylece önce likidite ekleyebilirsiniz. Bir kez açarsınız ve bir daha asla kapatılamaz.",
+          "tradingNoOwner": "Sahip yoksa alım satım baştan açıktır.",
+          "tradingOpen": "Baştan açık",
+          "tradingClosed": "Siz açana kadar kapalı",
+          "exempt": "Vergisiz ve sınırsız cüzdanlar",
+          "exemptHint": "Örneğin bir ekip veya pazarlama cüzdanı. Sahip otomatik olarak dahildir. Alım satım açıldığında bu liste dondurulur.",
+          "exemptWallet": "Cüzdan {n}",
+          "addExempt": "Cüzdan ekle",
+          "removeExempt": "Cüzdan {n} kaldır",
+          "notAvailableTitle": "Bilerek sunulmuyor:",
+          "notAvailable": "kara listeler, transferleri duraklatma, vergileri artırma, gizli basım ve kodu değiştirme. CRYPY şablonları bunların hiçbirini yapamaz.",
+          "info": {
+            "type": "Standart bir token yalnızca cüzdanlar arasında hareket eder. Vergili bir token, alım ve satımlardan küçük bir payı seçtiğiniz cüzdanlara ayırır; sınırları ve bir alım satım başlangıcı olabilir. Emin değilseniz standardı seçin: daha basittir ve alıcılar ona daha kolay güvenir.",
+            "supplyType": "Sabit, başlangıç arzının sonsuza dek toplam olduğu anlamına gelir. Tavanlı, sahibin daha sonra daha fazla token oluşturmasına izin verir, ancak şimdi belirlediğiniz azami miktarın asla üzerine çıkamaz. Alıcılar genellikle sabiti tercih eder.",
+            "cap": "Arzın çıkabileceği en yüksek değer. Sahip daha sonra bu sayıya kadar token ekleyebilir; kimse bunu artıramaz.",
+            "burn": "Yakma, tokenları hiçbir yere gönderir, böylece kalıcı olarak yok olurlar. Her token sahibi yalnızca kendi tokenlarını yakabilir; sahip başkasınınkini yakamaz.",
+            "owner": "Sahip, önizlemede listelenen alım satımı açmak veya vergileri düşürmek gibi birkaç ayarı kullanabilen cüzdandır. Sahip yoksa token asla değiştirilemez. Şimdi bir sahip tutup daha sonra vazgeçebilirsiniz.",
+            "recipient": "Şimdi oluşturulan tüm tokenlar bu cüzdana gider. Bağlı cüzdanınızda almak için boş bırakın.",
+            "buyTax": "Alım satım havuzundan yapılan her alımın bir payı vergi cüzdanlarınıza gider. Alıcılar kalanını alır.",
+            "sellTax": "Alım satım havuzuna yapılan her satışın bir payı vergi cüzdanlarınıza gider. Satıcı kalanının karşılığını alır.",
+            "transferTax": "Cüzdandan cüzdana her hareketin bir payı vergi cüzdanlarınıza gider; insanlar tokenları kendi cüzdanları arasında taşırken bile. Çoğu token bunu 0'da bırakır.",
+            "taxWallets": "Vergileri belirlediğiniz paylara göre bölüşen cüzdanlar. Payların toplamı %100 olmalıdır.",
+            "maxTx": "Herkesin tek bir işlemde alıp satabileceği en büyük miktar, toplam arzın payı olarak. Büyük erken alıcıları yavaşlatır.",
+            "maxWallet": "Bir cüzdanın alım yaparak ulaşabileceği en fazla token. Kimsenin satış yapmasını asla engellemez.",
+            "cooldown": "Bir cüzdanın tekrar alım yapmadan önce ne kadar beklemesi gerektiği. Art arda çok sayıda alım yapan botları yavaşlatır.",
+            "trading": "Alım satım kapalı başlar, böylece siz likidite eklemeden kimse alım yapamaz. Sonuç sayfasından bir kez açarsınız ve bir daha asla kapatılamaz.",
+            "exempt": "Bu listedeki cüzdanlar vergi ödemez ve sınırları yoktur, örneğin bir pazarlama veya ekip cüzdanı. Sahip otomatik olarak listededir. Alım satım açıldığında liste donar."
+          },
+          "examples": {
+            "supplyType": "Sabit 1.000.000: hiçbir zaman 1.000.000'dan fazla token olmayacak.",
+            "cap": "1.000.000 ile başlayın, azami 1.500.000 olsun: sahip en fazla 500.000 daha ekleyebilir, asla fazlasını değil.",
+            "burn": "Bir token sahibi 100 token yakar: toplam arz kalıcı olarak 100 azalır.",
+            "buyTax": "%3 alım vergisiyle 1.000 token alan biri 970 alır; 30'u vergi cüzdanlarınıza gider.",
+            "sellTax": "%5 satım vergisiyle 1.000 token satmak 50'sini vergi cüzdanlarınıza gönderir; kalan 950 satılır.",
+            "transferTax": "%1 cüzdandan cüzdana vergiyle bir arkadaşa 1.000 token göndermek 990 ulaştırır.",
+            "taxWallets": "%70 ve %30 paylar: toplanan her 100 tokendan 70'i ilk cüzdana, 30'u ikinciye gider.",
+            "maxTx": "1.000.000 arzda %1 ile tek bir alım veya satım 10.000 tokendan büyük olamaz.",
+            "maxWallet": "1.000.000 arzda %2 ile bir cüzdan 20.000 tokenın üzerine alım yapamaz.",
+            "cooldown": "30 saniyeyle, az önce alım yapan bir cüzdan tekrar alım yapabilmek için 30 saniye beklemelidir.",
+            "trading": "Likidite ekleyin, her şeyin doğru göründüğünü kontrol edin, sonra birkaç dakika sonra alım satımı açın.",
+            "exempt": "Bu listedeki bir pazarlama cüzdanı vergi ödemeden token taşıyabilir."
+          },
+          "warn": {
+            "highTax": "%5'in üzerindeki alım veya satım vergileri birçok alıcı ve tarayıcı için bir uyarı işaretidir. Düşük vergiler bir tokena güvenmeyi kolaylaştırır.",
+            "transferTax": "Cüzdandan cüzdana vergi, tokenları kendi cüzdanları arasında taşıyanları da etkiler, bu yüzden birçok alıcı bundan hoşlanmaz.",
+            "ownerKept": "Alıcılar tokenın bir sahibi olduğunu görecek. Başlangıçta bu normaldir: kurulum bittiğinde sonuç sayfasında sahiplikten vazgeçin.",
+            "capped": "Tavanlı arzda sahip daha sonra token ekleyebilir. Alıcılar yeni tokenları genellikle fiyat için bir risk olarak görür.",
+            "tightLimits": "Çok sıkı sınırlar sıradan alıcıları engelleyebilir. Daha sonra gevşetilebilir, asla sıkılaştırılamaz."
+          }
+        },
+        "preview": {
+          "title": "Önizleme",
+          "placeholderName": "Tokenınız",
+          "supplyLine": "{supply} {symbol} · {supplyType} · {network}",
+          "fixed": "sabit arz",
+          "capped": "tavan: {cap}",
+          "ownerPowers": "Sahip şunları yapabilir ({count})",
+          "noOwnerTitle": "Sahip yok",
+          "noOwner": "Oluşturulduktan sonra kimse hiçbir şeyi değiştiremez.",
+          "powers": {
+            "mint": "tavana kadar token eklemek",
+            "lowerTaxes": "vergileri düşürmek",
+            "loosenLimits": "sınırları gevşetmek",
+            "openTrading": "alım satımı bir kez açmak",
+            "changeTaxWallets": "vergi cüzdanlarını değiştirmek",
+            "markPools": "alım satım havuzlarını işaretlemek",
+            "exempt": "lansmandan önce vergisiz cüzdan eklemek",
+            "rescue": "buraya yanlışlıkla gönderilen diğer tokenları geri göndermek"
+          },
+          "buy": "Alım",
+          "sell": "Satım",
+          "transfer": "Transfer",
+          "oneWay": "Yalnızca düşebilir",
+          "cannotTitle": "Bu token asla",
+          "cannot": {
+            "blockSelling": "kimsenin satış yapmasını engelleyemez",
+            "pause": "transferleri duraklatamaz",
+            "raiseTaxes": "vergilerini artıramaz",
+            "mint": "daha fazla token oluşturamaz",
+            "changeCode": "kodu değiştirilemez"
+          },
+          "verifiedNote": "Kaynak kodu, oluşturulduktan sonra doğrulama için otomatik olarak yayımlanır."
+        },
+        "cost": {
+          "title": "Maliyet",
+          "fee": "CRYPY ücreti",
+          "feeValue": "{amount} {symbol}",
+          "gas": "Ağ ücreti",
+          "gasLater": "Onaylamadan önce gösterilir",
+          "gasUnknown": "Tahmin edilemedi; cüzdanınız gösterecek",
+          "total": "Toplam",
+          "pro": "CRYPY Pro ile: {amount} {symbol}.",
+          "seePro": "Pro'ya göz at",
+          "proApplied": "Pro indirimi uygulandı: ücretin yarısı.",
+          "proOtherWallet": "Pro indiriminiz yalnızca Pro hesabınızla giriş yaptığınız cüzdanla çalışır.",
+          "treasuryNote": "Ücret, tokenınızı oluşturan aynı işlemde CRYPY'ye ödenir. Oluşturma başarısız olursa ağ ücreti dışında hiçbir şey ödenmez.",
+          "notDeployed": "Token oluşturma henüz {network} ağında açık değil.",
+          "paused": "Token oluşturma şimdilik {network} ağında duraklatıldı. Lütfen daha sonra tekrar deneyin.",
+          "feeUnknown": "Şu anda okunamadı"
+        },
+        "review": {
+          "tokenTitle": "Tokenınız",
+          "edit": "Düzenle",
+          "network": "Ağ",
+          "nameSymbol": "Ad ve sembol",
+          "supply": "Arz",
+          "fixed": "(sabit)",
+          "cappedAt": "(tavan: {cap})",
+          "decimals": "Ondalık sayısı",
+          "recipient": "Arzın gideceği yer",
+          "connectedWallet": "bağlı cüzdanınız",
+          "you": "siz",
+          "type": "Tür",
+          "typeStandard": "Standart token",
+          "typeTax": "Vergili token",
+          "burnable": "Token sahipleri yakabilir",
+          "notBurnable": "Yakma yok",
+          "powersTitle": "Sahibin yapabilecekleri",
+          "powersNone": "Sahip yok: kimse hiçbir şeyi değiştiremez.",
+          "mint": "Token ekleme",
+          "mintValue": "toplamda en fazla {cap} {symbol}",
+          "taxes": "Vergiler",
+          "taxesValue": "alım {buy} · satım {sell} · transfer {transfer}",
+          "limits": "Sınırlar",
+          "limitsValue": "en büyük alım veya satım {tx} · en büyük cüzdan {wallet}",
+          "noLimit": "yok",
+          "cooldownValue": "alımlar arası {seconds} sn",
+          "trading": "Alım satım",
+          "tradingClosed": "siz açana kadar kapalı",
+          "ownership": "Sahiplik",
+          "ownershipMe": "istediğiniz zaman vazgeçebilirsiniz",
+          "pay": "Ödeyeceğiniz",
+          "testing": "Tokenınız ağ üzerinde test ediliyor…",
+          "tested": "Test başarılı. Tokenınızın adresi şu olacak:",
+          "testFailed": "Test başarısız oldu: {reason}",
+          "retest": "Tekrar test et",
+          "understand": "Ad, sembol, arz kuralları ve özelliklerin oluşturulduktan sonra değiştirilemeyeceğini ve token oluşturulduktan sonra ücretin iade edilmediğini anlıyorum.",
+          "create": "Token oluştur",
+          "onNetwork": "{network} ağına geç",
+          "walletNote": "Cüzdanınız onaylamanızı isteyecek. CRYPY kurtarma ifadenizi asla istemez.",
+          "switchNote": "Cüzdanınız önce {network} ağına geçmeyi isteyecek.",
+          "connect": "Cüzdanı bağla",
+          "connectNote": "Bağlanmak hiçbir şey göndermez. Oluşturmayı cüzdanınızda onaylayacaksınız.",
+          "info": {
+            "supply": "Sabit, başlangıç arzının sonsuza dek toplam olduğu anlamına gelir. Tavanlı, sahibin daha sonra daha fazla token oluşturmasına izin verir, ancak şimdi belirlediğiniz azami miktarın asla üzerine çıkamaz. Alıcılar genellikle sabiti tercih eder.",
+            "taxes": "Vergiler oluşturulduktan sonra yalnızca düşürülebilir, asla artırılamaz.",
+            "limits": "Sınırlar oluşturulduktan sonra yalnızca gevşetilebilir, asla sıkılaştırılamaz.",
+            "trading": "Alım satım kapalı başlar, böylece siz likidite eklemeden kimse alım yapamaz. Sonuç sayfasından bir kez açarsınız ve bir daha asla kapatılamaz.",
+            "ownership": "Sahip, önizlemede listelenen alım satımı açmak veya vergileri düşürmek gibi birkaç ayarı kullanabilen cüzdandır. Sahip yoksa token asla değiştirilemez. Şimdi bir sahip tutup daha sonra vazgeçebilirsiniz.",
+            "pay": "CRYPY ücreti fabrika sözleşmesinde sabittir ve imzalamadan önce gösterilir. Ağ ücreti CRYPY'ye değil ağa gider."
+          },
+          "how": {
+            "title": "Oluştur'a bastığınızda ne olur",
+            "s1": "Cüzdanınız açılır ve tam işlemi, CRYPY ücretini ve ağ ücretini gösterir.",
+            "s2": "Siz onaylayana kadar hiçbir şey gönderilmez. Cüzdanınızda hâlâ iptal edebilirsiniz.",
+            "s3": "Onayladıktan sonra token yaklaşık bir dakikada oluşturulur ve sonuç sayfası açılır.",
+            "s4": "Kaynak kodu doğrulama için otomatik olarak yayımlanır ve sonuç sayfası sonraki adımlarınızı listeler."
+          }
+        },
+        "status": {
+          "checking": "Kontrol ediliyor…",
+          "switching": "Ağ değiştiriliyor…",
+          "testing": "Test ediliyor…",
+          "confirm": "Cüzdanınızda onaylayın…",
+          "pending": "Ağ bekleniyor…"
+        },
+        "errors": {
+          "required": "Bunu doldurun.",
+          "nameChars": "Harfler, rakamlar, boşluklar ve basit noktalama işaretleri kullanın (. , - _ & ( ) ! ' + :).",
+          "nameSpaces": "Baştaki veya sondaki boşluğu ve tüm çift boşlukları kaldırın.",
+          "nameLength": "En fazla 40 karakter kullanın.",
+          "symbolChars": "Yalnızca A–Z büyük harfleri ve rakamlar kullanın.",
+          "symbolLength": "En fazla 11 karakter kullanın.",
+          "supplyNumber": "1000000 gibi bir tam sayı girin.",
+          "supplyRange": "1 ile 1.000.000.000.000.000 arasında bir sayı girin.",
+          "decimalsRange": "6 ile 18 arasında bir sayı seçin.",
+          "capNumber": "Bir tam sayı girin.",
+          "capRange": "Azami arz, başlangıç arzından fazla ve en çok onun iki katı olmalıdır.",
+          "address": "Geçerli bir cüzdan adresi girin (0x ve ardından 40 karakter).",
+          "taxNumber": "2 veya 2,5 gibi bir yüzde girin.",
+          "taxBuyMax": "Alım vergisi en fazla %10 olabilir.",
+          "taxSellMax": "Satım vergisi en fazla %10 olabilir.",
+          "taxTransferMax": "Cüzdandan cüzdana transferlerdeki vergi en fazla %5 olabilir.",
+          "taxWalletsNeeded": "Vergileri alacak en az bir cüzdan ekleyin.",
+          "taxWalletsMax": "En fazla 3 vergi cüzdanı kullanın.",
+          "taxWalletDuplicate": "Her vergi cüzdanı yalnızca bir kez yer alabilir.",
+          "sharesSum": "Payların toplamı tam olarak %100 olmalıdır.",
+          "shareNumber": "Her vergi cüzdanına %0'ın üzerinde bir pay verin.",
+          "maxTxMin": "En büyük alım veya satım, arzın en az %0,5'i olmalıdır.",
+          "maxWalletMin": "En büyük cüzdan, arzın en az %1'i olmalıdır.",
+          "limitNumber": "1 veya 2,5 gibi arzın bir yüzdesini girin ya da sınır olmaması için boş bırakın.",
+          "cooldownRange": "0 ile 60 arasında tam sayı olarak saniye girin.",
+          "exemptMax": "Sahip dahil, burada en fazla 10 cüzdan kullanın.",
+          "exemptDuplicate": "Her cüzdan yalnızca bir kez yer alabilir (sahip zaten dahildir).",
+          "fixForm": "Tokenı oluşturabilmeniz için bazı ayrıntıların düzeltilmesi gerekiyor. Geri dönün ve işaretli alanları kontrol edin.",
+          "rejected": "Cüzdanınızda reddettiniz. Hiçbir şey gönderilmedi.",
+          "insufficientFunds": "Cüzdanınızda ücret ve ağ ücreti için yeterli {symbol} yok.",
+          "wrongAccount": "Cüzdanınız hesap değiştirdi. Başladığınız cüzdanı bağlayın ve tekrar deneyin.",
+          "wrongNetwork": "Cüzdanınız {network} ağında değil. Cüzdanınızda ağ değiştirin ve tekrar deneyin.",
+          "failed": "Bir şeyler ters gitti. Cüzdanınız gönderilmiş bir işlem göstermiyorsa hiçbir ücret alınmadı.",
+          "reverted": "İşlem bloğa alındı ama başarısız oldu, bu yüzden token oluşturulmadı. Yalnızca ağ ücreti harcandı.",
+          "feeChanged": "Bu sayfa yüklendiğinden beri ücret değişti. Yeni ücreti görmek için sayfayı yeniden yükleyin.",
+          "unreachable": "Ağa ulaşılamadı. Bağlantınızı kontrol edin ve tekrar deneyin.",
+          "passFailed": "Pro indirimi hazırlanamadı, bu yüzden normal ücret uygulanır. Daha sonra tekrar deneyebilirsiniz.",
+          "reasons": {
+            "CreationIsPaused": "Token oluşturma şimdilik bu ağda duraklatıldı. Lütfen daha sonra tekrar deneyin.",
+            "DailyLimitReached": "Bu cüzdan bugünkü yeni token sınırına ulaştı. Lütfen yarın tekrar deneyin.",
+            "WrongFee": "Ücret değişti. Yeni ücreti görmek için testi tekrar çalıştırın.",
+            "PassExpired": "Pro indiriminin süresi doldu. Yenisi için testi tekrar çalıştırın.",
+            "PassNonceUsed": "Bu Pro indirimi zaten kullanıldı. Yenisi için testi tekrar çalıştırın.",
+            "InvalidPassSignature": "Pro indirimi kabul edilmedi. Testi tekrar çalıştırın veya normal ücretle oluşturun.",
+            "PassAboveFee": "Pro indirimi kabul edilmedi. Testi tekrar çalıştırın veya normal ücretle oluşturun.",
+            "PassesDisabled": "Pro indirimleri şimdilik bu ağda kapalı. Yine de normal ücretle oluşturabilirsiniz.",
+            "OwnerMustBeCreatorOrNone": "Sahip, bağlı cüzdanınız olmalı ya da hiç kimse olmamalıdır.",
+            "InvalidName": "Ad kabul edilmedi. Harfler, rakamlar ve basit noktalama işaretleri kullanın.",
+            "InvalidSymbol": "Sembol kabul edilmedi. Yalnızca büyük harfler ve rakamlar kullanın.",
+            "InvalidSupply": "Arz izin verilen aralığın dışında.",
+            "InvalidDecimals": "Ondalık sayısı 6 ile 18 arasında olmalıdır.",
+            "InvalidMintCap": "Azami arz, başlangıç arzının üzerinde ve en çok onun iki katı olmalıdır.",
+            "InvalidRecipient": "Arzı alacak cüzdan geçerli değil.",
+            "InvalidTaxWallets": "Vergi cüzdanlarını kontrol edin: payları toplamı %100 olan geçerli adresler.",
+            "TaxTooHigh": "Bir vergi izin verilen azami değerin üzerinde.",
+            "MaxTxTooLow": "En büyük alım veya satım izin verilen asgari değerin altında (arzın %0,5'i).",
+            "MaxWalletTooLow": "En büyük cüzdan izin verilen asgari değerin altında (arzın %1'i).",
+            "CooldownTooLong": "İşlemler arası bekleme süresi en fazla 60 saniye olabilir.",
+            "ListFull": "Vergisiz ve sınırsız cüzdan sayısı çok fazla (en fazla 10).",
+            "AlreadyListed": "Bir cüzdan bir listede iki kez yer alıyor.",
+            "InvalidAddress": "Adreslerden biri geçerli değil.",
+            "FailedDeployment": "Ağ tokenı oluşturamadı. Testi tekrar çalıştırın.",
+            "TreasuryTransferFailed": "Ücret ödenemedi. Testi tekrar çalıştırın.",
+            "OwnableUnauthorizedAccount": "Bunu yalnızca tokenın sahibi yapabilir.",
+            "TradingAlreadyOpen": "Alım satım zaten açık.",
+            "unknown": "Ağ, nedenini belirtmeden reddetti. Ayarlarınızı kontrol edin ve tekrar deneyin."
+          }
+        },
+        "introAudited": "Denetlenmiş, açık kaynak sözleşmeler. Üç kısa adım. Kendi cüzdanınızda onaylayana kadar hiçbir şey gönderilmez.",
+        "example": {
+          "title": "Bu konuda yeni misiniz?",
+          "text": "Nasıl çalıştığını görmek için formu örnek bir tokenla doldurun. Her şeyi değiştirebilirsiniz.",
+          "load": "Örneği yükle",
+          "loadTax": "Vergili token örneği",
+          "loaded": "Örnek yüklendi. Her adıma göz atın ve istediğiniz her şeyi değiştirin.",
+          "taxLoaded": "Vergi örneği yüklendi. 2. adımda kendi vergi cüzdanınızı ekleyin: örnek bunu bilerek boş bırakır, böylece hiçbir örnek adres vergilerinizi asla alamaz."
+        },
+        "how": {
+          "title": "Nasıl çalışır",
+          "s1": "Ayrıntıları doldurur ve özellikleri seçersiniz.",
+          "s2": "Cüzdanınız tokenı doğrulanmış şablonumuzdan oluşturur.",
+          "s2Audited": "Cüzdanınız tokenı denetlenmiş şablonumuzdan oluşturur.",
+          "s3": "Kaynak kodu dakikalar içinde herkese açık olarak doğrulanır."
+        },
+        "buyers": {
+          "title": "Alıcıların görecekleri",
+          "intro": "CRYPY'nin token tarayıcısının, kaynak kodu doğrulandığında (genellikle dakikalar içinde) bu tokenı aynı kontrolleri ve seviyeleri kullanarak nasıl tanımlayacağı. Diğer tarayıcılar bunu farklı ifade edebilir.",
+          "levels": {
+            "pass": "Geçti",
+            "low": "Düşük",
+            "medium": "Orta",
+            "high": "Yüksek"
+          },
+          "untilOpen": "Siz alım satımı açana kadar",
+          "later": "Likidite ve token sahibi kontrolleri, tokenı oluşturduktan sonra yaptıklarınıza bağlıdır, bu yüzden burada gösterilmez.",
+          "madeWith": "Token sayfası ayrıca \"CRYPY Token Oluşturucu ile yapıldı\" ifadesini gösterir: kodun CRYPY'nin yayımlanmış şablonuyla eşleştiğini ve arzın sabit olup olmadığını.",
+          "renounceNote": "Daha sonra sahiplikten vazgeçmek, sahip uyarılarını Düşük notlara dönüştürür."
+        }
+      },
+      "done": {
+        "metaTitle": "Yeni tokenınız",
+        "title": "Yeni tokenınız",
+        "pendingTitle": "Ağ bekleniyor",
+        "pendingText": "İşleminiz gönderildi. Bir bloğa girdiğinde bu sayfa kendiliğinden güncellenir, genellikle bir dakika içinde.",
+        "failedTitle": "Token oluşturulmadı",
+        "failedText": "İşlem bloğa alındı ama başarısız oldu, bu yüzden token oluşturulmadı ve CRYPY ücreti ödenmedi. Yalnızca ağ ücreti harcandı.",
+        "notCreationTitle": "Bu bir Token Oluşturucu işlemi değil",
+        "notCreationText": "Bu işlemde bir CRYPY fabrikası tarafından token oluşturulmadı.",
+        "notFoundTitle": "İşlem bulunamadı",
+        "notFoundText": "Henüz ağa ulaşmamış olabilir veya bağlantı başka bir ağ için. Bir dakika bekleyin ve yeniden yükleyin.",
+        "notOpen": "Token oluşturma henüz {network} ağında açık değil.",
+        "createdTitle": "{name}, {network} ağında yayında",
+        "createdText": "Tokenınız oluşturuldu. Sırada yapmanız gerekenler şunlar.",
+        "transaction": "İşlem",
+        "facts": {
+          "title": "Token ayrıntıları",
+          "contract": "Sözleşme adresi",
+          "network": "Ağ",
+          "type": "Tür",
+          "standard": "Standart token",
+          "tax": "Vergili token",
+          "supply": "Toplam arz",
+          "owner": "Sahip",
+          "noOwner": "Sahip yok",
+          "creator": "Oluşturan",
+          "trading": "Alım satım",
+          "tradingOpen": "açık",
+          "tradingClosed": "kapalı",
+          "explorer": "{explorer} üzerinde görüntüle"
+        },
+        "verification": {
+          "title": "Kaynak kodu doğrulaması",
+          "text": "CRYPY tokenınızın kaynak kodunu otomatik olarak yayımlar, böylece herkes tam olarak ne yaptığını okuyabilir.",
+          "sourcify": "Sourcify",
+          "pending": "Devam ediyor",
+          "verified": "Doğrulandı",
+          "failed": "Tamamlanmadı; CRYPY ekibi inceleyecek",
+          "view": "Görüntüle",
+          "failedChip": "Tamamlanmadı"
+        },
+        "next": {
+          "title": "Sonraki adımlar",
+          "tokenPage": "Token sayfasını aç",
+          "mine": "Tüm tokenlarımı gör",
+          "poolTitle": "Alım satım havuzunu işaretleyin",
+          "poolText": "Alım ve satımlardaki vergiler ve sınırlar yalnızca işaretlediğiniz havuzlarda geçerlidir. {exchange} {pair} havuzunu şimdi işaretleyin; havuzda henüz likidite olmasa bile çalışır.",
+          "poolButton": "Havuzu işaretle",
+          "poolDone": "Havuz işaretlendi",
+          "tradingTitle": "Alım satımı açın",
+          "tradingText": "Alım satım açılana kadar tokenı yalnızca siz ve vergisiz cüzdanlar taşıyabilir. Önce likidite ekleyin, sonra alım satımı açın. Bir daha kapatılamaz.",
+          "tradingButton": "Alım satımı aç",
+          "tradingDone": "Alım satım açık",
+          "renounceTitle": "Sahiplikten vazgeçin",
+          "renounceText": "Tüm sahip yetkilerini kalıcı olarak kaldırır. Vergili bir token için bu, alım satımı da açar.",
+          "renounceConfirm": "Bunun geri alınamayacağını anlıyorum.",
+          "renounceButton": "Sahiplikten vazgeç",
+          "renounceDone": "Bu tokenın sahibi yok.",
+          "ownerOnly": "Bu adımları yalnızca sahip cüzdanı ({owner}) yapabilir. Devam etmek için onu bağlayın.",
+          "connect": "Cüzdanı bağla",
+          "sent": "Tamam. Sayfa birazdan güncellenecek.",
+          "intro": "Bunları sırayla yapın. Her adım blokzincirden okunur, bu yüzden bir adım tamamlandığında onay işaretleri kendiliğinden görünür.",
+          "optional": "İsteğe bağlı",
+          "stepDone": "Tamamlandı",
+          "stepOpen": "Henüz yapılmadı",
+          "reconnecting": "Cüzdanınız yeniden bağlanıyor…",
+          "poolInfo": "Vergili bir token yalnızca tanıdığı havuzlar üzerinden yapılan işlemlerden vergi alır. Havuzu işaretlemek, tokena hangi adresin borsa havuzu olduğunu söyler. Havuz oluşmadan önce de işaretleyebilirsiniz.",
+          "liquidityTitle": "Likidite ekleyin",
+          "liquidityText": "İnsanların alıp satabilmesi için tokenlarınızın bir kısmını ve {coin} miktarını {exchange} havuzuna koyun. Eklediğiniz miktarlar başlangıç fiyatını belirler.",
+          "liquidityInfo": "Likidite, bir havuzun alım satım yaptığı coin çiftidir. Karşılığında havuzdaki payınızı kanıtlayan LP tokenları alırsınız. LP tokenlarını elinde tutan kişi likiditeyi tekrar çekebilir; bu yüzden birçok proje onları kilitler.",
+          "liquidityButton": "{exchange} üzerinde likidite ekle",
+          "liquidityExternal": "Harici bir site olan {exchange} açılır. Onaylamadan önce token adresinin eşleştiğini kontrol edin.",
+          "liquidityManual": "{exchange}, tokenınız seçili olmadan açılır: coin'i seçin, sonra token adresinizi ikinci token olarak yapıştırın.",
+          "liquidityDone": "Havuzda likidite var.",
+          "tradingInfo": "Alım satım açılana kadar tokenı yalnızca siz ve vergisiz cüzdanlar taşıyabilir. Bu, likidite ortaya çıktığı anda botların alım yapmasını önler. Bir kez açıldıktan sonra alım satım bir daha asla kapatılamaz.",
+          "lockTitle": "Likiditeyi kilitleyin",
+          "lockText": "Alıcıların likiditenin erkenden çekilemeyeceğini görebilmesi için LP tokenlarınızı seçtiğiniz bir tarihe kadar kilitleyin.",
+          "lockInfo": "Kilitli LP tokenları, kilit açılma tarihine kadar CRYPY'nin kilit sözleşmesinde kalır. O zamana kadar kimse onları çıkaramaz, CRYPY bile. Herkes kilidi herkese açık sayfasında kontrol edebilir.",
+          "lockButton": "Likiditeyi kilitle",
+          "lockAfter": "Önce likidite ekleyin: kilitlenecek LP tokenları o adımdan gelir.",
+          "renounceInfo": "Sahip olmadan kimse tokenın ayarlarını bir daha değiştiremez: vergi değişikliği, yeni muafiyet ve yalnızca sahibe özel adım olmaz. Bunu en son, yukarıdaki her şey ayarlandığında yapın.",
+          "examples": {
+            "pool": "Havuzunuz aşağıda gösterilen adrestir. Bir kez işaretleyin; işaretli kalır.",
+            "liquidity": "500.000 token ve 1 BNB ekleyin: başlangıç fiyatı 500.000 token için 1 BNB olur.",
+            "trading": "Likidite ekleyin, her şeyi kontrol edin, sonra alım satımı açın.",
+            "lock": "Tüm LP tokenlarınızı 6 ay kilitleyin: o zamana kadar kimse likiditeyi çekemez.",
+            "renounce": "Bundan sonra vergiler ve sınırlar sonsuza dek tam olarak olduğu gibi kalır."
+          },
+          "exchangeTitle": "İnsanlar tokenınızla nerede alım satım yapacak?",
+          "exchangeHint": "İlk havuzunuz için borsayı seçin. Aşağıdaki adımlar seçiminize göre ilerler.",
+          "exchangeInfo": "Borsa havuzu, insanların tokenınızı alıp sattığı yerdir. v2 tarzı havuzlar (PancakeSwap v2, Uniswap v2, SushiSwap v2) size CRYPY'de kilitlenebilen LP tokenları verir. Fiyat aralığı havuzları (v3/v4) bunun yerine size bir NFT pozisyonu verir: alım satımı genellikle daha ucuzdur, ancak CRYPY bunları henüz kilitleyemez.",
+          "recommended": "Önerilen",
+          "hasLiquidity": "Likiditesi var",
+          "lockable": "CRYPY'de kilitlenebilir",
+          "notLockable": "Henüz CRYPY'de kilitlenemez",
+          "notForTax": "Vergili tokenlar için değil",
+          "taxConcentrated": "Vergili tokenlar yalnızca v2 tarzı havuzlarda çalışır: fiyat aralığı havuzları (v3/v4) gönderilen miktardan eksik gelen tokenları reddeder, bu yüzden satışlar başarısız olur.",
+          "concentratedNote": "{exchange} fiyat aralığı pozisyonları (NFT'ler) kullanır. CRYPY bunları henüz kontrol edemez, bu yüzden bu adım işaretlenmez: pozisyonunuz {exchange} üzerinde görünür.",
+          "lockConcentrated": "{exchange} üzerindeki likidite henüz CRYPY'de kilitlenemez. Likiditenizi kilitlemek için yukarıdan bir v2 borsası seçin.",
+          "poolMore": "Birden fazla borsa mı kullanıyorsunuz? Her birini yukarıdan seçin ve onun havuzunu da işaretleyin (en fazla 5 havuz)."
+        },
+        "hero": {
+          "contract": "Sözleşme adresi",
+          "copy": "Sözleşme adresini kopyala",
+          "copied": "Adres kopyalandı",
+          "share": "Paylaş",
+          "shareCopied": "Bağlantı kopyalandı"
+        }
+      },
+      "mine": {
+        "metaTitle": "Tokenlarım",
+        "title": "Tokenlarım",
+        "intro": "Cüzdanınızın CRYPY Token Oluşturucu ile oluşturduğu tokenlar; her ağdaki fabrikalardan okunur.",
+        "connect": "Oluşturduğu tokenları görmek için cüzdanınızı bağlayın.",
+        "connectButton": "Cüzdanı bağla",
+        "loading": "Tokenlarınız yükleniyor…",
+        "empty": "Bu cüzdan henüz CRYPY ile hiç token oluşturmadı.",
+        "create": "Token oluştur",
+        "error": "Tokenlarınız şu anda yüklenemedi. Lütfen bir dakika sonra tekrar deneyin.",
+        "retry": "Tekrar dene",
+        "lag": "Az önce oluşturduğunuz bir tokenın burada görünmesi birkaç dakika sürebilir.",
+        "columns": {
+          "token": "Token",
+          "network": "Ağ",
+          "type": "Tür",
+          "created": "Oluşturulma",
+          "verification": "Kaynak kod"
+        },
+        "standard": "Standart",
+        "tax": "Vergili",
+        "verified": "Doğrulandı",
+        "pending": "Devam ediyor",
+        "failed": "Doğrulanmadı",
+        "open": "Ayrıntılar",
+        "unnamed": "Adsız token"
+      },
+      "testnets": {
+        "bsc-testnet": "BNB Chain Testnet",
+        "sepolia": "Sepolia (Ethereum testnet)",
+        "badge": "Testnet",
+        "notice": "Bir test ağındaki coin'lerin ve tokenların hiçbir değeri yoktur. Bunları yalnızca deneme yapmak için kullanın.",
+        "noTokenPage": "Test ağı tokenlarının CRYPY token sayfası, fiyatı veya portföy kaydı yoktur. Bunun yerine tokenı gezginde açın.",
+        "explorer": "{explorer} üzerinde görüntüle",
+        "madeWith": "Şablon kontrolü",
+        "madeWithYes": "Token kodu CRYPY şablonuyla bayt bayt eşleşiyor. Ana ağda token tarayıcısı bunu \"CRYPY Token Oluşturucu ile yapıldı\" olarak gösterir.",
+        "madeWithNo": "Henüz doğrulanmadı: oluşturma hâlâ okunuyor veya kod şablonla eşleşmiyor.",
+        "tag": "Test ağları",
+        "short": {
+          "bsc-testnet": "BNB Chain",
+          "sepolia": "Sepolia"
+        }
+      },
+      "networkHelp": {
+        "title": "Cüzdanınızı {chain} için hazırlayın",
+        "infoLabel": "Test ağları ve faucet'ler",
+        "info": "Test ağı, blokzincirin deneme amaçlı bir kopyasıdır. Coin'leri ücretsizdir ve hiçbir değeri yoktur, böylece her adımı risksiz deneyebilirsiniz. Faucet, bu ücretsiz test coin'lerini dağıtan bir web sitesidir; genellikle günde bir kez küçük bir miktar verir. Bunları kullanmak için cüzdanınız aynı ağda olmalıdır.",
+        "walletOn": "Cüzdanınız {network} ağında.",
+        "unknownNetwork": "ağ {id}",
+        "onRight": "Cüzdanınız {chain} ağında.",
+        "switch": "Cüzdanı {chain} ağına geçir",
+        "switchHint": "Cüzdanınızda bu ağ henüz yoksa önce eklemenizi ister. Hiçbir şey imzalanmaz.",
+        "working": "Cüzdanınızı kontrol edin…",
+        "added": "{chain} cüzdanınıza eklendi ve seçildi.",
+        "switched": "Cüzdanınız artık {chain} ağında.",
+        "rejected": "Cüzdanınızda iptal ettiniz. Hiçbir şey değişmedi.",
+        "unsupported": "Cüzdanınız buradan ağ değiştiremiyor. {chain} ağını cüzdanın ağ ayarlarından ekleyin (zincir kimliği {id}).",
+        "failed": "Cüzdanınız yanıt vermedi. Tekrar deneyin veya ağı cüzdanınızda seçin.",
+        "connect": "Ağını ve test coin'lerini kontrol etmek için cüzdanınızı bağlayın.",
+        "connectButton": "Cüzdanı bağla",
+        "checking": "Test coin'leriniz kontrol ediliyor…",
+        "balance": "{amount} {symbol} bakiyeniz var.",
+        "balanceError": "Test coin bakiyeniz şu anda okunamadı.",
+        "recheck": "Tekrar kontrol et",
+        "needs": {
+          "create": "Oluşturmak için yaklaşık {amount} {symbol} (CRYPY ücreti) ve küçük bir ağ ücreti gerekir.",
+          "lock": "Kilitlemek için yaklaşık {amount} {symbol} (CRYPY ücreti) ve küçük bir ağ ücreti gerekir."
+        },
+        "low": "Bu henüz yeterli değil. Aşağıdaki bir faucet'ten ücretsiz test {symbol} alın, sonra geri gelin.",
+        "ready": "Hazır: cüzdanınız {chain} ağında ve bakiyesi {amount} {symbol}.",
+        "faucetsTitle": "Ücretsiz test {symbol} alın",
+        "faucetNote": "Harici bir site açılır. Faucet'ler ücretsizdir: asla ödeme yapmayın ve kurtarma ifadenizi asla paylaşmayın.",
+        "mainnetBalance": "BNB Chain ana ağında küçük bir BNB bakiyesi ister.",
+        "newTab": "(yeni sekmede açılır)"
+      },
+      "trust": {
+        "label": "Bu araca neden güvenebilirsiniz",
+        "audited": {
+          "title": "Bağımsız olarak denetlendi",
+          "text": "{count} denetim raporu",
+          "link": "Raporları okuyun"
+        },
+        "verified": {
+          "title": "Kaynak kodu doğrulandı",
+          "text": "Sourcify'da herkese açık",
+          "link": "Görüntüle"
+        },
+        "oz": {
+          "title": "OpenZeppelin üzerine kurulu",
+          "text": "Sektör standardı kütüphane, v5"
+        },
+        "custody": {
+          "title": "Emanetsiz",
+          "text": "Token sizindir. CRYPY onu asla tutmaz."
+        },
+        "lockCustody": {
+          "title": "Emanetsiz",
+          "text": "Tokenları yalnızca çekim cüzdanı çıkarabilir. CRYPY çıkaramaz."
+        },
+        "compact": {
+          "label": "Kendiniz kontrol edebilecekleriniz",
+          "verified": "Doğrulanmış kaynak kodu",
+          "oz": "OpenZeppelin v5",
+          "custody": "Emanetsiz",
+          "timelock": "Ücret değişiklikleri 48 saat bekler"
+        },
+        "section": {
+          "title": "Güvenlik ve şeffaflık",
+          "intro": "Aşağıdaki her şey herkese açıktır ve blokzincir üzerinde herkes tarafından kontrol edilebilir.",
+          "audits": "Denetimler",
+          "report": "Rapor",
+          "auditCovers": "Token şablonlarını, fabrikaları ve kilidi kapsar.",
+          "rulesTitle": "CRYPY'nin çiğneyemeyeceği kurallar",
+          "rules": {
+            "noUpgrade": "Sözleşmeler yükseltilemez veya değiştirilemez",
+            "noControl": "CRYPY'nin tokenınız üzerinde hiçbir kontrolü yoktur",
+            "feeDelay": "Ücret değişiklikleri önce 48 saat herkese açık olarak bekler",
+            "feeMax": "Ücretlerin kodda kesin bir üst sınırı vardır",
+            "template": "Her token doğrulanmış şablona göre kontrol edilir"
+          },
+          "lockRules": {
+            "noUpgrade": "Kilit sözleşmesi yükseltilemez veya değiştirilemez",
+            "noControl": "CRYPY kilitli tokenları taşıyamaz, kilidini açamaz veya donduramaz",
+            "schedule": "Yalnızca çekim cüzdanı çekebilir ve yalnızca takvime göre",
+            "feeDelay": "Ücret değişiklikleri önce 48 saat herkese açık olarak bekler",
+            "feeMax": "Ücretlerin kodda kesin bir üst sınırı vardır"
+          },
+          "testedTitle": "Test edildi ve incelendi",
+          "tests": "{count} sözleşme testi, hepsi başarılı",
+          "coverage": "Sözleşme kodunun %{percent} kadarı testlerle kapsanıyor",
+          "forkTested": "BNB Chain ve Ethereum'un bir kopyasında, gerçek PancakeSwap, Uniswap ve SushiSwap havuzlarıyla test edildi",
+          "review": "İç güvenlik incelemesi: otomatik analiz, her bulgu elle kontrol edildi",
+          "testedNote": "Test ve inceleme CRYPY tarafından yapıldı.",
+          "addressesTitle": "Sözleşme adresleri",
+          "contract": "Sözleşme",
+          "standard": "Standart fabrika",
+          "tax": "Vergi fabrikası",
+          "lock": "Kilit",
+          "timelock": "Timelock (sahip)",
+          "verifiedMark": "Kaynak kodu Sourcify'da doğrulandı",
+          "verifiedNote": "✓ = kaynak kodu Sourcify'da doğrulandı. Adresler blok gezginini açar.",
+          "noneDeployed": "Sözleşmeler henüz bu ağlarda değil. Oldukları zaman adresleri burada görünecek."
+        }
+      },
+      "help": {
+        "learnMore": "Daha fazla bilgi",
+        "example": "Örnek",
+        "guide": "Başlangıç rehberini okuyun",
+        "guideText": "Hiç token yapmadınız mı? Rehber her seçimi sade bir dille, yaklaşık 8 dakikada açıklar."
+      }
+    },
+    "token-lock": {
+      "name": "Token ve LP Kilidi",
+      "shortName": "Token Kilidi",
+      "question": "Tokenları veya likiditeyi kimse erkenden çıkaramasın diye nasıl kilitlerim?",
+      "description": "Herhangi bir BEP-20 veya ERC-20 tokenı ya da bir likidite havuzunun LP tokenlarını, BNB Smart Chain veya Ethereum üzerindeki CRYPY'nin açık kaynak kilit sözleşmesinde kilitleyin. Her şeyin kilidini tek bir tarihte veya zamanla kademeli olarak açın. Kilit açılmadan önce, siz ve CRYPY dahil, kimse tokenları çıkaramaz ve herkes kilidi herkese açık sayfasında kontrol edebilir.",
+      "input": "Kilitlenecek token veya LP tokenı ve ücret ile ağ ücreti için yeterli BNB veya ETH olan bir cüzdan",
+      "cta": "Token kilitle",
+      "notLive": "Token ve LP Kilidi, sözleşmesi BNB Smart Chain ve Ethereum üzerinde yayında olup test edildiğinde açılır. O zamana kadar nasıl çalıştığını ve ne kadar tutacağını okuyabilirsiniz.",
+      "seoTitle": "Token ve LP Kilidi: Token ve Likidite Kilitleyin | CRYPY",
+      "seoDescription": "BNB Smart Chain veya Ethereum üzerinde tokenları veya LP tokenlarını sabit bir tarihle ya da kademeli açılmayla kilitleyin. Asla erken kilit açma yok ve herkesin kontrol edebileceği herkese açık bir sayfa.",
+      "features": [
+        "Herhangi bir tokenı veya bir likidite havuzunun LP tokenlarını kilitleyin",
+        "Her şeyin kilidini tek bir tarihte veya iki tarih arasında kademeli olarak açın",
+        "Cüzdanınız yalnızca tam miktarı onaylar, asla sınırsız bir miktarı değil",
+        "Her kilit için takvimi, geri sayımı ve tam geçmişiyle herkese açık bir sayfa",
+        "Çekim cüzdanı kilidi açılanı çekebilir, kilidi uzatabilir veya başka bir cüzdana taşıyabilir"
+      ],
+      "howTo": [
+        "Token veya LP token adresini ve ne kadar kilitleneceğini girin.",
+        "Kilidin ne zaman açılacağını seçin: bir tarihte tek seferde veya iki tarih arasında kademeli olarak.",
+        "Çekim yapabilecek cüzdanı seçin, sonra cüzdanınızda iki adımı onaylayın."
+      ],
+      "faq": [
+        {
+          "q": "Tokenları erkenden çıkarabilen biri var mı?",
+          "a": "Hayır. Kilit sözleşmesinde, kilit açılmadan önce tokenları serbest bırakan hiçbir fonksiyon yoktur; ne sizin için, ne çekim cüzdanı için, ne de CRYPY için. Bir kilit yalnızca uzatılabilir, asla kısaltılamaz."
+        },
+        {
+          "q": "CRYPY tokenlarımı veya anahtarlarımı tutar mı?",
+          "a": "Hayır. Tokenlar kilit sözleşmesinde durur ve kilidi açılanı yalnızca çekim cüzdanı çıkarabilir. CRYPY kurtarma ifadenizi veya özel anahtarınızı asla istemez."
+        },
+        {
+          "q": "Neden cüzdanda iki adım var?",
+          "a": "Önce cüzdanınız, kilit sözleşmesinin tam olarak kilitlediğiniz miktarı almasına izin verir, asla daha fazlasını değil. Sonra kilidin kendisini onaylar ve ücreti ödersiniz."
+        },
+        {
+          "q": "Kilit, projenin güvenli olduğu anlamına mı gelir?",
+          "a": "Hayır. Kilit yalnızca bu tokenların kilit açılma tarihinden önce hareket edemeyeceğini gösterir. Projenin arkasındaki kişiler veya arzının geri kalanı hakkında hiçbir şey söylemez. CRYPY'nin tarayıcısı her tokenı aynı şekilde kontrol eder."
+        }
+      ],
+      "landing": {
+        "feesTitle": "Maliyeti ne kadar",
+        "feesText": "Kilidi oluşturan aynı işlemde ödenen tek bir ücret, artı ağ ücretleri. CRYPY Pro üyeleri yarısını öder.",
+        "network": "Ağ",
+        "fee": "Kilit ücreti",
+        "guaranteesTitle": "Her kilidin garanti ettikleri",
+        "guarantees": [
+          "Asla erken kilit açma yok: ne sizin için, ne çekim cüzdanı için, ne de CRYPY için",
+          "Kilit açılma tarihi yalnızca ileri alınabilir, asla öne çekilemez",
+          "Tokenları yalnızca çekim cüzdanı çıkarabilir ve yalnızca kilidi açılanı",
+          "Cüzdanınız yalnızca tam miktarı onaylar, asla sınırsız bir miktarı değil"
+        ],
+        "start": "Token kilitle",
+        "mine": "Kilitlerim"
+      },
+      "chips": {
+        "audited": "Denetlenmiş sözleşme",
+        "nonCustodial": "Emanetsiz",
+        "noEarlyUnlock": "Asla erken kilit açma yok"
+      },
+      "create": {
+        "metaTitle": "Token kilitle",
+        "title": "Token veya likidite kilitleyin",
+        "intro": "Bir tokenı veya LP tokenını seçtiğiniz bir tarihe kadar kilitleyin. Herkes kilidi herkese açık sayfasında kontrol edebilir.",
+        "network": "Ağ",
+        "sections": {
+          "token": "Token",
+          "amount": "Miktar",
+          "schedule": "Kilit açılma takvimi",
+          "owner": "Çekim cüzdanı"
+        },
+        "token": {
+          "label": "Token veya LP token adresi",
+          "placeholder": "0x…",
+          "hint": "Tokenın veya havuzun LP tokenının sözleşme adresini yapıştırın.",
+          "checking": "Token okunuyor…",
+          "erc20": "Token",
+          "lp": "LP token · {pair}",
+          "balance": "Bakiyeniz",
+          "balanceUnknown": "Bakiyenizi görmek için cüzdanınızı bağlayın",
+          "notContract": "{network} ağında bu adreste sözleşme bulunamadı.",
+          "notToken": "Bu sözleşme bir token gibi yanıt vermiyor, bu yüzden burada kilitlenemez.",
+          "error": "Token şu anda okunamadı. Lütfen bir dakika sonra tekrar deneyin.",
+          "unnamed": "Adsız token",
+          "open": "Token sayfası"
+        },
+        "amount": {
+          "label": "Kilitlenecek miktar",
+          "max": "Maks.",
+          "ofSupply": "Toplam arzın {percent} kadarı"
+        },
+        "schedule": {
+          "label": "Kilit nasıl açılır",
+          "once": "Tek seferde",
+          "gradual": "Kademeli (vesting)",
+          "start": "Kilit açılmaya başlar",
+          "end": "Kilit tamamen açılır",
+          "unlockDate": "Kilit açılma tarihi",
+          "chartLabel": "Kilit açılma takvimi grafiği",
+          "today": "Bugün",
+          "captionOnce": "{date} tarihine kadar hiçbir şeyin kilidi açılmaz, sonra her şeyin kilidi tek seferde açılır.",
+          "captionGradual": "{start} tarihine kadar hiçbir şeyin kilidi açılmaz, sonra {end} tarihinde her şeyin kilidi açılana kadar her ay yaklaşık {perMonth} {symbol} açılır.",
+          "captionGradualShort": "{start} tarihine kadar hiçbir şeyin kilidi açılmaz, sonra {end} tarihine kadar her saniye sabit bir miktar açılır.",
+          "utc": "Tarihler UTC gece yarısıdır.",
+          "presets": "Hızlı seçim",
+          "preset": {
+            "m3": "3 ay",
+            "m6": "6 ay",
+            "y1": "1 yıl",
+            "y2": "2 yıl"
+          },
+          "example": "Örneği yükle",
+          "exampleNote": "Örnek takvim dolduruldu: 6 ay boyunca hiçbir şeyin kilidi açılmaz, sonra bir yıl boyunca her gün biraz açılır. Token ve miktarı her zaman siz seçersiniz."
+        },
+        "owner": {
+          "label": "Çekim yapabilecek cüzdan",
+          "hint": "Kilidi açılanı yalnızca bu cüzdan çekebilir, kilidi uzatabilir veya taşıyabilir. Bağlı cüzdanınız veya kontrol ettiğiniz başka bir cüzdan olabilir.",
+          "useMine": "Cüzdanımı kullan"
+        },
+        "summary": {
+          "title": "Kilit özeti",
+          "token": "Token",
+          "amount": "Miktar",
+          "unlocks": "Kilit açılışı",
+          "unlocksOnce": "Tümü {date} tarihinde",
+          "unlocksGradual": "{start} – {end}",
+          "owner": "Çekim cüzdanı",
+          "you": "(siz)",
+          "fee": "CRYPY ücreti",
+          "feeValue": "{amount} {symbol}",
+          "feeUnknown": "Okunamadı",
+          "gas": "Ağ gas ücreti",
+          "gasLater": "İmzalamadan önce tahmin edilir",
+          "gasValue": "yaklaşık {amount} {symbol}",
+          "stepsTitle": "Cüzdanınızda iki adım",
+          "stepApprove": "Kilidin {symbol} tokenlarınızı almasına izin verin",
+          "stepApproveHint": "Tam olarak {amount}, asla sınırsız değil.",
+          "stepApproveDone": "Zaten izin verildi",
+          "stepLock": "Kilidi onaylayın ve ücreti ödeyin",
+          "lockButton": "{amount} {symbol} kilitle",
+          "lockButtonEmpty": "Token kilitle",
+          "connect": "Cüzdanı bağla",
+          "onNetwork": "{network} ağında",
+          "pro": "Pro üyeleri {amount} {symbol} öder.",
+          "seePro": "Pro'ya göz at",
+          "proApplied": "Pro indiriminiz uygulandı.",
+          "proOtherWallet": "Pro indiriminiz yalnızca hesabınızla giriş yaptığınız cüzdan için geçerlidir.",
+          "final": "Kilitlendikten sonra, siz ve CRYPY dahil, kimse bu tokenları kilit açılmadan önce çıkaramaz. Kilidi yalnızca uzatabilirsiniz.",
+          "notDeployed": "Kilit sözleşmesi henüz {network} ağında yayında değil, bu yüzden kilitleme kapalı. Formu yine de deneyebilirsiniz.",
+          "paused": "Kilitleme şimdilik {network} ağında duraklatıldı. Lütfen daha sonra tekrar deneyin.",
+          "fixForm": "Önce vurgulanan alanları düzeltin.",
+          "checking": "Kilit kontrol ediliyor…",
+          "ready": "Kontrol edildi: kilit gösterildiği gibi çalışacak.",
+          "needsApproval": "Kontrol edildi: cüzdanınız önce tam olarak bu miktara izin vermenizi isteyecek.",
+          "retest": "Tekrar kontrol et",
+          "sent": "Kilidiniz gönderildi. Ağ onayladığında Kilitlerim'de görünür.",
+          "mine": "Kilitlerim"
+        },
+        "status": {
+          "checking": "Kontrol ediliyor…",
+          "switching": "Ağ değiştiriliyor…",
+          "approving": "Eski izin sıfırlanıyor…",
+          "approve": "Cüzdanınızda izin verin…",
+          "testing": "Kilit test ediliyor…",
+          "confirm": "Kilidi cüzdanınızda onaylayın…",
+          "pending": "Ağ bekleniyor…"
+        },
+        "errors": {
+          "amountRequired": "Ne kadar kilitleneceğini girin.",
+          "amountNumber": "Tokenın ondalık sayısından fazla ondalık içermeyen düz bir sayı girin.",
+          "amountZero": "Miktar sıfırdan büyük olmalıdır.",
+          "amountTooMany": "Bu miktar çok büyük.",
+          "amountBalance": "Bu, cüzdanınızdakinden fazla.",
+          "dateRequired": "Bir tarih seçin.",
+          "datePast": "Tarih gelecekte olmalıdır.",
+          "dateTooFar": "Tarih 100 yıl içinde olmalıdır.",
+          "dateOrder": "Tam kilit açılışı, kilit açılma başlangıcından sonra olmalıdır.",
+          "ownerAddress": "Geçerli bir cüzdan adresi girin (0x ve ardından 40 karakter).",
+          "tokenRequired": "Önce bir token adresi girin.",
+          "tokenAddress": "Geçerli bir sözleşme adresi girin (0x ve ardından 40 karakter).",
+          "rejected": "Cüzdanınızda reddettiniz. Hiçbir şey kilitlenmedi.",
+          "insufficientFunds": "Bu cüzdanda ücret ve ağ ücreti için yeterli {symbol} yok.",
+          "wrongAccount": "Cüzdanınız başka bir hesaba geçti. Kullanmak istediğiniz hesapla tekrar kontrol edin.",
+          "wrongNetwork": "Devam etmek için cüzdanınızı {network} ağına geçirin.",
+          "reverted": "Ağ işlemi reddetti. Tokenlarınız kilitlenmedi.",
+          "failed": "Bir şeyler ters gitti. Hiçbir şey kilitlenmedi. Lütfen tekrar deneyin.",
+          "feeChanged": "Ücret değişti. Yeni ücreti görmek için tekrar kontrol edin.",
+          "unreachable": "Ağa ulaşılamadı. Lütfen bir dakika sonra tekrar deneyin.",
+          "notEnoughTokens": "Bu cüzdandaki token miktarı, kilitlenecek miktardan az.",
+          "passFailed": "Pro indiriminiz şu anda uygulanamadı. Normal ücretle kilitleyebilirsiniz.",
+          "testFailed": "Kontrol başarısız oldu: {reason}",
+          "reasons": {
+            "InvalidToken": "Bu token kilitlenemez.",
+            "InvalidLockOwner": "Çekim cüzdanı geçerli değil.",
+            "InvalidTimes": "Kilit açılma tarihleri kabul edilmedi. Gelecekte tarihler seçin.",
+            "ZeroAmount": "Miktar sıfırdan büyük olmalıdır.",
+            "NothingReceived": "Kilit hiç token almadı. Transferde ücret kesen tokenlar çalışmayabilir.",
+            "CreationIsPaused": "Kilitleme şimdilik bu ağda duraklatıldı. Lütfen daha sonra tekrar deneyin.",
+            "DailyLimitReached": "Bugünkü yeni kilit sınırına ulaşıldı. Lütfen yarın tekrar deneyin.",
+            "WrongFee": "Ücret değişti. Yeni ücreti görmek için tekrar kontrol edin.",
+            "PassExpired": "Pro indiriminin süresi doldu. Yenisi için tekrar kontrol edin.",
+            "PassNonceUsed": "Bu Pro indirimi zaten kullanıldı. Yenisi için tekrar kontrol edin.",
+            "InvalidPassSignature": "Pro indirimi kabul edilmedi. Tekrar kontrol edin veya normal ücretle kilitleyin.",
+            "PassAboveFee": "Pro indirimi kabul edilmedi. Tekrar kontrol edin veya normal ücretle kilitleyin.",
+            "PassesDisabled": "Pro indirimleri şimdilik bu ağda kapalı. Yine de normal ücretle kilitleyebilirsiniz.",
+            "TreasuryTransferFailed": "Ücret ödenemedi. Tekrar kontrol edin.",
+            "UnknownLock": "Bu kilit mevcut değil.",
+            "NotLockOwner": "Bunu yalnızca çekim cüzdanı yapabilir.",
+            "NothingToWithdraw": "Henüz hiçbir şeyin kilidi açılmadı.",
+            "UnlockCanNotBeEarlier": "Bir kilit yalnızca uzatılabilir, asla kısaltılamaz.",
+            "InvalidAddress": "Adreslerden biri geçerli değil.",
+            "invalid-order": "Formdaki bir şey geçerli değil. Her alanı kontrol edin.",
+            "approve-failed": "Token izni reddetti.",
+            "test-failed": "Ağ, nedenini belirtmeden reddetti.",
+            "unknown": "Ağ, nedenini belirtmeden reddetti. Ayarlarınızı kontrol edin ve tekrar deneyin."
+          }
+        },
+        "help": {
+          "token": "Kilitlemek istediğiniz şeyin adresini yapıştırın: bir token veya likidite eklediğinizde aldığınız LP tokenı. LP tokenlarını kilitlemek, alıcılara likiditenin erkenden çekilemeyeceğini gösterir.",
+          "tokenExample": "PancakeSwap'ta likidite ekledikten sonra cüzdanınızda o havuzun LP tokenları bulunur: onları kilitleyin.",
+          "amount": "Kilide kaç token gireceği. Cüzdanınızdan çıkarlar ve kilitleri açılana kadar kilit sözleşmesinde kalırlar.",
+          "amountExample": "Likiditenin hiçbir kısmının kilit açılma tarihinden önce çekilemeyeceğini göstermek için LP tokenlarınızın %100'ünü kilitleyin.",
+          "schedule": "Tek seferde, her şeyi tek bir tarihte serbest bırakır. Kademeli, iki tarih arasında maaş gibi her saniye sabit bir miktar serbest bırakır.",
+          "scheduleExample": "1 Haziran'dan 1 Aralık'a kadar kademeli: her ay yaklaşık altıda biri açılır.",
+          "owner": "Kilidi açılanı çekebilen, kilidi uzatabilen veya başka bir cüzdana devredebilen tek cüzdan. Başka kimse yapamaz, CRYPY bile.",
+          "ownerExample": "Bir yıl sonra da kontrol edeceğiniz bir cüzdan kullanın; ideal olarak bir donanım cüzdanı.",
+          "moreInfo": "Daha fazla bilgi: {label}"
+        },
+        "picker": {
+          "label": "Kilitlenecek tokenı seçin",
+          "tabs": {
+            "crypy": "CRYPY tokenlarım",
+            "lp": "LP tokenları",
+            "wallet": "Cüzdanım",
+            "paste": "Yapıştır"
+          },
+          "search": "Ada, sembole veya adrese göre arayın",
+          "connect": "Kilitleyebileceğiniz tokenları görmek için cüzdanınızı bağlayın veya bir adres yapıştırın.",
+          "connectButton": "Cüzdanı bağla",
+          "loading": "Tokenlarınız okunuyor…",
+          "error": "Tokenlarınız şu anda okunamadı.",
+          "retry": "Tekrar dene",
+          "empty": {
+            "crypy": "Bu cüzdan bu ağda henüz CRYPY Token Oluşturucu ile token oluşturmadı.",
+            "lp": "Bu cüzdanda bu ağda likidite havuzu (LP) tokenı bulunamadı.",
+            "wallet": "Bu cüzdanda bu ağda token bulunamadı."
+          },
+          "noMatch": "Aramanızla eşleşen bir şey yok.",
+          "pasteInstead": "Bunun yerine bir adres yapıştırın",
+          "lpHint": "LP tokenları, CRYPY tokenlarınız ve diğer tokenlarınız için, ağın ana borsasında ağın coin'i ve başlıca stablecoin'lerle eşleştirilmiş olarak bulunur. Listede yok mu? Adresini yapıştırın.",
+          "walletTestnet": "Cüzdan listeleri test ağlarında kullanılamaz: CRYPY tokenlarınız ve onların LP tokenları gösterilir.",
+          "walletLimit": "Bugünkü ücretsiz cüzdan okumalarınızı kullandınız, bu yüzden yalnızca CRYPY tokenlarınız ve onların LP tokenları gösteriliyor. Başka bir adresi yapıştırın veya daha fazlası için CRYPY Pro'ya göz atın.",
+          "walletUnavailable": "Cüzdanınızdaki diğer tokenlar şu anda okunamadı. Bunun yerine bir adres yapıştırın.",
+          "chipToken": "Token",
+          "chipLp": "LP",
+          "chipCrypy": "CRYPY ile yapıldı",
+          "balance": "Bakiyeniz",
+          "locked": "{percent} zaten CRYPY ile kilitli",
+          "lpName": "{pair} · {exchange} LP",
+          "lpNameNoExchange": "{pair} LP",
+          "unnamed": "Adsız token"
+        }
+      },
+      "view": {
+        "metaTitle": "{network} ağında Kilit #{id}",
+        "breadcrumb": "Kilit #{id}",
+        "notFound": "{network} ağında Kilit #{id} yok.",
+        "notDeployed": "Kilit sözleşmesi henüz {network} ağında yayında değil.",
+        "error": "Bu kilit şu anda okunamadı. Lütfen bir dakika sonra tekrar deneyin.",
+        "status": {
+          "locked": "Kilitli",
+          "unlocking": "Kilidi açılıyor",
+          "unlocked": "Kilidi açıldı",
+          "closed": "Tamamen çekildi"
+        },
+        "gradualBadge": "Kademeli kilit açılışı",
+        "onceBadge": "Tek seferde açılır",
+        "lpBadge": "LP token",
+        "supplyShare": "Toplam arzın {percent} kadarı",
+        "openToken": "Token sayfasını aç",
+        "countdown": {
+          "startsIn": "Kilidin açılmaya başlamasına kalan",
+          "fullyIn": "Kilidin tamamen açılmasına kalan",
+          "unlocksIn": "Kilidin açılmasına kalan",
+          "done": "Kilidi şu tarihten beri tamamen açık:",
+          "days": "{n} gün",
+          "hours": "{n} saat",
+          "lessThanHour": "bir saatten az"
+        },
+        "tiles": {
+          "locked": "Hâlâ kilitli",
+          "unlocked": "Şimdiye kadar açılan",
+          "withdrawn": "Çekilen",
+          "fullyUnlocked": "Tamamen açılan"
+        },
+        "scheduleTitle": "Kilit açılma takvimi",
+        "detailsTitle": "Ayrıntılar",
+        "details": {
+          "owner": "Çekim cüzdanı",
+          "token": "Token sözleşmesi",
+          "lockContract": "Kilit sözleşmesi",
+          "created": "Oluşturulma",
+          "network": "Ağ",
+          "id": "Kilit kimliği",
+          "createdTx": "Oluşturulduğu işlem",
+          "verified": "Kaynak kodu Sourcify'da doğrulandı"
+        },
+        "historyTitle": "Geçmiş",
+        "historyEmpty": "Geçmiş, her işlemden birkaç dakika sonra burada görünür.",
+        "historyLag": "Son işlemlerin görünmesi birkaç dakika sürebilir.",
+        "history": {
+          "event": "Olay",
+          "amount": "Miktar",
+          "date": "Tarih",
+          "transaction": "İşlem",
+          "created": "Kilitlendi",
+          "extended": "Uzatıldı",
+          "transferred": "Başka bir cüzdana taşındı",
+          "withdrawn": "Çekildi",
+          "extendedTo": "{date} tarihine kadar",
+          "transferredTo": "alıcı: {wallet}"
+        },
+        "guaranteesTitle": "Bu kilidin garanti ettikleri",
+        "guarantees": [
+          "Çekim cüzdanı ve CRYPY dahil, kimse bu tokenları kilit açılmadan önce çıkaramaz.",
+          "Kilit açılma tarihi yalnızca ileri alınabilir, asla öne çekilemez.",
+          "Yalnızca çekim cüzdanı çekebilir ve yalnızca kilidi açılanı."
+        ],
+        "guaranteesNote": "Blokzincirden okundu. Proje hakkında bir değerlendirme değildir.",
+        "readAt": "Zincirden okunma zamanı: {time}.",
+        "manage": {
+          "title": "Kilidinizi yönetin",
+          "onlyOwner": "Yalnızca çekim cüzdanına gösterilir.",
+          "connect": "Bu sizin kilidiniz mi? Yönetmek için çekim cüzdanını bağlayın.",
+          "connectButton": "Cüzdanı bağla",
+          "withdraw": "{amount} {symbol} çek",
+          "withdrawNothing": "Henüz hiçbir şeyin kilidi açılmadı",
+          "withdrawDone": "Her şey çekildi",
+          "extend": "Kilidi uzat",
+          "extendTitle": "Kilidi uzatın",
+          "extendHint": "Yeni tarihler mevcut tarihlerle aynı veya onlardan sonra olmalıdır. Bu geri alınamaz.",
+          "extendConfirm": "Uzat",
+          "transfer": "Başka bir cüzdana taşı",
+          "transferTitle": "Kilidi başka bir cüzdana taşıyın",
+          "transferHint": "Yeni cüzdan, bu kilitten çekim yapabilen ve onu yönetebilen tek cüzdan olur. Adresi dikkatle kontrol edin: bu geri alınamaz.",
+          "transferLabel": "Yeni çekim cüzdanı",
+          "transferConfirm": "Kilidi taşı",
+          "cancel": "İptal",
+          "done": "Tamam. Sayfa birazdan yeni durumu gösterecek.",
+          "notOwner": "Bağlı cüzdan bu kilidin çekim cüzdanı değil.",
+          "notEarlier": "Yeni tarihler mevcut tarihlerle aynı veya onlardan sonra olmalıdır.",
+          "sameWallet": "Farklı bir cüzdan girin."
+        },
+        "help": {
+          "status": "Tokenların hâlâ kilitli mi, kısmen mi yoksa tamamen mi açıldığını gösterir; kilit sözleşmesinden okunur.",
+          "schedule": "Tokenların ne zaman çekilebilir hale geleceği. O zamana kadar kimse çekim yapamaz, CRYPY bile.",
+          "owner": "Kilidi açılanı çekebilen, kilidi uzatabilen veya başka bir cüzdana taşıyabilen tek cüzdan.",
+          "verify": "Kilit, CRYPY'nin kilit sözleşmesindeki bir kayıttır. Herkes bunu blok gezgininde kontrol edebilir.",
+          "manage": "Bu işlemleri yalnızca çekim cüzdanı görür. Çekim yalnızca kilidi açılanı çıkarır. Kilidi uzatmak ve başka bir cüzdana taşımak geri alınamaz."
+        },
+        "lockNumber": "{network} ağında Kilit #{id}",
+        "lpTitle": "{pair} LP",
+        "lpSupplyShare": "LP token arzının {percent} kadarı",
+        "units": {
+          "d": "gün",
+          "h": "saat",
+          "m": "dk"
+        },
+        "share": "Bağlantıyı kopyala",
+        "copied": "Bağlantı kopyalandı",
+        "viewOnExplorer": "{explorer} üzerinde görüntüle",
+        "progress": {
+          "title": "Kilit açılma ilerlemesi",
+          "withdrawn": "Çekilen",
+          "available": "Kilidi açıldı, çekilebilir",
+          "locked": "Hâlâ kilitli",
+          "unlocked": "{percent} açıldı"
+        },
+        "proof": {
+          "title": "Kendiniz kontrol edin",
+          "intro": "Buradaki her şey blokzincirden okunur. CRYPY'ye güvenmek zorunda değilsiniz: herkes kontrol edebilir.",
+          "lock": "{explorer} üzerindeki kilit sözleşmesi",
+          "lockHow": "Read Contract'ı açın, getLock'u bulun ve {id} girin.",
+          "source": "Kilit sözleşmesinin Sourcify'daki kaynak kodu",
+          "token": "{explorer} üzerindeki kilitli token",
+          "created": "Bu kilidi oluşturan işlem"
+        },
+        "others": {
+          "title": "Bu tokenın diğer kilitleri",
+          "total": "CRYPY ile toplam kilitli: {amount} {symbol}",
+          "totalShare": "Arzın {percent} kadarı, {count} kilitte",
+          "none": "Bu, bu tokenın tek CRYPY kilidi.",
+          "more": "En yeni {n} kilit gösteriliyor.",
+          "lock": "Kilit",
+          "amount": "Miktar",
+          "unlocks": "Kilit açılışı",
+          "status": "Durum"
+        },
+        "openLock": "Kilidi görüntüle"
+      },
+      "mine": {
+        "metaTitle": "Kilitlerim",
+        "title": "Kilitlerim",
+        "intro": "Bağlı cüzdanınızın çekim yapabildiği kilitler; her ağdaki CRYPY kilit sözleşmesinden okunur.",
+        "connect": "Kilitlerini görmek için cüzdanınızı bağlayın.",
+        "connectButton": "Cüzdanı bağla",
+        "loading": "Kilitleriniz yükleniyor…",
+        "empty": "Bu cüzdanın henüz CRYPY kilidi yok.",
+        "create": "Token kilitle",
+        "error": "Kilitleriniz şu anda yüklenemedi. Lütfen bir dakika sonra tekrar deneyin.",
+        "retry": "Tekrar dene",
+        "more": "Ağ başına yalnızca en yeni 50 kilit gösterilir.",
+        "unavailable": "Bazı ağlar şu anda okunamadı: {networks}.",
+        "columns": {
+          "lock": "Kilit",
+          "token": "Token",
+          "amount": "Miktar",
+          "unlocks": "Kilit açılışı",
+          "status": "Durum"
+        },
+        "open": "Ayrıntılar"
+      },
+      "onToken": {
+        "title": "CRYPY ile kilitli",
+        "summary": "CRYPY kilit sözleşmesinde {count} kilitte {amount} {symbol} kilitli.",
+        "columns": {
+          "lock": "Kilit",
+          "amount": "Miktar",
+          "unlocks": "Kilit açılışı",
+          "status": "Durum"
+        },
+        "more": "En yeni 50 kilit gösteriliyor.",
+        "note": "CRYPY'nin kilit sözleşmesinden okundu. Bir kilit, projenin güvenli olduğu anlamına gelmez."
+      }
     }
   },
   "toolPage": {
@@ -1909,7 +3020,16 @@
       "readContract": "Sözleşmeyi oku",
       "starAdd": "Token'ı takip et",
       "starRemove": "Takip ediliyor",
-      "starFull": "{count} token takip ediyorsunuz, planınızın en fazlası bu. Önce birini kaldırın ya da 100 tokene kadar takip için Pro'ya geçin."
+      "starFull": "{count} token takip ediyorsunuz, planınızın en fazlası bu. Önce birini kaldırın ya da 100 tokene kadar takip için Pro'ya geçin.",
+      "madeWith": {
+        "title": "CRYPY Token Oluşturucu ile yapıldı ({template})",
+        "text": "Bu tokenın kodu, zincir üstünde kontrol edildiği üzere CRYPY'nin yayımlanmış şablonuyla eşleşiyor. Bu yalnızca kodu tanımlar: bir onay veya tavsiye değildir ve bu sayfadaki diğer tüm kontroller geçerliliğini korur.",
+        "kindTax": "vergili token",
+        "kindStandard": "standart token",
+        "capped": "Arz, sabit bir tavana kadar artabilir.",
+        "fixed": "Sabit arz: bir daha asla token oluşturulamaz.",
+        "burnable": "Token sahipleri kendi tokenlarını yakabilir."
+      }
     },
     "tx": {
       "title": "İşlem",
@@ -2697,7 +3817,8 @@
         },
         "fromSourceTitle": "Doğrulanmış kaynaktan:",
         "whoCalls": "kim çağırabilir: {access}",
-        "limitLabel": "Kodda yazılı sınır:"
+        "limitLabel": "Kodda yazılı sınır:",
+        "template": "CRYPY Token Oluşturucu şablonu: bu sınırlar sözleşmenin kodunda yer alır ve değerler şu anda tokendan okunur. Dış sağlayıcıların sonuçları bildirdikleri gibi gösterilir."
       },
       "history": {
         "title": "Sahip ve güncelleme geçmişi",
@@ -2827,6 +3948,10 @@
           "risk": {
             "title": "İşlem testinde alım başarısız oldu",
             "detail": "Alım satım henüz açılmamış olabilir veya bir sınır uygulanıyor olabilir. {reason}"
+          },
+          "templateClosed": {
+            "title": "Alım satım açılana kadar alım engelli",
+            "detail": "Bu bir CRYPY Token Oluşturucu tokenı ve sahibi henüz alım satımı açmadı. O zamana kadar yalnızca sahip ve muaf tuttuğu cüzdanlar işlem yapabilir. En geç {date} tarihinde kendiliğinden açılır ve açıldıktan sonra asla kapatılamaz."
           }
         },
         "transfer": {
@@ -3067,7 +4192,59 @@
           "title": "{functions} fonksiyonunu herkes çağırabilir",
           "detail": "Doğrulanmış kaynakta bu fonksiyonda erişim kontrolü yok, bu yüzden her cüzdan onu kullanabilir."
         },
-        "powerOthers": "Bir rolün veya adı belirli başka bir hesabın elinde, bu yüzden sahiplikten vazgeçmek onu kaldırmaz."
+        "powerOthers": "Bir rolün veya adı belirli başka bir hesabın elinde, bu yüzden sahiplikten vazgeçmek onu kaldırmaz.",
+        "template": {
+          "mint": {
+            "risk": {
+              "title": "Sahip sabit bir tavana kadar basım yapabilir: kalan {left} token",
+              "detail": "{cap} tokenlık tavan, token oluşturulurken sabitlendi ve asla artırılamaz. Sahiplikten vazgeçildiğinde basım kalıcı olarak sona erer."
+            },
+            "pass": {
+              "title": "Daha fazla token basılamaz",
+              "detail": "{cap} tokenlık tavan, token oluşturulurken sabitlendi ve bu tavana ulaşıldı."
+            }
+          },
+          "fees": {
+            "risk": {
+              "title": "Sahip vergileri yalnızca düşürebilir: şu an alım {buy}, satım {sell}, transfer {transfer}",
+              "detail": "Sözleşme hiçbir verginin artmasına izin vermez ve kesin üst sınırı alımda {maxBuy}, satımda {maxSell}, transferde {maxTransfer} olarak belirlenmiştir. Sahip ayrıca vergiyi hangi cüzdanların alacağını değiştirebilir ve vergi ödemeyen veya sınırlara tabi olmayan cüzdanlar ekleyebilir."
+            },
+            "pass": {
+              "title": "Vergi yok ve asla eklenemez",
+              "detail": "Sözleşme hiçbir verginin sıfırdan yukarı çıkmasına izin vermez."
+            }
+          },
+          "limits": {
+            "risk": {
+              "title": "İşlem ve cüzdan sınırları yalnızca gevşetilebilir",
+              "detail": "Şu an: en büyük alım veya satım {maxTx, select, none {sınır yok} other {{maxTx} token}}, en büyük cüzdan {maxWallet, select, none {sınır yok} other {{maxWallet} token}}. Sözleşme bunların düşürülmesine izin vermez."
+            },
+            "pass": {
+              "title": "İşlem veya cüzdan sınırı yok ve asla eklenemez",
+              "detail": "Sözleşme sınırların yalnızca gevşetilmesine izin verir."
+            }
+          },
+          "cooldown": {
+            "risk": {
+              "title": "İşlem bekleme süresi yalnızca kısalabilir: şu an {seconds} sn",
+              "detail": "Bir cüzdanın işlemleri arasındaki bekleme en fazla {max} saniyedir ve asla uzayamaz."
+            },
+            "pass": {
+              "title": "İşlem bekleme süresi yok ve asla eklenemez",
+              "detail": "Sözleşme bekleme süresinin yalnızca kısalmasına izin verir."
+            }
+          },
+          "pause": {
+            "risk": {
+              "title": "Alım satım henüz açık değil; açıldıktan sonra asla kapatılamaz",
+              "detail": "Sahip alım satımı bir kez açar veya {date} tarihinde kendiliğinden açılır. Sözleşmenin sonrasında onu duraklatmanın veya kapatmanın hiçbir yolu yoktur."
+            },
+            "pass": {
+              "title": "Alım satım açık ve bir daha asla kapatılamaz",
+              "detail": "Sözleşmenin alım satımı duraklatmanın veya kapatmanın hiçbir yolu yoktur."
+            }
+          }
+        }
       },
       "lpStates": {
         "owner": "Likiditenin {owner} kadarı sahibin elinde; her an çekilebilir.",

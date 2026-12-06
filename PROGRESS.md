@@ -1,6 +1,6 @@
 # CRYPY — Progress
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 ## Milestones
 
@@ -68,6 +68,43 @@ Last updated: 2026-12-05
 | Paid features Part 3: Bulk scan Pro (#12)               | 🟡 Built 2026-12-03: saved lists, weekly/daily re-scans, changes, alerts; owner's Pro test pending |
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
+
+## Token Creator and Token Lock: mainnet launch prep (2026-12-06, branch `token-creator`, local only)
+
+Nothing was deployed or sent. All of this is local, and the owner signs every mainnet step.
+
+- **Fork tests** (`contracts/token-creator/test/fork/CrypyFork.t.sol`, run with `FOUNDRY_PROFILE=fork forge test`):
+  9 passed, 1 skipped, on mainnet forks of BNB Chain and Ethereum. Each test deploys the real script and uses the real
+  PancakeSwap v2, Uniswap v2 and SushiSwap v2 routers. Covered:
+  - tax buys, sells and wallet sends
+  - limits and cooldown
+  - LP time and vesting locks
+  - the guardian pause, on both factories and the lock
+  The default `forge test` is unchanged: 191 passed.
+- **Mainnet dry run** on forks: the script succeeds on chains 56 and 1. It needs about 18.4M gas with forge's margin, about
+  0.0009 BNB / 0.0047 ETH at that day's prices. Glamsterdam (EIP-8037) makes Ethereum contract creation about 7x more
+  gas, measured on Sepolia; the advice is to deploy on Ethereum before it goes live.
+- **Static analysis:** the Slither re-run found nothing new. Aderyn and Mythril can't run on this Windows machine (no
+  build, no C compiler); they are listed in the README to run on Linux/CI.
+- **`contracts/token-creator/MAINNET-LAUNCH.md`:** the owner's step-by-step mainnet checklist. It covers:
+  - Safes
+  - hardware-wallet deploy
+  - constructor values and fees
+  - pass signer
+  - dry run
+  - Sourcify
+  - read-only checks
+  - site config and going live
+  - Glamsterdam
+  - rollback
+- **Translations:** every new Token Creator / Lock / scanner / testnet-helper string is translated into es, pt-BR, ru, tr,
+  vi and zh-CN. Only the beginner guide stays English (`messages/pending-translation.json`).
+- Percent fields accept a decimal comma ("2,5"), for languages that write it that way.
+- The "Tested and reviewed" section adds a line about the fork tests on the real exchanges.
+- **Still open:**
+  - the owner's audit report link (`TOKEN_CREATOR_AUDITS`), so no "Audited" badge yet
+  - the Uniswap / PancakeSwap v2 add-liquidity links need a check in a browser
+  - mainnet deploy by the owner
 
 ## Token Creator and Token Lock: testnet mode (2026-12-05, branch `token-creator`, local only)
 

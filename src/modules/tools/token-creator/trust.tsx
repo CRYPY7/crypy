@@ -138,6 +138,7 @@ export function SecuritySection({
               {[
                 fillText(t.tests, { count: CONTRACT_TESTS.tests }),
                 fillText(t.coverage, { percent: CONTRACT_TESTS.coveragePercent }),
+                t.forkTested,
                 t.review,
               ].map((line) => (
                 <li key={line} className="flex items-start gap-2">

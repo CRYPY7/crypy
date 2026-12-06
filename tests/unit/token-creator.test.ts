@@ -109,6 +109,8 @@ describe("token form", () => {
 
   it("turns percentages into basis points and limits into token amounts", () => {
     expect(percentToBps("2.5")).toBe(250);
+    expect(percentToBps("2,5")).toBe(250);
+    expect(percentToBps("1,000")).toBeNull();
     expect(percentToBps("0")).toBe(0);
     expect(percentToBps("1.234")).toBeNull();
     const args = toCreateArgs(

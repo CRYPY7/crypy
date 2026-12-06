@@ -2382,6 +2382,7 @@
           "testedTitle": "Tested and reviewed",
           "tests": "{count} contract tests, all passing",
           "coverage": "{percent}% of the contract code covered by tests",
+          "forkTested": "Tested on a copy of BNB Chain and Ethereum, with the real PancakeSwap, Uniswap and SushiSwap pools",
           "review": "Internal security review: automated analysis, every finding checked by hand",
           "testedNote": "Testing and review by CRYPY.",
           "addressesTitle": "Contract addresses",

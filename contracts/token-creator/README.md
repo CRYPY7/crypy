@@ -204,8 +204,22 @@ owners withdraw; every lock is listed under exactly its current owner and its to
 Coverage (`forge coverage --no-match-coverage "(test|script)/"`): **100% lines (427/427), 100%
 statements (583/583), 100% branches (121/121), 100% functions (84/84)** on all CRYPY code in `src/`.
 
-Not done yet (from the plan's test list): fork tests against real PancakeSwap / Uniswap state and the
-testnet run — both need RPC access and come with the testnet milestone.
+### Fork tests (run 2026-12-06, mainnet forks of BNB Chain and Ethereum)
+
+`FOUNDRY_PROFILE=fork forge test` (kept out of the default `forge test`; needs internet access to public
+RPCs): **9 passed, 0 failed, 1 skipped** in `test/fork/CrypyFork.t.sol`. Each run deploys the real
+`DeployCrypyFactories` script on a fork (stand-in Safe contracts) and trades through the real exchanges:
+PancakeSwap v2 on BNB Chain, Uniswap v2 and SushiSwap v2 on Ethereum.
+
+| Test | What it proves on real exchange code |
+|---|---|
+| `test_fork_deployWiring` | owners, guardian, treasury, fees and the 48-hour timelock as intended |
+| `test_fork_taxTokenFullLifecycle` | liquidity → pool marked → trading closed → opened → buy with 3% tax, cooldown and max-tx limits → sell with 5% tax through the fee-on-transfer router call → 1% wallet tax → renounce → LP vesting lock (withdraw, extend, transfer) |
+| `test_fork_standardTokenTradesAndTimeLock` | standard token buys and sells; the LP time lock pays out nothing before the date, everything after; renounce |
+| `test_fork_secondExchangePoolAndLock` | a pool on SushiSwap is created and its real LP tokens locked (skipped on BNB Chain: no second v2 exchange there) |
+| `test_fork_guardianPausesNewCreations` | the guardian pauses new tokens (both factories) and new locks at once, existing tokens keep working, and resuming works |
+
+The testnet run (owner deploy on BSC testnet and Sepolia) is recorded under "Testnet deployments".
 
 ## Gas (test EVM, execution gas of the call)
 
@@ -255,11 +269,19 @@ bug. Two earlier results were fixed (unindexed event addresses; an uninitialised
 CREATE2 deploy, which it must follow to know the address; the call is `nonReentrant`). Five safe casts
 are annotated.
 
-**Aderyn: not run.** Aderyn 0.6.8 ships no Windows build, and this machine has no WSL distribution,
-Docker or Rust toolchain to run or build it. Run it on Linux/macOS or in CI before the audit:
+Slither was re-run on 2026-12-06 after the last contract change: the same 23 results and detectors as
+above, nothing new.
+
+**Aderyn: not run.** Aderyn 0.6.8 ships no Windows build (its npm package is gone too), and this machine
+has no WSL distribution, Docker or Rust toolchain to run or build it. Run it on Linux/macOS or in CI:
 `aderyn .` from this folder.
 
+**Mythril: not run.** `pip install mythril` fails on this Windows machine: two native parts (`pyethash`,
+`ckzg`) need a C compiler that isn't installed. Run it on Linux/macOS or in its Docker image if wanted.
+
 ## Deploying (later, by the owner — never by CRYPY's server or Claude)
+
+For mainnet, follow [MAINNET-LAUNCH.md](MAINNET-LAUNCH.md) step by step.
 
 The script deploys a `TimelockController` (48 h, the Safe as only proposer and executor, no admin)
 and both factories and the lock owned by it, with the Safe as guardian. It reads only addresses and amounts from

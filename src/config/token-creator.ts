@@ -205,5 +205,8 @@ export interface AuditReport {
 }
 export const TOKEN_CREATOR_AUDITS: readonly AuditReport[] = [];
 
-/** Facts shown in "Tested and reviewed" (contracts/token-creator/README.md, test results of 2026-12-05). */
+/**
+ * Facts shown in "Tested and reviewed" (contracts/token-creator/README.md, test results of 2026-12-05; unchanged on
+ * 2026-12-06). The fork tests against the real exchanges (test/fork, 10 tests) are a separate line on the page.
+ */
 export const CONTRACT_TESTS = { tests: 191, coveragePercent: 100 } as const;

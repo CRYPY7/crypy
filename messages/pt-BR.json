@@ -1726,6 +1726,1117 @@
       ],
       "seoTitle": "Snapshot de holders: todos os holders em qualquer bloco",
       "seoDescription": "Veja todos os holders de um token em um bloco ou data, conferidos on-chain: contagem e top 50 grátis, lista completa e CSV com Pro. Ethereum, BNB Chain e mais."
+    },
+    "token-creator": {
+      "name": "Criador de tokens",
+      "shortName": "Criador de tokens",
+      "question": "Como criar meu próprio token sem programar?",
+      "description": "Crie um token BEP-20 ou ERC-20 na BNB Smart Chain ou na Ethereum a partir dos modelos fixos e de código aberto do CRYPY, sem cunhagem oculta, listas negras, pausa ou chaves de taxa escondidas. Você confirma uma transação na sua própria carteira, e o token é seu desde o primeiro bloco.",
+      "input": "Uma carteira com BNB ou ETH suficiente para a taxa e a taxa de rede",
+      "cta": "Criar um token",
+      "notLive": "O Criador de tokens abre quando seus contratos estiverem no ar e testados na BNB Smart Chain e na Ethereum. Até lá, você pode ler como ele funciona e quanto vai custar.",
+      "features": [
+        "Um token padrão, ou um token com taxas opcionais de compra e venda, limites e um início de negociação que você controla",
+        "Uma prévia ao vivo do que exatamente o dono pode e não pode fazer, antes de você pagar",
+        "Um teste gratuito na rede antes de a sua carteira pedir sua confirmação",
+        "Código-fonte publicado para verificação automaticamente",
+        "Uma página clara de próximos passos e uma lista de todos os tokens que a sua carteira criou"
+      ],
+      "howTo": [
+        "Escolha a rede e digite o nome, o símbolo e a oferta inicial.",
+        "Escolha os recursos: tipo de oferta, dono e, para tokens com taxas, as taxas, os limites e as carteiras de taxa.",
+        "Conecte sua carteira, confira a revisão e o custo, e confirme na sua carteira."
+      ],
+      "faq": [
+        {
+          "q": "O CRYPY guarda meu token ou minhas chaves?",
+          "a": "Não. Sua carteira envia a transação e recebe a oferta. O CRYPY nunca pede sua frase de recuperação ou chave privada, e não tem nenhum poder sobre o token depois que ele é criado."
+        },
+        {
+          "q": "O que o dono pode mudar depois?",
+          "a": "Só o que a prévia lista: por exemplo, baixar taxas, afrouxar limites, abrir a negociação uma vez ou adicionar tokens até um teto que você define. As taxas nunca podem ser aumentadas, e ninguém pode jamais ser impedido de vender. O dono pode abrir mão da propriedade a qualquer momento."
+        },
+        {
+          "q": "O código é verificado?",
+          "a": "Todo token usa o mesmo modelo publicado. O CRYPY envia o código-fonte ao Sourcify automaticamente depois da criação, e a página do token mostra se a verificação terminou."
+        },
+        {
+          "q": "Um token do CRYPY significa que o projeto é seguro?",
+          "a": "Não. O modelo descarta chaves ocultas no código, mas não diz nada sobre as pessoas por trás de um projeto nem sobre como a liquidez é tratada. O scanner do CRYPY verifica todos os tokens da mesma forma."
+        }
+      ],
+      "seoTitle": "Criador de tokens: BEP-20 e ERC-20 sem código | CRYPY",
+      "seoDescription": "Crie um token BEP-20 ou ERC-20 a partir de modelos de código aberto, sem cunhagem, lista negra ou chaves de taxa ocultas. Você assina uma transação na sua própria carteira.",
+      "landing": {
+        "feesTitle": "Quanto custa",
+        "feesText": "Uma taxa paga na mesma transação que cria seu token, mais a taxa de rede. Membros do CRYPY Pro pagam metade.",
+        "network": "Rede",
+        "standard": "Token padrão",
+        "tax": "Token com taxas",
+        "neverTitle": "O que um token do CRYPY nunca pode fazer",
+        "never": [
+          "Impedir alguém de vender (sem lista negra, sem pausa)",
+          "Aumentar as taxas depois da criação",
+          "Criar tokens ocultos: a cunhagem fica desligada ou limitada a um máximo que você define",
+          "Ter o código alterado: não há atualização nem proxy"
+        ],
+        "start": "Criar um token",
+        "mine": "Meus tokens"
+      },
+      "create": {
+        "metaTitle": "Criar um token",
+        "title": "Crie seu token",
+        "intro": "Contratos verificados e de código aberto. Três passos curtos. Nada é enviado até você confirmar na sua própria carteira.",
+        "steps": {
+          "label": "Passos",
+          "details": "Detalhes",
+          "features": "Recursos",
+          "review": "Revisar e criar",
+          "stepOf": "Passo {n}"
+        },
+        "nav": {
+          "back": "Voltar",
+          "next": "Avançar",
+          "toReview": "Avançar: revisão",
+          "toFeatures": "Avançar: recursos"
+        },
+        "details": {
+          "network": "Rede",
+          "name": "Nome do token",
+          "nameHint": "O nome completo que as pessoas veem nas carteiras, ex.: \"Sunrise Coin\". Até 40 caracteres. Não pode ser mudado depois.",
+          "symbol": "Símbolo",
+          "symbolHint": "O código curto, como BTC ou ETH. Letras maiúsculas e números, até 11.",
+          "supply": "Oferta inicial",
+          "supplyHint": "Quantos tokens inteiros criar agora. Todos vão para a sua carteira (ou para a carteira que você escolher).",
+          "supplyReading": "{words} tokens",
+          "advanced": "Avançado",
+          "decimals": "Casas decimais",
+          "decimalsHint": "18 é a escolha comum e funciona em todo lugar. Só mude se souber que precisa.",
+          "networkHint": "Onde seu token vai existir. Sua carteira precisa estar na mesma rede.",
+          "networkInfo": "Cada rede é uma blockchain separada. Seu token existe só na rede que você escolher aqui, e criá-lo custa a moeda dessa rede. Ele não pode ser movido para outra rede depois.",
+          "mainnets": "Redes principais",
+          "testnets": "Redes de teste",
+          "testnetTag": "Testnet",
+          "nameInfo": "São permitidos letras, números, espaços simples e . , - _ & ( ) ! ' + :. Escolha um nome que não seja fácil de confundir com um projeto existente.",
+          "symbolInfo": "Carteiras e exchanges mostram o símbolo ao lado das quantidades, por exemplo \"250 SUN\". Não pode ser mudado depois.",
+          "supplyNote": "Todos vão para a sua carteira, ou para uma carteira que você escolher no passo 2.",
+          "supplyInfo": "O número de tokens inteiros criados agora. Com oferta fixa, este é o total para sempre; uma oferta com teto permite que o dono adicione mais depois, até o teto que você define no passo 2.",
+          "advancedSummary": "casas decimais {decimals}",
+          "decimalsInfo": "As casas decimais definem em quantas partes um token pode ser dividido. Com 18, um token pode ser dividido em um bilhão de bilhões de partes, como ETH e BNB.",
+          "moreInfo": "Mais sobre: {label}",
+          "examples": {
+            "network": "Vai testar primeiro? Escolha uma rede de teste: as moedas dela são grátis em um faucet e não têm valor.",
+            "name": "Sunrise Coin",
+            "symbol": "SUN, então 250 tokens aparecem como \"250 SUN\".",
+            "supply": "1.000.000 cria um milhão de tokens inteiros na sua carteira.",
+            "decimals": "Com 18 casas decimais, a menor quantidade que alguém pode enviar é 0,000000000000000001 de um token."
+          }
+        },
+        "features": {
+          "type": "Tipo de token",
+          "standard": "Token padrão",
+          "standardHint": "Um token simples: as transferências nunca têm taxa nem limite.",
+          "tax": "Token com taxas",
+          "taxHint": "Taxas opcionais sobre compras e vendas, limites e um início de negociação que você controla.",
+          "supplyTitle": "Oferta",
+          "supplyType": "Tipo de oferta",
+          "supplyTypeHint": "Fixa: nenhum token pode jamais ser adicionado. Com teto: o dono pode adicionar tokens depois, até um máximo definido agora.",
+          "fixed": "Fixa",
+          "capped": "Com teto",
+          "cap": "Oferta máxima",
+          "capHint": "Mais que a oferta inicial e no máximo o dobro dela. Nunca pode ser aumentada.",
+          "burn": "Holders podem queimar os próprios tokens",
+          "burnHint": "Queimar remove tokens da oferta para sempre. Só cada holder pode queimar os seus.",
+          "owner": "Dono",
+          "ownerHint": "O dono só pode fazer o que está listado na prévia. Sem dono, ninguém pode mudar nada.",
+          "ownerMe": "Minha carteira conectada",
+          "ownerNone": "Sem dono",
+          "recipient": "Carteira que recebe a oferta (opcional)",
+          "recipientHint": "Deixe em branco para receber na sua carteira conectada.",
+          "taxesTitle": "Taxas",
+          "taxesHint": "Defina qualquer taxa como 0 para desligá-la. Depois da criação, as taxas só podem ser baixadas, nunca aumentadas.",
+          "buyTax": "Taxa de compra (%)",
+          "sellTax": "Taxa de venda (%)",
+          "transferTax": "Taxa entre carteiras (%)",
+          "limitBuy": "Até 10%",
+          "limitSell": "Até 10%",
+          "limitTransfer": "Até 5%",
+          "taxWallets": "Carteiras de taxa",
+          "taxWalletsHint": "Até 3 carteiras que recebem as taxas, com partes que somam 100%.",
+          "wallet": "Carteira de taxa {n}",
+          "share": "Parte da carteira de taxa {n} (%)",
+          "addWallet": "Adicionar uma carteira",
+          "removeWallet": "Remover carteira {n}",
+          "limitsTitle": "Limites",
+          "limitsHint": "Limites opcionais contra grandes compras no início. Deixe em branco para não ter limite. Depois, eles só podem ser afrouxados, nunca apertados.",
+          "maxTx": "Maior compra ou venda (% da oferta)",
+          "maxTxHint": "Pelo menos 0,5%. Vale para compras e vendas.",
+          "maxWallet": "Maior carteira (% da oferta)",
+          "maxWalletHint": "Pelo menos 1%. Vale só para compras, então ninguém é jamais impedido de vender.",
+          "cooldown": "Espera entre compras",
+          "cooldownHint": "De 0 a 60 segundos por carteira. 0 desliga.",
+          "seconds": "segundos",
+          "tradingTitle": "Início da negociação",
+          "tradingText": "A negociação começa fechada para você poder adicionar liquidez primeiro. Você a abre uma vez, e ela nunca mais pode ser fechada.",
+          "tradingNoOwner": "Sem dono, a negociação fica aberta desde o início.",
+          "tradingOpen": "Aberta desde o início",
+          "tradingClosed": "Fechada até você abrir",
+          "exempt": "Carteiras sem taxas e limites",
+          "exemptHint": "Por exemplo, uma carteira da equipe ou de marketing. O dono é incluído automaticamente. Esta lista fica congelada quando a negociação abre.",
+          "exemptWallet": "Carteira {n}",
+          "addExempt": "Adicionar uma carteira",
+          "removeExempt": "Remover carteira {n}",
+          "notAvailableTitle": "Não disponível, de propósito:",
+          "notAvailable": "listas negras, pausa de transferências, aumento de taxas, cunhagem oculta e alteração do código. Os modelos do CRYPY não podem fazer nada disso.",
+          "info": {
+            "type": "Um token padrão só se move entre carteiras. Um token com taxas fica com uma pequena parte das compras e vendas para carteiras que você escolhe, e pode ter limites e um início de negociação. Escolha o padrão se estiver em dúvida: é mais simples e os compradores confiam nele com mais facilidade.",
+            "supplyType": "Fixa significa que a oferta inicial é o total, para sempre. Com teto permite que o dono crie mais tokens depois, mas nunca acima do máximo que você define agora. Os compradores costumam preferir a fixa.",
+            "cap": "O máximo que a oferta pode chegar. O dono pode adicionar tokens até esse número depois; ninguém pode aumentá-lo.",
+            "burn": "Queimar envia tokens para lugar nenhum, então eles somem para sempre. Cada holder só pode queimar os próprios tokens; o dono não pode queimar os de ninguém.",
+            "owner": "O dono é a carteira que pode usar as poucas configurações listadas na prévia, como abrir a negociação ou baixar taxas. Sem dono, o token nunca pode ser mudado. Você pode manter um dono agora e abrir mão depois.",
+            "recipient": "Todos os tokens criados agora vão para esta carteira. Deixe em branco para recebê-los na sua carteira conectada.",
+            "buyTax": "Uma parte de cada compra feita no pool de negociação vai para as suas carteiras de taxa. Os compradores recebem o resto.",
+            "sellTax": "Uma parte de cada venda feita ao pool de negociação vai para as suas carteiras de taxa. O vendedor recebe pelo resto.",
+            "transferTax": "Uma parte de cada movimentação entre carteiras vai para as suas carteiras de taxa, mesmo quando as pessoas movem tokens entre as próprias carteiras. A maioria dos tokens deixa isso em 0.",
+            "taxWallets": "As carteiras que recebem as taxas, divididas pelas partes que você define. As partes precisam somar 100%.",
+            "maxTx": "A maior quantidade que alguém pode comprar ou vender em uma negociação, como parte da oferta total. Isso freia grandes compradores no início.",
+            "maxWallet": "O máximo de tokens que uma carteira pode alcançar comprando. Isso nunca impede ninguém de vender.",
+            "cooldown": "Quanto tempo uma carteira precisa esperar antes de comprar de novo. Isso freia bots que compram muitas vezes seguidas.",
+            "trading": "A negociação começa fechada, então ninguém pode comprar antes de você adicionar liquidez. Você a abre uma vez pela página de resultado, e ela nunca mais pode ser fechada.",
+            "exempt": "As carteiras desta lista não pagam taxa e não têm limites, por exemplo uma carteira de marketing ou da equipe. O dono entra automaticamente. A lista congela quando a negociação abre."
+          },
+          "examples": {
+            "supplyType": "Fixa em 1.000.000: só vão existir 1.000.000 de tokens, sempre.",
+            "cap": "Comece com 1.000.000 e um máximo de 1.500.000: o dono pode adicionar até mais 500.000, nunca além disso.",
+            "burn": "Um holder queima 100 tokens: a oferta total cai 100, para sempre.",
+            "buyTax": "Com uma taxa de compra de 3%, quem compra 1.000 tokens recebe 970; 30 vão para as suas carteiras de taxa.",
+            "sellTax": "Com uma taxa de venda de 5%, vender 1.000 tokens envia 50 para as suas carteiras de taxa; os outros 950 são vendidos.",
+            "transferTax": "Com uma taxa entre carteiras de 1%, enviar 1.000 tokens a um amigo entrega 990.",
+            "taxWallets": "Partes de 70% e 30%: de cada 100 tokens arrecadados, 70 vão para a primeira carteira e 30 para a segunda.",
+            "maxTx": "Com 1% sobre uma oferta de 1.000.000, nenhuma compra ou venda pode passar de 10.000 tokens.",
+            "maxWallet": "Com 2% sobre uma oferta de 1.000.000, uma carteira não pode comprar além de 20.000 tokens.",
+            "cooldown": "Com 30 segundos, uma carteira que acabou de comprar precisa esperar 30 segundos para comprar de novo.",
+            "trading": "Adicione liquidez, confira se está tudo certo e abra a negociação alguns minutos depois.",
+            "exempt": "Uma carteira de marketing nesta lista pode mover tokens sem pagar taxa."
+          },
+          "warn": {
+            "highTax": "Taxas de compra ou venda acima de 5% são um sinal de alerta para muitos compradores e scanners. Taxas menores deixam um token mais fácil de confiar.",
+            "transferTax": "Uma taxa entre carteiras também atinge quem move tokens entre as próprias carteiras, então muitos compradores não gostam dela.",
+            "ownerKept": "Os compradores vão ver que o token tem um dono. Isso é normal no início: abra mão da propriedade na página de resultado quando terminar a configuração.",
+            "capped": "Com uma oferta com teto, o dono pode adicionar tokens depois. Os compradores costumam ver novos tokens como um risco para o preço.",
+            "tightLimits": "Limites muito apertados podem bloquear compradores comuns. Eles podem ser afrouxados depois, nunca apertados."
+          }
+        },
+        "preview": {
+          "title": "Prévia",
+          "placeholderName": "Seu token",
+          "supplyLine": "{supply} {symbol} · {supplyType} · {network}",
+          "fixed": "oferta fixa",
+          "capped": "teto de {cap}",
+          "ownerPowers": "O dono pode ({count})",
+          "noOwnerTitle": "Sem dono",
+          "noOwner": "Ninguém pode mudar nada depois da criação.",
+          "powers": {
+            "mint": "adicionar tokens até o teto",
+            "lowerTaxes": "baixar taxas",
+            "loosenLimits": "afrouxar limites",
+            "openTrading": "abrir a negociação uma vez",
+            "changeTaxWallets": "mudar as carteiras de taxa",
+            "markPools": "marcar pools de negociação",
+            "exempt": "adicionar carteiras sem taxa antes do lançamento",
+            "rescue": "devolver outros tokens enviados para cá por engano"
+          },
+          "buy": "Compra",
+          "sell": "Venda",
+          "transfer": "Transferência",
+          "oneWay": "Só pode diminuir",
+          "cannotTitle": "Este token nunca pode",
+          "cannot": {
+            "blockSelling": "impedir alguém de vender",
+            "pause": "pausar transferências",
+            "raiseTaxes": "aumentar as taxas",
+            "mint": "criar mais tokens",
+            "changeCode": "ter o código alterado"
+          },
+          "verifiedNote": "O código-fonte dele é publicado para verificação automaticamente depois da criação."
+        },
+        "cost": {
+          "title": "Custo",
+          "fee": "Taxa do CRYPY",
+          "feeValue": "{amount} {symbol}",
+          "gas": "Taxa de rede",
+          "gasLater": "Mostrada antes de você confirmar",
+          "gasUnknown": "Não foi possível estimar; sua carteira vai mostrar",
+          "total": "Total",
+          "pro": "Com o CRYPY Pro: {amount} {symbol}.",
+          "seePro": "Ver o Pro",
+          "proApplied": "Desconto Pro aplicado: metade da taxa.",
+          "proOtherWallet": "Seu desconto Pro só funciona com a carteira com a qual sua conta Pro está conectada.",
+          "treasuryNote": "A taxa é paga ao CRYPY na mesma transação que cria seu token. Se a criação falhar, nada é pago além da taxa de rede.",
+          "notDeployed": "A criação de tokens ainda não está aberta na {network}.",
+          "paused": "A criação de tokens está pausada na {network} por enquanto. Tente de novo mais tarde.",
+          "feeUnknown": "Não foi possível ler agora"
+        },
+        "review": {
+          "tokenTitle": "Seu token",
+          "edit": "Editar",
+          "network": "Rede",
+          "nameSymbol": "Nome e símbolo",
+          "supply": "Oferta",
+          "fixed": "(fixa)",
+          "cappedAt": "(teto de {cap})",
+          "decimals": "Casas decimais",
+          "recipient": "A oferta vai para",
+          "connectedWallet": "sua carteira conectada",
+          "you": "você",
+          "type": "Tipo",
+          "typeStandard": "Token padrão",
+          "typeTax": "Token com taxas",
+          "burnable": "Holders podem queimar",
+          "notBurnable": "Sem queima",
+          "powersTitle": "O que o dono pode fazer",
+          "powersNone": "Sem dono: ninguém pode mudar nada.",
+          "mint": "Adicionar tokens",
+          "mintValue": "até {cap} {symbol} no total",
+          "taxes": "Taxas",
+          "taxesValue": "compra {buy} · venda {sell} · transferência {transfer}",
+          "limits": "Limites",
+          "limitsValue": "maior compra ou venda {tx} · maior carteira {wallet}",
+          "noLimit": "nenhum",
+          "cooldownValue": "{seconds} s entre compras",
+          "trading": "Negociação",
+          "tradingClosed": "fechada até você abrir",
+          "ownership": "Propriedade",
+          "ownershipMe": "você pode abrir mão a qualquer momento",
+          "pay": "Você paga",
+          "testing": "Testando seu token na rede…",
+          "tested": "Teste aprovado. O endereço do seu token será",
+          "testFailed": "O teste não passou: {reason}",
+          "retest": "Testar de novo",
+          "understand": "Entendo que o nome, o símbolo, as regras de oferta e os recursos não podem ser mudados depois da criação, e que a taxa não é reembolsável depois que o token é criado.",
+          "create": "Criar token",
+          "onNetwork": "mudar para a {network}",
+          "walletNote": "Sua carteira vai pedir sua confirmação. O CRYPY nunca pede sua frase de recuperação.",
+          "switchNote": "Sua carteira primeiro vai pedir para mudar para a {network}.",
+          "connect": "Conectar carteira",
+          "connectNote": "Conectar não envia nada. Você vai confirmar a criação na sua carteira.",
+          "info": {
+            "supply": "Fixa significa que a oferta inicial é o total, para sempre. Com teto permite que o dono crie mais tokens depois, mas nunca acima do máximo que você define agora. Os compradores costumam preferir a fixa.",
+            "taxes": "As taxas só podem ser baixadas depois da criação, nunca aumentadas.",
+            "limits": "Os limites só podem ser afrouxados depois da criação, nunca apertados.",
+            "trading": "A negociação começa fechada, então ninguém pode comprar antes de você adicionar liquidez. Você a abre uma vez pela página de resultado, e ela nunca mais pode ser fechada.",
+            "ownership": "O dono é a carteira que pode usar as poucas configurações listadas na prévia, como abrir a negociação ou baixar taxas. Sem dono, o token nunca pode ser mudado. Você pode manter um dono agora e abrir mão depois.",
+            "pay": "A taxa do CRYPY é fixada no contrato de fábrica e mostrada antes de você assinar. A taxa de rede vai para a rede, não para o CRYPY."
+          },
+          "how": {
+            "title": "O que acontece quando você clica em Criar",
+            "s1": "Sua carteira abre e mostra a transação exata, a taxa do CRYPY e a taxa de rede.",
+            "s2": "Nada é enviado até você confirmar. Você ainda pode cancelar na sua carteira.",
+            "s3": "Depois que você confirma, o token é criado em cerca de um minuto e a página de resultado abre.",
+            "s4": "O código-fonte dele é publicado para verificação automaticamente, e a página de resultado lista seus próximos passos."
+          }
+        },
+        "status": {
+          "checking": "Verificando…",
+          "switching": "Mudando de rede…",
+          "testing": "Testando…",
+          "confirm": "Confirme na sua carteira…",
+          "pending": "Aguardando a rede…"
+        },
+        "errors": {
+          "required": "Preencha este campo.",
+          "nameChars": "Use letras, números, espaços e pontuação simples (. , - _ & ( ) ! ' + :).",
+          "nameSpaces": "Remova o espaço no início ou no fim, e qualquer espaço duplo.",
+          "nameLength": "Use no máximo 40 caracteres.",
+          "symbolChars": "Use só letras maiúsculas de A a Z e números.",
+          "symbolLength": "Use no máximo 11 caracteres.",
+          "supplyNumber": "Digite um número inteiro, como 1000000.",
+          "supplyRange": "Digite um número de 1 a 1.000.000.000.000.000.",
+          "decimalsRange": "Escolha um número de 6 a 18.",
+          "capNumber": "Digite um número inteiro.",
+          "capRange": "A oferta máxima precisa ser maior que a oferta inicial e no máximo o dobro dela.",
+          "address": "Digite um endereço de carteira válido (0x seguido de 40 caracteres).",
+          "taxNumber": "Digite uma porcentagem, como 2 ou 2,5.",
+          "taxBuyMax": "A taxa de compra pode ser no máximo 10%.",
+          "taxSellMax": "A taxa de venda pode ser no máximo 10%.",
+          "taxTransferMax": "A taxa sobre transferências entre carteiras pode ser no máximo 5%.",
+          "taxWalletsNeeded": "Adicione pelo menos uma carteira para receber as taxas.",
+          "taxWalletsMax": "Use no máximo 3 carteiras de taxa.",
+          "taxWalletDuplicate": "Cada carteira de taxa só pode aparecer uma vez.",
+          "sharesSum": "As partes precisam somar exatamente 100%.",
+          "shareNumber": "Dê a cada carteira de taxa uma parte acima de 0%.",
+          "maxTxMin": "A maior compra ou venda precisa ser de pelo menos 0,5% da oferta.",
+          "maxWalletMin": "A maior carteira precisa ser de pelo menos 1% da oferta.",
+          "limitNumber": "Digite uma porcentagem da oferta, como 1 ou 2,5, ou deixe em branco para não ter limite.",
+          "cooldownRange": "Digite um número inteiro de segundos de 0 a 60.",
+          "exemptMax": "Use no máximo 10 carteiras aqui, contando o dono.",
+          "exemptDuplicate": "Cada carteira só pode aparecer uma vez (o dono já está incluído).",
+          "fixForm": "Alguns detalhes precisam ser corrigidos antes de você criar o token. Volte e confira os campos marcados.",
+          "rejected": "Você recusou na sua carteira. Nada foi enviado.",
+          "insufficientFunds": "Sua carteira não tem {symbol} suficiente para a taxa e a taxa de rede.",
+          "wrongAccount": "Sua carteira mudou de conta. Conecte a carteira com a qual você começou e tente de novo.",
+          "wrongNetwork": "Sua carteira não está na {network}. Mude de rede na sua carteira e tente de novo.",
+          "failed": "Algo deu errado. Nada foi cobrado, a menos que sua carteira mostre uma transação enviada.",
+          "reverted": "A transação foi incluída, mas falhou, então nenhum token foi criado. Só a taxa de rede foi gasta.",
+          "feeChanged": "A taxa mudou desde que esta página carregou. Recarregue a página para ver a nova taxa.",
+          "unreachable": "Não foi possível acessar a rede. Verifique sua conexão e tente de novo.",
+          "passFailed": "Não foi possível preparar o desconto Pro, então vale a taxa normal. Você pode tentar de novo mais tarde.",
+          "reasons": {
+            "CreationIsPaused": "A criação de tokens está pausada nesta rede por enquanto. Tente de novo mais tarde.",
+            "DailyLimitReached": "Esta carteira atingiu o limite de novos tokens de hoje. Tente de novo amanhã.",
+            "WrongFee": "A taxa mudou. Rode o teste de novo para ver a nova taxa.",
+            "PassExpired": "O tempo do desconto Pro acabou. Rode o teste de novo para obter um novo.",
+            "PassNonceUsed": "Este desconto Pro já foi usado. Rode o teste de novo para obter um novo.",
+            "InvalidPassSignature": "O desconto Pro não foi aceito. Rode o teste de novo, ou crie com a taxa normal.",
+            "PassAboveFee": "O desconto Pro não foi aceito. Rode o teste de novo, ou crie com a taxa normal.",
+            "PassesDisabled": "Os descontos Pro estão desligados nesta rede por enquanto. Você ainda pode criar com a taxa normal.",
+            "OwnerMustBeCreatorOrNone": "O dono precisa ser sua carteira conectada ou ninguém.",
+            "InvalidName": "O nome não foi aceito. Use letras, números e pontuação simples.",
+            "InvalidSymbol": "O símbolo não foi aceito. Use só letras maiúsculas e números.",
+            "InvalidSupply": "A oferta está fora da faixa permitida.",
+            "InvalidDecimals": "As casas decimais precisam estar entre 6 e 18.",
+            "InvalidMintCap": "A oferta máxima precisa ser maior que a oferta inicial e no máximo o dobro dela.",
+            "InvalidRecipient": "A carteira que recebe a oferta não é válida.",
+            "InvalidTaxWallets": "Confira as carteiras de taxa: endereços válidos cujas partes somem 100%.",
+            "TaxTooHigh": "Uma taxa está acima do máximo permitido.",
+            "MaxTxTooLow": "A maior compra ou venda está abaixo do mínimo permitido (0,5% da oferta).",
+            "MaxWalletTooLow": "A maior carteira está abaixo do mínimo permitido (1% da oferta).",
+            "CooldownTooLong": "O tempo de espera entre negociações pode ser no máximo 60 segundos.",
+            "ListFull": "Carteiras demais sem taxas e limites (no máximo 10).",
+            "AlreadyListed": "Uma carteira aparece duas vezes em uma lista.",
+            "InvalidAddress": "Um dos endereços não é válido.",
+            "FailedDeployment": "A rede não conseguiu criar o token. Rode o teste de novo.",
+            "TreasuryTransferFailed": "Não foi possível pagar a taxa. Rode o teste de novo.",
+            "OwnableUnauthorizedAccount": "Só o dono do token pode fazer isso.",
+            "TradingAlreadyOpen": "A negociação já está aberta.",
+            "unknown": "A rede recusou sem dizer por quê. Confira suas configurações e tente de novo."
+          }
+        },
+        "introAudited": "Contratos auditados e de código aberto. Três passos curtos. Nada é enviado até você confirmar na sua própria carteira.",
+        "example": {
+          "title": "É novo nisso?",
+          "text": "Preencha o formulário com um token de exemplo para ver como funciona. Você pode mudar qualquer coisa.",
+          "load": "Carregar exemplo",
+          "loadTax": "Exemplo de token com taxas",
+          "loaded": "Exemplo carregado. Veja cada passo e mude o que quiser.",
+          "taxLoaded": "Exemplo com taxas carregado. Adicione sua própria carteira de taxa no passo 2: o exemplo a deixa em branco de propósito, para que nenhum endereço de exemplo possa jamais receber sua taxa."
+        },
+        "how": {
+          "title": "Como funciona",
+          "s1": "Você preenche os detalhes e escolhe os recursos.",
+          "s2": "Sua carteira cria o token a partir do nosso modelo verificado.",
+          "s2Audited": "Sua carteira cria o token a partir do nosso modelo auditado.",
+          "s3": "O código-fonte dele é verificado publicamente em poucos minutos."
+        },
+        "buyers": {
+          "title": "O que os compradores vão ver",
+          "intro": "Como o scanner de tokens do CRYPY vai descrever este token quando o código-fonte dele for verificado (normalmente em poucos minutos), usando as mesmas verificações e níveis. Outros scanners podem descrever de outro jeito.",
+          "levels": {
+            "pass": "Aprovado",
+            "low": "Baixo",
+            "medium": "Médio",
+            "high": "Alto"
+          },
+          "untilOpen": "Até você abrir a negociação",
+          "later": "As verificações de liquidez e de holders dependem do que você fizer depois de criar o token, então não aparecem aqui.",
+          "madeWith": "A página do token também mostra \"Feito com o Criador de tokens do CRYPY\": o código bate com o modelo publicado do CRYPY, e se a oferta é fixa.",
+          "renounceNote": "Abrir mão da propriedade depois transforma os alertas sobre o dono em notas de nível Baixo."
+        }
+      },
+      "done": {
+        "metaTitle": "Seu novo token",
+        "title": "Seu novo token",
+        "pendingTitle": "Aguardando a rede",
+        "pendingText": "Sua transação foi enviada. Esta página se atualiza sozinha quando ela entrar em um bloco, normalmente em até um minuto.",
+        "failedTitle": "Nenhum token foi criado",
+        "failedText": "A transação foi incluída, mas falhou, então nenhum token foi feito e nenhuma taxa do CRYPY foi paga. Só a taxa de rede foi gasta.",
+        "notCreationTitle": "Esta não é uma transação do Criador de tokens",
+        "notCreationText": "Nenhum token foi criado por uma fábrica do CRYPY nesta transação.",
+        "notFoundTitle": "Transação não encontrada",
+        "notFoundText": "Talvez ela ainda não tenha chegado à rede, ou o link seja de outra rede. Espere um minuto e recarregue.",
+        "notOpen": "A criação de tokens ainda não está aberta na {network}.",
+        "createdTitle": "{name} está no ar na {network}",
+        "createdText": "Seu token foi criado. Veja o que fazer a seguir.",
+        "transaction": "Transação",
+        "facts": {
+          "title": "Detalhes do token",
+          "contract": "Endereço do contrato",
+          "network": "Rede",
+          "type": "Tipo",
+          "standard": "Token padrão",
+          "tax": "Token com taxas",
+          "supply": "Oferta total",
+          "owner": "Dono",
+          "noOwner": "Sem dono",
+          "creator": "Criado por",
+          "trading": "Negociação",
+          "tradingOpen": "aberta",
+          "tradingClosed": "fechada",
+          "explorer": "Ver no {explorer}"
+        },
+        "verification": {
+          "title": "Verificação do código-fonte",
+          "text": "O CRYPY publica o código-fonte do seu token automaticamente, para que qualquer pessoa possa ler exatamente o que ele faz.",
+          "sourcify": "Sourcify",
+          "pending": "Em andamento",
+          "verified": "Verificado",
+          "failed": "Não terminou; a equipe do CRYPY vai analisar",
+          "view": "Ver",
+          "failedChip": "Não terminou"
+        },
+        "next": {
+          "title": "Próximos passos",
+          "tokenPage": "Abrir a página do token",
+          "mine": "Ver todos os meus tokens",
+          "poolTitle": "Marcar o pool de negociação",
+          "poolText": "As taxas e os limites sobre compras e vendas só valem para os pools que você marcar. Marque agora o pool {pair} da {exchange}; isso funciona mesmo antes de o pool ter liquidez.",
+          "poolButton": "Marcar pool",
+          "poolDone": "Pool marcado",
+          "tradingTitle": "Abrir a negociação",
+          "tradingText": "Até a negociação abrir, só você e as carteiras sem taxa podem mover o token. Adicione liquidez primeiro e depois abra a negociação. Ela não pode ser fechada de novo.",
+          "tradingButton": "Abrir a negociação",
+          "tradingDone": "A negociação está aberta",
+          "renounceTitle": "Abrir mão da propriedade",
+          "renounceText": "Remove todos os poderes do dono para sempre. Para um token com taxas, isso também abre a negociação.",
+          "renounceConfirm": "Entendo que isso não pode ser desfeito.",
+          "renounceButton": "Abrir mão da propriedade",
+          "renounceDone": "Este token não tem dono.",
+          "ownerOnly": "Só a carteira do dono ({owner}) pode fazer estes passos. Conecte-a para continuar.",
+          "connect": "Conectar carteira",
+          "sent": "Pronto. A página vai se atualizar em instantes.",
+          "intro": "Faça estes passos em ordem. Cada passo é lido da blockchain, então as marcações aparecem sozinhas quando um passo é concluído.",
+          "optional": "Opcional",
+          "stepDone": "Concluído",
+          "stepOpen": "Ainda não feito",
+          "reconnecting": "Reconectando sua carteira…",
+          "poolInfo": "Um token com taxas só cobra taxa em negociações feitas por pools que ele conhece. Marcar o pool diz ao token qual endereço é o pool da exchange. Você pode marcá-lo antes de o pool existir.",
+          "liquidityTitle": "Adicionar liquidez",
+          "liquidityText": "Coloque parte dos seus tokens e {coin} no pool da {exchange}, para que as pessoas possam comprar e vender. As quantidades que você adicionar definem o preço inicial.",
+          "liquidityInfo": "Liquidez é o par de moedas com o qual um pool negocia. Você recebe tokens LP de volta, que provam sua parte do pool. Quem tiver os tokens LP pode retirar a liquidez de novo, e é por isso que muitos projetos os bloqueiam.",
+          "liquidityButton": "Adicionar liquidez na {exchange}",
+          "liquidityExternal": "Abre a {exchange}, um site externo. Confira se o endereço do token bate antes de confirmar.",
+          "liquidityManual": "A {exchange} abre sem o seu token escolhido: escolha a moeda e cole o endereço do seu token como o segundo token.",
+          "liquidityDone": "O pool tem liquidez.",
+          "tradingInfo": "Até a negociação abrir, só você e as carteiras sem taxa podem mover o token. Isso impede que bots comprem no instante em que a liquidez aparece. Depois de aberta, a negociação nunca mais pode ser fechada.",
+          "lockTitle": "Bloquear a liquidez",
+          "lockText": "Bloqueie seus tokens LP até uma data que você escolher, para que os compradores vejam que a liquidez não pode ser retirada antes da hora.",
+          "lockInfo": "Os tokens LP bloqueados ficam no contrato de bloqueio do CRYPY até a data de desbloqueio. Ninguém pode retirá-los antes disso, nem mesmo o CRYPY. Qualquer pessoa pode conferir o bloqueio na página pública dele.",
+          "lockButton": "Bloquear liquidez",
+          "lockAfter": "Adicione liquidez primeiro: os tokens LP a bloquear vêm desse passo.",
+          "renounceInfo": "Sem um dono, ninguém pode mudar as configurações do token de novo: nada de mudanças de taxa, novas isenções ou passos exclusivos do dono. Faça isso por último, quando tudo acima estiver configurado.",
+          "examples": {
+            "pool": "Seu pool é o endereço mostrado abaixo. Marque-o uma vez; ele continua marcado.",
+            "liquidity": "Adicione 500.000 tokens e 1 BNB: o preço inicial é 1 BNB por 500.000 tokens.",
+            "trading": "Adicione liquidez, confira tudo e depois abra a negociação.",
+            "lock": "Bloqueie todos os seus tokens LP por 6 meses: ninguém pode retirar a liquidez antes disso.",
+            "renounce": "Depois disso, as taxas e os limites ficam exatamente como estão, para sempre."
+          },
+          "exchangeTitle": "Onde as pessoas vão negociar seu token?",
+          "exchangeHint": "Escolha a exchange do seu primeiro pool. Os passos abaixo seguem a sua escolha.",
+          "exchangeInfo": "Um pool de exchange é onde as pessoas compram e vendem seu token. Pools do tipo v2 (PancakeSwap v2, Uniswap v2, SushiSwap v2) dão a você tokens LP que podem ser bloqueados no CRYPY. Pools de faixa de preço (v3/v4) dão a você uma posição em NFT: muitas vezes é mais barato negociar, mas o CRYPY ainda não consegue bloqueá-los.",
+          "recommended": "Recomendado",
+          "hasLiquidity": "Tem liquidez",
+          "lockable": "Pode ser bloqueado no CRYPY",
+          "notLockable": "Ainda não pode ser bloqueado no CRYPY",
+          "notForTax": "Não serve para tokens com taxas",
+          "taxConcentrated": "Tokens com taxas só funcionam em pools do tipo v2: pools de faixa de preço (v3/v4) recusam tokens que chegam com menos que a quantidade enviada, então as vendas falhariam.",
+          "concentratedNote": "A {exchange} usa posições de faixa de preço (NFTs). O CRYPY ainda não consegue verificá-las, então este passo não vai ser marcado: sua posição aparece na {exchange}.",
+          "lockConcentrated": "A liquidez na {exchange} ainda não pode ser bloqueada no CRYPY. Para bloquear sua liquidez, escolha uma exchange v2 acima.",
+          "poolMore": "Vai usar mais de uma exchange? Escolha cada uma acima e marque o pool dela também (até 5 pools)."
+        },
+        "hero": {
+          "contract": "Endereço do contrato",
+          "copy": "Copiar endereço do contrato",
+          "copied": "Endereço copiado",
+          "share": "Compartilhar",
+          "shareCopied": "Link copiado"
+        }
+      },
+      "mine": {
+        "metaTitle": "Meus tokens",
+        "title": "Meus tokens",
+        "intro": "Tokens que a sua carteira criou com o Criador de tokens do CRYPY, lidos das fábricas em cada rede.",
+        "connect": "Conecte sua carteira para ver os tokens que ela criou.",
+        "connectButton": "Conectar carteira",
+        "loading": "Carregando seus tokens…",
+        "empty": "Esta carteira ainda não criou nenhum token com o CRYPY.",
+        "create": "Criar um token",
+        "error": "Não foi possível carregar seus tokens agora. Tente de novo em um minuto.",
+        "retry": "Tentar de novo",
+        "lag": "Um token que você acabou de criar pode levar alguns minutos para aparecer aqui.",
+        "columns": {
+          "token": "Token",
+          "network": "Rede",
+          "type": "Tipo",
+          "created": "Criado em",
+          "verification": "Código-fonte"
+        },
+        "standard": "Padrão",
+        "tax": "Com taxas",
+        "verified": "Verificado",
+        "pending": "Em andamento",
+        "failed": "Não verificado",
+        "open": "Detalhes",
+        "unnamed": "Token sem nome"
+      },
+      "testnets": {
+        "bsc-testnet": "BNB Chain Testnet",
+        "sepolia": "Sepolia (testnet da Ethereum)",
+        "badge": "Testnet",
+        "notice": "Moedas e tokens em uma rede de teste não têm valor. Use-os só para fazer testes.",
+        "noTokenPage": "Tokens de redes de teste não têm página de token, preços nem entrada no portfólio do CRYPY. Abra o token no explorador.",
+        "explorer": "Ver no {explorer}",
+        "madeWith": "Verificação do modelo",
+        "madeWithYes": "O código do token bate com o modelo do CRYPY, byte a byte. Em uma mainnet, o scanner de tokens mostra isso como \"Feito com o Criador de tokens do CRYPY\".",
+        "madeWithNo": "Ainda não confirmado: a criação ainda está sendo lida, ou o código não bate com o modelo.",
+        "tag": "Redes de teste",
+        "short": {
+          "bsc-testnet": "BNB Chain",
+          "sepolia": "Sepolia"
+        }
+      },
+      "networkHelp": {
+        "title": "Prepare sua carteira para a {chain}",
+        "infoLabel": "Redes de teste e faucets",
+        "info": "Uma rede de teste é uma cópia de treino da blockchain. As moedas dela são grátis e não têm valor, então você pode experimentar todos os passos sem risco. Um faucet é um site que distribui essas moedas de teste grátis, normalmente uma pequena quantidade uma vez por dia. Sua carteira precisa estar na mesma rede para usá-las.",
+        "walletOn": "Sua carteira está na {network}.",
+        "unknownNetwork": "rede {id}",
+        "onRight": "Sua carteira está na {chain}.",
+        "switch": "Mudar a carteira para a {chain}",
+        "switchHint": "Se a sua carteira ainda não tiver esta rede, ela pede para adicioná-la primeiro. Nada é assinado.",
+        "working": "Confira sua carteira…",
+        "added": "A {chain} foi adicionada à sua carteira e selecionada.",
+        "switched": "Sua carteira agora está na {chain}.",
+        "rejected": "Você cancelou na sua carteira. Nada mudou.",
+        "unsupported": "Sua carteira não consegue mudar de rede por aqui. Adicione a {chain} nas configurações de rede dela (chain ID {id}).",
+        "failed": "Sua carteira não respondeu. Tente de novo, ou escolha a rede na sua carteira.",
+        "connect": "Conecte sua carteira para verificar a rede dela e as moedas de teste.",
+        "connectButton": "Conectar carteira",
+        "checking": "Verificando suas moedas de teste…",
+        "balance": "Você tem {amount} {symbol}.",
+        "balanceError": "Não foi possível ler seu saldo de moedas de teste agora.",
+        "recheck": "Verificar de novo",
+        "needs": {
+          "create": "Criar precisa de cerca de {amount} {symbol} (taxa do CRYPY), mais uma pequena taxa de rede.",
+          "lock": "Bloquear precisa de cerca de {amount} {symbol} (taxa do CRYPY), mais uma pequena taxa de rede."
+        },
+        "low": "Ainda não é suficiente. Pegue {symbol} de teste grátis em um faucet abaixo e depois volte.",
+        "ready": "Pronto: sua carteira está na {chain} com {amount} {symbol}.",
+        "faucetsTitle": "Pegue {symbol} de teste grátis",
+        "faucetNote": "Abre um site externo. Faucets são grátis: nunca pague e nunca compartilhe sua frase de recuperação.",
+        "mainnetBalance": "Pede um pequeno saldo de BNB na própria BNB Chain.",
+        "newTab": "(abre em uma nova aba)"
+      },
+      "trust": {
+        "label": "Por que você pode confiar nesta ferramenta",
+        "audited": {
+          "title": "Auditado de forma independente",
+          "text": "{count} relatórios de auditoria",
+          "link": "Ler os relatórios"
+        },
+        "verified": {
+          "title": "Código-fonte verificado",
+          "text": "Público no Sourcify",
+          "link": "Ver"
+        },
+        "oz": {
+          "title": "Construído com OpenZeppelin",
+          "text": "A biblioteca padrão do setor, v5"
+        },
+        "custody": {
+          "title": "Sem custódia",
+          "text": "O token é seu. O CRYPY nunca fica com ele."
+        },
+        "lockCustody": {
+          "title": "Sem custódia",
+          "text": "Só a carteira de saque pode retirar tokens. O CRYPY não pode."
+        },
+        "compact": {
+          "label": "O que você mesmo pode conferir",
+          "verified": "Código-fonte verificado",
+          "oz": "OpenZeppelin v5",
+          "custody": "Sem custódia",
+          "timelock": "Mudanças de taxa esperam 48 horas"
+        },
+        "section": {
+          "title": "Segurança e transparência",
+          "intro": "Tudo abaixo é público e pode ser conferido por qualquer pessoa na blockchain.",
+          "audits": "Auditorias",
+          "report": "Relatório",
+          "auditCovers": "Cobre os modelos de token, as fábricas e o bloqueio.",
+          "rulesTitle": "Regras que o CRYPY não pode quebrar",
+          "rules": {
+            "noUpgrade": "Os contratos não podem ser atualizados nem substituídos",
+            "noControl": "O CRYPY não tem nenhum controle sobre o seu token",
+            "feeDelay": "Mudanças de taxa ficam 48 horas públicas antes de valer",
+            "feeMax": "As taxas têm um máximo fixo no código",
+            "template": "Todo token é comparado com o modelo verificado"
+          },
+          "lockRules": {
+            "noUpgrade": "O contrato de bloqueio não pode ser atualizado nem substituído",
+            "noControl": "O CRYPY não pode mover, desbloquear nem congelar tokens bloqueados",
+            "schedule": "Só a carteira de saque pode sacar, e só conforme o cronograma",
+            "feeDelay": "Mudanças de taxa ficam 48 horas públicas antes de valer",
+            "feeMax": "As taxas têm um máximo fixo no código"
+          },
+          "testedTitle": "Testado e revisado",
+          "tests": "{count} testes de contrato, todos passando",
+          "coverage": "{percent}% do código do contrato coberto por testes",
+          "forkTested": "Testado em uma cópia da BNB Chain e da Ethereum, com os pools reais da PancakeSwap, Uniswap e SushiSwap",
+          "review": "Revisão de segurança interna: análise automatizada, com cada achado conferido manualmente",
+          "testedNote": "Testes e revisão feitos pelo CRYPY.",
+          "addressesTitle": "Endereços dos contratos",
+          "contract": "Contrato",
+          "standard": "Fábrica padrão",
+          "tax": "Fábrica com taxas",
+          "lock": "Bloqueio",
+          "timelock": "Timelock (dono)",
+          "verifiedMark": "Código-fonte verificado no Sourcify",
+          "verifiedNote": "✓ = código-fonte verificado no Sourcify. Os endereços abrem o explorador de blocos.",
+          "noneDeployed": "Os contratos ainda não estão nestas redes. Os endereços deles vão aparecer aqui quando estiverem."
+        }
+      },
+      "help": {
+        "learnMore": "Saiba mais",
+        "example": "Exemplo",
+        "guide": "Ler o guia para iniciantes",
+        "guideText": "Nunca criou um token? O guia explica cada escolha em palavras simples, em cerca de 8 minutos."
+      }
+    },
+    "token-lock": {
+      "name": "Bloqueio de tokens e LP",
+      "shortName": "Bloqueio de tokens",
+      "question": "Como bloquear tokens ou liquidez para que ninguém os retire antes da hora?",
+      "description": "Bloqueie qualquer token BEP-20 ou ERC-20, ou os tokens LP de um pool de liquidez, no contrato de bloqueio de código aberto do CRYPY na BNB Smart Chain ou na Ethereum. Desbloqueie tudo em uma data ou aos poucos ao longo do tempo. Ninguém pode retirar os tokens antes do desbloqueio, nem você nem o CRYPY, e qualquer pessoa pode conferir o bloqueio na página pública dele.",
+      "input": "O token ou token LP a bloquear, e uma carteira com BNB ou ETH suficiente para a taxa e a taxa de rede",
+      "cta": "Bloquear tokens",
+      "notLive": "O Bloqueio de tokens e LP abre quando seu contrato estiver no ar e testado na BNB Smart Chain e na Ethereum. Até lá, você pode ler como ele funciona e quanto vai custar.",
+      "seoTitle": "Bloqueio de tokens e LP: bloqueie tokens e liquidez | CRYPY",
+      "seoDescription": "Bloqueie tokens ou tokens LP na BNB Smart Chain ou na Ethereum com uma data fixa ou desbloqueio gradual. Nunca há desbloqueio antecipado, e há uma página pública que qualquer pessoa pode conferir.",
+      "features": [
+        "Bloqueie qualquer token ou os tokens LP de um pool de liquidez",
+        "Desbloqueie tudo em uma data, ou aos poucos entre duas datas",
+        "Sua carteira aprova só a quantidade exata, nunca uma quantidade ilimitada",
+        "Uma página pública para cada bloqueio, com cronograma, contagem regressiva e histórico completo",
+        "A carteira de saque pode sacar o que já foi desbloqueado, prolongar o bloqueio ou movê-lo para outra carteira"
+      ],
+      "howTo": [
+        "Digite o endereço do token ou do token LP e quanto bloquear.",
+        "Escolha quando ele desbloqueia: tudo de uma vez em uma data, ou aos poucos entre duas datas.",
+        "Escolha a carteira que pode sacar e confirme os dois passos na sua carteira."
+      ],
+      "faq": [
+        {
+          "q": "Alguém pode retirar os tokens antes da hora?",
+          "a": "Não. O contrato de bloqueio não tem nenhuma função que libere tokens antes do desbloqueio, nem para você, nem para a carteira de saque, nem para o CRYPY. Um bloqueio só pode ser prolongado, nunca encurtado."
+        },
+        {
+          "q": "O CRYPY guarda meus tokens ou minhas chaves?",
+          "a": "Não. Os tokens ficam no contrato de bloqueio, e só a carteira de saque pode retirar o que já foi desbloqueado. O CRYPY nunca pede sua frase de recuperação ou chave privada."
+        },
+        {
+          "q": "Por que há dois passos na carteira?",
+          "a": "Primeiro, sua carteira permite que o contrato de bloqueio pegue exatamente a quantidade que você bloqueia, nunca mais. Depois, você confirma o próprio bloqueio e paga a taxa."
+        },
+        {
+          "q": "Um bloqueio significa que o projeto é seguro?",
+          "a": "Não. Um bloqueio só mostra que esses tokens não podem se mover antes da data de desbloqueio. Ele não diz nada sobre as pessoas por trás de um projeto nem sobre o resto da oferta. O scanner do CRYPY verifica todos os tokens da mesma forma."
+        }
+      ],
+      "landing": {
+        "feesTitle": "Quanto custa",
+        "feesText": "Uma taxa paga na mesma transação que cria o bloqueio, mais as taxas de rede. Membros do CRYPY Pro pagam metade.",
+        "network": "Rede",
+        "fee": "Taxa de bloqueio",
+        "guaranteesTitle": "O que todo bloqueio garante",
+        "guarantees": [
+          "Nunca há desbloqueio antecipado: nem para você, nem para a carteira de saque, nem para o CRYPY",
+          "A data de desbloqueio só pode ser adiada, nunca antecipada",
+          "Só a carteira de saque pode retirar tokens, e só o que já foi desbloqueado",
+          "Sua carteira aprova só a quantidade exata, nunca uma quantidade ilimitada"
+        ],
+        "start": "Bloquear tokens",
+        "mine": "Meus bloqueios"
+      },
+      "chips": {
+        "audited": "Contrato auditado",
+        "nonCustodial": "Sem custódia",
+        "noEarlyUnlock": "Nunca há desbloqueio antecipado"
+      },
+      "create": {
+        "metaTitle": "Bloquear tokens",
+        "title": "Bloquear tokens ou liquidez",
+        "intro": "Bloqueie um token ou token LP até uma data que você escolher. Qualquer pessoa pode conferir o bloqueio na página pública dele.",
+        "network": "Rede",
+        "sections": {
+          "token": "Token",
+          "amount": "Quantidade",
+          "schedule": "Cronograma de desbloqueio",
+          "owner": "Carteira de saque"
+        },
+        "token": {
+          "label": "Endereço do token ou do token LP",
+          "placeholder": "0x…",
+          "hint": "Cole o endereço do contrato do token, ou do token LP do pool.",
+          "checking": "Lendo o token…",
+          "erc20": "Token",
+          "lp": "Token LP · {pair}",
+          "balance": "Seu saldo",
+          "balanceUnknown": "Conecte sua carteira para ver seu saldo",
+          "notContract": "Nenhum contrato foi encontrado neste endereço na {network}.",
+          "notToken": "Este contrato não responde como um token, então não pode ser bloqueado aqui.",
+          "error": "Não foi possível ler o token agora. Tente de novo em um minuto.",
+          "unnamed": "Token sem nome",
+          "open": "Página do token"
+        },
+        "amount": {
+          "label": "Quantidade a bloquear",
+          "max": "Máx.",
+          "ofSupply": "{percent} da oferta total"
+        },
+        "schedule": {
+          "label": "Como ele desbloqueia",
+          "once": "Tudo de uma vez",
+          "gradual": "Gradual (vesting)",
+          "start": "Começa a desbloquear",
+          "end": "Totalmente desbloqueado",
+          "unlockDate": "Data de desbloqueio",
+          "chartLabel": "Gráfico do cronograma de desbloqueio",
+          "today": "Hoje",
+          "captionOnce": "Nada desbloqueia até {date}; então tudo desbloqueia de uma vez.",
+          "captionGradual": "Nada desbloqueia até {start}; depois, cerca de {perMonth} {symbol} por mês até tudo estar desbloqueado em {end}.",
+          "captionGradualShort": "Nada desbloqueia até {start}; depois, uma quantidade constante a cada segundo até {end}.",
+          "utc": "As datas são à meia-noite UTC.",
+          "presets": "Escolha rápida",
+          "preset": {
+            "m3": "3 meses",
+            "m6": "6 meses",
+            "y1": "1 ano",
+            "y2": "2 anos"
+          },
+          "example": "Carregar exemplo",
+          "exampleNote": "Cronograma de exemplo preenchido: nada desbloqueia por 6 meses, depois um pouco a cada dia durante um ano. O token e a quantidade são sempre escolha sua."
+        },
+        "owner": {
+          "label": "Carteira que pode sacar",
+          "hint": "Só esta carteira pode sacar o que já foi desbloqueado, prolongar o bloqueio ou movê-lo. Pode ser sua carteira conectada ou outra carteira que você controla.",
+          "useMine": "Usar minha carteira"
+        },
+        "summary": {
+          "title": "Resumo do bloqueio",
+          "token": "Token",
+          "amount": "Quantidade",
+          "unlocks": "Desbloqueia",
+          "unlocksOnce": "Tudo em {date}",
+          "unlocksGradual": "De {start} a {end}",
+          "owner": "Carteira de saque",
+          "you": "(você)",
+          "fee": "Taxa do CRYPY",
+          "feeValue": "{amount} {symbol}",
+          "feeUnknown": "Não foi possível ler",
+          "gas": "Gás da rede",
+          "gasLater": "Estimado antes de assinar",
+          "gasValue": "cerca de {amount} {symbol}",
+          "stepsTitle": "Dois passos na sua carteira",
+          "stepApprove": "Permitir que o bloqueio pegue seu {symbol}",
+          "stepApproveHint": "Exatamente {amount}, nunca ilimitado.",
+          "stepApproveDone": "Já permitido",
+          "stepLock": "Confirmar o bloqueio e pagar a taxa",
+          "lockButton": "Bloquear {amount} {symbol}",
+          "lockButtonEmpty": "Bloquear tokens",
+          "connect": "Conectar carteira",
+          "onNetwork": "na {network}",
+          "pro": "Membros Pro pagam {amount} {symbol}.",
+          "seePro": "Ver o Pro",
+          "proApplied": "Seu desconto Pro foi aplicado.",
+          "proOtherWallet": "Seu desconto Pro só vale para a carteira com a qual sua conta está conectada.",
+          "final": "Depois de bloqueados, ninguém pode retirar estes tokens antes do desbloqueio, nem você nem o CRYPY. Você só pode prolongar o bloqueio.",
+          "notDeployed": "O contrato de bloqueio ainda não está no ar na {network}, então o bloqueio está desligado. Você ainda pode experimentar o formulário.",
+          "paused": "O bloqueio está pausado na {network} por enquanto. Tente de novo mais tarde.",
+          "fixForm": "Corrija primeiro os campos destacados.",
+          "checking": "Verificando o bloqueio…",
+          "ready": "Verificado: o bloqueio vai funcionar como mostrado.",
+          "needsApproval": "Verificado: sua carteira primeiro vai pedir para permitir exatamente esta quantidade.",
+          "retest": "Verificar de novo",
+          "sent": "Seu bloqueio foi enviado. Ele aparece em Meus bloqueios quando a rede o confirmar.",
+          "mine": "Meus bloqueios"
+        },
+        "status": {
+          "checking": "Verificando…",
+          "switching": "Mudando de rede…",
+          "approving": "Zerando a permissão antiga…",
+          "approve": "Permita na sua carteira…",
+          "testing": "Testando o bloqueio…",
+          "confirm": "Confirme o bloqueio na sua carteira…",
+          "pending": "Aguardando a rede…"
+        },
+        "errors": {
+          "amountRequired": "Digite quanto bloquear.",
+          "amountNumber": "Digite um número simples, sem mais casas decimais do que o token tem.",
+          "amountZero": "A quantidade precisa ser maior que zero.",
+          "amountTooMany": "Essa quantidade é grande demais.",
+          "amountBalance": "Isso é mais do que a sua carteira tem.",
+          "dateRequired": "Escolha uma data.",
+          "datePast": "A data precisa estar no futuro.",
+          "dateTooFar": "A data precisa estar dentro de 100 anos.",
+          "dateOrder": "O desbloqueio total precisa ser depois do início do desbloqueio.",
+          "ownerAddress": "Digite um endereço de carteira válido (0x seguido de 40 caracteres).",
+          "tokenRequired": "Digite primeiro o endereço de um token.",
+          "tokenAddress": "Digite um endereço de contrato válido (0x seguido de 40 caracteres).",
+          "rejected": "Você recusou na sua carteira. Nada foi bloqueado.",
+          "insufficientFunds": "Esta carteira não tem {symbol} suficiente para a taxa e a taxa de rede.",
+          "wrongAccount": "Sua carteira mudou para outra conta. Verifique de novo com a conta que você quer usar.",
+          "wrongNetwork": "Mude sua carteira para a {network} para continuar.",
+          "reverted": "A rede recusou a transação. Seus tokens não foram bloqueados.",
+          "failed": "Algo deu errado. Nada foi bloqueado. Tente de novo.",
+          "feeChanged": "A taxa mudou. Verifique de novo para ver a nova taxa.",
+          "unreachable": "Não foi possível acessar a rede. Tente de novo em um minuto.",
+          "notEnoughTokens": "Esta carteira tem menos tokens do que a quantidade a bloquear.",
+          "passFailed": "Não foi possível aplicar seu desconto Pro agora. Você pode bloquear com a taxa normal.",
+          "testFailed": "A verificação falhou: {reason}",
+          "reasons": {
+            "InvalidToken": "Este token não pode ser bloqueado.",
+            "InvalidLockOwner": "A carteira de saque não é válida.",
+            "InvalidTimes": "As datas de desbloqueio não foram aceitas. Escolha datas no futuro.",
+            "ZeroAmount": "A quantidade precisa ser maior que zero.",
+            "NothingReceived": "O bloqueio não recebeu nenhum token. Tokens que cobram taxa na transferência podem não funcionar.",
+            "CreationIsPaused": "O bloqueio está pausado nesta rede por enquanto. Tente de novo mais tarde.",
+            "DailyLimitReached": "O limite de novos bloqueios de hoje foi atingido. Tente de novo amanhã.",
+            "WrongFee": "A taxa mudou. Verifique de novo para ver a nova taxa.",
+            "PassExpired": "O tempo do desconto Pro acabou. Verifique de novo para obter um novo.",
+            "PassNonceUsed": "Este desconto Pro já foi usado. Verifique de novo para obter um novo.",
+            "InvalidPassSignature": "O desconto Pro não foi aceito. Verifique de novo, ou bloqueie com a taxa normal.",
+            "PassAboveFee": "O desconto Pro não foi aceito. Verifique de novo, ou bloqueie com a taxa normal.",
+            "PassesDisabled": "Os descontos Pro estão desligados nesta rede por enquanto. Você ainda pode bloquear com a taxa normal.",
+            "TreasuryTransferFailed": "Não foi possível pagar a taxa. Verifique de novo.",
+            "UnknownLock": "Este bloqueio não existe.",
+            "NotLockOwner": "Só a carteira de saque pode fazer isso.",
+            "NothingToWithdraw": "Nada foi desbloqueado ainda.",
+            "UnlockCanNotBeEarlier": "Um bloqueio só pode ser prolongado, nunca encurtado.",
+            "InvalidAddress": "Um dos endereços não é válido.",
+            "invalid-order": "Algo no formulário não é válido. Confira todos os campos.",
+            "approve-failed": "O token recusou a permissão.",
+            "test-failed": "A rede recusou sem dizer por quê.",
+            "unknown": "A rede recusou sem dizer por quê. Confira suas configurações e tente de novo."
+          }
+        },
+        "help": {
+          "token": "Cole o endereço do que você quer bloquear: um token, ou o token LP que você recebeu ao adicionar liquidez. Bloquear tokens LP mostra aos compradores que a liquidez não pode ser retirada antes da hora.",
+          "tokenExample": "Depois de adicionar liquidez na PancakeSwap, sua carteira tem tokens LP desse pool: bloqueie esses.",
+          "amount": "Quantos tokens entram no bloqueio. Eles saem da sua carteira e ficam no contrato de bloqueio até serem desbloqueados.",
+          "amountExample": "Bloqueie 100% dos seus tokens LP para mostrar que nenhuma parte da liquidez pode ser retirada antes da data de desbloqueio.",
+          "schedule": "Tudo de uma vez libera tudo em uma data. Gradual libera uma quantidade constante a cada segundo entre duas datas, como um salário.",
+          "scheduleExample": "Gradual de 1º de junho a 1º de dezembro: cerca de um sexto desbloqueia a cada mês.",
+          "owner": "A única carteira que pode sacar o que já foi desbloqueado, prolongar o bloqueio ou passá-lo para outra carteira. Ninguém mais pode, nem mesmo o CRYPY.",
+          "ownerExample": "Use uma carteira que você ainda vai controlar daqui a um ano, de preferência uma carteira física.",
+          "moreInfo": "Mais sobre: {label}"
+        },
+        "picker": {
+          "label": "Escolha o token a bloquear",
+          "tabs": {
+            "crypy": "Meus tokens do CRYPY",
+            "lp": "Tokens LP",
+            "wallet": "Minha carteira",
+            "paste": "Colar"
+          },
+          "search": "Pesquise por nome, símbolo ou endereço",
+          "connect": "Conecte sua carteira para ver os tokens que você pode bloquear, ou cole um endereço.",
+          "connectButton": "Conectar carteira",
+          "loading": "Lendo seus tokens…",
+          "error": "Não foi possível ler seus tokens agora.",
+          "retry": "Tentar de novo",
+          "empty": {
+            "crypy": "Esta carteira ainda não criou um token com o Criador de tokens do CRYPY nesta rede.",
+            "lp": "Nenhum token de pool de liquidez (LP) encontrado nesta carteira nesta rede.",
+            "wallet": "Nenhum token encontrado nesta carteira nesta rede."
+          },
+          "noMatch": "Nada corresponde à sua pesquisa.",
+          "pasteInstead": "Colar um endereço",
+          "lpHint": "Os tokens LP são buscados para os seus tokens do CRYPY e seus outros tokens, pareados com a moeda da rede e as principais stablecoins na exchange principal dela. Não está na lista? Cole o endereço.",
+          "walletTestnet": "Listas da carteira não estão disponíveis em redes de teste: são mostrados seus tokens do CRYPY e os tokens LP deles.",
+          "walletLimit": "Você já usou as leituras de carteira grátis de hoje, então só são mostrados seus tokens do CRYPY e os tokens LP deles. Cole qualquer outro endereço, ou veja o CRYPY Pro para ter mais.",
+          "walletUnavailable": "Não foi possível ler os outros tokens da sua carteira agora. Cole um endereço.",
+          "chipToken": "Token",
+          "chipLp": "LP",
+          "chipCrypy": "Feito com o CRYPY",
+          "balance": "Seu saldo",
+          "locked": "{percent} já bloqueado com o CRYPY",
+          "lpName": "{pair} · LP da {exchange}",
+          "lpNameNoExchange": "LP {pair}",
+          "unnamed": "Token sem nome"
+        }
+      },
+      "view": {
+        "metaTitle": "Bloqueio nº {id} na {network}",
+        "breadcrumb": "Bloqueio nº {id}",
+        "notFound": "Não existe bloqueio nº {id} na {network}.",
+        "notDeployed": "O contrato de bloqueio ainda não está no ar na {network}.",
+        "error": "Não foi possível ler este bloqueio agora. Tente de novo em um minuto.",
+        "status": {
+          "locked": "Bloqueado",
+          "unlocking": "Desbloqueando",
+          "unlocked": "Desbloqueado",
+          "closed": "Totalmente sacado"
+        },
+        "gradualBadge": "Desbloqueio gradual",
+        "onceBadge": "Desbloqueia de uma vez",
+        "lpBadge": "Token LP",
+        "supplyShare": "{percent} da oferta total",
+        "openToken": "Abrir a página do token",
+        "countdown": {
+          "startsIn": "Começa a desbloquear em",
+          "fullyIn": "Totalmente desbloqueado em",
+          "unlocksIn": "Desbloqueia em",
+          "done": "Totalmente desbloqueado desde",
+          "days": "{n} dias",
+          "hours": "{n} horas",
+          "lessThanHour": "menos de uma hora"
+        },
+        "tiles": {
+          "locked": "Ainda bloqueado",
+          "unlocked": "Desbloqueado até agora",
+          "withdrawn": "Sacado",
+          "fullyUnlocked": "Totalmente desbloqueado"
+        },
+        "scheduleTitle": "Cronograma de desbloqueio",
+        "detailsTitle": "Detalhes",
+        "details": {
+          "owner": "Carteira de saque",
+          "token": "Contrato do token",
+          "lockContract": "Contrato de bloqueio",
+          "created": "Criado em",
+          "network": "Rede",
+          "id": "ID do bloqueio",
+          "createdTx": "Criado na transação",
+          "verified": "Código-fonte verificado no Sourcify"
+        },
+        "historyTitle": "Histórico",
+        "historyEmpty": "O histórico aparece aqui alguns minutos depois de cada transação.",
+        "historyLag": "Transações recentes podem levar alguns minutos para aparecer.",
+        "history": {
+          "event": "Evento",
+          "amount": "Quantidade",
+          "date": "Data",
+          "transaction": "Transação",
+          "created": "Bloqueado",
+          "extended": "Prolongado",
+          "transferred": "Movido para outra carteira",
+          "withdrawn": "Sacado",
+          "extendedTo": "até {date}",
+          "transferredTo": "para {wallet}"
+        },
+        "guaranteesTitle": "O que este bloqueio garante",
+        "guarantees": [
+          "Ninguém pode retirar estes tokens antes do desbloqueio, nem a carteira de saque nem o CRYPY.",
+          "A data de desbloqueio só pode ser adiada, nunca antecipada.",
+          "Só a carteira de saque pode sacar, e só o que já foi desbloqueado."
+        ],
+        "guaranteesNote": "Lido da blockchain. Não é uma avaliação do projeto.",
+        "readAt": "Lido da rede às {time}.",
+        "manage": {
+          "title": "Gerenciar seu bloqueio",
+          "onlyOwner": "Mostrado só para a carteira de saque.",
+          "connect": "Este bloqueio é seu? Conecte a carteira de saque para gerenciá-lo.",
+          "connectButton": "Conectar carteira",
+          "withdraw": "Sacar {amount} {symbol}",
+          "withdrawNothing": "Nada desbloqueado ainda",
+          "withdrawDone": "Tudo foi sacado",
+          "extend": "Prolongar o bloqueio",
+          "extendTitle": "Prolongar o bloqueio",
+          "extendHint": "As novas datas precisam ser iguais ou posteriores às atuais. Isso não pode ser desfeito.",
+          "extendConfirm": "Prolongar",
+          "transfer": "Mover para outra carteira",
+          "transferTitle": "Mover o bloqueio para outra carteira",
+          "transferHint": "A nova carteira passa a ser a única que pode sacar e gerenciar este bloqueio. Confira o endereço com cuidado: isso não pode ser desfeito.",
+          "transferLabel": "Nova carteira de saque",
+          "transferConfirm": "Mover bloqueio",
+          "cancel": "Cancelar",
+          "done": "Pronto. A página mostra o novo estado em instantes.",
+          "notOwner": "A carteira conectada não é a carteira de saque deste bloqueio.",
+          "notEarlier": "As novas datas precisam ser iguais ou posteriores às atuais.",
+          "sameWallet": "Digite uma carteira diferente."
+        },
+        "help": {
+          "status": "Mostra se os tokens ainda estão bloqueados, parcialmente desbloqueados ou totalmente desbloqueados, conforme lido do contrato de bloqueio.",
+          "schedule": "Quando os tokens ficam livres para saque. Ninguém pode sacar antes disso, nem mesmo o CRYPY.",
+          "owner": "A única carteira que pode sacar o que já foi desbloqueado, prolongar o bloqueio ou movê-lo para outra carteira.",
+          "verify": "O bloqueio é um registro no contrato de bloqueio do CRYPY. Qualquer pessoa pode conferi-lo no explorador de blocos.",
+          "manage": "Só a carteira de saque vê estas ações. Sacar retira só o que já foi desbloqueado. Prolongar o bloqueio e movê-lo para outra carteira não podem ser desfeitos."
+        },
+        "lockNumber": "Bloqueio nº {id} na {network}",
+        "lpTitle": "LP {pair}",
+        "lpSupplyShare": "{percent} da oferta do token LP",
+        "units": {
+          "d": "dias",
+          "h": "horas",
+          "m": "min"
+        },
+        "share": "Copiar link",
+        "copied": "Link copiado",
+        "viewOnExplorer": "Ver no {explorer}",
+        "progress": {
+          "title": "Progresso do desbloqueio",
+          "withdrawn": "Sacado",
+          "available": "Desbloqueado, pode ser sacado",
+          "locked": "Ainda bloqueado",
+          "unlocked": "{percent} desbloqueado"
+        },
+        "proof": {
+          "title": "Confira você mesmo",
+          "intro": "Tudo aqui é lido da blockchain. Você não precisa confiar no CRYPY: qualquer pessoa pode conferir.",
+          "lock": "O contrato de bloqueio no {explorer}",
+          "lockHow": "Abra Read Contract, encontre getLock e digite {id}.",
+          "source": "O código-fonte do contrato de bloqueio no Sourcify",
+          "token": "O token bloqueado no {explorer}",
+          "created": "A transação que criou este bloqueio"
+        },
+        "others": {
+          "title": "Outros bloqueios deste token",
+          "total": "Bloqueado com o CRYPY no total: {amount} {symbol}",
+          "totalShare": "{percent} da oferta, em {count} bloqueios",
+          "none": "Este é o único bloqueio do CRYPY para este token.",
+          "more": "Mostrando os {n} bloqueios mais recentes.",
+          "lock": "Bloqueio",
+          "amount": "Quantidade",
+          "unlocks": "Desbloqueia",
+          "status": "Status"
+        },
+        "openLock": "Ver bloqueio"
+      },
+      "mine": {
+        "metaTitle": "Meus bloqueios",
+        "title": "Meus bloqueios",
+        "intro": "Bloqueios dos quais a sua carteira conectada pode sacar, lidos do contrato de bloqueio do CRYPY em cada rede.",
+        "connect": "Conecte sua carteira para ver os bloqueios dela.",
+        "connectButton": "Conectar carteira",
+        "loading": "Carregando seus bloqueios…",
+        "empty": "Esta carteira ainda não tem bloqueios do CRYPY.",
+        "create": "Bloquear tokens",
+        "error": "Não foi possível carregar seus bloqueios agora. Tente de novo em um minuto.",
+        "retry": "Tentar de novo",
+        "more": "Só os 50 bloqueios mais recentes por rede são mostrados.",
+        "unavailable": "Não foi possível ler algumas redes agora: {networks}.",
+        "columns": {
+          "lock": "Bloqueio",
+          "token": "Token",
+          "amount": "Quantidade",
+          "unlocks": "Desbloqueia",
+          "status": "Status"
+        },
+        "open": "Detalhes"
+      },
+      "onToken": {
+        "title": "Bloqueado com o CRYPY",
+        "summary": "{amount} {symbol} bloqueados em {count} bloqueios no contrato de bloqueio do CRYPY.",
+        "columns": {
+          "lock": "Bloqueio",
+          "amount": "Quantidade",
+          "unlocks": "Desbloqueia",
+          "status": "Status"
+        },
+        "more": "Mostrando os 50 bloqueios mais recentes.",
+        "note": "Lido do contrato de bloqueio do CRYPY. Um bloqueio não significa que o projeto é seguro."
+      }
     }
   },
   "toolPage": {
@@ -1909,7 +3020,16 @@
       "readContract": "Ler contrato",
       "starAdd": "Seguir token",
       "starRemove": "Seguindo",
-      "starFull": "Você segue {count} tokens, o máximo do seu plano. Remova um primeiro ou assine o Pro para seguir até 100."
+      "starFull": "Você segue {count} tokens, o máximo do seu plano. Remova um primeiro ou assine o Pro para seguir até 100.",
+      "madeWith": {
+        "title": "Feito com o Criador de tokens do CRYPY ({template})",
+        "text": "O código deste token bate com o modelo publicado do CRYPY, verificado na blockchain. Isso descreve só o código: não é um endosso, e todas as outras verificações desta página continuam valendo.",
+        "kindTax": "token com taxas",
+        "kindStandard": "token padrão",
+        "capped": "A oferta pode crescer até um teto fixo.",
+        "fixed": "Oferta fixa: nenhum token a mais pode jamais ser criado.",
+        "burnable": "Holders podem queimar os próprios tokens."
+      }
     },
     "tx": {
       "title": "Transação",
@@ -2697,7 +3817,8 @@
         },
         "fromSourceTitle": "Do código verificado:",
         "whoCalls": "quem pode chamar: {access}",
-        "limitLabel": "Limite escrito no código:"
+        "limitLabel": "Limite escrito no código:",
+        "template": "Modelo do Criador de tokens do CRYPY: estes limites estão no código do contrato e os valores são lidos do token agora. Os resultados de provedores externos são mostrados como eles os informam."
       },
       "history": {
         "title": "Histórico de proprietário e atualizações",
@@ -2827,6 +3948,10 @@
           "risk": {
             "title": "A compra falhou no teste de negociação",
             "detail": "A negociação pode ainda não estar aberta, ou há um limite. {reason}"
+          },
+          "templateClosed": {
+            "title": "A compra está bloqueada até a negociação abrir",
+            "detail": "Este é um token do Criador de tokens do CRYPY e o dono ainda não abriu a negociação. Até lá, só o dono e as carteiras que ele isentou podem negociar. Ela abre sozinha em {date}, no máximo, e depois de aberta nunca pode ser fechada."
           }
         },
         "transfer": {
@@ -3067,7 +4192,59 @@
           "title": "Qualquer um pode chamar {functions}",
           "detail": "O código verificado não tem verificação de acesso nesta função, então qualquer carteira pode usá-la."
         },
-        "powerOthers": "Em poder de um papel ou de outra conta específica, então renunciar à propriedade não o remove."
+        "powerOthers": "Em poder de um papel ou de outra conta específica, então renunciar à propriedade não o remove.",
+        "template": {
+          "mint": {
+            "risk": {
+              "title": "O dono pode cunhar até um teto fixo: restam {left} tokens",
+              "detail": "O teto de {cap} tokens foi fixado quando o token foi criado e nunca pode ser aumentado. A cunhagem acaba para sempre quando o dono abre mão da propriedade."
+            },
+            "pass": {
+              "title": "Nenhum token a mais pode ser cunhado",
+              "detail": "O teto de {cap} tokens foi fixado quando o token foi criado e já foi atingido."
+            }
+          },
+          "fees": {
+            "risk": {
+              "title": "O dono só pode baixar as taxas: agora {buy} na compra, {sell} na venda, {transfer} na transferência",
+              "detail": "O contrato nunca deixa uma taxa subir, e o máximo fixo dele é {maxBuy} na compra, {maxSell} na venda e {maxTransfer} na transferência. O dono também pode mudar quais carteiras recebem a taxa e adicionar carteiras que não pagam taxas nem têm limites."
+            },
+            "pass": {
+              "title": "Sem taxas, e elas nunca podem ser adicionadas",
+              "detail": "O contrato nunca deixa uma taxa subir a partir de zero."
+            }
+          },
+          "limits": {
+            "risk": {
+              "title": "Os limites de negociação e de carteira só podem ser afrouxados",
+              "detail": "Agora: maior compra ou venda {maxTx, select, none {sem limite} other {{maxTx} tokens}}, maior carteira {maxWallet, select, none {sem limite} other {{maxWallet} tokens}}. O contrato não permite diminuí-los."
+            },
+            "pass": {
+              "title": "Sem limites de negociação ou de carteira, e eles nunca podem ser adicionados",
+              "detail": "O contrato só permite afrouxar os limites."
+            }
+          },
+          "cooldown": {
+            "risk": {
+              "title": "A espera entre negociações só pode diminuir: agora {seconds} s",
+              "detail": "A espera entre as negociações de uma carteira é de no máximo {max} segundos e nunca pode aumentar."
+            },
+            "pass": {
+              "title": "Sem espera entre negociações, e ela nunca pode ser adicionada",
+              "detail": "O contrato só permite diminuir a espera."
+            }
+          },
+          "pause": {
+            "risk": {
+              "title": "A negociação ainda não está aberta; depois de aberta, nunca pode ser fechada",
+              "detail": "O dono abre a negociação uma vez, ou ela abre sozinha em {date}. O contrato não tem como pausá-la ou fechá-la depois."
+            },
+            "pass": {
+              "title": "A negociação está aberta e nunca mais pode ser fechada",
+              "detail": "O contrato não tem como pausar ou fechar a negociação."
+            }
+          }
+        }
       },
       "lpStates": {
         "owner": "{owner} da liquidez está nas mãos do dono; pode ser retirada a qualquer momento.",

@@ -1726,6 +1726,1117 @@
       ],
       "seoTitle": "Ảnh chụp người nắm giữ token tại bất kỳ block nào | CRYPY",
       "seoDescription": "Mọi holder của token tại một block hoặc ngày, đối chiếu on-chain: số lượng và top 50 miễn phí, danh sách đầy đủ và CSV với Pro. Ethereum, BNB Chain và hơn nữa."
+    },
+    "token-creator": {
+      "name": "Tạo token",
+      "shortName": "Tạo token",
+      "question": "Làm sao để tạo token của riêng tôi mà không cần viết code?",
+      "description": "Tạo token BEP-20 hoặc ERC-20 trên BNB Smart Chain hoặc Ethereum từ các mẫu mã nguồn mở, cố định của CRYPY, không có công tắc ẩn để đúc thêm, danh sách đen, tạm dừng hay thuế. Bạn xác nhận một giao dịch trong chính ví của mình, và token thuộc về bạn ngay từ khối đầu tiên.",
+      "input": "Một ví có đủ BNB hoặc ETH để trả phí và phí mạng",
+      "cta": "Tạo token",
+      "notLive": "Công cụ Tạo token sẽ mở khi các hợp đồng của nó đã hoạt động và được kiểm thử trên BNB Smart Chain và Ethereum. Trước đó, bạn có thể đọc cách hoạt động và chi phí dự kiến.",
+      "features": [
+        "Token tiêu chuẩn, hoặc token có thuế mua và bán tùy chọn, giới hạn và thời điểm mở giao dịch do bạn kiểm soát",
+        "Xem trước trực tiếp chính xác những gì chủ sở hữu có thể và không thể làm, trước khi bạn trả tiền",
+        "Chạy thử miễn phí trên mạng trước khi ví yêu cầu bạn xác nhận",
+        "Mã nguồn được tự động công bố để xác minh",
+        "Trang hướng dẫn bước tiếp theo rõ ràng và danh sách mọi token ví của bạn đã tạo"
+      ],
+      "howTo": [
+        "Chọn mạng và nhập tên, ký hiệu và nguồn cung ban đầu.",
+        "Chọn tính năng: kiểu nguồn cung, chủ sở hữu, và với token có thuế thì chọn thuế, giới hạn và ví nhận thuế.",
+        "Kết nối ví, kiểm tra phần xem lại và chi phí, rồi xác nhận trong ví của bạn."
+      ],
+      "faq": [
+        {
+          "q": "CRYPY có giữ token hay khóa của tôi không?",
+          "a": "Không. Ví của bạn gửi giao dịch và nhận nguồn cung. CRYPY không bao giờ hỏi cụm từ khôi phục hay khóa riêng của bạn, và không có quyền gì với token sau khi nó được tạo."
+        },
+        {
+          "q": "Chủ sở hữu có thể thay đổi gì sau này?",
+          "a": "Chỉ những gì phần xem trước liệt kê: ví dụ giảm thuế, nới lỏng giới hạn, mở giao dịch một lần, hoặc thêm token đến mức tối đa bạn đặt. Thuế không bao giờ có thể tăng, và không ai có thể bị chặn bán. Chủ sở hữu có thể từ bỏ quyền sở hữu bất cứ lúc nào."
+        },
+        {
+          "q": "Mã có được xác minh không?",
+          "a": "Mọi token dùng cùng một mẫu đã công bố. CRYPY tự động gửi mã nguồn lên Sourcify sau khi tạo, và trang token cho biết việc xác minh đã xong hay chưa."
+        },
+        {
+          "q": "Token CRYPY có nghĩa là dự án an toàn không?",
+          "a": "Không. Mẫu loại bỏ các công tắc ẩn trong mã, nhưng không nói gì về những người đứng sau dự án hay cách xử lý thanh khoản của nó. Trình quét của CRYPY kiểm tra mọi token theo cùng một cách."
+        }
+      ],
+      "seoTitle": "Tạo token: BEP-20 và ERC-20 không cần code | CRYPY",
+      "seoDescription": "Tạo token BEP-20 hoặc ERC-20 từ mẫu mã nguồn mở, không có công tắc ẩn để đúc thêm, danh sách đen hay thuế. Bạn ký một giao dịch từ chính ví của mình.",
+      "landing": {
+        "feesTitle": "Chi phí",
+        "feesText": "Một khoản phí trả trong cùng giao dịch tạo token của bạn, cộng với phí mạng. Thành viên CRYPY Pro trả một nửa.",
+        "network": "Mạng",
+        "standard": "Token tiêu chuẩn",
+        "tax": "Token có thuế",
+        "neverTitle": "Những điều token CRYPY không bao giờ làm được",
+        "never": [
+          "Chặn bất kỳ ai bán (không có danh sách đen, không có tạm dừng)",
+          "Tăng thuế sau khi tạo",
+          "Tạo token ẩn: chức năng đúc thêm hoặc tắt, hoặc bị giới hạn ở mức tối đa bạn đặt",
+          "Bị thay đổi mã: không có nâng cấp hay proxy"
+        ],
+        "start": "Tạo token",
+        "mine": "Token của tôi"
+      },
+      "create": {
+        "metaTitle": "Tạo token",
+        "title": "Tạo token của bạn",
+        "intro": "Hợp đồng mã nguồn mở, đã xác minh. Ba bước ngắn. Không có gì được gửi đi cho đến khi bạn xác nhận trong chính ví của mình.",
+        "steps": {
+          "label": "Các bước",
+          "details": "Thông tin",
+          "features": "Tính năng",
+          "review": "Xem lại và tạo",
+          "stepOf": "Bước {n}"
+        },
+        "nav": {
+          "back": "Quay lại",
+          "next": "Tiếp",
+          "toReview": "Tiếp: Xem lại",
+          "toFeatures": "Tiếp: Tính năng"
+        },
+        "details": {
+          "network": "Mạng",
+          "name": "Tên token",
+          "nameHint": "Tên đầy đủ mọi người thấy trong ví, ví dụ \"Sunrise Coin\". Tối đa 40 ký tự. Không thể đổi sau này.",
+          "symbol": "Ký hiệu",
+          "symbolHint": "Mã viết tắt ngắn, như BTC hoặc ETH. Chữ in hoa và số, tối đa 11 ký tự.",
+          "supply": "Nguồn cung ban đầu",
+          "supplyHint": "Số token nguyên tạo ngay bây giờ. Tất cả sẽ vào ví của bạn (hoặc ví bạn chọn).",
+          "supplyReading": "{words} token",
+          "advanced": "Nâng cao",
+          "decimals": "Chữ số thập phân",
+          "decimalsHint": "18 là lựa chọn thông dụng và dùng được ở mọi nơi. Chỉ đổi nếu bạn biết mình cần.",
+          "networkHint": "Nơi token của bạn tồn tại. Ví của bạn phải ở cùng mạng.",
+          "networkInfo": "Mỗi mạng là một blockchain riêng. Token của bạn chỉ tồn tại trên mạng bạn chọn ở đây, và việc tạo token tốn coin của mạng đó. Sau này không thể chuyển nó sang mạng khác.",
+          "mainnets": "Mạng chính",
+          "testnets": "Mạng thử nghiệm",
+          "testnetTag": "Testnet",
+          "nameInfo": "Cho phép chữ cái, số, khoảng trắng đơn và . , - _ & ( ) ! ' + :. Hãy chọn tên không dễ bị nhầm với một dự án đã có.",
+          "symbolInfo": "Ví và sàn hiển thị ký hiệu bên cạnh số lượng, ví dụ \"250 SUN\". Không thể đổi sau này.",
+          "supplyNote": "Tất cả sẽ vào ví của bạn, hoặc vào ví bạn chọn ở bước 2.",
+          "supplyInfo": "Số token nguyên được tạo ngay bây giờ. Với nguồn cung cố định, đây là tổng số mãi mãi; nguồn cung có giới hạn cho phép chủ sở hữu thêm sau, tối đa đến mức bạn đặt ở bước 2.",
+          "advancedSummary": "chữ số thập phân {decimals}",
+          "decimalsInfo": "Số chữ số thập phân quyết định một token có thể chia nhỏ đến mức nào. Với 18, một token có thể chia thành một tỷ tỷ phần, giống ETH và BNB.",
+          "moreInfo": "Tìm hiểu thêm: {label}",
+          "examples": {
+            "network": "Muốn thử trước? Hãy chọn mạng thử nghiệm: coin của nó miễn phí từ faucet và không có giá trị.",
+            "name": "Sunrise Coin",
+            "symbol": "SUN, nên 250 token hiển thị là \"250 SUN\".",
+            "supply": "1,000,000 tạo một triệu token nguyên trong ví của bạn.",
+            "decimals": "Với 18 chữ số thập phân, lượng nhỏ nhất ai đó có thể gửi là 0.000000000000000001 token."
+          }
+        },
+        "features": {
+          "type": "Loại token",
+          "standard": "Token tiêu chuẩn",
+          "standardHint": "Token đơn giản: chuyển khoản không bao giờ bị đánh thuế hay giới hạn.",
+          "tax": "Token có thuế",
+          "taxHint": "Thuế mua và bán tùy chọn, giới hạn và thời điểm mở giao dịch do bạn kiểm soát.",
+          "supplyTitle": "Nguồn cung",
+          "supplyType": "Kiểu nguồn cung",
+          "supplyTypeHint": "Cố định: không bao giờ có thể thêm token. Có giới hạn: chủ sở hữu có thể thêm token sau, tối đa đến mức đặt ngay bây giờ.",
+          "fixed": "Cố định",
+          "capped": "Có giới hạn",
+          "cap": "Nguồn cung tối đa",
+          "capHint": "Lớn hơn nguồn cung ban đầu và tối đa gấp đôi. Không bao giờ có thể tăng.",
+          "burn": "Người nắm giữ có thể đốt token của chính họ",
+          "burnHint": "Đốt sẽ loại bỏ token khỏi nguồn cung vĩnh viễn. Chỉ mỗi người nắm giữ mới đốt được token của chính mình.",
+          "owner": "Chủ sở hữu",
+          "ownerHint": "Chủ sở hữu chỉ có thể làm những việc được liệt kê trong phần xem trước. Không có chủ sở hữu thì không ai thay đổi được gì.",
+          "ownerMe": "Ví đã kết nối của tôi",
+          "ownerNone": "Không có chủ sở hữu",
+          "recipient": "Ví nhận nguồn cung (tùy chọn)",
+          "recipientHint": "Để trống để nhận vào ví đã kết nối của bạn.",
+          "taxesTitle": "Thuế",
+          "taxesHint": "Đặt thuế bằng 0 để tắt. Sau khi tạo, thuế chỉ có thể giảm, không bao giờ tăng.",
+          "buyTax": "Thuế mua (%)",
+          "sellTax": "Thuế bán (%)",
+          "transferTax": "Thuế chuyển giữa các ví (%)",
+          "limitBuy": "Tối đa 10%",
+          "limitSell": "Tối đa 10%",
+          "limitTransfer": "Tối đa 5%",
+          "taxWallets": "Ví nhận thuế",
+          "taxWalletsHint": "Tối đa 3 ví nhận thuế, với tỷ lệ cộng lại bằng 100%.",
+          "wallet": "Ví nhận thuế {n}",
+          "share": "Tỷ lệ của ví nhận thuế {n} (%)",
+          "addWallet": "Thêm ví",
+          "removeWallet": "Xóa ví {n}",
+          "limitsTitle": "Giới hạn",
+          "limitsHint": "Giới hạn tùy chọn để chống các lệnh mua lớn ban đầu. Để trống nếu không giới hạn. Sau này chỉ có thể nới lỏng, không bao giờ siết chặt.",
+          "maxTx": "Lệnh mua hoặc bán lớn nhất (% nguồn cung)",
+          "maxTxHint": "Ít nhất 0.5%. Áp dụng cho cả mua và bán.",
+          "maxWallet": "Ví lớn nhất (% nguồn cung)",
+          "maxWalletHint": "Ít nhất 1%. Chỉ áp dụng cho lệnh mua, nên không ai bao giờ bị chặn bán.",
+          "cooldown": "Thời gian chờ giữa các lần mua",
+          "cooldownHint": "0 đến 60 giây cho mỗi ví. 0 là tắt.",
+          "seconds": "giây",
+          "tradingTitle": "Mở giao dịch",
+          "tradingText": "Giao dịch bắt đầu ở trạng thái đóng để bạn có thể thêm thanh khoản trước. Bạn mở nó một lần, và không bao giờ có thể đóng lại.",
+          "tradingNoOwner": "Không có chủ sở hữu thì giao dịch được mở ngay từ đầu.",
+          "tradingOpen": "Mở ngay từ đầu",
+          "tradingClosed": "Đóng cho đến khi bạn mở",
+          "exempt": "Ví không chịu thuế và giới hạn",
+          "exemptHint": "Ví dụ ví của đội ngũ hoặc ví marketing. Chủ sở hữu được tự động thêm vào. Danh sách này bị khóa khi giao dịch mở.",
+          "exemptWallet": "Ví {n}",
+          "addExempt": "Thêm ví",
+          "removeExempt": "Xóa ví {n}",
+          "notAvailableTitle": "Cố ý không hỗ trợ:",
+          "notAvailable": "danh sách đen, tạm dừng chuyển khoản, tăng thuế, đúc thêm ẩn và thay đổi mã. Mẫu của CRYPY không thể làm bất kỳ điều nào trong số này.",
+          "info": {
+            "type": "Token tiêu chuẩn chỉ đơn giản di chuyển giữa các ví. Token có thuế trích một phần nhỏ của lệnh mua và bán cho các ví bạn chọn, và có thể có giới hạn và thời điểm mở giao dịch. Nếu chưa chắc, hãy chọn tiêu chuẩn: đơn giản hơn và người mua dễ tin hơn.",
+            "supplyType": "Cố định nghĩa là nguồn cung ban đầu là tổng số, mãi mãi. Có giới hạn cho phép chủ sở hữu tạo thêm token sau, nhưng không bao giờ vượt mức tối đa bạn đặt bây giờ. Người mua thường thích cố định hơn.",
+            "cap": "Mức cao nhất nguồn cung có thể đạt. Chủ sở hữu có thể thêm token đến con số này sau; không ai có thể tăng nó.",
+            "burn": "Đốt sẽ gửi token đi mất, nên chúng biến mất vĩnh viễn. Mỗi người nắm giữ chỉ có thể đốt token của chính mình; chủ sở hữu không thể đốt token của người khác.",
+            "owner": "Chủ sở hữu là ví có thể dùng một vài cài đặt được liệt kê trong phần xem trước, như mở giao dịch hoặc giảm thuế. Không có chủ sở hữu thì token không bao giờ có thể thay đổi. Bạn có thể giữ chủ sở hữu bây giờ và từ bỏ sau.",
+            "recipient": "Tất cả token tạo ngay bây giờ sẽ vào ví này. Để trống để nhận vào ví đã kết nối của bạn.",
+            "buyTax": "Một phần của mỗi lệnh mua từ pool giao dịch sẽ vào các ví nhận thuế của bạn. Người mua nhận phần còn lại.",
+            "sellTax": "Một phần của mỗi lệnh bán vào pool giao dịch sẽ vào các ví nhận thuế của bạn. Người bán được trả cho phần còn lại.",
+            "transferTax": "Một phần của mỗi lần chuyển giữa các ví sẽ vào các ví nhận thuế của bạn, kể cả khi người dùng chuyển token giữa các ví của chính họ. Hầu hết token để mức này bằng 0.",
+            "taxWallets": "Các ví nhận thuế, chia theo tỷ lệ bạn đặt. Tổng tỷ lệ phải bằng 100%.",
+            "maxTx": "Lượng lớn nhất ai đó có thể mua hoặc bán trong một giao dịch, tính theo tỷ lệ tổng cung. Nó làm chậm những người mua lớn ban đầu.",
+            "maxWallet": "Số token tối đa một ví có thể đạt được bằng cách mua. Nó không bao giờ chặn ai bán.",
+            "cooldown": "Thời gian một ví phải chờ trước khi mua lại. Nó làm chậm các bot mua nhiều lần liên tiếp.",
+            "trading": "Giao dịch bắt đầu ở trạng thái đóng, nên không ai mua được trước khi bạn thêm thanh khoản. Bạn mở nó một lần từ trang kết quả, và không bao giờ có thể đóng lại.",
+            "exempt": "Các ví trong danh sách này không trả thuế và không bị giới hạn, ví dụ ví marketing hoặc ví đội ngũ. Chủ sở hữu được tự động có trong danh sách. Danh sách bị khóa khi giao dịch mở."
+          },
+          "examples": {
+            "supplyType": "Cố định 1,000,000: sẽ chỉ bao giờ có 1,000,000 token.",
+            "cap": "Bắt đầu với 1,000,000 và tối đa 1,500,000: chủ sở hữu có thể thêm tối đa 500,000 nữa, không bao giờ hơn.",
+            "burn": "Một người nắm giữ đốt 100 token: tổng cung giảm 100, vĩnh viễn.",
+            "buyTax": "Với thuế mua 3%, người mua 1,000 token nhận 970; 30 vào các ví nhận thuế của bạn.",
+            "sellTax": "Với thuế bán 5%, bán 1,000 token sẽ gửi 50 vào các ví nhận thuế của bạn; 950 còn lại được bán.",
+            "transferTax": "Với thuế chuyển giữa các ví 1%, gửi 1,000 token cho bạn bè thì họ nhận 990.",
+            "taxWallets": "Tỷ lệ 70% và 30%: cứ mỗi 100 token thu được, 70 vào ví thứ nhất và 30 vào ví thứ hai.",
+            "maxTx": "Với 1% trên nguồn cung 1,000,000, không lệnh mua hoặc bán nào có thể lớn hơn 10,000 token.",
+            "maxWallet": "Với 2% trên nguồn cung 1,000,000, một ví không thể mua vượt quá 20,000 token.",
+            "cooldown": "Với 30 giây, một ví vừa mua phải chờ 30 giây trước khi có thể mua lại.",
+            "trading": "Thêm thanh khoản, kiểm tra mọi thứ có vẻ đúng, rồi mở giao dịch vài phút sau.",
+            "exempt": "Một ví marketing trong danh sách này có thể chuyển token mà không trả thuế."
+          },
+          "warn": {
+            "highTax": "Thuế mua hoặc bán trên 5% là dấu hiệu cảnh báo với nhiều người mua và trình quét. Thuế thấp hơn giúp token dễ được tin tưởng hơn.",
+            "transferTax": "Thuế chuyển giữa các ví cũng ảnh hưởng tới người chuyển token giữa các ví của chính họ, nên nhiều người mua không thích.",
+            "ownerKept": "Người mua sẽ thấy token có chủ sở hữu. Điều đó bình thường lúc đầu: hãy từ bỏ quyền sở hữu trên trang kết quả khi đã thiết lập xong.",
+            "capped": "Với nguồn cung có giới hạn, chủ sở hữu có thể thêm token sau. Người mua thường coi token mới là rủi ro cho giá.",
+            "tightLimits": "Giới hạn quá chặt có thể chặn người mua bình thường. Sau này có thể nới lỏng, không bao giờ siết chặt."
+          }
+        },
+        "preview": {
+          "title": "Xem trước",
+          "placeholderName": "Token của bạn",
+          "supplyLine": "{supply} {symbol} · {supplyType} · {network}",
+          "fixed": "nguồn cung cố định",
+          "capped": "giới hạn ở {cap}",
+          "ownerPowers": "Chủ sở hữu có thể ({count})",
+          "noOwnerTitle": "Không có chủ sở hữu",
+          "noOwner": "Không ai có thể thay đổi gì sau khi tạo.",
+          "powers": {
+            "mint": "thêm token đến mức tối đa",
+            "lowerTaxes": "giảm thuế",
+            "loosenLimits": "nới lỏng giới hạn",
+            "openTrading": "mở giao dịch một lần",
+            "changeTaxWallets": "đổi ví nhận thuế",
+            "markPools": "đánh dấu pool giao dịch",
+            "exempt": "thêm ví miễn thuế trước khi ra mắt",
+            "rescue": "gửi trả token khác bị gửi nhầm vào đây"
+          },
+          "buy": "Mua",
+          "sell": "Bán",
+          "transfer": "Chuyển",
+          "oneWay": "Chỉ có thể giảm",
+          "cannotTitle": "Token này không bao giờ có thể",
+          "cannot": {
+            "blockSelling": "chặn bất kỳ ai bán",
+            "pause": "tạm dừng chuyển khoản",
+            "raiseTaxes": "tăng thuế",
+            "mint": "tạo thêm token",
+            "changeCode": "bị thay đổi mã"
+          },
+          "verifiedNote": "Mã nguồn của nó được tự động công bố để xác minh sau khi tạo."
+        },
+        "cost": {
+          "title": "Chi phí",
+          "fee": "Phí CRYPY",
+          "feeValue": "{amount} {symbol}",
+          "gas": "Phí mạng",
+          "gasLater": "Hiển thị trước khi bạn xác nhận",
+          "gasUnknown": "Không ước tính được; ví của bạn sẽ hiển thị",
+          "total": "Tổng",
+          "pro": "Với CRYPY Pro: {amount} {symbol}.",
+          "seePro": "Xem Pro",
+          "proApplied": "Đã áp dụng ưu đãi Pro: một nửa phí.",
+          "proOtherWallet": "Ưu đãi Pro chỉ áp dụng với ví mà tài khoản Pro của bạn dùng để đăng nhập.",
+          "treasuryNote": "Phí được trả cho CRYPY trong cùng giao dịch tạo token của bạn. Nếu tạo thất bại, bạn không trả gì ngoài phí mạng.",
+          "notDeployed": "Tính năng tạo token chưa mở trên {network}.",
+          "paused": "Tính năng tạo token đang tạm dừng trên {network}. Vui lòng thử lại sau.",
+          "feeUnknown": "Hiện không đọc được"
+        },
+        "review": {
+          "tokenTitle": "Token của bạn",
+          "edit": "Sửa",
+          "network": "Mạng",
+          "nameSymbol": "Tên và ký hiệu",
+          "supply": "Nguồn cung",
+          "fixed": "(cố định)",
+          "cappedAt": "(giới hạn ở {cap})",
+          "decimals": "Chữ số thập phân",
+          "recipient": "Nguồn cung chuyển đến",
+          "connectedWallet": "ví đã kết nối của bạn",
+          "you": "bạn",
+          "type": "Loại",
+          "typeStandard": "Token tiêu chuẩn",
+          "typeTax": "Token có thuế",
+          "burnable": "Người nắm giữ có thể đốt",
+          "notBurnable": "Không thể đốt",
+          "powersTitle": "Những gì chủ sở hữu có thể làm",
+          "powersNone": "Không có chủ sở hữu: không ai có thể thay đổi gì.",
+          "mint": "Thêm token",
+          "mintValue": "tổng cộng tối đa {cap} {symbol}",
+          "taxes": "Thuế",
+          "taxesValue": "mua {buy} · bán {sell} · chuyển {transfer}",
+          "limits": "Giới hạn",
+          "limitsValue": "lệnh mua hoặc bán lớn nhất {tx} · ví lớn nhất {wallet}",
+          "noLimit": "không có",
+          "cooldownValue": "{seconds} giây giữa các lần mua",
+          "trading": "Giao dịch",
+          "tradingClosed": "đóng cho đến khi bạn mở",
+          "ownership": "Quyền sở hữu",
+          "ownershipMe": "bạn có thể từ bỏ bất cứ lúc nào",
+          "pay": "Bạn trả",
+          "testing": "Đang chạy thử token của bạn trên mạng…",
+          "tested": "Chạy thử thành công. Địa chỉ token của bạn sẽ là",
+          "testFailed": "Chạy thử không thành công: {reason}",
+          "retest": "Chạy thử lại",
+          "understand": "Tôi hiểu rằng tên, ký hiệu, quy tắc nguồn cung và tính năng không thể thay đổi sau khi tạo, và phí không được hoàn lại sau khi token đã được tạo.",
+          "create": "Tạo token",
+          "onNetwork": "chuyển sang {network}",
+          "walletNote": "Ví sẽ yêu cầu bạn xác nhận. CRYPY không bao giờ hỏi cụm từ khôi phục của bạn.",
+          "switchNote": "Trước tiên, ví sẽ yêu cầu chuyển sang {network}.",
+          "connect": "Kết nối ví",
+          "connectNote": "Kết nối không gửi đi bất cứ thứ gì. Bạn sẽ xác nhận việc tạo token trong ví của mình.",
+          "info": {
+            "supply": "Cố định nghĩa là nguồn cung ban đầu là tổng số, mãi mãi. Có giới hạn cho phép chủ sở hữu tạo thêm token sau, nhưng không bao giờ vượt mức tối đa bạn đặt bây giờ. Người mua thường thích cố định hơn.",
+            "taxes": "Sau khi tạo, thuế chỉ có thể giảm, không bao giờ tăng.",
+            "limits": "Sau khi tạo, giới hạn chỉ có thể nới lỏng, không bao giờ siết chặt.",
+            "trading": "Giao dịch bắt đầu ở trạng thái đóng, nên không ai mua được trước khi bạn thêm thanh khoản. Bạn mở nó một lần từ trang kết quả, và không bao giờ có thể đóng lại.",
+            "ownership": "Chủ sở hữu là ví có thể dùng một vài cài đặt được liệt kê trong phần xem trước, như mở giao dịch hoặc giảm thuế. Không có chủ sở hữu thì token không bao giờ có thể thay đổi. Bạn có thể giữ chủ sở hữu bây giờ và từ bỏ sau.",
+            "pay": "Phí CRYPY được cố định trong hợp đồng factory và hiển thị trước khi bạn ký. Phí mạng trả cho mạng, không phải cho CRYPY."
+          },
+          "how": {
+            "title": "Điều gì xảy ra khi bạn bấm Tạo",
+            "s1": "Ví của bạn mở ra và hiển thị chính xác giao dịch, phí CRYPY và phí mạng.",
+            "s2": "Không có gì được gửi đi cho đến khi bạn xác nhận. Bạn vẫn có thể hủy trong ví.",
+            "s3": "Sau khi bạn xác nhận, token được tạo trong khoảng một phút và trang kết quả sẽ mở ra.",
+            "s4": "Mã nguồn của token được tự động công bố để xác minh, và trang kết quả liệt kê các bước tiếp theo của bạn."
+          }
+        },
+        "status": {
+          "checking": "Đang kiểm tra…",
+          "switching": "Đang chuyển mạng…",
+          "testing": "Đang chạy thử…",
+          "confirm": "Hãy xác nhận trong ví…",
+          "pending": "Đang chờ mạng…"
+        },
+        "errors": {
+          "required": "Hãy điền mục này.",
+          "nameChars": "Dùng chữ cái, số, khoảng trắng và dấu câu đơn giản (. , - _ & ( ) ! ' + :).",
+          "nameSpaces": "Xóa khoảng trắng ở đầu hoặc cuối, và mọi khoảng trắng kép.",
+          "nameLength": "Dùng tối đa 40 ký tự.",
+          "symbolChars": "Chỉ dùng chữ in hoa A–Z và số.",
+          "symbolLength": "Dùng tối đa 11 ký tự.",
+          "supplyNumber": "Nhập một số nguyên, như 1000000.",
+          "supplyRange": "Nhập một số từ 1 đến 1,000,000,000,000,000.",
+          "decimalsRange": "Chọn một số từ 6 đến 18.",
+          "capNumber": "Nhập một số nguyên.",
+          "capRange": "Nguồn cung tối đa phải lớn hơn nguồn cung ban đầu và tối đa gấp đôi.",
+          "address": "Nhập một địa chỉ ví hợp lệ (0x theo sau là 40 ký tự).",
+          "taxNumber": "Nhập một tỷ lệ phần trăm, như 2 hoặc 2.5.",
+          "taxBuyMax": "Thuế mua tối đa là 10%.",
+          "taxSellMax": "Thuế bán tối đa là 10%.",
+          "taxTransferMax": "Thuế chuyển giữa các ví tối đa là 5%.",
+          "taxWalletsNeeded": "Thêm ít nhất một ví để nhận thuế.",
+          "taxWalletsMax": "Dùng tối đa 3 ví nhận thuế.",
+          "taxWalletDuplicate": "Mỗi ví nhận thuế chỉ được xuất hiện một lần.",
+          "sharesSum": "Tổng tỷ lệ phải đúng bằng 100%.",
+          "shareNumber": "Đặt cho mỗi ví nhận thuế một tỷ lệ lớn hơn 0%.",
+          "maxTxMin": "Lệnh mua hoặc bán lớn nhất phải ít nhất là 0.5% nguồn cung.",
+          "maxWalletMin": "Ví lớn nhất phải ít nhất là 1% nguồn cung.",
+          "limitNumber": "Nhập tỷ lệ phần trăm của nguồn cung, như 1 hoặc 2.5, hoặc để trống nếu không giới hạn.",
+          "cooldownRange": "Nhập số giây nguyên từ 0 đến 60.",
+          "exemptMax": "Dùng tối đa 10 ví ở đây, tính cả chủ sở hữu.",
+          "exemptDuplicate": "Mỗi ví chỉ được xuất hiện một lần (chủ sở hữu đã được thêm sẵn).",
+          "fixForm": "Một số thông tin cần sửa trước khi bạn có thể tạo token. Hãy quay lại và kiểm tra các ô được đánh dấu.",
+          "rejected": "Bạn đã từ chối trong ví. Không có gì được gửi đi.",
+          "insufficientFunds": "Ví của bạn không đủ {symbol} để trả phí và phí mạng.",
+          "wrongAccount": "Ví của bạn đã đổi tài khoản. Hãy kết nối ví bạn dùng lúc đầu và thử lại.",
+          "wrongNetwork": "Ví của bạn không ở trên {network}. Hãy chuyển mạng trong ví và thử lại.",
+          "failed": "Đã xảy ra lỗi. Không có khoản phí nào bị trừ, trừ khi ví của bạn hiển thị một giao dịch đã gửi.",
+          "reverted": "Giao dịch đã được đưa vào khối nhưng thất bại, nên không có token nào được tạo. Chỉ tốn phí mạng.",
+          "feeChanged": "Phí đã thay đổi kể từ khi trang này tải. Hãy tải lại trang để xem phí mới.",
+          "unreachable": "Không kết nối được với mạng. Hãy kiểm tra kết nối và thử lại.",
+          "passFailed": "Không chuẩn bị được ưu đãi Pro, nên áp dụng phí thông thường. Bạn có thể thử lại sau.",
+          "reasons": {
+            "CreationIsPaused": "Tính năng tạo token đang tạm dừng trên mạng này. Vui lòng thử lại sau.",
+            "DailyLimitReached": "Ví này đã đạt giới hạn token mới trong hôm nay. Vui lòng thử lại vào ngày mai.",
+            "WrongFee": "Phí đã thay đổi. Hãy chạy thử lại để xem phí mới.",
+            "PassExpired": "Ưu đãi Pro đã hết thời gian. Hãy chạy thử lại để nhận ưu đãi mới.",
+            "PassNonceUsed": "Ưu đãi Pro này đã được dùng. Hãy chạy thử lại để nhận ưu đãi mới.",
+            "InvalidPassSignature": "Ưu đãi Pro không được chấp nhận. Hãy chạy thử lại, hoặc tạo với phí thông thường.",
+            "PassAboveFee": "Ưu đãi Pro không được chấp nhận. Hãy chạy thử lại, hoặc tạo với phí thông thường.",
+            "PassesDisabled": "Ưu đãi Pro đang tắt trên mạng này. Bạn vẫn có thể tạo với phí thông thường.",
+            "OwnerMustBeCreatorOrNone": "Chủ sở hữu phải là ví đã kết nối của bạn hoặc không có ai.",
+            "InvalidName": "Tên không được chấp nhận. Hãy dùng chữ cái, số và dấu câu đơn giản.",
+            "InvalidSymbol": "Ký hiệu không được chấp nhận. Chỉ dùng chữ in hoa và số.",
+            "InvalidSupply": "Nguồn cung nằm ngoài phạm vi cho phép.",
+            "InvalidDecimals": "Chữ số thập phân phải từ 6 đến 18.",
+            "InvalidMintCap": "Nguồn cung tối đa phải lớn hơn nguồn cung ban đầu và tối đa gấp đôi.",
+            "InvalidRecipient": "Ví nhận nguồn cung không hợp lệ.",
+            "InvalidTaxWallets": "Hãy kiểm tra các ví nhận thuế: địa chỉ hợp lệ với tổng tỷ lệ bằng 100%.",
+            "TaxTooHigh": "Có một mức thuế vượt quá mức tối đa cho phép.",
+            "MaxTxTooLow": "Lệnh mua hoặc bán lớn nhất thấp hơn mức tối thiểu cho phép (0.5% nguồn cung).",
+            "MaxWalletTooLow": "Ví lớn nhất thấp hơn mức tối thiểu cho phép (1% nguồn cung).",
+            "CooldownTooLong": "Thời gian chờ giữa các giao dịch tối đa là 60 giây.",
+            "ListFull": "Quá nhiều ví không chịu thuế và giới hạn (tối đa 10).",
+            "AlreadyListed": "Một ví xuất hiện hai lần trong danh sách.",
+            "InvalidAddress": "Một trong các địa chỉ không hợp lệ.",
+            "FailedDeployment": "Mạng không tạo được token. Hãy chạy thử lại.",
+            "TreasuryTransferFailed": "Không trả được phí. Hãy chạy thử lại.",
+            "OwnableUnauthorizedAccount": "Chỉ chủ sở hữu token mới làm được việc này.",
+            "TradingAlreadyOpen": "Giao dịch đã được mở.",
+            "unknown": "Mạng đã từ chối mà không nêu lý do. Hãy kiểm tra cài đặt và thử lại."
+          }
+        },
+        "introAudited": "Hợp đồng mã nguồn mở, đã được kiểm toán. Ba bước ngắn. Không có gì được gửi đi cho đến khi bạn xác nhận trong chính ví của mình.",
+        "example": {
+          "title": "Bạn mới bắt đầu?",
+          "text": "Điền biểu mẫu bằng một token mẫu để xem cách hoạt động. Bạn có thể thay đổi mọi thứ.",
+          "load": "Tải ví dụ",
+          "loadTax": "Ví dụ token có thuế",
+          "loaded": "Đã tải ví dụ. Hãy xem qua từng bước và thay đổi bất cứ gì bạn muốn.",
+          "taxLoaded": "Đã tải ví dụ token có thuế. Hãy thêm ví nhận thuế của riêng bạn ở bước 2: ví dụ cố ý để trống mục này, để không địa chỉ mẫu nào có thể nhận thuế của bạn."
+        },
+        "how": {
+          "title": "Cách hoạt động",
+          "s1": "Bạn điền thông tin và chọn tính năng.",
+          "s2": "Ví của bạn tạo token từ mẫu đã xác minh của chúng tôi.",
+          "s2Audited": "Ví của bạn tạo token từ mẫu đã được kiểm toán của chúng tôi.",
+          "s3": "Mã nguồn của token được xác minh công khai trong vài phút."
+        },
+        "buyers": {
+          "title": "Người mua sẽ thấy gì",
+          "intro": "Cách trình quét token của CRYPY sẽ mô tả token này khi mã nguồn của nó đã được xác minh (thường trong vài phút), với cùng các bước kiểm tra và mức độ. Các trình quét khác có thể diễn đạt khác.",
+          "levels": {
+            "pass": "Đạt",
+            "low": "Thấp",
+            "medium": "Trung bình",
+            "high": "Cao"
+          },
+          "untilOpen": "Cho đến khi bạn mở giao dịch",
+          "later": "Các kiểm tra về thanh khoản và người nắm giữ phụ thuộc vào những gì bạn làm sau khi tạo token, nên không hiển thị ở đây.",
+          "madeWith": "Trang token cũng hiển thị \"Tạo bằng CRYPY Token Creator\": mã khớp với mẫu đã công bố của CRYPY, và cho biết nguồn cung có cố định hay không.",
+          "renounceNote": "Từ bỏ quyền sở hữu sau này sẽ biến các cảnh báo về chủ sở hữu thành ghi chú mức Thấp."
+        }
+      },
+      "done": {
+        "metaTitle": "Token mới của bạn",
+        "title": "Token mới của bạn",
+        "pendingTitle": "Đang chờ mạng",
+        "pendingText": "Giao dịch của bạn đã được gửi. Trang này tự cập nhật khi giao dịch vào khối, thường trong vòng một phút.",
+        "failedTitle": "Không có token nào được tạo",
+        "failedText": "Giao dịch đã được đưa vào khối nhưng thất bại, nên không có token nào được tạo và không trả phí CRYPY. Chỉ tốn phí mạng.",
+        "notCreationTitle": "Đây không phải giao dịch của công cụ Tạo token",
+        "notCreationText": "Không có token nào được tạo bởi factory của CRYPY trong giao dịch này.",
+        "notFoundTitle": "Không tìm thấy giao dịch",
+        "notFoundText": "Có thể giao dịch chưa đến được mạng, hoặc liên kết dành cho mạng khác. Hãy chờ một phút rồi tải lại.",
+        "notOpen": "Tính năng tạo token chưa mở trên {network}.",
+        "createdTitle": "{name} đã hoạt động trên {network}",
+        "createdText": "Token của bạn đã được tạo. Đây là những việc cần làm tiếp theo.",
+        "transaction": "Giao dịch",
+        "facts": {
+          "title": "Thông tin token",
+          "contract": "Địa chỉ hợp đồng",
+          "network": "Mạng",
+          "type": "Loại",
+          "standard": "Token tiêu chuẩn",
+          "tax": "Token có thuế",
+          "supply": "Tổng cung",
+          "owner": "Chủ sở hữu",
+          "noOwner": "Không có chủ sở hữu",
+          "creator": "Người tạo",
+          "trading": "Giao dịch",
+          "tradingOpen": "đang mở",
+          "tradingClosed": "đang đóng",
+          "explorer": "Xem trên {explorer}"
+        },
+        "verification": {
+          "title": "Xác minh mã nguồn",
+          "text": "CRYPY tự động công bố mã nguồn token của bạn, để bất kỳ ai cũng có thể đọc chính xác nó làm gì.",
+          "sourcify": "Sourcify",
+          "pending": "Đang xử lý",
+          "verified": "Đã xác minh",
+          "failed": "Chưa hoàn tất; đội ngũ CRYPY sẽ xem xét",
+          "view": "Xem",
+          "failedChip": "Chưa hoàn tất"
+        },
+        "next": {
+          "title": "Các bước tiếp theo",
+          "tokenPage": "Mở trang token",
+          "mine": "Xem tất cả token của tôi",
+          "poolTitle": "Đánh dấu pool giao dịch",
+          "poolText": "Thuế và giới hạn với lệnh mua và bán chỉ áp dụng cho các pool bạn đánh dấu. Hãy đánh dấu pool {pair} trên {exchange} ngay bây giờ; việc này dùng được ngay cả trước khi pool có thanh khoản.",
+          "poolButton": "Đánh dấu pool",
+          "poolDone": "Đã đánh dấu pool",
+          "tradingTitle": "Mở giao dịch",
+          "tradingText": "Cho đến khi giao dịch mở, chỉ bạn và các ví không chịu thuế mới có thể chuyển token. Hãy thêm thanh khoản trước, rồi mở giao dịch. Không thể đóng lại.",
+          "tradingButton": "Mở giao dịch",
+          "tradingDone": "Giao dịch đã mở",
+          "renounceTitle": "Từ bỏ quyền sở hữu",
+          "renounceText": "Xóa vĩnh viễn mọi quyền của chủ sở hữu. Với token có thuế, việc này cũng mở giao dịch.",
+          "renounceConfirm": "Tôi hiểu rằng việc này không thể hoàn tác.",
+          "renounceButton": "Từ bỏ quyền sở hữu",
+          "renounceDone": "Token này không có chủ sở hữu.",
+          "ownerOnly": "Chỉ ví chủ sở hữu ({owner}) mới làm được các bước này. Hãy kết nối ví đó để tiếp tục.",
+          "connect": "Kết nối ví",
+          "sent": "Xong. Trang sẽ cập nhật trong giây lát.",
+          "intro": "Hãy làm theo thứ tự. Mỗi bước được đọc từ blockchain, nên dấu tích sẽ tự xuất hiện khi một bước hoàn tất.",
+          "optional": "Tùy chọn",
+          "stepDone": "Xong",
+          "stepOpen": "Chưa xong",
+          "reconnecting": "Đang kết nối lại ví của bạn…",
+          "poolInfo": "Token có thuế chỉ thu thuế với giao dịch qua các pool mà nó biết. Đánh dấu pool cho token biết địa chỉ nào là pool của sàn. Bạn có thể đánh dấu trước khi pool tồn tại.",
+          "liquidityTitle": "Thêm thanh khoản",
+          "liquidityText": "Đưa một phần token của bạn và {coin} vào pool trên {exchange}, để mọi người có thể mua và bán. Số lượng bạn thêm sẽ quyết định giá khởi điểm.",
+          "liquidityInfo": "Thanh khoản là cặp coin mà một pool dùng để giao dịch. Bạn nhận lại token LP, chứng minh phần của bạn trong pool. Ai giữ token LP đều có thể rút thanh khoản ra, đó là lý do nhiều dự án khóa chúng.",
+          "liquidityButton": "Thêm thanh khoản trên {exchange}",
+          "liquidityExternal": "Mở {exchange}, một trang bên ngoài. Hãy kiểm tra địa chỉ token có khớp không trước khi xác nhận.",
+          "liquidityManual": "{exchange} mở ra mà chưa chọn token của bạn: hãy chọn coin, rồi dán địa chỉ token của bạn làm token thứ hai.",
+          "liquidityDone": "Pool đã có thanh khoản.",
+          "tradingInfo": "Cho đến khi giao dịch mở, chỉ bạn và các ví không chịu thuế mới có thể chuyển token. Điều này ngăn bot mua ngay khi thanh khoản xuất hiện. Một khi đã mở, giao dịch không bao giờ có thể đóng lại.",
+          "lockTitle": "Khóa thanh khoản",
+          "lockText": "Khóa token LP của bạn đến ngày bạn chọn, để người mua thấy thanh khoản không thể bị rút ra sớm.",
+          "lockInfo": "Token LP đã khóa nằm trong hợp đồng khóa của CRYPY cho đến ngày mở khóa. Không ai có thể lấy chúng ra trước thời điểm đó, kể cả CRYPY. Bất kỳ ai cũng có thể kiểm tra khoản khóa trên trang công khai của nó.",
+          "lockButton": "Khóa thanh khoản",
+          "lockAfter": "Hãy thêm thanh khoản trước: token LP để khóa đến từ bước đó.",
+          "renounceInfo": "Không có chủ sở hữu thì không ai có thể thay đổi cài đặt của token nữa: không đổi thuế, không thêm miễn trừ mới và không còn bước nào chỉ dành cho chủ sở hữu. Hãy làm việc này cuối cùng, khi mọi thứ ở trên đã thiết lập xong.",
+          "examples": {
+            "pool": "Pool của bạn là địa chỉ hiển thị bên dưới. Đánh dấu một lần; nó sẽ luôn được đánh dấu.",
+            "liquidity": "Thêm 500,000 token và 1 BNB: giá khởi điểm là 1 BNB cho 500,000 token.",
+            "trading": "Thêm thanh khoản, kiểm tra mọi thứ, rồi mở giao dịch.",
+            "lock": "Khóa toàn bộ token LP của bạn trong 6 tháng: không ai có thể rút thanh khoản trước thời điểm đó.",
+            "renounce": "Sau bước này, thuế và giới hạn giữ nguyên như hiện tại, mãi mãi."
+          },
+          "exchangeTitle": "Mọi người sẽ giao dịch token của bạn ở đâu?",
+          "exchangeHint": "Chọn sàn cho pool đầu tiên của bạn. Các bước bên dưới sẽ theo lựa chọn của bạn.",
+          "exchangeInfo": "Pool của sàn là nơi mọi người mua và bán token của bạn. Pool kiểu v2 (PancakeSwap v2, Uniswap v2, SushiSwap v2) cho bạn token LP có thể khóa trong CRYPY. Pool theo khoảng giá (v3/v4) thay vào đó cho bạn một vị thế NFT: thường rẻ hơn khi giao dịch, nhưng CRYPY chưa khóa được chúng.",
+          "recommended": "Khuyên dùng",
+          "hasLiquidity": "Đã có thanh khoản",
+          "lockable": "Có thể khóa trong CRYPY",
+          "notLockable": "Chưa thể khóa trong CRYPY",
+          "notForTax": "Không dành cho token có thuế",
+          "taxConcentrated": "Token có thuế chỉ hoạt động trong pool kiểu v2: pool theo khoảng giá (v3/v4) từ chối token đến thiếu so với số lượng đã gửi, nên lệnh bán sẽ thất bại.",
+          "concentratedNote": "{exchange} dùng vị thế theo khoảng giá (NFT). CRYPY chưa kiểm tra được chúng, nên bước này sẽ không được tích: vị thế của bạn hiển thị trên {exchange}.",
+          "lockConcentrated": "Thanh khoản trên {exchange} chưa thể khóa trong CRYPY. Để khóa thanh khoản, hãy chọn một sàn v2 ở trên.",
+          "poolMore": "Dùng nhiều hơn một sàn? Hãy chọn từng sàn ở trên và đánh dấu cả pool của nó (tối đa 5 pool)."
+        },
+        "hero": {
+          "contract": "Địa chỉ hợp đồng",
+          "copy": "Sao chép địa chỉ hợp đồng",
+          "copied": "Đã sao chép địa chỉ",
+          "share": "Chia sẻ",
+          "shareCopied": "Đã sao chép liên kết"
+        }
+      },
+      "mine": {
+        "metaTitle": "Token của tôi",
+        "title": "Token của tôi",
+        "intro": "Các token ví của bạn đã tạo bằng công cụ Tạo token của CRYPY, đọc từ các factory trên từng mạng.",
+        "connect": "Kết nối ví để xem các token ví đó đã tạo.",
+        "connectButton": "Kết nối ví",
+        "loading": "Đang tải token của bạn…",
+        "empty": "Ví này chưa tạo token nào với CRYPY.",
+        "create": "Tạo token",
+        "error": "Hiện không tải được token của bạn. Vui lòng thử lại sau một phút.",
+        "retry": "Thử lại",
+        "lag": "Token bạn vừa tạo có thể mất vài phút để xuất hiện ở đây.",
+        "columns": {
+          "token": "Token",
+          "network": "Mạng",
+          "type": "Loại",
+          "created": "Ngày tạo",
+          "verification": "Mã nguồn"
+        },
+        "standard": "Tiêu chuẩn",
+        "tax": "Có thuế",
+        "verified": "Đã xác minh",
+        "pending": "Đang xử lý",
+        "failed": "Chưa xác minh",
+        "open": "Chi tiết",
+        "unnamed": "Token chưa đặt tên"
+      },
+      "testnets": {
+        "bsc-testnet": "BNB Chain Testnet",
+        "sepolia": "Sepolia (testnet của Ethereum)",
+        "badge": "Testnet",
+        "notice": "Coin và token trên mạng thử nghiệm không có giá trị. Chỉ dùng chúng để thử nghiệm.",
+        "noTokenPage": "Token trên mạng thử nghiệm không có trang token, giá hay mục danh mục đầu tư trên CRYPY. Hãy mở token trên trình khám phá thay thế.",
+        "explorer": "Xem trên {explorer}",
+        "madeWith": "Kiểm tra mẫu",
+        "madeWithYes": "Mã token khớp với mẫu của CRYPY, từng byte một. Trên mạng chính, trình quét token hiển thị điều này là \"Tạo bằng CRYPY Token Creator\".",
+        "madeWithNo": "Chưa được xác nhận: giao dịch tạo vẫn đang được đọc, hoặc mã không khớp với mẫu.",
+        "tag": "Mạng thử nghiệm",
+        "short": {
+          "bsc-testnet": "BNB Chain",
+          "sepolia": "Sepolia"
+        }
+      },
+      "networkHelp": {
+        "title": "Chuẩn bị ví của bạn cho {chain}",
+        "infoLabel": "Mạng thử nghiệm và faucet",
+        "info": "Mạng thử nghiệm là bản sao để luyện tập của blockchain. Coin của nó miễn phí và không có giá trị, nên bạn có thể thử mọi bước mà không gặp rủi ro. Faucet là trang web phát các coin thử nghiệm miễn phí này, thường là một lượng nhỏ mỗi ngày một lần. Ví của bạn phải ở cùng mạng để dùng chúng.",
+        "walletOn": "Ví của bạn đang ở {network}.",
+        "unknownNetwork": "mạng {id}",
+        "onRight": "Ví của bạn đang ở {chain}.",
+        "switch": "Chuyển ví sang {chain}",
+        "switchHint": "Nếu ví của bạn chưa có mạng này, nó sẽ yêu cầu thêm mạng trước. Không có gì được ký.",
+        "working": "Hãy kiểm tra ví của bạn…",
+        "added": "{chain} đã được thêm vào ví và được chọn.",
+        "switched": "Ví của bạn hiện đang ở {chain}.",
+        "rejected": "Bạn đã hủy trong ví. Không có gì thay đổi.",
+        "unsupported": "Ví của bạn không thể chuyển mạng từ đây. Hãy thêm {chain} trong phần cài đặt mạng của ví (chain ID {id}).",
+        "failed": "Ví của bạn không phản hồi. Hãy thử lại, hoặc chọn mạng trong ví.",
+        "connect": "Kết nối ví để kiểm tra mạng và coin thử nghiệm của ví.",
+        "connectButton": "Kết nối ví",
+        "checking": "Đang kiểm tra coin thử nghiệm của bạn…",
+        "balance": "Bạn có {amount} {symbol}.",
+        "balanceError": "Hiện không đọc được số dư coin thử nghiệm của bạn.",
+        "recheck": "Kiểm tra lại",
+        "needs": {
+          "create": "Việc tạo token cần khoảng {amount} {symbol} (phí CRYPY), cộng một khoản phí mạng nhỏ.",
+          "lock": "Việc khóa cần khoảng {amount} {symbol} (phí CRYPY), cộng một khoản phí mạng nhỏ."
+        },
+        "low": "Như vậy vẫn chưa đủ. Hãy nhận {symbol} thử nghiệm miễn phí từ một faucet bên dưới, rồi quay lại.",
+        "ready": "Sẵn sàng: ví của bạn đang ở {chain} với {amount} {symbol}.",
+        "faucetsTitle": "Nhận {symbol} thử nghiệm miễn phí",
+        "faucetNote": "Mở một trang bên ngoài. Faucet là miễn phí: đừng bao giờ trả tiền, và đừng bao giờ chia sẻ cụm từ khôi phục của bạn.",
+        "mainnetBalance": "Yêu cầu một số dư BNB nhỏ trên chính BNB Chain.",
+        "newTab": "(mở trong thẻ mới)"
+      },
+      "trust": {
+        "label": "Vì sao bạn có thể tin công cụ này",
+        "audited": {
+          "title": "Được kiểm toán độc lập",
+          "text": "{count} báo cáo kiểm toán",
+          "link": "Đọc các báo cáo"
+        },
+        "verified": {
+          "title": "Mã nguồn đã xác minh",
+          "text": "Công khai trên Sourcify",
+          "link": "Xem"
+        },
+        "oz": {
+          "title": "Xây dựng trên OpenZeppelin",
+          "text": "Thư viện tiêu chuẩn của ngành, v5"
+        },
+        "custody": {
+          "title": "Phi lưu ký",
+          "text": "Bạn sở hữu token. CRYPY không bao giờ nắm giữ nó."
+        },
+        "lockCustody": {
+          "title": "Phi lưu ký",
+          "text": "Chỉ ví rút mới có thể lấy token ra. CRYPY không thể."
+        },
+        "compact": {
+          "label": "Những gì bạn có thể tự kiểm tra",
+          "verified": "Mã nguồn đã xác minh",
+          "oz": "OpenZeppelin v5",
+          "custody": "Phi lưu ký",
+          "timelock": "Thay đổi phí phải chờ 48 giờ"
+        },
+        "section": {
+          "title": "Bảo mật và minh bạch",
+          "intro": "Mọi thứ bên dưới đều công khai và bất kỳ ai cũng có thể kiểm tra trên blockchain.",
+          "audits": "Kiểm toán",
+          "report": "Báo cáo",
+          "auditCovers": "Bao gồm các mẫu token, các factory và hợp đồng khóa.",
+          "rulesTitle": "Những quy tắc CRYPY không thể phá vỡ",
+          "rules": {
+            "noUpgrade": "Hợp đồng không thể nâng cấp hay thay thế",
+            "noControl": "CRYPY không có quyền kiểm soát token của bạn",
+            "feeDelay": "Thay đổi phí phải chờ công khai 48 giờ trước",
+            "feeMax": "Phí có mức tối đa cứng trong mã",
+            "template": "Mọi token đều được đối chiếu với mẫu đã xác minh"
+          },
+          "lockRules": {
+            "noUpgrade": "Hợp đồng khóa không thể nâng cấp hay thay thế",
+            "noControl": "CRYPY không thể di chuyển, mở khóa hay đóng băng token đã khóa",
+            "schedule": "Chỉ ví rút mới có thể rút, và chỉ theo lịch",
+            "feeDelay": "Thay đổi phí phải chờ công khai 48 giờ trước",
+            "feeMax": "Phí có mức tối đa cứng trong mã"
+          },
+          "testedTitle": "Đã kiểm thử và rà soát",
+          "tests": "{count} bài kiểm thử hợp đồng, tất cả đều đạt",
+          "coverage": "{percent}% mã hợp đồng được kiểm thử bao phủ",
+          "forkTested": "Đã kiểm thử trên bản sao của BNB Chain và Ethereum, với các pool thật của PancakeSwap, Uniswap và SushiSwap",
+          "review": "Rà soát bảo mật nội bộ: phân tích tự động, mọi phát hiện đều được kiểm tra thủ công",
+          "testedNote": "Kiểm thử và rà soát bởi CRYPY.",
+          "addressesTitle": "Địa chỉ hợp đồng",
+          "contract": "Hợp đồng",
+          "standard": "Factory tiêu chuẩn",
+          "tax": "Factory token có thuế",
+          "lock": "Khóa",
+          "timelock": "Timelock (chủ sở hữu)",
+          "verifiedMark": "Mã nguồn đã xác minh trên Sourcify",
+          "verifiedNote": "✓ = mã nguồn đã xác minh trên Sourcify. Địa chỉ sẽ mở trình khám phá khối.",
+          "noneDeployed": "Các hợp đồng chưa có trên những mạng này. Địa chỉ sẽ xuất hiện ở đây khi có."
+        }
+      },
+      "help": {
+        "learnMore": "Tìm hiểu thêm",
+        "example": "Ví dụ",
+        "guide": "Đọc hướng dẫn cho người mới",
+        "guideText": "Chưa từng tạo token? Hướng dẫn giải thích mọi lựa chọn bằng lời đơn giản, trong khoảng 8 phút."
+      }
+    },
+    "token-lock": {
+      "name": "Khóa token và LP",
+      "shortName": "Khóa token",
+      "question": "Làm sao để khóa token hoặc thanh khoản để không ai rút ra sớm được?",
+      "description": "Khóa bất kỳ token BEP-20 hoặc ERC-20 nào, hoặc token LP của một pool thanh khoản, trong hợp đồng khóa mã nguồn mở của CRYPY trên BNB Smart Chain hoặc Ethereum. Mở khóa toàn bộ vào một ngày hoặc mở dần theo thời gian. Không ai có thể lấy token ra trước khi chúng được mở khóa, kể cả bạn và CRYPY, và bất kỳ ai cũng có thể kiểm tra khoản khóa trên trang công khai của nó.",
+      "input": "Token hoặc token LP cần khóa, và một ví có đủ BNB hoặc ETH để trả phí và phí mạng",
+      "cta": "Khóa token",
+      "notLive": "Công cụ Khóa token và LP sẽ mở khi hợp đồng của nó đã hoạt động và được kiểm thử trên BNB Smart Chain và Ethereum. Trước đó, bạn có thể đọc cách hoạt động và chi phí dự kiến.",
+      "seoTitle": "Khóa token và LP: khóa token và thanh khoản | CRYPY",
+      "seoDescription": "Khóa token hoặc token LP trên BNB Smart Chain hoặc Ethereum với ngày cố định hoặc mở khóa dần. Không bao giờ mở khóa sớm, và có trang công khai để bất kỳ ai cũng kiểm tra được.",
+      "features": [
+        "Khóa bất kỳ token nào hoặc token LP của một pool thanh khoản",
+        "Mở khóa toàn bộ vào một ngày, hoặc mở dần giữa hai ngày",
+        "Ví của bạn chỉ phê duyệt đúng số lượng, không bao giờ là số lượng không giới hạn",
+        "Trang công khai cho mỗi khoản khóa với lịch mở khóa, đếm ngược và toàn bộ lịch sử",
+        "Ví rút có thể rút phần đã mở khóa, kéo dài thời gian khóa, hoặc chuyển khoản khóa sang ví khác"
+      ],
+      "howTo": [
+        "Nhập địa chỉ token hoặc token LP và số lượng cần khóa.",
+        "Chọn thời điểm mở khóa: toàn bộ một lần vào một ngày, hoặc mở dần giữa hai ngày.",
+        "Chọn ví có thể rút, rồi xác nhận hai bước trong ví của bạn."
+      ],
+      "faq": [
+        {
+          "q": "Có ai lấy token ra sớm được không?",
+          "a": "Không. Hợp đồng khóa không có hàm nào giải phóng token trước khi chúng được mở khóa, kể cả với bạn, ví rút hay CRYPY. Một khoản khóa chỉ có thể kéo dài thêm, không bao giờ rút ngắn."
+        },
+        {
+          "q": "CRYPY có giữ token hay khóa của tôi không?",
+          "a": "Không. Token nằm trong hợp đồng khóa, và chỉ ví rút mới có thể lấy ra phần đã mở khóa. CRYPY không bao giờ hỏi cụm từ khôi phục hay khóa riêng của bạn."
+        },
+        {
+          "q": "Vì sao có hai bước trong ví?",
+          "a": "Trước tiên, ví của bạn cho phép hợp đồng khóa lấy đúng số lượng bạn khóa, không bao giờ nhiều hơn. Sau đó bạn xác nhận chính khoản khóa và trả phí."
+        },
+        {
+          "q": "Khóa token có nghĩa là dự án an toàn không?",
+          "a": "Không. Một khoản khóa chỉ cho thấy những token này không thể di chuyển trước ngày mở khóa. Nó không nói gì về những người đứng sau dự án hay phần còn lại của nguồn cung. Trình quét của CRYPY kiểm tra mọi token theo cùng một cách."
+        }
+      ],
+      "landing": {
+        "feesTitle": "Chi phí",
+        "feesText": "Một khoản phí trả trong cùng giao dịch tạo khoản khóa, cộng với phí mạng. Thành viên CRYPY Pro trả một nửa.",
+        "network": "Mạng",
+        "fee": "Phí khóa",
+        "guaranteesTitle": "Mọi khoản khóa đều đảm bảo",
+        "guarantees": [
+          "Không bao giờ mở khóa sớm: kể cả với bạn, ví rút hay CRYPY",
+          "Ngày mở khóa chỉ có thể lùi lại, không bao giờ sớm hơn",
+          "Chỉ ví rút mới có thể lấy token ra, và chỉ phần đã mở khóa",
+          "Ví của bạn chỉ phê duyệt đúng số lượng, không bao giờ là số lượng không giới hạn"
+        ],
+        "start": "Khóa token",
+        "mine": "Khoản khóa của tôi"
+      },
+      "chips": {
+        "audited": "Hợp đồng đã kiểm toán",
+        "nonCustodial": "Phi lưu ký",
+        "noEarlyUnlock": "Không bao giờ mở khóa sớm"
+      },
+      "create": {
+        "metaTitle": "Khóa token",
+        "title": "Khóa token hoặc thanh khoản",
+        "intro": "Khóa một token hoặc token LP đến ngày bạn chọn. Bất kỳ ai cũng có thể kiểm tra khoản khóa trên trang công khai của nó.",
+        "network": "Mạng",
+        "sections": {
+          "token": "Token",
+          "amount": "Số lượng",
+          "schedule": "Lịch mở khóa",
+          "owner": "Ví rút"
+        },
+        "token": {
+          "label": "Địa chỉ token hoặc token LP",
+          "placeholder": "0x…",
+          "hint": "Dán địa chỉ hợp đồng của token, hoặc của token LP của pool.",
+          "checking": "Đang đọc token…",
+          "erc20": "Token",
+          "lp": "Token LP · {pair}",
+          "balance": "Số dư của bạn",
+          "balanceUnknown": "Kết nối ví để xem số dư của bạn",
+          "notContract": "Không tìm thấy hợp đồng nào tại địa chỉ này trên {network}.",
+          "notToken": "Hợp đồng này không phản hồi như một token, nên không thể khóa ở đây.",
+          "error": "Hiện không đọc được token. Vui lòng thử lại sau một phút.",
+          "unnamed": "Token chưa đặt tên",
+          "open": "Trang token"
+        },
+        "amount": {
+          "label": "Số lượng cần khóa",
+          "max": "Tối đa",
+          "ofSupply": "{percent} tổng cung"
+        },
+        "schedule": {
+          "label": "Cách mở khóa",
+          "once": "Toàn bộ một lần",
+          "gradual": "Mở dần (vesting)",
+          "start": "Bắt đầu mở khóa",
+          "end": "Mở khóa hoàn toàn",
+          "unlockDate": "Ngày mở khóa",
+          "chartLabel": "Biểu đồ lịch mở khóa",
+          "today": "Hôm nay",
+          "captionOnce": "Không có gì được mở khóa cho đến {date}, sau đó mọi thứ được mở khóa cùng lúc.",
+          "captionGradual": "Không có gì được mở khóa cho đến {start}, sau đó khoảng {perMonth} {symbol} mỗi tháng cho đến khi mọi thứ được mở khóa vào {end}.",
+          "captionGradualShort": "Không có gì được mở khóa cho đến {start}, sau đó một lượng đều đặn mỗi giây cho đến {end}.",
+          "utc": "Ngày tính theo nửa đêm UTC.",
+          "presets": "Chọn nhanh",
+          "preset": {
+            "m3": "3 tháng",
+            "m6": "6 tháng",
+            "y1": "1 năm",
+            "y2": "2 năm"
+          },
+          "example": "Tải ví dụ",
+          "exampleNote": "Đã điền lịch mẫu: không có gì được mở khóa trong 6 tháng, sau đó mở một ít mỗi ngày trong một năm. Token và số lượng luôn do bạn chọn."
+        },
+        "owner": {
+          "label": "Ví có thể rút",
+          "hint": "Chỉ ví này mới có thể rút phần đã mở khóa, kéo dài khoản khóa hoặc chuyển nó đi. Đó có thể là ví đã kết nối của bạn hoặc một ví khác bạn kiểm soát.",
+          "useMine": "Dùng ví của tôi"
+        },
+        "summary": {
+          "title": "Tóm tắt khoản khóa",
+          "token": "Token",
+          "amount": "Số lượng",
+          "unlocks": "Mở khóa",
+          "unlocksOnce": "Toàn bộ vào {date}",
+          "unlocksGradual": "{start} đến {end}",
+          "owner": "Ví rút",
+          "you": "(bạn)",
+          "fee": "Phí CRYPY",
+          "feeValue": "{amount} {symbol}",
+          "feeUnknown": "Không đọc được",
+          "gas": "Gas mạng",
+          "gasLater": "Được ước tính trước khi ký",
+          "gasValue": "khoảng {amount} {symbol}",
+          "stepsTitle": "Hai bước trong ví của bạn",
+          "stepApprove": "Cho phép hợp đồng khóa lấy {symbol} của bạn",
+          "stepApproveHint": "Đúng {amount}, không bao giờ không giới hạn.",
+          "stepApproveDone": "Đã cho phép",
+          "stepLock": "Xác nhận khoản khóa và trả phí",
+          "lockButton": "Khóa {amount} {symbol}",
+          "lockButtonEmpty": "Khóa token",
+          "connect": "Kết nối ví",
+          "onNetwork": "trên {network}",
+          "pro": "Thành viên Pro trả {amount} {symbol}.",
+          "seePro": "Xem Pro",
+          "proApplied": "Đã áp dụng ưu đãi Pro của bạn.",
+          "proOtherWallet": "Ưu đãi Pro chỉ áp dụng cho ví mà tài khoản của bạn dùng để đăng nhập.",
+          "final": "Một khi đã khóa, không ai có thể lấy những token này ra trước khi chúng được mở khóa, kể cả bạn và CRYPY. Bạn chỉ có thể kéo dài khoản khóa.",
+          "notDeployed": "Hợp đồng khóa chưa hoạt động trên {network}, nên tính năng khóa đang tắt. Bạn vẫn có thể thử biểu mẫu.",
+          "paused": "Tính năng khóa đang tạm dừng trên {network}. Vui lòng thử lại sau.",
+          "fixForm": "Hãy sửa các ô được đánh dấu trước.",
+          "checking": "Đang kiểm tra khoản khóa…",
+          "ready": "Đã kiểm tra: khoản khóa sẽ hoạt động như hiển thị.",
+          "needsApproval": "Đã kiểm tra: trước tiên ví của bạn sẽ yêu cầu cho phép đúng số lượng này.",
+          "retest": "Kiểm tra lại",
+          "sent": "Khoản khóa của bạn đã được gửi. Nó sẽ xuất hiện trong Khoản khóa của tôi khi mạng xác nhận.",
+          "mine": "Khoản khóa của tôi"
+        },
+        "status": {
+          "checking": "Đang kiểm tra…",
+          "switching": "Đang chuyển mạng…",
+          "approving": "Đang đặt lại hạn mức cũ…",
+          "approve": "Hãy cho phép trong ví…",
+          "testing": "Đang chạy thử khoản khóa…",
+          "confirm": "Hãy xác nhận khoản khóa trong ví…",
+          "pending": "Đang chờ mạng…"
+        },
+        "errors": {
+          "amountRequired": "Nhập số lượng cần khóa.",
+          "amountNumber": "Nhập một số đơn giản, không có nhiều chữ số thập phân hơn token cho phép.",
+          "amountZero": "Số lượng phải lớn hơn 0.",
+          "amountTooMany": "Số lượng đó quá lớn.",
+          "amountBalance": "Số đó nhiều hơn số dư trong ví của bạn.",
+          "dateRequired": "Hãy chọn một ngày.",
+          "datePast": "Ngày phải ở trong tương lai.",
+          "dateTooFar": "Ngày phải trong vòng 100 năm.",
+          "dateOrder": "Ngày mở khóa hoàn toàn phải sau ngày bắt đầu mở khóa.",
+          "ownerAddress": "Nhập một địa chỉ ví hợp lệ (0x theo sau là 40 ký tự).",
+          "tokenRequired": "Hãy nhập địa chỉ token trước.",
+          "tokenAddress": "Nhập một địa chỉ hợp đồng hợp lệ (0x theo sau là 40 ký tự).",
+          "rejected": "Bạn đã từ chối trong ví. Không có gì bị khóa.",
+          "insufficientFunds": "Ví này không đủ {symbol} để trả phí và phí mạng.",
+          "wrongAccount": "Ví của bạn đã chuyển sang tài khoản khác. Hãy kiểm tra lại với tài khoản bạn muốn dùng.",
+          "wrongNetwork": "Hãy chuyển ví sang {network} để tiếp tục.",
+          "reverted": "Mạng đã từ chối giao dịch. Token của bạn chưa bị khóa.",
+          "failed": "Đã xảy ra lỗi. Không có gì bị khóa. Vui lòng thử lại.",
+          "feeChanged": "Phí đã thay đổi. Hãy kiểm tra lại để xem phí mới.",
+          "unreachable": "Không kết nối được với mạng. Vui lòng thử lại sau một phút.",
+          "notEnoughTokens": "Ví này có ít token hơn số lượng cần khóa.",
+          "passFailed": "Hiện không áp dụng được ưu đãi Pro của bạn. Bạn có thể khóa với phí thông thường.",
+          "testFailed": "Kiểm tra thất bại: {reason}",
+          "reasons": {
+            "InvalidToken": "Không thể khóa token này.",
+            "InvalidLockOwner": "Ví rút không hợp lệ.",
+            "InvalidTimes": "Ngày mở khóa không được chấp nhận. Hãy chọn ngày trong tương lai.",
+            "ZeroAmount": "Số lượng phải lớn hơn 0.",
+            "NothingReceived": "Hợp đồng khóa không nhận được token nào. Token thu phí khi chuyển có thể không hoạt động.",
+            "CreationIsPaused": "Tính năng khóa đang tạm dừng trên mạng này. Vui lòng thử lại sau.",
+            "DailyLimitReached": "Đã đạt giới hạn khoản khóa mới trong hôm nay. Vui lòng thử lại vào ngày mai.",
+            "WrongFee": "Phí đã thay đổi. Hãy kiểm tra lại để xem phí mới.",
+            "PassExpired": "Ưu đãi Pro đã hết thời gian. Hãy kiểm tra lại để nhận ưu đãi mới.",
+            "PassNonceUsed": "Ưu đãi Pro này đã được dùng. Hãy kiểm tra lại để nhận ưu đãi mới.",
+            "InvalidPassSignature": "Ưu đãi Pro không được chấp nhận. Hãy kiểm tra lại, hoặc khóa với phí thông thường.",
+            "PassAboveFee": "Ưu đãi Pro không được chấp nhận. Hãy kiểm tra lại, hoặc khóa với phí thông thường.",
+            "PassesDisabled": "Ưu đãi Pro đang tắt trên mạng này. Bạn vẫn có thể khóa với phí thông thường.",
+            "TreasuryTransferFailed": "Không trả được phí. Hãy kiểm tra lại.",
+            "UnknownLock": "Khoản khóa này không tồn tại.",
+            "NotLockOwner": "Chỉ ví rút mới làm được việc này.",
+            "NothingToWithdraw": "Chưa có gì được mở khóa.",
+            "UnlockCanNotBeEarlier": "Một khoản khóa chỉ có thể kéo dài thêm, không bao giờ rút ngắn.",
+            "InvalidAddress": "Một trong các địa chỉ không hợp lệ.",
+            "invalid-order": "Có mục trong biểu mẫu không hợp lệ. Hãy kiểm tra từng ô.",
+            "approve-failed": "Token đã từ chối hạn mức.",
+            "test-failed": "Mạng đã từ chối mà không nêu lý do.",
+            "unknown": "Mạng đã từ chối mà không nêu lý do. Hãy kiểm tra cài đặt và thử lại."
+          }
+        },
+        "help": {
+          "token": "Dán địa chỉ của thứ bạn muốn khóa: một token, hoặc token LP bạn nhận được khi thêm thanh khoản. Khóa token LP cho người mua thấy thanh khoản không thể bị rút ra sớm.",
+          "tokenExample": "Sau khi thêm thanh khoản trên PancakeSwap, ví của bạn giữ token LP của pool đó: hãy khóa chúng.",
+          "amount": "Số token đưa vào khoản khóa. Chúng rời ví của bạn và nằm trong hợp đồng khóa cho đến khi được mở khóa.",
+          "amountExample": "Khóa 100% token LP của bạn để cho thấy không phần thanh khoản nào có thể bị rút trước ngày mở khóa.",
+          "schedule": "Toàn bộ một lần sẽ giải phóng mọi thứ vào một ngày. Mở dần sẽ giải phóng một lượng đều đặn mỗi giây giữa hai ngày, giống như tiền lương.",
+          "scheduleExample": "Mở dần từ 1 tháng 6 đến 1 tháng 12: khoảng một phần sáu được mở khóa mỗi tháng.",
+          "owner": "Ví duy nhất có thể rút phần đã mở khóa, kéo dài khoản khóa hoặc giao nó cho ví khác. Không ai khác làm được, kể cả CRYPY.",
+          "ownerExample": "Hãy dùng ví mà một năm sau bạn vẫn kiểm soát, tốt nhất là ví cứng.",
+          "moreInfo": "Tìm hiểu thêm: {label}"
+        },
+        "picker": {
+          "label": "Chọn token cần khóa",
+          "tabs": {
+            "crypy": "Token CRYPY của tôi",
+            "lp": "Token LP",
+            "wallet": "Ví của tôi",
+            "paste": "Dán"
+          },
+          "search": "Tìm theo tên, ký hiệu hoặc địa chỉ",
+          "connect": "Kết nối ví để xem các token bạn có thể khóa, hoặc dán một địa chỉ.",
+          "connectButton": "Kết nối ví",
+          "loading": "Đang đọc token của bạn…",
+          "error": "Hiện không đọc được token của bạn.",
+          "retry": "Thử lại",
+          "empty": {
+            "crypy": "Ví này chưa tạo token nào bằng CRYPY Token Creator trên mạng này.",
+            "lp": "Không tìm thấy token pool thanh khoản (LP) nào trong ví này trên mạng này.",
+            "wallet": "Không tìm thấy token nào trong ví này trên mạng này."
+          },
+          "noMatch": "Không có kết quả phù hợp.",
+          "pasteInstead": "Dán địa chỉ thay thế",
+          "lpHint": "Token LP được tìm cho các token CRYPY và các token khác của bạn, khi ghép cặp với coin của mạng và các stablecoin chính trên sàn chính của mạng đó. Không có trong danh sách? Hãy dán địa chỉ của nó.",
+          "walletTestnet": "Danh sách ví không có trên mạng thử nghiệm: chỉ hiển thị token CRYPY của bạn và token LP của chúng.",
+          "walletLimit": "Bạn đã dùng hết lượt đọc ví miễn phí hôm nay, nên chỉ hiển thị token CRYPY của bạn và token LP của chúng. Hãy dán bất kỳ địa chỉ nào khác, hoặc xem CRYPY Pro để có thêm.",
+          "walletUnavailable": "Hiện không đọc được các token khác trong ví của bạn. Hãy dán địa chỉ thay thế.",
+          "chipToken": "Token",
+          "chipLp": "LP",
+          "chipCrypy": "Tạo bằng CRYPY",
+          "balance": "Số dư của bạn",
+          "locked": "{percent} đã được khóa với CRYPY",
+          "lpName": "{pair} · LP {exchange}",
+          "lpNameNoExchange": "LP {pair}",
+          "unnamed": "Token chưa đặt tên"
+        }
+      },
+      "view": {
+        "metaTitle": "Khoản khóa #{id} trên {network}",
+        "breadcrumb": "Khoản khóa #{id}",
+        "notFound": "Không có khoản khóa #{id} trên {network}.",
+        "notDeployed": "Hợp đồng khóa chưa hoạt động trên {network}.",
+        "error": "Hiện không đọc được khoản khóa này. Vui lòng thử lại sau một phút.",
+        "status": {
+          "locked": "Đã khóa",
+          "unlocking": "Đang mở khóa",
+          "unlocked": "Đã mở khóa",
+          "closed": "Đã rút hết"
+        },
+        "gradualBadge": "Mở khóa dần",
+        "onceBadge": "Mở khóa một lần",
+        "lpBadge": "Token LP",
+        "supplyShare": "{percent} tổng cung",
+        "openToken": "Mở trang token",
+        "countdown": {
+          "startsIn": "Bắt đầu mở khóa sau",
+          "fullyIn": "Mở khóa hoàn toàn sau",
+          "unlocksIn": "Mở khóa sau",
+          "done": "Đã mở khóa hoàn toàn từ",
+          "days": "{n} ngày",
+          "hours": "{n} giờ",
+          "lessThanHour": "chưa đến một giờ"
+        },
+        "tiles": {
+          "locked": "Vẫn đang khóa",
+          "unlocked": "Đã mở khóa đến nay",
+          "withdrawn": "Đã rút",
+          "fullyUnlocked": "Mở khóa hoàn toàn"
+        },
+        "scheduleTitle": "Lịch mở khóa",
+        "detailsTitle": "Chi tiết",
+        "details": {
+          "owner": "Ví rút",
+          "token": "Hợp đồng token",
+          "lockContract": "Hợp đồng khóa",
+          "created": "Ngày tạo",
+          "network": "Mạng",
+          "id": "ID khoản khóa",
+          "createdTx": "Tạo trong",
+          "verified": "Mã nguồn đã xác minh trên Sourcify"
+        },
+        "historyTitle": "Lịch sử",
+        "historyEmpty": "Lịch sử sẽ xuất hiện ở đây vài phút sau mỗi giao dịch.",
+        "historyLag": "Giao dịch gần đây có thể mất vài phút để xuất hiện.",
+        "history": {
+          "event": "Sự kiện",
+          "amount": "Số lượng",
+          "date": "Ngày",
+          "transaction": "Giao dịch",
+          "created": "Đã khóa",
+          "extended": "Đã kéo dài",
+          "transferred": "Đã chuyển sang ví khác",
+          "withdrawn": "Đã rút",
+          "extendedTo": "đến {date}",
+          "transferredTo": "sang {wallet}"
+        },
+        "guaranteesTitle": "Khoản khóa này đảm bảo",
+        "guarantees": [
+          "Không ai có thể lấy những token này ra trước khi chúng được mở khóa, kể cả ví rút và CRYPY.",
+          "Ngày mở khóa chỉ có thể lùi lại, không bao giờ sớm hơn.",
+          "Chỉ ví rút mới có thể rút, và chỉ phần đã mở khóa."
+        ],
+        "guaranteesNote": "Đọc từ blockchain. Không phải đánh giá về dự án.",
+        "readAt": "Đọc từ chuỗi lúc {time}.",
+        "manage": {
+          "title": "Quản lý khoản khóa của bạn",
+          "onlyOwner": "Chỉ hiển thị với ví rút.",
+          "connect": "Đây là khoản khóa của bạn? Hãy kết nối ví rút để quản lý.",
+          "connectButton": "Kết nối ví",
+          "withdraw": "Rút {amount} {symbol}",
+          "withdrawNothing": "Chưa có gì được mở khóa",
+          "withdrawDone": "Đã rút hết",
+          "extend": "Kéo dài khoản khóa",
+          "extendTitle": "Kéo dài khoản khóa",
+          "extendHint": "Ngày mới phải bằng hoặc sau ngày hiện tại. Việc này không thể hoàn tác.",
+          "extendConfirm": "Kéo dài",
+          "transfer": "Chuyển sang ví khác",
+          "transferTitle": "Chuyển khoản khóa sang ví khác",
+          "transferHint": "Ví mới sẽ trở thành ví duy nhất có thể rút và quản lý khoản khóa này. Hãy kiểm tra kỹ địa chỉ: việc này không thể hoàn tác.",
+          "transferLabel": "Ví rút mới",
+          "transferConfirm": "Chuyển khoản khóa",
+          "cancel": "Hủy",
+          "done": "Xong. Trang sẽ hiển thị trạng thái mới trong giây lát.",
+          "notOwner": "Ví đã kết nối không phải ví rút của khoản khóa này.",
+          "notEarlier": "Ngày mới phải bằng hoặc sau ngày hiện tại.",
+          "sameWallet": "Hãy nhập một ví khác."
+        },
+        "help": {
+          "status": "Cho biết token vẫn đang khóa, đã mở khóa một phần hay mở khóa hoàn toàn, đọc từ hợp đồng khóa.",
+          "schedule": "Thời điểm token có thể được rút. Không ai có thể rút trước thời điểm đó, kể cả CRYPY.",
+          "owner": "Ví duy nhất có thể rút phần đã mở khóa, kéo dài khoản khóa hoặc chuyển nó sang ví khác.",
+          "verify": "Khoản khóa là một bản ghi trong hợp đồng khóa của CRYPY. Bất kỳ ai cũng có thể kiểm tra trên trình khám phá khối.",
+          "manage": "Chỉ ví rút mới thấy các thao tác này. Rút chỉ lấy ra phần đã mở khóa. Kéo dài khoản khóa và chuyển nó sang ví khác không thể hoàn tác."
+        },
+        "lockNumber": "Khoản khóa #{id} trên {network}",
+        "lpTitle": "LP {pair}",
+        "lpSupplyShare": "{percent} nguồn cung token LP",
+        "units": {
+          "d": "ngày",
+          "h": "giờ",
+          "m": "phút"
+        },
+        "share": "Sao chép liên kết",
+        "copied": "Đã sao chép liên kết",
+        "viewOnExplorer": "Xem trên {explorer}",
+        "progress": {
+          "title": "Tiến độ mở khóa",
+          "withdrawn": "Đã rút",
+          "available": "Đã mở khóa, có thể rút",
+          "locked": "Vẫn đang khóa",
+          "unlocked": "Đã mở khóa {percent}"
+        },
+        "proof": {
+          "title": "Tự kiểm tra",
+          "intro": "Mọi thứ ở đây đều được đọc từ blockchain. Bạn không cần tin CRYPY: bất kỳ ai cũng có thể kiểm tra.",
+          "lock": "Hợp đồng khóa trên {explorer}",
+          "lockHow": "Mở Read Contract, tìm getLock và nhập {id}.",
+          "source": "Mã nguồn của hợp đồng khóa trên Sourcify",
+          "token": "Token đã khóa trên {explorer}",
+          "created": "Giao dịch đã tạo khoản khóa này"
+        },
+        "others": {
+          "title": "Các khoản khóa khác của token này",
+          "total": "Tổng đã khóa với CRYPY: {amount} {symbol}",
+          "totalShare": "{percent} nguồn cung, trong {count} khoản khóa",
+          "none": "Đây là khoản khóa CRYPY duy nhất của token này.",
+          "more": "Đang hiển thị {n} khoản khóa mới nhất.",
+          "lock": "Khoản khóa",
+          "amount": "Số lượng",
+          "unlocks": "Mở khóa",
+          "status": "Trạng thái"
+        },
+        "openLock": "Xem khoản khóa"
+      },
+      "mine": {
+        "metaTitle": "Khoản khóa của tôi",
+        "title": "Khoản khóa của tôi",
+        "intro": "Các khoản khóa mà ví đã kết nối của bạn có thể rút, đọc từ hợp đồng khóa của CRYPY trên từng mạng.",
+        "connect": "Kết nối ví để xem các khoản khóa của ví.",
+        "connectButton": "Kết nối ví",
+        "loading": "Đang tải các khoản khóa của bạn…",
+        "empty": "Ví này chưa có khoản khóa CRYPY nào.",
+        "create": "Khóa token",
+        "error": "Hiện không tải được các khoản khóa của bạn. Vui lòng thử lại sau một phút.",
+        "retry": "Thử lại",
+        "more": "Chỉ hiển thị 50 khoản khóa mới nhất trên mỗi mạng.",
+        "unavailable": "Hiện không đọc được một số mạng: {networks}.",
+        "columns": {
+          "lock": "Khoản khóa",
+          "token": "Token",
+          "amount": "Số lượng",
+          "unlocks": "Mở khóa",
+          "status": "Trạng thái"
+        },
+        "open": "Chi tiết"
+      },
+      "onToken": {
+        "title": "Đã khóa với CRYPY",
+        "summary": "{amount} {symbol} được khóa trong {count} khoản khóa bằng hợp đồng khóa của CRYPY.",
+        "columns": {
+          "lock": "Khoản khóa",
+          "amount": "Số lượng",
+          "unlocks": "Mở khóa",
+          "status": "Trạng thái"
+        },
+        "more": "Đang hiển thị 50 khoản khóa mới nhất.",
+        "note": "Đọc từ hợp đồng khóa của CRYPY. Một khoản khóa không có nghĩa là dự án an toàn."
+      }
     }
   },
   "toolPage": {
@@ -1909,7 +3020,16 @@
       "readContract": "Đọc hợp đồng",
       "starAdd": "Theo dõi token",
       "starRemove": "Đang theo dõi",
-      "starFull": "Bạn đang theo dõi {count} token, mức tối đa của gói. Hãy xoá bớt một token hoặc nâng lên Pro để theo dõi tới 100."
+      "starFull": "Bạn đang theo dõi {count} token, mức tối đa của gói. Hãy xoá bớt một token hoặc nâng lên Pro để theo dõi tới 100.",
+      "madeWith": {
+        "title": "Tạo bằng CRYPY Token Creator ({template})",
+        "text": "Mã của token này khớp với mẫu đã công bố của CRYPY, được kiểm tra on-chain. Điều đó chỉ mô tả mã: đây không phải là sự bảo chứng, và mọi kiểm tra khác trên trang này vẫn áp dụng.",
+        "kindTax": "token có thuế",
+        "kindStandard": "token tiêu chuẩn",
+        "capped": "Nguồn cung có thể tăng đến một mức tối đa cố định.",
+        "fixed": "Nguồn cung cố định: không bao giờ có thể tạo thêm token.",
+        "burnable": "Người nắm giữ có thể đốt token của chính họ."
+      }
     },
     "tx": {
       "title": "Giao dịch",
@@ -2697,7 +3817,8 @@
         },
         "fromSourceTitle": "Từ mã nguồn đã xác minh:",
         "whoCalls": "ai có thể gọi: {access}",
-        "limitLabel": "Giới hạn ghi trong mã:"
+        "limitLabel": "Giới hạn ghi trong mã:",
+        "template": "Mẫu CRYPY Token Creator: các giới hạn này nằm trong mã của hợp đồng và giá trị được đọc trực tiếp từ token. Kết quả từ nhà cung cấp bên ngoài được hiển thị đúng như họ báo cáo."
       },
       "history": {
         "title": "Lịch sử chủ sở hữu và nâng cấp",
@@ -2827,6 +3948,10 @@
           "risk": {
             "title": "Mua thất bại trong phép thử",
             "detail": "Có thể giao dịch chưa mở, hoặc đang có giới hạn. {reason}"
+          },
+          "templateClosed": {
+            "title": "Việc mua bị chặn cho đến khi giao dịch mở",
+            "detail": "Đây là token tạo bằng CRYPY Token Creator và chủ sở hữu chưa mở giao dịch. Cho đến lúc đó, chỉ chủ sở hữu và các ví được miễn trừ mới có thể giao dịch. Giao dịch tự mở muộn nhất vào {date}, và một khi đã mở thì không bao giờ có thể đóng."
           }
         },
         "transfer": {
@@ -3067,7 +4192,59 @@
           "title": "Ai cũng có thể gọi {functions}",
           "detail": "Mã nguồn đã xác minh không có kiểm tra quyền truy cập cho hàm này, nên ví nào cũng dùng được."
         },
-        "powerOthers": "Do một vai trò hoặc tài khoản chỉ định khác nắm giữ, nên từ bỏ quyền sở hữu không loại bỏ được."
+        "powerOthers": "Do một vai trò hoặc tài khoản chỉ định khác nắm giữ, nên từ bỏ quyền sở hữu không loại bỏ được.",
+        "template": {
+          "mint": {
+            "risk": {
+              "title": "Chủ sở hữu có thể đúc thêm đến mức tối đa cố định: còn {left} token",
+              "detail": "Mức tối đa {cap} token được cố định khi tạo token và không bao giờ có thể tăng. Việc đúc thêm chấm dứt vĩnh viễn khi từ bỏ quyền sở hữu."
+            },
+            "pass": {
+              "title": "Không thể đúc thêm token",
+              "detail": "Mức tối đa {cap} token được cố định khi tạo token và đã đạt tới."
+            }
+          },
+          "fees": {
+            "risk": {
+              "title": "Chủ sở hữu chỉ có thể giảm thuế: hiện tại mua {buy}, bán {sell}, chuyển {transfer}",
+              "detail": "Hợp đồng không bao giờ cho phép tăng thuế, và mức tối đa cứng là mua {maxBuy}, bán {maxSell} và chuyển {maxTransfer}. Chủ sở hữu cũng có thể đổi ví nhận thuế và thêm ví không chịu thuế hay giới hạn."
+            },
+            "pass": {
+              "title": "Không có thuế, và không bao giờ có thể thêm",
+              "detail": "Hợp đồng không bao giờ cho phép tăng thuế từ mức 0."
+            }
+          },
+          "limits": {
+            "risk": {
+              "title": "Giới hạn giao dịch và ví chỉ có thể nới lỏng",
+              "detail": "Hiện tại: lệnh mua hoặc bán lớn nhất {maxTx, select, none {không giới hạn} other {{maxTx} token}}, ví lớn nhất {maxWallet, select, none {không giới hạn} other {{maxWallet} token}}. Hợp đồng không cho phép hạ thấp chúng."
+            },
+            "pass": {
+              "title": "Không có giới hạn giao dịch hay ví, và không bao giờ có thể thêm",
+              "detail": "Hợp đồng chỉ cho phép nới lỏng giới hạn."
+            }
+          },
+          "cooldown": {
+            "risk": {
+              "title": "Thời gian chờ giữa các giao dịch chỉ có thể rút ngắn: hiện tại {seconds} giây",
+              "detail": "Thời gian chờ giữa các giao dịch của một ví tối đa là {max} giây và không bao giờ có thể dài hơn."
+            },
+            "pass": {
+              "title": "Không có thời gian chờ giữa các giao dịch, và không bao giờ có thể thêm",
+              "detail": "Hợp đồng chỉ cho phép rút ngắn thời gian chờ."
+            }
+          },
+          "pause": {
+            "risk": {
+              "title": "Giao dịch chưa mở; một khi đã mở thì không bao giờ có thể đóng",
+              "detail": "Chủ sở hữu mở giao dịch một lần, hoặc giao dịch tự mở vào {date}. Hợp đồng không có cách nào để tạm dừng hay đóng giao dịch sau đó."
+            },
+            "pass": {
+              "title": "Giao dịch đã mở và không bao giờ có thể đóng lại",
+              "detail": "Hợp đồng không có cách nào để tạm dừng hay đóng giao dịch."
+            }
+          }
+        }
       },
       "lpStates": {
         "owner": "{owner} thanh khoản nằm trong tay chủ sở hữu; có thể bị rút bất cứ lúc nào.",

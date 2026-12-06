@@ -171,9 +171,12 @@ export function cleanWhole(value: string): string | null {
   return /^\d{1,30}$/.test(s) ? s.replace(/^0+(?=\d)/, "") : null;
 }
 
-/** Percent with up to two decimals → basis points ("2.5" → 250); null when not a valid percent. */
+/**
+ * Percent with up to two decimals → basis points ("2.5" → 250); null when not a valid percent. A decimal comma
+ * ("2,5", as typed in many languages) is read the same way: a percent never has a thousands separator.
+ */
 export function percentToBps(value: string): number | null {
-  const s = value.trim().replace(/%$/, "").trim();
+  const s = value.trim().replace(/%$/, "").trim().replace(",", ".");
   if (!/^\d{1,3}(\.\d{1,2})?$/.test(s)) return null;
   const [whole, fraction = ""] = s.split(".");
   return Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
