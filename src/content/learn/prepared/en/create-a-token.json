@@ -1,0 +1,140 @@
+{
+  "title": "How to create a token safely, step by step",
+  "seoTitle": "How to Create a Token Safely, Step by Step | CRYPY",
+  "description": "Create a BEP-20 or ERC-20 token without writing code: every choice explained, from supply and taxes to liquidity, locks and giving up ownership.",
+  "summary": "Every choice in creating a token, and what to do after it exists.",
+  "inShort": [
+    "Try it on a test network first: test coins are free and mistakes cost nothing.",
+    "Name, symbol, supply and network can't be changed later; taxes and limits can only be loosened.",
+    "A token only trades once you add liquidity, and buyers look for liquidity that is locked.",
+    "Nobody needs your seed phrase or private key: every step is confirmed in your own wallet."
+  ],
+  "sections": [
+    {
+      "id": "before",
+      "heading": "Before you start",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You need a wallet such as MetaMask or Trust Wallet, and a little of the network's coin (BNB or ETH) to pay the creation fee and the network fee."
+        },
+        {
+          "type": "tip",
+          "text": "Try the whole flow on a test network first. Test coins come free from a faucet and have no value, so a wrong choice costs nothing."
+        },
+        {
+          "type": "warning",
+          "text": "No real token creator ever asks for your **seed phrase** or **private key**. If a site does, close it."
+        }
+      ]
+    },
+    {
+      "id": "basics",
+      "heading": "Network, name, symbol and supply",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The **network** is the blockchain your token lives on. It can't be moved later, and buyers need a wallet on the same network."
+        },
+        {
+          "type": "p",
+          "text": "The **name** is what wallets show (\"Sunrise Coin\"); the **symbol** is the short ticker (\"SUN\"). Neither can be changed later."
+        },
+        {
+          "type": "p",
+          "text": "The **supply** is how many whole tokens are created; all of them go to your wallet or to a wallet you choose. Decimals set how finely a token can be split; 18 is the standard."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Fixed supply:** the starting supply is the total, forever. Buyers usually prefer it.",
+            "**Capped supply:** the owner can create more later, up to a maximum set now.",
+            "**Burnable:** each holder can destroy their own tokens. Nobody can burn someone else's."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "owner-taxes",
+      "heading": "The owner, taxes and limits",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The **owner** is a wallet that can use a short list of settings, such as opening trading or lowering taxes. On a safe template, the owner can never block wallets, pause transfers, raise taxes or change the code."
+        },
+        {
+          "type": "p",
+          "text": "A token with **taxes** sends a share of each buy or sale to wallets you choose. Example: with a 5% sell tax, selling 1,000 tokens sends 50 to your tax wallets. Taxes above 5% are a warning sign to many buyers."
+        },
+        {
+          "type": "p",
+          "text": "**Limits** slow down big early buyers and bots: a largest trade, a largest wallet and a wait between buys. Taxes and limits can only be loosened after creation, never tightened."
+        }
+      ]
+    },
+    {
+      "id": "liquidity",
+      "heading": "Liquidity: making the token tradable",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A new token has no price until it has a trading pool. You create one by adding liquidity on an exchange like PancakeSwap or Uniswap: you put in some of your tokens plus BNB or ETH, and the ratio sets the starting price."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "For a token with taxes, mark the pool first.",
+            "Add liquidity on the exchange.",
+            "Open trading. It can never be closed again."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In return you get LP tokens, a receipt for your share of the pool. Whoever holds them can take the liquidity back out, which is why buyers check this first: see [what a liquidity lock is](guide:liquidity-lock)."
+        }
+      ]
+    },
+    {
+      "id": "lock-renounce",
+      "heading": "Lock the liquidity, then give up ownership",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A **lock** keeps your LP tokens in a contract until a date you choose; nobody can take them out earlier. A lock protects the pool only: it doesn't change the token's taxes or owner."
+        },
+        {
+          "type": "p",
+          "text": "Once setup is done, you can **give up ownership** (renounce). After that, nobody can change the token again, and scanners stop listing owner powers as live risks. It can't be undone, so do it last."
+        },
+        {
+          "type": "tip",
+          "text": "Check your finished token the way a buyer would, with the [Token Security](tool:token-security) scanner."
+        }
+      ]
+    },
+    {
+      "id": "verified",
+      "heading": "Verified source code",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Publishing a token's source code lets anyone read exactly what it can do. Verified code shows what a token can do; it's not a promise about the project behind it."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I change the name or supply after creating a token?",
+      "a": "No. The name, symbol, decimals and network are fixed once the token exists. A capped token's owner can add supply up to the cap set at creation."
+    },
+    {
+      "q": "Why does my token have no price?",
+      "a": "A token gets a price only when someone adds liquidity to a trading pool on an exchange. Until then nobody can buy or sell it."
+    },
+    {
+      "q": "Do I need to give up ownership?",
+      "a": "No, but many buyers prefer it. Keep the owner while you set up the pool and trading, then renounce once nothing else needs changing."
+    }
+  ]
+}
