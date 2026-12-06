@@ -2901,7 +2901,7 @@
     },
     "terms": {
       "title": "Términos de uso",
-      "description": "Las reglas para usar las herramientas gratuitas de blockchain de CRYPY.",
+      "description": "Las reglas para usar las herramientas gratuitas de blockchain de CRYPY: qué hace el servicio, qué no promete y tu parte.",
       "body": [
         "CRYPY ofrece herramientas de información gratuitas sobre datos públicos de blockchain. Las funciones pueden cambiar y los resultados pueden estar incompletos o ser incorrectos.",
         "CRYPY nunca tiene, mueve ni administra tus fondos. Acciones como revocar una aprobación son transacciones que revisas y confirmas en tu propia billetera. Eres responsable de cada transacción que confirmas y de su comisión de red.",

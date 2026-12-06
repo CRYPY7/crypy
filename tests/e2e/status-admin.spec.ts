@@ -35,7 +35,10 @@ test("status page: every tool and chain listed, nothing claimed before a check, 
   await expect(
     page.getByTestId("status-tool:token-security").getByRole("link", { name: "Token Security Scanner" }),
   ).toHaveAttribute("href", "/en/tools/token-security");
-  await expect(page.getByTestId("status-chain:arbitrum")).toContainText("Not checked yet");
+  // Inside the shown region: while the page streams in, a hidden copy can exist for a moment.
+  await expect(page.getByRole("region", { name: "Chains" }).getByTestId("status-chain:arbitrum")).toContainText(
+    "Not checked yet",
+  );
   // Browser-only tools work whenever the website does; the website isn't checked here, so they aren't claimed either.
   await expect(page.getByTestId("status-tool:unit-converter")).toContainText("Not checked yet");
   // (Updates themselves are tested below; other test runs may have published one already.)

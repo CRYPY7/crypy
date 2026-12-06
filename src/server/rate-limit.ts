@@ -101,13 +101,24 @@ export function combineLimiters(...checks: ((key: string, now?: number) => RateL
 const DAY_MS = 86_400_000;
 
 /**
+ * A per-visitor daily cap. Browser test runs only (CRYPY_TEST_NO_DAILY_CAPS=1, playwright.config.ts): every test comes
+ * from the same address, and a full run opens more result pages than one visitor's day allows, so the daily part is
+ * off there (as with the plans' daily allowances, server/plans/daily.ts). The per-minute limits still apply. Never set
+ * in production.
+ */
+function dailyCap(limit: number) {
+  const check = createRateLimiter({ limit, windowMs: DAY_MS });
+  return (key: string, now?: number): RateLimitResult =>
+    process.env.CRYPY_TEST_NO_DAILY_CAPS === "1"
+      ? { allowed: true, remaining: limit, retryAfterSeconds: 0 }
+      : check(key, now);
+}
+
+/**
  * Lookup APIs (address, token, transaction, contract…): 30 a minute and, since U8, 600 a day per visitor. One address in
  * Cloudflare's log made 2,390 requests in a day (2026-12-05); a person rarely needs more than a few dozen.
  */
-export const searchLimiter = combineLimiters(
-  createRateLimiter({ limit: 30, windowMs: 60_000 }),
-  createRateLimiter({ limit: 600, windowMs: DAY_MS }),
-);
+export const searchLimiter = combineLimiters(createRateLimiter({ limit: 30, windowMs: 60_000 }), dailyCap(600));
 /**
  * Endpoints answered from one shared cache (Gas Tracker): nearly free per call, and an open page polls every 12 s,
  * so they get their own, larger budget instead of using up a visitor's searches.
@@ -125,10 +136,7 @@ export const healthLimiter = createRateLimiter({ limit: 20, windowMs: 60_000 });
  * 300 a day per visitor (was 60 a minute with no daily cap). Pages a visitor opens again are mostly served from caches,
  * but each still counts here, so the numbers leave room for real browsing.
  */
-export const pageLimiter = combineLimiters(
-  createRateLimiter({ limit: 20, windowMs: 60_000 }),
-  createRateLimiter({ limit: 300, windowMs: DAY_MS }),
-);
+export const pageLimiter = combineLimiters(createRateLimiter({ limit: 20, windowMs: 60_000 }), dailyCap(300));
 /** Batch Balance Scanner: one request = up to 100 addresses on one chain; a full 500 × 2 scan is 10 requests. */
 export const batchLimiter = createRateLimiter({ limit: 40, windowMs: 60_000 });
 /** Batch scan jobs: starting a scan (the job itself is limited by the scan manager's caps). */

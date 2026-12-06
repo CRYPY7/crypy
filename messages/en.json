@@ -3028,7 +3028,7 @@
     },
     "terms": {
       "title": "Terms of Use",
-      "description": "The rules for using CRYPY's free blockchain tools.",
+      "description": "The rules for using CRYPY's free blockchain tools: what the service does, what it doesn't promise, and your part.",
       "body": [
         "CRYPY provides free information tools for public blockchain data. Features may change, and results can be incomplete or wrong.",
         "CRYPY never holds, moves or manages your funds. Actions such as revoking an approval are transactions you review and confirm in your own wallet. You are responsible for every transaction you confirm and for its network fee.",

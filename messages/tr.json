@@ -2901,7 +2901,7 @@
     },
     "terms": {
       "title": "Kullanım koşulları",
-      "description": "CRYPY'nin ücretsiz blokzincir araçlarını kullanma kuralları.",
+      "description": "CRYPY'nin ücretsiz blokzincir araçlarını kullanma kuralları: hizmetin ne yaptığı, neyi vaat etmediği ve size düşenler.",
       "body": [
         "CRYPY, herkese açık blokzincir verileri hakkında ücretsiz bilgi araçları sunar. Özellikler değişebilir ve sonuçlar eksik veya yanlış olabilir.",
         "CRYPY fonlarınızı asla tutmaz, taşımaz veya yönetmez. Bir onayı iptal etmek gibi eylemler, kendi cüzdanınızda incelediğiniz ve onayladığınız işlemlerdir. Onayladığınız her işlemden ve ağ ücretinden siz sorumlusunuz.",
