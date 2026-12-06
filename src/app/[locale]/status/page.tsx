@@ -240,16 +240,6 @@ async function LiveStatus({ locale }: { locale: Locale }) {
               t("status.features.liveAlerts"),
             ]}
           />
-          <FeatureList
-            label={t("status.features.beta")}
-            tone="text-primary border-primary/40"
-            items={[t("status.features.betaSite")]}
-          />
-          <FeatureList
-            label={t("status.features.soon")}
-            tone="text-medium border-medium/40"
-            items={(t.raw("status.features.soonItems") as string[]).map(String)}
-          />
         </div>
       </section>
     </div>

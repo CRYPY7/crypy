@@ -78,9 +78,9 @@ export async function ToolsSidebar({ locale }: { locale: Locale }) {
                             {t("nav.new")}
                           </span>
                         )}
-                        {tool.status !== "live" && (
+                        {tool.status === "soon" && (
                           <span className="sidebar-label shrink-0 rounded bg-muted px-1 text-[10px] leading-4 text-muted-foreground">
-                            {tool.status === "beta" ? t("nav.beta") : t("nav.soon")}
+                            {t("nav.soon")}
                           </span>
                         )}
                       </Link>

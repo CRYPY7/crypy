@@ -14,10 +14,7 @@
     "arrivesIn": "Previsto para la etapa {milestone}",
     "open": "Abrir",
     "youNeed": "Necesitas:",
-    "betaTranslation": "Traducción beta: aún no la ha revisado un hablante nativo",
     "languageNotReady": "Este idioma todavía se está traduciendo, así que por ahora ves el texto en inglés.",
-    "beta": "Beta",
-    "betaSiteLabel": "CRYPY está en beta: las funciones pueden cambiar y los resultados pueden estar incompletos.",
     "loading": "Cargando"
   },
   "nav": {
@@ -45,7 +42,6 @@
     "recent": "Visto recientemente en este dispositivo",
     "clearRecent": "Borrar",
     "new": "Nuevo",
-    "beta": "Beta",
     "learn": "Aprende",
     "status": "Estado",
     "pro": "CRYPY Pro",
@@ -2870,7 +2866,7 @@
   "settings": {
     "title": "Ajustes",
     "languageTitle": "Idioma",
-    "languageText": "Estamos traduciendo más idiomas. Los marcados como Beta todavía no los ha revisado un hablante nativo.",
+    "languageText": "Elige el idioma en el que se muestra CRYPY. Tu elección se guarda en este navegador.",
     "themeTitle": "Tema",
     "themeText": "Elige el aspecto más cómodo para tu vista.",
     "dark": "Oscuro",
@@ -2885,7 +2881,6 @@
     "languages": "Idiomas"
   },
   "legal": {
-    "draftNotice": "Beta: esta página describe cómo funciona CRYPY hoy. Todavía no la ha revisado un abogado y puede cambiar. Si esta traducción difiere del texto en inglés, prevalece la versión en inglés.",
     "privacy": {
       "title": "Política de privacidad",
       "description": "Qué guarda CRYPY, qué nunca recopila, qué cookies usa y qué servicios intervienen.",
@@ -2906,9 +2901,9 @@
     },
     "terms": {
       "title": "Términos de uso",
-      "description": "Las reglas para usar las herramientas gratuitas de blockchain de CRYPY mientras el sitio está en beta.",
+      "description": "Las reglas para usar las herramientas gratuitas de blockchain de CRYPY.",
       "body": [
-        "CRYPY ofrece herramientas de información gratuitas sobre datos públicos de blockchain. Está en beta: las funciones pueden cambiar y los resultados pueden estar incompletos o ser incorrectos.",
+        "CRYPY ofrece herramientas de información gratuitas sobre datos públicos de blockchain. Las funciones pueden cambiar y los resultados pueden estar incompletos o ser incorrectos.",
         "CRYPY nunca tiene, mueve ni administra tus fondos. Acciones como revocar una aprobación son transacciones que revisas y confirmas en tu propia billetera. Eres responsable de cada transacción que confirmas y de su comisión de red.",
         "Los resultados vienen de nodos de blockchain y de proveedores de datos externos, que pueden retrasarse, estar incompletos o equivocarse. Las revisiones de seguridad muestran señales de riesgo, nunca una garantía de que un token, contrato o billetera sea seguro. Las alertas pueden llegar tarde o no llegar, así que no dependas de ellas como tu única protección.",
         "Usa CRYPY de forma justa: no envíes solicitudes automáticas masivas para evadir sus límites, y no intentes romper, sobrecargar ni hacer mal uso del sitio.",
@@ -7712,16 +7707,9 @@
     "features": {
       "title": "Funciones: disponibles y próximas",
       "live": "Disponible",
-      "beta": "Beta",
-      "soon": "Próximamente",
       "liveTools": "{count} herramientas, listadas arriba",
       "liveChains": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea",
-      "liveAlerts": "Alertas de billetera por Telegram",
-      "betaSite": "Todo el sitio es una beta pública: los resultados son reales, el diseño todavía puede cambiar",
-      "soonItems": [
-        "Traducciones revisadas: español, portugués (Brasil), chino, ruso, turco y vietnamita",
-        "Más idiomas"
-      ]
+      "liveAlerts": "Alertas de billetera por Telegram"
     },
     "howItWorks": "Cómo funciona: las revisiones usan datos públicos de prueba (una billetera, una transacción y un token muy conocidos), nunca las búsquedas de nadie. \"Funciona\" significa que la última revisión pasó; no garantiza que cada resultado esté completo. Si esta página no carga en absoluto, todo el sitio está caído y recibimos un aviso por separado."
   },

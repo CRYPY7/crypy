@@ -14,10 +14,7 @@
     "arrivesIn": "计划在里程碑 {milestone} 推出",
     "open": "打开",
     "youNeed": "您需要：",
-    "betaTranslation": "测试版翻译：尚未经母语人士审核",
     "languageNotReady": "该语言仍在翻译中，因此暂时显示英文。",
-    "beta": "测试版",
-    "betaSiteLabel": "CRYPY 处于测试阶段：功能可能变化，结果可能不完整。",
     "loading": "正在加载"
   },
   "nav": {
@@ -45,7 +42,6 @@
     "recent": "此设备上最近查看",
     "clearRecent": "清除",
     "new": "新",
-    "beta": "测试版",
     "learn": "学习",
     "status": "状态",
     "pro": "CRYPY Pro",
@@ -2870,7 +2866,7 @@
   "settings": {
     "title": "设置",
     "languageTitle": "语言",
-    "languageText": "更多语言正在翻译中。标有\"测试版\"的语言尚未经母语人士审核。",
+    "languageText": "选择 CRYPY 的显示语言。你的选择会保存在此浏览器中。",
     "themeTitle": "主题",
     "themeText": "选择让您看着最舒服的外观。",
     "dark": "深色",
@@ -2885,7 +2881,6 @@
     "languages": "语言"
   },
   "legal": {
-    "draftNotice": "测试版：本页描述 CRYPY 目前的运作方式。它尚未经律师审核，可能会有变化。如本译文与英文原文不一致，以英文版本为准。",
     "privacy": {
       "title": "隐私政策",
       "description": "CRYPY 保存什么、从不收集什么、使用哪些 Cookie，以及涉及哪些服务。",
@@ -2906,9 +2901,9 @@
     },
     "terms": {
       "title": "使用条款",
-      "description": "在网站测试阶段使用 CRYPY 免费区块链工具的规则。",
+      "description": "使用 CRYPY 免费区块链工具的规则。",
       "body": [
-        "CRYPY 提供关于公开区块链数据的免费信息工具。它处于测试阶段：功能可能变化，结果可能不完整或有误。",
+        "CRYPY 提供关于公开区块链数据的免费信息工具。功能可能变化，结果可能不完整或有误。",
         "CRYPY 从不持有、转移或管理您的资金。撤销授权等操作是您在自己的钱包中审核并确认的交易。您对自己确认的每笔交易及其网络费负责。",
         "结果来自区块链节点和外部数据提供商，可能延迟、不完整或出错。安全检查显示的是风险信号，从不保证代币、合约或钱包是安全的。提醒可能延迟或根本不送达，因此不要把它们当作唯一的保护。",
         "请公平使用 CRYPY：不要发送大量自动请求来绕过限制，也不要试图破坏、使网站过载或滥用网站。",
@@ -7712,16 +7707,9 @@
     "features": {
       "title": "功能：已上线和即将推出",
       "live": "已上线",
-      "beta": "测试版",
-      "soon": "即将推出",
       "liveTools": "{count} 个工具，见上方列表",
       "liveChains": "Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea",
-      "liveAlerts": "Telegram 钱包提醒",
-      "betaSite": "整个网站处于公开测试阶段：结果是真实的，设计仍可能变化",
-      "soonItems": [
-        "经审核的翻译：西班牙语、葡萄牙语（巴西）、中文、俄语、土耳其语和越南语",
-        "更多语言"
-      ]
+      "liveAlerts": "Telegram 钱包提醒"
     },
     "howItWorks": "工作原理：检查使用公开的测试数据（一个知名钱包、交易和代币），从不使用任何人的搜索。\"正常\"表示最近一次检查通过，并不保证每个结果都完整。如果此页面完全无法加载，说明整个网站中断，我们会另外收到提醒。"
   },

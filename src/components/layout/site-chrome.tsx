@@ -7,7 +7,7 @@ import { UniversalSearch } from "@/components/search/universal-search";
 import { getSearchStrings } from "@/components/search/search-strings";
 import { ConnectButton } from "@/wallets/connect-button";
 
-export function Logo({ label, beta }: { label: string; beta?: { text: string; label: string } }) {
+export function Logo({ label }: { label: string }) {
   return (
     <span className="flex items-center gap-2.5">
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" className="text-primary">
@@ -20,19 +20,8 @@ export function Logo({ label, beta }: { label: string; beta?: { text: string; la
           strokeLinejoin="round"
         />
       </svg>
-      {/* On phones narrower than 390 px the label sits under the name, so the header stays on one row. */}
-      <span className="flex items-center gap-2.5 max-[389px]:flex-col max-[389px]:items-start max-[389px]:gap-0.5">
-        <span className="font-heading text-xl font-bold tracking-wider max-[389px]:leading-none" translate="no">
-          CRYPY
-        </span>
-        {beta && (
-          <span
-            title={beta.label}
-            className="rounded-full border border-primary/40 px-1.5 py-px text-[0.625rem] leading-tight font-semibold tracking-wide text-primary uppercase"
-          >
-            {beta.text}
-          </span>
-        )}
+      <span className="font-heading text-xl font-bold tracking-wider" translate="no">
+        CRYPY
       </span>
       <span className="sr-only">{label}</span>
     </span>
@@ -47,7 +36,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
     <header className="z-40 border-b bg-background lg:sticky lg:top-0 lg:h-16">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6 lg:h-full lg:max-w-none lg:flex-nowrap lg:px-5 lg:py-0">
         <Link prefetch={false} data-intent-prefetch="" href={localePath(locale)} className="rounded-md">
-          <Logo label={t("nav.homeLink")} beta={{ text: t("common.beta"), label: t("common.betaSiteLabel") }} />
+          <Logo label={t("nav.homeLink")} />
         </Link>
         <nav aria-label={t("nav.main")} className="hidden items-center gap-1 md:flex md:ms-2 lg:hidden">
           <AllToolsButton label={t("nav.allTools")} />
@@ -94,13 +83,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
           <LanguageMenu
             current={locale}
             label={t("nav.language")}
-            betaLabel={t("common.beta")}
-            betaTitle={t("common.betaTranslation")}
-            options={selectableLocales.map((config) => ({
-              code: config.code,
-              nativeName: config.nativeName,
-              beta: config.status === "beta",
-            }))}
+            options={selectableLocales.map((config) => ({ code: config.code, nativeName: config.nativeName }))}
           />
           <ThemeToggle label={t("nav.switchTheme")} />
           <ConnectButton label={t("wallet.connect")} connectingLabel={t("wallet.connecting")} />
@@ -207,14 +190,14 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
   );
 }
 
-/** Shown on routes for languages that are not yet reviewed (development and RTL testing only). */
+/** Shown only on routes of hidden ("planned") languages, which are reachable by URL for RTL testing. */
 export async function LanguageNotice({ locale }: { locale: Locale }) {
-  if (localeConfigs[locale].status === "complete") return null;
+  if (localeConfigs[locale].status !== "planned") return null;
   const t = await getTranslations("common");
   return (
     // A landmark (aside), so screen-reader users can find it and every part of the page sits in a landmark.
     <aside className="border-b bg-muted px-4 py-2 text-center text-sm">
-      <p role="note">{localeConfigs[locale].status === "beta" ? t("betaTranslation") : t("languageNotReady")}</p>
+      <p role="note">{t("languageNotReady")}</p>
     </aside>
   );
 }

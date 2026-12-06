@@ -14,10 +14,7 @@
     "arrivesIn": "Dự kiến ở giai đoạn {milestone}",
     "open": "Mở",
     "youNeed": "Bạn cần:",
-    "betaTranslation": "Bản dịch beta: chưa được người bản ngữ kiểm tra",
     "languageNotReady": "Ngôn ngữ này vẫn đang được dịch, nên tạm thời bạn đang xem tiếng Anh.",
-    "beta": "Beta",
-    "betaSiteLabel": "CRYPY đang ở giai đoạn beta: tính năng có thể thay đổi và kết quả có thể chưa đầy đủ.",
     "loading": "Đang tải"
   },
   "nav": {
@@ -45,7 +42,6 @@
     "recent": "Đã xem gần đây trên thiết bị này",
     "clearRecent": "Xóa",
     "new": "Mới",
-    "beta": "Beta",
     "learn": "Học",
     "status": "Trạng thái",
     "pro": "CRYPY Pro",
@@ -2870,7 +2866,7 @@
   "settings": {
     "title": "Cài đặt",
     "languageTitle": "Ngôn ngữ",
-    "languageText": "Thêm ngôn ngữ đang được dịch. Các ngôn ngữ đánh dấu Beta chưa được người bản ngữ kiểm tra.",
+    "languageText": "Chọn ngôn ngữ hiển thị CRYPY. Lựa chọn của bạn được lưu trong trình duyệt này.",
     "themeTitle": "Giao diện",
     "themeText": "Chọn giao diện dễ nhìn nhất với bạn.",
     "dark": "Tối",
@@ -2885,7 +2881,6 @@
     "languages": "Ngôn ngữ"
   },
   "legal": {
-    "draftNotice": "Beta: trang này mô tả cách CRYPY hoạt động hiện nay. Trang chưa được luật sư xem xét và có thể thay đổi. Nếu bản dịch này khác với văn bản tiếng Anh, bản tiếng Anh được ưu tiên áp dụng.",
     "privacy": {
       "title": "Chính sách quyền riêng tư",
       "description": "CRYPY lưu gì, không bao giờ thu thập gì, dùng cookie nào và những dịch vụ nào tham gia.",
@@ -2906,9 +2901,9 @@
     },
     "terms": {
       "title": "Điều khoản sử dụng",
-      "description": "Quy tắc sử dụng các công cụ blockchain miễn phí của CRYPY khi trang đang ở giai đoạn beta.",
+      "description": "Quy tắc sử dụng các công cụ blockchain miễn phí của CRYPY.",
       "body": [
-        "CRYPY cung cấp công cụ thông tin miễn phí về dữ liệu blockchain công khai. Trang đang ở giai đoạn beta: tính năng có thể thay đổi, và kết quả có thể chưa đầy đủ hoặc sai.",
+        "CRYPY cung cấp công cụ thông tin miễn phí về dữ liệu blockchain công khai. Tính năng có thể thay đổi, và kết quả có thể chưa đầy đủ hoặc sai.",
         "CRYPY không bao giờ giữ, chuyển hay quản lý tiền của bạn. Các thao tác như thu hồi phê duyệt là giao dịch bạn xem xét và xác nhận trong ví của mình. Bạn chịu trách nhiệm cho mọi giao dịch mình xác nhận và phí mạng của nó.",
         "Kết quả đến từ node blockchain và nhà cung cấp dữ liệu bên ngoài, có thể chậm, thiếu hoặc sai. Kiểm tra bảo mật hiển thị tín hiệu rủi ro, không bao giờ đảm bảo token, hợp đồng hay ví là an toàn. Cảnh báo có thể đến muộn hoặc không đến, vì vậy đừng dựa vào chúng như lớp bảo vệ duy nhất.",
         "Hãy dùng CRYPY công bằng: đừng gửi lượng lớn yêu cầu tự động để vượt giới hạn, và đừng cố phá hỏng, làm quá tải hay lạm dụng trang.",
@@ -7712,16 +7707,9 @@
     "features": {
       "title": "Tính năng: đang có và sắp ra mắt",
       "live": "Đang hoạt động",
-      "beta": "Beta",
-      "soon": "Sắp ra mắt",
       "liveTools": "{count} công cụ, liệt kê ở trên",
       "liveChains": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea",
-      "liveAlerts": "Cảnh báo ví qua Telegram",
-      "betaSite": "Toàn bộ trang web đang là bản beta công khai: kết quả là thật, thiết kế vẫn có thể thay đổi",
-      "soonItems": [
-        "Bản dịch đã được duyệt: tiếng Tây Ban Nha, Bồ Đào Nha (Brazil), Trung, Nga, Thổ Nhĩ Kỳ và Việt",
-        "Thêm ngôn ngữ"
-      ]
+      "liveAlerts": "Cảnh báo ví qua Telegram"
     },
     "howItWorks": "Cách hoạt động: các lần kiểm tra dùng dữ liệu thử công khai (một ví, giao dịch và token nổi tiếng), không bao giờ dùng nội dung tìm kiếm của ai. \"Hoạt động\" nghĩa là lần kiểm tra gần nhất đã đạt; không cam kết mọi kết quả đều đầy đủ. Nếu trang này hoàn toàn không tải được, toàn bộ trang web đang ngừng và chúng tôi sẽ nhận cảnh báo riêng."
   },

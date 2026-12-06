@@ -14,10 +14,7 @@
     "arrivesIn": "Previsto para a etapa {milestone}",
     "open": "Abrir",
     "youNeed": "Você precisa de:",
-    "betaTranslation": "Tradução beta: ainda não revisada por um falante nativo",
     "languageNotReady": "Este idioma ainda está sendo traduzido, então por enquanto você vê o texto em inglês.",
-    "beta": "Beta",
-    "betaSiteLabel": "O CRYPY está em beta: os recursos podem mudar e os resultados podem estar incompletos.",
     "loading": "Carregando"
   },
   "nav": {
@@ -45,7 +42,6 @@
     "recent": "Vistos recentemente neste dispositivo",
     "clearRecent": "Limpar",
     "new": "Novo",
-    "beta": "Beta",
     "learn": "Aprenda",
     "status": "Status",
     "pro": "CRYPY Pro",
@@ -2870,7 +2866,7 @@
   "settings": {
     "title": "Configurações",
     "languageTitle": "Idioma",
-    "languageText": "Estamos traduzindo mais idiomas. Os marcados como Beta ainda não foram revisados por um falante nativo.",
+    "languageText": "Escolha o idioma em que o CRYPY é exibido. Sua escolha fica salva neste navegador.",
     "themeTitle": "Tema",
     "themeText": "Escolha a aparência mais confortável para os seus olhos.",
     "dark": "Escuro",
@@ -2885,7 +2881,6 @@
     "languages": "Idiomas"
   },
   "legal": {
-    "draftNotice": "Beta: esta página descreve como o CRYPY funciona hoje. Ela ainda não foi revisada por um advogado e pode mudar. Se esta tradução divergir do texto em inglês, vale a versão em inglês.",
     "privacy": {
       "title": "Política de privacidade",
       "description": "O que o CRYPY guarda, o que nunca coleta, quais cookies usa e quais serviços participam.",
@@ -2906,9 +2901,9 @@
     },
     "terms": {
       "title": "Termos de uso",
-      "description": "As regras para usar as ferramentas gratuitas de blockchain do CRYPY enquanto o site está em beta.",
+      "description": "As regras para usar as ferramentas gratuitas de blockchain do CRYPY.",
       "body": [
-        "O CRYPY oferece ferramentas gratuitas de informação sobre dados públicos de blockchain. Ele está em beta: os recursos podem mudar, e os resultados podem estar incompletos ou errados.",
+        "O CRYPY oferece ferramentas gratuitas de informação sobre dados públicos de blockchain. Os recursos podem mudar, e os resultados podem estar incompletos ou errados.",
         "O CRYPY nunca guarda, move ou administra seus fundos. Ações como revogar uma aprovação são transações que você revisa e confirma na sua própria carteira. Você é responsável por toda transação que confirma e pela taxa de rede dela.",
         "Os resultados vêm de nós de blockchain e de provedores de dados externos, que podem atrasar, ficar incompletos ou errar. As verificações de segurança mostram sinais de risco, nunca a garantia de que um token, contrato ou carteira é seguro. Os alertas podem chegar atrasados ou nem chegar, então não dependa deles como sua única proteção.",
         "Use o CRYPY de forma justa: não envie requisições automáticas em massa para contornar os limites, e não tente quebrar, sobrecarregar ou usar o site de forma indevida.",
@@ -7712,16 +7707,9 @@
     "features": {
       "title": "Recursos: disponíveis e em breve",
       "live": "Disponível",
-      "beta": "Beta",
-      "soon": "Em breve",
       "liveTools": "{count} ferramentas, listadas acima",
       "liveChains": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche e Linea",
-      "liveAlerts": "Alertas de carteira no Telegram",
-      "betaSite": "O site inteiro é um beta público: os resultados são reais, o design ainda pode mudar",
-      "soonItems": [
-        "Traduções revisadas: espanhol, português (Brasil), chinês, russo, turco e vietnamita",
-        "Mais idiomas"
-      ]
+      "liveAlerts": "Alertas de carteira no Telegram"
     },
     "howItWorks": "Como funciona: as verificações usam dados públicos de teste (uma carteira, uma transação e um token muito conhecidos), nunca as pesquisas de ninguém. \"Funcionando\" significa que a última verificação passou; não garante que todo resultado esteja completo. Se esta página não carregar de jeito nenhum, o site inteiro está fora do ar e recebemos um aviso separado."
   },

@@ -14,10 +14,7 @@
     "arrivesIn": "{milestone} aşamasında planlanıyor",
     "open": "Aç",
     "youNeed": "Gerekenler:",
-    "betaTranslation": "Beta çeviri: henüz anadili konuşan biri tarafından kontrol edilmedi",
     "languageNotReady": "Bu dil hâlâ çevriliyor, bu yüzden şimdilik İngilizce görüyorsunuz.",
-    "beta": "Beta",
-    "betaSiteLabel": "CRYPY beta aşamasında: özellikler değişebilir ve sonuçlar eksik olabilir.",
     "loading": "Yükleniyor"
   },
   "nav": {
@@ -45,7 +42,6 @@
     "recent": "Bu cihazda son görüntülenenler",
     "clearRecent": "Temizle",
     "new": "Yeni",
-    "beta": "Beta",
     "learn": "Öğren",
     "status": "Durum",
     "pro": "CRYPY Pro",
@@ -2870,7 +2866,7 @@
   "settings": {
     "title": "Ayarlar",
     "languageTitle": "Dil",
-    "languageText": "Daha fazla dil çevriliyor. Beta olarak işaretlenen diller henüz anadili konuşan biri tarafından kontrol edilmedi.",
+    "languageText": "CRYPY'nin gösterileceği dili seçin. Seçiminiz bu tarayıcıda kaydedilir.",
     "themeTitle": "Tema",
     "themeText": "Gözünüzü en az yoran görünümü seçin.",
     "dark": "Koyu",
@@ -2885,7 +2881,6 @@
     "languages": "Diller"
   },
   "legal": {
-    "draftNotice": "Beta: bu sayfa CRYPY'nin bugün nasıl çalıştığını anlatır. Henüz bir avukat tarafından incelenmedi ve değişebilir. Bu çeviri İngilizce metinden farklıysa İngilizce sürüm geçerlidir.",
     "privacy": {
       "title": "Gizlilik politikası",
       "description": "CRYPY'nin neleri sakladığı, asla neleri toplamadığı, hangi çerezleri kullandığı ve hangi hizmetlerin devrede olduğu.",
@@ -2906,9 +2901,9 @@
     },
     "terms": {
       "title": "Kullanım koşulları",
-      "description": "Site beta aşamasındayken CRYPY'nin ücretsiz blokzincir araçlarını kullanma kuralları.",
+      "description": "CRYPY'nin ücretsiz blokzincir araçlarını kullanma kuralları.",
       "body": [
-        "CRYPY, herkese açık blokzincir verileri hakkında ücretsiz bilgi araçları sunar. Beta aşamasındadır: özellikler değişebilir ve sonuçlar eksik veya yanlış olabilir.",
+        "CRYPY, herkese açık blokzincir verileri hakkında ücretsiz bilgi araçları sunar. Özellikler değişebilir ve sonuçlar eksik veya yanlış olabilir.",
         "CRYPY fonlarınızı asla tutmaz, taşımaz veya yönetmez. Bir onayı iptal etmek gibi eylemler, kendi cüzdanınızda incelediğiniz ve onayladığınız işlemlerdir. Onayladığınız her işlemden ve ağ ücretinden siz sorumlusunuz.",
         "Sonuçlar blokzincir düğümlerinden ve gecikebilen, eksik olabilen veya hata yapabilen dış veri sağlayıcılarından gelir. Güvenlik kontrolleri risk sinyalleri gösterir; bir tokenın, kontratın veya cüzdanın güvenli olduğunu asla garanti etmez. Uyarılar gecikebilir veya hiç gelmeyebilir, bu yüzden tek korumanız olarak onlara güvenmeyin.",
         "CRYPY'yi adil kullanın: sınırları aşmak için toplu otomatik istek göndermeyin ve siteyi bozmaya, aşırı yüklemeye veya kötüye kullanmaya çalışmayın.",
@@ -7712,16 +7707,9 @@
     "features": {
       "title": "Özellikler: yayında ve yakında",
       "live": "Yayında",
-      "beta": "Beta",
-      "soon": "Yakında",
       "liveTools": "{count} araç, yukarıda listelendi",
       "liveChains": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea",
-      "liveAlerts": "Telegram cüzdan uyarıları",
-      "betaSite": "Sitenin tamamı herkese açık beta: sonuçlar gerçek, tasarım hâlâ değişebilir",
-      "soonItems": [
-        "Gözden geçirilmiş çeviriler: İspanyolca, Portekizce (Brezilya), Çince, Rusça, Türkçe ve Vietnamca",
-        "Daha fazla dil"
-      ]
+      "liveAlerts": "Telegram cüzdan uyarıları"
     },
     "howItWorks": "Nasıl çalışır: kontroller genel test verilerini (bilinen bir cüzdan, işlem ve token) kullanır, asla kimsenin aramalarını kullanmaz. \"Çalışıyor\", son kontrolün geçtiği anlamına gelir; her sonucun eksiksiz olduğu sözü değildir. Bu sayfa hiç açılmıyorsa sitenin tamamı çalışmıyordur ve bize ayrıca uyarı gelir."
   },

@@ -29,9 +29,6 @@ export default async function LegalPage({ params }: PageProps<"/[locale]/legal/[
   return (
     <article className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
       <h1 className="text-3xl font-bold">{t(`${doc}.title`)}</h1>
-      <p role="note" className="mt-4 rounded-lg border border-high/40 p-3 text-sm">
-        {t("draftNotice")}
-      </p>
       <div className="mt-6 flex flex-col gap-4 leading-relaxed">
         {paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>

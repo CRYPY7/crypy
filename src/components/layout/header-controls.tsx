@@ -46,7 +46,6 @@ export function ThemeToggle({ label }: { label: string }) {
 export interface LanguageOption {
   code: Locale;
   nativeName: string;
-  beta: boolean;
 }
 
 function saveLocaleChoice(locale: Locale) {
@@ -62,10 +61,6 @@ interface LanguageMenuProps {
   current: Locale;
   options: LanguageOption[];
   label: string;
-  /** Short chip text ("Beta"). */
-  betaLabel: string;
-  /** Full explanation, used as the chip's tooltip and accessible name. */
-  betaTitle: string;
 }
 
 export function LanguageMenu(props: LanguageMenuProps) {
@@ -85,8 +80,6 @@ function LanguageMenuView({
   current,
   options,
   label,
-  betaLabel,
-  betaTitle,
   pathname,
 }: LanguageMenuProps & { pathname: string | null }) {
   const id = useId();
@@ -123,15 +116,6 @@ function LanguageMenuView({
                 className="flex min-h-11 items-center justify-between gap-3 rounded-md px-3 text-base hover:bg-muted aria-[current=true]:font-semibold"
               >
                 <span className="whitespace-nowrap">{option.nativeName}</span>
-                {option.beta && (
-                  <span
-                    title={betaTitle}
-                    className="shrink-0 rounded-full border px-2 py-0.5 text-xs font-normal text-muted-foreground"
-                  >
-                    <span aria-hidden="true">{betaLabel}</span>
-                    <span className="sr-only">{betaTitle}</span>
-                  </span>
-                )}
               </a>
             </li>
           ))}

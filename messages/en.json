@@ -14,10 +14,7 @@
     "arrivesIn": "Planned for milestone {milestone}",
     "open": "Open",
     "youNeed": "You need:",
-    "betaTranslation": "Beta translation: not yet checked by a native speaker",
     "languageNotReady": "This language is still being translated, so you're seeing English for now.",
-    "beta": "Beta",
-    "betaSiteLabel": "CRYPY is in beta: features may change and results can be incomplete.",
     "loading": "Loading"
   },
   "nav": {
@@ -45,7 +42,6 @@
     "recent": "Recently viewed on this device",
     "clearRecent": "Clear",
     "new": "New",
-    "beta": "Beta",
     "learn": "Learn",
     "status": "Status",
     "pro": "CRYPY Pro",
@@ -2997,7 +2993,7 @@
   "settings": {
     "title": "Settings",
     "languageTitle": "Language",
-    "languageText": "More languages are being translated. Languages marked Beta haven't been checked by a native speaker yet.",
+    "languageText": "Choose the language CRYPY is shown in. Your choice is saved in this browser.",
     "themeTitle": "Theme",
     "themeText": "Choose the look that's easiest on your eyes.",
     "dark": "Dark",
@@ -3012,7 +3008,6 @@
     "languages": "Languages"
   },
   "legal": {
-    "draftNotice": "Beta: this page describes how CRYPY works today. It hasn't been reviewed by a lawyer yet and may change.",
     "privacy": {
       "title": "Privacy Policy",
       "description": "What CRYPY stores, what it never collects, the cookies it uses and the services involved.",
@@ -3033,9 +3028,9 @@
     },
     "terms": {
       "title": "Terms of Use",
-      "description": "The rules for using CRYPY's free blockchain tools while the site is in beta.",
+      "description": "The rules for using CRYPY's free blockchain tools.",
       "body": [
-        "CRYPY provides free information tools for public blockchain data. It is in beta: features may change, and results can be incomplete or wrong.",
+        "CRYPY provides free information tools for public blockchain data. Features may change, and results can be incomplete or wrong.",
         "CRYPY never holds, moves or manages your funds. Actions such as revoking an approval are transactions you review and confirm in your own wallet. You are responsible for every transaction you confirm and for its network fee.",
         "Results come from blockchain nodes and outside data providers, which can be delayed, incomplete or wrong. Security checks show risk signals, never a guarantee that a token, contract or wallet is safe. Alerts can arrive late or not at all, so don't rely on them as your only protection.",
         "Please use CRYPY fairly: don't send automated bulk requests that work around its limits, and don't try to break, overload or misuse the site.",
@@ -7839,16 +7834,9 @@
     "features": {
       "title": "Features: live and coming",
       "live": "Live",
-      "beta": "Beta",
-      "soon": "Coming soon",
       "liveTools": "{count} tools, listed above",
       "liveChains": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea",
-      "liveAlerts": "Telegram wallet alerts",
-      "betaSite": "The whole site is a public beta: results are real, the design may still change",
-      "soonItems": [
-        "Reviewed translations: Spanish, Portuguese (Brazil), Chinese, Russian, Turkish and Vietnamese",
-        "More languages"
-      ]
+      "liveAlerts": "Telegram wallet alerts"
     },
     "howItWorks": "How this works: the checks use public test data (a well-known wallet, transaction and token), never anyone's searches. \"Working\" means the last check passed; it doesn't promise every result is complete. If this page doesn't load at all, the whole site is down, and we're alerted separately."
   },
