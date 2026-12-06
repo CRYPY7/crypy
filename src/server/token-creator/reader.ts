@@ -102,7 +102,14 @@ export async function indexChain(chainKey: string): Promise<number> {
   if (!chain || factories.length === 0) return 0;
   const head = await tcClient(chain).getBlockNumber();
   const to = head - BigInt(chain.confirmations);
-  const cursor = await readCursor(chain.key);
+  // The cursor belongs to this exact set of factories: when one is added to a network already read, the new key starts
+  // over from the earliest deployment block, so the new factory's earlier creations aren't skipped (saves are
+  // idempotent, so blocks read again cost requests only).
+  const cursorKey = `${chain.key}@${factories
+    .map((f) => f.address.toLowerCase())
+    .sort()
+    .join(",")}`;
+  const cursor = await readCursor(cursorKey);
   const deployed = BigInt(Math.min(...factories.map((f) => f.fromBlock)));
   let from = cursor !== null ? cursor + 1n : deployed > 0n ? deployed : to - FIRST_LOOKBACK;
   if (from > to) return 0;
@@ -133,7 +140,7 @@ export async function indexChain(chainKey: string): Promise<number> {
       }
       if (await saveLog(chain, log, times.get(log.blockNumber)!)) found++;
     }
-    await saveCursor(chain.key, end);
+    await saveCursor(cursorKey, end);
     from = end + 1n;
     if (step < MAX_STEP) step = step * 2n > MAX_STEP ? MAX_STEP : step * 2n;
   }

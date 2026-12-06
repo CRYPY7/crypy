@@ -124,10 +124,11 @@ Last updated: 2026-12-06
   - Token picker: switching network or wallet clears the old list and goes back to the lighter list.
   - Focus after a failed step goes to the error when the field isn't on screen; the two date fields of "make the
     lock longer" have their own names; a bad date can't break "My tokens".
-- **Review findings left for later:** the event readers keep one cursor per network, so a factory or lock added
-  to a network the worker already reads would miss its earlier events (relevant only when adding contracts to a
-  live network; a per-address cursor fixes it). The lock summary shows the standard fee and a Pro discount
-  applies on the click (the user never pays more than shown).
+- **Event readers:** the creation and lock readers keep a cursor per set of contracts, not per network, so a
+  factory or lock contract added to a network already being read is read from its own deployment block (before,
+  its earlier events would have been skipped). Existing test-network cursors start over once; saves are idempotent.
+- **Left as is:** the lock summary shows the standard fee and a Pro discount applies on the click (the user never
+  pays more than shown).
 - **Blocked:** an end-to-end test of create → result → lock needs a deployed factory (the result page reads the
   creation from the chain); it can be written after the testnet deploy.
 

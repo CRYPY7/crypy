@@ -23,7 +23,9 @@ export async function indexLocks(chainKey: string): Promise<number> {
   if (!chain || !lock) return 0;
   const head = await tcClient(chain).getBlockNumber();
   const to = head - BigInt(chain.confirmations);
-  const cursor = await readLockCursor(chain.key);
+  // One cursor per lock contract: a new lock contract on a network is read from its own deployment block.
+  const cursorKey = `${chain.key}@${lock.address.toLowerCase()}`;
+  const cursor = await readLockCursor(cursorKey);
   const deployed = BigInt(lock.fromBlock);
   let from = cursor !== null ? cursor + 1n : deployed > 0n ? deployed : to - FIRST_LOOKBACK;
   if (from > to) return 0;
@@ -64,7 +66,7 @@ export async function indexLocks(chainKey: string): Promise<number> {
       });
       found++;
     }
-    await saveLockCursor(chain.key, end);
+    await saveLockCursor(cursorKey, end);
     from = end + 1n;
     if (step < MAX_STEP) step = step * 2n > MAX_STEP ? MAX_STEP : step * 2n;
   }
