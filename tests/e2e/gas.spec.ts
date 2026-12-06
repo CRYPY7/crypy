@@ -23,6 +23,9 @@ test("home page shows the gas widget after load", async ({ page }) => {
   await page.goto("/en");
   await expect(page.getByText("Gas now")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("link", { name: "Gas Tracker →" })).toHaveAttribute("href", "/en/tools/gas-tracker");
+  // The labels are templates filled in the browser: a real number, never a message key.
+  await expect(page.getByText(/\d gwei/).first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator("#main")).not.toContainText("home.gas.");
 });
 
 test("Timestamp & Block Converter: date to blocks, block to date, Unix in the browser", async ({ page }) => {

@@ -115,9 +115,9 @@ export default async function HomePage() {
             href={localePath(locale, "/tools/gas-tracker")}
             labels={{
               title: t("home.gas.title"),
-              send: t("home.gas.send"),
+              send: t.raw("home.gas.send") as string,
               open: t("home.gas.open"),
-              gwei: t("home.gas.gwei"),
+              gwei: t.raw("home.gas.gwei") as string,
             }}
           />
         </div>
