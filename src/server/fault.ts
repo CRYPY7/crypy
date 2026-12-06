@@ -1,5 +1,5 @@
 import "server-only";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { serverEnv } from "@/server/env";
 
@@ -17,16 +17,23 @@ export class ChainFaultError extends Error {
   }
 }
 
-let fileCache: { at: number; lines: Set<string> } | null = null;
+let fileCache: { at: number; lines: Set<string>; changedAt: number } | null = null;
 
 function fileFaults(): Set<string> {
+  return readFaultFile().lines;
+}
+
+function readFaultFile(): { lines: Set<string>; changedAt: number } {
   const path = serverEnv.CRYPY_FAULT_FILE;
-  if (!path) return new Set();
-  if (fileCache && Date.now() - fileCache.at < 500) return fileCache.lines;
+  if (!path) return { lines: new Set(), changedAt: 0 };
+  if (fileCache && Date.now() - fileCache.at < 500) return fileCache;
   let lines = new Set<string>();
+  let changedAt = 0;
   try {
+    const full = join(/* turbopackIgnore: true */ process.cwd(), path);
+    changedAt = statSync(full).mtimeMs;
     lines = new Set(
-      readFileSync(join(/* turbopackIgnore: true */ process.cwd(), path), "utf8")
+      readFileSync(full, "utf8")
         .split(/\r?\n/)
         .map((line) => line.trim().toLowerCase())
         .filter(Boolean),
@@ -34,17 +41,33 @@ function fileFaults(): Set<string> {
   } catch {
     // No file: nothing is down.
   }
-  fileCache = { at: Date.now(), lines };
-  return lines;
+  fileCache = { at: Date.now(), lines, changedAt };
+  return fileCache;
+}
+
+/** True when an outage drill sets this chain (or this chain for this address or token) as down. */
+export function chainDown(chain: string, subject?: string): boolean {
+  if (serverEnv.CRYPY_FAULT_CHAINS.includes(chain)) return true;
+  const faults = fileFaults();
+  if (faults.size === 0) return false;
+  return faults.has(chain) || (!!subject && faults.has(`${chain}:${subject.toLowerCase()}`));
+}
+
+/**
+ * When an outage drill sets this chain as down or slow for this subject: since when (the drill file's change time;
+ * always for CRYPY_FAULT_CHAINS), else null. A reading kept from before that mustn't answer for the drilled chain.
+ */
+export function chainDrilledSince(chain: string, subject: string): number | null {
+  if (serverEnv.CRYPY_FAULT_CHAINS.includes(chain)) return Number.POSITIVE_INFINITY;
+  const { lines, changedAt } = readFaultFile();
+  if (lines.size === 0) return null;
+  const s = subject.toLowerCase();
+  return lines.has(chain) || lines.has(`${chain}:${s}`) || lines.has(`slow:${chain}:${s}`) ? changedAt : null;
 }
 
 /** Throws when this chain (or this chain for this address or token) is set as down by an outage drill. */
 export function assertChainUp(chain: string, subject?: string): void {
-  if (serverEnv.CRYPY_FAULT_CHAINS.includes(chain)) throw new ChainFaultError(chain);
-  const faults = fileFaults();
-  if (faults.size === 0) return;
-  if (faults.has(chain) || (subject && faults.has(`${chain}:${subject.toLowerCase()}`)))
-    throw new ChainFaultError(chain);
+  if (chainDown(chain, subject)) throw new ChainFaultError(chain);
 }
 
 /** As `assertChainUp`, plus file lines "slow:chain:address": that read waits 4 s first (a slow provider). */

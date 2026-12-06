@@ -1,5 +1,5 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 /**
  * Stabilization S2 (boards 60–61): when a chain fails now, the page shows its last reading with its age; with nothing
@@ -12,6 +12,22 @@ const FAULTS = ".data/e2e-faults";
 function setFaults(lines: string[]) {
   mkdirSync(".data", { recursive: true });
   writeFileSync(FAULTS, lines.join("\n"));
+}
+
+/**
+ * A big wallet's first read can take longer than the page waits: the page then says "still reading" and reloads
+ * itself. Step 1 must end with that read finished (and saved), or it finishes after the drill is set and is rightly
+ * shown as a fresh reading.
+ */
+async function readingFinished(page: Page) {
+  await expect(
+    page.locator('[data-freshness="checking"], [data-freshness="not-checked"]').filter({ visible: true }),
+  ).toHaveCount(0, { timeout: 60_000 });
+  await expect(page.locator('[data-freshness="fresh"]').filter({ visible: true }).first()).toBeVisible({
+    timeout: 60_000,
+  });
+  // The reading is saved just after it is shown.
+  await page.waitForTimeout(1_000);
 }
 
 test.describe.configure({ mode: "serial" });
@@ -28,6 +44,7 @@ test("a chain that fails now shows its last reading with its age, and one never 
   await page.goto(`/en/address/${ADDRESS}?chains=ethereum`);
   await expect(page.getByRole("heading", { name: /Total value/ })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText(/^Read /).first()).toBeVisible();
+  await readingFinished(page);
 
   // 2. Ethereum and BNB Chain go down for this address (a different chain choice, so the page reads again).
   setFaults([`ethereum:${ADDRESS.toLowerCase()}`, `bsc:${ADDRESS.toLowerCase()}`]);
@@ -75,12 +92,16 @@ test("a slow chain shows its last reading at once, marked 'checking for changes'
   setFaults([]);
   await page.goto(`/en/address/${address}?chains=ethereum`);
   await expect(page.getByRole("heading", { name: /Total value/ })).toBeVisible({ timeout: 60_000 });
+  await readingFinished(page);
 
   // Ethereum now answers 4 s late for this address: the saved reading is shown at once instead of waiting.
   setFaults([`slow:ethereum:${address.toLowerCase()}`]);
   await page.waitForTimeout(700);
   await page.goto(`/en/address/${address}?chains=ethereum,bsc`);
-  const checking = page.locator('[data-freshness="checking"]').filter({ visible: true });
+  // BNB Chain was never read for this address, so it may say "still reading" at the same time: look at Ethereum's.
+  const checking = page
+    .locator('[data-freshness="checking"]')
+    .filter({ visible: true, hasText: /^Ethereum: shown from/ });
   await expect(checking).toHaveCount(1, { timeout: 30_000 });
   await expect(checking).toContainText(/Ethereum: shown from \d+ minutes? ago · checking for changes…/);
   await expect(checking).toContainText("This page updates by itself.");
@@ -94,25 +115,36 @@ test("a slow chain shows its last reading at once, marked 'checking for changes'
 test("R3: a slow chain with nothing saved doesn't hold up the others: 'still reading', then it fills in", async ({
   page,
 }, info) => {
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   // A different address per screen size, so neither finds a reading saved by the other.
   const address =
     info.project.name === "desktop"
       ? "0x00000000219ab540356cBB839Cbe05303d7705Fa"
       : "0x4838B106FCe9647Bdf1E7877BF73cE8B0BAD5f97";
+  // BNB Chain is read first: it can be slow for real on free nodes, and while every chain is still reading there is
+  // no total yet to say what it leaves out. This test is about Ethereum being the only one outstanding.
+  setFaults([]);
+  await page.goto(`/en/address/${address}?chains=bsc`);
+  await expect(page.getByRole("heading", { name: /Total value/ })).toBeVisible({ timeout: 60_000 });
+  await readingFinished(page);
+
   // Ethereum answers 4 s late for this address; the page waits at most 3 s for a chain with no saved reading.
   setFaults([`slow:ethereum:${address.toLowerCase()}`]);
   await page.waitForTimeout(700);
   await page.goto(`/en/address/${address}?chains=ethereum,bsc`);
-  const reading = page.locator('[data-freshness="checking"]').filter({ visible: true });
-  await expect(reading).toHaveCount(1, { timeout: 30_000 });
-  await expect(reading).toContainText("Ethereum: still reading…");
-  await expect(reading).toContainText("It isn't empty");
-  await expect(page.getByText("Not included yet (still reading): Ethereum.").filter({ visible: true })).toBeVisible();
+  // The page reloads itself as soon as a chain is ready, so the notice and the total's note are read from one snapshot.
+  await expect(async () => {
+    const text = await page.locator("main").innerText({ timeout: 1_000 });
+    expect(text).toContain("Ethereum: still reading…");
+    expect(text).toContain("It isn't empty");
+    expect(text).toMatch(/Not included yet \(still reading\): [^\n]*Ethereum/);
+  }).toPass({ timeout: 30_000, intervals: [100] });
 
-  // The page reloads itself and shows Ethereum.
-  await expect(reading).toHaveCount(0, { timeout: 40_000 });
-  await expect(page.getByText(/still reading/).filter({ visible: true })).toHaveCount(0);
+  // The page reloads itself and shows Ethereum (a big wallet's full token list may take a little longer).
+  await expect(page.getByText(/Ethereum: still reading/).filter({ visible: true })).toHaveCount(0, {
+    timeout: 60_000,
+  });
+  await expect(page.getByText(/Not included yet/).filter({ visible: true })).toHaveCount(0);
   setFaults([]);
 });
 

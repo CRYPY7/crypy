@@ -1,12 +1,12 @@
 import "server-only";
-import { chainDrill } from "@/server/fault";
+import { chainDrill, chainDrilledSince } from "@/server/fault";
 import { cacheLife } from "next/cache";
 import { type ChainConfig, type ChainKey, liveChains } from "@/config/chains";
 import { type ChainHoldings, buildChainHoldings } from "@/lib/portfolio/holdings";
 import { registry } from "@/server/chains/registry";
 import { pricesFor } from "@/server/tokens/prices";
 import { logTiming } from "@/server/diagnostics";
-import { freshSavedOrPending } from "@/server/saved/fresh-or-saved";
+import { forgetKeptReading, freshSavedOrPending } from "@/server/saved/fresh-or-saved";
 import { readSavedOne, saveResults } from "@/server/saved/store";
 
 export interface AddressOverview {
@@ -117,9 +117,13 @@ export async function pageOverview(
 ): Promise<AddressOverview> {
   const targets = balanceChains(only);
   const results = await Promise.all(
-    targets.map((chain) =>
-      freshSavedOrPending<ChainHoldings>(
-        `balances|${address.toLowerCase()}|${chain.key}`,
+    targets.map((chain) => {
+      const key = `balances|${address.toLowerCase()}|${chain.key}`;
+      // Outage drill: a chain set as down or slow isn't answered from a reading kept from before the drill.
+      const drilledSince = chainDrilledSince(chain.key, address);
+      if (drilledSince !== null) forgetKeptReading(key, drilledSince);
+      return freshSavedOrPending<ChainHoldings>(
+        key,
         () => readChainHoldings(chain, address),
         () => readSavedOne<ChainHoldings>("balances", address, chain.key),
         (holdings) => {
@@ -131,8 +135,8 @@ export async function pageOverview(
         giveUpMs,
         // A list still completing isn't kept: the page's reload reads again and gets the finished list.
         (holdings) => !holdings.completing,
-      ),
-    ),
+      );
+    }),
   );
   const chains: ChainHoldings[] = [];
   const unavailable: ChainKey[] = [];

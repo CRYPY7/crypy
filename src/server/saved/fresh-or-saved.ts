@@ -43,6 +43,15 @@ function prune(now: number) {
   }
 }
 
+/**
+ * Drops a finished reading kept for a page's reload if it finished before `before` (an in-flight read is left alone).
+ * For the outage drill: a chain set as down or slow must not be answered from a reading kept from before the drill.
+ */
+export function forgetKeptReading(key: string, before: number): void {
+  const settled = entries.get(key)?.settled;
+  if (settled && settled.at < before) entries.delete(key);
+}
+
 /** For tests. */
 export function resetFreshOrSaved(): void {
   entries.clear();
