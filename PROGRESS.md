@@ -162,6 +162,26 @@ deployments"). The website can now run trials there:
   - A returning user's wallet shows as reconnecting until then. The owner steps say
     "Reconnecting your wallet…" instead of asking to connect.
 
+### Exchange choice after creating a token (2026-12-06, local only; roadmap TC-1)
+
+- The result page asks "Where will people trade your token?" with exchange cards (`DEXES` in
+  `lib/token-creator/onchain.ts`): BNB Chain: PancakeSwap v2 (recommended), PancakeSwap v3; Ethereum: Uniswap v2
+  (recommended), SushiSwap v2, Uniswap v3/v4. Test networks keep their one v2 exchange. Each card says whether its
+  liquidity can be locked in CRYPY. v3/v4 positions are NFTs: "can't be locked in CRYPY yet", and off for tax tokens
+  (those pools refuse tokens that arrive short, so sells would fail).
+- The steps follow the choice: tax tokens mark that exchange's pool (the server reads `isPool` for every v2 pool), "Add
+  liquidity" opens that exchange (SushiSwap can't be opened with the token chosen, so the page says to paste it), the
+  tick reads that pool's reserves, and the lock link carries that pool's LP token. The lock picker finds LP tokens
+  from every v2 exchange.
+- Checked: SushiSwap v2 factory and pool code hash on-chain (computed WETH/USDC and WETH/DAI pools match `getPair`) and
+  Etherscan's factory label; PancakeSwap v3 add page opens with the token chosen. Not opened in a browser this time
+  (needs the owner's approval of the site): Uniswap's create-position link without a version (format from Uniswap's
+  own liquidity-planner skill) and the PancakeSwap v2 link (unchanged).
+- Roadmap: TC-2 (Base, Arbitrum, Polygon, testnet first) and TC-3 (liquidity manager) added to DEVELOPMENT_ROADMAP.md,
+  left uncommitted with the owner's own edits there.
+- Checked: typecheck, lint, `pnpm test` (1061 passed / 151 skipped), build, e2e token-lock, token-creator, foundation
+  and layout (60 passed, 8 skipped), plus the result page in a browser.
+
 ### Test network helper: switch network, test coins, faucets (2026-12-06, local only)
 
 - Under the network cards of the Token Creator and Token Lock forms (`token-creator/network-helper.tsx`). On a test

@@ -2215,7 +2215,7 @@
           "liquidityInfo": "Liquidity is the pair of coins a pool trades from. You get LP tokens back, which prove your share of the pool. Whoever holds the LP tokens can take the liquidity out again, which is why many projects lock them.",
           "liquidityButton": "Add liquidity on {exchange}",
           "liquidityExternal": "Opens {exchange}, an outside site. Check that the token address matches before you confirm.",
-          "liquidityManual": "Open {exchange}, choose Add liquidity, and paste your token address.",
+          "liquidityManual": "{exchange} opens without your token chosen: pick the coin, then paste your token address as the second token.",
           "liquidityDone": "The pool has liquidity.",
           "tradingInfo": "Until trading opens, only you and the wallets without tax can move the token. This stops bots from buying the moment liquidity appears. Once open, trading can never be closed again.",
           "lockTitle": "Lock the liquidity",
@@ -2230,7 +2230,19 @@
             "trading": "Add liquidity, check everything, then open trading.",
             "lock": "Lock all your LP tokens for 6 months: nobody can remove the liquidity before then.",
             "renounce": "After this, taxes and limits stay exactly as they are, forever."
-          }
+          },
+          "exchangeTitle": "Where will people trade your token?",
+          "exchangeHint": "Choose the exchange for your first pool. The steps below follow your choice.",
+          "exchangeInfo": "An exchange pool is where people buy and sell your token. v2-style pools (PancakeSwap v2, Uniswap v2, SushiSwap v2) give you LP tokens that can be locked in CRYPY. Price-range pools (v3/v4) give you an NFT position instead: often cheaper to trade, but CRYPY can't lock them yet.",
+          "recommended": "Recommended",
+          "hasLiquidity": "Has liquidity",
+          "lockable": "Can be locked in CRYPY",
+          "notLockable": "Can't be locked in CRYPY yet",
+          "notForTax": "Not for tax tokens",
+          "taxConcentrated": "Tax tokens only work in v2-style pools: price-range pools (v3/v4) refuse tokens that arrive short of the amount sent, so sells would fail.",
+          "concentratedNote": "{exchange} uses price-range positions (NFTs). CRYPY can't check them yet, so this step won't tick: your position shows on {exchange}.",
+          "lockConcentrated": "Liquidity on {exchange} can't be locked in CRYPY yet. To lock your liquidity, choose a v2 exchange above.",
+          "poolMore": "Using more than one exchange? Choose each one above and mark its pool too (up to 5 pools)."
         },
         "hero": {
           "contract": "Contract address",

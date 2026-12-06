@@ -64,9 +64,7 @@ export interface HelperChain {
   testnet: boolean;
 }
 
-type Balance =
-  | { status: "idle" | "loading" | "error" }
-  | { status: "done"; raw: bigint };
+type Balance = { status: "idle" | "loading" | "error" } | { status: "done"; raw: bigint };
 
 /** The wallet's current network, in words. */
 function networkName(chainId: number, s: NetworkHelpStrings): string {

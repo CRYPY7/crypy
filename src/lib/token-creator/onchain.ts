@@ -159,17 +159,130 @@ export function mainPool(
  * the user checks and confirms everything there). Null where no page is known; the result page then explains the steps.
  */
 export function addLiquidityUrl(chain: string, token: string): string | null {
-  const address = getAddress(token);
-  switch (chain as TcChainKey) {
-    case "bsc":
-      return `https://pancakeswap.finance/v2/add/BNB/${address}?chain=bsc`;
-    case "bsc-testnet":
-      return `https://pancakeswap.finance/v2/add/BNB/${address}?chain=bscTestnet`;
-    case "ethereum":
-      return `https://app.uniswap.org/positions/create/v2?chain=ethereum&currencyA=NATIVE&currencyB=${address}`;
-    case "sepolia":
-      return `https://app.uniswap.org/positions/create/v2?chain=sepolia&currencyA=NATIVE&currencyB=${address}`;
-    default:
-      return null;
-  }
+  return dexOptions(chain)[0]?.url(token) ?? null;
+}
+
+/**
+ * Where a new token's first liquidity can go, per network, recommended first (checked 2026-12-06). Each entry opens the
+ * exchange's own "add liquidity" page in a new tab; CRYPY never adds liquidity itself.
+ *
+ * - "v2" exchanges make a normal pool whose LP token can be locked in CRYPY's lock, and whose address is fixed in
+ *   advance (CREATE2), so the result page can mark it for a tax token and tick "liquidity added". SushiSwap's factory
+ *   and pool code hash were checked on-chain (getPair matches the computed WETH/USDC and WETH/DAI pools) and against
+ *   Etherscan's "SushiSwap: SushiV2Factory" label.
+ * - "concentrated" (Uniswap v3/v4, PancakeSwap v3) positions are NFTs: they can't be locked in CRYPY's lock, and
+ *   tax tokens don't work there (those pools refuse tokens that arrive short of the amount sent, so sells fail).
+ * - `prefill: false`: the exchange's page can't be opened with the token chosen; the page asks to paste the address.
+ */
+export interface DexOption {
+  id: string;
+  name: string;
+  kind: "v2" | "concentrated";
+  /** v2 only (CREATE2 pool address). */
+  factory?: `0x${string}`;
+  initCodeHash?: Hex;
+  prefill: boolean;
+  url: (token: string) => string;
+}
+
+const uniswapV2Url = (chain: string) => (token: string) =>
+  `https://app.uniswap.org/positions/create/v2?chain=${chain}&currencyA=NATIVE&currencyB=${getAddress(token)}`;
+const pancakeV2Url = (chain: string) => (token: string) =>
+  `https://pancakeswap.finance/v2/add/BNB/${getAddress(token)}?chain=${chain}`;
+
+export const DEXES: Partial<Record<TcChainKey, readonly DexOption[]>> = {
+  bsc: [
+    {
+      id: "pancakeswap-v2",
+      name: "PancakeSwap v2",
+      kind: "v2",
+      ...V2_POOLS.bsc,
+      prefill: true,
+      url: pancakeV2Url("bsc"),
+    },
+    {
+      id: "pancakeswap-v3",
+      name: "PancakeSwap v3",
+      kind: "concentrated",
+      prefill: true,
+      url: (token) => `https://pancakeswap.finance/add/BNB/${getAddress(token)}?chain=bsc`,
+    },
+  ],
+  ethereum: [
+    {
+      id: "uniswap-v2",
+      name: "Uniswap v2",
+      kind: "v2",
+      ...V2_POOLS.ethereum,
+      prefill: true,
+      url: uniswapV2Url("ethereum"),
+    },
+    {
+      id: "sushiswap-v2",
+      name: "SushiSwap v2",
+      kind: "v2",
+      factory: "0xC0AEe478e3658e2610c5F7A4A2E1777cE9e4f2Ac",
+      initCodeHash: "0xe18a34eb0e04b04f7a0ac29a6e80748dca96319b42c54d679cb821dca90c6303",
+      prefill: false,
+      url: () => "https://www.sushi.com/ethereum/pool/v2/add",
+    },
+    {
+      id: "uniswap-v3-v4",
+      name: "Uniswap v3 / v4",
+      kind: "concentrated",
+      prefill: true,
+      url: (token) =>
+        `https://app.uniswap.org/positions/create?chain=ethereum&currencyA=NATIVE&currencyB=${getAddress(token)}`,
+    },
+  ],
+  "bsc-testnet": [
+    {
+      id: "pancakeswap-v2",
+      name: "PancakeSwap v2",
+      kind: "v2",
+      ...V2_POOLS["bsc-testnet"],
+      prefill: true,
+      url: pancakeV2Url("bscTestnet"),
+    },
+  ],
+  sepolia: [
+    {
+      id: "uniswap-v2",
+      name: "Uniswap v2",
+      kind: "v2",
+      ...V2_POOLS.sepolia,
+      prefill: true,
+      url: uniswapV2Url("sepolia"),
+    },
+  ],
+};
+
+export function dexOptions(chain: string): readonly DexOption[] {
+  return DEXES[chain as TcChainKey] ?? [];
+}
+
+/** A v2 pool of the token with the chain's wrapped coin. */
+export interface DexPool {
+  dexId: string;
+  exchange: string;
+  address: `0x${string}`;
+  pairedWith: string;
+}
+
+/** The token's pool with the chain's wrapped coin on every v2 exchange of the network (main exchange first). */
+export function v2Pools(chain: string, token: string): DexPool[] {
+  const coin = V2_POOLS[chain as TcChainKey];
+  if (!coin) return [];
+  return dexOptions(chain).flatMap((d) =>
+    d.kind === "v2" && d.factory && d.initCodeHash
+      ? [
+          {
+            dexId: d.id,
+            exchange: d.name,
+            address: v2PairAddress({ factory: d.factory, initCodeHash: d.initCodeHash }, token, coin.wrapped),
+            pairedWith: coin.wrappedSymbol,
+          },
+        ]
+      : [],
+  );
 }

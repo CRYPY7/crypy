@@ -2,7 +2,7 @@ import "server-only";
 import { getAddress, zeroAddress } from "viem";
 import { sanitizeTokenText } from "@/lib/chains/sanitize";
 import { taxTokenAbi } from "@/lib/token-creator/abi.generated";
-import { mainPool } from "@/lib/token-creator/onchain";
+import { type DexPool, v2Pools } from "@/lib/token-creator/onchain";
 import { tcChain, tcClient } from "./networks";
 
 /**
@@ -19,7 +19,10 @@ export interface TokenFacts {
   /** null when renounced. */
   owner: string | null;
   tradingOpen: boolean | null;
+  /** Tax tokens: the main exchange's pool (the first of `pools`). */
   pool: { address: string; exchange: string; pairedWith: string; marked: boolean } | null;
+  /** Tax tokens: the token's pool on every v2 exchange of the network, and whether the token marks it. */
+  pools: (DexPool & { marked: boolean })[];
 }
 
 export async function tokenFacts(
@@ -34,7 +37,7 @@ export async function tokenFacts(
     const address = getAddress(token);
     const base = (functionName: "name" | "symbol" | "decimals" | "totalSupply" | "owner") =>
       ({ address, abi: taxTokenAbi, functionName }) as const;
-    const pool = mainPool(chain.key, address);
+    const pools = v2Pools(chain.key, address);
     return [
       base("name"),
       base("symbol"),
@@ -44,7 +47,7 @@ export async function tokenFacts(
       ...(kind === "tax"
         ? [
             { address, abi: taxTokenAbi, functionName: "tradingOpen" } as const,
-            ...(pool ? [{ address, abi: taxTokenAbi, functionName: "isPool", args: [pool.address] } as const] : []),
+            ...pools.map((p) => ({ address, abi: taxTokenAbi, functionName: "isPool", args: [p.address] }) as const),
           ]
         : []),
     ];
@@ -58,9 +61,14 @@ export async function tokenFacts(
     const decimals = take();
     const supply = take();
     const owner = take();
-    const pool = mainPool(chain.key, token);
     const trading = kind === "tax" ? take() : null;
-    const marked = kind === "tax" && pool ? take() : null;
+    const pools =
+      kind === "tax"
+        ? v2Pools(chain.key, token).map((p) => {
+            const marked = take();
+            return { ...p, marked: marked?.status === "success" ? Boolean(marked.result) : false };
+          })
+        : [];
     const ownerValue = owner?.status === "success" ? String(owner.result) : null;
     out.set(token.toLowerCase(), {
       token: getAddress(token),
@@ -70,10 +78,8 @@ export async function tokenFacts(
       totalSupply: supply?.status === "success" ? String(supply.result) : "0",
       owner: ownerValue && ownerValue !== zeroAddress ? ownerValue : null,
       tradingOpen: trading?.status === "success" ? Boolean(trading.result) : null,
-      pool:
-        kind === "tax" && pool
-          ? { ...pool, marked: marked?.status === "success" ? Boolean(marked.result) : false }
-          : null,
+      pool: pools[0] ?? null,
+      pools,
     });
   }
   return out;
@@ -94,24 +100,29 @@ const reservesAbi = [
 ] as const;
 
 /**
- * Whether the token's main pool (with the chain's wrapped coin) holds liquidity: true / false, or null when it
- * couldn't be read. No contract at the pool address yet means nobody has added liquidity.
+ * Whether the token's pool (with the chain's wrapped coin) on each v2 exchange holds liquidity, by exchange id: true /
+ * false, or null when it couldn't be read. No contract at the pool address yet means nobody has added liquidity.
+ * Concentrated (v3/v4) positions aren't read.
  */
-export async function poolHasLiquidity(chainKey: string, token: string): Promise<boolean | null> {
+export async function poolsWithLiquidity(chainKey: string, token: string): Promise<Record<string, boolean | null>> {
   const chain = tcChain(chainKey);
-  const pool = mainPool(chainKey, token);
-  if (!chain || !pool) return null;
-  try {
-    const client = tcClient(chain);
-    const code = await client.getCode({ address: pool.address });
-    if (!code || code === "0x") return false;
-    const [reserve0, reserve1] = await client.readContract({
-      address: pool.address,
-      abi: reservesAbi,
-      functionName: "getReserves",
-    });
-    return reserve0 > 0n && reserve1 > 0n;
-  } catch {
-    return null;
-  }
+  if (!chain) return {};
+  const client = tcClient(chain);
+  const entries = await Promise.all(
+    v2Pools(chainKey, token).map(async (pool): Promise<[string, boolean | null]> => {
+      try {
+        const code = await client.getCode({ address: pool.address });
+        if (!code || code === "0x") return [pool.dexId, false];
+        const [reserve0, reserve1] = await client.readContract({
+          address: pool.address,
+          abi: reservesAbi,
+          functionName: "getReserves",
+        });
+        return [pool.dexId, reserve0 > 0n && reserve1 > 0n];
+      } catch {
+        return [pool.dexId, null];
+      }
+    }),
+  );
+  return Object.fromEntries(entries);
 }

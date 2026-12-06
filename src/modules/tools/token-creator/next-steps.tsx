@@ -7,7 +7,7 @@ import { type ReactNode, useState } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
 import type { TcChainKey } from "@/config/token-creator";
 import { shortenId } from "@/lib/format/amount";
-import { addLiquidityUrl, mainPool } from "@/lib/token-creator/onchain";
+import { type DexOption, dexOptions, v2Pools } from "@/lib/token-creator/onchain";
 import { cn } from "@/lib/utils";
 import type { CreateStep, TokenOwnerAction } from "@/wallets/types";
 import { useWallet } from "@/wallets/wallet-root";
@@ -32,13 +32,13 @@ export function NextSteps({
   kind,
   owner,
   tradingOpen,
-  pool,
+  pools,
   liquidity,
   strings: s,
   help,
   status,
   errors,
-  lockUrl,
+  lockBase,
 }: {
   chain: TcChainKey;
   chainName: string;
@@ -50,15 +50,16 @@ export function NextSteps({
   /** Current owner, null when there is none. */
   owner: string | null;
   tradingOpen: boolean | null;
-  pool: { address: string; exchange: string; pairedWith: string; marked: boolean } | null;
-  /** Whether the main pool holds liquidity (null: couldn't be read). */
-  liquidity: boolean | null;
+  /** Tax tokens: whether the token marks its pool on each v2 exchange (read on the server). */
+  pools: { address: string; marked: boolean }[];
+  /** Whether the token's pool on each v2 exchange holds liquidity, by exchange id (null: couldn't be read). */
+  liquidity: Record<string, boolean | null>;
   strings: DoneStrings["next"];
   help: HelpStrings;
   status: CreateStrings["status"];
   errors: CreateStrings["errors"];
-  /** The lock form, prefilled with the pool's LP token; null where the lock isn't on this network. */
-  lockUrl: string | null;
+  /** The lock form; null where the lock isn't on this network. The chosen pool's LP token is added here. */
+  lockBase: string | null;
 }) {
   const router = useRouter();
   const { state, actions, openWallet } = useWallet();
@@ -68,11 +69,19 @@ export function NextSteps({
   const connected = state.status === "connected" ? state.address : undefined;
   const restoring = state.status === "reconnecting" || state.status === "connecting";
   const isOwner = Boolean(owner && connected && owner.toLowerCase() === connected.toLowerCase());
-  // The pool is worked out here from the token's address (CREATE2), never taken from the server's answer.
-  const expectedPool = mainPool(chain, token);
-  const poolToMark =
-    pool && expectedPool && pool.address.toLowerCase() === expectedPool.address.toLowerCase() ? expectedPool : null;
-  const liquidityLink = addLiquidityUrl(chain, token);
+  // Exchanges and pools are worked out here from the token's address (CREATE2), never taken from the server's
+  // answer; the server only says which of these pools are marked and hold liquidity.
+  const dexes = dexOptions(chain);
+  const myPools = v2Pools(chain, token);
+  const usable = dexes.filter((d) => kind !== "tax" || d.kind === "v2");
+  const [dexId, setDexId] = useState(() => (usable.find((d) => liquidity[d.id] === true) ?? usable[0])?.id ?? "");
+  const dex = usable.find((d) => d.id === dexId) ?? usable[0];
+  const chosenPool = myPools.find((p) => p.dexId === dex?.id) ?? null;
+  const markedPool = chosenPool
+    ? pools.find((p) => p.address.toLowerCase() === chosenPool.address.toLowerCase())
+    : undefined;
+  const poolToMark = kind === "tax" && chosenPool && markedPool ? chosenPool : null;
+  const lockUrl = lockBase && chosenPool ? `${lockBase}?chain=${chain}&token=${chosenPool.address}` : null;
 
   async function run(action: Action) {
     if (!actions || !owner) return;
@@ -117,41 +126,44 @@ export function NextSteps({
     </button>
   );
 
-  const exchange = expectedPool?.exchange ?? "";
+  const exchange = dex?.name ?? "";
   const steps: StepProps[] = [];
-  if (kind === "tax" && pool && poolToMark)
+  if (poolToMark && markedPool)
     steps.push({
       id: "pool",
       title: s.poolTitle,
       info: s.poolInfo,
       example: s.examples.pool,
       learn: "liquidity",
-      done: pool.marked,
+      done: markedPool.marked,
       doneText: s.poolDone,
       body: (
         <>
           <p>{fill(s.poolText, { exchange: poolToMark.exchange, pair: `${symbol}/${poolToMark.pairedWith}` })}</p>
           <p className="technical text-xs break-all">{poolToMark.address}</p>
           {button("setPool", s.poolButton)}
+          {usable.length > 1 && <p className="text-xs">{s.poolMore}</p>}
         </>
       ),
     });
-  if (expectedPool)
+  if (dex)
     steps.push({
       id: "liquidity",
       title: s.liquidityTitle,
       info: s.liquidityInfo,
       example: s.examples.liquidity,
       learn: "liquidity",
-      done: liquidity === true,
+      done: chosenPool !== null && liquidity[dex.id] === true,
       doneText: s.liquidityDone,
       body: (
         <>
           <p>{fill(s.liquidityText, { coin: nativeSymbol, exchange })}</p>
-          {liquidityLink ? (
+          {dex.kind === "concentrated" && <p>{fill(s.concentratedNote, { exchange })}</p>}
+          {!dex.prefill && <p>{fill(s.liquidityManual, { exchange })}</p>}
+          {
             <>
               <a
-                href={liquidityLink}
+                href={dex.url(token)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(buttonVariants({ variant: "outline", size: "md" }), "self-start")}
@@ -161,9 +173,7 @@ export function NextSteps({
               </a>
               <p className="text-xs">{fill(s.liquidityExternal, { exchange })}</p>
             </>
-          ) : (
-            <p>{fill(s.liquidityManual, { exchange })}</p>
-          )}
+          }
         </>
       ),
     });
@@ -183,7 +193,7 @@ export function NextSteps({
         </>
       ),
     });
-  if (lockUrl && expectedPool)
+  if (lockBase && dex)
     steps.push({
       id: "lock",
       title: s.lockTitle,
@@ -196,7 +206,9 @@ export function NextSteps({
       body: (
         <>
           <p>{s.lockText}</p>
-          {liquidity === true ? (
+          {!lockUrl ? (
+            <p className="text-xs">{fill(s.lockConcentrated, { exchange })}</p>
+          ) : liquidity[dex.id] === true ? (
             <Link
               href={lockUrl}
               prefetch={false}
@@ -269,6 +281,17 @@ export function NextSteps({
           </div>
         )}
 
+        {dexes.length > 1 && (
+          <DexChooser
+            dexes={dexes}
+            value={dex?.id ?? ""}
+            onChange={setDexId}
+            taxToken={kind === "tax"}
+            liquidity={liquidity}
+            s={s}
+          />
+        )}
+
         <ol className="flex flex-col gap-4">
           {steps.map((step, i) => (
             <Step key={step.id} n={i + 1} {...step} s={s} />
@@ -285,6 +308,80 @@ export function NextSteps({
         )}
       </section>
     </HelpProvider>
+  );
+}
+
+/** The exchange for the first pool, as cards (a native radio group). Concentrated pools are off for tax tokens. */
+function DexChooser({
+  dexes,
+  value,
+  onChange,
+  taxToken,
+  liquidity,
+  s,
+}: {
+  dexes: readonly DexOption[];
+  value: string;
+  onChange: (id: string) => void;
+  taxToken: boolean;
+  liquidity: Record<string, boolean | null>;
+  s: DoneStrings["next"];
+}) {
+  return (
+    <fieldset className="flex min-w-0 flex-col gap-2">
+      <legend className="mb-1 text-sm font-semibold">
+        {s.exchangeTitle}
+        <InfoTip id="tc-exchange" label={s.exchangeTitle} text={s.exchangeInfo} learn="liquidity" />
+        <span className="block text-xs font-normal text-muted-foreground">{s.exchangeHint}</span>
+      </legend>
+      <div className="grid gap-2 sm:grid-cols-2">
+        {dexes.map((d, i) => {
+          const off = taxToken && d.kind === "concentrated";
+          const chips = [
+            ...(i === 0 ? [{ text: s.recommended, tone: "bg-primary/12 text-primary" }] : []),
+            ...(liquidity[d.id] === true ? [{ text: s.hasLiquidity, tone: "bg-low/15 text-low" }] : []),
+            off
+              ? { text: s.notForTax, tone: "bg-muted text-muted-foreground" }
+              : d.kind === "v2"
+                ? { text: s.lockable, tone: "bg-low/15 text-low" }
+                : { text: s.notLockable, tone: "bg-high/15 text-high" },
+          ];
+          return (
+            <label
+              key={d.id}
+              className={cn(
+                "flex min-h-12 items-start gap-3 rounded-xl border px-4 py-3 text-sm",
+                off ? "cursor-not-allowed opacity-60" : "cursor-pointer",
+                value === d.id ? "border-primary bg-primary/8" : "border-border hover:bg-muted",
+              )}
+            >
+              <input
+                type="radio"
+                name="tc-exchange"
+                value={d.id}
+                checked={value === d.id}
+                disabled={off}
+                onChange={() => onChange(d.id)}
+                className="mt-0.5 size-4 shrink-0"
+              />
+              <span className="flex min-w-0 flex-col gap-1.5">
+                <span className="font-medium">{d.name}</span>
+                <span className="flex flex-wrap gap-1.5">
+                  {chips.map((c) => (
+                    <span key={c.text} className={cn("rounded-full px-2 py-0.5 text-xs font-medium", c.tone)}>
+                      {c.text}
+                    </span>
+                  ))}
+                </span>
+              </span>
+            </label>
+          );
+        })}
+      </div>
+      {taxToken && dexes.some((d) => d.kind === "concentrated") && (
+        <p className="text-xs text-muted-foreground">{s.taxConcentrated}</p>
+      )}
+    </fieldset>
   );
 }
 

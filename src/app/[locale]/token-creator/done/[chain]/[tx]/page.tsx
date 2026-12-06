@@ -16,14 +16,13 @@ import { configuredFactories, lockFor } from "@/config/token-creator";
 import { isLocale } from "@/i18n/locales";
 import { formatAmount, shortenId } from "@/lib/format/amount";
 import { localePath, toolPath } from "@/lib/routes";
-import { mainPool } from "@/lib/token-creator/onchain";
 import { cn } from "@/lib/utils";
 import { NextSteps, ShareButton } from "@/modules/tools/token-creator/next-steps";
 import type { CreateStrings, DoneStrings, TrustStrings } from "@/modules/tools/token-creator/strings";
 import { TestnetBar } from "@/modules/tools/token-creator/trust";
 import { AddToWallet, type AddToWalletStrings } from "@/wallets/add-to-wallet";
 import { pageAccess } from "@/server/page-guard";
-import { poolHasLiquidity, tokenFacts } from "@/server/token-creator/facts";
+import { poolsWithLiquidity, tokenFacts } from "@/server/token-creator/facts";
 import { madeWithCrypy } from "@/server/token-creator/made-with";
 import { tcChain, tcChainName, tcExplorerLink } from "@/server/token-creator/networks";
 import { creationFromTx } from "@/server/token-creator/reader";
@@ -132,7 +131,7 @@ async function DoneContent({ params }: Props) {
     tokenFacts(chain.key, [{ token, kind: view.kind }])
       .then((all) => all.get(token.toLowerCase()))
       .catch(() => undefined),
-    poolHasLiquidity(chain.key, token),
+    poolsWithLiquidity(chain.key, token),
   ]);
   const name = facts?.name || t("entity.token.unnamed");
   const symbol = facts?.symbol ?? "";
@@ -144,11 +143,7 @@ async function DoneContent({ params }: Props) {
   const verifying = view.verification.sourcify === "pending" || view.verification.explorer === "pending";
   // Verification also runs from here, after the page is sent: it finishes even where the worker is off.
   if (verifying) after(() => verifyIfDue(row));
-  const pool = mainPool(chain.key, token);
-  const lockUrl =
-    pool && lockFor(chain.key)
-      ? `${localePath(locale, "/token-lock/new")}?chain=${chain.key}&token=${pool.address}`
-      : null;
+  const lockBase = lockFor(chain.key) ? localePath(locale, "/token-lock/new") : null;
   const trust = t.raw("tools.token-creator.trust") as TrustStrings;
   const sourcifyLink = `https://repo.sourcify.dev/${chain.evmChainId}/${token}`;
 
@@ -232,7 +227,7 @@ async function DoneContent({ params }: Props) {
             kind={view.kind}
             owner={facts.owner}
             tradingOpen={facts.tradingOpen}
-            pool={facts.pool}
+            pools={facts.pools}
             liquidity={liquidity}
             strings={s.next}
             help={{
@@ -243,7 +238,7 @@ async function DoneContent({ params }: Props) {
             }}
             status={t.raw("tools.token-creator.create.status") as CreateStrings["status"]}
             errors={t.raw("tools.token-creator.create.errors") as CreateStrings["errors"]}
-            lockUrl={lockUrl}
+            lockBase={lockBase}
           />
         ) : (
           <Notice tone="warning">{t("search.result.unavailable")}</Notice>

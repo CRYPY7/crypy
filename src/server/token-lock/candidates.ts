@@ -1,7 +1,7 @@
 import "server-only";
 import { erc20Abi, getAddress } from "viem";
 import { lockFor } from "@/config/token-creator";
-import { V2_POOLS, v2PairAddress } from "@/lib/token-creator/onchain";
+import { V2_POOLS, dexOptions, v2PairAddress } from "@/lib/token-creator/onchain";
 import { lockAbi } from "@/lib/token-creator/abi.generated";
 import { type TcChain, tcChain, tcClient } from "@/server/token-creator/networks";
 import { createdBy } from "@/server/token-creator/store";
@@ -65,13 +65,21 @@ export async function lockCandidates(
     .filter((t) => !created.includes(t))
     .slice(0, MAX_WALLET);
 
-  // Pools of each token against the coin and the stablecoins, fixed in advance by CREATE2 (exist or not).
-  const ex = V2_POOLS[chain.key];
-  const bases = ex ? [ex.wrapped, ...(STABLES[chain.key] ?? [])] : [];
-  const pairs = new Map<string, string>(); // pair → its token
+  // Pools of each token against the coin and the stablecoins on every v2 exchange of the network, fixed in advance by
+  // CREATE2 (exist or not).
+  const coin = V2_POOLS[chain.key];
+  const bases = coin ? [coin.wrapped, ...(STABLES[chain.key] ?? [])] : [];
+  const exchanges = dexOptions(chain.key).flatMap((d) =>
+    d.kind === "v2" && d.factory && d.initCodeHash
+      ? [{ name: d.name, factory: d.factory, initCodeHash: d.initCodeHash }]
+      : [],
+  );
+  const pairs = new Map<string, { token: string; exchange: string }>(); // pair → its token and exchange
   for (const token of [...created, ...held])
-    for (const base of bases)
-      if (base.toLowerCase() !== token.toLowerCase()) pairs.set(v2PairAddress(ex!, token, base), token);
+    for (const ex of exchanges)
+      for (const base of bases)
+        if (base.toLowerCase() !== token.toLowerCase())
+          pairs.set(v2PairAddress(ex, token, base), { token, exchange: ex.name });
 
   const addresses = [...new Set([...created, ...held, ...pairs.keys()])];
   const balances = await balancesOf(chain, addresses, me);
@@ -82,7 +90,8 @@ export async function lockCandidates(
   return keep.flatMap((address): LockCandidate[] => {
     const meta = metas.get(address.toLowerCase());
     if (!meta) return [];
-    const pairOf = pairs.get(address) ?? null;
+    const pair = pairs.get(address);
+    const pairOf = pair?.token ?? null;
     const isLp = meta.lp !== null;
     const crypy = created.includes(address);
     const from: LockCandidate["from"] = [];
@@ -99,9 +108,7 @@ export async function lockCandidates(
         balance: String(balances.get(address) ?? 0n),
         kind: isLp ? "lp" : "token",
         crypy,
-        lp: meta.lp
-          ? { symbol0: meta.lp.symbol0, symbol1: meta.lp.symbol1, exchange: pairs.has(address) ? ex!.exchange : null }
-          : null,
+        lp: meta.lp ? { symbol0: meta.lp.symbol0, symbol1: meta.lp.symbol1, exchange: pair?.exchange ?? null } : null,
         pairOf: pairOf && created.includes(pairOf) ? pairOf : null,
         locked: locked.get(address) ?? null,
         from,
