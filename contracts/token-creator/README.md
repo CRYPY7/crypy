@@ -174,7 +174,7 @@ All under the 24,576-byte runtime limit and the 49,152-byte init code limit.
 
 ## Test results (run 2026-12-05, forge 1.10.1)
 
-`forge test`: **191 tests passed, 0 failed** in 14 suites.
+`forge test`: **193 tests passed, 0 failed** in 14 suites (2026-12-06: +2 deploy-script tests for the TC-2 fee gate).
 
 | Suite | Tests |
 |---|---|
@@ -183,7 +183,7 @@ All under the 24,576-byte runtime limit and the 49,152-byte init code limit.
 | `unit/CrypyFactories.t.sol` | 44 (includes the 48-hour timelock flow) |
 | `unit/CrypyNameRules.t.sol` | 6 (2 fuzz) |
 | `unit/CrypyLock.t.sol` | 32 |
-| `unit/DeployScript.t.sol` | 5 (script run inside the local test EVM only) |
+| `unit/DeployScript.t.sol` | 7 (script run inside the local test EVM only) |
 | `fuzz/CrypyFuzz.t.sol` | 9 fuzz tests × 1,000 runs |
 | `fuzz/CrypyLockFuzz.t.sol` | 5 fuzz tests × 1,000 runs |
 | `invariant/CrypyTaxTokenInvariant.t.sol` | 6 invariants, 256 runs × depth 64 |
@@ -207,9 +207,12 @@ statements (583/583), 100% branches (121/121), 100% functions (84/84)** on all C
 ### Fork tests (run 2026-12-06, mainnet forks of BNB Chain and Ethereum)
 
 `FOUNDRY_PROFILE=fork forge test` (kept out of the default `forge test`; needs internet access to public
-RPCs): **9 passed, 0 failed, 1 skipped** in `test/fork/CrypyFork.t.sol`. Each run deploys the real
+RPCs): **24 passed, 0 failed, 3 skipped** in `test/fork/CrypyFork.t.sol` (re-run 2026-12-06 with Base and Arbitrum). Each run deploys the real
 `DeployCrypyFactories` script on a fork (stand-in Safe contracts) and trades through the real exchanges:
-PancakeSwap v2 on BNB Chain, Uniswap v2 and SushiSwap v2 on Ethereum.
+PancakeSwap v2 on BNB Chain, Uniswap v2 and SushiSwap v2 on Ethereum, Uniswap v2 and Aerodrome on Base, Uniswap v2
+and Camelot v2 on Arbitrum. The skipped tests are "second exchange" runs on networks where the second exchange has its
+own test (Aerodrome) or none exists (BNB Chain). On Base and Arbitrum the script runs with the PROPOSED fees through a
+test-only subclass (`ForkDeployScript`), because the real script refuses those mainnets until the owner approves them.
 
 | Test | What it proves on real exchange code |
 |---|---|
@@ -217,6 +220,8 @@ PancakeSwap v2 on BNB Chain, Uniswap v2 and SushiSwap v2 on Ethereum.
 | `test_fork_taxTokenFullLifecycle` | liquidity → pool marked → trading closed → opened → buy with 3% tax, cooldown and max-tx limits → sell with 5% tax through the fee-on-transfer router call → 1% wallet tax → renounce → LP vesting lock (withdraw, extend, transfer) |
 | `test_fork_standardTokenTradesAndTimeLock` | standard token buys and sells; the LP time lock pays out nothing before the date, everything after; renounce |
 | `test_fork_secondExchangePoolAndLock` | a pool on SushiSwap is created and its real LP tokens locked (skipped on BNB Chain: no second v2 exchange there) |
+| `test_fork_aerodromePoolAndLock` (Base) | Aerodrome's volatile pool sits at the address the website computes; its LP is locked and withdrawn |
+| `test_fork_aerodromeTaxesTheFeeTransfer` (Base) | why tax tokens are off on Aerodrome: the pool's fee transfer to its fee contract is taxed, so the fee contract gets less than it credits |
 | `test_fork_guardianPausesNewCreations` | the guardian pauses new tokens (both factories) and new locks at once, existing tokens keep working, and resuming works |
 
 The testnet run (owner deploy on BSC testnet and Sepolia) is recorded under "Testnet deployments".

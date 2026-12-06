@@ -84,9 +84,41 @@ contract DeployScriptTest is Test {
         s.run();
     }
 
+    function test_proposedFeesTestnetsOnlyUntilApproved() public {
+        _env();
+        // Test networks of the TC-2 chains deploy with the proposed fees (paid in test coins)...
+        vm.chainId(84532);
+        DeployCrypyFactories.Deployed memory d = new DeployCrypyFactories().run();
+        assertEq(d.standardFactory.fee(), 0.03 ether);
+        vm.chainId(421614);
+        d = new DeployCrypyFactories().run();
+        assertEq(d.lock.maxFee(), 0.03 ether);
+        // ...but their mainnets are refused until the owner approves the fees.
+        uint256[2] memory mainnets = [uint256(8453), 42161];
+        for (uint256 i; i < 2; ++i) {
+            vm.chainId(mainnets[i]);
+            DeployCrypyFactories s = new DeployCrypyFactories();
+            assertFalse(s.feesApproved(mainnets[i]));
+            assertTrue(s.isMainnet(mainnets[i]));
+            vm.expectRevert(bytes("CRYPY: fees for this chain are proposed, not approved by the owner yet"));
+            s.run();
+        }
+        assertTrue(new DeployCrypyFactories().feesApproved(56));
+    }
+
+    function test_polygonRefusedByTheFeeCap() public {
+        _env();
+        DeployCrypyFactories s = new DeployCrypyFactories();
+        vm.expectRevert(bytes("CRYPY: Polygon needs a fee above the contracts' 1-coin cap (owner decision)"));
+        s.feesFor(137);
+        vm.chainId(80002);
+        vm.expectRevert(bytes("CRYPY: Polygon needs a fee above the contracts' 1-coin cap (owner decision)"));
+        s.run();
+    }
+
     function test_unknownChainRefused() public {
         _env();
-        vm.chainId(137);
+        vm.chainId(10);
         DeployCrypyFactories s = new DeployCrypyFactories();
         vm.expectRevert(bytes("CRYPY: unsupported chain"));
         s.run();

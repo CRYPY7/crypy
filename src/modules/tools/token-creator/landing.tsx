@@ -4,7 +4,12 @@ import { getTranslations } from "next-intl/server";
 import { Check } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { getChain } from "@/config/chains";
-import { TOKEN_CREATOR_CHAINS, TOKEN_CREATOR_FEES } from "@/config/token-creator";
+import {
+  TOKEN_CREATOR_CHAINS,
+  TOKEN_CREATOR_FEES,
+  TOKEN_CREATOR_MORE_CHAINS,
+  tcChainVisible,
+} from "@/config/token-creator";
 import type { ToolDefinition } from "@/config/tools";
 import type { Locale } from "@/i18n/locales";
 import { localePath } from "@/lib/routes";
@@ -61,7 +66,7 @@ export async function TokenCreatorLanding({ tool, locale }: { tool: ToolDefiniti
               </tr>
             </thead>
             <tbody>
-              {TOKEN_CREATOR_CHAINS.map((key) => {
+              {[...TOKEN_CREATOR_CHAINS, ...TOKEN_CREATOR_MORE_CHAINS].filter(tcChainVisible).map((key) => {
                 const fees = TOKEN_CREATOR_FEES[key];
                 const chain = getChain(key);
                 if (!fees || !chain) return null;

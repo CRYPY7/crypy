@@ -69,6 +69,33 @@ Last updated: 2026-12-06
 | Paid features Part 2: batch revoke (#11)                | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending       |
 | M3–M9                                                   | Planned (see DEVELOPMENT_ROADMAP.md)                                                               |
 
+## Token Creator and Token Lock: TC-2 prepared — Base and Arbitrum (2026-12-06, branch `token-creator`, local only)
+
+Nothing is deployed and nothing changes for visitors yet: a TC-2 network appears only once its addresses are in
+`tokenCreatorDeployments`.
+
+- **Networks:** Base and Arbitrum, plus the Base Sepolia, Arbitrum Sepolia and Polygon Amoy test networks (RPCs,
+  explorers, faucets, the testnet helper, wallet config and CSP).
+- **Exchanges:** each is checked on-chain (computed pool = the factory's getPair / getPool):
+  - Base: Uniswap v2 and Aerodrome
+  - Arbitrum: Uniswap v2 and Camelot v2
+  - Polygon: QuickSwap v2 and Uniswap v2
+  - Uniswap v3/v4 on Base and Arbitrum, shown as not lockable
+  - **Aerodrome:** LP is lockable, but tax tokens are off there. The pool's fee transfer gets taxed; a fork test proves it.
+- **Fees:** proposed, same as Ethereum (in ETH); owner to confirm. The deploy script refuses Base and Arbitrum mainnet
+  until `tc2FeesApproved`.
+- **Polygon is blocked by the contracts:** every fee is capped at 1 coin and 1 POL is ~$0.06. This is an owner
+  decision: a contract change plus a new audit, or no Polygon.
+- **Gas:** the 4 deploy transactions use 14.27M gas on Base and Arbitrum, about 0.00009 ETH and 0.0003 ETH that day.
+  No Glamsterdam-style repricing on these networks or their test networks.
+- **Tests:**
+  - fork tests: 24 passed, 3 skipped, on 5 networks
+  - forge test: 193 passed
+  - unit tests: 1070 passed with 4 workers
+- **Owner steps:** in MAINNET-LAUNCH.md section 10.
+- **Uncertain:** the Aerodrome, Camelot and QuickSwap "add liquidity" pages are app pages that answer any path. Those
+  links open the exchange's liquidity page and ask the user to paste the token address.
+
 ## Token Creator and Token Lock: mainnet launch prep (2026-12-06, branch `token-creator`, local only)
 
 Nothing was deployed or sent. All of this is local, and the owner signs every mainnet step.

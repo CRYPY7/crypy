@@ -2241,6 +2241,8 @@
           "notForTax": "Not for tax tokens",
           "taxConcentrated": "Tax tokens only work in v2-style pools: price-range pools (v3/v4) refuse tokens that arrive short of the amount sent, so sells would fail.",
           "concentratedNote": "{exchange} uses price-range positions (NFTs). CRYPY can't check them yet, so this step won't tick: your position shows on {exchange}.",
+          "solidlyLockNote": "{exchange} pays trading fees to liquidity providers separately. LP tokens held in a lock can't claim those fees until they are withdrawn.",
+          "taxSolidly": "Tax tokens are off on {exchange}: its pools send each trade's fee to a separate fee contract, the tax would be taken from that transfer too, and fee claims could fail.",
           "lockConcentrated": "Liquidity on {exchange} can't be locked in CRYPY yet. To lock your liquidity, choose a v2 exchange above.",
           "poolMore": "Using more than one exchange? Choose each one above and mark its pool too (up to 5 pools)."
         },
@@ -2282,6 +2284,9 @@
       "testnets": {
         "bsc-testnet": "BNB Chain Testnet",
         "sepolia": "Sepolia (Ethereum testnet)",
+        "base-sepolia": "Base Sepolia (Base testnet)",
+        "arbitrum-sepolia": "Arbitrum Sepolia (Arbitrum testnet)",
+        "polygon-amoy": "Polygon Amoy (Polygon testnet)",
         "badge": "Testnet",
         "notice": "Coins and tokens on a test network have no value. Use them only for trying things out.",
         "noTokenPage": "Test network tokens have no CRYPY token page, prices or portfolio entry. Open the token on the explorer instead.",
@@ -2292,7 +2297,10 @@
         "tag": "Test networks",
         "short": {
           "bsc-testnet": "BNB Chain",
-          "sepolia": "Sepolia"
+          "sepolia": "Sepolia",
+          "base-sepolia": "Base Sepolia",
+          "arbitrum-sepolia": "Arbitrum Sepolia",
+          "polygon-amoy": "Amoy"
         }
       },
       "networkHelp": {

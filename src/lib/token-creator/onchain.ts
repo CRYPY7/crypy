@@ -88,6 +88,9 @@ export function decodeTokenCreated(log: { topics: readonly string[]; data: strin
   }
 }
 
+/** The pool code hash of Uniswap v2 and its direct forks (QuickSwap v2 uses the same pool code). */
+const UNISWAP_V2_PAIR_HASH: Hex = "0x96e8ac4277198ff8b6f785478aa9a39f403cb768dd02cbee326c3e7da348845f";
+
 /** Uniswap v2-style exchanges where a new token usually gets its first pool, with the chain's wrapped coin. */
 export const V2_POOLS: Partial<
   Record<
@@ -124,11 +127,37 @@ export const V2_POOLS: Partial<
     wrapped: "0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14",
     wrappedSymbol: "WETH",
   },
+  // TC-2 (checked 2026-12-06): factory addresses from Uniswap's v2 deployments page and QuickSwap's docs; the computed
+  // WETH/USDC (WPOL/USDC) pool addresses match each factory's getPair on-chain.
+  base: {
+    exchange: "Uniswap v2",
+    factory: "0x8909Dc15e40173Ff4699343b6eB8132c65e18eC6",
+    initCodeHash: UNISWAP_V2_PAIR_HASH,
+    wrapped: "0x4200000000000000000000000000000000000006",
+    wrappedSymbol: "WETH",
+  },
+  arbitrum: {
+    exchange: "Uniswap v2",
+    factory: "0xf1D7CC64Fb4452F05c498126312eBE29f30Fbcf9",
+    initCodeHash: UNISWAP_V2_PAIR_HASH,
+    wrapped: "0x82aF49447D8a07e3bd95BD0d56f35241523fBab1",
+    wrappedSymbol: "WETH",
+  },
+  polygon: {
+    exchange: "QuickSwap v2",
+    factory: "0x5757371414417b8C6CAad45bAeF941aBc7d3Ab32",
+    initCodeHash: UNISWAP_V2_PAIR_HASH,
+    wrapped: "0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270",
+    wrappedSymbol: "WPOL",
+  },
 };
 
-/** The v2 pool address of tokenA/tokenB on an exchange (exists or not: it is fixed in advance by CREATE2). */
+/**
+ * The v2 pool address of tokenA/tokenB on an exchange (exists or not: it is fixed in advance by CREATE2).
+ * `solidly`: Aerodrome-style factories salt with (token0, token1, stable); CRYPY only uses their volatile pools.
+ */
 export function v2PairAddress(
-  exchange: { factory: `0x${string}`; initCodeHash: Hex },
+  exchange: { factory: `0x${string}`; initCodeHash: Hex; solidly?: boolean },
   tokenA: string,
   tokenB: string,
 ): `0x${string}` {
@@ -136,12 +165,16 @@ export function v2PairAddress(
     tokenA.toLowerCase() < tokenB.toLowerCase()
       ? [getAddress(tokenA), getAddress(tokenB)]
       : [getAddress(tokenB), getAddress(tokenA)];
-  return getContractAddress({
-    opcode: "CREATE2",
-    from: exchange.factory,
-    salt: keccak256(encodePacked(["address", "address"], [t0, t1])),
-    bytecodeHash: exchange.initCodeHash,
-  });
+  const salt = exchange.solidly
+    ? keccak256(encodePacked(["address", "address", "bool"], [t0, t1, false]))
+    : keccak256(encodePacked(["address", "address"], [t0, t1]));
+  return getContractAddress({ opcode: "CREATE2", from: exchange.factory, salt, bytecodeHash: exchange.initCodeHash });
+}
+
+/** CREATE2 code hash of an EIP-1167 minimal proxy (OpenZeppelin Clones) of `implementation`. */
+function cloneCodeHash(implementation: string): Hex {
+  const impl = implementation.toLowerCase().replace(/^0x/, "");
+  return keccak256(`0x3d602d80600a3d3981f3363d3d373d3d3d363d73${impl}5af43d82803e903d91602b57fd5bf3`);
 }
 
 /** The token's pool with the chain's wrapped coin on its main v2 exchange, or null on other chains. */
@@ -181,12 +214,25 @@ export interface DexOption {
   /** v2 only (CREATE2 pool address). */
   factory?: `0x${string}`;
   initCodeHash?: Hex;
+  /** Aerodrome-style pool (salt with "stable"; trading fees leave the pool for a separate fee contract). */
+  solidly?: boolean;
   prefill: boolean;
   url: (token: string) => string;
 }
 
+/**
+ * Whether a tax token can trade on the exchange. v3/v4 pools refuse tokens that arrive short of the amount sent.
+ * Aerodrome pools send each trade's fee to a separate fee contract: CRYPY's tax would be taken on that transfer too,
+ * leaving the fee contract short of what it owes, so liquidity providers' fee claims could fail.
+ */
+export function dexTakesTaxTokens(d: DexOption): boolean {
+  return d.kind === "v2" && !d.solidly;
+}
+
 const uniswapV2Url = (chain: string) => (token: string) =>
   `https://app.uniswap.org/positions/create/v2?chain=${chain}&currencyA=NATIVE&currencyB=${getAddress(token)}`;
+const uniswapPositionUrl = (chain: string) => (token: string) =>
+  `https://app.uniswap.org/positions/create?chain=${chain}&currencyA=NATIVE&currencyB=${getAddress(token)}`;
 const pancakeV2Url = (chain: string) => (token: string) =>
   `https://pancakeswap.finance/v2/add/BNB/${getAddress(token)}?chain=${chain}`;
 
@@ -231,8 +277,75 @@ export const DEXES: Partial<Record<TcChainKey, readonly DexOption[]>> = {
       name: "Uniswap v3 / v4",
       kind: "concentrated",
       prefill: true,
-      url: (token) =>
-        `https://app.uniswap.org/positions/create?chain=ethereum&currencyA=NATIVE&currencyB=${getAddress(token)}`,
+      url: uniswapPositionUrl("ethereum"),
+    },
+  ],
+  // TC-2 (checked 2026-12-06): addresses from each exchange's own docs (Uniswap v2 deployments, Camelot, QuickSwap,
+  // Aerodrome's contracts repository); each computed WETH/USDC pool matches the factory's getPair/getPool on-chain.
+  // Camelot's pool code hash was confirmed the same way. Aerodrome pools are minimal proxies of its Pool contract.
+  base: [
+    { id: "uniswap-v2", name: "Uniswap v2", kind: "v2", ...V2_POOLS.base, prefill: true, url: uniswapV2Url("base") },
+    {
+      id: "aerodrome",
+      name: "Aerodrome",
+      kind: "v2",
+      factory: "0x420DD381b31aEf6683db6B902084cB0FFECe40Da",
+      initCodeHash: cloneCodeHash("0xA4e46b4f701c62e14DF11B48dCe76A7d793CD6d7"),
+      solidly: true,
+      prefill: false,
+      url: () => "https://aerodrome.finance/deposit",
+    },
+    {
+      id: "uniswap-v3-v4",
+      name: "Uniswap v3 / v4",
+      kind: "concentrated",
+      prefill: true,
+      url: uniswapPositionUrl("base"),
+    },
+  ],
+  arbitrum: [
+    {
+      id: "uniswap-v2",
+      name: "Uniswap v2",
+      kind: "v2",
+      ...V2_POOLS.arbitrum,
+      prefill: true,
+      url: uniswapV2Url("arbitrum"),
+    },
+    {
+      id: "camelot-v2",
+      name: "Camelot v2",
+      kind: "v2",
+      factory: "0x6EcCab422D763aC031210895C81787E87B43A652",
+      initCodeHash: "0xa856464ae65f7619087bc369daaf7e387dae1e5af69cfa7935850ebf754b04c1",
+      prefill: false,
+      url: () => "https://app.camelot.exchange/liquidity",
+    },
+    {
+      id: "uniswap-v3-v4",
+      name: "Uniswap v3 / v4",
+      kind: "concentrated",
+      prefill: true,
+      url: uniswapPositionUrl("arbitrum"),
+    },
+  ],
+  polygon: [
+    {
+      id: "quickswap-v2",
+      name: "QuickSwap v2",
+      kind: "v2",
+      ...V2_POOLS.polygon,
+      prefill: false,
+      url: () => "https://dapp.quickswap.exchange/pool/v2",
+    },
+    {
+      id: "uniswap-v2",
+      name: "Uniswap v2",
+      kind: "v2",
+      factory: "0x9e5A52f57b3038F1B8EeE45F28b3C1967e22799C",
+      initCodeHash: UNISWAP_V2_PAIR_HASH,
+      prefill: true,
+      url: uniswapV2Url("polygon"),
     },
   ],
   "bsc-testnet": [
@@ -279,7 +392,11 @@ export function v2Pools(chain: string, token: string): DexPool[] {
           {
             dexId: d.id,
             exchange: d.name,
-            address: v2PairAddress({ factory: d.factory, initCodeHash: d.initCodeHash }, token, coin.wrapped),
+            address: v2PairAddress(
+              { factory: d.factory, initCodeHash: d.initCodeHash, solidly: d.solidly },
+              token,
+              coin.wrapped,
+            ),
             pairedWith: coin.wrappedSymbol,
           },
         ]

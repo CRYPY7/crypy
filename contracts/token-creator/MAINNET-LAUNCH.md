@@ -182,3 +182,68 @@ There is no "undo" for a deployed contract. These are the safety levers:
 - **A Safe owner device is lost:** use the other two owners to replace it in the Safe app. Nothing changes on the CRYPY contracts.
 - If a serious bug is found: pause, tell users on the site, fix it, get the fix reviewed, and deploy new factories through these same steps.
   Tokens created by the old factories stay as they are. The scanner keeps recognising them.
+
+---
+
+## 10. More networks (TC-2): Base and Arbitrum — prepared, not deployed
+
+Everything is ready on the website side. Each network appears on the site only once its addresses are in the config,
+so nothing changes for visitors until you deploy there. The contracts are the same files that were audited.
+
+**Fees: yours to confirm first.** The deploy script refuses Base (8453) and Arbitrum (42161) until you approve their
+fees. Proposed: the same as Ethereum, paid in ETH:
+
+| Network | Standard token | Tax token | Lock |
+|---|---|---|---|
+| Base / Base Sepolia | 0.03 ETH (max 0.06) | 0.05 ETH (max 0.1) | 0.015 ETH (max 0.03) |
+| Arbitrum / Arbitrum Sepolia | 0.03 ETH (max 0.06) | 0.05 ETH (max 0.1) | 0.015 ETH (max 0.03) |
+
+To approve them, change `tc2FeesApproved` to `true` in `script/DeployCrypyFactories.s.sol`. If you want other fees,
+say which before you deploy, because the maximums are fixed forever.
+
+**Polygon is not possible with these contracts.** Every fee is capped at 1 coin (`ABSOLUTE_MAX_FEE`), and 1 POL was
+about $0.06 on 2026-12-06. A fee like the other networks' (about $45) would need a contract change and a new audit.
+The script refuses Polygon and Amoy with that reason. The website already knows Polygon's exchanges (QuickSwap v2,
+Uniswap v2), in case you decide to change the contracts later.
+
+**Order:**
+
+1. **Test networks first.** Deploy on Base Sepolia and Arbitrum Sepolia, the same way you did on BSC testnet and Sepolia
+   (keystore is fine for testnets). Their fees are the proposed ones, paid in test coins.
+   - RPCs: `https://base-sepolia-rpc.publicnode.com`, `https://arbitrum-sepolia-rpc.publicnode.com`.
+   - Faucets:
+     - Base Sepolia: Coinbase (portal.cdp.coinbase.com), Alchemy, QuickNode.
+     - Arbitrum Sepolia: Alchemy, QuickNode.
+   - No official Uniswap v2-style exchange is listed on these two test networks, so test creating and locking tokens
+     there. Liquidity can be tested on BSC testnet or Sepolia.
+2. Put the addresses and deploy blocks in `tokenCreatorDeployments` (`src/config/token-creator.ts`). The rows for
+   `base-sepolia` and `arbitrum-sepolia` are already there, empty.
+3. **Mainnet:** 2-of-3 Safes on Base and Arbitrum. Approve the fees. Dry run, then deploy from the hardware wallet.
+   Read-only checks and Sourcify, as in sections 5–6.
+   - RPCs: `https://base-rpc.publicnode.com`, `https://arbitrum-one-rpc.publicnode.com`.
+4. Fill the `base` and `arbitrum` rows in `tokenCreatorDeployments`. The networks then appear in the Token Creator and
+   the Token Lock.
+
+**Cost (measured 2026-12-06 with each network's own gas estimate; nothing sent):**
+- Deploying the 4 contracts takes 14.27 million gas on Base and Arbitrum, the same as BNB Chain.
+- At that day's prices:
+  - Base: about 0.00009 ETH (0.006 gwei, plus a tiny L1 data fee).
+  - Arbitrum: about 0.0003 ETH (0.02 gwei).
+- Keep 0.005 ETH in the deployer wallet on each.
+- Base Sepolia and Arbitrum Sepolia charge exactly the same gas. Neither these L2s nor their test networks run a
+  Glamsterdam-style repricing today, and none has a date announced (checked 2026-12-06). Ethereum's repricing does not
+  change them.
+
+**Exchanges the result page offers** (addresses from each exchange's own docs, each checked on-chain):
+
+| Network | Exchange | Lockable LP | Tax tokens |
+|---|---|---|---|
+| Base | Uniswap v2 (recommended) | yes | yes |
+| Base | Aerodrome (volatile pools) | yes; locked LP can't claim Aerodrome's trading fees until withdrawn | no: the pool's fee transfer gets taxed (proven in the fork test) |
+| Base | Uniswap v3/v4 | no (NFT positions) | no |
+| Arbitrum | Uniswap v2 (recommended) | yes | yes |
+| Arbitrum | Camelot v2 | yes | yes |
+| Arbitrum | Uniswap v3/v4 | no | no |
+
+Fork tests (`FOUNDRY_PROFILE=fork forge test`) now also run on copies of Base (Uniswap v2, Aerodrome) and Arbitrum
+(Uniswap v2, Camelot v2).

@@ -2241,6 +2241,8 @@
           "notForTax": "不适用于带税代币",
           "taxConcentrated": "带税代币只能在 v2 类池子中使用：价格区间池子（v3/v4）会拒绝到账数量少于发送数量的代币，因此卖出会失败。",
           "concentratedNote": "{exchange} 使用价格区间头寸（NFT）。CRYPY 暂时无法检查它们，所以此步骤不会打勾：您的头寸会显示在 {exchange} 上。",
+          "solidlyLockNote": "{exchange} 会单独向流动性提供者支付交易手续费。锁仓中的 LP 代币在提取之前无法领取这些手续费。",
+          "taxSolidly": "带税代币无法在 {exchange} 上使用：其资金池会把每笔交易的手续费转到单独的手续费合约，这笔转账也会被扣税，手续费领取可能失败。",
           "lockConcentrated": "{exchange} 上的流动性暂时无法在 CRYPY 中锁定。要锁定流动性，请在上方选择 v2 交易所。",
           "poolMore": "使用多个交易所？请在上方逐个选择，并分别标记其池子（最多 5 个池子）。"
         },
@@ -2282,6 +2284,9 @@
       "testnets": {
         "bsc-testnet": "BNB Chain Testnet",
         "sepolia": "Sepolia（Ethereum 测试网）",
+        "base-sepolia": "Base Sepolia（Base 测试网）",
+        "arbitrum-sepolia": "Arbitrum Sepolia（Arbitrum 测试网）",
+        "polygon-amoy": "Polygon Amoy（Polygon 测试网）",
         "badge": "测试网",
         "notice": "测试网上的币和代币没有价值。仅用于试用。",
         "noTokenPage": "测试网代币没有 CRYPY 代币页面、价格或资产组合记录。请改在区块浏览器上打开该代币。",
@@ -2292,7 +2297,10 @@
         "tag": "测试网",
         "short": {
           "bsc-testnet": "BNB Chain",
-          "sepolia": "Sepolia"
+          "sepolia": "Sepolia",
+          "base-sepolia": "Base Sepolia",
+          "arbitrum-sepolia": "Arbitrum Sepolia",
+          "polygon-amoy": "Amoy"
         }
       },
       "networkHelp": {

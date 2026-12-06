@@ -2241,6 +2241,8 @@
           "notForTax": "Não serve para tokens com taxas",
           "taxConcentrated": "Tokens com taxas só funcionam em pools do tipo v2: pools de faixa de preço (v3/v4) recusam tokens que chegam com menos que a quantidade enviada, então as vendas falhariam.",
           "concentratedNote": "A {exchange} usa posições de faixa de preço (NFTs). O CRYPY ainda não consegue verificá-las, então este passo não vai ser marcado: sua posição aparece na {exchange}.",
+          "solidlyLockNote": "A {exchange} paga as taxas de negociação aos provedores de liquidez separadamente. LP tokens guardados em um bloqueio não podem resgatar essas taxas até serem sacados.",
+          "taxSolidly": "Tokens com taxa ficam desativados na {exchange}: os pools enviam a taxa de cada negociação para um contrato separado, a taxa do token também seria cobrada nessa transferência e os resgates de taxas poderiam falhar.",
           "lockConcentrated": "A liquidez na {exchange} ainda não pode ser bloqueada no CRYPY. Para bloquear sua liquidez, escolha uma exchange v2 acima.",
           "poolMore": "Vai usar mais de uma exchange? Escolha cada uma acima e marque o pool dela também (até 5 pools)."
         },
@@ -2282,6 +2284,9 @@
       "testnets": {
         "bsc-testnet": "BNB Chain Testnet",
         "sepolia": "Sepolia (testnet da Ethereum)",
+        "base-sepolia": "Base Sepolia (testnet da Base)",
+        "arbitrum-sepolia": "Arbitrum Sepolia (testnet da Arbitrum)",
+        "polygon-amoy": "Polygon Amoy (testnet da Polygon)",
         "badge": "Testnet",
         "notice": "Moedas e tokens em uma rede de teste não têm valor. Use-os só para fazer testes.",
         "noTokenPage": "Tokens de redes de teste não têm página de token, preços nem entrada no portfólio do CRYPY. Abra o token no explorador.",
@@ -2292,7 +2297,10 @@
         "tag": "Redes de teste",
         "short": {
           "bsc-testnet": "BNB Chain",
-          "sepolia": "Sepolia"
+          "sepolia": "Sepolia",
+          "base-sepolia": "Base Sepolia",
+          "arbitrum-sepolia": "Arbitrum Sepolia",
+          "polygon-amoy": "Amoy"
         }
       },
       "networkHelp": {

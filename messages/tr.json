@@ -2241,6 +2241,8 @@
           "notForTax": "Vergili tokenlar için değil",
           "taxConcentrated": "Vergili tokenlar yalnızca v2 tarzı havuzlarda çalışır: fiyat aralığı havuzları (v3/v4) gönderilen miktardan eksik gelen tokenları reddeder, bu yüzden satışlar başarısız olur.",
           "concentratedNote": "{exchange} fiyat aralığı pozisyonları (NFT'ler) kullanır. CRYPY bunları henüz kontrol edemez, bu yüzden bu adım işaretlenmez: pozisyonunuz {exchange} üzerinde görünür.",
+          "solidlyLockNote": "{exchange}, işlem ücretlerini likidite sağlayıcılarına ayrıca öder. Kilitteki LP tokenları, çekilene kadar bu ücretleri talep edemez.",
+          "taxSolidly": "Vergili tokenlar {exchange} üzerinde kapalıdır: havuzları her işlemin ücretini ayrı bir ücret sözleşmesine gönderir, vergi bu transferden de alınır ve ücret talepleri başarısız olabilir.",
           "lockConcentrated": "{exchange} üzerindeki likidite henüz CRYPY'de kilitlenemez. Likiditenizi kilitlemek için yukarıdan bir v2 borsası seçin.",
           "poolMore": "Birden fazla borsa mı kullanıyorsunuz? Her birini yukarıdan seçin ve onun havuzunu da işaretleyin (en fazla 5 havuz)."
         },
@@ -2282,6 +2284,9 @@
       "testnets": {
         "bsc-testnet": "BNB Chain Testnet",
         "sepolia": "Sepolia (Ethereum testnet)",
+        "base-sepolia": "Base Sepolia (Base testnet)",
+        "arbitrum-sepolia": "Arbitrum Sepolia (Arbitrum testnet)",
+        "polygon-amoy": "Polygon Amoy (Polygon testnet)",
         "badge": "Testnet",
         "notice": "Bir test ağındaki coin'lerin ve tokenların hiçbir değeri yoktur. Bunları yalnızca deneme yapmak için kullanın.",
         "noTokenPage": "Test ağı tokenlarının CRYPY token sayfası, fiyatı veya portföy kaydı yoktur. Bunun yerine tokenı gezginde açın.",
@@ -2292,7 +2297,10 @@
         "tag": "Test ağları",
         "short": {
           "bsc-testnet": "BNB Chain",
-          "sepolia": "Sepolia"
+          "sepolia": "Sepolia",
+          "base-sepolia": "Base Sepolia",
+          "arbitrum-sepolia": "Arbitrum Sepolia",
+          "polygon-amoy": "Amoy"
         }
       },
       "networkHelp": {

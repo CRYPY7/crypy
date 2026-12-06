@@ -1,15 +1,29 @@
 import { createConfig, createStorage, fallback, http } from "wagmi";
-import { arbitrum, avalanche, base, bsc, bscTestnet, linea, mainnet, optimism, polygon, sepolia } from "wagmi/chains";
+import {
+  arbitrum,
+  arbitrumSepolia,
+  avalanche,
+  base,
+  baseSepolia,
+  bsc,
+  bscTestnet,
+  linea,
+  mainnet,
+  optimism,
+  polygon,
+  polygonAmoy,
+  sepolia,
+} from "wagmi/chains";
 import { injected } from "wagmi/connectors/injected";
 import { walletConnect } from "wagmi/connectors/walletConnect";
 import { type ChainKey, chains } from "@/config/chains";
 import { publicEnv } from "@/config/env";
-import { testnetConfig } from "@/config/token-creator";
+import { type TestnetKey, testnetConfig } from "@/config/token-creator";
 
 const rpc = (key: ChainKey) => chains.find((chain) => chain.key === key)?.publicRpcUrls[0];
 
 /** Test networks: every public RPC in turn, so one node being down doesn't stop a trial. */
-const testnetTransport = (key: "bsc-testnet" | "sepolia") =>
+const testnetTransport = (key: TestnetKey) =>
   fallback((testnetConfig(key)?.publicRpcUrls ?? []).map((url) => http(url)));
 
 /**
@@ -21,9 +35,23 @@ const testnetTransport = (key: "bsc-testnet" | "sepolia") =>
 export function createWalletConfig() {
   const projectId = publicEnv.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID;
   return createConfig({
-    // The two test networks are here only so the Token Creator / Token Lock can switch to them when the server's
+    // The test networks are here only so the Token Creator / Token Lock can switch to them when the server's
     // TOKEN_CREATOR_TESTNETS setting offers them; no other part of the site asks for them.
-    chains: [mainnet, bsc, base, arbitrum, polygon, optimism, avalanche, linea, bscTestnet, sepolia],
+    chains: [
+      mainnet,
+      bsc,
+      base,
+      arbitrum,
+      polygon,
+      optimism,
+      avalanche,
+      linea,
+      bscTestnet,
+      sepolia,
+      baseSepolia,
+      arbitrumSepolia,
+      polygonAmoy,
+    ],
     multiInjectedProviderDiscovery: true,
     connectors: [
       injected({ shimDisconnect: true }),
@@ -53,6 +81,9 @@ export function createWalletConfig() {
       [linea.id]: http(rpc("linea")),
       [bscTestnet.id]: testnetTransport("bsc-testnet"),
       [sepolia.id]: testnetTransport("sepolia"),
+      [baseSepolia.id]: testnetTransport("base-sepolia"),
+      [arbitrumSepolia.id]: testnetTransport("arbitrum-sepolia"),
+      [polygonAmoy.id]: testnetTransport("polygon-amoy"),
     },
     storage: createStorage({ storage: typeof window === "undefined" ? undefined : window.localStorage, key: "crypy" }),
     // "ssr: true" makes wagmi restore sessions after rendering, avoiding render-time state updates.

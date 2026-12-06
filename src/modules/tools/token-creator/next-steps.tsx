@@ -7,7 +7,7 @@ import { type ReactNode, useState } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
 import type { TcChainKey } from "@/config/token-creator";
 import { shortenId } from "@/lib/format/amount";
-import { type DexOption, dexOptions, v2Pools } from "@/lib/token-creator/onchain";
+import { type DexOption, dexOptions, dexTakesTaxTokens, v2Pools } from "@/lib/token-creator/onchain";
 import { cn } from "@/lib/utils";
 import type { CreateStep, TokenOwnerAction } from "@/wallets/types";
 import { useWallet } from "@/wallets/wallet-root";
@@ -73,7 +73,7 @@ export function NextSteps({
   // answer; the server only says which of these pools are marked and hold liquidity.
   const dexes = dexOptions(chain);
   const myPools = v2Pools(chain, token);
-  const usable = dexes.filter((d) => kind !== "tax" || d.kind === "v2");
+  const usable = dexes.filter((d) => kind !== "tax" || dexTakesTaxTokens(d));
   const [dexId, setDexId] = useState(() => (usable.find((d) => liquidity[d.id] === true) ?? usable[0])?.id ?? "");
   const dex = usable.find((d) => d.id === dexId) ?? usable[0];
   const chosenPool = myPools.find((p) => p.dexId === dex?.id) ?? null;
@@ -159,6 +159,7 @@ export function NextSteps({
         <>
           <p>{fill(s.liquidityText, { coin: nativeSymbol, exchange })}</p>
           {dex.kind === "concentrated" && <p>{fill(s.concentratedNote, { exchange })}</p>}
+          {dex.solidly && <p>{fill(s.solidlyLockNote, { exchange })}</p>}
           {!dex.prefill && <p>{fill(s.liquidityManual, { exchange })}</p>}
           {
             <>
@@ -336,7 +337,7 @@ function DexChooser({
       </legend>
       <div className="grid gap-2 sm:grid-cols-2">
         {dexes.map((d, i) => {
-          const off = taxToken && d.kind === "concentrated";
+          const off = taxToken && !dexTakesTaxTokens(d);
           const chips = [
             ...(i === 0 ? [{ text: s.recommended, tone: "bg-primary/12 text-primary" }] : []),
             ...(liquidity[d.id] === true ? [{ text: s.hasLiquidity, tone: "bg-low/15 text-low" }] : []),
@@ -380,6 +381,11 @@ function DexChooser({
       </div>
       {taxToken && dexes.some((d) => d.kind === "concentrated") && (
         <p className="text-xs text-muted-foreground">{s.taxConcentrated}</p>
+      )}
+      {taxToken && dexes.some((d) => d.solidly) && (
+        <p className="text-xs text-muted-foreground">
+          {fill(s.taxSolidly, { exchange: dexes.find((d) => d.solidly)!.name })}
+        </p>
       )}
     </fieldset>
   );

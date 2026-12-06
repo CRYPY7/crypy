@@ -2241,6 +2241,8 @@
           "notForTax": "Không dành cho token có thuế",
           "taxConcentrated": "Token có thuế chỉ hoạt động trong pool kiểu v2: pool theo khoảng giá (v3/v4) từ chối token đến thiếu so với số lượng đã gửi, nên lệnh bán sẽ thất bại.",
           "concentratedNote": "{exchange} dùng vị thế theo khoảng giá (NFT). CRYPY chưa kiểm tra được chúng, nên bước này sẽ không được tích: vị thế của bạn hiển thị trên {exchange}.",
+          "solidlyLockNote": "{exchange} trả phí giao dịch cho nhà cung cấp thanh khoản riêng. LP token đang bị khóa không thể nhận các khoản phí đó cho đến khi được rút ra.",
+          "taxSolidly": "Token có thuế không dùng được trên {exchange}: pool của sàn gửi phí của mỗi giao dịch sang một hợp đồng phí riêng, thuế cũng sẽ bị trừ ở lần chuyển đó và việc nhận phí có thể thất bại.",
           "lockConcentrated": "Thanh khoản trên {exchange} chưa thể khóa trong CRYPY. Để khóa thanh khoản, hãy chọn một sàn v2 ở trên.",
           "poolMore": "Dùng nhiều hơn một sàn? Hãy chọn từng sàn ở trên và đánh dấu cả pool của nó (tối đa 5 pool)."
         },
@@ -2282,6 +2284,9 @@
       "testnets": {
         "bsc-testnet": "BNB Chain Testnet",
         "sepolia": "Sepolia (testnet của Ethereum)",
+        "base-sepolia": "Base Sepolia (testnet của Base)",
+        "arbitrum-sepolia": "Arbitrum Sepolia (testnet của Arbitrum)",
+        "polygon-amoy": "Polygon Amoy (testnet của Polygon)",
         "badge": "Testnet",
         "notice": "Coin và token trên mạng thử nghiệm không có giá trị. Chỉ dùng chúng để thử nghiệm.",
         "noTokenPage": "Token trên mạng thử nghiệm không có trang token, giá hay mục danh mục đầu tư trên CRYPY. Hãy mở token trên trình khám phá thay thế.",
@@ -2292,7 +2297,10 @@
         "tag": "Mạng thử nghiệm",
         "short": {
           "bsc-testnet": "BNB Chain",
-          "sepolia": "Sepolia"
+          "sepolia": "Sepolia",
+          "base-sepolia": "Base Sepolia",
+          "arbitrum-sepolia": "Arbitrum Sepolia",
+          "polygon-amoy": "Amoy"
         }
       },
       "networkHelp": {

@@ -58,6 +58,14 @@ interface IV2Factory {
     function getPair(address a, address b) external view returns (address);
 }
 
+/// @dev Fork tests only: the TC-2 fees are still "proposed", so the real script refuses those mainnets. On a local
+///      fork (nothing is sent) the same script runs with the proposed fees, to measure and test them.
+contract ForkDeployScript is DeployCrypyFactories {
+    function feesApproved(uint256) public pure override returns (bool) {
+        return true;
+    }
+}
+
 /// @dev Fork tests against the REAL exchanges on BNB Chain and Ethereum mainnet. Nothing is sent to any chain:
 ///      the fork is a local copy (read from a public RPC); every transaction runs only in the test EVM.
 ///      The contracts are deployed on the fork with the real deploy script (Safe and treasury are stand-ins
@@ -65,7 +73,8 @@ interface IV2Factory {
 ///
 ///        FOUNDRY_PROFILE=fork forge test
 ///
-///      RPCs: BSC_RPC_URL / ETH_RPC_URL, else free public nodes. Without a reachable RPC the tests are skipped.
+///      RPCs: BSC_RPC_URL / ETH_RPC_URL / BASE_RPC_URL / ARB_RPC_URL, else free public nodes. Without a reachable
+///      RPC the tests are skipped.
 abstract contract CrypyForkBase is Test {
     struct Dex {
         string name;
@@ -112,7 +121,7 @@ abstract contract CrypyForkBase is Test {
         vm.setEnv("CRYPY_SAFE", vm.toString(safe));
         vm.setEnv("CRYPY_TREASURY", vm.toString(address(treasury)));
         vm.setEnv("CRYPY_PASS_SIGNER", vm.toString(address(0)));
-        DeployCrypyFactories script = new DeployCrypyFactories();
+        DeployCrypyFactories script = new ForkDeployScript();
         d = script.run();
 
         // Plain wallets: on a real chain a well-known test address can hold code (it once forwarded coins here).
@@ -522,5 +531,208 @@ contract CrypyForkEthereum is CrypyForkBase {
 
     function liquidityCoin() internal pure override returns (uint256) {
         return 2 ether; // ETH
+    }
+}
+
+contract CrypyForkBaseChain is CrypyForkBase {
+    function rpcEnv() internal pure override returns (string memory) {
+        return "BASE_RPC_URL";
+    }
+
+    function defaultRpc() internal pure override returns (string memory) {
+        return "https://base-rpc.publicnode.com";
+    }
+
+    function chainId() internal pure override returns (uint256) {
+        return 8453;
+    }
+
+    function mainDex() internal pure override returns (Dex memory) {
+        // Uniswap v2 on Base (Uniswap's v2 deployments page).
+        return Dex({
+            name: "Uniswap v2",
+            router: IV2Router(0x4752ba5DBc23f44D87826276BF6Fd6b1C372aD24),
+            initCodeHash: 0x96e8ac4277198ff8b6f785478aa9a39f403cb768dd02cbee326c3e7da348845f
+        });
+    }
+
+    /// @dev Aerodrome has its own router shape; it is tested in CrypyForkAerodrome below.
+    function otherDex() internal pure override returns (Dex memory) {
+        return Dex({name: "", router: IV2Router(address(0)), initCodeHash: bytes32(0)});
+    }
+
+    function liquidityCoin() internal pure override returns (uint256) {
+        return 2 ether; // ETH
+    }
+}
+
+contract CrypyForkArbitrum is CrypyForkBase {
+    function rpcEnv() internal pure override returns (string memory) {
+        return "ARB_RPC_URL";
+    }
+
+    function defaultRpc() internal pure override returns (string memory) {
+        return "https://arbitrum-one-rpc.publicnode.com";
+    }
+
+    function chainId() internal pure override returns (uint256) {
+        return 42161;
+    }
+
+    function mainDex() internal pure override returns (Dex memory) {
+        return Dex({
+            name: "Uniswap v2",
+            router: IV2Router(0x4752ba5DBc23f44D87826276BF6Fd6b1C372aD24),
+            initCodeHash: 0x96e8ac4277198ff8b6f785478aa9a39f403cb768dd02cbee326c3e7da348845f
+        });
+    }
+
+    function otherDex() internal pure override returns (Dex memory) {
+        // Camelot AMM v2 (Camelot's docs); its pool code hash was confirmed against getPair on-chain.
+        return Dex({
+            name: "Camelot v2",
+            router: IV2Router(0xc873fEcbd354f5A56E00E710B90EF4201db2448d),
+            initCodeHash: 0xa856464ae65f7619087bc369daaf7e387dae1e5af69cfa7935850ebf754b04c1
+        });
+    }
+
+    function liquidityCoin() internal pure override returns (uint256) {
+        return 2 ether; // ETH
+    }
+}
+
+interface IAeroRouter {
+    struct Route {
+        address from;
+        address to;
+        bool stable;
+        address factory;
+    }
+
+    function addLiquidityETH(
+        address token,
+        bool stable,
+        uint256 amountTokenDesired,
+        uint256 amountTokenMin,
+        uint256 amountETHMin,
+        address to,
+        uint256 deadline
+    ) external payable returns (uint256 amountToken, uint256 amountETH, uint256 liquidity);
+
+    function swapExactTokensForETHSupportingFeeOnTransferTokens(
+        uint256 amountIn,
+        uint256 amountOutMin,
+        Route[] calldata routes,
+        address to,
+        uint256 deadline
+    ) external;
+
+    function swapExactETHForTokensSupportingFeeOnTransferTokens(
+        uint256 amountOutMin,
+        Route[] calldata routes,
+        address to,
+        uint256 deadline
+    ) external payable;
+}
+
+interface IAeroFactory {
+    function getPool(address a, address b, bool stable) external view returns (address);
+    function implementation() external view returns (address);
+}
+
+interface IAeroPool {
+    function poolFees() external view returns (address);
+    function claimable0(address) external view returns (uint256);
+    function claimable1(address) external view returns (uint256);
+    function token0() external view returns (address);
+}
+
+/// @dev Aerodrome on a Base fork: volatile pool address as the website computes it, LP lock, and why tax tokens are
+///      kept off Aerodrome (the pool's fee transfer to its fee contract is taxed like any other transfer).
+contract CrypyForkAerodrome is CrypyForkBaseChain {
+    IAeroRouter internal constant AERO = IAeroRouter(0xcF77a3Ba9A5CA399B7c97c74d54e5b1Beb874E43);
+    IAeroFactory internal constant AERO_FACTORY = IAeroFactory(0x420DD381b31aEf6683db6B902084cB0FFECe40Da);
+    address internal constant WETH_BASE = 0x4200000000000000000000000000000000000006;
+
+    function aeroPool(address token) internal view returns (address) {
+        (address t0, address t1) = token < WETH_BASE ? (token, WETH_BASE) : (WETH_BASE, token);
+        bytes32 initHash = keccak256(
+            abi.encodePacked(
+                hex"3d602d80600a3d3981f3363d3d373d3d3d363d73",
+                AERO_FACTORY.implementation(),
+                hex"5af43d82803e903d91602b57fd5bf3"
+            )
+        );
+        bytes32 salt = keccak256(abi.encodePacked(t0, t1, false));
+        return address(
+            uint160(uint256(keccak256(abi.encodePacked(hex"ff", address(AERO_FACTORY), salt, initHash))))
+        );
+    }
+
+    function aeroAdd(address token, uint256 tokens) internal returns (address pool, uint256 lp) {
+        vm.startPrank(creator);
+        IERC20(token).approve(address(AERO), tokens);
+        (,, lp) = AERO.addLiquidityETH{value: 1 ether}(token, false, tokens, 0, 0, creator, block.timestamp);
+        vm.stopPrank();
+        pool = AERO_FACTORY.getPool(token, WETH_BASE, false);
+        assertEq(pool, aeroPool(token), "Aerodrome pool address differs from the website's CREATE2 math");
+        assertEq(IERC20(pool).balanceOf(creator), lp);
+    }
+
+    function test_fork_aerodromePoolAndLock() public onFork {
+        uint256 fee = d.standardFactory.fee();
+        vm.prank(creator);
+        address token = d.standardFactory.createToken{value: fee}(
+            params("Dune Coin", "DUNE"), keccak256("aero"), noPass()
+        );
+        (address pool, uint256 lp) = aeroAdd(token, (SUPPLY * UNIT) / 4);
+        uint256 lockFee = d.lock.fee();
+        uint256 end = block.timestamp + 7 days;
+        vm.startPrank(creator);
+        IERC20(pool).approve(address(d.lock), lp);
+        uint256 id = d.lock.createLock{value: lockFee}(pool, lp, creator, end, end, noPass());
+        vm.stopPrank();
+        assertEq(d.lock.totalLocked(pool), lp);
+        vm.warp(end);
+        vm.prank(creator);
+        assertEq(d.lock.withdraw(id), lp);
+    }
+
+    function test_fork_aerodromeTaxesTheFeeTransfer() public onFork {
+        uint256 fee = d.taxFactory.fee();
+        TaxConfig memory c = taxConfig();
+        c.cooldown = 0;
+        vm.prank(creator);
+        address token = d.taxFactory.createToken{value: fee}(
+            params("Mesa Coin", "MESA"), c, keccak256("aerotax"), noPass()
+        );
+        (address pool,) = aeroAdd(token, (SUPPLY * UNIT) / 4);
+        vm.startPrank(creator);
+        CrypyTaxToken(token).setPool(pool, true);
+        CrypyTaxToken(token).openTrading();
+        vm.stopPrank();
+
+        // Alice buys, then sells: the pool's 0.3% fee in the token goes to its fee contract, and the token taxes it.
+        IAeroRouter.Route[] memory buy = new IAeroRouter.Route[](1);
+        buy[0] = IAeroRouter.Route(WETH_BASE, token, false, address(AERO_FACTORY));
+        vm.prank(alice);
+        AERO.swapExactETHForTokensSupportingFeeOnTransferTokens{value: 0.01 ether}(
+            0, buy, alice, block.timestamp
+        );
+        uint256 amount = IERC20(token).balanceOf(alice) / 2;
+        address poolFees = IAeroPool(pool).poolFees();
+        uint256 before = IERC20(token).balanceOf(poolFees);
+        IAeroRouter.Route[] memory sell = new IAeroRouter.Route[](1);
+        sell[0] = IAeroRouter.Route(token, WETH_BASE, false, address(AERO_FACTORY));
+        vm.startPrank(alice);
+        IERC20(token).approve(address(AERO), amount);
+        AERO.swapExactTokensForETHSupportingFeeOnTransferTokens(amount, 0, sell, alice, block.timestamp);
+        vm.stopPrank();
+        uint256 received = IERC20(token).balanceOf(poolFees) - before;
+        // The pool sent its fee (30 bps of what arrived after the 5% sell tax), but the fee contract got less:
+        // the transfer out of the marked pool counts as a buy and pays the 3% buy tax.
+        uint256 arrived = (amount * 9500) / 10_000;
+        uint256 poolFee = (arrived * 30) / 10_000;
+        assertLt(received, poolFee, "fee contract should receive less than the pool credited");
     }
 }

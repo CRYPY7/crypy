@@ -33,7 +33,7 @@ describe("Token Creator result page helpers", () => {
     expect(addLiquidityUrl("bsc", TOKEN)).toContain("?chain=bsc");
     expect(addLiquidityUrl("sepolia", TOKEN)).toContain("chain=sepolia");
     expect(addLiquidityUrl("ethereum", TOKEN)).toContain(`currencyB=${checksummed}`);
-    expect(addLiquidityUrl("base", TOKEN)).toBeNull();
+    expect(addLiquidityUrl("optimism", TOKEN)).toBeNull();
   });
 
   it("only nudge a verification that is due, so reloading the page sends nothing extra", async () => {

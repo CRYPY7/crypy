@@ -14,7 +14,7 @@ import { type ChainKey, getChainByEvmId } from "./chains";
  * site-wide chain list (config/chains.ts), so no other tool, price, portfolio or search ever sees them. The server
  * offers them only when TOKEN_CREATOR_TESTNETS=on (server/token-creator/networks.ts); off by default.
  */
-export type TestnetKey = "bsc-testnet" | "sepolia";
+export type TestnetKey = "bsc-testnet" | "sepolia" | "base-sepolia" | "arbitrum-sepolia" | "polygon-amoy";
 /** A network the Token Creator can know: a site chain or one of its test networks. */
 export type TcChainKey = ChainKey | TestnetKey;
 
@@ -82,6 +82,52 @@ export const TOKEN_CREATOR_TESTNETS: readonly TestnetConfig[] = [
       { name: "Alchemy", url: "https://www.alchemy.com/faucets/ethereum-sepolia" },
     ],
   },
+  // TC-2 test networks (added 2026-12-06). Shown only once the owner has deployed CRYPY's contracts there
+  // (`tcChainVisible`). None of them has an official Uniswap v2-style exchange listed in the exchanges' own docs, so
+  // their trials cover creating and locking tokens; adding liquidity is tried on BNB Chain Testnet or Sepolia.
+  {
+    key: "base-sepolia",
+    evmChainId: 84532,
+    name: "Base Sepolia",
+    mainnet: "base",
+    nativeSymbol: "SepoliaETH",
+    nativeDecimals: 18,
+    explorer: { name: "BaseScan Sepolia", url: "https://sepolia.basescan.org" },
+    publicRpcUrls: ["https://base-sepolia-rpc.publicnode.com", "https://sepolia.base.org"],
+    faucets: [
+      { name: "Coinbase", url: "https://portal.cdp.coinbase.com/products/faucet" },
+      { name: "Alchemy", url: "https://www.alchemy.com/faucets/base-sepolia" },
+      { name: "QuickNode", url: "https://faucet.quicknode.com/base/sepolia" },
+    ],
+  },
+  {
+    key: "arbitrum-sepolia",
+    evmChainId: 421614,
+    name: "Arbitrum Sepolia",
+    mainnet: "arbitrum",
+    nativeSymbol: "SepoliaETH",
+    nativeDecimals: 18,
+    explorer: { name: "Arbiscan Sepolia", url: "https://sepolia.arbiscan.io" },
+    publicRpcUrls: ["https://arbitrum-sepolia-rpc.publicnode.com", "https://sepolia-rollup.arbitrum.io/rpc"],
+    faucets: [
+      { name: "Alchemy", url: "https://www.alchemy.com/faucets/arbitrum-sepolia" },
+      { name: "QuickNode", url: "https://faucet.quicknode.com/arbitrum/sepolia" },
+    ],
+  },
+  {
+    key: "polygon-amoy",
+    evmChainId: 80002,
+    name: "Polygon Amoy",
+    mainnet: "polygon",
+    nativeSymbol: "POL",
+    nativeDecimals: 18,
+    explorer: { name: "PolygonScan Amoy", url: "https://amoy.polygonscan.com" },
+    publicRpcUrls: ["https://polygon-amoy-bor-rpc.publicnode.com", "https://rpc-amoy.polygon.technology"],
+    faucets: [
+      { name: "Polygon", url: "https://faucet.polygon.technology/" },
+      { name: "Alchemy", url: "https://www.alchemy.com/faucets/polygon-amoy" },
+    ],
+  },
 ];
 
 export function testnetConfig(key: string): TestnetConfig | undefined {
@@ -126,6 +172,11 @@ export const tokenCreatorDeployments: readonly TokenCreatorDeployment[] = [
     timelock: "0x725034baD3a164A731BDe252a6344eE56fe104f1",
     fromBlock: 12278011,
   },
+  // TC-2 (prepared 2026-12-06): empty until the owner deploys there. A network without a factory is not shown.
+  { chain: "base", standardFactory: "", taxFactory: "", lock: "", timelock: "", fromBlock: 0 },
+  { chain: "arbitrum", standardFactory: "", taxFactory: "", lock: "", timelock: "", fromBlock: 0 },
+  { chain: "base-sepolia", standardFactory: "", taxFactory: "", lock: "", timelock: "", fromBlock: 0 },
+  { chain: "arbitrum-sepolia", standardFactory: "", taxFactory: "", lock: "", timelock: "", fromBlock: 0 },
 ];
 
 export type TokenKind = "standard" | "tax";
@@ -143,10 +194,29 @@ export const TOKEN_CREATOR_FEES: Partial<Record<TcChainKey, { standard: string; 
   // The test contracts were deployed with the real fees (paid in test coins).
   "bsc-testnet": { standard: "0.1", tax: "0.15", lock: "0.05" },
   sepolia: { standard: "0.03", tax: "0.05", lock: "0.015" },
+  // TC-2: PROPOSED (2026-12-06), owner to confirm; the same as Ethereum, paid in ETH. Polygon is not possible with
+  // the current contracts (every fee is capped at 1 coin; 1 POL is about $0.06), so it has no entry.
+  base: { standard: "0.03", tax: "0.05", lock: "0.015" },
+  arbitrum: { standard: "0.03", tax: "0.05", lock: "0.015" },
+  "base-sepolia": { standard: "0.03", tax: "0.05", lock: "0.015" },
+  "arbitrum-sepolia": { standard: "0.03", tax: "0.05", lock: "0.015" },
 };
 
 /** Networks shown in the Token Creator (in this order). */
 export const TOKEN_CREATOR_CHAINS: readonly ChainKey[] = ["bsc", "ethereum"];
+
+/**
+ * TC-2 main networks (prepared 2026-12-06). Unlike the two above, each appears only once its factory address is in
+ * `tokenCreatorDeployments` (the owner deploys there first), so the site never offers a network it can't use.
+ */
+export const TOKEN_CREATOR_MORE_CHAINS: readonly ChainKey[] = ["base", "arbitrum"];
+
+/** The first two networks are always listed; every other network only once CRYPY's contracts are deployed there. */
+export function tcChainVisible(key: string): boolean {
+  if ((TOKEN_CREATOR_CHAINS as readonly string[]).includes(key)) return true;
+  const d = tokenCreatorDeployments.find((x) => x.chain === key);
+  return !!d && (d.standardFactory !== "" || d.lock !== "");
+}
 
 export function deploymentFor(chain: string): TokenCreatorDeployment | undefined {
   return tokenCreatorDeployments.find((d) => d.chain === chain);
@@ -206,7 +276,7 @@ export interface AuditReport {
 export const TOKEN_CREATOR_AUDITS: readonly AuditReport[] = [];
 
 /**
- * Facts shown in "Tested and reviewed" (contracts/token-creator/README.md, test results of 2026-12-05; unchanged on
- * 2026-12-06). The fork tests against the real exchanges (test/fork, 10 tests) are a separate line on the page.
+ * Facts shown in "Tested and reviewed" (contracts/token-creator/README.md, test results of 2026-12-06: 193 tests,
+ * coverage unchanged at 100%). The fork tests against the real exchanges (test/fork) are a separate line on the page.
  */
-export const CONTRACT_TESTS = { tests: 191, coveragePercent: 100 } as const;
+export const CONTRACT_TESTS = { tests: 193, coveragePercent: 100 } as const;

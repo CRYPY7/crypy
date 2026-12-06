@@ -14,6 +14,9 @@ const TESTNET_RPC_ORIGINS = [
   "https://bsc-testnet-rpc.publicnode.com https://data-seed-prebsc-1-s1.bnbchain.org:8545",
   "https://data-seed-prebsc-2-s1.bnbchain.org:8545 https://ethereum-sepolia-rpc.publicnode.com",
   "https://sepolia.gateway.tenderly.co https://1rpc.io",
+  "https://base-sepolia-rpc.publicnode.com https://sepolia.base.org",
+  "https://arbitrum-sepolia-rpc.publicnode.com https://sepolia-rollup.arbitrum.io",
+  "https://polygon-amoy-bor-rpc.publicnode.com https://rpc-amoy.polygon.technology",
 ].join(" ");
 
 const contentSecurityPolicy = [

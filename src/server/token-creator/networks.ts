@@ -1,13 +1,15 @@
 import "server-only";
 import { type PublicClient, createPublicClient, fallback, http } from "viem";
-import { bscTestnet, sepolia } from "viem/chains";
-import { type ChainConfig, getChain } from "@/config/chains";
+import { arbitrumSepolia, baseSepolia, bscTestnet, polygonAmoy, sepolia } from "viem/chains";
+import { type ChainConfig, type ChainKey, getChain } from "@/config/chains";
 import { PAY_CONFIRMATIONS } from "@/config/payments";
 import {
   TOKEN_CREATOR_CHAINS,
+  TOKEN_CREATOR_MORE_CHAINS,
   TOKEN_CREATOR_TESTNETS,
   type TcChainKey,
   type TestnetKey,
+  tcChainVisible,
   testnetConfig,
 } from "@/config/token-creator";
 import { getEvmClient, logsClient } from "@/server/chains/evm/providers";
@@ -33,6 +35,9 @@ export interface TcChain {
   config: ChainConfig | null;
 }
 
+/** Every main network these tools know; a TC-2 network is used only once deployed there (`tcChainVisible`). */
+const ALL_MAINNETS: readonly ChainKey[] = [...TOKEN_CREATOR_CHAINS, ...TOKEN_CREATOR_MORE_CHAINS];
+
 export function testnetsOn(): boolean {
   return serverEnv.TOKEN_CREATOR_TESTNETS === "on";
 }
@@ -40,7 +45,7 @@ export function testnetsOn(): boolean {
 export function tcChain(key: string): TcChain | null {
   const testnet = testnetConfig(key);
   if (testnet) {
-    if (!testnetsOn()) return null;
+    if (!testnetsOn() || !tcChainVisible(testnet.key)) return null;
     return {
       key: testnet.key,
       evmChainId: testnet.evmChainId,
@@ -53,7 +58,7 @@ export function tcChain(key: string): TcChain | null {
     };
   }
   const chain = getChain(key);
-  if (!chain || !TOKEN_CREATOR_CHAINS.includes(chain.key)) return null;
+  if (!chain || !ALL_MAINNETS.includes(chain.key) || !tcChainVisible(chain.key)) return null;
   return {
     key: chain.key,
     evmChainId: chain.evmChainId,
@@ -68,10 +73,16 @@ export function tcChain(key: string): TcChain | null {
 
 /** The networks shown in the Token Creator and Token Lock, mainnets first; test networks only when switched on. */
 export function tcChainKeys(): TcChainKey[] {
-  return [...TOKEN_CREATOR_CHAINS, ...(testnetsOn() ? TOKEN_CREATOR_TESTNETS.map((t) => t.key) : [])];
+  return [...ALL_MAINNETS, ...(testnetsOn() ? TOKEN_CREATOR_TESTNETS.map((t) => t.key) : [])].filter(tcChainVisible);
 }
 
-const viemTestnets = { "bsc-testnet": bscTestnet, sepolia } as const;
+const viemTestnets = {
+  "bsc-testnet": bscTestnet,
+  sepolia,
+  "base-sepolia": baseSepolia,
+  "arbitrum-sepolia": arbitrumSepolia,
+  "polygon-amoy": polygonAmoy,
+} as const;
 const testnetClients = new Map<TestnetKey, PublicClient>();
 
 function testnetClient(key: TestnetKey): PublicClient {
@@ -106,7 +117,7 @@ export function tcChainName(t: (key: string) => string, key: string): string {
 /** Names for every network these tools may list (labels only; whether one is in use is `tcChain`'s decision). */
 export function tcChainNames(t: (key: string) => string): Record<string, string> {
   return Object.fromEntries(
-    [...TOKEN_CREATOR_CHAINS, ...TOKEN_CREATOR_TESTNETS.map((n) => n.key)].map((key) => [key, tcChainName(t, key)]),
+    [...ALL_MAINNETS, ...TOKEN_CREATOR_TESTNETS.map((n) => n.key)].map((key) => [key, tcChainName(t, key)]),
   );
 }
 
@@ -123,6 +134,6 @@ export function tcChainIcon(key: string): string {
 /** Logos for every network these tools may list. */
 export function tcChainIcons(): Record<string, string> {
   return Object.fromEntries(
-    [...TOKEN_CREATOR_CHAINS, ...TOKEN_CREATOR_TESTNETS.map((n) => n.key)].map((key) => [key, tcChainIcon(key)]),
+    [...ALL_MAINNETS, ...TOKEN_CREATOR_TESTNETS.map((n) => n.key)].map((key) => [key, tcChainIcon(key)]),
   );
 }

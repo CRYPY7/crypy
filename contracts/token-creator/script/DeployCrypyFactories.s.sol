@@ -22,6 +22,10 @@ import {CrypyLock} from "../src/lock/CrypyLock.sol";
 ///   | BNB Chain (56) / testnet (97) | 0.1 BNB      | 0.2 BNB      | 0.15 BNB | 0.3 BNB | 0.05 BNB  | 0.1 BNB  |
 ///   | Ethereum (1) / Sepolia        | 0.03 ETH     | 0.06 ETH     | 0.05 ETH | 0.1 ETH | 0.015 ETH | 0.03 ETH |
 ///
+/// PROPOSED, owner to confirm (2026-12-06; mainnet deploys refused until `feesApproved`):
+///   | Base (8453) / Base Sepolia, Arbitrum (42161) / Arbitrum Sepolia | as Ethereum, in ETH |
+///   Polygon (137) / Amoy (80002): refused. Every fee is capped at 1 coin (ABSOLUTE_MAX_FEE) and 1 POL is ~$0.06.
+///
 /// The maximum is fixed forever; the fee can later change only through the 48-hour timelock.
 /// Factory addresses differ per chain (the fees are constructor arguments); this is the approved choice.
 ///
@@ -72,7 +76,39 @@ contract DeployCrypyFactories is Script {
                 lockMax: 0.03 ether
             });
         }
+        // TC-2 networks: PROPOSED fees (2026-12-06), not approved by the owner yet. Base and Arbitrum pay in ETH and
+        // match Ethereum. Their test networks use the same values (paid in test coins). Mainnets stay refused until
+        // `feesApproved`.
+        if (chainId == 8453 || chainId == 84532 || chainId == 42161 || chainId == 421614) {
+            return Fees({
+                standardFee: 0.03 ether,
+                standardMax: 0.06 ether,
+                taxFee: 0.05 ether,
+                taxMax: 0.1 ether,
+                lockFee: 0.015 ether,
+                lockMax: 0.03 ether
+            });
+        }
+        // Polygon (137) and Amoy (80002): not possible with these contracts. CrypyFeeBase caps every fee at
+        // ABSOLUTE_MAX_FEE = 1 coin, and 1 POL was about $0.06 on 2026-12-06. A fee like the other networks' (about
+        // $45) needs a contract change and a new audit, so this is an owner decision.
+        if (chainId == 137 || chainId == 80002) {
+            revert("CRYPY: Polygon needs a fee above the contracts' 1-coin cap (owner decision)");
+        }
         revert("CRYPY: unsupported chain");
+    }
+
+    /// @notice Whether the owner has approved the fees above for this chain. Mainnets with proposed fees are refused.
+    function feesApproved(uint256 chainId) public pure virtual returns (bool) {
+        // Set to true per chain once the owner confirms the proposed fees (then update the README fee table).
+        bool tc2FeesApproved = false;
+        if (chainId == 8453 || chainId == 42161 || chainId == 137) return tc2FeesApproved;
+        return true;
+    }
+
+    /// @notice Mainnets, where the admin and the treasury must be deployed Safe contracts.
+    function isMainnet(uint256 chainId) public pure returns (bool) {
+        return chainId == 56 || chainId == 1 || chainId == 8453 || chainId == 42161 || chainId == 137;
     }
 
     function run() external returns (Deployed memory d) {
@@ -83,7 +119,8 @@ contract DeployCrypyFactories is Script {
 
         uint256 id = block.chainid;
         Fees memory fees = feesFor(id);
-        if (id == 56 || id == 1) {
+        require(feesApproved(id), "CRYPY: fees for this chain are proposed, not approved by the owner yet");
+        if (isMainnet(id)) {
             // On mainnet the admin and the treasury must be contracts (the Safe), not plain wallets.
             require(safe.code.length > 0, "CRYPY: CRYPY_SAFE must be a deployed Safe");
             require(treasury.code.length > 0, "CRYPY: CRYPY_TREASURY must be a deployed Safe");

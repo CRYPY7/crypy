@@ -176,7 +176,7 @@ describe("on-chain helpers", () => {
       v2PairAddress(V2_POOLS.ethereum!, "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", V2_POOLS.ethereum!.wrapped),
     ).toBe("0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc");
     expect(mainPool("bsc", OTHER)?.pairedWith).toBe("WBNB");
-    expect(mainPool("base", OTHER)).toBeNull();
+    expect(mainPool("optimism", OTHER)).toBeNull();
   });
 
   it("reads template ids", () => {
