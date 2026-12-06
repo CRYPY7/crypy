@@ -184,7 +184,7 @@ export function CreateFlow({
                       >
                         {done ? <Check className="size-4" /> : n}
                       </span>
-                      <span className={cn(n !== step && "hidden sm:inline")}>{label}</span>
+                      <span className={cn(n !== step && "sr-only sm:not-sr-only")}>{label}</span>
                     </button>
                     {n < 3 && <span aria-hidden="true" className="flex-1 border-t border-border" />}
                   </li>

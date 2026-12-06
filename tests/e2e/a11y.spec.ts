@@ -27,8 +27,23 @@ for (const theme of ["dark", "light"] as const) {
     for (const path of [
       "/en",
       "/en/tools",
+      // The 8 main tools (V1)
+      "/en/tools/balance-scanner",
+      "/en/tools/address-analyzer",
+      "/en/tools/approval-checker",
       "/en/tools/token-security",
+      "/en/tools/tx-checker",
       "/en/tools/gas-tracker",
+      "/en/tools/portfolio",
+      "/en/tools/watchlist",
+      // Token Creator and Token Lock
+      "/en/tools/token-creator",
+      "/en/token-creator/new",
+      "/en/token-creator/mine",
+      "/en/token-creator/guide",
+      "/en/tools/token-lock",
+      "/en/token-lock/new",
+      "/en/token-lock/mine",
       "/en/tools/add-network",
       "/en/tools/contract-reader",
       "/en/tools/tx-preview",

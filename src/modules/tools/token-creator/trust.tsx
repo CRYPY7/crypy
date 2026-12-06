@@ -259,7 +259,7 @@ export function TestnetBar({ tag, text }: { tag: string; text: string }) {
       role="note"
       className="flex flex-wrap items-center gap-3 rounded-xl border border-high/40 bg-high/8 px-4 py-3 text-sm"
     >
-      <span className="rounded-full bg-high/15 px-2.5 py-0.5 text-xs font-semibold text-high">{tag}</span>
+      <span className="rounded-full border border-high/40 bg-background px-2.5 py-0.5 text-xs font-semibold text-high">{tag}</span>
       {text}
     </p>
   );
