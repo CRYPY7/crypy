@@ -10,7 +10,7 @@ import { localePath, toolPath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import type { DecodeResult, DecodedValue } from "@/modules/tools/tx-decoder/decode";
 import { permissionGroups } from "@/lib/tx/actions";
-import { SavedLabel } from "./own-label";
+import { SavedLabel } from "./own-label-lazy";
 
 type T = Awaited<ReturnType<typeof getTranslations>>;
 

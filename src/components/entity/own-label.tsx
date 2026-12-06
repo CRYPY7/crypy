@@ -1,27 +1,14 @@
 "use client";
 
-import { Pencil, Tag, TriangleAlert } from "lucide-react";
-import Link from "next/link";
+import { Tag, TriangleAlert } from "lucide-react";
 import { useId, useState } from "react";
 import { labelOf, matchAddress, setLabel } from "@/modules/tools/address-book/book";
 import { useBook, writeSaved } from "@/modules/tools/address-book/store";
 import { fill } from "@/modules/tools/shared/ui";
+import { IdleLine } from "./own-label-idle";
+import type { OwnLabelStrings } from "./own-label-strings";
 
-export interface OwnLabelStrings {
-  add: string;
-  edit: string;
-  save: string;
-  cancel: string;
-  remove: string;
-  inputLabel: string;
-  placeholder: string;
-  local: string;
-  /** {label} */
-  lookalike: string;
-  lookalikeText: string;
-  book: string;
-  errors: Record<"label" | "full" | "invalid", string>;
-}
+export type { OwnLabelStrings };
 
 /**
  * The visitor's own label for an address (F-014), from the Address Book kept in this browser. Shown under the address
@@ -32,16 +19,19 @@ export function OwnLabel({
   address,
   strings,
   bookHref,
+  startEditing = false,
 }: {
   address: string;
   strings: OwnLabelStrings;
   bookHref: string;
+  /** Open in the editor (the visitor pressed "Add your label" while this control was still loading). */
+  startEditing?: boolean;
 }) {
   const id = useId();
   const book = useBook();
   const saved = labelOf(book, address);
   const match = saved ? null : matchAddress(book, address, "evm");
-  const [editing, setEditing] = useState(false);
+  const [editing, setEditing] = useState(startEditing);
   const [text, setText] = useState("");
   const [error, setError] = useState<keyof OwnLabelStrings["errors"] | null>(null);
 
@@ -122,35 +112,7 @@ export function OwnLabel({
           </p>
         </form>
       ) : (
-        <div className="flex flex-wrap items-center gap-2 text-sm">
-          {saved && (
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 font-medium text-primary"
-              data-testid="own-label-value"
-            >
-              <Tag className="size-3.5" aria-hidden="true" />
-              {saved.label}
-            </span>
-          )}
-          <button
-            type="button"
-            onClick={open}
-            className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-primary hover:underline"
-          >
-            {saved ? (
-              <Pencil className="size-3.5" aria-hidden="true" />
-            ) : (
-              <Tag className="size-3.5" aria-hidden="true" />
-            )}
-            {saved ? strings.edit : strings.add}
-          </button>
-          <span className="text-xs text-muted-foreground">
-            {strings.local}{" "}
-            <Link href={bookHref} prefetch={false} className="text-primary underline underline-offset-2">
-              {strings.book}
-            </Link>
-          </span>
-        </div>
+        <IdleLine saved={saved?.label ?? null} strings={strings} bookHref={bookHref} onEdit={open} />
       )}
     </div>
   );

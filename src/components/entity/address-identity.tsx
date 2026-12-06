@@ -4,7 +4,8 @@ import { Suspense } from "react";
 import type { Locale } from "@/i18n/locales";
 import { toolPath } from "@/lib/routes";
 import { ensNameOf } from "@/server/services/ens";
-import { OwnLabel, type OwnLabelStrings } from "./own-label";
+import { OwnLabel } from "./own-label-lazy";
+import type { OwnLabelStrings } from "./own-label-strings";
 
 /**
  * Under an address on its pages: its primary ENS name (F-248, forward-verified) and the visitor's own label (F-014).
