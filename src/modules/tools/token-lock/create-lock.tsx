@@ -24,10 +24,16 @@ import { ScheduleChart } from "./schedule-chart";
 import type { LockCreateStrings } from "./strings";
 import { type HelpStrings, HelpProvider, InfoTip } from "../token-creator/info-tip";
 import { type PickerTab, TokenPicker } from "./token-picker";
+import { NetworkCards } from "../token-creator/network-cards";
 
 export interface LockChainOption {
   key: TcChainKey;
   name: string;
+  /** Name on the network card (test networks are grouped and tagged). */
+  shortName: string;
+  /** Logo key (/public/chains). */
+  icon: string;
+  testnet: boolean;
   symbol: string;
   evmChainId: number;
   /** A CRYPY lock contract is configured on this network. */
@@ -76,8 +82,11 @@ export function CreateLock({
   links,
   prefill = null,
   help,
+  networkTitles,
 }: {
   chains: LockChainOption[];
+  /** Group titles and the test network tag of the network cards. */
+  networkTitles: { mainnets: string; testnets: string; testnetTag: string };
   strings: LockCreateStrings;
   locale: string;
   /** Midnight UTC of today, in seconds (from the server, so the form's default dates are stable). */
@@ -339,20 +348,14 @@ export function CreateLock({
           {/* 1. Token */}
           <Section n={1} title={s.sections.token} help={{ text: s.help.token, example: s.help.tokenExample }}>
             {chains.length > 1 && (
-              <Field id="tl-chain" label={s.network}>
-                <select
-                  id="tl-chain"
-                  value={chain.key}
-                  onChange={(e) => setChainKey(e.target.value as TcChainKey)}
-                  className={inputClass}
-                >
-                  {chains.map((c) => (
-                    <option key={c.key} value={c.key}>
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
-              </Field>
+              <NetworkCards
+                name="tl-chain"
+                legend={s.network}
+                options={chains.map((c) => ({ key: c.key, label: c.shortName, icon: c.icon, testnet: c.testnet }))}
+                value={chain.key}
+                onChange={(key) => setChainKey(key as TcChainKey)}
+                titles={networkTitles}
+              />
             )}
             <TokenPicker
               chain={chain.key}

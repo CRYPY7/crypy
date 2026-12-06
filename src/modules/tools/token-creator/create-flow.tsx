@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { formatEther } from "viem";
-import { ChainIcon } from "@/components/chain-icon";
 import { buttonVariants } from "@/components/ui/button-variants";
 import type { TcChainKey, TokenKind } from "@/config/token-creator";
 import { shortenId } from "@/lib/format/amount";
@@ -29,6 +28,7 @@ import { useWallet } from "@/wallets/wallet-root";
 import { fill, inputClass } from "../shared/ui";
 import type { CreateStrings, TrustStrings } from "./strings";
 import { HelpProvider, InfoTip } from "./info-tip";
+import { NetworkCards } from "./network-cards";
 import type { HelpTexts, ScannerView } from "./strings";
 import { type BuyerCheck, buyerChecks } from "@/lib/token-creator/buyers";
 
@@ -413,53 +413,28 @@ function DetailsStep({
       : "";
   const d = s.details;
   const info = (text: string, example?: string, learn = "basics") => ({ text, example, learn });
-  const groups = [
-    { key: "main", title: d.mainnets, list: chains.filter((c) => !c.testnet) },
-    { key: "test", title: d.testnets, list: chains.filter((c) => c.testnet) },
-  ].filter((g) => g.list.length > 0);
   return (
     <div className="flex flex-col gap-6 rounded-2xl border border-border bg-card p-5 sm:p-6">
-      <fieldset className="flex min-w-0 flex-col gap-3">
-        <legend className="mb-1 text-sm font-medium">
-          {d.network}
-          <InfoTip id="tc-network" label={d.network} text={d.networkInfo} example={d.examples.network} learn="before" />
-          <span className="block text-xs font-normal text-muted-foreground">{d.networkHint}</span>
-        </legend>
-        {groups.map((g) => (
-          <div key={g.key} className="flex flex-col gap-2">
-            {groups.length > 1 && (
-              <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{g.title}</span>
-            )}
-            <div className="grid gap-2 sm:grid-cols-2">
-              {g.list.map((c) => (
-                <label
-                  key={c.key}
-                  className={cn(
-                    "flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 py-3",
-                    form.chain === c.key ? "border-primary bg-primary/8" : "border-border hover:bg-muted",
-                  )}
-                >
-                  <input
-                    type="radio"
-                    name="tc-chain"
-                    value={c.key}
-                    checked={form.chain === c.key}
-                    onChange={() => set("chain", c.key)}
-                    className="size-4"
-                  />
-                  <ChainIcon chain={c.icon} size={24} />
-                  <span className="font-medium">{c.shortName}</span>
-                  {c.testnet && (
-                    <span className="ms-auto rounded-full bg-high/15 px-2 py-0.5 text-xs font-semibold text-high">
-                      {d.testnetTag}
-                    </span>
-                  )}
-                </label>
-              ))}
-            </div>
-          </div>
-        ))}
-      </fieldset>
+      <NetworkCards
+        name="tc-chain"
+        legend={
+          <>
+            {d.network}
+            <InfoTip
+              id="tc-network"
+              label={d.network}
+              text={d.networkInfo}
+              example={d.examples.network}
+              learn="before"
+            />
+            <span className="block text-xs font-normal text-muted-foreground">{d.networkHint}</span>
+          </>
+        }
+        options={chains.map((c) => ({ key: c.key, label: c.shortName, icon: c.icon, testnet: c.testnet }))}
+        value={form.chain}
+        onChange={(key) => set("chain", key as TcChainKey)}
+        titles={{ mainnets: d.mainnets, testnets: d.testnets, testnetTag: d.testnetTag }}
+      />
       <div className="flex flex-col gap-5 sm:flex-row">
         <div className="min-w-0 flex-1">
           <Field

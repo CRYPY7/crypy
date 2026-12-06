@@ -20,6 +20,7 @@ import { pageAccess } from "@/server/page-guard";
 import { factoryState } from "@/server/token-creator/factories";
 import {
   tcChain,
+  tcChainIcon,
   tcChainIcons,
   tcChainKeys,
   tcChainName,
@@ -68,6 +69,11 @@ async function CreateContent({ searchParams }: Pick<Props, "searchParams">) {
       return {
         key,
         name: tcChainName(t as (key: string) => string, key),
+        shortName: chain.testnet
+          ? t(`tools.token-creator.testnets.short.${key}`)
+          : tcChainName(t as (key: string) => string, key),
+        icon: tcChainIcon(key),
+        testnet: Boolean(chain.testnet),
         symbol: chain.nativeSymbol,
         evmChainId: chain.evmChainId,
         configured,
@@ -119,6 +125,11 @@ async function CreateContent({ searchParams }: Pick<Props, "searchParams">) {
         locale={locale}
         today={todayUtc()}
         prefill={prefill}
+        networkTitles={{
+          mainnets: t("tools.token-creator.create.details.mainnets"),
+          testnets: t("tools.token-creator.create.details.testnets"),
+          testnetTag: t("tools.token-creator.create.details.testnetTag"),
+        }}
         help={{
           moreInfo: t.raw("tools.token-lock.create.help.moreInfo") as string,
           example: t("tools.token-creator.help.example"),

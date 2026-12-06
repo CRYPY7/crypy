@@ -162,6 +162,15 @@ deployments"). The website can now run trials there:
   - A returning user's wallet shows as reconnecting until then. The owner steps say
     "Reconnecting your wallet…" instead of asking to connect.
 
+### Network logo cards (2026-12-06, local only)
+
+- The Token Lock form chooses its network with the same logo cards as the Token Creator (a shared radio-group
+  component, `token-creator/network-cards.tsx`): real chain logos from `/public/chains`, test networks grouped with a
+  "Testnet" tag, accent border when selected, one column on phones. No other Token Creator or Lock page had a network
+  dropdown.
+- Checked: typecheck, lint, `pnpm test` (1048 passed / 151 skipped), build, e2e token-lock, token-creator, foundation
+  and layout specs (60 passed, 8 skipped).
+
 ### Token Lock: professional redesign (2026-12-05, local only)
 
 - **Token picker** on the lock form: tabs "My CRYPY tokens" (tokens the wallet created with the Token Creator, and
