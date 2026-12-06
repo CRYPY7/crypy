@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { combineLimiters, createRateLimiter, pageLimiter } from "@/server/rate-limit";
 
 describe("rate limits with a minute and a day window (U8)", () => {
@@ -23,5 +23,22 @@ describe("rate limits with a minute and a day window (U8)", () => {
     let allowed = 0;
     for (let i = 0; i < 30; i++) if (pageLimiter("visitor-u8", t).allowed) allowed += 1;
     expect(allowed).toBe(20);
+  });
+
+  describe("browser test runs", () => {
+    afterEach(() => vi.unstubAllEnvs());
+
+    it("widen the minute limit for the test addresses only", () => {
+      vi.stubEnv("CRYPY_TEST_NO_DAILY_CAPS", "1");
+      const t = 9_000_000;
+      const count = (key: string) => {
+        let allowed = 0;
+        for (let i = 0; i < 80; i++) if (pageLimiter(key, t).allowed) allowed += 1;
+        return allowed;
+      };
+      expect(count("203.0.113.7")).toBe(60);
+      // A real visitor keeps 20 a minute even if the switch were set by mistake.
+      expect(count("198.51.100.7")).toBe(20);
+    });
   });
 });

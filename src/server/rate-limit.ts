@@ -115,6 +115,19 @@ function dailyCap(limit: number) {
 }
 
 /**
+ * A per-minute limit that browser test runs (CRYPY_TEST_NO_DAILY_CAPS=1) widen for their own visitors only: each test
+ * worker is one address in 203.0.113.0/24 (TEST-NET-3, never routed on the internet, as for the plan header in
+ * server/plans/access.ts), and a worker going through the transaction pages opens more than 20 result pages a minute.
+ * Every other address keeps the normal limit, so a stray setting can't loosen it for real visitors.
+ */
+function testRunMinute(limit: number, testLimit: number) {
+  const normal = createRateLimiter({ limit, windowMs: 60_000 });
+  const wide = createRateLimiter({ limit: testLimit, windowMs: 60_000 });
+  return (key: string, now?: number): RateLimitResult =>
+    process.env.CRYPY_TEST_NO_DAILY_CAPS === "1" && key.startsWith("203.0.113.") ? wide(key, now) : normal(key, now);
+}
+
+/**
  * Lookup APIs (address, token, transaction, contract…): 30 a minute and, since U8, 600 a day per visitor. One address in
  * Cloudflare's log made 2,390 requests in a day (2026-12-05); a person rarely needs more than a few dozen.
  */
@@ -136,7 +149,7 @@ export const healthLimiter = createRateLimiter({ limit: 20, windowMs: 60_000 });
  * 300 a day per visitor (was 60 a minute with no daily cap). Pages a visitor opens again are mostly served from caches,
  * but each still counts here, so the numbers leave room for real browsing.
  */
-export const pageLimiter = combineLimiters(createRateLimiter({ limit: 20, windowMs: 60_000 }), dailyCap(300));
+export const pageLimiter = combineLimiters(testRunMinute(20, 60), dailyCap(300));
 /** Batch Balance Scanner: one request = up to 100 addresses on one chain; a full 500 × 2 scan is 10 requests. */
 export const batchLimiter = createRateLimiter({ limit: 40, windowMs: 60_000 });
 /** Batch scan jobs: starting a scan (the job itself is limited by the scan manager's caps). */

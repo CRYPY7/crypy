@@ -178,7 +178,18 @@ test("batch revoke: tested first, one request with the exact revokes and the fee
   const open = dialog.getByRole("button", { name: "Open my wallet to revoke" });
   await expect(open.or(dialog.getByText(/The fee couldn't be prepared/))).toBeVisible({ timeout: 60_000 });
   test.skip(!(await open.isVisible()), "The coin price was unavailable (live data); the fee path couldn't be tested.");
-  await expect(dialog.getByText(/Each revoke was tested against the latest block/)).toBeVisible();
+  const tested = dialog.getByText(/Each revoke was tested against the latest block/);
+  const untested = dialog.getByText(/could not be tested, so this batch can't be sent/);
+  await expect(tested.or(untested)).toBeVisible({ timeout: 30_000 });
+  if (await untested.isVisible()) {
+    // A revoke whose test call failed (live data: a provider error or a token that refuses it) keeps the batch closed.
+    await expect(open).toBeDisabled();
+    test.skip(
+      true,
+      "One revoke couldn't be tested on the latest block (live data); the batch stayed closed, as it should.",
+    );
+  }
+  await expect(tested).toBeVisible();
   await expect(dialog.getByText(/CRYPY fee:/)).toBeVisible();
   expect(
     (await requests(page)).some((r) => r.method === "wallet_sendCalls" || r.method === "eth_sendTransaction"),

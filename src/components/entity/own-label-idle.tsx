@@ -2,6 +2,7 @@
 
 import { Pencil, Tag } from "lucide-react";
 import Link from "next/link";
+import { useSyncExternalStore } from "react";
 import type { OwnLabelStrings } from "./own-label-strings";
 
 /**
@@ -20,6 +21,10 @@ export function IdleLine({
   /** Absent while the control's code is still loading: the button is shown but does nothing yet. */
   onEdit?: () => void;
 }) {
+  // False in the server's HTML and until React has attached here: a tap that early would do nothing, so the button
+  // says it isn't ready yet (aria-disabled, no visual change) instead of swallowing the tap silently.
+  const live = useSyncExternalStore(noop, yes, no);
+  const ready = live && Boolean(onEdit);
   return (
     <div className="flex flex-wrap items-center gap-2 text-sm">
       {saved && (
@@ -33,8 +38,8 @@ export function IdleLine({
       )}
       <button
         type="button"
-        onClick={onEdit}
-        aria-disabled={onEdit ? undefined : true}
+        onClick={ready ? onEdit : undefined}
+        aria-disabled={ready ? undefined : true}
         className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-primary hover:underline"
       >
         {saved ? <Pencil className="size-3.5" aria-hidden="true" /> : <Tag className="size-3.5" aria-hidden="true" />}
@@ -49,3 +54,7 @@ export function IdleLine({
     </div>
   );
 }
+
+const noop = () => () => {};
+const yes = () => true;
+const no = () => false;

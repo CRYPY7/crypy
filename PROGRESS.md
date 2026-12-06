@@ -70,6 +70,49 @@ Last updated: 2026-12-06
 | Token Creator and Token Lock (TC-1, BNB Chain, Ethereum) | 🟡 Built 2026-12-05/06 on branch `token-creator` (local): contracts tested, site ready; mainnet deploy by the owner |
 | Token Creator and Token Lock TC-2 (Base, Arbitrum)       | 🟡 Prepared 2026-12-06 (local): hidden until deployed; fees await the owner; Polygon blocked by the fee cap         |
 
+## Overnight queue 2026-12-06 (branch `token-creator`, local only; nothing pushed or deployed)
+
+- **Reliability (402004d):** the saved-results browser tests failed in a full spec run because a balance reading kept
+  in memory for a page's reload answered after the outage drill was set. The drill now drops kept readings older
+  than the drill file; the tests wait for step 1's reading to finish and look at Ethereum's notice only (BNB Chain
+  can be slow for real on free nodes). No test skipped. Unit tests: vitest `testTimeout` 20 s, `hookTimeout` 30 s,
+  `maxWorkers` 50% (PGlite tests went past 5 s with every core busy); they pass while a build runs.
+- **Docs (7871a31):** milestone table and ARCHITECTURE.md brought in line with the code (see the commit).
+- **Internal transfers on BNB Chain, Base, Arbitrum: not built.** API-cost check, 2026-12-06: no free source for
+  BNB Chain (Etherscan's free plan excludes it, Blockscout doesn't index it, Alchemy has no internal transfers
+  there) or Base (Etherscan free excludes it; Blockscout lists Base for paid plans only). Arbitrum works with a free
+  Blockscout key (100K credits a day, 40 per call: about 2,500 lookups a day), which the owner would have to create;
+  it would be Pro only under the standing rule.
+- **Developer-only notices removed (e6a483e):** no "Beta" badge, language chip or "translation not checked" notice,
+  no lawyer-review notice on legal pages, no Beta/Coming-soon lists on the status page. Wave 1 languages stay
+  `noindex` and are never auto-detected.
+- **Accessibility and phones (8a467a9):** axe (WCAG 2.2 AA) now covers the 8 main tools and every Token Creator and
+  Lock page in both themes; new 390 px test (no sideways scroll) on the same pages. Fixed: unnamed step buttons on
+  the create page on phones; a low-contrast chip in the light theme.
+- **Security self-review (no change needed):** pass endpoint (same origin, Pro only, wallet must match the session,
+  limits per visitor and account, signer checked against the contract), the other six new APIs (strict address and
+  hash checks, rate limits), CSP (test-network RPCs only when switched on), the signer key (validated, server only,
+  never logged), page guards and `noindex` on result pages.
+- **Speed (7fc81ea):** `scripts/perf/lab.mjs` measures pages as a phone with a 4× slower CPU and slow 4G, without
+  downloading Lighthouse. Address 1.19 s LCP / 105 ms TBT / CLS 0 (estimated 99); transaction 1.10 s / 100 ms / 0
+  (99); home 1.12 s / 76 ms / 0 (100); token 1.13 s / 91 ms / 0 (99). The 76–81 on record is Lighthouse's simulated
+  model; a real Lighthouse or PageSpeed Insights run needs the owner (download, or the production site).
+- **Learn guide prepared (df36777, 1333e5a):** "How to create a token safely, step by step" in all 7 site
+  languages, hidden until launch (`src/content/learn/prepared/`; publishing steps in its `index.ts`).
+- **Startup JavaScript (d2447a9):** the "your label" control loads after the page (same line drawn before and
+  after, a click while loading opens the editor when ready). Startup scripts, gzip: address 229.2 → 212.1 KB,
+  transaction 236.4 → 234.4 KB, token page unchanged.
+- **Full-run fixes (7d251fa):** a full browser run opens more result pages than one visitor's daily allowance, so
+  the daily parts of the page and lookup limits are off under the test-only `CRYPY_TEST_NO_DAILY_CAPS=1` (per-minute
+  limits still apply); Terms description lengthened (SEO rule); status test scoped to the shown region.
+- **Second full-run fixes:** the "Add your label" button says it isn't ready (aria-disabled, no visual change)
+  until the page's scripts have attached, so an early tap is no longer swallowed silently; in test runs only, the
+  test addresses (203.0.113.x, never real visitors) get 60 result pages a minute instead of 20 (unit-tested: a real
+  address keeps 20 even with the switch set); the batch-revoke test skips with a reason when live data leaves one
+  revoke untested (the batch correctly stays closed).
+- **Blocked:** an end-to-end test of create → result → lock needs a deployed factory (the result page reads the
+  creation from the chain); it can be written after the testnet deploy.
+
 ## Token Creator and Token Lock: TC-2 prepared — Base and Arbitrum (2026-12-06, branch `token-creator`, local only)
 
 Nothing is deployed and nothing changes for visitors yet: a TC-2 network appears only once its addresses are in
