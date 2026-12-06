@@ -162,6 +162,22 @@ deployments"). The website can now run trials there:
   - A returning user's wallet shows as reconnecting until then. The owner steps say
     "Reconnecting your wallet…" instead of asking to connect.
 
+### Test network helper: switch network, test coins, faucets (2026-12-06, local only)
+
+- Under the network cards of the Token Creator and Token Lock forms (`token-creator/network-helper.tsx`). On a test
+  network: whether the wallet is on it, with a "Switch wallet to …" button (switch, or add it first: EIP-3326/3085 via
+  `wallets/evm/wallet-add.ts`, on click only, nothing signed); the wallet's test-coin balance against this step's CRYPY
+  fee plus room for gas; and faucet links when it isn't enough (new tab, "outside site, never pay or share your
+  recovery phrase"). Once the wallet is on the network with enough coins it shrinks to one "Ready" line, and the balance
+  is read again when the person comes back to the tab. On a main network: only a quiet switch line when the connected
+  wallet is elsewhere.
+- Faucets live in `config/token-creator.ts` (checked live 2026-12-06): BNB Chain's own faucet (needs a small BNB
+  balance on BNB Chain, said up front) and QuickNode (listed by BNB Chain's docs); Google Cloud and Alchemy for
+  Sepolia. Sepolia's coin is now called SepoliaETH, as wallets name it.
+- New `GET /api/v1/token-creator/balance` (test networks only, free public nodes, rate limited): no API cost.
+- Checked: typecheck, lint, `pnpm test` (1056 passed / 151 skipped), build, e2e token-lock, token-creator, foundation
+  and layout (60 passed, 8 skipped), plus a browser run with a test wallet on both pages (real testnet balances).
+
 ### Network logo cards (2026-12-06, local only)
 
 - The Token Lock form chooses its network with the same logo cards as the Token Creator (a shared radio-group

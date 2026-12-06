@@ -2283,6 +2283,38 @@
           "sepolia": "Sepolia"
         }
       },
+      "networkHelp": {
+        "title": "Get your wallet ready for {chain}",
+        "infoLabel": "Test networks and faucets",
+        "info": "A test network is a practice copy of the blockchain. Its coins are free and have no value, so you can try every step without risk. A faucet is a website that gives out these free test coins, usually a small amount once a day. Your wallet must be on the same network to use them.",
+        "walletOn": "Your wallet is on {network}.",
+        "unknownNetwork": "network {id}",
+        "onRight": "Your wallet is on {chain}.",
+        "switch": "Switch wallet to {chain}",
+        "switchHint": "If your wallet doesn't have this network yet, it asks to add it first. Nothing is signed.",
+        "working": "Check your wallet…",
+        "added": "{chain} was added to your wallet and selected.",
+        "switched": "Your wallet is now on {chain}.",
+        "rejected": "You cancelled in your wallet. Nothing changed.",
+        "unsupported": "Your wallet can't switch from here. Add {chain} in its network settings (chain ID {id}).",
+        "failed": "Your wallet didn't answer. Try again, or pick the network in your wallet.",
+        "connect": "Connect your wallet to check its network and its test coins.",
+        "connectButton": "Connect wallet",
+        "checking": "Checking your test coins…",
+        "balance": "You have {amount} {symbol}.",
+        "balanceError": "Your test-coin balance couldn't be read right now.",
+        "recheck": "Check again",
+        "needs": {
+          "create": "Creating needs about {amount} {symbol} (CRYPY fee), plus a small network fee.",
+          "lock": "Locking needs about {amount} {symbol} (CRYPY fee), plus a small network fee."
+        },
+        "low": "That's not enough yet. Get free test {symbol} from a faucet below, then come back.",
+        "ready": "Ready: your wallet is on {chain} with {amount} {symbol}.",
+        "faucetsTitle": "Get free test {symbol}",
+        "faucetNote": "Opens an outside site. Faucets are free: never pay, and never share your recovery phrase.",
+        "mainnetBalance": "Asks for a small BNB balance on BNB Chain itself.",
+        "newTab": "(opens in a new tab)"
+      },
       "trust": {
         "label": "Why you can trust this tool",
         "audited": {

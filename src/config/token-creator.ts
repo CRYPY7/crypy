@@ -29,6 +29,18 @@ export interface TestnetConfig {
   nativeDecimals: number;
   explorer: { name: string; url: string };
   publicRpcUrls: readonly string[];
+  /**
+   * Where to get free test coins, most official first (checked 2026-12-06). Only the network's own faucet or a
+   * long-established infrastructure company; the pages open them in a new tab and say it's an outside site.
+   * `needs` names a condition the faucet sets, so the page can say it up front.
+   */
+  faucets: readonly TestnetFaucet[];
+}
+
+export interface TestnetFaucet {
+  name: string;
+  url: string;
+  needs?: "mainnet-balance";
 }
 
 export const TOKEN_CREATOR_TESTNETS: readonly TestnetConfig[] = [
@@ -45,19 +57,29 @@ export const TOKEN_CREATOR_TESTNETS: readonly TestnetConfig[] = [
       "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
       "https://data-seed-prebsc-2-s1.bnbchain.org:8545",
     ],
+    faucets: [
+      // BNB Chain's own faucet (asks for a small BNB balance on BNB Chain itself), then the one its docs list first.
+      { name: "BNB Chain", url: "https://www.bnbchain.org/en/testnet-faucet", needs: "mainnet-balance" },
+      { name: "QuickNode", url: "https://faucet.quicknode.com/binance-smart-chain/bnb-testnet" },
+    ],
   },
   {
     key: "sepolia",
     evmChainId: 11155111,
     name: "Sepolia",
     mainnet: "ethereum",
-    nativeSymbol: "ETH",
+    // The name wallets use for Sepolia's coin (MetaMask), so test coins are never mistaken for real ETH.
+    nativeSymbol: "SepoliaETH",
     nativeDecimals: 18,
     explorer: { name: "Etherscan Sepolia", url: "https://sepolia.etherscan.io" },
     publicRpcUrls: [
       "https://ethereum-sepolia-rpc.publicnode.com",
       "https://sepolia.gateway.tenderly.co",
       "https://1rpc.io/sepolia",
+    ],
+    faucets: [
+      { name: "Google Cloud", url: "https://cloud.google.com/application/web3/faucet/ethereum/sepolia" },
+      { name: "Alchemy", url: "https://www.alchemy.com/faucets/ethereum-sepolia" },
     ],
   },
 ];

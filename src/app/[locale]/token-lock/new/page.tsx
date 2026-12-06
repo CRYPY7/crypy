@@ -12,6 +12,7 @@ import { isLocale } from "@/i18n/locales";
 import { localePath, toolPath } from "@/lib/routes";
 import { LockChips } from "@/modules/tools/token-lock/chips";
 import { CreateLock, type LockChainOption } from "@/modules/tools/token-lock/create-lock";
+import type { NetworkHelpStrings } from "@/modules/tools/token-creator/network-helper";
 import { todayUtc } from "@/modules/tools/token-lock/format";
 import type { LockChipStrings, LockCreateStrings } from "@/modules/tools/token-lock/strings";
 import type { TrustStrings } from "@/modules/tools/token-creator/strings";
@@ -125,6 +126,7 @@ async function CreateContent({ searchParams }: Pick<Props, "searchParams">) {
         locale={locale}
         today={todayUtc()}
         prefill={prefill}
+        networkHelp={t.raw("tools.token-creator.networkHelp") as NetworkHelpStrings}
         networkTitles={{
           mainnets: t("tools.token-creator.create.details.mainnets"),
           testnets: t("tools.token-creator.create.details.testnets"),

@@ -25,6 +25,8 @@ import type { LockCreateStrings } from "./strings";
 import { type HelpStrings, HelpProvider, InfoTip } from "../token-creator/info-tip";
 import { type PickerTab, TokenPicker } from "./token-picker";
 import { NetworkCards } from "../token-creator/network-cards";
+import { type NetworkHelpStrings, NetworkHelper } from "../token-creator/network-helper";
+import { coinToRaw } from "@/lib/token-creator/network-help";
 
 export interface LockChainOption {
   key: TcChainKey;
@@ -83,8 +85,11 @@ export function CreateLock({
   prefill = null,
   help,
   networkTitles,
+  networkHelp,
 }: {
   chains: LockChainOption[];
+  /** The helper under the network cards (wallet network, test coins, faucets). */
+  networkHelp: NetworkHelpStrings;
   /** Group titles and the test network tag of the network cards. */
   networkTitles: { mainnets: string; testnets: string; testnetTag: string };
   strings: LockCreateStrings;
@@ -357,6 +362,19 @@ export function CreateLock({
                 titles={networkTitles}
               />
             )}
+            <NetworkHelper
+              chain={{
+                key: chain.key,
+                name: chain.name,
+                evmChainId: chain.evmChainId,
+                symbol: chain.symbol,
+                testnet: chain.testnet,
+              }}
+              need={chain.fee ? BigInt(chain.fee) : coinToRaw(chain.approved, 18)}
+              action="lock"
+              strings={networkHelp}
+              locale={locale}
+            />
             <TokenPicker
               chain={chain.key}
               wallet={address}

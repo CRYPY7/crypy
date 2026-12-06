@@ -10,6 +10,7 @@ import { TOKEN_CREATOR_AUDITS, TOKEN_CREATOR_FEES, type TokenKind, factoryFor } 
 import { isLocale } from "@/i18n/locales";
 import { localePath, toolPath } from "@/lib/routes";
 import { type ChainOption, CreateFlow } from "@/modules/tools/token-creator/create-flow";
+import type { NetworkHelpStrings } from "@/modules/tools/token-creator/network-helper";
 import type { CreateStrings, HelpTexts, ScannerChecks, TrustStrings } from "@/modules/tools/token-creator/strings";
 import { SecuritySection, TestnetBar, ToolHero, TrustStrip } from "@/modules/tools/token-creator/trust";
 import { pageAccess } from "@/server/page-guard";
@@ -117,6 +118,7 @@ async function CreateContent() {
         scanner={{ checks: t.raw("entity.tokenSecurity.checks") as ScannerChecks, powers: templatePowers() }}
         audited={audited}
         trustLine={trust.compact}
+        networkHelp={t.raw("tools.token-creator.networkHelp") as NetworkHelpStrings}
       />
       <SecuritySection
         facts={facts}

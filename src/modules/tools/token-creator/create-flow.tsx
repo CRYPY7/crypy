@@ -29,6 +29,8 @@ import { fill, inputClass } from "../shared/ui";
 import type { CreateStrings, TrustStrings } from "./strings";
 import { HelpProvider, InfoTip } from "./info-tip";
 import { NetworkCards } from "./network-cards";
+import { type NetworkHelpStrings, NetworkHelper } from "./network-helper";
+import { coinToRaw } from "@/lib/token-creator/network-help";
 import type { HelpTexts, ScannerView } from "./strings";
 import { type BuyerCheck, buyerChecks } from "@/lib/token-creator/buyers";
 
@@ -85,9 +87,12 @@ export function CreateFlow({
   trustLine,
   help,
   scanner,
+  networkHelp,
 }: {
   chains: ChainOption[];
   strings: CreateStrings;
+  /** The helper under the network cards (wallet network, test coins, faucets). */
+  networkHelp: NetworkHelpStrings;
   locale: string;
   links: { pro: string; doneBase: string; guide: string };
   help: HelpTexts;
@@ -233,6 +238,21 @@ export function CreateFlow({
                 set={set}
                 locale={locale}
                 issueFor={(f) => errorText(issueFor(f, 1))}
+                helper={
+                  <NetworkHelper
+                    chain={{
+                      key: chain.key,
+                      name: chain.name,
+                      evmChainId: chain.evmChainId,
+                      symbol: chain.symbol,
+                      testnet: chain.testnet,
+                    }}
+                    need={feeWei ? BigInt(feeWei) : coinToRaw(chain.approved[form.kind], 18)}
+                    action="create"
+                    strings={networkHelp}
+                    locale={locale}
+                  />
+                }
               />
             )}
             {step === 2 && (
@@ -396,10 +416,12 @@ function DetailsStep({
   set,
   locale,
   issueFor,
+  helper,
 }: {
   s: CreateStrings;
   form: TokenForm;
   chains: ChainOption[];
+  helper: ReactNode;
   set: <K extends keyof TokenForm>(key: K, value: TokenForm[K]) => void;
   locale: string;
   issueFor: (field: FormField) => string;
@@ -435,6 +457,7 @@ function DetailsStep({
         onChange={(key) => set("chain", key as TcChainKey)}
         titles={{ mainnets: d.mainnets, testnets: d.testnets, testnetTag: d.testnetTag }}
       />
+      {helper}
       <div className="flex flex-col gap-5 sm:flex-row">
         <div className="min-w-0 flex-1">
           <Field
