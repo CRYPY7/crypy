@@ -1,0 +1,140 @@
+{
+  "title": "Cách tạo token an toàn, từng bước một",
+  "seoTitle": "Cách tạo token an toàn, từng bước một | CRYPY",
+  "description": "Tạo token BEP-20 hoặc ERC-20 mà không cần viết code: giải thích mọi lựa chọn, từ nguồn cung và thuế đến thanh khoản, khóa và từ bỏ quyền sở hữu.",
+  "summary": "Mọi lựa chọn khi tạo token và những việc cần làm sau khi token ra đời.",
+  "inShort": [
+    "Hãy thử trên mạng thử nghiệm trước: coin thử nghiệm miễn phí và sai sót không tốn gì.",
+    "Tên, ký hiệu, nguồn cung và mạng không thể đổi về sau; thuế và giới hạn chỉ có thể nới lỏng.",
+    "Token chỉ giao dịch được khi bạn thêm thanh khoản, và người mua tìm thanh khoản đã được khóa.",
+    "Không ai cần cụm từ khôi phục hay khóa riêng tư của bạn: mọi bước đều được xác nhận trong ví của chính bạn."
+  ],
+  "sections": [
+    {
+      "id": "before",
+      "heading": "Trước khi bắt đầu",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn cần một ví như MetaMask hoặc Trust Wallet và một ít coin của mạng (BNB hoặc ETH) để trả phí tạo token và phí mạng."
+        },
+        {
+          "type": "tip",
+          "text": "Hãy thử toàn bộ quy trình trên mạng thử nghiệm trước. Coin thử nghiệm được nhận miễn phí từ faucet và không có giá trị, nên chọn sai cũng không tốn gì."
+        },
+        {
+          "type": "warning",
+          "text": "Không công cụ tạo token thật nào hỏi **cụm từ khôi phục** hay **khóa riêng tư** của bạn. Nếu một trang web hỏi, hãy đóng nó."
+        }
+      ]
+    },
+    {
+      "id": "basics",
+      "heading": "Mạng, tên, ký hiệu và nguồn cung",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Mạng** là blockchain nơi token của bạn tồn tại. Không thể chuyển sang mạng khác về sau, và người mua cần ví trên cùng mạng."
+        },
+        {
+          "type": "p",
+          "text": "**Tên** là thứ ví hiển thị (\"Sunrise Coin\"); **ký hiệu** là mã ngắn (\"SUN\"). Cả hai đều không thể đổi về sau."
+        },
+        {
+          "type": "p",
+          "text": "**Nguồn cung** là số token nguyên được tạo ra; tất cả về ví của bạn hoặc ví bạn chọn. Số thập phân quyết định token chia nhỏ được đến mức nào; 18 là tiêu chuẩn."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Nguồn cung cố định:** nguồn cung ban đầu là tổng mãi mãi. Người mua thường thích loại này.",
+            "**Nguồn cung có trần:** chủ sở hữu có thể tạo thêm về sau, tối đa đến mức trần đặt ngay bây giờ.",
+            "**Có thể đốt:** mỗi người nắm giữ có thể hủy token của chính mình. Không ai đốt được token của người khác."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "owner-taxes",
+      "heading": "Chủ sở hữu, thuế và giới hạn",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Chủ sở hữu** là ví có thể dùng một danh sách ngắn các thiết lập, như mở giao dịch hoặc giảm thuế. Với một mẫu an toàn, chủ sở hữu không bao giờ có thể chặn ví, tạm dừng chuyển token, tăng thuế hay thay đổi code."
+        },
+        {
+          "type": "p",
+          "text": "Token có **thuế** gửi một phần của mỗi lần mua hoặc bán đến các ví bạn chọn. Ví dụ: với thuế bán 5%, bán 1.000 token sẽ gửi 50 token đến ví thuế của bạn. Thuế trên 5% là dấu hiệu cảnh báo với nhiều người mua."
+        },
+        {
+          "type": "p",
+          "text": "**Giới hạn** làm chậm người mua lớn ban đầu và bot: giao dịch tối đa, ví tối đa và thời gian chờ giữa các lần mua. Sau khi tạo, thuế và giới hạn chỉ có thể nới lỏng, không bao giờ siết chặt."
+        }
+      ]
+    },
+    {
+      "id": "liquidity",
+      "heading": "Thanh khoản: giúp token giao dịch được",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Token mới chưa có giá cho đến khi có pool giao dịch. Bạn tạo pool bằng cách thêm thanh khoản trên sàn như PancakeSwap hoặc Uniswap: bạn góp một phần token cùng BNB hoặc ETH, và tỷ lệ đó quyết định giá khởi điểm."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Với token có thuế, hãy đánh dấu pool trước.",
+            "Thêm thanh khoản trên sàn.",
+            "Mở giao dịch. Sẽ không bao giờ đóng lại được."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Đổi lại bạn nhận token LP, biên nhận cho phần của bạn trong pool. Ai giữ chúng có thể rút thanh khoản ra, vì vậy người mua kiểm tra điều này đầu tiên: xem [khóa thanh khoản là gì](guide:liquidity-lock)."
+        }
+      ]
+    },
+    {
+      "id": "lock-renounce",
+      "heading": "Khóa thanh khoản, rồi từ bỏ quyền sở hữu",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Khóa** giữ token LP của bạn trong một hợp đồng đến ngày bạn chọn; không ai rút ra sớm hơn được. Khóa chỉ bảo vệ pool: nó không thay đổi thuế hay chủ sở hữu của token."
+        },
+        {
+          "type": "p",
+          "text": "Khi thiết lập xong, bạn có thể **từ bỏ quyền sở hữu**. Sau đó không ai thay đổi được token nữa, và các công cụ quét không còn liệt kê quyền của chủ sở hữu là rủi ro đang có. Không thể hoàn tác, nên hãy làm việc này cuối cùng."
+        },
+        {
+          "type": "tip",
+          "text": "Hãy kiểm tra token đã hoàn tất theo cách người mua sẽ làm, với công cụ quét [Bảo mật token](tool:token-security)."
+        }
+      ]
+    },
+    {
+      "id": "verified",
+      "heading": "Mã nguồn đã xác minh",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Công khai mã nguồn của token giúp bất kỳ ai cũng đọc được chính xác token có thể làm gì. Mã đã xác minh cho thấy token có thể làm gì; đó không phải lời hứa về dự án đứng sau."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Tôi có thể đổi tên hoặc nguồn cung sau khi tạo token không?",
+      "a": "Không. Tên, ký hiệu, số thập phân và mạng được cố định ngay khi token tồn tại. Chủ sở hữu token có trần có thể thêm nguồn cung đến mức trần đặt khi tạo."
+    },
+    {
+      "q": "Vì sao token của tôi chưa có giá?",
+      "a": "Token chỉ có giá khi ai đó thêm thanh khoản vào pool giao dịch trên một sàn. Trước đó không ai mua hay bán được."
+    },
+    {
+      "q": "Tôi có cần từ bỏ quyền sở hữu không?",
+      "a": "Không bắt buộc, nhưng nhiều người mua thích điều đó. Hãy giữ chủ sở hữu trong lúc thiết lập pool và giao dịch, rồi từ bỏ khi không còn gì cần thay đổi."
+    }
+  ]
+}

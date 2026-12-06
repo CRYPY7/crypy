@@ -1,0 +1,140 @@
+{
+  "title": "Adım adım güvenli token oluşturma",
+  "seoTitle": "Adım Adım Güvenli Token Nasıl Oluşturulur | CRYPY",
+  "description": "Kod yazmadan BEP-20 veya ERC-20 token oluşturun: arzdan ve vergilerden likiditeye, kilitlere ve sahiplikten vazgeçmeye kadar her seçim açıklandı.",
+  "summary": "Token oluştururken her seçim ve token oluştuktan sonra yapılacaklar.",
+  "inShort": [
+    "Önce bir test ağında deneyin: test coinleri ücretsizdir ve hatalar hiçbir şeye mal olmaz.",
+    "Ad, sembol, arz ve ağ sonradan değiştirilemez; vergiler ve limitler yalnızca gevşetilebilir.",
+    "Bir token ancak likidite eklediğinizde işlem görür ve alıcılar kilitli likidite arar.",
+    "Kimsenin gizli kurtarma ifadenize veya özel anahtarınıza ihtiyacı yoktur: her adım kendi cüzdanınızda onaylanır."
+  ],
+  "sections": [
+    {
+      "id": "before",
+      "heading": "Başlamadan önce",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "MetaMask veya Trust Wallet gibi bir cüzdana ve oluşturma ücretini ve ağ ücretini ödemek için biraz ağ coinine (BNB veya ETH) ihtiyacınız var."
+        },
+        {
+          "type": "tip",
+          "text": "Tüm akışı önce bir test ağında deneyin. Test coinleri bir musluktan (faucet) ücretsiz alınır ve değeri yoktur, bu yüzden yanlış bir seçim hiçbir şeye mal olmaz."
+        },
+        {
+          "type": "warning",
+          "text": "Gerçek hiçbir token oluşturucu sizden **gizli kurtarma ifadenizi** veya **özel anahtarınızı** istemez. Bir site isterse kapatın."
+        }
+      ]
+    },
+    {
+      "id": "basics",
+      "heading": "Ağ, ad, sembol ve arz",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Ağ**, tokeninizin yaşadığı blokzincirdir. Sonradan taşınamaz ve alıcıların aynı ağda bir cüzdana ihtiyacı vardır."
+        },
+        {
+          "type": "p",
+          "text": "**Ad**, cüzdanların gösterdiği isimdir (\"Sunrise Coin\"); **sembol** kısa kısaltmadır (\"SUN\"). İkisi de sonradan değiştirilemez."
+        },
+        {
+          "type": "p",
+          "text": "**Arz**, kaç tam token oluşturulacağıdır; hepsi sizin cüzdanınıza veya seçtiğiniz bir cüzdana gider. Ondalık basamaklar bir tokenin ne kadar küçük parçalara bölünebileceğini belirler; standart 18'dir."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Sabit arz:** başlangıç arzı sonsuza kadar toplam arzdır. Alıcılar genellikle bunu tercih eder.",
+            "**Tavanlı arz:** sahip, şimdi belirlenen bir üst sınıra kadar sonradan daha fazla oluşturabilir.",
+            "**Yakılabilir:** her sahip kendi tokenlerini yok edebilir. Kimse başkasının tokenlerini yakamaz."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "owner-taxes",
+      "heading": "Sahip, vergiler ve limitler",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Sahip**, işlemleri açmak veya vergileri düşürmek gibi kısa bir ayar listesini kullanabilen cüzdandır. Güvenli bir şablonda sahip asla cüzdan engelleyemez, transferleri durduramaz, vergileri artıramaz veya kodu değiştiremez."
+        },
+        {
+          "type": "p",
+          "text": "**Vergili** bir token, her alım veya satımın bir kısmını seçtiğiniz cüzdanlara gönderir. Örnek: %5 satış vergisiyle 1.000 token satmak, vergi cüzdanlarınıza 50 token gönderir. %5'in üzerindeki vergiler birçok alıcı için bir uyarı işaretidir."
+        },
+        {
+          "type": "p",
+          "text": "**Limitler** büyük erken alıcıları ve botları yavaşlatır: en büyük işlem, en büyük cüzdan ve alımlar arasında bekleme. Vergiler ve limitler oluşturmadan sonra yalnızca gevşetilebilir, asla sıkılaştırılamaz."
+        }
+      ]
+    },
+    {
+      "id": "liquidity",
+      "heading": "Likidite: tokeni işlem görür hale getirmek",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yeni bir tokenin bir işlem havuzu olana kadar fiyatı yoktur. Havuzu, PancakeSwap veya Uniswap gibi bir borsada likidite ekleyerek oluşturursunuz: tokenlerinizin bir kısmını ve BNB veya ETH yatırırsınız, oran başlangıç fiyatını belirler."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Vergili bir tokende önce havuzu işaretleyin.",
+            "Borsada likidite ekleyin.",
+            "İşlemleri açın. Bir daha asla kapatılamaz."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Karşılığında havuzdaki payınızın makbuzu olan LP tokenleri alırsınız. Bunları elinde tutan likiditeyi geri çekebilir, bu yüzden alıcılar önce bunu kontrol eder: [likidite kilidi nedir](guide:liquidity-lock) bölümüne bakın."
+        }
+      ]
+    },
+    {
+      "id": "lock-renounce",
+      "heading": "Likiditeyi kilitleyin, sonra sahiplikten vazgeçin",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bir **kilit**, LP tokenlerinizi seçtiğiniz tarihe kadar bir sözleşmede tutar; kimse onları daha önce çıkaramaz. Kilit yalnızca havuzu korur: tokenin vergilerini veya sahibini değiştirmez."
+        },
+        {
+          "type": "p",
+          "text": "Kurulum bittiğinde **sahiplikten vazgeçebilirsiniz**. Bundan sonra kimse tokeni bir daha değiştiremez ve tarayıcılar sahip yetkilerini artık aktif risk olarak göstermez. Geri alınamaz, bu yüzden en son yapın."
+        },
+        {
+          "type": "tip",
+          "text": "Bitmiş tokeninizi bir alıcının yapacağı gibi [Token Güvenliği](tool:token-security) tarayıcısıyla kontrol edin."
+        }
+      ]
+    },
+    {
+      "id": "verified",
+      "heading": "Doğrulanmış kaynak kodu",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bir tokenin kaynak kodunu yayınlamak, herkesin onun tam olarak ne yapabildiğini okumasını sağlar. Doğrulanmış kod bir tokenin neler yapabileceğini gösterir; arkasındaki proje hakkında bir söz değildir."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Token oluşturduktan sonra adını veya arzını değiştirebilir miyim?",
+      "a": "Hayır. Ad, sembol, ondalık basamaklar ve ağ, token oluştuğu anda sabitlenir. Tavanlı bir tokenin sahibi, oluştururken belirlenen tavana kadar arz ekleyebilir."
+    },
+    {
+      "q": "Tokenimin neden fiyatı yok?",
+      "a": "Bir tokenin fiyatı ancak biri bir borsadaki işlem havuzuna likidite eklediğinde oluşur. O zamana kadar kimse onu alıp satamaz."
+    },
+    {
+      "q": "Sahiplikten vazgeçmem gerekiyor mu?",
+      "a": "Hayır, ama birçok alıcı bunu tercih eder. Havuzu ve işlemleri kurarken sahibi tutun, değiştirecek bir şey kalmadığında vazgeçin."
+    }
+  ]
+}

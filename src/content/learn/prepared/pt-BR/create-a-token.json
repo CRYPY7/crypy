@@ -1,0 +1,140 @@
+{
+  "title": "Como criar um token com segurança, passo a passo",
+  "seoTitle": "Como criar um token com segurança | CRYPY",
+  "description": "Crie um token BEP-20 ou ERC-20 sem programar: cada escolha explicada, do fornecimento e das taxas à liquidez, aos bloqueios e à renúncia.",
+  "summary": "Cada escolha ao criar um token e o que fazer depois que ele existe.",
+  "inShort": [
+    "Teste primeiro em uma rede de teste: as moedas de teste são grátis e os erros não custam nada.",
+    "Nome, símbolo, fornecimento e rede não podem ser mudados depois; taxas e limites só podem ser afrouxados.",
+    "Um token só é negociado depois que você adiciona liquidez, e os compradores procuram liquidez bloqueada.",
+    "Ninguém precisa da sua frase-semente nem da sua chave privada: cada passo é confirmado na sua própria carteira."
+  ],
+  "sections": [
+    {
+      "id": "before",
+      "heading": "Antes de começar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Você precisa de uma carteira como MetaMask ou Trust Wallet e de um pouco da moeda da rede (BNB ou ETH) para pagar a taxa de criação e a taxa da rede."
+        },
+        {
+          "type": "tip",
+          "text": "Teste o processo inteiro primeiro em uma rede de teste. As moedas de teste vêm grátis de um faucet e não têm valor, então uma escolha errada não custa nada."
+        },
+        {
+          "type": "warning",
+          "text": "Nenhum criador de tokens de verdade pede sua **frase-semente** ou sua **chave privada**. Se um site pedir, feche-o."
+        }
+      ]
+    },
+    {
+      "id": "basics",
+      "heading": "Rede, nome, símbolo e fornecimento",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A **rede** é a blockchain onde seu token vive. Ela não pode ser mudada depois, e os compradores precisam de uma carteira na mesma rede."
+        },
+        {
+          "type": "p",
+          "text": "O **nome** é o que as carteiras mostram (\"Sunrise Coin\"); o **símbolo** é o ticker curto (\"SUN\"). Nenhum dos dois pode ser mudado depois."
+        },
+        {
+          "type": "p",
+          "text": "O **fornecimento** é quantos tokens inteiros são criados; todos vão para a sua carteira ou para uma carteira que você escolher. As casas decimais definem em quantas partes um token pode ser dividido; 18 é o padrão."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Fornecimento fixo:** o fornecimento inicial é o total, para sempre. Os compradores costumam preferir.",
+            "**Fornecimento com teto:** o dono pode criar mais depois, até um máximo definido agora.",
+            "**Queimável:** cada detentor pode destruir os próprios tokens. Ninguém pode queimar os tokens de outra pessoa."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "owner-taxes",
+      "heading": "O dono, as taxas e os limites",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O **dono** é uma carteira que pode usar uma lista curta de ajustes, como abrir as negociações ou baixar as taxas. Em um modelo seguro, o dono nunca pode bloquear carteiras, pausar transferências, aumentar taxas ou mudar o código."
+        },
+        {
+          "type": "p",
+          "text": "Um token com **taxas** envia uma parte de cada compra ou venda para carteiras que você escolhe. Exemplo: com uma taxa de venda de 5%, vender 1.000 tokens envia 50 para as suas carteiras de taxa. Para muitos compradores, taxas acima de 5% são um sinal de alerta."
+        },
+        {
+          "type": "p",
+          "text": "Os **limites** freiam grandes compradores iniciais e bots: uma operação máxima, uma carteira máxima e uma espera entre compras. Taxas e limites só podem ser afrouxados depois da criação, nunca apertados."
+        }
+      ]
+    },
+    {
+      "id": "liquidity",
+      "heading": "Liquidez: tornando o token negociável",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um token novo não tem preço até ter um pool de negociação. Você cria um adicionando liquidez em uma exchange como PancakeSwap ou Uniswap: coloca parte dos seus tokens mais BNB ou ETH, e a proporção define o preço inicial."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Para um token com taxas, marque o pool primeiro.",
+            "Adicione liquidez na exchange.",
+            "Abra as negociações. Elas nunca poderão ser fechadas de novo."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Em troca você recebe tokens LP, um recibo da sua parte do pool. Quem tiver esses tokens pode retirar a liquidez, por isso os compradores verificam isso primeiro: veja [o que é bloqueio de liquidez](guide:liquidity-lock)."
+        }
+      ]
+    },
+    {
+      "id": "lock-renounce",
+      "heading": "Bloqueie a liquidez e depois renuncie à propriedade",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um **bloqueio** mantém seus tokens LP em um contrato até a data que você escolher; ninguém pode retirá-los antes. Um bloqueio protege só o pool: não muda as taxas nem o dono do token."
+        },
+        {
+          "type": "p",
+          "text": "Quando a configuração terminar, você pode **renunciar à propriedade**. Depois disso, ninguém pode mudar o token de novo, e os scanners deixam de listar os poderes do dono como riscos ativos. Não dá para desfazer, então faça por último."
+        },
+        {
+          "type": "tip",
+          "text": "Verifique seu token pronto como um comprador faria, com o scanner de [Segurança do token](tool:token-security)."
+        }
+      ]
+    },
+    {
+      "id": "verified",
+      "heading": "Código-fonte verificado",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Publicar o código-fonte de um token permite que qualquer pessoa leia exatamente o que ele pode fazer. Código verificado mostra o que um token pode fazer; não é uma promessa sobre o projeto por trás dele."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Posso mudar o nome ou o fornecimento depois de criar um token?",
+      "a": "Não. Nome, símbolo, casas decimais e rede ficam fixos quando o token passa a existir. O dono de um token com teto pode adicionar fornecimento até o teto definido na criação."
+    },
+    {
+      "q": "Por que meu token não tem preço?",
+      "a": "Um token só tem preço quando alguém adiciona liquidez a um pool de negociação em uma exchange. Até lá, ninguém pode comprá-lo ou vendê-lo."
+    },
+    {
+      "q": "Preciso renunciar à propriedade?",
+      "a": "Não, mas muitos compradores preferem. Mantenha o dono enquanto configura o pool e as negociações, e renuncie quando não houver mais nada para mudar."
+    }
+  ]
+}

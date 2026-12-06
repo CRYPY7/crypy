@@ -50,4 +50,39 @@ describe("prepared Learn guides", () => {
       expect(readingMinutes(text)).toBeGreaterThanOrEqual(2);
     },
   );
+
+  const SITE_LANGUAGES = ["es", "pt-BR", "ru", "tr", "vi", "zh-CN"] as const;
+  const marks = (t: string) => (t.match(/\*\*/g) ?? []).length;
+  const links = (t: string) => [...t.matchAll(LINK)].map((m) => `${m[2]}:${m[3]}`);
+  const blockTexts = (b: { type: string } & Record<string, unknown>) =>
+    b.type === "list" || b.type === "steps" ? (b.items as string[]) : "text" in b ? [b.text as string] : [];
+
+  it.each(preparedGuides.flatMap((g) => SITE_LANGUAGES.map((locale) => [g.meta.slug, locale, g] as const)))(
+    "%s (%s): translated, with English's structure, links and bold marks",
+    (slug, locale, g) => {
+      const en = g.text;
+      const local = g.translations[locale];
+      expect(local, `${slug}: ${locale} missing`).toBeDefined();
+      if (!local) return;
+      expect(local.seoTitle.endsWith("| CRYPY")).toBe(true);
+      expect(local.seoTitle.length).toBeLessThanOrEqual(60);
+      expect(local.description.length).toBeLessThanOrEqual(160);
+      expect(local.inShort.length).toBe(en.inShort.length);
+      expect(local.faq.length).toBe(en.faq.length);
+      expect(local.sections.map((s) => s.id)).toEqual(en.sections.map((s) => s.id));
+      en.sections.forEach((section, i) => {
+        const other = local.sections[i]!;
+        expect(other.blocks.map((b) => b.type)).toEqual(section.blocks.map((b) => b.type));
+        section.blocks.forEach((block, j) => {
+          const a = blockTexts(block as never);
+          const b = blockTexts(other.blocks[j] as never);
+          expect(b.length, `${slug} ${locale} ${section.id}[${j}]`).toBe(a.length);
+          a.forEach((text, k) => {
+            expect(links(b[k]!)).toEqual(links(text));
+            expect(marks(b[k]!) % 2).toBe(0);
+          });
+        });
+      });
+    },
+  );
 });
