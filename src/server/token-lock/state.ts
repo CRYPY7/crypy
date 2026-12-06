@@ -18,7 +18,10 @@ export interface TokenMeta {
   token: string;
   name: string;
   symbol: string;
+  /** 18 when the token didn't answer (for display only; see `decimalsKnown`). */
   decimals: number;
+  /** The token answered decimals(): without it an amount typed in the lock form can't be scaled safely. */
+  decimalsKnown: boolean;
   totalSupply: string;
   /** Set for a liquidity-pool (v2 pair) token: the two tokens of the pool. */
   lp: { token0: string; token1: string; symbol0: string; symbol1: string } | null;
@@ -74,6 +77,7 @@ export async function tokenMeta(chain: TcChain, tokens: string[]): Promise<Map<s
       name: sanitizeTokenText(value(0) ?? "", 64),
       symbol: sanitizeTokenText(value(1) ?? "", 16),
       decimals: value(2) === null ? 18 : Math.min(36, Number(value(2))),
+      decimalsKnown: value(2) !== null,
       totalSupply: value(3) === null ? "0" : String(value(3)),
       lp: null,
     });
@@ -242,6 +246,6 @@ export async function lockFormFacts(chainKey: string, token: string, wallet: str
   ]);
   const facts = meta.get(address.toLowerCase())!;
   // A token must answer decimals and totalSupply to be locked through this form.
-  const erc20 = facts.symbol !== "" || facts.totalSupply !== "0";
+  const erc20 = facts.decimalsKnown && (facts.symbol !== "" || facts.totalSupply !== "0");
   return { contract: true as const, erc20, meta: facts, balance, fee };
 }

@@ -140,7 +140,9 @@ export function MyTokens({
                   </td>
                   <td className="px-4 py-3">{chainNames[token.chain] ?? token.chain}</td>
                   <td className="px-4 py-3">{token.kind === "tax" ? s.tax : s.standard}</td>
-                  <td className="px-4 py-3">{date.format(new Date(token.createdAt))}</td>
+                  <td className="px-4 py-3">
+                    {Number.isNaN(new Date(token.createdAt).getTime()) ? "—" : date.format(new Date(token.createdAt))}
+                  </td>
                   <td className="px-4 py-3">
                     <span
                       className={cn(

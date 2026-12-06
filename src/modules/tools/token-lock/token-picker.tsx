@@ -68,13 +68,23 @@ export function TokenPicker({
   const [retry, setRetry] = useState(0);
   // Once the wallet list was asked for, keep it for this wallet and network.
   const [wantWallet, setWantWallet] = useState(false);
+  // Another network or wallet: start over (no list from the old one on screen, and the lighter list unless asked).
+  const scope = `${chain}|${wallet ?? ""}`;
+  const [scopeFor, setScopeFor] = useState(scope);
+  const sameScope = scope === scopeFor;
+  if (!sameScope) {
+    setScopeFor(scope);
+    if (wantWallet && !needWallet) setWantWallet(false);
+  }
   const withWallet = wantWallet || needWallet;
   const key = tab !== "paste" && wallet ? `${chain}|${wallet}|${withWallet ? "w" : ""}|${retry}` : "";
   const [loadedFor, setLoadedFor] = useState("");
   if (key !== loadedFor) {
     setLoadedFor(key);
     if (key)
-      setLoad((prev) => (prev.status === "done" && prev.withWallet === withWallet ? prev : { status: "loading" }));
+      setLoad((prev) =>
+        sameScope && prev.status === "done" && prev.withWallet === withWallet ? prev : { status: "loading" },
+      );
     if (needWallet && !wantWallet) setWantWallet(true);
   }
   useEffect(() => {

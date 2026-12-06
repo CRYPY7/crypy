@@ -588,6 +588,11 @@ async function LockContent({ params }: Props) {
                 errors={t.raw("tools.token-lock.create.errors") as LockCreateStrings["errors"]}
                 steps={t.raw("tools.token-lock.create.status") as LockCreateStrings["status"]}
                 today={today}
+                dateLabels={{
+                  start: t("tools.token-lock.create.schedule.start"),
+                  end: t("tools.token-lock.create.schedule.end"),
+                  once: t("tools.token-lock.create.schedule.unlockDate"),
+                }}
               />
             </section>
           </aside>

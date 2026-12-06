@@ -110,6 +110,24 @@ Last updated: 2026-12-06
   test addresses (203.0.113.x, never real visitors) get 60 result pages a minute instead of 20 (unit-tested: a real
   address keeps 20 even with the switch set); the batch-revoke test skips with a reason when live data leaves one
   revoke untested (the batch correctly stays closed).
+- **Branch review (wallet, server, UI of the Token Creator and Lock), fixes:**
+  - "Source code verified" (trust strip, review step, result page) only with Sourcify's answer; before, the
+    badge and the result page's line showed regardless.
+  - No second creation or lock from a second click after success (the button stays off while the next page loads
+    or a sent lock confirms).
+  - A Pro discount is no longer missed when the plan loads after the review step's automatic check.
+  - USDT-style tokens with a partial allowance: the lock's check tests the reset to 0 (what is sent first) instead
+    of an approval the token refuses, which had kept Lock disabled for good.
+  - Right after an approval, the lock's test call is retried a few times (a node may not have the block yet).
+  - A transaction replaced in the wallet by a different one counts as not done (was "done" for owner actions).
+  - A token that doesn't answer `decimals()` can't be locked through the form (it was assumed to have 18).
+  - Token picker: switching network or wallet clears the old list and goes back to the lighter list.
+  - Focus after a failed step goes to the error when the field isn't on screen; the two date fields of "make the
+    lock longer" have their own names; a bad date can't break "My tokens".
+- **Review findings left for later:** the event readers keep one cursor per network, so a factory or lock added
+  to a network the worker already reads would miss its earlier events (relevant only when adding contracts to a
+  live network; a per-address cursor fixes it). The lock summary shows the standard fee and a Pro discount
+  applies on the click (the user never pays more than shown).
 - **Blocked:** an end-to-end test of create → result → lock needs a deployed factory (the result page reads the
   creation from the chain); it can be written after the testnet deploy.
 

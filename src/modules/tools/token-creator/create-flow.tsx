@@ -31,6 +31,7 @@ import { HelpProvider, InfoTip } from "./info-tip";
 import { NetworkCards } from "./network-cards";
 import { type NetworkHelpStrings, NetworkHelper } from "./network-helper";
 import { coinToRaw } from "@/lib/token-creator/network-help";
+import { focusField } from "@/lib/focus-field";
 import type { HelpTexts, ScannerView } from "./strings";
 import { type BuyerCheck, buyerChecks } from "@/lib/token-creator/buyers";
 
@@ -85,6 +86,7 @@ export function CreateFlow({
   links,
   audited,
   trustLine,
+  sourceVerified,
   help,
   scanner,
   networkHelp,
@@ -101,6 +103,8 @@ export function CreateFlow({
   /** A real audit report is configured (TOKEN_CREATOR_AUDITS): only then may the page say "audited". */
   audited: boolean;
   trustLine: TrustStrings["compact"];
+  /** Sourcify has answered that the templates' code is verified: only then the "verified source code" line. */
+  sourceVerified: boolean;
 }) {
   const router = useRouter();
   const wallet = useWallet();
@@ -125,7 +129,7 @@ export function CreateFlow({
       const blocking = issues.filter((i) => STEP_FIELDS[step as 1 | 2].includes(i.field));
       if (blocking.length > 0) {
         setShown((v) => ({ ...v, [step]: true }));
-        document.getElementById(`tc-${blocking[0]!.field}`)?.focus();
+        focusField(`tc-${blocking[0]!.field}`);
         return;
       }
     }
@@ -278,6 +282,7 @@ export function CreateFlow({
                 onEdit={(n) => go(n)}
                 onDone={(chainKey, hash) => router.push(`${links.doneBase}/${chainKey}/${hash}`)}
                 trustLine={trustLine}
+                sourceVerified={sourceVerified}
                 scanner={scanner}
               />
             )}
@@ -976,7 +981,7 @@ function FeaturesStep({
                   }))
                 }
               />
-              <p role="alert" className="text-sm text-critical empty:hidden">
+              <p id="tc-taxWallets-error" role="alert" className="text-sm text-critical empty:hidden">
                 {issueFor("taxWallets")}
               </p>
             </div>
@@ -1186,6 +1191,7 @@ function ReviewStep({
   onEdit,
   onDone,
   trustLine,
+  sourceVerified,
   scanner,
 }: {
   s: CreateStrings;
@@ -1199,6 +1205,7 @@ function ReviewStep({
   onEdit: (step: Step) => void;
   onDone: (chain: string, hash: string) => void;
   trustLine: TrustStrings["compact"];
+  sourceVerified: boolean;
   scanner: ScannerView;
 }) {
   const r = s.review;
@@ -1213,6 +1220,9 @@ function ReviewStep({
   const [busy, setBusy] = useState<CreateStep | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [sentHash, setSentHash] = useState<string | null>(null);
+  // Set once the creation was sent: the button stays off while the result page loads, so a second click can't send a
+  // second creation (it would revert on the same salt, but still cost gas).
+  const [submitted, setSubmitted] = useState(false);
   const nf = new Intl.NumberFormat(locale);
   const valid = issues.length === 0;
   const canTest = valid && kindState.configured && Boolean(kindState.fee) && !kindState.paused && Boolean(address);
@@ -1271,8 +1281,9 @@ function ReviewStep({
     setPreview({ status: "done", result });
   }
 
-  // Test automatically once the wallet is connected (and again when it changes).
-  const testKey = `${address ?? ""}|${chain.key}|${form.kind}|${actions ? 1 : 0}`;
+  // Test automatically once the wallet is connected (and again when it changes, or when the plan arrives: a Pro
+  // discount needs its pass in the order before the wallet is asked).
+  const testKey = `${address ?? ""}|${chain.key}|${form.kind}|${actions ? 1 : 0}|${isPro ? 1 : 0}|${proAddress ?? ""}`;
   const lastKey = useRef("");
   useEffect(() => {
     if (!canTest || !actions || lastKey.current === testKey) return;
@@ -1282,10 +1293,11 @@ function ReviewStep({
   }, [testKey, canTest, actions]);
 
   async function create() {
-    if (!actions || !order) return;
+    if (!actions || !order || submitted) return;
     setError(null);
     setBusy("checking");
     const outcome = await actions.createToken(order, setBusy);
+    if (outcome.status === "created" || outcome.status === "sent") setSubmitted(true);
     setBusy(null);
     if (outcome.status === "created" || outcome.status === "sent") {
       setSentHash(outcome.hash);
@@ -1307,7 +1319,7 @@ function ReviewStep({
   const result = preview.status === "done" ? preview.result : null;
   const fee = order ? (order.pass ? order.pass.fee : order.fee) : kindState.fee;
   const total = fee && result?.gasCost ? BigInt(fee) + BigInt(result.gasCost) : null;
-  const ready = Boolean(result?.tested) && ticked && !busy && Boolean(actions);
+  const ready = Boolean(result?.tested) && ticked && !busy && !submitted && Boolean(actions);
   const powers = ownerPowers(form);
   const pctText = (v: string) => `${nf.format((percentToBps(v) ?? 0) / 100)}%`;
   const limitText = (v: string) => (v.trim() === "" ? r.noLimit : pctText(v));
@@ -1554,12 +1566,14 @@ function ReviewStep({
           aria-label={trustLine.label}
           className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 border-t border-border pt-3 text-xs text-muted-foreground"
         >
-          {[trustLine.verified, trustLine.oz, trustLine.custody, trustLine.timelock].map((line) => (
-            <li key={line} className="flex items-center gap-1.5">
-              <Check aria-hidden="true" className="size-3.5 text-low" />
-              {line}
-            </li>
-          ))}
+          {[sourceVerified ? trustLine.verified : null, trustLine.oz, trustLine.custody, trustLine.timelock]
+            .filter((line): line is string => line !== null)
+            .map((line) => (
+              <li key={line} className="flex items-center gap-1.5">
+                <Check aria-hidden="true" className="size-3.5 text-low" />
+                {line}
+              </li>
+            ))}
         </ul>
       </section>
     </div>

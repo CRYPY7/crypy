@@ -50,7 +50,14 @@ export function TrustStrip({
   return (
     <ul
       aria-label={s.label}
-      className={cn("grid gap-3 sm:grid-cols-2", facts.audits.length > 0 ? "lg:grid-cols-4" : "lg:grid-cols-3")}
+      className={cn(
+        "grid gap-3 sm:grid-cols-2",
+        2 + Number(facts.audits.length > 0) + Number(facts.sourcifyLink !== null) === 4
+          ? "lg:grid-cols-4"
+          : 2 + Number(facts.audits.length > 0) + Number(facts.sourcifyLink !== null) === 3
+            ? "lg:grid-cols-3"
+            : "lg:grid-cols-2",
+      )}
     >
       {facts.audits.length > 0 && (
         <Badge icon={<ShieldCheck className="size-5" />} title={s.audited.title}>
@@ -60,17 +67,15 @@ export function TrustStrip({
           </a>
         </Badge>
       )}
-      <Badge icon={<Code className="size-5" />} title={s.verified.title}>
-        {s.verified.text}
-        {facts.sourcifyLink && (
-          <>
-            {" · "}
-            <a href={facts.sourcifyLink} {...external}>
-              {s.verified.link}
-            </a>
-          </>
-        )}
-      </Badge>
+      {/* Only with Sourcify's answer: no "verified" badge before the templates are on Sourcify or while it's down. */}
+      {facts.sourcifyLink && (
+        <Badge icon={<Code className="size-5" />} title={s.verified.title}>
+          {s.verified.text} ·{" "}
+          <a href={facts.sourcifyLink} {...external}>
+            {s.verified.link}
+          </a>
+        </Badge>
+      )}
       <Badge icon={<Library className="size-5" />} title={s.oz.title}>
         {s.oz.text}
       </Badge>
@@ -259,7 +264,9 @@ export function TestnetBar({ tag, text }: { tag: string; text: string }) {
       role="note"
       className="flex flex-wrap items-center gap-3 rounded-xl border border-high/40 bg-high/8 px-4 py-3 text-sm"
     >
-      <span className="rounded-full border border-high/40 bg-background px-2.5 py-0.5 text-xs font-semibold text-high">{tag}</span>
+      <span className="rounded-full border border-high/40 bg-background px-2.5 py-0.5 text-xs font-semibold text-high">
+        {tag}
+      </span>
       {text}
     </p>
   );

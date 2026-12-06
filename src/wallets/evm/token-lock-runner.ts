@@ -75,7 +75,9 @@ export async function previewLock(config: Config, order: LockOrder): Promise<Loc
   if (allowance < BigInt(order.amount)) {
     // The lock call can't be tested before the approval; test the approval itself instead.
     try {
-      const approve = buildApprove(order);
+      // A token like USDT refuses a new non-zero approval over a non-zero one; the lock then resets it to 0 first
+      // (runCreateLock), so that reset is the first transaction to test.
+      const approve = buildApprove(order, allowance > 0n);
       await call(config, { chainId, account, to: approve.to, data: approve.data, value: 0n });
     } catch (error) {
       return { ...empty, fee, reason: failureReason(error) ?? "approve-failed" };
@@ -164,12 +166,17 @@ export async function runCreateLock(
     if (approved !== "ok") return approved;
   }
 
-  // Step 2: the lock.
+  // Step 2: the lock. Right after an approval, the node answering may not have seen its block yet: the test is
+  // tried again a few times before it counts as failed (the approval is already paid for).
   onStep("testing");
-  try {
-    await call(config, { chainId, account, to: tx.to, data: tx.data, value: tx.value });
-  } catch (error) {
-    return failure(error);
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await call(config, { chainId, account, to: tx.to, data: tx.data, value: tx.value });
+      break;
+    } catch (error) {
+      if (allowance >= BigInt(order.amount) || attempt >= 3) return failure(error);
+      await new Promise((resolve) => setTimeout(resolve, 2_000));
+    }
   }
   onStep("confirm");
   let hash: Hex;

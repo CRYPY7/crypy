@@ -146,8 +146,10 @@ export async function receiptOf(config: Config, chainId: number, hash: Hex) {
     timeout: RECEIPT_TIMEOUT_MS,
     onReplaced: (replacement) => {
       final = replacement.transaction.hash;
-      // "cancelled": the wallet sent a zero-value transaction to itself instead; nothing was created.
-      if (replacement.reason === "cancelled") cancelled = true;
+      // "cancelled": the wallet sent a zero-value transaction to itself instead; "replaced": another transaction took
+      // its place (same nonce). Either way the receipt is someone else's, so this action didn't happen. "repriced" is
+      // the same transaction with a higher fee: its receipt counts.
+      if (replacement.reason === "cancelled" || replacement.reason === "replaced") cancelled = true;
     },
   });
   return { receipt, hash: final, cancelled };

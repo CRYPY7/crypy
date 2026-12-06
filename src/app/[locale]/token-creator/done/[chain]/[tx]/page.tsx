@@ -324,12 +324,20 @@ async function DoneContent({ params }: Props) {
           <section className="rounded-2xl border border-border bg-card p-5 text-sm">
             <h2 className="font-semibold">{trust.compact.label}</h2>
             <ul className="mt-3 flex flex-col gap-2">
-              {[trust.compact.verified, trust.compact.oz, trust.compact.custody, trust.compact.timelock].map((line) => (
-                <li key={line} className="flex items-start gap-2">
-                  <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-low" />
-                  {line}
-                </li>
-              ))}
+              {[
+                // Only once Sourcify has answered for this token: never "verified" before that.
+                view.verification.sourcify === "verified" ? trust.compact.verified : null,
+                trust.compact.oz,
+                trust.compact.custody,
+                trust.compact.timelock,
+              ]
+                .filter((line): line is string => line !== null)
+                .map((line) => (
+                  <li key={line} className="flex items-start gap-2">
+                    <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-low" />
+                    {line}
+                  </li>
+                ))}
             </ul>
           </section>
         </div>

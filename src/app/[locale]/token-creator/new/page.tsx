@@ -118,6 +118,7 @@ async function CreateContent() {
         scanner={{ checks: t.raw("entity.tokenSecurity.checks") as ScannerChecks, powers: templatePowers() }}
         audited={audited}
         trustLine={trust.compact}
+        sourceVerified={facts.sourcifyLink !== null}
         networkHelp={t.raw("tools.token-creator.networkHelp") as NetworkHelpStrings}
       />
       <SecuritySection

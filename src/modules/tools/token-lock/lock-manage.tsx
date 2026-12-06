@@ -24,6 +24,7 @@ export function LockManage({
   errors: e,
   steps,
   today,
+  dateLabels,
 }: {
   lock: {
     chainId: number;
@@ -44,6 +45,8 @@ export function LockManage({
   errors: LockCreateStrings["errors"];
   steps: LockCreateStrings["status"];
   today: number;
+  /** Names of the two date fields when extending a gradual lock ("Starts unlocking", "Fully unlocked"). */
+  dateLabels: { start: string; end: string; once: string };
 }) {
   const router = useRouter();
   const { state, openWallet, actions } = useWallet();
@@ -160,7 +163,7 @@ export function LockManage({
           {gradual && (
             <input
               type="date"
-              aria-label={s.extendTitle}
+              aria-label={dateLabels.start}
               value={start}
               min={secondsToDate(lock.startTime)}
               onChange={(ev) => setStart(ev.target.value)}
@@ -169,7 +172,7 @@ export function LockManage({
           )}
           <input
             type="date"
-            aria-label={s.extendTitle}
+            aria-label={gradual ? dateLabels.end : dateLabels.once}
             value={end}
             min={secondsToDate(lock.endTime)}
             onChange={(ev) => setEnd(ev.target.value)}

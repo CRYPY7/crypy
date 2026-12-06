@@ -27,6 +27,7 @@ import { type PickerTab, TokenPicker } from "./token-picker";
 import { NetworkCards } from "../token-creator/network-cards";
 import { type NetworkHelpStrings, NetworkHelper } from "../token-creator/network-helper";
 import { coinToRaw } from "@/lib/token-creator/network-help";
+import { focusField } from "@/lib/focus-field";
 
 export interface LockChainOption {
   key: TcChainKey;
@@ -130,6 +131,9 @@ export function CreateLock({
   const [notice, setNotice] = useState<string | null>(null);
   const [passNote, setPassNote] = useState<"applied" | "other-wallet" | "failed" | null>(null);
   const [retry, setRetry] = useState(0);
+  // Set once a lock was sent: the button stays off while the next page loads or the sent lock confirms, so a second
+  // click can't send a second lock.
+  const [submitted, setSubmitted] = useState(false);
 
   const owner = ownerText ?? address ?? "";
   const tab: PickerTab = pickerTab ?? (prefill || !address ? "paste" : "crypy");
@@ -259,12 +263,13 @@ export function CreateLock({
   const problem = result ? previewProblem(result) : null;
 
   async function lock() {
+    if (submitted) return;
     setError(null);
     setNotice(null);
     if (!order || !actions || !address) {
       setShown(true);
       const first: Field | undefined = tokenIssue ? "token" : issues[0]?.field;
-      if (first) document.getElementById(`tl-${first}`)?.focus();
+      if (first) focusField(`tl-${first}`);
       return;
     }
     setBusy("checking");
@@ -292,6 +297,7 @@ export function CreateLock({
       } else setPassNote("other-wallet");
     }
     const outcome = await actions.createLock({ ...order, pass }, setBusy);
+    if (outcome.status === "locked" || outcome.status === "sent") setSubmitted(true);
     setBusy(null);
     if (outcome.status === "locked") {
       router.push(`${links.lockBase}/${chain.key}/${outcome.lockId}`);
@@ -404,7 +410,7 @@ export function CreateLock({
               </Field>
             </TokenPicker>
             {tab !== "paste" && issueText("token") && (
-              <p role="alert" className="text-sm text-critical">
+              <p id="tl-token-error" role="alert" className="text-sm text-critical">
                 {issueText("token")}
               </p>
             )}
@@ -785,7 +791,7 @@ export function CreateLock({
               <button
                 type="button"
                 data-testid="tl-lock"
-                disabled={Boolean(busy) || Boolean(problem) || preview.status === "checking"}
+                disabled={submitted || Boolean(busy) || Boolean(problem) || preview.status === "checking"}
                 onClick={() => void lock()}
                 className={cn(buttonVariants({ size: "xl" }), "font-bold")}
               >
