@@ -92,7 +92,7 @@ Last updated: 2026-12-07
   `pnpm test:fork` (`tests/fork/add-liquidity.fork.ts`): the page's own transactions against the real PancakeSwap v2
   router (BNB Chain) and Uniswap v2 router (Ethereum) on a local anvil copy: new pool, adding to it, and a refused
   deposit when the price moved: **6 passed**. Typecheck, lint, 1,177 unit tests and the build (into `.next-a`, so the
-  owner's dev server was not touched) passed. e2e not run (it would need port 3000, where the owner's dev server runs).
+  owner's dev server was not touched) passed. e2e ran on port 3200 with the lock fixes below.
 - **PancakeSwap links:** BSC testnet now opens `pancake.xyz/v2/add/tBNB/<token>?stablePoolType=classic&chain=bscTestnet&persistChain=1`
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
