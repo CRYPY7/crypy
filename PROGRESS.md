@@ -99,11 +99,17 @@ Last updated: 2026-12-06
   Ethereum logs. Not covered: Stargate (destination in LayerZero ids, not decoded), Arbitrum/Polygon/Linea recipients,
   and Across deposits made through other apps. API-cost: none (the receipt is already read): Free. Unit tests on two
   real saved transactions (Across → Arbitrum, Base bridge rETH); browser test on the Across one.
-- **Not done: Telegram alert messages in the user's site language.** Heavier than a gap: every alert text is built in
-  English when the alert is found and stored with it (about 60 texts in `lib/alerts/build.ts`, including the
-  security and liquidity change lines shared by all watchers), so it needs a stored language per account (new column,
-  set from the Watchlist page), building texts per watcher, and the bot's own replies. Plan: keys plus values stored
-  with each alert and rendered per language when sent and shown. Waiting for a go-ahead as its own item.
+- **Telegram alerts and browser notifications in the person's site language.** Every alert text (about 70, in
+  `alertMessages` of each language file) is now written in the watcher's language when the alert is found: the
+  checker loads each account's language (`users.locale`, migration 0017, default English) and passes it to the alert
+  builders (`lib/alerts/texts.ts`; amounts use the language's number format). Telegram messages, buttons, the summary
+  after quiet hours, browser notifications and "Send test" follow it, and links open the site in that language. The
+  bot answers in the linked account's language, or in a chat not linked yet in the Telegram app's language when CRYPY
+  has it. The language is saved from the Watchlist page's own requests (connect Telegram, quiet hours, turn on
+  browser notifications, send test), read from the page address the browser sends (Referer); "Download my data" and
+  the FAQ mention it. Alerts already in the history keep the language they were written in. API-cost: none. Unit
+  tests (Spanish and Russian alerts, buttons and links, page language, Telegram app language); the English texts are
+  unchanged, so the existing alert tests pass as before.
 
 ## Next features 2026-12-07 (branch `next-features` from `token-creator`, local only; nothing pushed or deployed)
 

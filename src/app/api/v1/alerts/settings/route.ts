@@ -5,6 +5,7 @@ import { readBodyJson } from "@/server/http/body";
 import { fail, ok } from "@/server/http/response";
 import { accountLimiter, clientKey } from "@/server/rate-limit";
 import { isTimeZone, updateQuietHours } from "@/server/services/telegram";
+import { rememberLocale } from "@/server/alerts/locale";
 
 const minutes = z.number().int().min(0).max(1439);
 const body = z.strictObject({
@@ -22,6 +23,7 @@ export async function PATCH(request: NextRequest) {
     const user = await currentUser(request);
     if (!user) return fail("UNAUTHORIZED");
     await updateQuietHours(user.userId, parsed.data.quiet);
+    await rememberLocale(user.userId, request);
     return ok({ quiet: parsed.data.quiet }, { sources: [] });
   } catch {
     return fail("UPSTREAM_UNAVAILABLE");

@@ -14,6 +14,9 @@ import {
   alertSettings,
 } from "@/server/services/telegram";
 import { getBot, sendTelegramMessage, telegramConfigured } from "@/server/telegram/api";
+import { rememberLocale } from "@/server/alerts/locale";
+import { textsFor } from "@/server/alerts/texts";
+import { escapeHtml } from "@/lib/alerts/format";
 
 const body = z.strictObject({ timeZone: z.string().max(64).optional() });
 
@@ -46,6 +49,7 @@ export async function POST(request: NextRequest) {
       const settings = await alertSettings(user.userId);
       if (settings) await updateQuietHours(user.userId, { ...settings.quiet, timeZone });
     }
+    await rememberLocale(user.userId, request);
     const { code, expiresAt } = await createLinkCode(user.userId);
     const link = `https://t.me/${bot.username}?start=${code}`;
     const qr = await QRCode.toString(link, { type: "svg", margin: 1, errorCorrectionLevel: "M" });
@@ -71,11 +75,12 @@ export async function DELETE(request: NextRequest) {
   try {
     const user = await currentUser(request);
     if (!user) return fail("UNAUTHORIZED");
+    const locale = await rememberLocale(user.userId, request);
     const chatId = await unlinkTelegramUser(user.userId);
-    if (chatId && telegramConfigured())
-      await sendTelegramMessage(chatId, "Disconnected from CRYPY. You won't get alerts here any more.").catch(
-        () => undefined,
-      );
+    if (chatId && telegramConfigured()) {
+      const { t } = await textsFor(locale);
+      await sendTelegramMessage(chatId, escapeHtml(t("botDisconnectedFromSite"))).catch(() => undefined);
+    }
     return ok({ disconnected: true }, { sources: [] });
   } catch {
     return fail("UPSTREAM_UNAVAILABLE");

@@ -120,6 +120,13 @@
       "when": 1796614828703,
       "tag": "0016_push_subscriptions",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796622999928,
+      "tag": "0017_alert_locale",
+      "breakpoints": true
     }
   ]
 }

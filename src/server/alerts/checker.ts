@@ -3,7 +3,8 @@ import { eq } from "drizzle-orm";
 import { erc20Abi, parseAbi, type PublicClient } from "viem";
 import { type ChainConfig, liveChains } from "@/config/chains";
 import { PERMIT2_CONTRACTS, knownContract } from "@/config/known-contracts";
-import messages from "../../../messages/en.json";
+import { type AlertTexts, englishAlerts } from "@/lib/alerts/texts";
+import { textsFor } from "./texts";
 import {
   type AlertDraft,
   type ChainInfo,
@@ -179,6 +180,7 @@ interface Watched {
     rules: TokenRules;
     state: ItemState;
     checkedAt: number;
+    texts?: AlertTexts;
   }[];
   addressItems: { target: WatchTarget; state: ItemState }[];
 }
@@ -194,13 +196,17 @@ interface ItemState {
 
 export async function loadWatched(db: Db): Promise<Watched> {
   const rows = await db
-    .select({ item: watchItems })
+    .select({ item: watchItems, locale: users.locale })
     .from(watchItems)
     .innerJoin(users, eq(watchItems.userId, users.id))
     .where(eq(watchItems.muted, false));
   const watched: Watched = { addresses: new Map(), tokens: [], addressItems: [] };
-  for (const { item } of rows) {
+  // Alerts are written in each watcher's site language.
+  const languages = new Map<string, AlertTexts>();
+  for (const locale of new Set(rows.map((r) => r.locale))) languages.set(locale, await textsFor(locale));
+  for (const { item, locale } of rows) {
     const state = (item.state ?? {}) as ItemState;
+    const texts = languages.get(locale);
     if (item.kind === "address") {
       const target: WatchTarget = {
         itemId: item.id,
@@ -208,6 +214,7 @@ export async function loadWatched(db: Db): Promise<Watched> {
         label: item.label,
         address: item.target.toLowerCase(),
         rules: item.rules as AddressRules,
+        texts,
       };
       watched.addresses.set(target.address, [...(watched.addresses.get(target.address) ?? []), target]);
       watched.addressItems.push({ target, state });
@@ -221,6 +228,7 @@ export async function loadWatched(db: Db): Promise<Watched> {
         rules: item.rules as TokenRules,
         state,
         checkedAt: state.checkedAt ?? 0,
+        texts,
       });
     }
   }
@@ -653,16 +661,6 @@ async function confirmApprovals(
 
 // ---- Hourly checks ---------------------------------------------------------------------------------------------
 
-const riskTitle = (id: string): string => {
-  const checks = (messages as { entity: { tokenSecurity: { checks: Record<string, { risk?: { title?: string } }> } } })
-    .entity.tokenSecurity.checks;
-  const title = checks[id]?.risk?.title ?? id;
-  return title
-    .replace(/\{[^}]+\}/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-};
-
 export function securitySnapshot(report: SecurityReport): SecuritySnapshot {
   const t = report.facts.trade;
   return {
@@ -727,7 +725,8 @@ export async function hourlyChecks(watched: Watched, db: Db, now = Date.now()): 
       // The trade test can fail for a moment (node busy): an "error" result is not compared.
       if (security.trade !== "error") {
         if (t.rules.security.on && t.state.security) {
-          const changes = securityChanges(t.state.security, security, riskTitle);
+          const texts = t.texts ?? englishAlerts;
+          const changes = securityChanges(t.state.security, security, texts.risk, texts);
           if (changes.length) drafts.push(tokenAlert("security", t, info, symbol, changes, now));
         }
         next.security = security;
@@ -735,7 +734,7 @@ export async function hourlyChecks(watched: Watched, db: Db, now = Date.now()): 
       const liquidity = liquiditySnapshot(report, Math.floor(now / 1000));
       if (liquidity) {
         if (t.rules.liquidity.on && t.state.liquidity) {
-          const changes = liquidityChanges(t.state.liquidity, liquidity, Math.floor(now / 1000));
+          const changes = liquidityChanges(t.state.liquidity, liquidity, Math.floor(now / 1000), t.texts);
           if (changes.length) drafts.push(tokenAlert("liquidity", t, info, symbol, changes, now));
         }
         next.liquidity = liquidity;

@@ -37,6 +37,8 @@ export const users = pgTable("users", {
   quietEnd: smallint("quiet_end").notNull().default(420),
   /** IANA time zone from the person's browser, used only for quiet hours. */
   timeZone: text("time_zone").notNull().default("UTC"),
+  /** Site language last used on the Watchlist page: alerts, the bot's replies and links use it. */
+  locale: text("locale").notNull().default("en"),
 });
 
 /** A wallet that signed in. One user can later link several wallets. `accountId` is CAIP-10 with a lower-case address. */

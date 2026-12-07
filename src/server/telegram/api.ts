@@ -11,6 +11,8 @@ export interface TelegramUser {
   is_bot: boolean;
   username?: string;
   first_name?: string;
+  /** IETF language tag of the person's Telegram app (e.g. "es", "pt-br"). */
+  language_code?: string;
 }
 
 export interface TelegramChat {

@@ -9,6 +9,8 @@ import { TelegramBlockedError, sendTelegramMessage, telegramConfigured } from "@
 import { getDb } from "@/server/db/client";
 import { users } from "@/server/db/schema";
 import { eq } from "drizzle-orm";
+import { rememberLocale } from "@/server/alerts/locale";
+import { textsFor } from "@/server/alerts/texts";
 
 /** POST /api/v1/alerts/telegram/test — "Send test": one test message to the connected chat. */
 export async function POST(request: NextRequest) {
@@ -22,7 +24,7 @@ export async function POST(request: NextRequest) {
     const db = await getDb();
     const [row] = await db.select({ chat: users.telegramChatId }).from(users).where(eq(users.id, user.userId));
     if (!row?.chat || !(await userByChat(row.chat, db))) return fail("NOT_FOUND");
-    const message = telegramTest(siteUrl);
+    const message = telegramTest(siteUrl, await textsFor(await rememberLocale(user.userId, request, db)));
     try {
       await sendTelegramMessage(row.chat, message.html, message.buttons);
     } catch (error) {

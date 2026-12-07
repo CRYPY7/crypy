@@ -4,6 +4,7 @@ import type { Transfer } from "@/lib/activity/types";
 import { formatAmount, shortenId } from "@/lib/format/amount";
 import { type AddressRules, poisoningOn } from "@/lib/watchlist/rules";
 import type { AlertDetails, AlertKind, AlertSeverity } from "./format";
+import { type AlertTexts, englishAlerts } from "./texts";
 
 /**
  * Which alerts the checker's findings produce, and their text (approved board 40). Pure: the checker supplies what it
@@ -22,6 +23,8 @@ export interface WatchTarget {
   /** Lower case. */
   address: string;
   rules: AddressRules;
+  /** The watcher's language (English when not given). */
+  texts?: AlertTexts;
 }
 
 export interface AlertDraft {
@@ -64,11 +67,16 @@ export interface PricedMovement {
 const fmtUsd = (usd: number) =>
   usd >= 1 ? `$${Math.round(usd).toLocaleString("en-US")}` : usd >= 0.01 ? `$${usd.toFixed(2)}` : "< $0.01";
 
-export function describeAmount(m: Pick<PricedMovement, "standard" | "amount" | "decimals" | "symbol" | "tokenId">) {
+export function describeAmount(
+  m: Pick<PricedMovement, "standard" | "amount" | "decimals" | "symbol" | "tokenId">,
+  locale = "en-US",
+) {
   if (m.standard === "nft")
     return `${m.symbol} NFT${m.tokenId != null ? ` #${m.tokenId.toString().slice(0, 12)}` : ""}`;
-  return `${formatAmount((m.amount ?? 0n).toString(), m.decimals, "en-US")} ${m.symbol}`;
+  return `${formatAmount((m.amount ?? 0n).toString(), m.decimals, locale === "en" ? "en-US" : locale)} ${m.symbol}`;
 }
+
+const textsOf = (t: { texts?: AlertTexts }) => t.texts ?? englishAlerts;
 
 const nameOf = (t: WatchTarget) => t.label || shortenId(t.address);
 
@@ -116,27 +124,29 @@ export function transferAlerts(
   }
   for (const g of groups.values()) {
     const name = nameOf(g.target);
+    const { t, locale } = textsOf(g.target);
+    const amountOf = (m: PricedMovement) => describeAmount(m, locale);
     const first = (g.out[0] ?? g.in[0])!;
     const hash = first.txHash;
-    const what = (list: PricedMovement[]) => (list.length === 1 ? describeAmount(list[0]!) : `${list.length} assets`);
+    const what = (list: PricedMovement[]) =>
+      list.length === 1 ? amountOf(list[0]!) : t("assets", { count: String(list.length) });
     const kind: AlertKind = g.out.length && g.in.length ? "moved" : g.out.length ? "sent" : "received";
     const title =
       kind === "moved"
-        ? `${name} sent ${what(g.out)} and received ${what(g.in)}`
+        ? t("titleMoved", { name, out: what(g.out), in: what(g.in) })
         : kind === "sent"
-          ? `${name} sent ${what(g.out)}`
-          : `${name} received ${what(g.in)}`;
+          ? t("titleSent", { name, what: what(g.out) })
+          : t("titleReceived", { name, what: what(g.in) });
     const line = (m: PricedMovement, dir: "out" | "in") => {
-      const value = m.usd !== null ? ` (${fmtUsd(m.usd)})` : "";
-      return dir === "out"
-        ? `Sent ${describeAmount(m)}${value} to ${who(m.to)}`
-        : `Received ${describeAmount(m)}${value} from ${who(m.from)}`;
+      const values = { amount: amountOf(m), who: who(dir === "out" ? m.to : m.from) };
+      const key = dir === "out" ? "lineSent" : "lineReceived";
+      return m.usd !== null ? t(`${key}Value`, { ...values, usd: fmtUsd(m.usd) }) : t(key, values);
     };
     const lines = [...g.out.slice(0, 5).map((m) => line(m, "out")), ...g.in.slice(0, 5).map((m) => line(m, "in"))];
     lines.push(
       hash
-        ? `${chain.name} · tx ${shortenId(hash, 6, 4)}`
-        : `${chain.name} · from the balance change (no details available)`,
+        ? t("chainTx", { chain: chain.name, hash: shortenId(hash, 6, 4) })
+        : t("chainBalance", { chain: chain.name }),
     );
     const counterpart = kind === "received" ? who(first.from) : who(first.to);
     drafts.push({
@@ -267,14 +277,19 @@ export function poisoningAlerts(
         const imitated = looksAlike(other, me)
           ? me
           : ([...(memory.get(me)?.keys() ?? [])].find((peer) => looksAlike(other, peer)) ?? null);
+        const { t } = textsOf(target);
         let reason: string | null = null;
         if (imitated)
-          reason = `${shortenId(other, 12, 10)} looks like ${imitated === me ? "this wallet" : shortenId(imitated, 12, 10)} (same start and end) and sent a ${zero ? "zero-value" : fake ? `fake ${fake}` : "tiny"} transfer.`;
+          reason = t(zero ? "lookAlikeZero" : fake ? "lookAlikeFake" : "lookAlikeTiny", {
+            other: shortenId(other, 12, 10),
+            imitated: imitated === me ? t("thisWallet") : shortenId(imitated, 12, 10),
+            fake: fake ?? "",
+          });
         else if (direction === "in" && fake)
-          reason = `Received a fake ${fake} (${m.symbol}) from ${shortenId(other)}: not the real token contract.`;
+          reason = t("fakeReceived", { fake, symbol: m.symbol, other: shortenId(other) });
         else if (zero && direction === "out" && m.txFrom !== null && m.txFrom !== me)
-          reason = `0 ${m.symbol} was moved "from" this wallet to ${shortenId(other)} by someone else: no permission is needed for that.`;
-        else if (zero && direction === "in") reason = `Received 0 ${m.symbol} from ${shortenId(other)}.`;
+          reason = t("zeroMovedOut", { symbol: m.symbol, other: shortenId(other) });
+        else if (zero && direction === "in") reason = t("zeroReceived", { symbol: m.symbol, other: shortenId(other) });
         if (!reason) continue;
         const key = target.itemId;
         const entry = found.get(key) ?? { target, reasons: [], hash: m.txHash };
@@ -286,20 +301,17 @@ export function poisoningAlerts(
   const day = new Date(now).toISOString().slice(0, 10);
   return [...found.values()].map(({ target, reasons, hash }) => {
     const name = nameOf(target);
+    const { t } = textsOf(target);
     return {
       userId: target.userId,
       itemId: target.itemId,
       kind: "poisoning",
       severity: "warn",
       chain: chain.key,
-      title: `Possible address poisoning on ${name}`,
+      title: t("poisonTitle", { name }),
       details: {
-        summary: `Look-alike, zero-value or fake-token transfer · ${chain.name}`,
-        lines: [
-          ...reasons.slice(0, 3),
-          "Scammers do this so you copy their address from your history. Never copy addresses from your history: use your address book or the address from its source. (Heuristic warning.)",
-          "Nothing was taken from your wallet by this.",
-        ],
+        summary: t("poisonSummary", { chain: chain.name }),
+        lines: [...reasons.slice(0, 3), t("poisonAdvice"), t("poisonNothingTaken")],
         path: hash ? `/tx/${hash}?chain=${chain.key}` : `/address/${target.address}/activity`,
         muteItemId: target.itemId,
       },
@@ -335,27 +347,33 @@ export function approvalAlerts(
     for (const target of targets.get(a.owner) ?? []) {
       if (!target.rules.approvals.on) continue;
       const name = nameOf(target);
+      const { t, locale } = textsOf(target);
       const spender = a.spenderName ?? shortenId(a.spender);
       const what =
         a.kind === "nft-all"
-          ? `all ${a.symbol} NFTs`
+          ? t("approvalAllNfts", { symbol: a.symbol })
           : a.unlimited
-            ? `unlimited ${a.symbol}`
-            : `${formatAmount((a.amount ?? 0n).toString(), a.decimals, "en-US")} ${a.symbol}`;
-      const lines = [`${spender} can move ${what} on ${chain.name}.`];
+            ? t("approvalUnlimited", { symbol: a.symbol })
+            : t("approvalAmount", {
+                amount: formatAmount((a.amount ?? 0n).toString(), a.decimals, locale === "en" ? "en-US" : locale),
+                symbol: a.symbol,
+              });
+      const lines = [t("approvalCanMove", { spender, what, chain: chain.name })];
       if (a.kind === "permit2")
         lines.push(
-          `Given through Permit2${a.expiration ? `, until ${new Date(a.expiration * 1000).toISOString().slice(0, 10)}` : ""}.`,
+          a.expiration
+            ? t("approvalPermit2Until", { date: new Date(a.expiration * 1000).toISOString().slice(0, 10) })
+            : t("approvalPermit2"),
         );
-      if (!a.spenderName) lines.push(`Spender: ${a.spender}`);
-      lines.push("Didn't do this? Revoke it in CRYPY.");
+      if (!a.spenderName) lines.push(t("approvalSpender", { address: a.spender }));
+      lines.push(t("approvalRevoke"));
       drafts.push({
         userId: target.userId,
         itemId: target.itemId,
         kind: "approval",
         severity: "warn",
         chain: chain.key,
-        title: `New approval on ${name}: ${what}`,
+        title: t("approvalTitle", { name, what }),
         details: {
           summary: `${name} → ${spender} · ${chain.name}`,
           lines,
@@ -404,20 +422,18 @@ export function valueDropAlert(
   now: number,
 ): AlertDraft {
   const name = nameOf(target);
-  const pct = Math.round(drop.fall * 100);
+  const { t } = textsOf(target);
+  const pct = String(Math.round(drop.fall * 100));
   return {
     userId: target.userId,
     itemId: target.itemId,
     kind: "value-drop",
     severity: "warn",
     chain: "",
-    title: `${name} fell ${pct}% in a day`,
+    title: t("dropTitle", { name, pct }),
     details: {
-      summary: `${fmtUsd(drop.before)} → ${fmtUsd(drop.after)} · all chains`,
-      lines: [
-        `Value now ${fmtUsd(drop.after)}, about a day ago ${fmtUsd(drop.before)} (today's prices, tokens with a reliable price).`,
-        "A change in value, not profit or loss: prices moving and coins sent out both count.",
-      ],
+      summary: t("dropSummary", { before: fmtUsd(drop.before), after: fmtUsd(drop.after) }),
+      lines: [t("dropLine", { before: fmtUsd(drop.before), after: fmtUsd(drop.after) }), t("dropNote")],
       path: `/address/${target.address}`,
       muteItemId: target.itemId,
     },
@@ -446,11 +462,11 @@ export interface LiquiditySnapshot {
 }
 
 const LEVEL_ORDER = ["none-found", "warnings", "risks", "serious"] as const;
-const LEVEL_TEXT: Record<SecuritySnapshot["level"], string> = {
-  serious: "Serious risks found",
-  risks: "Risks found",
-  warnings: "Some warnings",
-  "none-found": "No major risks found",
+const LEVEL_KEY: Record<SecuritySnapshot["level"], string> = {
+  serious: "levelSerious",
+  risks: "levelRisks",
+  warnings: "levelWarnings",
+  "none-found": "levelNoneFound",
 };
 const pctText = (x: number) => `${Math.round(x * 100)}%`;
 
@@ -459,40 +475,45 @@ export function securityChanges(
   before: SecuritySnapshot,
   after: SecuritySnapshot,
   riskTitle: (id: string) => string,
+  texts: AlertTexts = englishAlerts,
 ): string[] {
+  const { t } = texts;
   const changes: string[] = [];
   const failing: Record<string, string> = {
-    "sell-failed": "Selling now fails in the trade test",
-    "buy-failed": "Buying now fails in the trade test",
-    "buy-nothing": "Buying now gives nothing in the trade test",
-    "transfer-failed": "Transfers now fail in the trade test",
+    "sell-failed": "tradeSellFailed",
+    "buy-failed": "tradeBuyFailed",
+    "buy-nothing": "tradeBuyNothing",
+    "transfer-failed": "tradeTransferFailed",
   };
-  if (after.trade !== before.trade && failing[after.trade]) changes.push(failing[after.trade]!);
-  for (const [label, b, a] of [
-    ["Sell tax", before.sellTax, after.sellTax],
-    ["Buy tax", before.buyTax, after.buyTax],
-    ["Transfer tax", before.transferTax, after.transferTax],
+  if (after.trade !== before.trade && failing[after.trade]) changes.push(t(failing[after.trade]!));
+  for (const [key, b, a] of [
+    ["taxSell", before.sellTax, after.sellTax],
+    ["taxBuy", before.buyTax, after.buyTax],
+    ["taxTransfer", before.transferTax, after.transferTax],
   ] as const) {
-    if (a !== null && b !== null && a - b >= 0.05) changes.push(`${label} went from ${pctText(b)} to ${pctText(a)}`);
+    if (a !== null && b !== null && a - b >= 0.05) changes.push(t(key, { before: pctText(b), after: pctText(a) }));
   }
-  for (const id of after.risks.filter((r) => !before.risks.includes(r))) changes.push(`New risk: ${riskTitle(id)}`);
+  for (const id of after.risks.filter((r) => !before.risks.includes(r)))
+    changes.push(t("newRisk", { title: riskTitle(id) }));
   if (LEVEL_ORDER.indexOf(after.level) > LEVEL_ORDER.indexOf(before.level))
-    changes.push(`Result changed from "${LEVEL_TEXT[before.level]}" to "${LEVEL_TEXT[after.level]}"`);
+    changes.push(t("levelChanged", { before: t(LEVEL_KEY[before.level]), after: t(LEVEL_KEY[after.level]) }));
   return changes;
 }
 
-export function liquidityChanges(before: LiquiditySnapshot, after: LiquiditySnapshot, nowSec: number): string[] {
+export function liquidityChanges(
+  before: LiquiditySnapshot,
+  after: LiquiditySnapshot,
+  nowSec: number,
+  texts: AlertTexts = englishAlerts,
+): string[] {
+  const { t } = texts;
   const changes: string[] = [];
   if (before.protectedShare - after.protectedShare >= 0.1)
-    changes.push(
-      `Burned or locked liquidity fell from ${pctText(before.protectedShare)} to ${pctText(after.protectedShare)}`,
-    );
+    changes.push(t("protectedFell", { before: pctText(before.protectedShare), after: pctText(after.protectedShare) }));
   if (after.removableShare - before.removableShare >= 0.1)
-    changes.push(
-      `Liquidity the owner or wallets can remove rose from ${pctText(before.removableShare)} to ${pctText(after.removableShare)}`,
-    );
+    changes.push(t("removableRose", { before: pctText(before.removableShare), after: pctText(after.removableShare) }));
   if (before.totalUsd > 0 && (before.totalUsd - after.totalUsd) / before.totalUsd >= 0.5)
-    changes.push(`Liquidity fell from ${fmtUsd(before.totalUsd)} to ${fmtUsd(after.totalUsd)}`);
+    changes.push(t("liquidityFell", { before: fmtUsd(before.totalUsd), after: fmtUsd(after.totalUsd) }));
   const next = after.nextUnlock;
   if (
     next &&
@@ -501,21 +522,22 @@ export function liquidityChanges(before: LiquiditySnapshot, after: LiquiditySnap
     (!before.nextUnlock || before.nextUnlock.at !== next.at || before.nextUnlock.at - nowSec > 7 * 86_400)
   )
     changes.push(
-      `A lock on ${pctText(next.share)} of the liquidity ends on ${new Date(next.at * 1000).toISOString().slice(0, 10)}`,
+      t("unlockSoon", { share: pctText(next.share), date: new Date(next.at * 1000).toISOString().slice(0, 10) }),
     );
   return changes;
 }
 
 /** A watched token's total supply grew since the last hourly reading (F-064): new tokens were minted. */
 export function mintAlert(
-  item: { itemId: string; userId: string; label: string; chain: string; address: string },
+  item: { itemId: string; userId: string; label: string; chain: string; address: string; texts?: AlertTexts },
   chain: ChainInfo,
   token: { symbol: string; decimals: number },
   increase: bigint,
   supply: bigint,
 ): AlertDraft {
   const name = item.label || token.symbol || shortenId(item.address);
-  const amount = formatAmount(increase.toString(), token.decimals, "en", 2);
+  const { t, locale } = textsOf(item);
+  const amount = formatAmount(increase.toString(), token.decimals, locale, 2);
   const before = supply - increase;
   const share = before > 0n ? Number((increase * 10_000n) / before) / 100 : null;
   return {
@@ -524,14 +546,14 @@ export function mintAlert(
     kind: "mint",
     severity: "warn",
     chain: chain.key,
-    title: `${name}: ${amount} ${token.symbol} new tokens minted`,
+    title: t("mintTitle", { name, amount, symbol: token.symbol }),
     details: {
-      summary: `Total supply grew · ${chain.name}`,
+      summary: t("mintSummary", { chain: chain.name }),
       lines: [
         share === null
-          ? `Supply grew by ${amount} ${token.symbol}`
-          : `Supply grew by ${amount} ${token.symbol} (+${share}%)`,
-        "Read on-chain: the token's total supply compared with the last hourly reading.",
+          ? t("mintLine", { amount, symbol: token.symbol })
+          : t("mintLineShare", { amount, symbol: token.symbol, share: String(share) }),
+        t("mintNote"),
       ],
       path: `/token/${chain.key}/${item.address}`,
       muteItemId: item.itemId,
@@ -542,13 +564,14 @@ export function mintAlert(
 
 export function tokenAlert(
   kind: "security" | "liquidity",
-  item: { itemId: string; userId: string; label: string; chain: string; address: string },
+  item: { itemId: string; userId: string; label: string; chain: string; address: string; texts?: AlertTexts },
   chain: ChainInfo,
   symbol: string,
   changes: string[],
   now: number,
 ): AlertDraft {
   const name = item.label || symbol || shortenId(item.address);
+  const { t } = textsOf(item);
   return {
     userId: item.userId,
     itemId: item.itemId,
@@ -557,13 +580,8 @@ export function tokenAlert(
     chain: chain.key,
     title: `${name}: ${changes[0]!.charAt(0).toLowerCase()}${changes[0]!.slice(1)}`,
     details: {
-      summary: `${kind === "security" ? "Security result changed" : "Liquidity changed"} · ${chain.name}`,
-      lines: [
-        ...changes,
-        kind === "security"
-          ? "Signals from CRYPY's checks; never a safe verdict."
-          : "Read on-chain; holders CRYPY couldn't identify are not counted as safe.",
-      ],
+      summary: t(kind === "security" ? "securitySummary" : "liquiditySummary", { chain: chain.name }),
+      lines: [...changes, t(kind === "security" ? "securityNote" : "liquidityNote")],
       path: `/token/${chain.key}/${item.address}`,
       muteItemId: item.itemId,
     },

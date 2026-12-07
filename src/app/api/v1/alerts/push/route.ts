@@ -4,6 +4,7 @@ import { readBodyText } from "@/server/http/body";
 import { fail, ok } from "@/server/http/response";
 import { addSubscription, browserCount, parseSubscription, pushKeys, removeSubscription } from "@/server/push/store";
 import { accountLimiter, clientKey } from "@/server/rate-limit";
+import { rememberLocale } from "@/server/alerts/locale";
 
 async function readJson(request: NextRequest): Promise<unknown> {
   const raw = await readBodyText(request, 4_000);
@@ -30,6 +31,7 @@ export async function POST(request: NextRequest) {
     const user = await currentUser(request);
     if (!user) return fail("UNAUTHORIZED");
     if ((await addSubscription(user.userId, target)) === "full") return fail("CONFLICT");
+    await rememberLocale(user.userId, request);
     return ok({ browsers: await browserCount(user.userId) }, { sources: [] });
   } catch {
     return fail("UPSTREAM_UNAVAILABLE");

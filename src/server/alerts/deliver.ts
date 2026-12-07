@@ -10,6 +10,7 @@ import {
   type AlertRecord,
 } from "@/lib/alerts/format";
 import { isQuietNow } from "@/lib/alerts/quiet";
+import { textsFor } from "./texts";
 import { LIMITS, tierOf } from "@/lib/plans/plans";
 import { getDb, type Db } from "@/server/db/client";
 import { alerts, users, watchItems } from "@/server/db/schema";
@@ -100,6 +101,7 @@ export async function deliverQueued(
         continue;
       }
     }
+    const texts = await textsFor(user.locale);
     const records: AlertRecord[] = live.map((r) => ({
       kind: r.alert.kind as AlertRecord["kind"],
       severity: r.alert.severity as AlertRecord["severity"],
@@ -111,9 +113,9 @@ export async function deliverQueued(
       ? await pushToUser(
           user.id,
           records.length > MAX_SINGLE
-            ? [{ message: pushDigest(records), urgency: "normal" as const }]
+            ? [{ message: pushDigest(records, texts), urgency: "normal" as const }]
             : records.map((r) => ({
-                message: pushAlert(r),
+                message: pushAlert(r, texts.locale),
                 urgency: r.severity === "danger" ? ("high" as const) : ("normal" as const),
               })),
           database,
@@ -144,7 +146,7 @@ export async function deliverQueued(
     }
     try {
       if (records.length > MAX_SINGLE) {
-        const digest = telegramDigest(records, siteUrl);
+        const digest = telegramDigest(records, siteUrl, texts);
         await send(user.telegramChatId!, digest.html, digest.buttons);
         await mark(
           live.map((r) => r.alert.id),
@@ -154,7 +156,7 @@ export async function deliverQueued(
         continue;
       }
       for (const [i, record] of records.entries()) {
-        const message = telegramAlert(record, siteUrl);
+        const message = telegramAlert(record, siteUrl, texts);
         await send(user.telegramChatId!, message.html, message.buttons);
         await mark([live[i]!.alert.id], "sent");
         sent += 1;

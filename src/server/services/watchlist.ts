@@ -182,6 +182,7 @@ export async function exportAccount(userId: string, db?: Db) {
       lastSentAt: p.lastSentAt?.toISOString() ?? null,
     })),
     quietHours: user ? { on: user.quietOn, start: user.quietStart, end: user.quietEnd, timeZone: user.timeZone } : null,
+    alertLanguage: user?.locale ?? null,
     alerts: (await database.select().from(alerts).where(eq(alerts.userId, userId)).orderBy(desc(alerts.createdAt))).map(
       (a) => ({
         at: a.createdAt.toISOString(),

@@ -8,6 +8,10 @@ import { watchItems } from "@/server/db/schema";
 import { createRateLimiter } from "@/server/rate-limit";
 import { redactKeys } from "@/server/redact";
 import { linkTelegramChat, unlinkTelegramChat, userByChat } from "@/server/services/telegram";
+import { locales } from "@/i18n/locales";
+import type { AlertTexts } from "@/lib/alerts/texts";
+import { textsFor } from "@/server/alerts/texts";
+import { users } from "@/server/db/schema";
 import {
   TelegramConflictError,
   getBot,
@@ -23,16 +27,35 @@ import {
  * signature, no personal data).
  */
 
-const watchPage = () => alertLink(siteUrl, "/tools/watchlist");
+const watchPage = (locale: string) => alertLink(siteUrl, "/tools/watchlist", locale);
 
-const HELP = () =>
+const HELP = ({ t, locale }: AlertTexts) =>
   [
-    "<b>CRYPY alerts</b>",
-    "This bot only sends alerts for your CRYPY watchlist.",
-    `To connect: open ${escapeHtml(watchPage())}, sign in with your wallet and press Connect Telegram.`,
-    "/stop: stop alerts and disconnect this chat.",
-    "CRYPY never asks you to connect a wallet, sign anything or share a seed phrase here.",
+    `<b>${escapeHtml(t("botTitle"))}</b>`,
+    escapeHtml(t("botAbout")),
+    escapeHtml(t("botConnect", { url: watchPage(locale) })),
+    escapeHtml(t("botStop")),
+    escapeHtml(t("botNeverAsks")),
   ].join("\n");
+
+/**
+ * The bot answers in the linked account's site language; in a chat not linked yet, in the language of the person's
+ * Telegram app when CRYPY has it (English otherwise).
+ */
+export function telegramLocale(code: string | undefined): string | null {
+  if (!code) return null;
+  const lower = code.toLowerCase();
+  return (
+    locales.find((l) => l.toLowerCase() === lower) ??
+    locales.find((l) => l.split("-")[0] === lower.split("-")[0]) ??
+    null
+  );
+}
+
+async function chatTexts(chatId: string, code: string | undefined, database: Db): Promise<AlertTexts> {
+  const user = await userByChat(chatId, database);
+  return textsFor(user?.locale ?? telegramLocale(code));
+}
 
 type Reply = (chatId: string, html: string) => Promise<void>;
 
@@ -56,9 +79,10 @@ export async function handleUpdate(update: TelegramUpdate, db?: Db, send: Reply 
     const query = update.callback_query;
     const chatId = query.message ? String(query.message.chat.id) : String(query.from.id);
     const match = /^(mute|unmute):([0-9a-f-]{36})$/.exec(query.data ?? "");
-    let text = "This button has expired.";
+    const user = await userByChat(chatId, database);
+    const { t } = await textsFor(user?.locale ?? telegramLocale(query.from.language_code));
+    let text = t("botExpired");
     if (match) {
-      const user = await userByChat(chatId, database);
       if (user) {
         const muted = match[1] === "mute";
         const updated = await database
@@ -66,8 +90,7 @@ export async function handleUpdate(update: TelegramUpdate, db?: Db, send: Reply 
           .set({ muted })
           .where(and(eq(watchItems.id, match[2]!), eq(watchItems.userId, user.id)))
           .returning({ id: watchItems.id });
-        if (updated.length)
-          text = muted ? "Muted. No more alerts for it until you unmute it on CRYPY." : "Alerts are back on for it.";
+        if (updated.length) text = muted ? t("botMuted") : t("botUnmuted");
       }
     }
     await telegramCall("answerCallbackQuery", { callback_query_id: query.id, text }).catch(() => undefined);
@@ -78,40 +101,40 @@ export async function handleUpdate(update: TelegramUpdate, db?: Db, send: Reply 
   if (!message?.text || message.chat.type !== "private") return;
   const chatId = String(message.chat.id);
   const [command, argument = ""] = message.text.trim().split(/\s+/, 2);
+  const texts = await chatTexts(chatId, message.from?.language_code, database);
+  const { t } = texts;
 
   if (command === "/start" && argument) {
     // Codes can't be guessed in practice (8 characters, 10 minutes), and this keeps it that way.
     if (!startAttempts(chatId, now.getTime()).allowed) {
-      await send(chatId, "Too many tries. Wait a few minutes, then use a new code from the Watchlist page.");
+      await send(chatId, escapeHtml(t("botTooMany")));
       return;
     }
     const result = await linkTelegramChat(argument, chatId, message.from?.username ?? null, now, database);
     if (result.ok) {
+      // Now linked: the account's own language.
+      const [linked] = await database.select({ locale: users.locale }).from(users).where(eq(users.id, result.userId));
+      const own = linked ? await textsFor(linked.locale) : texts;
       await send(
         chatId,
         [
-          "<b>✅ Connected to CRYPY</b>",
-          "Alerts for your watchlist will arrive in this chat.",
-          "Change what you get, quiet hours or disconnect on the Watchlist page.",
-          "CRYPY never asks you to connect a wallet, sign anything or share a seed phrase here.",
+          `<b>${escapeHtml(own.t("botConnectedTitle"))}</b>`,
+          escapeHtml(own.t("botConnectedLine")),
+          escapeHtml(own.t("botConnectedSettings")),
+          escapeHtml(own.t("botNeverAsks")),
         ].join("\n"),
       );
     } else {
-      await send(
-        chatId,
-        result.reason === "expired"
-          ? "That code has expired (codes last 10 minutes). Get a new one on the Watchlist page and try again."
-          : "That code isn't valid. Get a new one on the Watchlist page and try again.",
-      );
+      await send(chatId, escapeHtml(t(result.reason === "expired" ? "botCodeExpired" : "botCodeInvalid")));
     }
     return;
   }
   if (command === "/stop") {
     const was = await unlinkTelegramChat(chatId, database);
-    await send(chatId, was ? "Disconnected. You won't get CRYPY alerts here any more." : "This chat isn't connected.");
+    await send(chatId, escapeHtml(t(was ? "botDisconnected" : "botNotConnected")));
     return;
   }
-  await send(chatId, HELP());
+  await send(chatId, HELP(texts));
 }
 
 // ---- Polling loop ----------------------------------------------------------------------------------------------------

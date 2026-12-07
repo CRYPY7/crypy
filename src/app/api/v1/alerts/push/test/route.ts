@@ -5,6 +5,8 @@ import { getDb } from "@/server/db/client";
 import { fail, ok } from "@/server/http/response";
 import { defaultPushSend, pushToUser } from "@/server/push/deliver";
 import { authLimiter, clientKey } from "@/server/rate-limit";
+import { rememberLocale } from "@/server/alerts/locale";
+import { textsFor } from "@/server/alerts/texts";
 
 /** POST /api/v1/alerts/push/test — "Send test": one test notification to each browser turned on for the account. */
 export async function POST(request: NextRequest) {
@@ -16,9 +18,10 @@ export async function POST(request: NextRequest) {
   try {
     const user = await currentUser(request);
     if (!user) return fail("UNAUTHORIZED");
+    const texts = await textsFor(await rememberLocale(user.userId, request));
     const result = await pushToUser(
       user.userId,
-      [{ message: pushTest, urgency: "normal" }],
+      [{ message: pushTest(texts), urgency: "normal" }],
       await getDb(),
       new Date(),
       send,
