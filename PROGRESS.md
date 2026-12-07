@@ -143,6 +143,13 @@ Last updated: 2026-12-06
   light, Free. Cooldown values and limits kept in private storage are still not read. Unit tests: getter detection
   (incl. a selector hidden in PUSH data), one multicall, failed or malformed answers dropped.
 
+- **Final checks (2026-12-07, after the F-053 follow-up):** typecheck, lint, 1,115 unit tests (151 skipped) and the
+  build pass. Full browser run: 559 passed, 36 skipped, 3 failed: the watchlist text test (it still expected the old
+  "Alerts in Telegram with quiet hours"; updated) and, on the phone size only, the token star test (a streamed second
+  copy of the token header for a moment; the test now waits for one). Those spec files then passed (48 passed), incl.
+  the new live test reading SafeMoon v1's `_maxTxAmount`. The full run before the follow-up: 561 passed, 35 skipped,
+  0 failed.
+
 ## Overnight queue 2026-12-06 (branch `token-creator`, local only; nothing pushed or deployed)
 
 - **Reliability (402004d):** the saved-results browser tests failed in a full spec run because a balance reading kept

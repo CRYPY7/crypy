@@ -200,3 +200,15 @@ test("top holders: 20 largest with labels, top-10 share without pools", async ({
     `/en/tools/holder-snapshot?chain=ethereum&token=${TOKEN}`,
   );
 });
+
+test("transfer restrictions: the current max-transaction value read from the token (SafeMoon v1)", async ({ page }) => {
+  test.setTimeout(90_000);
+  // SafeMoon v1 has a public `_maxTxAmount` getter, today set far above its supply.
+  await page.goto("/en/token/bsc/0x8076C74C5e3F5852037F31Ff0093Eeb8c8ADd8D3");
+  const restrictions = page.locator("#main").getByTestId("token-restrictions");
+  await expect(restrictions).toBeVisible({ timeout: 60_000 });
+  const line = restrictions.getByTestId("limit-now-tx");
+  await expect(line).toContainText("_maxTxAmount()");
+  await expect(line).toContainText(/at most .+ per transaction|whole supply or more/);
+  await expect(line.getByText("Heuristic")).toBeVisible();
+});

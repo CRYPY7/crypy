@@ -8,6 +8,8 @@ test("star a token and see it in the browser's token watchlist", async ({ page }
 
   await page.goto("/en/token/bsc/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82");
   const star = page.getByTestId("token-star");
+  // While the page streams, a second copy of the header can exist for a moment.
+  await expect(star).toHaveCount(1, { timeout: 60_000 });
   await expect(star).toHaveText("Follow token", { timeout: 60_000 });
   await star.click();
   await expect(star).toHaveText("Following");

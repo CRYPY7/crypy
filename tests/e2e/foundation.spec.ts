@@ -126,7 +126,7 @@ for (const path of [
 test("the watchlist asks to sign in and explains alerts", async ({ page }) => {
   await page.goto("/en/tools/watchlist");
   await expect(page.getByRole("heading", { name: "Sign in to use the watchlist" })).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator("#main")).toContainText("Alerts in Telegram with quiet hours");
+  await expect(page.locator("#main")).toContainText("Alerts in Telegram or as browser notifications, with quiet hours");
 });
 
 test("an unknown tool address shows the not-found page", async ({ page }) => {
