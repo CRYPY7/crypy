@@ -36,11 +36,15 @@ test("token page shows the security report with evidence labels and no safe verd
   const deployer = main.getByTestId("token-deployer");
   await expect(main.getByRole("heading", { name: "Who created this token" })).toBeVisible({ timeout: 60_000 });
   await expect(deployer).toHaveAttribute("data-status", /^(found|no-archive)$/);
-  if ((await deployer.getAttribute("data-status")) === "found")
+  if ((await deployer.getAttribute("data-status")) === "found") {
     await expect(deployer.getByTestId("deployer-creator").getByRole("link")).toHaveAttribute(
       "href",
       /\/en\/address\/0x/,
     );
+    // CAKE is years old: its age is shown and there is no "very new" note.
+    await expect(deployer.getByTestId("deployer-age")).toContainText(/\d+ days old when read/);
+    await expect(deployer.getByTestId("deployer-new")).toHaveCount(0);
+  }
   // F-193: CAKE's code is compared with the known honeypot templates (a heuristic; no match isn't "safe").
   const clone = main.getByTestId("token-scam-clone");
   await expect(main.getByRole("heading", { name: "Same code as known scams" })).toBeVisible({ timeout: 60_000 });

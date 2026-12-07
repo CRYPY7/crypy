@@ -4117,7 +4117,9 @@
         "noArchive": "The creator can't be found here: finding the creation block needs a node that keeps old blockchain state.",
         "notContract": "There is no contract code at this address.",
         "how": "Found by reading the contract's code at earlier blocks, then that block's transactions.",
-        "unavailable": "The creator couldn't be read right now."
+        "unavailable": "The creator couldn't be read right now.",
+        "age": "{days, plural, =0 {Less than a day old} one {# day old} other {# days old}} when read",
+        "young": "Created less than {days} days ago. Very new tokens carry more risk: many scam tokens last only days (a heuristic, not a finding about this token)."
       },
       "topHolders": {
         "title": "Top holders",

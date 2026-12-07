@@ -8,6 +8,7 @@ import type { ApprovalFact, ApprovalLead, ApprovalsFacts, SpenderFacts } from "@
 import { type GoPlusApprovalLead, goPlusApprovals, sourcifyVerified } from "@/server/security/external";
 import type { GoPlusPriority } from "@/server/security/goplus-budget";
 import { accountTypes } from "./batch";
+import { contractAge } from "./contract-age";
 import { getOnchainPrices } from "./prices";
 import { evmTokenDetails } from "./token-details";
 import type { TokenDetails } from "@/server/tokens/registry";
@@ -53,6 +54,8 @@ const MAX_HELD = 60;
 const MAX_HISTORY_LEADS = 300;
 const MAX_PAIRS = 1_500;
 const MAX_SOURCE_CHECKS = 8;
+/** Spenders whose creation time CRYPY reads itself when GoPlus has none (about 25–30 old-state reads each). */
+const MAX_AGE_CHECKS = 3;
 /** Single-NFT approvals read per chain (two calls each: owner and approved address). */
 const MAX_ITEMS = 100;
 const OPTIONAL_MS = 7_000;
@@ -338,18 +341,6 @@ export async function getEvmApprovals(
     : [];
   const unknownContracts = spenderList.filter((s, i) => types[i] === "contract" && !knownContract(chain.key, s));
   const verified = new Map<string, boolean | null>();
-  await timed(
-    "sourcify",
-    Promise.all(
-      unknownContracts.slice(0, MAX_SOURCE_CHECKS).map(async (s) => {
-        const r = await withTimeout(sourcifyVerified(chainId, getAddress(s)), OPTIONAL_MS, null);
-        verified.set(
-          s,
-          r ? (r.source.status === "verified" ? true : r.source.status === "not-found" ? false : null) : null,
-        );
-      }),
-    ),
-  );
   const leadFlags = new Map<string, GoPlusApprovalLead["flags"]>();
   const createdAt = new Map<string, number>();
   const goplusNames = new Map<string, string>();
@@ -359,6 +350,29 @@ export async function getEvmApprovals(
       if (l.spenderCreatedAt && !createdAt.has(l.spender)) createdAt.set(l.spender, l.spenderCreatedAt);
       if (l.spenderName && !goplusNames.has(l.spender)) goplusNames.set(l.spender, l.spenderName);
     }
+  // CRYPY's own creation time for unknown spenders GoPlus has no date for (the "New contract" reason), in parallel
+  // with the source checks so it adds no waiting beyond their time limit.
+  const ageWanted = unknownContracts.filter((s) => !createdAt.has(s)).slice(0, MAX_AGE_CHECKS);
+  await timed(
+    "sourcify",
+    Promise.all([
+      ...unknownContracts.slice(0, MAX_SOURCE_CHECKS).map(async (s) => {
+        const r = await withTimeout(sourcifyVerified(chainId, getAddress(s)), OPTIONAL_MS, null);
+        verified.set(
+          s,
+          r ? (r.source.status === "verified" ? true : r.source.status === "not-found" ? false : null) : null,
+        );
+      }),
+      ...ageWanted.map(async (s) => {
+        const age = await withTimeout(
+          contractAge(chain, s).catch(() => null),
+          OPTIONAL_MS,
+          null,
+        );
+        if (age) createdAt.set(s, age.createdAt);
+      }),
+    ]),
+  );
   const spenderFacts = (s: string): SpenderFacts => {
     const i = spenderList.indexOf(s);
     const known = knownContract(chain.key, s);

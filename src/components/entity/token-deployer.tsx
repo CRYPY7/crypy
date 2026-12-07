@@ -9,6 +9,8 @@ import { cachedDeployer } from "@/server/services/lookups";
 
 const K = "entity.tokenSecurity.deployer";
 const OTHERS_READ = 100;
+/** A heuristic note under this age: many scam tokens live only days. */
+const NEW_TOKEN_DAYS = 7;
 
 function AddressLink({ address, locale }: { address: string; locale: Locale }) {
   return (
@@ -47,6 +49,12 @@ export async function DeployerCard({
       ? k("dateUnknown")
       : new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(seconds * 1000));
 
+  // Age when it was read (the reading's own time keeps the page cacheable).
+  const age =
+    info?.status === "found" && info.time !== null
+      ? Math.max(0, Math.floor((info.checkedAt / 1000 - info.time) / 86_400))
+      : null;
+
   return (
     <section
       aria-labelledby="sec-deployer"
@@ -78,6 +86,11 @@ export async function DeployerCard({
             <dt className="text-muted-foreground">{k("created")}</dt>
             <dd className="text-end tabular-nums">
               {date(info.time)} · {k("block", { block: info.block ?? 0 })}
+              {age !== null && (
+                <span className="block text-xs text-muted-foreground" data-testid="deployer-age">
+                  {k("age", { days: age })}
+                </span>
+              )}
             </dd>
             {info.creator && (
               <>
@@ -111,6 +124,11 @@ export async function DeployerCard({
               </>
             )}
           </dl>
+          {age !== null && age < NEW_TOKEN_DAYS && (
+            <p className="mt-2 text-sm text-medium" data-testid="deployer-new">
+              {k("young", { days: NEW_TOKEN_DAYS })}
+            </p>
+          )}
           {!info.creator && (
             <p className="mt-2 text-sm text-muted-foreground">{k("creatorUnknown", { block: info.block ?? 0 })}</p>
           )}

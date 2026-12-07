@@ -3990,7 +3990,9 @@
         "noArchive": "Oluşturan burada bulunamıyor: oluşturma bloğunu bulmak, eski blokzincir durumunu saklayan bir düğüm gerektirir.",
         "notContract": "Bu adreste sözleşme kodu yok.",
         "how": "Sözleşmenin önceki bloklardaki kodu, ardından o bloğun işlemleri okunarak bulundu.",
-        "unavailable": "Oluşturan şu anda okunamadı."
+        "unavailable": "Oluşturan şu anda okunamadı.",
+        "age": "Okunduğunda {days, plural, =0 {bir günden yeni} other {# günlük}}",
+        "young": "{days} günden kısa süre önce oluşturuldu. Çok yeni tokenlar daha risklidir: birçok dolandırıcılık tokenı yalnızca birkaç gün yaşar (bu bir sezgisel uyarıdır, bu token hakkında bir bulgu değildir)."
       },
       "topHolders": {
         "title": "En büyük sahipler",

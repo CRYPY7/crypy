@@ -70,6 +70,17 @@ Last updated: 2026-12-06
 | Token Creator and Token Lock (TC-1, BNB Chain, Ethereum) | 🟡 Built 2026-12-05/06 on branch `token-creator` (local): contracts tested, site ready; mainnet deploy by the owner |
 | Token Creator and Token Lock TC-2 (Base, Arbitrum)       | 🟡 Prepared 2026-12-06 (local): hidden until deployed; fees await the owner; Polygon blocked by the fee cap         |
 
+## Approved gaps 2026-12-07, round 2 (branch `next-features`, local only; nothing pushed or deployed)
+
+- **Contract age (CRYPY's own data).** `server/chains/evm/contract-age.ts` finds when a contract was created by
+  halving the block range with eth_getCode on a node that keeps old state (25–30 reads), then that block's time;
+  kept a week once found. Used by: Approvals (the "New contract" reason now also works when GoPlus has no creation
+  date: up to 3 unknown spenders per check, in parallel with the source checks, so no extra waiting), the risky
+  contacts check (below), and Token Security's "Who created this token" card, which now shows the token's age and a
+  heuristic note when it is under 7 days old. API-cost: medium per contract, capped and cached: Free, limited. Without
+  a node that keeps old state the age is simply unknown (nothing is guessed). Unit tests with a stand-in node; the
+  token browser test checks CAKE's age line.
+
 ## Next features 2026-12-07 (branch `next-features` from `token-creator`, local only; nothing pushed or deployed)
 
 - **Portfolio: one more network for free accounts.** The approved Free/Pro plan (2026-12-05) lets a signed-in free

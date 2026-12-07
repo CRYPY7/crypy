@@ -3990,7 +3990,9 @@
         "noArchive": "Aquí no se puede encontrar al creador: hallar el bloque de creación requiere un nodo que conserve el estado antiguo de la blockchain.",
         "notContract": "No hay código de contrato en esta dirección.",
         "how": "Encontrado leyendo el código del contrato en bloques anteriores y luego las transacciones de ese bloque.",
-        "unavailable": "No se pudo leer el creador en este momento."
+        "unavailable": "No se pudo leer el creador en este momento.",
+        "age": "{days, plural, =0 {Menos de un día de antigüedad} one {# día de antigüedad} other {# días de antigüedad}} al leerlo",
+        "young": "Creado hace menos de {days} días. Los tokens muy nuevos tienen más riesgo: muchos tokens fraudulentos duran solo días (una heurística, no un hallazgo sobre este token)."
       },
       "topHolders": {
         "title": "Principales titulares",

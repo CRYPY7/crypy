@@ -3990,7 +3990,9 @@
         "noArchive": "Không tìm được người tạo ở đây: cần một nút lưu trạng thái cũ của blockchain để tìm khối tạo.",
         "notContract": "Không có mã hợp đồng ở địa chỉ này.",
         "how": "Tìm thấy bằng cách đọc mã hợp đồng ở các khối trước, rồi các giao dịch của khối đó.",
-        "unavailable": "Hiện không đọc được người tạo."
+        "unavailable": "Hiện không đọc được người tạo.",
+        "age": "{days, plural, =0 {Chưa đầy một ngày tuổi} other {# ngày tuổi}} khi đọc",
+        "young": "Được tạo chưa đến {days} ngày. Token quá mới rủi ro cao hơn: nhiều token lừa đảo chỉ tồn tại vài ngày (đây là đánh giá kinh nghiệm, không phải phát hiện về token này)."
       },
       "topHolders": {
         "title": "Người nắm giữ lớn nhất",
