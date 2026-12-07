@@ -74,7 +74,7 @@ test("search lists every chain where an address is used, with what it is there",
   await page.goto("/en", { waitUntil: "networkidle" });
   const search = page.locator("main form[role=search]");
   await search.locator("input").fill(USDT_ETH);
-  await search.getByRole("button").click();
+  await search.getByRole("button", { name: "Scan", exact: true }).click();
   // Used on several chains (a token on Ethereum, an ordinary wallet holding coins elsewhere).
   await expect(page.getByText(/Found on \d of \d chains/)).toBeVisible({ timeout: 20_000 });
   await expect(page.getByText("Tether USD (USDT)")).toBeVisible();

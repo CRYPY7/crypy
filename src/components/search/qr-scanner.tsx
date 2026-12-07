@@ -93,7 +93,7 @@ export default function QrScanner({
       aria-modal="true"
       aria-label={strings.title}
       data-testid="qr-scanner"
-      className="fixed inset-0 z-50 grid place-items-center bg-background/80 p-4"
+      className="fixed inset-0 z-50 grid place-items-center bg-background/95 p-4"
       onKeyDown={(e) => {
         if (e.key === "Escape") onClose();
       }}
@@ -117,7 +117,7 @@ export default function QrScanner({
           </p>
         ) : (
           <>
-            <video ref={video} muted playsInline className="aspect-square w-full rounded-xl bg-muted object-cover" />
+            <video ref={video} muted playsInline className="aspect-square w-full rounded-xl bg-muted" />
             <p className="mt-2 text-xs text-muted-foreground" role="status">
               {seenOther ? strings.noAddress : strings.hint}
             </p>

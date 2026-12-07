@@ -1625,6 +1625,25 @@ current)` (lib/security/control-history.ts, pure) halves the range between block
   test routes and `telegram/bot.ts` (`telegramLocale` for unlinked chats) use the same. Texts live in
   `alertMessages` of each messages file.
 
+## 12zzc. Roadmap batches 2A and 2B (branch `next-features`, 2026-12-07; local, not deployed)
+
+- **Approval notes** (X-15, F-158): `approvalNoteKey` in `components/entity/approvals-shared.ts` (Permit2 itself,
+  allowances under Permit2, NFT "all") → note under the spender in `approvals-view.tsx`.
+- **Timelock inspector** (F-174): `lib/timelock/types.ts` (pure: event topics, `parseTimelockLogs`,
+  `operationStatus`, `SENSITIVE_SELECTORS`, `MAX_OPERATIONS` 20) → `server/chains/evm/timelock.ts` (`getEvmTimelock`:
+  detect by multicall, up to `MAX_STEPS` 5 ranges of 10,000 blocks newest first, each tried on every non-Alchemy
+  provider with `clientFor`, stop at the first range none serves; states by multicall) → adapter `getTimelock` →
+  `cachedTimelock` (10 minutes) → `TimelockCards` on the address page.
+- **Contract code facts** (F-073): `server/contracts/code.ts` (`contractCodeFacts`) behind
+  `/api/v1/contract/code` (rate-limited, outcomes counted under `contract-abi`); used by the Bytecode Comparer.
+- **Balances CSV** (F-235): `lib/portfolio/holdings-csv.ts` + `components/entity/holdings-export.tsx`, gated by
+  `plan.limits.richExports` (else `ProLockedLink`).
+- **Address predictor** (X-04): `modules/tools/address-predictor/` (viem `getContractAddress`), own route.
+- **Browser-only stores**: `components/recent/tool-prefs.ts` (`crypy.tools`: favourites and recent tools),
+  `lib/portfolio/backup.ts` (file kind `crypy-portfolio`), `lib/portfolio/manual.ts` (`crypy.portfolio.manual`).
+- **QR reader** (F-213): `lib/search/qr-address.ts` (pure) + `components/search/qr-scanner.tsx` (BarcodeDetector,
+  next/dynamic from `universal-search.tsx`).
+
 ## 13. Performance budget
 
 Rules added in M9 (accessibility and speed):

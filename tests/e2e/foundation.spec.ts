@@ -23,7 +23,7 @@ test("looks up a pasted address only through CRYPY's own server and opens its pa
   page.on("request", (request) => requests.push(request.url()));
   const search = page.locator("main form[role=search]");
   await search.locator("input").fill(address);
-  await search.getByRole("button").click();
+  await search.getByRole("button", { name: "Scan", exact: true }).click();
   // Used on one chain or none → straight to the address page; on several → a chain list with an overview link.
   const overview = page.getByRole("link", { name: /Open overview on all chains/ });
   await expect(overview.or(page.getByRole("heading", { name: "Address" }))).toBeVisible({ timeout: 20_000 });

@@ -70,6 +70,49 @@ Last updated: 2026-12-06
 | Token Creator and Token Lock (TC-1, BNB Chain, Ethereum) | 🟡 Built 2026-12-05/06 on branch `token-creator` (local): contracts tested, site ready; mainnet deploy by the owner |
 | Token Creator and Token Lock TC-2 (Base, Arbitrum)       | 🟡 Prepared 2026-12-06 (local): hidden until deployed; fees await the owner; Polygon blocked by the fee cap         |
 
+## Roadmap batches 2A and 2B 2026-12-07 (branch `next-features`, local only; nothing pushed or deployed)
+
+From the published roadmap "CRYPY — Full roadmap: now, next and later". One commit each.
+
+- **X-15 Permit2 approvals explained (16423d9).** An approval to Uniswap's Permit2 (or a spender's allowance under
+  Permit2) gets a short note under the spender saying what Permit2 is and that revoking it stops every app using it.
+  API-cost: none: Free.
+- **F-158 "All NFTs" approvals explained (3f6de4c).** setApprovalForAll rows get a note that the spender can move
+  every NFT of that collection, now and later. API-cost: none: Free.
+- **F-174 Timelock inspector (2cfacb1).** On the address page of an OpenZeppelin TimelockController or a
+  Compound-style Timelock: kind, minimum delay, grace period, and up to 20 operations scheduled in recent blocks, each
+  with its state read from the contract (waiting with the time it becomes ready, ready, executed, cancelled, expired),
+  sensitive functions (upgrade, ownership, roles, delay) marked as heuristic. Limit: free nodes keep events of recent
+  blocks only (about 10,000–20,000 blocks when checked: about 1–3 days on Ethereum, a few hours on BSC); the card says how far
+  back it searched. A full history needs a log index (Etherscan, decision pending). API-cost: one multicall for any
+  contract; for a timelock up to 5 log reads, a block read and one multicall, cached 10 minutes: Free, limited.
+- **F-073 Compare two deployed contracts (17cc25e).** The Bytecode Comparer loads both sides from an address and
+  network and shows a settings table (code size, owner, proxy implementation and admin, Sourcify status and name,
+  same/different). API-cost: about 4 reads and a Sourcify check per side, rate-limited: Free.
+- **F-235 Balances as CSV (f033eb8).** The address page's balances can be downloaded as a spreadsheet-safe CSV (Pro;
+  visitors see the locked Pro button). API-cost: none (data already on the page): Pro.
+- **X-05 Profit and loss calculator: skipped, already built** as the Profit Calculator (average cost, profit or loss,
+  break-even after fees).
+- **X-04 Contract address predictor (45be786).** New tool: the address a CREATE (deployer + nonce) or CREATE2
+  (factory + salt + init code or its hash) deployment will get, worked out in the browser; tested with the EIP-1014
+  examples. API-cost: none: Free.
+- **F-283 Favourite and recent tools (124cbb9).** A star on every tool page; favourites and the last tools used are
+  listed on /tools, kept only in this browser. API-cost: none: Free.
+- **F-103 Portfolio backup and restore (4cd72f2).** The Portfolio's wallets, labels and settings can be saved to a
+  file and restored (checked, 256 KB max, public addresses only). API-cost: none: Free.
+- **F-090 Manual entries (478d6c7).** Exchange or other off-chain balances can be added by hand (up to 30), always
+  labelled "entered by you" and shown in a separate total that never changes the on-chain total; text that looks like
+  a key or recovery phrase is refused. API-cost: none: Free.
+- **F-213 Address QR reader (71937a6).** "Scan QR" in the home search reads a wallet address from the camera (in the
+  browser, nothing uploaded; EIP-681 and `chain:` prefixes understood), loaded only when opened. API-cost: none: Free.
+- **F-047 skipped:** waits on the Etherscan terms decision.
+- **CSS budget:** after this batch the shared CSS file measured 83 KB; brought back to 82 KB by reusing existing
+  classes (overlay, grid columns), no budget raise.
+- **Checks (2026-12-07, after batches 2A and 2B):** typecheck, lint, 1,161 unit tests (154 skipped) and the build
+  pass. Full browser run: 582 passed, 35 skipped, 3 failed; two were older tests clicking "the" search button, which
+  now finds two (Scan QR was added), fixed by naming the button; the third (mobile watchlist sign-in) passed on
+  rerun. The rerun of both files: 21 passed, 3 skipped, 0 failed.
+
 ## Approved gaps 2026-12-07, round 2 (branch `next-features`, local only; nothing pushed or deployed)
 
 - **Contract age (CRYPY's own data).** `server/chains/evm/contract-age.ts` finds when a contract was created by

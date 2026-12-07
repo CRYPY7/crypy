@@ -115,7 +115,7 @@ function AddressLoader({
   return (
     <fieldset className="mt-2 rounded-xl border border-border p-3" data-testid={`bytecode-load-${side}`}>
       <legend className="px-1 text-xs text-muted-foreground">{strings.fromAddress}</legend>
-      <div className="grid gap-2 sm:grid-cols-[auto_1fr_auto]">
+      <div className="grid gap-2 sm:grid-cols-[10rem_1fr_auto]">
         <select
           aria-label={strings.network}
           value={chain}
@@ -172,7 +172,7 @@ function SettingsTable({ a, b, strings }: { a: Loaded; b: Loaded; strings: Bytec
         {rows.map(([label, x, y, technical]) => (
           <div
             key={label}
-            className="grid gap-1 border-t border-border py-2 text-sm first:border-t-0 sm:grid-cols-[1fr_1fr_1fr_auto]"
+            className="grid gap-1 border-t border-border py-2 text-sm first:border-t-0 sm:grid-cols-4"
           >
             <dt className="text-muted-foreground">{label}</dt>
             <dd className={technical ? "technical break-all" : undefined} dir={technical ? "ltr" : undefined}>

@@ -166,7 +166,7 @@ test("manual entries are labelled as entered by you and never change the on-chai
   await manual.getByLabel("Value in USD (optional)").fill("30000");
   await manual.getByRole("button", { name: "Save entry" }).click();
   await expect(manual.getByText("0.5 BTC")).toBeVisible();
-  await expect(manual.getByText("entered by you")).toBeVisible();
+  await expect(manual.getByText("entered by you", { exact: true })).toBeVisible();
   await expect(manual.getByTestId("manual-total")).toHaveText("Total of the values you entered: $30,000.00.");
   // Kept under its own key; the wallets list stays empty.
   expect(await page.evaluate(() => localStorage.getItem("crypy.portfolio"))).toBeNull();
