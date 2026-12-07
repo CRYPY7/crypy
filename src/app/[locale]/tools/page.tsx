@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { locale as localeParam } from "next/root-params";
 import { getTranslations } from "next-intl/server";
 import { ToolsGrid } from "@/components/tools/tools-grid";
+import { MyTools } from "@/components/recent/my-tools";
 import { isLocale } from "@/i18n/locales";
 import { pageAlternates } from "@/lib/metadata";
 import { getCategoryLabels, getToolViews } from "@/lib/tools-view";
@@ -52,6 +53,14 @@ export default async function ToolsPage() {
       />
       <h1 className="text-3xl font-bold sm:text-4xl">{t("toolsDialog.title")}</h1>
       <p className="mt-2 mb-8 text-muted-foreground">{t("toolsDialog.description")}</p>
+      <MyTools
+        tools={tools.filter((tool) => tool.status !== "soon").map(({ id, name, href }) => ({ id, name, href }))}
+        strings={{
+          favourites: t("toolsDialog.favourites"),
+          recent: t("toolsDialog.recent"),
+          clear: t("nav.clearRecent"),
+        }}
+      />
       <ToolsGrid
         tools={tools}
         categories={categories}

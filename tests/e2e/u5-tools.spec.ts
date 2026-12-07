@@ -118,3 +118,16 @@ test("contract address predictor: CREATE and CREATE2 examples, in the browser (X
   await expect(page.getByText(/The salt must be hex/)).toBeVisible();
   expect(requests).toEqual([]);
 });
+
+test("favourite and recent tools are kept in this browser (F-283)", async ({ page }) => {
+  await page.goto("/en/tools/keccak-hash", { waitUntil: "networkidle" });
+  await page.getByTestId("tool-favourite").click();
+  await expect(page.getByTestId("tool-favourite")).toHaveAttribute("aria-pressed", "true");
+  await page.goto("/en/tools/address-predictor", { waitUntil: "networkidle" });
+  await page.goto("/en/tools", { waitUntil: "networkidle" });
+  await expect(page.getByTestId("favourite-tools")).toContainText("Keccak-256 Hash & Function Selector");
+  await expect(page.getByTestId("recent-tools").getByRole("link").first()).toHaveText("Contract Address Predictor");
+  await page.getByTestId("my-tools").getByRole("button", { name: "Clear" }).click();
+  await expect(page.getByTestId("recent-tools")).toHaveCount(0);
+  await expect(page.getByTestId("favourite-tools")).toBeVisible();
+});

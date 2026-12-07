@@ -2966,7 +2966,9 @@
     "requiresAccount": "Exige entrar com sua carteira.",
     "howToUse": "Como usar",
     "faq": "Perguntas e respostas",
-    "runsLocally": "Funciona no seu navegador. Nada do que você digita é enviado para lugar nenhum."
+    "runsLocally": "Funciona no seu navegador. Nada do que você digita é enviado para lugar nenhum.",
+    "favouriteAdd": "Adicionar às minhas ferramentas",
+    "favouriteRemove": "Nas minhas ferramentas"
   },
   "toolsDialog": {
     "title": "Todas as ferramentas",
@@ -2976,7 +2978,9 @@
     "noResults": "Nenhuma ferramenta corresponde a \"{query}\".",
     "noWalletNeeded": "Todas as ferramentas funcionam sem conectar uma carteira, a menos que seja indicado o contrário.",
     "shortcut": "Ctrl K",
-    "close": "Fechar"
+    "close": "Fechar",
+    "favourites": "Minhas ferramentas (salvas neste dispositivo)",
+    "recent": "Ferramentas usadas recentemente neste dispositivo"
   },
   "settings": {
     "title": "Configurações",

@@ -2966,7 +2966,9 @@
     "requiresAccount": "需要使用钱包登录。",
     "howToUse": "使用方法",
     "faq": "常见问题",
-    "runsLocally": "在您的浏览器中运行。您输入的内容不会发送到任何地方。"
+    "runsLocally": "在您的浏览器中运行。您输入的内容不会发送到任何地方。",
+    "favouriteAdd": "加入我的工具",
+    "favouriteRemove": "已在我的工具中"
   },
   "toolsDialog": {
     "title": "全部工具",
@@ -2976,7 +2978,9 @@
     "noResults": "没有与\"{query}\"匹配的工具。",
     "noWalletNeeded": "除非另有说明，所有工具都无需连接钱包。",
     "shortcut": "Ctrl K",
-    "close": "关闭"
+    "close": "关闭",
+    "favourites": "我的工具（保存在此设备上）",
+    "recent": "此设备上最近使用的工具"
   },
   "settings": {
     "title": "设置",

@@ -2966,7 +2966,9 @@
     "requiresAccount": "Cüzdanınızla giriş yapmanız gerekir.",
     "howToUse": "Nasıl kullanılır",
     "faq": "Sorular ve cevaplar",
-    "runsLocally": "Tarayıcınızda çalışır. Girdiğiniz hiçbir şey bir yere gönderilmez."
+    "runsLocally": "Tarayıcınızda çalışır. Girdiğiniz hiçbir şey bir yere gönderilmez.",
+    "favouriteAdd": "Araçlarıma ekle",
+    "favouriteRemove": "Araçlarımda"
   },
   "toolsDialog": {
     "title": "Tüm araçlar",
@@ -2976,7 +2978,9 @@
     "noResults": "\"{query}\" ile eşleşen araç yok.",
     "noWalletNeeded": "Aksi belirtilmedikçe tüm araçlar cüzdan bağlamadan çalışır.",
     "shortcut": "Ctrl K",
-    "close": "Kapat"
+    "close": "Kapat",
+    "favourites": "Araçlarım (bu cihazda kayıtlı)",
+    "recent": "Bu cihazda son kullanılan araçlar"
   },
   "settings": {
     "title": "Ayarlar",

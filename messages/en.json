@@ -3093,7 +3093,9 @@
     "requiresAccount": "Requires signing in with your wallet.",
     "howToUse": "How to use it",
     "faq": "Questions and answers",
-    "runsLocally": "Runs in your browser. Nothing you enter is sent anywhere."
+    "runsLocally": "Runs in your browser. Nothing you enter is sent anywhere.",
+    "favouriteAdd": "Add to my tools",
+    "favouriteRemove": "In my tools"
   },
   "toolsDialog": {
     "title": "All tools",
@@ -3103,7 +3105,9 @@
     "noResults": "No tool matches \"{query}\".",
     "noWalletNeeded": "Every tool works without connecting a wallet unless it says otherwise.",
     "shortcut": "Ctrl K",
-    "close": "Close"
+    "close": "Close",
+    "favourites": "My tools (saved on this device)",
+    "recent": "Recently used tools on this device"
   },
   "settings": {
     "title": "Settings",

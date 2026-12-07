@@ -2966,7 +2966,9 @@
     "requiresAccount": "Requiere iniciar sesión con tu billetera.",
     "howToUse": "Cómo usarla",
     "faq": "Preguntas y respuestas",
-    "runsLocally": "Funciona en tu navegador. Nada de lo que escribas se envía a ningún lugar."
+    "runsLocally": "Funciona en tu navegador. Nada de lo que escribas se envía a ningún lugar.",
+    "favouriteAdd": "Añadir a mis herramientas",
+    "favouriteRemove": "En mis herramientas"
   },
   "toolsDialog": {
     "title": "Todas las herramientas",
@@ -2976,7 +2978,9 @@
     "noResults": "Ninguna herramienta coincide con \"{query}\".",
     "noWalletNeeded": "Todas las herramientas funcionan sin conectar una billetera, salvo que se indique lo contrario.",
     "shortcut": "Ctrl K",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "favourites": "Mis herramientas (guardadas en este dispositivo)",
+    "recent": "Herramientas usadas recientemente en este dispositivo"
   },
   "settings": {
     "title": "Ajustes",

@@ -2966,7 +2966,9 @@
     "requiresAccount": "Cần đăng nhập bằng ví của bạn.",
     "howToUse": "Cách sử dụng",
     "faq": "Hỏi và đáp",
-    "runsLocally": "Chạy trong trình duyệt của bạn. Không có gì bạn nhập được gửi đi."
+    "runsLocally": "Chạy trong trình duyệt của bạn. Không có gì bạn nhập được gửi đi.",
+    "favouriteAdd": "Thêm vào công cụ của tôi",
+    "favouriteRemove": "Đã trong công cụ của tôi"
   },
   "toolsDialog": {
     "title": "Tất cả công cụ",
@@ -2976,7 +2978,9 @@
     "noResults": "Không có công cụ nào khớp với \"{query}\".",
     "noWalletNeeded": "Mọi công cụ đều hoạt động mà không cần kết nối ví, trừ khi có ghi chú khác.",
     "shortcut": "Ctrl K",
-    "close": "Đóng"
+    "close": "Đóng",
+    "favourites": "Công cụ của tôi (lưu trên thiết bị này)",
+    "recent": "Công cụ dùng gần đây trên thiết bị này"
   },
   "settings": {
     "title": "Cài đặt",

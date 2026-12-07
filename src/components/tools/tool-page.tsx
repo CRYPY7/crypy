@@ -1,3 +1,4 @@
+import { ToolFavourite } from "@/components/recent/tool-favourite";
 import "server-only";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -124,7 +125,7 @@ export async function ToolPage({
         {t("toolPage.backToTools")}
       </Link>
 
-      <header className="mt-6 flex items-start gap-4">
+      <header className="mt-6 flex flex-wrap items-start gap-4">
         <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-primary/12 text-primary">
           <ToolIcon name={tool.icon} className="size-7" />
         </span>
@@ -135,6 +136,7 @@ export async function ToolPage({
           <h1 className="text-3xl font-bold sm:text-4xl">{t(`tools.${tool.id}.name`)}</h1>
           <p className="mt-2 text-lg text-muted-foreground">{t(`tools.${tool.id}.question`)}</p>
         </div>
+        <ToolFavourite id={tool.id} add={t("toolPage.favouriteAdd")} remove={t("toolPage.favouriteRemove")} />
       </header>
 
       <p className="mt-6 max-w-3xl text-base">{t(`tools.${tool.id}.description`)}</p>
