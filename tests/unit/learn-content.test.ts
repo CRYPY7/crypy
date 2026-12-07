@@ -2,7 +2,7 @@ import { readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { toolIds } from "@/config/tools";
 import { featuredGuide, getGuide, getGuides, guideMetas, learnTopics, readingMinutes } from "@/content/learn";
-import { guideSlugs } from "@/content/learn/slugs";
+import { baseGuideSlugs, guideSlugs } from "@/content/learn/slugs";
 import { plainText } from "@/components/learn/inline-text";
 import type { LearnGuide } from "@/content/learn/types";
 import type { Locale } from "@/i18n/locales";
@@ -31,7 +31,8 @@ describe("Learn guides", () => {
     const files = readdirSync("src/content/learn/en")
       .filter((name) => name.endsWith(".json"))
       .map((name) => name.replace(/\.json$/, ""));
-    expect(files.sort()).toEqual([...guideSlugs].sort());
+    // Launch guides live in prepared/ and join the list when their tool is live (learn-prepared.test.ts).
+    expect(files.sort()).toEqual([...baseGuideSlugs].sort());
     expect(guideMetas.map((meta) => meta.slug)).toEqual([...guideSlugs]);
     expect(guides).toHaveLength(guideSlugs.length);
     expect(guideSlugs).toContain(featuredGuide);

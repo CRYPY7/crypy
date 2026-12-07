@@ -97,6 +97,31 @@ Last updated: 2026-12-07
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
 
+## Token Creator and Lock launch polish 2026-12-07 (branch `next-features`, local, not pushed)
+
+- **Share cards (link previews).**
+  - A created token's result page and a lock's page now have their own preview image on X and Telegram (the F-237 card design).
+  - Token card: type (standard, or tax with trading open or not), supply, owner (or "Renounced"), Sourcify match, the reading's date.
+  - Lock card: still locked, share of supply, unlock date, and status ("Locked until …", "Unlocking now", "Unlocked", "Lock ended").
+  - Test networks say so on the card. Never a verdict: the footer says CRYPY never calls a token safe.
+  - Checked with real BNB Chain Testnet data (lock #1, CRYPY/WBNB LP; the SUN tax token).
+- **One launch switch.** Adding the BNB Chain addresses to `tokenCreatorDeployments` now also:
+  - publishes the prepared Learn guide "How to create a token" in 7 languages (hub, sitemap, `/learn/create-a-token`);
+  - lists it under "Learn more" on the Token Creator, Token Lock and Liquidity Manager pages;
+  - indexes the three tool pages and the beginner guide, and adds them to the sitemap.
+  - Until then those pages stay noindex and out of the sitemap, and the guide answers 404.
+- **SEO.**
+  - The beginner guide has a description and language alternates.
+  - The structured data of the Token Creator and Token Lock lists their fees (BNB and ETH) instead of "free".
+- **API cost: Free.** One card is one saved row or receipt plus one multicall, cached 5 minutes, rate-limited like the other share cards. No paid source.
+- **Tests.**
+  - Unit: card texts (no "safe", Sourcify-only "verified", test-network note), the launch switch both ways, prepared-guide dates and tools.
+  - e2e: `tests/e2e/launch-polish.spec.ts` (preview tags, API input checks, noindex and sitemap, fees in the structured data).
+- **Checks:**
+  - typecheck, lint and build pass; unit tests: 1,197 passed.
+  - e2e for launch-polish, foundation, SEO, Learn, share card, token-creator and token-lock: all passed.
+  - CSS unchanged at 84,365 bytes. The budget test rounds it to 82 KB, exactly at the 82 KB budget: no room is left for new CSS classes.
+
 ## Liquidity Manager: Remove liquidity and My pools (TC-3 part 2) 2026-12-07 (branch `next-features`, local, not pushed)
 
 - **Release check first.**

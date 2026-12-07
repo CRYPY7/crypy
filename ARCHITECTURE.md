@@ -1597,6 +1597,16 @@ current)` (lib/security/control-history.ts, pure) halves the range between block
     `modules/tools/add-liquidity/remove-panel.tsx`. The pool choice is shared with Add (`pool-picker.tsx`).
   - My pools: `server/liquidity/positions.ts` + `GET /api/v1/liquidity/positions`. No index: tokens the address
     created with CRYPY (at most 10) plus one looked-up token or LP address; pools by CREATE2, then multicalls.
+- **Token Creator and Lock launch polish (2026-12-07):**
+  - Share cards (F-237 `lib/share/card-image.tsx`): `createdTokenCardText` / `lockCardText` in `lib/share/card-text.ts`,
+    served by `GET /api/v1/token-creator/card?chain&tx` and `GET /api/v1/token-lock/card?chain&id` (PNG, 5-minute
+    cache, `sharedCacheLimiter`). The result page and the lock page use them as `og:image` / `twitter:image`.
+  - One launch switch (`tcToolStatus`, a main-network address in `tokenCreatorDeployments`) drives: the tools' status,
+    their landings' indexing and sitemap entries (`toolMetadata`: tools with status "testnet" are noindex), the
+    beginner guide's indexing, and the prepared Learn guides (`launchGuides` in `content/learn/slugs.ts`, merged into
+    `guideMetas` and the texts). `LearnGuideMeta.alsoTools` lists a guide on more tool pages.
+  - Structured data: `WebApplication` of the Token Creator and Token Lock carries their fees as `offers` (from
+    `TOKEN_CREATOR_FEES`); other tools stay `isAccessibleForFree`.
 
 ## 12zza. Next features (branch `next-features`, 2026-12-07; local, not deployed)
 

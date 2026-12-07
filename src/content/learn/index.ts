@@ -8,6 +8,8 @@ import { guides as ru } from "./ru";
 import { guides as tr } from "./tr";
 import { guides as vi } from "./vi";
 import { guides as zhCN } from "./zh-CN";
+import { preparedGuides } from "./prepared";
+import { launchedGuideSlugs } from "./slugs";
 
 /** Topics in the order the Learn hub shows them. */
 export const learnTopics: readonly LearnTopic[] = [
@@ -18,8 +20,8 @@ export const learnTopics: readonly LearnTopic[] = [
   "wallet-safety",
 ];
 
-/** Every guide, in the hub's order. The slug is also the file name under `src/content/learn/<locale>/`. */
-export const guideMetas: readonly LearnGuideMeta[] = [
+/** The always-published guides, in the hub's order. The slug is also the file name under `src/content/learn/<locale>/`. */
+const baseGuideMetas: readonly LearnGuideMeta[] = [
   {
     slug: "check-token-scam",
     topic: "token-scams",
@@ -118,6 +120,12 @@ export const guideMetas: readonly LearnGuideMeta[] = [
   },
 ];
 
+/** Launch guides (prepared/) whose tool is live on a main network: published with it, after the others. */
+const launched = preparedGuides.filter((g) => launchedGuideSlugs().includes(g.meta.slug));
+
+/** Every guide on the site, in the hub's order. */
+export const guideMetas: readonly LearnGuideMeta[] = [...baseGuideMetas, ...launched.map((g) => g.meta)];
+
 /** The guide shown first on the hub ("Start here"). */
 export const featuredGuide = "seed-phrase-safety";
 
@@ -131,6 +139,11 @@ const texts: Partial<Record<Locale, Record<string, LearnGuideText>>> = {
   tr,
   vi,
 };
+for (const g of launched) {
+  texts.en = { ...texts.en, [g.meta.slug]: g.text };
+  for (const [locale, text] of Object.entries(g.translations) as [Locale, LearnGuideText][])
+    texts[locale] = { ...texts[locale], [g.meta.slug]: text };
+}
 
 const WORDS_PER_MINUTE = 200;
 

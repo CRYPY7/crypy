@@ -226,6 +226,9 @@ Send the 4 addresses, the 4 transaction hashes and the deploy block to Claude, o
    That is the only switch:
    - Token Creator, Token Lock and Add Liquidity become **live** on their own (`tcToolStatus`), and BNB Chain becomes selectable.
    - No change to `src/config/tools.ts` is needed.
+   - The same switch publishes the launch content: the Learn guide "How to create a token" (7 languages, listed on the
+     Token Creator, Token Lock and Liquidity Manager pages and in the sitemap), and search indexing of the three tool
+     pages and the beginner guide `/token-creator/guide` (all noindex while only test networks are open).
 2. **`contracts/token-creator/README.md`:** add a "Mainnet deployments" section with the addresses, the transaction hashes, the commit you deployed and the date.
 3. Run all checks: `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, `pnpm test:e2e`.
 4. Commit, push to `main`, and update the server:

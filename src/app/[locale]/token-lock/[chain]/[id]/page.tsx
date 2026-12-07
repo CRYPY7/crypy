@@ -42,6 +42,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: fillText(t.raw("tools.token-lock.view.metaTitle") as string, { id: id.slice(0, 20), network }),
     robots: { index: false, follow: false },
+    // The lock's share card is the link's preview image on X and Telegram.
+    ...(known && /^\d{1,30}$/.test(id)
+      ? {
+          openGraph: { images: [`/api/v1/token-lock/card?chain=${known.key}&id=${id}`] },
+          twitter: {
+            card: "summary_large_image" as const,
+            images: [`/api/v1/token-lock/card?chain=${known.key}&id=${id}`],
+          },
+        }
+      : {}),
   };
 }
 

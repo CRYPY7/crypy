@@ -51,6 +51,8 @@ export interface LearnGuideMeta {
   topic: LearnTopic;
   /** The tool the guide leads to (shown as its call to action), or null for general guides. */
   tool: ToolId | null;
+  /** Other tool pages that list the guide under "Learn more" (the main `tool` always does). */
+  alsoTools?: ToolId[];
   /** Up to three related guides, by slug. */
   related: string[];
   published: string;

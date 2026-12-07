@@ -1,6 +1,6 @@
 /** F-237 shareable cards: real numbers and the check's date, never a "safe" verdict. */
 import { describe, expect, it } from "vitest";
-import { addressCardText, tokenCardText } from "@/lib/share/card-text";
+import { addressCardText, compact, createdTokenCardText, lockCardText, tokenCardText } from "@/lib/share/card-text";
 
 const counts = { critical: 0, high: 0, medium: 0, low: 0, unchecked: 2 };
 const ADDR = "0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82";
@@ -54,5 +54,72 @@ describe("share card text", () => {
     );
     expect(addressCardText({ ...base, attention: 3, malicious: 0 }).headline).toBe("3 approvals need attention");
     expect(addressCardText({ ...base, attention: 3, malicious: 0 }).tone).toBe("warning");
+  });
+
+  it("a created-token card states the type, supply, owner and Sourcify match, never a verdict", () => {
+    const base = {
+      symbol: "MOON",
+      chainName: "BNB Chain",
+      testnet: false,
+      address: ADDR,
+      kind: "standard" as const,
+      supply: 1_000_000_000,
+      owner: null,
+      tradingOpen: null,
+      sourcify: "verified" as const,
+      checkedAt: "2026-12-07T10:00:00Z",
+    };
+    const c = createdTokenCardText(base);
+    expect(c.eyebrow).toBe("Made with CRYPY Token Creator · BNB Chain");
+    expect(c.headline).toBe("Standard token (no tax)");
+    expect(c.facts).toEqual([
+      { label: "Supply", value: "1B" },
+      { label: "Owner", value: "Renounced" },
+      { label: "Source code", value: "Sourcify match" },
+    ]);
+    expect(c.footer).toContain("2026-12-07 10:00 UTC");
+    expect(c.footer).not.toContain("Test network");
+    const tax = createdTokenCardText({ ...base, kind: "tax", tradingOpen: false, owner: ADDR, sourcify: "pending" });
+    expect(tax.headline).toBe("Tax token · trading not open yet");
+    expect(tax.facts[1]!.value).toBe("0x0e09…ce82");
+    // "Verified" is only ever the Sourcify match.
+    expect(tax.facts[2]!.value).toBe("Not matched yet");
+    expect(createdTokenCardText({ ...base, testnet: true }).footer).toMatch(/^Test network/);
+    for (const card of [c, tax])
+      expect([card.headline, ...card.facts.map((f) => f.value)].join(" ")).not.toMatch(/\bsafe\b|audited/i);
+  });
+
+  it("a lock card shows what is still locked and until when", () => {
+    const base = {
+      id: "7",
+      title: "MOON/WBNB LP",
+      chainName: "BNB Chain",
+      testnet: false,
+      status: "locked" as const,
+      remaining: 1234.5,
+      share: "52.5%",
+      endTime: Date.parse("2027-06-01T00:00:00Z") / 1000,
+      gradual: false,
+      checkedAt: "2026-12-07T10:00:00Z",
+    };
+    const c = lockCardText(base);
+    expect(c.eyebrow).toBe("Token lock #7 · BNB Chain");
+    expect(c.headline).toBe("Locked until 2027-06-01");
+    expect(c.tone).toBe("neutral");
+    expect(c.facts).toEqual([
+      { label: "Still locked", value: "1.23K" },
+      { label: "Of supply", value: "52.5%" },
+      { label: "Unlock date", value: "2027-06-01" },
+    ]);
+    expect(lockCardText({ ...base, status: "unlocked" }).tone).toBe("warning");
+    expect(lockCardText({ ...base, status: "closed" }).headline).toBe("Lock ended: everything withdrawn");
+    expect(lockCardText({ ...base, gradual: true }).facts[2]!.label).toBe("Fully unlocked");
+    for (const status of ["locked", "unlocking", "unlocked", "closed"] as const)
+      expect(lockCardText({ ...base, status }).headline).not.toMatch(/\bsafe\b|audited/i);
+  });
+
+  it("compacts big numbers for the card boxes", () => {
+    expect(compact(21_000_000)).toBe("21M");
+    expect(compact(950)).toBe("950");
   });
 });

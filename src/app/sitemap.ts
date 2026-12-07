@@ -3,7 +3,8 @@ import { connection } from "next/server";
 import { liveChains } from "@/config/chains";
 import { siteUrl } from "@/config/env";
 import { chainSlugs, findCuratedToken } from "@/config/seo-pages";
-import { toolIds } from "@/config/tools";
+import { tcToolStatus } from "@/config/token-creator";
+import { tools } from "@/config/tools";
 import { guideMetas } from "@/content/learn";
 import { selectableLocales } from "@/i18n/locales";
 import { allSavedChecks } from "@/server/services/token-checks";
@@ -22,13 +23,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       "/legal/privacy",
       "/legal/terms",
       "/legal/risk",
-      ...toolIds.map((id) => `/tools/${id}`),
+      // Tools open on test networks only are noindex (toolMetadata) until they are live on a main network.
+      ...tools.filter((tool) => tool.status !== "testnet").map((tool) => `/tools/${tool.id}`),
       "/learn",
       ...liveChains.filter((chain) => chain.capabilities.fees).map((chain) => `/gas/${chainSlugs[chain.key]}`),
       "/tokens",
       "/status",
       "/pro",
       "/hardware-wallets",
+      // The Token Creator's beginner guide, once the tool is live on a main network (noindex before).
+      ...(tcToolStatus("factory") === "live" ? ["/token-creator/guide"] : []),
     ].map((path) => ({ path })),
     // Guides carry their real "updated" date, so search engines know when to read them again.
     ...guideMetas.map((guide) => ({ path: `/learn/${guide.slug}`, lastModified: guide.updated })),

@@ -9,12 +9,10 @@ import createATokenVi from "./vi/create-a-token.json";
 import createATokenZhCN from "./zh-CN/create-a-token.json";
 
 /**
- * Learn guides written ahead of a launch and kept off the site until then: they are not in `guideMetas`, so the hub,
- * the sitemap, tool pages and `/learn/<slug>` don't know them (the address answers 404).
- *
- * To publish one at launch: move each language's file to `src/content/learn/<locale>/` and register it in that
- * folder's `index.ts`, add its meta to `guideMetas` (and to its related guides' lists); `tests/unit/learn-content.test.ts`
- * then checks it like every other guide.
+ * Learn guides written ahead of a launch and kept off the site until then. Each one is published automatically when
+ * its tool goes live on a main network (`launchGuides` in ../slugs.ts, switched by `tcToolStatus`): then it joins
+ * `guideMetas`, the hub, the sitemap, its tools' "Learn more" lists and `/learn/<slug>`. Before that the address
+ * answers 404. `tests/unit/learn-prepared.test.ts` holds them to the published guides' rules in every site language.
  */
 export const preparedGuides: readonly {
   meta: LearnGuideMeta;
@@ -27,9 +25,11 @@ export const preparedGuides: readonly {
       slug: "create-a-token",
       topic: "token-scams",
       tool: "token-creator",
+      alsoTools: ["token-lock", "add-liquidity"],
       related: ["liquidity-lock", "honeypot-token", "check-token-scam"],
-      published: "",
-      updated: "",
+      // The text's date (written 2026-12-06, last revised 2026-12-07).
+      published: "2026-12-07",
+      updated: "2026-12-07",
     },
     text: createAToken as LearnGuideText,
     translations: {

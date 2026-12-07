@@ -6,15 +6,27 @@ import { getTranslations } from "next-intl/server";
 import { BookOpen } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { buttonVariants } from "@/components/ui/button-variants";
+import { tcToolStatus } from "@/config/token-creator";
 import { isLocale } from "@/i18n/locales";
+import { pageAlternates } from "@/lib/metadata";
 import { localePath, toolPath } from "@/lib/routes";
 import type { GuideStrings } from "@/modules/tools/token-creator/strings";
 import { ToolHero } from "@/modules/tools/token-creator/trust";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("tools.token-creator.guide");
-  // Kept out of search while the Token Creator isn't public (it moves to Learn, translated, at launch).
-  return { title: t("metaTitle"), robots: { index: false, follow: true } };
+  // Kept out of search while the Token Creator is open on test networks only; indexed once it is live on a main network
+  // (the same switch publishes the Learn guide "create-a-token").
+  const live = tcToolStatus("factory") === "live";
+  const locale = await localeParam();
+  const alternates = isLocale(locale) ? pageAlternates(locale, "/token-creator/guide") : {};
+  return {
+    title: t("metaTitle"),
+    description: t("intro"),
+    ...alternates,
+    // A language still in review stays out of search either way.
+    robots: alternates.robots ?? { index: live, follow: true },
+  };
 }
 
 /**

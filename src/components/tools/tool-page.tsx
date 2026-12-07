@@ -8,7 +8,9 @@ import { BookOpen, CircleAlert } from "lucide-react";
 import { JsonLd } from "@/components/seo/json-ld";
 import { cn } from "@/lib/utils";
 import { ToolIcon } from "@/components/tool-icon";
+import { getChain } from "@/config/chains";
 import { siteUrl } from "@/config/env";
+import { TOKEN_CREATOR_CHAINS, TOKEN_CREATOR_FEES } from "@/config/token-creator";
 import { relatedTools } from "@/config/related-tools";
 import { getGuides } from "@/content/learn";
 import { type ToolDefinition, getTool } from "@/config/tools";
@@ -30,7 +32,32 @@ export async function toolMetadata(id: string, locale: Locale): Promise<Metadata
     title: t.has("seoTitle") ? { absolute: t("seoTitle") } : t("name"),
     description: t.has("seoDescription") ? t("seoDescription") : t("description"),
     ...pageAlternates(locale, `/tools/${tool.id}`),
+    // A tool open on test networks only stays out of search; it is indexed the moment it is live on a main network
+    // (its status follows the deployments in config/token-creator.ts).
+    ...(tool.status === "testnet" ? { robots: { index: false, follow: true } } : {}),
   };
+}
+
+/**
+ * Structured-data price of a tool: the Token Creator and Token Lock charge a fixed on-chain fee (the owner-approved
+ * amounts in config/token-creator.ts, per main network); every other tool is free to use.
+ */
+function toolPrice(id: string): { isAccessibleForFree: true } | { isAccessibleForFree: false; offers: object[] } {
+  const kinds =
+    id === "token-creator" ? (["standard", "tax"] as const) : id === "token-lock" ? (["lock"] as const) : [];
+  if (kinds.length === 0) return { isAccessibleForFree: true };
+  const offers = TOKEN_CREATOR_CHAINS.flatMap((key) => {
+    const fees = TOKEN_CREATOR_FEES[key];
+    const chain = getChain(key);
+    if (!fees || !chain) return [];
+    return kinds.map((kind) => ({
+      "@type": "Offer",
+      name: `${kind === "lock" ? "Lock" : kind === "tax" ? "Tax token" : "Standard token"} on ${chain.name}`,
+      price: fees[kind],
+      priceCurrency: chain.nativeSymbol,
+    }));
+  });
+  return { isAccessibleForFree: false, offers };
 }
 
 /** Open Graph image for a tool. Latin font only for now: English text until reviewed non-Latin fonts ship (M9). */
@@ -73,7 +100,7 @@ export async function ToolPage({
   const open = tool.status === "live" || tool.status === "beta" || tool.status === "testnet";
   const live = open && Boolean(children);
   // Guides that lead to this tool, and the next useful tools (SEO_ROADMAP.md, Phase 2).
-  const guides = getGuides(locale).filter((guide) => guide.tool === tool.id);
+  const guides = getGuides(locale).filter((guide) => guide.tool === tool.id || guide.alsoTools?.includes(tool.id));
 
   const url = (path: string) => new URL(localePath(locale, path), siteUrl).toString();
   return (
@@ -98,7 +125,7 @@ export async function ToolPage({
             applicationCategory: "FinanceApplication",
             operatingSystem: "Any",
             inLanguage: locale,
-            isAccessibleForFree: true,
+            ...toolPrice(tool.id),
           },
           ...(faq.length > 0
             ? [

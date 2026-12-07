@@ -48,7 +48,8 @@ export function cardImage(c: CardText, cacheSeconds: number) {
             }}
           >
             <span style={{ fontSize: 24, color: "#9aa3b5" }}>{f.label}</span>
-            <span style={{ fontSize: 48, fontWeight: 700 }}>{f.value}</span>
+            {/* Words and dates ("Renounced", "2027-06-01") get a smaller size than counts, to fit their box. */}
+            <span style={{ fontSize: f.value.length > 9 ? 34 : 48, fontWeight: 700 }}>{f.value}</span>
           </div>
         ))}
       </div>

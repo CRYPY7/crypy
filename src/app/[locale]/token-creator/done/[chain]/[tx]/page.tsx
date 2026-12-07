@@ -33,9 +33,23 @@ import { viewOf } from "@/server/token-creator/view";
 
 type Props = PageProps<"/[locale]/token-creator/done/[chain]/[tx]">;
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { chain, tx } = await params;
   const t = await getTranslations("tools.token-creator.done");
-  return { title: t("metaTitle"), robots: { index: false, follow: false } };
+  // The token's share card is the link's preview image on X and Telegram (the page itself stays out of search).
+  const known = tcChain(chain);
+  const card =
+    known && /^0x[0-9a-fA-F]{64}$/.test(tx) ? `/api/v1/token-creator/card?chain=${known.key}&tx=${tx}` : null;
+  return {
+    title: t("metaTitle"),
+    robots: { index: false, follow: false },
+    ...(card
+      ? {
+          openGraph: { images: [card] },
+          twitter: { card: "summary_large_image" as const, images: [card] },
+        }
+      : {}),
+  };
 }
 
 /**

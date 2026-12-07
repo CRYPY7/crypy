@@ -2,16 +2,36 @@ import { describe, expect, it } from "vitest";
 import { toolIds } from "@/config/tools";
 import { getGuide, guideMetas, learnTopics, readingMinutes } from "@/content/learn";
 import { preparedGuides } from "@/content/learn/prepared";
-import { guideSlugs } from "@/content/learn/slugs";
+import { tcToolStatus } from "@/config/token-creator";
+import { baseGuideSlugs, guideSlugs, launchGuides, launchedGuideSlugs } from "@/content/learn/slugs";
 
 const LINK = /\[([^\]]+)\]\((tool|guide):([a-z0-9-]+)\)/g;
 
 /** Guides written ahead of a launch (src/content/learn/prepared): hidden now, and ready to publish when moved. */
 describe("prepared Learn guides", () => {
-  it.each(preparedGuides.map((g) => [g.meta.slug, g] as const))("%s: hidden from the site until launch", (slug) => {
-    expect(guideMetas.map((m) => m.slug)).not.toContain(slug);
-    expect(guideSlugs).not.toContain(slug);
-    expect(getGuide(slug, "en")).toBeUndefined();
+  it.each(preparedGuides.map((g) => [g.meta.slug, g] as const))(
+    "%s: on the site exactly when its tool is live on a main network",
+    (slug) => {
+      const launch = launchGuides.find((g) => g.slug === slug);
+      expect(launch, `${slug} needs a launch switch in slugs.ts`).toBeDefined();
+      const live = tcToolStatus(launch!.contract) === "live";
+      expect(guideMetas.map((m) => m.slug).includes(slug)).toBe(live);
+      expect(guideSlugs.includes(slug)).toBe(live);
+      expect(getGuide(slug, "en") !== undefined).toBe(live);
+      expect(baseGuideSlugs).not.toContain(slug);
+    },
+  );
+
+  it("the launch switch follows the tool's status", () => {
+    expect(launchedGuideSlugs(() => "testnet")).toEqual([]);
+    expect(launchedGuideSlugs(() => "soon")).toEqual([]);
+    expect(launchedGuideSlugs((c) => (c === "factory" ? "live" : "testnet"))).toContain("create-a-token");
+  });
+
+  it.each(preparedGuides.map((g) => [g.meta.slug, g] as const))("%s: has real dates and links its tools", (_, g) => {
+    expect(g.meta.published).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(g.meta.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    for (const tool of g.meta.alsoTools ?? []) expect(toolIds).toContain(tool);
   });
 
   it.each(preparedGuides.map((g) => [g.meta.slug, g] as const))(
