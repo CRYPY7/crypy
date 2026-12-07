@@ -97,6 +97,27 @@ Last updated: 2026-12-07
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
 
+## Phase 3 foundation A: Daily price history (own archive reads) 2026-12-07 (branch `next-features`, local, not pushed)
+
+Owner 14:18 (via the project assistant): own archive reads only, no DefiLlama.
+
+- **What it is:** each token's USD closing price per UTC day, worked out once by CRYPY's own DEX-pool price method at
+  the last block of the day, saved in two new tables (`daily_prices`, `day_blocks`; migration `0018_daily_prices`)
+  and shared by everyone. "No reliable price" (no pool deep enough, or before the chain existed) is saved too, so it
+  is never read again. No third-party price service. The service is `server/services/daily-prices.ts`; the chain
+  part is behind the adapter (`getDayCloseBlock`, `getPricesAtBlock`, EVM in `chains/evm/daily-prices.ts`).
+- **Cost of one new day on a network:** finding the day's last block (block headers on the node rotation, once per
+  network and day, saved) and two multicalls at that block on the old-state node (Alchemy's archive when configured,
+  about 52 CU, whatever the number of tokens). At most 14 new days per call, newest first; the rest are returned as
+  "pending". Requests for the same day share one read. Without an old-state node the service says so (`archive:
+  false`) instead of guessing.
+- **Level:** no page of its own; it feeds Portfolio history (step 5) and realized profit and loss (step 6).
+- **Tests:** unit `tests/unit/daily-prices.test.ts` with fixed answers (days, read once, newest first, limit, saved
+  "no price", new tokens only, no archive). Live `tests/unit/daily-prices-live.test.ts` (LIVE=1 with the key from
+  .env.local) **was run on this PC and passed**: 2026-12-04 on BNB Chain closed at block 137,471,266 (checked against
+  the next block's time), with BNB and CAKE priced from PancakeSwap at that block.
+- **Checks:** typecheck, lint, unit tests (1,223 passed) and build pass; e2e foundation and languages: 58 passed.
+
 ## Phase 3 step 4c: Large-transfer alert (F-126, Pro) 2026-12-07 (branch `next-features`, local, not pushed)
 
 - **What it does:** on a watched token, a new Watchlist choice "Large transfer": an alert (Telegram, browser, history)

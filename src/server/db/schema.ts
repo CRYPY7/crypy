@@ -318,6 +318,40 @@ export const tokens = pgTable(
 );
 
 /**
+ * Daily closing prices (Phase 3 foundation A), worked out once by CRYPY's own price method at the last block of each
+ * UTC day (archive reads) and shared by every feature and person. A row with no price means "no reliable price that
+ * day" (no pool deep enough), saved so it isn't read again. The token is a lower-case address, or "native".
+ */
+export const dailyPrices = pgTable(
+  "daily_prices",
+  {
+    chain: text("chain").notNull(),
+    token: text("token").notNull(),
+    /** UTC day, yyyy-mm-dd. */
+    day: text("day").notNull(),
+    /** USD per whole token as a decimal string; null when no reliable price. */
+    usd: text("usd"),
+    /** The pool's DEX, or "stablecoin". */
+    source: text("source"),
+    /** The block the price was read at (the day's last block). */
+    block: bigint("block", { mode: "bigint" }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [uniqueIndex("daily_prices_key").on(table.chain, table.token, table.day)],
+);
+
+/** The last block of each UTC day per network (found once from block headers, shared). */
+export const dayBlocks = pgTable(
+  "day_blocks",
+  {
+    chain: text("chain").notNull(),
+    day: text("day").notNull(),
+    block: bigint("block", { mode: "bigint" }).notNull(),
+  },
+  (table) => [uniqueIndex("day_blocks_key").on(table.chain, table.day)],
+);
+
+/**
  * Public safety lists (wallet-safety batch 1): phishing domains and drainer addresses from free lists that allow
  * commercial use (MetaMask eth-phishing-detect, ScamSniffer scam-database), refreshed daily by the worker. One row per
  * list. `payload` holds the list compactly: sorted 64-bit domain hashes in base64, or JSON for small lists. Nothing
@@ -592,4 +626,6 @@ export const schema = {
   savedResults,
   tokens,
   securityLists,
+  dailyPrices,
+  dayBlocks,
 };

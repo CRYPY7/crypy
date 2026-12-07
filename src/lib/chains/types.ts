@@ -18,6 +18,12 @@ export interface Amount {
   decimals: number;
 }
 
+/** Prices read at one past block (foundation A), keyed by lower-case token address. */
+export interface PricesAtBlock {
+  native: { usd: number; source: string } | null;
+  tokens: Map<string, { usd: number; source: string }>;
+}
+
 export interface TokenInfo {
   name: string;
   symbol: string;
@@ -499,6 +505,17 @@ export interface ChainFamilyAdapter {
   getSafe?(chain: ChainConfig, address: string): Promise<SafeInfo | null>;
   /** Timelock settings and recently scheduled operations (F-174); null when the address isn't a timelock. */
   getTimelock?(chain: ChainConfig, address: string): Promise<TimelockInfo | null>;
+  /** The last block of a UTC day (yyyy-mm-dd); null while the day isn't over or before the chain started. */
+  getDayCloseBlock?(chain: ChainConfig, day: string): Promise<bigint | null>;
+  /**
+   * USD prices at a past block for the native coin and the tokens, by CRYPY's own price method (Phase 3 foundation A);
+   * null when no node that keeps old state is configured. Tokens without a reliable price are left out.
+   */
+  getPricesAtBlock?(
+    chain: ChainConfig,
+    tokens: { address: string; decimals: number | null }[],
+    block: bigint,
+  ): Promise<PricesAtBlock | null>;
   /** Token prices now and about 24 hours ago (F-221), keyed by lower-case address. */
   getTokenQuotes?(
     chain: ChainConfig,

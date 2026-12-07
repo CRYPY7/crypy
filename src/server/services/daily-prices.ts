@@ -1,0 +1,176 @@
+import "server-only";
+import { and, eq, inArray } from "drizzle-orm";
+import { getChain } from "@/config/chains";
+import { isClosed, isDay } from "@/lib/prices/days";
+import { registry } from "@/server/chains/registry";
+import { type Db, getDb } from "@/server/db/client";
+import { dailyPrices as dailyPricesTable, dayBlocks } from "@/server/db/schema";
+
+/**
+ * Daily closing prices (Phase 3 foundation A): each token's USD price at the last block of each UTC day, by CRYPY's own
+ * DEX-pool method read at that block, saved in CRYPY's database and shared by everyone, so a token and day are only
+ * ever read once. No third-party price service (owner decision 2026-12-07: own archive reads only).
+ *
+ * Cost of one new day on a network: the day's last block (once per network and day, from block headers on the node
+ * rotation) and two multicalls at that block on the old-state node, whatever the number of tokens. Each call reads
+ * at most `maxReads` new days; the rest come back as `pending` so callers can say "still being worked out".
+ */
+export const NATIVE = "native";
+/** New days read per call (each costs two old-state multicalls); the rest wait for the next call. */
+export const MAX_DAY_READS = 14;
+
+export interface DailyPrice {
+  /** USD per whole token; null = no reliable price that day (no pool deep enough). */
+  usd: number | null;
+  source: string | null;
+}
+
+export interface DailyPrices {
+  /** day → token (lower-case address or "native") → price. Only days that were read are present. */
+  prices: Map<string, Map<string, DailyPrice>>;
+  /** Closed days not read yet (over this call's limit, or a read failed): ask again later. */
+  pending: string[];
+  /** False when no node here keeps old state: past prices can't be worked out on this network. */
+  archive: boolean;
+}
+
+function adapterFor(chainKey: string) {
+  const chain = getChain(chainKey);
+  const adapter = chain && registry.adapters.find((a) => a.family === chain.family);
+  return chain && adapter?.getDayCloseBlock && adapter.getPricesAtBlock ? { chain, adapter } : null;
+}
+
+/** Reads in progress, so two people asking for the same day share one read. */
+const inFlight = new Map<string, Promise<ReadOutcome>>();
+
+type ReadOutcome = "ok" | "no-archive" | "failed";
+
+export async function dailyPrices(
+  chainKey: string,
+  tokens: { address: string; decimals: number | null }[],
+  days: string[],
+  options: { db?: Db; maxReads?: number; now?: number } = {},
+): Promise<DailyPrices> {
+  const now = options.now ?? Date.now();
+  const wanted = [...new Set(days)].filter((d) => isDay(d) && isClosed(d, now)).sort();
+  const list = [
+    ...new Map(
+      tokens
+        .filter((t) => /^0x[0-9a-fA-F]{40}$/.test(t.address))
+        .map((t) => [t.address.toLowerCase(), { address: t.address.toLowerCase(), decimals: t.decimals }]),
+    ).values(),
+  ];
+  const keys = [NATIVE, ...list.map((t) => t.address)];
+  const found = adapterFor(chainKey);
+  const result: DailyPrices = { prices: new Map(), pending: [], archive: true };
+  if (!found || wanted.length === 0) return { ...result, archive: !!found };
+  const db = options.db ?? (await getDb());
+
+  const load = async () => {
+    const rows = await db
+      .select()
+      .from(dailyPricesTable)
+      .where(
+        and(
+          eq(dailyPricesTable.chain, chainKey),
+          inArray(dailyPricesTable.day, wanted),
+          inArray(dailyPricesTable.token, keys),
+        ),
+      );
+    const byDay = new Map<string, Map<string, DailyPrice>>();
+    for (const r of rows) {
+      const day = byDay.get(r.day) ?? new Map<string, DailyPrice>();
+      const usd = r.usd === null ? null : Number(r.usd);
+      day.set(r.token, { usd: usd !== null && Number.isFinite(usd) && usd > 0 ? usd : null, source: r.source });
+      byDay.set(r.day, day);
+    }
+    return byDay;
+  };
+
+  let saved = await load();
+  // Newest days first: a short preview (the last 7 days) fills before a long history does.
+  const missing = wanted.filter((d) => keys.some((k) => !saved.get(d)?.has(k))).reverse();
+  const toRead = missing.slice(0, options.maxReads ?? MAX_DAY_READS);
+  let archive = true;
+  for (const day of toRead) {
+    const need = list.filter((t) => !saved.get(day)?.has(t.address));
+    const key = `${chainKey}:${day}:${need.map((t) => t.address).join(",")}`;
+    let job = inFlight.get(key);
+    if (!job) {
+      job = readDay(db, found, chainKey, day, need, !saved.get(day)?.has(NATIVE)).finally(() => inFlight.delete(key));
+      inFlight.set(key, job);
+    }
+    const outcome = await job.catch((): ReadOutcome => "failed");
+    if (outcome === "no-archive") {
+      // No node here keeps old state: nothing more can be read on this network now.
+      archive = false;
+      break;
+    }
+  }
+  saved = await load();
+  for (const day of wanted) {
+    const got = saved.get(day);
+    if (got && keys.every((k) => got.has(k))) result.prices.set(day, got);
+    else {
+      if (got) result.prices.set(day, got);
+      result.pending.push(day);
+    }
+  }
+  return { ...result, archive };
+}
+
+/** Reads one day for the tokens still missing and saves every answer ("no price" included). */
+async function readDay(
+  db: Db,
+  found: NonNullable<ReturnType<typeof adapterFor>>,
+  chainKey: string,
+  day: string,
+  tokens: { address: string; decimals: number | null }[],
+  withNative: boolean,
+): Promise<ReadOutcome> {
+  const [savedBlock] = await db
+    .select()
+    .from(dayBlocks)
+    .where(and(eq(dayBlocks.chain, chainKey), eq(dayBlocks.day, day)));
+  let block: bigint | null = savedBlock?.block ?? null;
+  if (block === null) {
+    block = await found.adapter.getDayCloseBlock!(found.chain, day);
+    if (block === null) {
+      // Before the chain existed: nothing to price that day, saved as "no price".
+      await save(db, chainKey, day, 0n, withNative, tokens, null);
+      return "ok";
+    }
+    await db.insert(dayBlocks).values({ chain: chainKey, day, block }).onConflictDoNothing();
+  }
+  const prices = await found.adapter.getPricesAtBlock!(found.chain, tokens, block);
+  if (!prices) return "no-archive";
+  await save(db, chainKey, day, block, withNative, tokens, prices);
+  return "ok";
+}
+
+async function save(
+  db: Db,
+  chainKey: string,
+  day: string,
+  block: bigint,
+  withNative: boolean,
+  tokens: { address: string }[],
+  prices: {
+    native: { usd: number; source: string } | null;
+    tokens: Map<string, { usd: number; source: string }>;
+  } | null,
+) {
+  const row = (token: string, price: { usd: number; source: string } | null | undefined) => ({
+    chain: chainKey,
+    token,
+    day,
+    usd: price && Number.isFinite(price.usd) && price.usd > 0 ? String(price.usd) : null,
+    source: price?.source ?? null,
+    block,
+  });
+  const rows = [
+    ...(withNative ? [row(NATIVE, prices?.native)] : []),
+    ...tokens.map((t) => row(t.address, prices?.tokens.get(t.address))),
+  ];
+  if (rows.length) await db.insert(dailyPricesTable).values(rows).onConflictDoNothing();
+}
