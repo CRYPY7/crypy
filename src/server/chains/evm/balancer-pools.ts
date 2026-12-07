@@ -15,7 +15,7 @@ import { chainDex } from "./dex";
 import { getOnchainPrices } from "./prices";
 import { getEvmClient } from "./providers";
 import { recentTransferHashes } from "./recent-pool-txs";
-import { V4_PROBES_USD, depthFromProbes } from "./v4-prices";
+import { V4_PROBES_USD, depthFromProbes, usableUsd } from "./v4-prices";
 
 /**
  * A token's Balancer v2 pools for the Market tab (Phase 3 step 8b). Pools have no contract per pair to look up, so they
@@ -113,7 +113,8 @@ export async function getEvmBalancerPools(chain: ChainConfig, token: string): Pr
   const stables = config.quotes.filter((q) => q.role === "stable");
   const wrapped = config.quotes.find((q) => q.role === "wrapped-native")!;
   const quoteUsd = new Map<string, number>(stables.map((q) => [q.address.toLowerCase(), 1]));
-  if (prices?.native) quoteUsd.set(wrapped.address.toLowerCase(), prices.native.usd);
+  // The coin's price sizes the test sales: zero or a broken number would make them impossible to size.
+  if (usableUsd(prices?.native?.usd)) quoteUsd.set(wrapped.address.toLowerCase(), prices.native.usd);
   const quoteFor = (coins: string[]) =>
     [...stables, wrapped].find((q) => coins.includes(q.address.toLowerCase()) && quoteUsd.has(q.address.toLowerCase()));
   const tested = pools.flatMap((p) => {

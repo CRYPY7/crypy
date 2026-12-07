@@ -97,6 +97,32 @@ Last updated: 2026-12-07
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
 
+## Release check of Curve and Balancer (since e01282f) 2026-12-07 (local, not pushed)
+
+- **Full e2e on port 3200:** 622 passed, 36 skipped, 2 failed (7.1 minutes). Both failures passed when run again on
+  their own (8 of 8). Neither test touches code changed since e01282f:
+  - `saved-results.spec.ts` "a slow chain shows its last reading at once" (timing under load).
+  - `timelock.spec.ts` on mobile: the timelock type label briefly appeared twice on the address page (strict-mode
+    count of 2). It's flaky and on its own passed. It's worth looking at if it repeats.
+- **Security review of Curve (ac762c4) and Balancer (093fc62):**
+  - External calls: every read is an `eth_call` (registry, `get_dy`, the Vault's `queryBatchSwap` from the zero
+    address) plus receipts and transfer searches. Nothing is signed or sent. Addresses are checksummed before use and
+    transfer hashes from Alchemy are checked as 32-byte hex.
+  - Caps: Curve at most 3 pools per quote coin; Balancer at most 6 receipts, 12 pool ids, and one symbol read per pool
+    and paired coin. Test sales go in small multicall batches. Both cards are cached 10 minutes, run in the heavy
+    queue, and sit behind the token page's request check (crawlers and rate-limited visitors get no lookups).
+  - Untrusted text: Curve pool names (40 characters), Balancer share-token symbols (32) and paired-coin symbols go
+    through `sanitizeTokenText` (control and direction characters removed) and render as plain text in an isolated
+    direction element. Links use checksummed pool addresses only.
+  - Known limit (by design, stated on both cards): anyone can create a pool. A pool built to answer test sales falsely
+    can show a price on the Balancer card. Balancer prices are never used by the price engine. Curve's round 4 reads
+    only registry pools and needs a $5,000 sale under 5% loss, like every other pool.
+  - **Fixed:** if the coin's USD price came back as zero or a broken number, sizing the test sales threw an error and
+    the whole Balancer card showed "couldn't be read". Now a price is used only when it's a finite number above zero
+    (`usableUsd` in `v4-prices.ts`), in both the Balancer and Curve cards. Unit test added.
+- **Checks after the fix:** typecheck, lint, unit 1,266 passed, build, e2e token-market + foundation 52 passed. CSS
+  84,478 bytes.
+
 ## Phase 3 step 8b: Balancer pools (F-105, Free, limited) 2026-12-07 (branch `next-features`, local, not pushed)
 
 - **What it does:** a new "Balancer pools" card on the token page's Market tab. It lists the Balancer v2 pools the

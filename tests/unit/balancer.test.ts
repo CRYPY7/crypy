@@ -43,6 +43,15 @@ describe("Balancer v2 Vault", () => {
   });
 });
 
+describe("sizing test sales", () => {
+  it("only a finite USD price above zero sizes a test sale (else the sale amount can't be worked out)", async () => {
+    const { usableUsd } = await import("@/server/chains/evm/v4-prices");
+    expect(usableUsd(3_000)).toBe(true);
+    for (const bad of [0, -1, Number.NaN, Number.POSITIVE_INFINITY, undefined, null, "3000"])
+      expect(usableUsd(bad)).toBe(false);
+  });
+});
+
 describe("a token's Balancer pool list", () => {
   const pool = (status: BalancerPoolFact["status"], depthUsd: number | null, n = 0): BalancerPoolFact => ({
     id: `0x${String(n).padStart(64, "0")}`,

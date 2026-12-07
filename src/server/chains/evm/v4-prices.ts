@@ -89,6 +89,11 @@ export function depthFromProbes(
   return depth;
 }
 
+/** A USD price a test sale can be sized from: a finite number above zero. */
+export function usableUsd(usd: unknown): usd is number {
+  return typeof usd === "number" && Number.isFinite(usd) && usd > 0;
+}
+
 export function v4Candidates(chain: ChainConfig, tokens: { address: string; decimals: number }[]): V4Candidate[] {
   if (!v4Deployments[chain.key]) return [];
   const config = chainDex[chain.key];

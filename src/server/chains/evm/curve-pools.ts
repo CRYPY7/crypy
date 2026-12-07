@@ -8,6 +8,7 @@ import { curveQuotes, findCurveCandidates, readCurveCandidates } from "./curve-p
 import { chainDex } from "./dex";
 import { getOnchainPrices } from "./prices";
 import { getEvmClient } from "./providers";
+import { usableUsd } from "./v4-prices";
 
 /**
  * A token's Curve pools for the Market tab (Phase 3 step 8): the pools Curve's MetaRegistry lists for the token and
@@ -34,7 +35,8 @@ export async function getEvmCurvePools(chain: ChainConfig, token: string): Promi
   const quoteUsd = new Map<string, number>(
     config.quotes.filter((q) => q.role === "stable").map((q) => [q.address.toLowerCase(), 1]),
   );
-  if (prices?.native) quoteUsd.set(wrapped.address.toLowerCase(), prices.native.usd);
+  // The coin's price sizes the test sales: zero or a broken number would make them impossible to size.
+  if (usableUsd(prices?.native?.usd)) quoteUsd.set(wrapped.address.toLowerCase(), prices.native.usd);
   const read = await readCurveCandidates(client, candidates, quoteUsd).catch(() => []);
   const readOf = new Map(read.map((r) => [`${r.candidate.pool}:${r.candidate.quote.currency}`.toLowerCase(), r]));
 
