@@ -97,6 +97,28 @@ Last updated: 2026-12-07
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
 
+## Mainnet launch prep 2026-12-07 (docs, script and config only; nothing deployed; local, not pushed)
+
+- Owner's choice: one plain wallet, `0xEa59C9588E41ab0A654AA26d6849388fB597e7bb`, does four jobs.
+  - It is the same wallet as the Pro payment receiver (`TREASURY_ADDRESS` in `src/config/payments.ts`, a code constant, not an env variable).
+  - It is the fee treasury, the guardian, and the timelock's only proposer and executor.
+- Checked:
+  - The EIP-55 checksum is valid.
+  - There is no contract code on BNB Chain or Ethereum, so it is a plain wallet.
+- Deploy script (`contracts/token-creator/script/DeployCrypyFactories.s.sol`; contracts `src/` unchanged):
+  - The Safe check stays the default.
+  - `ALLOW_EOA_TREASURY=1` allows a plain wallet on mainnets and prints five WARNING lines.
+  - Zero addresses are always refused.
+  - `run()` now reads the env and calls `deploy(...)`, which tests call directly. Tests share one process environment and run in parallel.
+  - Tests: 3 new Foundry tests. `forge test`: 196 passed.
+- Site config: `TOKEN_CREATOR_MAINNET_CONTROLLER` in `src/config/token-creator.ts`, equal to `TREASURY_ADDRESS`. 2 unit tests.
+- `contracts/token-creator/MAINNET-LAUNCH.md` is rewritten as exact BNB Chain steps:
+  - the values, a dry run, the gas estimate, the deploy command and `cast` checks;
+  - the site switch: filling the `bsc` row makes the tools live on their own;
+  - the `.env.local` values, emergencies, and a later move to a Safe.
+- Gas estimate: a dry run against BNB Chain on 2026-12-07 (simulation only, nothing sent) estimated 18.4M gas (forge estimate, with its 30% margin), about 0.00092 BNB at 0.05 gwei.
+- Checks: typecheck, lint and unit tests (1,183 passed) all pass. The build passes. e2e for token-creator, token-lock, add-liquidity and foundation: 48 passed.
+
 ## Public test-network mode 2026-12-07 (owner: open on test networks now, main networks tonight; local, not pushed)
 
 - **Switch:** the existing server setting `TOKEN_CREATOR_TESTNETS=on` (in `/opt/crypy/app/.env.local`). No new flag:

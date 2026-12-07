@@ -32,7 +32,9 @@ import {CrypyLock} from "../src/lock/CrypyLock.sol";
 /// Addresses come from environment variables:
 ///   CRYPY_SAFE            the 2-of-3 Safe: guardian of both factories, and the only proposer and executor
 ///                         of the timelock (which owns both factories)
-///   CRYPY_TREASURY        receives every fee (a Safe, never a single wallet)
+///   CRYPY_TREASURY        receives every fee (a Safe by default)
+///   ALLOW_EOA_TREASURY    optional; 1 = allow a plain wallet (no contract code) as CRYPY_SAFE and CRYPY_TREASURY on
+///                         a mainnet, with a printed warning (owner decision 2026-12-07). Default: a Safe is required.
 ///   CRYPY_PASS_SIGNER     address of the server key that signs Pro passes (address(0) = passes off)
 ///   CRYPY_DAILY_LIMIT     optional; tokens per UTC day per factory (default 20 for the first 2 weeks; 0 = none)
 contract DeployCrypyFactories is Script {
@@ -106,24 +108,53 @@ contract DeployCrypyFactories is Script {
         return true;
     }
 
-    /// @notice Mainnets, where the admin and the treasury must be deployed Safe contracts.
+    /// @notice Mainnets, where the admin and the treasury must be deployed Safe contracts unless ALLOW_EOA_TREASURY=1.
     function isMainnet(uint256 chainId) public pure returns (bool) {
         return chainId == 56 || chainId == 1 || chainId == 8453 || chainId == 42161 || chainId == 137;
     }
 
-    function run() external returns (Deployed memory d) {
-        address safe = vm.envAddress("CRYPY_SAFE");
-        address payable treasury = payable(vm.envAddress("CRYPY_TREASURY"));
-        address passSigner = vm.envAddress("CRYPY_PASS_SIGNER");
-        uint256 dailyLimit = vm.envOr("CRYPY_DAILY_LIMIT", uint256(20));
+    /// @notice True only when ALLOW_EOA_TREASURY=1 is set for this run (any other value or none keeps the Safe check).
+    function allowEoaTreasury() public view virtual returns (bool) {
+        return vm.envOr("ALLOW_EOA_TREASURY", uint256(0)) == 1;
+    }
 
+    function run() external returns (Deployed memory) {
+        return deploy(
+            vm.envAddress("CRYPY_SAFE"),
+            payable(vm.envAddress("CRYPY_TREASURY")),
+            vm.envAddress("CRYPY_PASS_SIGNER"),
+            vm.envOr("CRYPY_DAILY_LIMIT", uint256(20)),
+            allowEoaTreasury()
+        );
+    }
+
+    /// @notice The deployment itself, with the values `run` reads from the environment.
+    function deploy(
+        address safe,
+        address payable treasury,
+        address passSigner,
+        uint256 dailyLimit,
+        bool allowEoa
+    ) public returns (Deployed memory d) {
         uint256 id = block.chainid;
         Fees memory fees = feesFor(id);
         require(feesApproved(id), "CRYPY: fees for this chain are proposed, not approved by the owner yet");
+        require(
+            safe != address(0) && treasury != address(0), "CRYPY: CRYPY_SAFE and CRYPY_TREASURY must be set"
+        );
         if (isMainnet(id)) {
-            // On mainnet the admin and the treasury must be contracts (the Safe), not plain wallets.
-            require(safe.code.length > 0, "CRYPY: CRYPY_SAFE must be a deployed Safe");
-            require(treasury.code.length > 0, "CRYPY: CRYPY_TREASURY must be a deployed Safe");
+            // By default the admin and the treasury must be contracts (the Safe), not plain wallets. The owner may
+            // choose a plain wallet for both (decision 2026-12-07) only by setting ALLOW_EOA_TREASURY=1 on purpose.
+            if (!allowEoa) {
+                require(safe.code.length > 0, "CRYPY: CRYPY_SAFE must be a deployed Safe");
+                require(treasury.code.length > 0, "CRYPY: CRYPY_TREASURY must be a deployed Safe");
+            } else if (safe.code.length == 0 || treasury.code.length == 0) {
+                console.log("WARNING: ALLOW_EOA_TREASURY=1. A plain wallet (no Safe) will control CRYPY:");
+                console.log("WARNING:   guardian + timelock proposer/executor (CRYPY_SAFE):", safe);
+                console.log("WARNING:   fee receiver (CRYPY_TREASURY)                  :", treasury);
+                console.log("WARNING: one lost or stolen key controls pauses, fee changes and all fees.");
+                console.log("WARNING: move these roles to a Safe later through the 48-hour timelock.");
+            }
         }
 
         address[] memory safeOnly = new address[](1);

@@ -4,7 +4,14 @@
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { type TokenCreatorDeployment, tcToolStatus, tokenCreatorDeployments } from "@/config/token-creator";
+import { getAddress } from "viem";
+import { TREASURY_ADDRESS } from "@/config/payments";
+import {
+  TOKEN_CREATOR_MAINNET_CONTROLLER,
+  type TokenCreatorDeployment,
+  tcToolStatus,
+  tokenCreatorDeployments,
+} from "@/config/token-creator";
 import { getTool } from "@/config/tools";
 import { chainSoon } from "@/modules/tools/token-creator/create-flow";
 
@@ -62,5 +69,19 @@ describe("public test-network mode", () => {
     const page = readFileSync("src/app/[locale]/tools/add-liquidity/page.tsx", "utf8");
     expect(page).toMatch(/await connection\(\);[\s\S]*testnetsOn\(\)/);
     expect(readFileSync("next.config.ts", "utf8")).not.toContain("process.env.TOKEN_CREATOR_TESTNETS");
+  });
+});
+
+describe("mainnet controller (owner decision 2026-12-07)", () => {
+  it("is the Pro payment wallet, written with a valid EIP-55 checksum", () => {
+    expect(TOKEN_CREATOR_MAINNET_CONTROLLER).toBe("0xEa59C9588E41ab0A654AA26d6849388fB597e7bb");
+    expect(TOKEN_CREATOR_MAINNET_CONTROLLER).toBe(TREASURY_ADDRESS);
+    expect(getAddress(TOKEN_CREATOR_MAINNET_CONTROLLER)).toBe(TOKEN_CREATOR_MAINNET_CONTROLLER);
+  });
+
+  it("the deploy script keeps the Safe check unless ALLOW_EOA_TREASURY=1", () => {
+    const script = readFileSync("contracts/token-creator/script/DeployCrypyFactories.s.sol", "utf8");
+    expect(script).toContain('vm.envOr("ALLOW_EOA_TREASURY", uint256(0)) == 1');
+    expect(script).toContain('"CRYPY: CRYPY_TREASURY must be a deployed Safe"');
   });
 });

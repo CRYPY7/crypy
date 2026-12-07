@@ -84,6 +84,49 @@ contract DeployScriptTest is Test {
         s.run();
     }
 
+    function test_eoaTreasuryRefusedByDefault() public {
+        _env();
+        vm.chainId(1);
+        DeployCrypyFactories s = new DeployCrypyFactories();
+        assertFalse(s.allowEoaTreasury());
+        vm.expectRevert(bytes("CRYPY: CRYPY_SAFE must be a deployed Safe"));
+        s.run();
+        // A Safe as admin does not let a plain-wallet treasury through.
+        vm.etch(safe, hex"00");
+        vm.expectRevert(bytes("CRYPY: CRYPY_TREASURY must be a deployed Safe"));
+        s.run();
+    }
+
+    function test_eoaTreasuryAllowedOnlyWithTheFlag() public {
+        // The owner's choice (2026-12-07): one plain wallet as treasury, guardian, proposer and executor.
+        address payable wallet = payable(makeAddr("ownerWallet"));
+        vm.chainId(56);
+        DeployCrypyFactories s = new DeployCrypyFactories();
+        // Without the flag the same values are refused.
+        vm.expectRevert(bytes("CRYPY: CRYPY_SAFE must be a deployed Safe"));
+        s.deploy(wallet, wallet, address(0), 20, false);
+        DeployCrypyFactories.Deployed memory d = s.deploy(wallet, wallet, address(0), 20, true);
+        assertEq(wallet.code.length, 0);
+        assertEq(d.standardFactory.treasury(), wallet);
+        assertEq(d.taxFactory.guardian(), wallet);
+        assertEq(d.lock.treasury(), wallet);
+        assertEq(d.lock.guardian(), wallet);
+        assertEq(d.standardFactory.owner(), address(d.timelock));
+        assertTrue(d.timelock.hasRole(d.timelock.PROPOSER_ROLE(), wallet));
+        assertTrue(d.timelock.hasRole(d.timelock.EXECUTOR_ROLE(), wallet));
+        assertEq(d.timelock.getMinDelay(), 48 hours);
+        assertEq(d.standardFactory.fee(), 0.1 ether);
+    }
+
+    function test_zeroAddressesRefusedEvenWithTheFlag() public {
+        vm.chainId(56);
+        DeployCrypyFactories s = new DeployCrypyFactories();
+        vm.expectRevert(bytes("CRYPY: CRYPY_SAFE and CRYPY_TREASURY must be set"));
+        s.deploy(address(0), payable(address(0)), address(0), 20, true);
+        vm.expectRevert(bytes("CRYPY: CRYPY_SAFE and CRYPY_TREASURY must be set"));
+        s.deploy(safe, payable(address(0)), address(0), 20, true);
+    }
+
     function test_proposedFeesTestnetsOnlyUntilApproved() public {
         _env();
         // Test networks of the TC-2 chains deploy with the proposed fees (paid in test coins)...

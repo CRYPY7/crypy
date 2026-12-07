@@ -1,158 +1,219 @@
-# Token Creator and Token Lock — mainnet launch checklist
+# Token Creator and Token Lock: mainnet launch steps
 
-For the owner. Plain steps, in order, for BNB Chain (56) and Ethereum (1).
+For the owner. These are exact steps for **BNB Chain (56)**, in order. Ethereum uses the same steps later (see section 8 on its gas).
 
-**Who does what.** You sign and send every transaction yourself, from a hardware wallet or the Safe.
-CRYPY's server and Claude never deploy, never sign and never see a key. Never type a private key, seed
-phrase or keystore password into a file, a variable, a command line or a chat.
+**Who does what:**
+- You sign and send every transaction yourself, from your own wallet.
+- CRYPY's server and Claude never deploy, never sign and never see a key.
+- Never type a private key, seed phrase or keystore password into a file, a variable, a command line or a chat.
 
-Tick each box as you go. Do BNB Chain first. It is cheap, and the same steps then work on Ethereum.
+**Your choices (2026-12-07):**
+- One plain wallet controls everything on mainnet: **`0xEa59C9588E41ab0A654AA26d6849388fB597e7bb`**. This is the wallet that already receives Pro payments (`TREASURY_ADDRESS` in `src/config/payments.ts`).
+- That wallet has four roles:
+  - It receives every fee (treasury).
+  - It is the guardian: it can pause new creations, set the daily limit and set the pass signer at once.
+  - It is the timelock's only proposer and executor: fee, treasury and guardian changes go through it and wait 48 hours.
+- Checked 2026-12-07:
+  - The EIP-55 checksum is valid.
+  - There is no contract code at this address on BNB Chain or on Ethereum, so it is a plain wallet.
+- The deploy script normally requires a Safe. It accepts this wallet only because you set `ALLOW_EOA_TREASURY=1`, and it prints a warning when you do.
+- You can move every role to a Safe later (section 10).
+- Pro passes are off at launch (`CRYPY_PASS_SIGNER` = zero address). Everyone pays the standard fee.
+- The audit report comes later. Until its link is in `TOKEN_CREATOR_AUDITS`, the site shows no "Audited" badge, and nothing may call the contracts audited.
+
+**What one plain wallet means:** if its key is lost or stolen, whoever holds it controls:
+- pauses and the daily limit, at once;
+- fee and treasury changes, after 48 hours.
+
+Even then:
+- No fee can ever go above its fixed maximum.
+- Tokens already created keep working.
+- Locked tokens always stay withdrawable by their owners on time.
+
+Keep this wallet on a hardware device if you can.
 
 ---
 
-## 0. Before you start
+## 0. Before you start (5 minutes)
 
-- [ ] The audit report is final, and you have its public link. You will add it to the site in step 9.
-- [ ] `git status` is clean on the commit you deploy. Write down that commit hash, because you will deploy exactly this code.
-- [ ] In `contracts/token-creator/`, `forge build` and `forge test` show 191 tests passing.
-- [ ] Optional: run the fork tests, which use real PancakeSwap / Uniswap / SushiSwap state and need internet access.
-      `FOUNDRY_PROFILE=fork forge test` should show 9 passed and 1 skipped. The skipped test is the second exchange on BNB Chain, which doesn't exist there.
-- [ ] Check the **Glamsterdam** status (section 8). It decides when Ethereum is cheapest.
+- [ ] Open PowerShell in the project folder. Write down the exact commit you deploy:
+      ```powershell
+      git status
+      git log -1 --format=%H
+      ```
+      `git status` must show no changes under `contracts/token-creator/`.
+- [ ] Run the contract tests. They must show **196 passed, 0 failed**:
+      ```powershell
+      cd contracts/token-creator
+      forge build
+      forge test
+      ```
+- [ ] **Decide which wallet sends the deploy (the deployer).** It pays the gas, and it owns nothing afterwards: every role goes to the timelock and to `0xEa59…7bb`.
+  - **Best: a hardware wallet account** (Ledger or Trezor). On a Ledger, open the Ethereum app and allow blind signing, which contract deployment needs. The same app signs for BNB Chain. The commands below use `--ledger`; for a Trezor, use `--trezor` instead.
+  - The deployer can be `0xEa59…7bb` itself, if that wallet is on a hardware device.
+  - **If you have no hardware wallet: stop and ask first.** Do not use a private key or the keystore (`--account`) on mainnet.
+- [ ] **Put gas money in the deployer: at least 0.01 BNB.** The dry run needs about 0.001 BNB at today's price (section 3).
+      `0xEa59…7bb` held about 0.0132 BNB on 2026-12-07.
 
-## 1. Create the Safes (2-of-3), one on each chain
+## 1. Set the values (same PowerShell window)
 
-You need one Safe per chain at app.safe.global: one on BNB Chain and one on Ethereum.
+```powershell
+$env:CRYPY_SAFE = "0xEa59C9588E41ab0A654AA26d6849388fB597e7bb"        # guardian + timelock proposer/executor
+$env:CRYPY_TREASURY = "0xEa59C9588E41ab0A654AA26d6849388fB597e7bb"    # receives every fee
+$env:CRYPY_PASS_SIGNER = "0x0000000000000000000000000000000000000000" # Pro passes off at launch
+$env:CRYPY_DAILY_LIMIT = "20"                                         # 20 new tokens per factory per UTC day
+$env:ALLOW_EOA_TREASURY = "1"                                         # your choice: a plain wallet, not a Safe
+$env:DEPLOYER = "0x..."                                               # the hardware wallet address that pays the gas
+```
 
-- [ ] Use **3 owners** with a **threshold of 2**. Use three different devices, ideally two hardware wallets and one more. Store the recovery for each device separately.
-- [ ] Send a small test transaction from each Safe, so you know two owners can really sign.
-- [ ] Write down both Safe addresses. The site shows the guardian and the treasury publicly, so double-check every character.
-- [ ] Treasury choice: by default the same Safe receives the fees. A second Safe works too, but it must be a deployed contract. The script refuses a plain wallet on mainnet.
+Only the exact value `1` turns the plain-wallet mode on. Without it, the script stops with "CRYPY_SAFE must be a deployed Safe".
 
-## 2. The deployer wallet
-
-- [ ] Use a **hardware wallet** account (Ledger or Trezor) that holds only the gas money.
-      On Ledger, open the Ethereum app and allow blind signing, which contract deployment needs. The same app signs for BNB Chain.
-- [ ] This account owns nothing after the deploy. Everything goes to the timelock and the Safe (step 6 checks this).
-- [ ] Do **not** use the keystore (`--account`) on mainnet. It is for testnet only.
-
-## 3. The Pro pass signer (optional, can wait)
-
-Passes give Pro users half price. The server signs them with a key that holds no money.
-
-- [ ] To launch without Pro passes: set `CRYPY_PASS_SIGNER=0x0000000000000000000000000000000000000000`.
-      Everyone then pays the standard fee. You can switch passes on later from the Safe, with no redeploy.
-- [ ] To use passes: create a **new** key used for nothing else, and only on the server (never the testnet key).
-      Put the key in the server's `TOKEN_CREATOR_PASS_SIGNER_KEY`. Put only its public **address** in `CRYPY_PASS_SIGNER`.
-- [ ] Later, from the Safe, call `setPassSigner(<address>)` on both factories and on the lock.
-      The guardian can do this at once. No 48-hour wait.
-
-## 4. What the script sets (constructor values)
-
-`script/DeployCrypyFactories.s.sol` sends 4 transactions: timelock, standard factory, tax factory, lock.
+What the script sets (4 transactions: timelock, standard factory, tax factory, lock):
 
 | Setting | Value |
 |---|---|
-| Timelock delay | 48 hours (fixed) |
-| Timelock proposer and executor | the Safe only. There is no admin, so the timelock's rules change only through itself. |
-| Owner of both factories and the lock | the timelock. Fee and treasury changes therefore always wait 48 hours. |
-| Guardian | the Safe. It can pause new creations, set the pass signer and set the daily limit at once. |
-| Treasury | `CRYPY_TREASURY` (a Safe) |
-| Daily limit | 20 new tokens per factory per UTC day (`CRYPY_DAILY_LIMIT`, default 20). Keep it for the first 2 weeks. The lock starts with no limit. |
+| Timelock delay | 48 hours, fixed |
+| Timelock proposer and executor | `0xEa59…7bb` only. There is no admin, so the timelock's own rules change only through itself. |
+| Owner of both factories and the lock | the timelock. Fee, treasury and guardian changes therefore always wait 48 hours. |
+| Guardian | `0xEa59…7bb`. It can pause new creations, set the pass signer and set the daily limit at once. |
+| Treasury | `0xEa59…7bb` |
+| Daily limit | 20 per factory per UTC day. Keep it for the first 2 weeks. The lock has no limit. |
 
-Fees are written in the script per chain. The **hard maximum can never be raised**. The fee itself can change later only through the 48-hour timelock.
-
-| Chain | Standard token (max) | Tax token (max) | Lock (max) |
+| BNB Chain fee | Standard token | Tax token | Lock |
 |---|---|---|---|
-| BNB Chain | 0.1 BNB (0.2) | 0.15 BNB (0.3) | 0.05 BNB (0.1) |
-| Ethereum | 0.03 ETH (0.06) | 0.05 ETH (0.1) | 0.015 ETH (0.03) |
+| Fee | 0.1 BNB | 0.15 BNB | 0.05 BNB |
+| Fixed maximum (can never be raised) | 0.2 BNB | 0.3 BNB | 0.1 BNB |
 
-Pro pays half of the fee, through a pass.
+Pro users pay half, through a pass. Passes are off at launch.
 
-## 5. Dry run, then deploy
-
-In the same terminal (PowerShell shown; with bash use `export NAME=value`):
+## 2. Dry run (simulation only, nothing is sent)
 
 ```powershell
-$env:CRYPY_SAFE = "0x..."         # the Safe on THIS chain
-$env:CRYPY_TREASURY = "0x..."     # the Safe that receives fees
-$env:CRYPY_PASS_SIGNER = "0x0000000000000000000000000000000000000000"   # or the pass-signer address
-$env:CRYPY_DAILY_LIMIT = "20"
+forge script script/DeployCrypyFactories.s.sol --rpc-url https://bsc-dataseed.bnbchain.org --ledger --sender $env:DEPLOYER
 ```
 
-- [ ] **Dry run** (simulation only, nothing is sent):
-      ```powershell
-      forge script script/DeployCrypyFactories.s.sol --rpc-url https://bsc-dataseed.bnbchain.org --ledger --sender <hardware wallet address>
-      ```
-      For Ethereum, use an Ethereum RPC, for example `https://ethereum-rpc.publicnode.com`.
-      Read the printed addresses and the estimated cost. The run must end without an error.
-      If it says "CRYPY_SAFE must be a deployed Safe", the address is wrong or belongs to another chain.
-- [ ] **Deploy:** run the same command plus `--broadcast --verify --verifier sourcify`.
-      Confirm each of the 4 transactions on the hardware wallet screen.
-      If the BNB Chain run hangs on a 1-wei tip, add `--legacy --with-gas-price 0.1gwei`, or use the price the network currently asks.
-- [ ] Keep Foundry's `broadcast/` folder on your PC. It is the run log and must not go into git.
-      Copy the 4 contract addresses, the 4 transaction hashes and the block number into this repository (step 7).
+- [ ] It ends with `SIMULATION COMPLETE` and no error.
+- [ ] It prints five `WARNING:` lines naming `0xEa59C9588E41ab0A654AA26d6849388fB597e7bb` as guardian, proposer, executor and fee receiver.
+      Read them, and check every character of the address.
+- [ ] It prints `Chain id : 56` and four contract addresses.
+      These are the real addresses only if the deployer's nonce does not change before you deploy, so send nothing else from the deployer in between.
 
-**Dry run done for you on mainnet forks (2026-12-06, Foundry 1.10.1; simulation only, nothing sent):**
-the script ran successfully on BNB Chain and Ethereum, with a real Safe contract standing in for yours.
+## 3. Gas cost (estimated 2026-12-07, simulation only)
 
-| Transaction | Gas (forge estimate, includes its +30% margin) |
+Claude ran the dry run above against BNB Chain with `0xEa59…7bb` as the sender. Nothing was sent.
+
+| | |
 |---|---|
-| Timelock | 2,092,792 |
-| Standard factory (+ code store) | 4,789,835 |
-| Tax factory (+ code store) | 8,353,551 |
-| Lock | 3,160,835 |
-| **Total** | **about 18.4 million** |
+| Gas, forge estimate (includes its +30% margin) | 18,397,013 |
+| Gas price that evening | 0.05 gwei |
+| Cost at 0.05 gwei | **about 0.00092 BNB** |
+| Cost at 1 gwei (if the network gets busy) | about 0.0184 BNB |
+| Real use on BNB Chain testnet for the same 4 transactions | 14.1 million gas |
 
-Real use is about 30% lower. The BNB Chain testnet deploy used 14.1M gas for the same 4 transactions.
+Per transaction (estimate, with margin):
 
-| Chain | Cost at that day's gas price | Keep in the deployer wallet |
-|---|---|---|
-| BNB Chain | about 0.0009 BNB at 0.05 gwei | 0.01 BNB |
-| Ethereum (before Glamsterdam) | about 0.0047 ETH at 0.25 gwei | 0.05 ETH. Gas prices jump: at 5 gwei it is about 0.09 ETH. |
+| Transaction | Gas |
+|---|---|
+| Timelock | 2.09 million |
+| Standard factory (+ its code store) | 4.79 million |
+| Tax factory (+ its code store) | 8.35 million |
+| Lock | 3.16 million |
 
-The addresses depend on the deployer address and its nonce, so the dry run prints the real ones only with your own `--sender`.
+0.01 BNB in the deployer covers the deploy up to about 0.5 gwei.
 
-## 6. Check what was deployed (read-only)
-
-For each chain, with `<rpc>` set to that chain's RPC:
+## 4. Deploy
 
 ```powershell
-cast call <standardFactory> "owner()(address)" --rpc-url <rpc>        # = timelock
-cast call <standardFactory> "guardian()(address)" --rpc-url <rpc>     # = your Safe
-cast call <standardFactory> "treasury()(address)" --rpc-url <rpc>     # = CRYPY_TREASURY
-cast call <standardFactory> "fee()(uint256)" --rpc-url <rpc>          # 0.1 BNB / 0.03 ETH, in wei
-cast call <taxFactory> "fee()(uint256)" --rpc-url <rpc>               # 0.15 BNB / 0.05 ETH, in wei
-cast call <lock> "fee()(uint256)" --rpc-url <rpc>                     # 0.05 BNB / 0.015 ETH, in wei
-cast call <standardFactory> "dailyLimit()(uint256)" --rpc-url <rpc>   # 20
-cast call <timelock> "getMinDelay()(uint256)" --rpc-url <rpc>         # 172800 (48 h)
+forge script script/DeployCrypyFactories.s.sol --rpc-url https://bsc-dataseed.bnbchain.org --ledger --sender $env:DEPLOYER --broadcast --verify --verifier sourcify
 ```
 
-- [ ] Repeat `owner`, `guardian` and `treasury` for the tax factory and the lock.
-- [ ] All 4 receipts show status 1, and all 6 addresses hold code (the 4 contracts plus the 2 template code stores).
-- [ ] On Sourcify, the timelock, both factories and the lock show **exact match**.
-      The two code stores can't be verified there. That is expected: they hold raw template bytes, not a compiled contract.
-- [ ] Etherscan / BscScan verification is optional. Do it only after you have confirmed that Etherscan's terms allow it for CRYPY.
-      One Etherscan API V2 key covers both sites. Run `forge verify-contract` per contract, or use the site's form.
-- [ ] Rehearse a pause: from the Safe, call `setCreationPaused(true)` on one factory. Check the pause in the browser, then set it back to `false`.
+- [ ] Confirm each of the 4 transactions on the hardware wallet screen.
+- [ ] If the run hangs on a tiny tip, stop it (Ctrl+C) and run the same command with `--resume --legacy --with-gas-price 0.1gwei` added.
+      `--resume` continues the same run and does not deploy twice.
+- [ ] The run prints the 4 addresses at the end. Copy them, together with the 4 transaction hashes, from
+      `broadcast/DeployCrypyFactories.s.sol/56/run-latest.json`.
+      Keep the `broadcast/` folder on your PC. It is the run log, and git ignores it.
+- [ ] Get the deploy block (the first transaction's block):
+      ```powershell
+      cast receipt <timelock deploy tx hash> blockNumber --rpc-url https://bsc-dataseed.bnbchain.org
+      ```
 
-## 7. Website configuration
+## 5. Checks after the deploy (read-only, free)
 
-Each step is a small code change and a normal site release.
+Set the addresses once, then run each line and compare it with the expected value after `#`:
 
-- [ ] In `src/config/token-creator.ts`, fill the `bsc` and `ethereum` rows of `tokenCreatorDeployments` with
-      `standardFactory`, `taxFactory`, `lock`, `timelock` and `fromBlock` (the deploy block).
-- [ ] Server environment:
-      - `TOKEN_CREATOR_PASS_SIGNER_KEY`: only if you set a pass signer.
-      - `TOKEN_CREATOR_TESTNETS`: leave it unset (off) in production.
-      - `TOKEN_CREATOR_EXPLORER_VERIFY`: leave it off until Etherscan's terms are confirmed. Sourcify always runs.
-      - `ETHERSCAN_API_KEY`: only if explorer verification is on.
-- [ ] Record the addresses and transaction hashes in `contracts/token-creator/README.md`, under a new "Mainnet deployments" section.
-- [ ] When the audit link is ready, add it to `TOKEN_CREATOR_AUDITS` in `src/config/token-creator.ts`.
-      Only then does the "Audited" badge appear. Never add it before.
-- [ ] **Switch the tools on:** in `src/config/tools.ts`, change `token-creator` and `token-lock` from `status: "soon"` to live.
-      Then run all checks (`pnpm typecheck`, `lint`, `test`, `build`, `test:e2e`).
-- [ ] After the release, create one cheap token of each template and one lock yourself on BNB Chain.
-      Check the result page, its scan and Sourcify. Then do the same on Ethereum.
+```powershell
+$rpc = "https://bsc-dataseed.bnbchain.org"
+$w = "0xEa59C9588E41ab0A654AA26d6849388fB597e7bb"
+$tl = "0x..."; $sf = "0x..."; $tf = "0x..."; $lk = "0x..."   # timelock, standard factory, tax factory, lock
+
+foreach ($c in $sf, $tf, $lk) {
+  cast call $c "owner()(address)" --rpc-url $rpc        # = $tl (the timelock)
+  cast call $c "guardian()(address)" --rpc-url $rpc     # = $w
+  cast call $c "treasury()(address)" --rpc-url $rpc     # = $w
+  cast call $c "passSigner()(address)" --rpc-url $rpc   # = 0x0000000000000000000000000000000000000000
+}
+cast call $sf "fee()(uint256)" --rpc-url $rpc           # 100000000000000000 (0.1 BNB)
+cast call $tf "fee()(uint256)" --rpc-url $rpc           # 150000000000000000 (0.15 BNB)
+cast call $lk "fee()(uint256)" --rpc-url $rpc           # 50000000000000000  (0.05 BNB)
+cast call $sf "maxFee()(uint256)" --rpc-url $rpc        # 200000000000000000 (0.2 BNB)
+cast call $tf "maxFee()(uint256)" --rpc-url $rpc        # 300000000000000000 (0.3 BNB)
+cast call $lk "maxFee()(uint256)" --rpc-url $rpc        # 100000000000000000 (0.1 BNB)
+cast call $sf "dailyLimit()(uint256)" --rpc-url $rpc    # 20
+cast call $tf "dailyLimit()(uint256)" --rpc-url $rpc    # 20
+cast call $tl "getMinDelay()(uint256)" --rpc-url $rpc   # 172800 (48 hours)
+cast call $tl "hasRole(bytes32,address)(bool)" 0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1 $w --rpc-url $rpc   # PROPOSER: true
+cast call $tl "hasRole(bytes32,address)(bool)" 0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63 $w --rpc-url $rpc   # EXECUTOR: true
+cast call $tl "hasRole(bytes32,address)(bool)" 0x0000000000000000000000000000000000000000000000000000000000000000 $env:DEPLOYER --rpc-url $rpc   # ADMIN for the deployer: false
+```
+
+- [ ] Every value matches.
+- [ ] All 4 receipts show status 1.
+- [ ] On sourcify.dev, the timelock, both factories and the lock show **exact match**.
+      The two template code stores can't be verified there. That is expected, because they hold raw template bytes, not a compiled contract.
+- [ ] Etherscan / BscScan verification stays off until you have confirmed that Etherscan's terms allow it for CRYPY.
+- [ ] Rehearse a pause from `0xEa59…7bb`:
+  1. Call `setCreationPaused(true)` on the standard factory (on BscScan's "Write Contract" page, or with your wallet).
+  2. Check that the create page says new tokens are paused.
+  3. Set it back to `false`.
+
+## 6. Switch the site on (a normal release)
+
+Send the 4 addresses, the 4 transaction hashes and the deploy block to Claude, or make these changes yourself:
+
+1. **`src/config/token-creator.ts`:** fill the `bsc` row of `tokenCreatorDeployments`:
+   ```ts
+   { chain: "bsc", standardFactory: "0x…", taxFactory: "0x…", lock: "0x…", timelock: "0x…", fromBlock: <deploy block> },
+   ```
+   That is the only switch:
+   - Token Creator, Token Lock and Add Liquidity become **live** on their own (`tcToolStatus`), and BNB Chain becomes selectable.
+   - No change to `src/config/tools.ts` is needed.
+2. **`contracts/token-creator/README.md`:** add a "Mainnet deployments" section with the addresses, the transaction hashes, the commit you deployed and the date.
+3. Run all checks: `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, `pnpm test:e2e`.
+4. Commit, push to `main`, and update the server:
+   ```bash
+   sudo bash /opt/crypy/app/scripts/server/update.sh
+   ```
+
+Server environment, in **`/opt/crypy/app/.env.local`** (not `.env`):
+
+| Variable | Value at launch |
+|---|---|
+| `TOKEN_CREATOR_TESTNETS` | `on` keeps BNB Chain Testnet and Sepolia selectable next to mainnet, with their "test network" notes. Set `off` to hide them. |
+| `TOKEN_CREATOR_PASS_SIGNER_KEY` | leave it unset (passes are off) |
+| `TOKEN_CREATOR_EXPLORER_VERIFY` | leave it off. Sourcify always runs. |
+| `ETHERSCAN_API_KEY` | not needed |
+
+The audit badge: when the report link is ready, add it to `TOKEN_CREATOR_AUDITS` in `src/config/token-creator.ts`. Never add it before.
+
+## 7. First real use (after the release)
+
+- [ ] On crypy.org, on BNB Chain:
+  - Create one standard token and one tax token yourself.
+  - Lock a small amount of one of them.
+- [ ] Check the result pages, the token scan and Sourcify for each.
+- [ ] Check that the fees arrived at `0xEa59…7bb`.
+- [ ] Watch the first day. If anything looks wrong, use the pause in section 9.
 
 ## 8. Ethereum and Glamsterdam (gas)
 
@@ -171,21 +232,48 @@ Ethereum's next upgrade, **Glamsterdam** (EIP-8037), makes creating new contract
 
 ## 9. Rollback and emergencies
 
-There is no "undo" for a deployed contract. These are the safety levers:
+A deployed contract can't be undone. These are the safety levers ("the wallet" is `0xEa59…7bb`, the guardian and timelock proposer):
 
-- **Stop new creations at once:** from the Safe, call `setCreationPaused(true)` on the standard factory, the tax factory and the lock (the lock pauses new locks only).
-  The guardian can do this immediately; no timelock. Tokens and locks that already exist keep working. Withdrawals from the lock are never blocked.
-- **Hide the tools on the site:** set `token-creator` and `token-lock` back to `status: "soon"` and release.
-- **Slow things down:** call `setDailyLimit(n)` from the Safe.
-- **Change a fee or the treasury:** propose it through the timelock from the Safe. It runs after 48 hours. A fee can never go above its hard maximum.
-- **A pass-signer key leaks:** call `setPassSigner(0x000…000)` from the Safe at once. Passes stop working, and everyone pays the standard fee. Then create a new key.
-- **A Safe owner device is lost:** use the other two owners to replace it in the Safe app. Nothing changes on the CRYPY contracts.
-- If a serious bug is found: pause, tell users on the site, fix it, get the fix reviewed, and deploy new factories through these same steps.
-  Tokens created by the old factories stay as they are. The scanner keeps recognising them.
+- **Stop new creations at once:** from the wallet, call `setCreationPaused(true)` on the standard factory, the tax factory and the lock.
+  - On the lock, this pauses new locks only.
+  - The guardian can do this immediately, with no timelock.
+  - Tokens and locks that already exist keep working. Withdrawals from the lock are never blocked.
+- **Hide BNB Chain on the site:** empty the `bsc` row in `tokenCreatorDeployments` and release.
+- **Slow things down:** call `setDailyLimit(n)` from the wallet.
+- **Change a fee, the treasury or the guardian:** schedule it in the timelock from the wallet, then execute it after 48 hours.
+  A fee can never go above its fixed maximum.
+- **If you think the wallet's key is exposed:**
+  1. Pause all three contracts at once.
+  2. Schedule the move to a Safe (section 10) from the same wallet, before anyone else can.
+  3. Note that a thief could also schedule changes. Every change is public in the timelock for 48 hours before it can run, and the site shows the timelock address.
+- **If a serious bug is found:**
+  1. Pause.
+  2. Tell users on the site.
+  3. Fix it, and get the fix reviewed.
+  4. Deploy new contracts through these same steps.
+
+  Tokens created by the old factories stay as they are, and the scanner keeps recognising them.
+
+## 10. Later: move the controls to a Safe
+
+You can move every role from the plain wallet to a Safe at any time. Nothing needs to be redeployed.
+
+1. Create a Safe on BNB Chain (app.safe.global), for example 2-of-3, with three different devices.
+   Send one small test transaction, so you know two owners can really sign.
+2. From the wallet, schedule **one batch** in the timelock (`scheduleBatch`, delay 172800) with these calls:
+   - On the standard factory, the tax factory and the lock: `setTreasury(<Safe>)` and `setGuardian(<Safe>)`.
+   - On the timelock itself:
+     - `grantRole` to the Safe for `PROPOSER_ROLE`, `EXECUTOR_ROLE` and `CANCELLER_ROLE`;
+     - then `revokeRole` from the wallet for the same three roles.
+3. After 48 hours, call `executeBatch` with the same calls, from the wallet.
+4. Check with the `cast call` lines in section 5, with the Safe's address in place of `$w`.
+5. Change `TOKEN_CREATOR_MAINNET_CONTROLLER` in `src/config/token-creator.ts` to the Safe's address.
+
+Ask Claude to prepare the exact batch: the call data, and a fork test that proves it before you sign. Nothing is sent for you.
 
 ---
 
-## 10. More networks (TC-2): Base and Arbitrum — prepared, not deployed
+## 11. More networks (TC-2): Base and Arbitrum — prepared, not deployed
 
 Everything is ready on the website side. Each network appears on the site only once its addresses are in the config,
 so nothing changes for visitors until you deploy there. The contracts are the same files that were audited.
@@ -219,7 +307,7 @@ Uniswap v2), in case you decide to change the contracts later.
 2. Put the addresses and deploy blocks in `tokenCreatorDeployments` (`src/config/token-creator.ts`). The rows for
    `base-sepolia` and `arbitrum-sepolia` are already there, empty.
 3. **Mainnet:** 2-of-3 Safes on Base and Arbitrum. Approve the fees. Dry run, then deploy from the hardware wallet.
-   Read-only checks and Sourcify, as in sections 5–6.
+   Read-only checks and Sourcify, as in sections 2–5.
    - RPCs: `https://base-rpc.publicnode.com`, `https://arbitrum-one-rpc.publicnode.com`.
 4. Fill the `base` and `arbitrum` rows in `tokenCreatorDeployments`. The networks then appear in the Token Creator and
    the Token Lock.

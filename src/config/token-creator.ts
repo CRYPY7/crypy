@@ -1,4 +1,5 @@
 import { type ChainKey, getChainByEvmId } from "./chains";
+import { TREASURY_ADDRESS } from "./payments";
 
 /**
  * Token Creator and Token Lock contracts per network (contracts/token-creator). Browser-safe: the browser checks that
@@ -141,6 +142,15 @@ export function testnetConfig(key: string): TestnetConfig | undefined {
 export function tcKeyByEvmId(chainId: number): TcChainKey | undefined {
   return TOKEN_CREATOR_TESTNETS.find((t) => t.evmChainId === chainId)?.key ?? getChainByEvmId(chainId)?.key;
 }
+
+/**
+ * The owner's choice for the mainnet deploy (2026-12-07): one plain wallet, the same one that receives Pro payments
+ * (`TREASURY_ADDRESS`), is the fee treasury, the guardian, and the timelock's only proposer and executor. The deploy
+ * script accepts a plain wallet only with ALLOW_EOA_TREASURY=1 (contracts/token-creator/MAINNET-LAUNCH.md). All three roles
+ * can move to a Safe later, each through the 48-hour timelock. Checked 2026-12-07: EIP-55
+ * checksum valid, no contract code on BNB Chain or Ethereum.
+ */
+export const TOKEN_CREATOR_MAINNET_CONTROLLER: `0x${string}` = TREASURY_ADDRESS;
 
 export interface TokenCreatorDeployment {
   chain: TcChainKey;

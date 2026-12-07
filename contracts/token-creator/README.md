@@ -294,6 +294,10 @@ environment variables, and the signer comes from a hardware wallet flag — no p
 read from a file or variable. See the comment at the top of
 [script/DeployCrypyFactories.s.sol](script/DeployCrypyFactories.s.sol) for the variables.
 
+On mainnet the script requires the admin and the treasury to be deployed contracts (a Safe). The owner's mainnet
+choice (2026-12-07) is one plain wallet for every role; the script accepts that only with `ALLOW_EOA_TREASURY=1` and
+prints a warning. The roles can move to a Safe later through the timelock (MAINNET-LAUNCH.md, section 10).
+
 Approved values (owner decisions 2026-12-05), written into the script's `feesFor` per chain (the
 contracts themselves hard-code no fee):
 
@@ -330,8 +334,8 @@ No private key, seed phrase or keystore password goes into any file, variable or
 3. **Admin and treasury.**
    * Sepolia: create a test Safe in the Safe app (the same 2-of-3 shape as mainnet is a good rehearsal).
    * BSC testnet: use a test Safe if the Safe app supports the network at the time; otherwise a plain
-     test wallet you control. (The script only insists on deployed Safe contracts on mainnet: chains 56
-     and 1.)
+     test wallet you control. (The script only insists on deployed Safe contracts on mainnets, unless
+     `ALLOW_EOA_TREASURY=1`.)
    * Treasury: the test Safe, or a separate test wallet.
    * Pass signer: the **address** of a new test-only server key (never the mainnet key; passes can be
      switched off by leaving it `0x0000000000000000000000000000000000000000`).
