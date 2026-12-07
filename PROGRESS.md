@@ -97,6 +97,21 @@ Last updated: 2026-12-07
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
 
+## Lock page and sidebar fixes 2026-12-07 (owner's BSC testnet test of lock #2; local, not pushed)
+
+Checks: typecheck, lint, 1,177 unit tests, build (into `.next-a`), e2e on port 3200: 572 passed, 35 skipped; the
+first run's 13 failures (CSS 83 KB over the 82 KB budget; sidebar fit at 1440×900) fixed and those two files re-run:
+46 passed.
+
+- "Other locks for this token" (lock page) and "Locks on this token" (token page): each column has its own spacing,
+  the amount shows its unit (e.g. Cake-LP) and is right-aligned; on phones the status moves under the date so the
+  table fits. The history table got the same spacing.
+- Desktop sidebar: the list already scrolled above the fixed Collapse footer, but its scrollbar was invisible until
+  hovered, so a row running under the footer looked like an overlap. The thin scrollbar now stays visible. (The round
+  "N" button over "Collapse" in the owner's screenshot is Next.js's own dev-mode indicator; it isn't on crypy.org.)
+- Unlock chart: checked that a gradual lock whose unlocking starts later stays flat at 0% until the start date (unit
+  test against the contract's rule); an axis starting after the unlock began now starts at the share already unlocked.
+
 ## Live on crypy.org 2026-12-07
 
 - The owner pushed `token-creator` and `next-features`, fast-forwarded `main` to 8764188 and ran `update.sh`

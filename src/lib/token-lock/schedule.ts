@@ -118,6 +118,16 @@ export function schedulePoints(times: LockTimes, from: number): { x: number; y: 
   const to = times.end;
   const span = Math.max(1, to - from);
   const at = (t: number) => Math.min(1, Math.max(0, (t - from) / span));
+  // A gradual unlock that began before the axis starts: the line starts at the share already unlocked then, like
+  // unlockedAt. (Callers start the axis at or before the unlock start, so the line stays at 0% until that date.)
+  if (times.start < from && times.start !== times.end) {
+    const already = Math.min(1, (from - times.start) / (times.end - times.start));
+    return [
+      { x: 0, y: already },
+      { x: 0, y: already },
+      { x: 1, y: 1 },
+    ];
+  }
   return [
     { x: 0, y: 0 },
     { x: at(times.start), y: 0 },

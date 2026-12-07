@@ -411,16 +411,19 @@ async function LockContent({ params }: Props) {
                     <table className="w-full">
                       <thead>
                         <tr className="border-b text-muted-foreground">
-                          <th scope="col" className="py-2 text-start font-medium">
+                          <th scope="col" className="px-3 py-2 text-start font-medium whitespace-nowrap">
                             {v.others.lock}
                           </th>
-                          <th scope="col" className="py-2 text-end font-medium">
+                          <th scope="col" className="px-3 py-2 text-end font-medium whitespace-nowrap">
                             {v.others.amount}
                           </th>
-                          <th scope="col" className="py-2 text-start font-medium">
+                          <th scope="col" className="px-3 py-2 text-start font-medium whitespace-nowrap">
                             {v.others.unlocks}
                           </th>
-                          <th scope="col" className="py-2 text-start font-medium">
+                          <th
+                            scope="col"
+                            className="hidden px-3 py-2 text-start font-medium whitespace-nowrap sm:table-cell"
+                          >
                             {v.others.status}
                           </th>
                         </tr>
@@ -428,7 +431,7 @@ async function LockContent({ params }: Props) {
                       <tbody>
                         {otherLocks.slice(0, 10).map((other) => (
                           <tr key={other.id} className="border-b last:border-b-0">
-                            <td className="py-2.5">
+                            <td className="px-3 py-2.5 whitespace-nowrap">
                               <Link
                                 href={localePath(locale, `/token-lock/${chain.key}/${other.id}`)}
                                 prefetch={false}
@@ -437,9 +440,19 @@ async function LockContent({ params }: Props) {
                                 #{other.id}
                               </Link>
                             </td>
-                            <td className="technical py-2.5 text-end">{fmt(other.amount)}</td>
-                            <td className="py-2.5">{lockDate(other.endTime, locale)}</td>
-                            <td className="py-2.5">{v.status[other.status]}</td>
+                            <td className="technical px-3 py-2.5 text-end whitespace-nowrap tabular-nums">
+                              {fmt(other.amount)} {symbol}
+                            </td>
+                            <td className="px-3 py-2.5 whitespace-nowrap">
+                              {lockDate(other.endTime, locale)}
+                              {/* Phones: the status sits under the date instead of in its own column. */}
+                              <span className="block text-xs text-muted-foreground sm:hidden">
+                                {v.status[other.status]}
+                              </span>
+                            </td>
+                            <td className="hidden px-3 py-2.5 whitespace-nowrap sm:table-cell">
+                              {v.status[other.status]}
+                            </td>
                           </tr>
                         ))}
                       </tbody>
@@ -461,16 +474,16 @@ async function LockContent({ params }: Props) {
                   <table className="w-full">
                     <thead>
                       <tr className="border-b text-muted-foreground">
-                        <th scope="col" className="py-2 text-start font-medium">
+                        <th scope="col" className="px-3 py-2 text-start font-medium whitespace-nowrap">
                           {v.history.event}
                         </th>
-                        <th scope="col" className="py-2 text-end font-medium">
+                        <th scope="col" className="px-3 py-2 text-end font-medium whitespace-nowrap">
                           {v.history.amount}
                         </th>
-                        <th scope="col" className="py-2 text-start font-medium">
+                        <th scope="col" className="px-3 py-2 text-start font-medium whitespace-nowrap">
                           {v.history.date}
                         </th>
-                        <th scope="col" className="py-2 text-start font-medium">
+                        <th scope="col" className="px-3 py-2 text-start font-medium whitespace-nowrap">
                           {v.history.transaction}
                         </th>
                       </tr>
@@ -478,7 +491,7 @@ async function LockContent({ params }: Props) {
                     <tbody>
                       {history.map((event) => (
                         <tr key={`${event.txHash}-${event.logIndex}`} className="border-b last:border-b-0">
-                          <td className="py-2.5">
+                          <td className="px-3 py-2.5 whitespace-nowrap">
                             {v.history[event.kind as "created" | "extended" | "transferred" | "withdrawn"] ??
                               event.kind}
                             {event.kind === "extended" && event.endTime !== null && (
@@ -492,11 +505,13 @@ async function LockContent({ params }: Props) {
                               </span>
                             )}
                           </td>
-                          <td className="technical py-2.5 text-end">
+                          <td className="technical px-3 py-2.5 text-end whitespace-nowrap tabular-nums">
                             {event.amount ? `${fmt(event.amount)} ${symbol}` : "—"}
                           </td>
-                          <td className="py-2.5">{lockDate(Math.floor(event.at.getTime() / 1000), locale)}</td>
-                          <td className="py-2.5">
+                          <td className="px-3 py-2.5 whitespace-nowrap">
+                            {lockDate(Math.floor(event.at.getTime() / 1000), locale)}
+                          </td>
+                          <td className="px-3 py-2.5 whitespace-nowrap">
                             <a
                               href={`${explorer}/tx/${event.txHash}`}
                               target="_blank"

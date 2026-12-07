@@ -191,14 +191,11 @@ html[data-sidebar="collapsed"] .sidebar .sidebar-item {
   padding-inline: 0;
 }
 
-/* Thin, quiet scrollbar for the sidebar list: almost invisible until hovered. */
+/* Sidebar list: scrolls above the fixed Collapse footer, with a thin scrollbar that stays visible so a row that runs
+   under the footer's line reads as "more below", not as an overlap. */
 .sidebar-scroll {
   scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
-}
-.sidebar-scroll:hover,
-.sidebar-scroll:focus-within {
-  scrollbar-color: var(--border) transparent;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 /* The home page has its own big search box, so the header one is hidden there (desktop). */

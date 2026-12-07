@@ -49,6 +49,26 @@ describe("unlock schedule", () => {
       { x: 0.5, y: 0 },
       { x: 1, y: 1 },
     ]);
+    // A gradual lock whose unlocking starts later than today stays flat at 0% until the start date, then rises in
+    // a straight line, like the contract (lock page: the axis starts at creation; form: today).
+    const day = 86_400;
+    const created = 1_800_000_000;
+    const gradual = { start: created + 30 * day, end: created + 120 * day };
+    const points = schedulePoints(gradual, created);
+    expect(points).toEqual([
+      { x: 0, y: 0 },
+      { x: 0.25, y: 0 },
+      { x: 1, y: 1 },
+    ]);
+    for (const p of points.slice(0, 2))
+      expect(Number(unlockedAt(1_000n, gradual, created + p.x * 120 * day)), String(p.x)).toBe(0);
+    expect(unlockedAt(1_000n, gradual, created + 75 * day)).toBe(500n);
+    // An axis that starts after the unlock began: the line starts at the share already unlocked.
+    expect(schedulePoints({ start: 0, end: 100 }, 50)).toEqual([
+      { x: 0, y: 0.5 },
+      { x: 0, y: 0.5 },
+      { x: 1, y: 1 },
+    ]);
     expect(schedulePoints({ start: 100, end: 100 }, 0)).toEqual([
       { x: 0, y: 0 },
       { x: 1, y: 0 },

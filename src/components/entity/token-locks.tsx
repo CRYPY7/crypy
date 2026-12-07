@@ -43,16 +43,16 @@ export async function TokenLocksSection({
         <table className="w-full">
           <thead>
             <tr className="border-b text-muted-foreground">
-              <th scope="col" className="py-2 text-start font-medium">
+              <th scope="col" className="px-3 py-2 text-start font-medium whitespace-nowrap">
                 {t("onToken.columns.lock")}
               </th>
-              <th scope="col" className="py-2 text-end font-medium">
+              <th scope="col" className="px-3 py-2 text-end font-medium whitespace-nowrap">
                 {t("onToken.columns.amount")}
               </th>
-              <th scope="col" className="py-2 text-start font-medium">
+              <th scope="col" className="px-3 py-2 text-start font-medium whitespace-nowrap">
                 {t("onToken.columns.unlocks")}
               </th>
-              <th scope="col" className="py-2 text-start font-medium">
+              <th scope="col" className="hidden px-3 py-2 text-start font-medium whitespace-nowrap sm:table-cell">
                 {t("onToken.columns.status")}
               </th>
             </tr>
@@ -60,7 +60,7 @@ export async function TokenLocksSection({
           <tbody>
             {list.locks.map((lock) => (
               <tr key={lock.id} className="border-b last:border-b-0">
-                <td className="py-2.5">
+                <td className="px-3 py-2.5 whitespace-nowrap">
                   <Link
                     href={localePath(locale, `/token-lock/${chain}/${lock.id}`)}
                     prefetch={false}
@@ -69,13 +69,17 @@ export async function TokenLocksSection({
                     #{lock.id}
                   </Link>
                 </td>
-                <td className="technical py-2.5 text-end">{tokenAmount(lock.amount, lock.meta.decimals, locale)}</td>
-                <td className="py-2.5">
+                <td className="technical px-3 py-2.5 text-end whitespace-nowrap tabular-nums">
+                  {tokenAmount(lock.amount, lock.meta.decimals, locale)} {lock.meta.symbol}
+                </td>
+                <td className="px-3 py-2.5 whitespace-nowrap">
                   {lock.startTime === lock.endTime
                     ? lockDate(lock.endTime, locale)
                     : `${lockDate(lock.startTime, locale)} – ${lockDate(lock.endTime, locale)}`}
+                  {/* Phones: the status sits under the date instead of in its own column. */}
+                  <span className="block text-xs text-muted-foreground sm:hidden">{status(lock.status)}</span>
                 </td>
-                <td className="py-2.5">{status(lock.status)}</td>
+                <td className="hidden px-3 py-2.5 whitespace-nowrap sm:table-cell">{status(lock.status)}</td>
               </tr>
             ))}
           </tbody>

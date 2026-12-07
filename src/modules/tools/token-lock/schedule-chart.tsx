@@ -50,7 +50,7 @@ export function ScheduleChart({
       <line x1={left} y1={top} x2={right} y2={top} stroke="var(--border)" strokeDasharray="3 4" />
       <path d={area} fill="currentColor" fillOpacity={0.12} />
       <path d={line} fill="none" stroke="currentColor" strokeWidth={2.5} />
-      <circle cx={startX} cy={gradual ? bottom : top} r={4} fill="currentColor" />
+      <circle cx={startX} cy={gradual ? y(points[1]!.y) : top} r={4} fill="currentColor" />
       <circle cx={right} cy={top} r={4} fill="currentColor" />
       {todayX !== null && (
         <>

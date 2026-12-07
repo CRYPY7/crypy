@@ -123,7 +123,7 @@ export async function ToolsSidebar({ locale }: { locale: Locale }) {
           );
         })}
       </nav>
-      <div className="border-t p-2">
+      <div className="shrink-0 border-t p-2">
         <SidebarCollapseButton
           collapseLabel={t("nav.collapseSidebar")}
           expandLabel={t("nav.expandSidebar")}

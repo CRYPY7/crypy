@@ -318,7 +318,7 @@ export function AddLiquidityPanel({
     return (
       <section
         data-testid="liquidity-added"
-        className="flex flex-col gap-3 rounded-xl border border-low/30 bg-low/8 p-4 text-sm"
+        className="flex flex-col gap-3 rounded-xl border border-low/40 bg-low/8 p-4 text-sm"
       >
         <p className="flex items-center gap-2 font-semibold text-low">
           <Check aria-hidden="true" className="size-4" />
@@ -775,7 +775,7 @@ function AmountField({
           placeholder="0"
           autoComplete="off"
           dir="ltr"
-          className={cn(inputClass, "technical pe-20 text-lg font-semibold")}
+          className={cn(inputClass, "technical pe-24 text-lg font-semibold")}
         />
         <span className="technical pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 text-muted-foreground">
           {symbol}
