@@ -28,10 +28,14 @@ describe("Token Creator result page helpers", () => {
     const { addLiquidityUrl } = await import("@/lib/token-creator/onchain");
     const checksummed = "0x701a181dc607448D6a8c0c8aE45bdf9A9cA1b0bA";
     expect(addLiquidityUrl("bsc-testnet", TOKEN)).toBe(
-      `https://pancakeswap.finance/v2/add/BNB/${checksummed}?chain=bscTestnet`,
+      `https://pancake.xyz/v2/add/tBNB/${checksummed}?stablePoolType=classic&chain=bscTestnet&persistChain=1`,
     );
-    expect(addLiquidityUrl("bsc", TOKEN)).toContain("?chain=bsc");
-    expect(addLiquidityUrl("sepolia", TOKEN)).toContain("chain=sepolia");
+    expect(addLiquidityUrl("bsc", TOKEN)).toBe(
+      `https://pancakeswap.finance/v2/add/BNB/${checksummed}?chain=bsc&persistChain=1`,
+    );
+    expect(addLiquidityUrl("sepolia", TOKEN)).toBe(
+      `https://app.uniswap.org/positions/create/v2?chain=sepolia&currencyA=NATIVE&currencyB=${checksummed}`,
+    );
     expect(addLiquidityUrl("ethereum", TOKEN)).toContain(`currencyB=${checksummed}`);
     expect(addLiquidityUrl("optimism", TOKEN)).toBeNull();
   });

@@ -197,7 +197,8 @@ export function addLiquidityUrl(chain: string, token: string): string | null {
 
 /**
  * Where a new token's first liquidity can go, per network, recommended first (checked 2026-12-06). Each entry opens the
- * exchange's own "add liquidity" page in a new tab; CRYPY never adds liquidity itself.
+ * exchange's own "add liquidity" page in a new tab; v2 entries with a checked `router` can also add liquidity inside
+ * CRYPY (TC-3), where the person's wallet calls that router directly (no CRYPY contract in between).
  *
  * - "v2" exchanges make a normal pool whose LP token can be locked in CRYPY's lock, and whose address is fixed in
  *   advance (CREATE2), so the result page can mark it for a tax token and tick "liquidity added". SushiSwap's factory
@@ -216,6 +217,12 @@ export interface DexOption {
   initCodeHash?: Hex;
   /** Aerodrome-style pool (salt with "stable"; trading fees leave the pool for a separate fee contract). */
   solidly?: boolean;
+  /**
+   * The exchange's own v2 router, for "Add liquidity here" (TC-3). Only where it was checked on-chain that the router's
+   * factory() and WETH() are this entry's factory and the network's wrapped coin (2026-12-07,
+   * tests/unit/add-liquidity.test.ts keeps them in step). Without one, only the exchange's own page is offered.
+   */
+  router?: `0x${string}`;
   prefill: boolean;
   url: (token: string) => string;
 }
@@ -233,8 +240,15 @@ const uniswapV2Url = (chain: string) => (token: string) =>
   `https://app.uniswap.org/positions/create/v2?chain=${chain}&currencyA=NATIVE&currencyB=${getAddress(token)}`;
 const uniswapPositionUrl = (chain: string) => (token: string) =>
   `https://app.uniswap.org/positions/create?chain=${chain}&currencyA=NATIVE&currencyB=${getAddress(token)}`;
-const pancakeV2Url = (chain: string) => (token: string) =>
-  `https://pancakeswap.finance/v2/add/BNB/${getAddress(token)}?chain=${chain}`;
+/**
+ * PancakeSwap's add-liquidity pages. `chain` + `persistChain=1` make the page open on that network even when the
+ * wallet is on another one. BSC testnet: pancakeswap.finance didn't load tBNB there (owner's test, 2026-12-07), while
+ * PancakeSwap's pancake.xyz page does, with the coin named tBNB.
+ */
+const pancakeV2Url = (chain: "bsc" | "bscTestnet") => (token: string) =>
+  chain === "bscTestnet"
+    ? `https://pancake.xyz/v2/add/tBNB/${getAddress(token)}?stablePoolType=classic&chain=bscTestnet&persistChain=1`
+    : `https://pancakeswap.finance/v2/add/BNB/${getAddress(token)}?chain=bsc&persistChain=1`;
 
 export const DEXES: Partial<Record<TcChainKey, readonly DexOption[]>> = {
   bsc: [
@@ -243,6 +257,7 @@ export const DEXES: Partial<Record<TcChainKey, readonly DexOption[]>> = {
       name: "PancakeSwap v2",
       kind: "v2",
       ...V2_POOLS.bsc,
+      router: "0x10ED43C718714eb63d5aA57B78B54704E256024E",
       prefill: true,
       url: pancakeV2Url("bsc"),
     },
@@ -251,7 +266,7 @@ export const DEXES: Partial<Record<TcChainKey, readonly DexOption[]>> = {
       name: "PancakeSwap v3",
       kind: "concentrated",
       prefill: true,
-      url: (token) => `https://pancakeswap.finance/add/BNB/${getAddress(token)}?chain=bsc`,
+      url: (token) => `https://pancakeswap.finance/add/BNB/${getAddress(token)}?chain=bsc&persistChain=1`,
     },
   ],
   ethereum: [
@@ -260,6 +275,7 @@ export const DEXES: Partial<Record<TcChainKey, readonly DexOption[]>> = {
       name: "Uniswap v2",
       kind: "v2",
       ...V2_POOLS.ethereum,
+      router: "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
       prefill: true,
       url: uniswapV2Url("ethereum"),
     },
@@ -269,6 +285,7 @@ export const DEXES: Partial<Record<TcChainKey, readonly DexOption[]>> = {
       kind: "v2",
       factory: "0xC0AEe478e3658e2610c5F7A4A2E1777cE9e4f2Ac",
       initCodeHash: "0xe18a34eb0e04b04f7a0ac29a6e80748dca96319b42c54d679cb821dca90c6303",
+      router: "0xd9e1cE17f2641f24aE83637ab66a2cca9C378B9F",
       prefill: false,
       url: () => "https://www.sushi.com/ethereum/pool/v2/add",
     },
@@ -284,7 +301,15 @@ export const DEXES: Partial<Record<TcChainKey, readonly DexOption[]>> = {
   // Aerodrome's contracts repository); each computed WETH/USDC pool matches the factory's getPair/getPool on-chain.
   // Camelot's pool code hash was confirmed the same way. Aerodrome pools are minimal proxies of its Pool contract.
   base: [
-    { id: "uniswap-v2", name: "Uniswap v2", kind: "v2", ...V2_POOLS.base, prefill: true, url: uniswapV2Url("base") },
+    {
+      id: "uniswap-v2",
+      name: "Uniswap v2",
+      kind: "v2",
+      ...V2_POOLS.base,
+      router: "0x4752ba5DBc23f44D87826276BF6Fd6b1C372aD24",
+      prefill: true,
+      url: uniswapV2Url("base"),
+    },
     {
       id: "aerodrome",
       name: "Aerodrome",
@@ -309,6 +334,7 @@ export const DEXES: Partial<Record<TcChainKey, readonly DexOption[]>> = {
       name: "Uniswap v2",
       kind: "v2",
       ...V2_POOLS.arbitrum,
+      router: "0x4752ba5DBc23f44D87826276BF6Fd6b1C372aD24",
       prefill: true,
       url: uniswapV2Url("arbitrum"),
     },
@@ -335,6 +361,7 @@ export const DEXES: Partial<Record<TcChainKey, readonly DexOption[]>> = {
       name: "QuickSwap v2",
       kind: "v2",
       ...V2_POOLS.polygon,
+      router: "0xa5E0829CaCEd8fFDD4De3c43696c57F7D7A678ff",
       prefill: false,
       url: () => "https://dapp.quickswap.exchange/pool/v2",
     },
@@ -344,6 +371,7 @@ export const DEXES: Partial<Record<TcChainKey, readonly DexOption[]>> = {
       kind: "v2",
       factory: "0x9e5A52f57b3038F1B8EeE45F28b3C1967e22799C",
       initCodeHash: UNISWAP_V2_PAIR_HASH,
+      router: "0xedf6066a2b290C185783862C7F4776A2C8077AD1",
       prefill: true,
       url: uniswapV2Url("polygon"),
     },
@@ -354,6 +382,7 @@ export const DEXES: Partial<Record<TcChainKey, readonly DexOption[]>> = {
       name: "PancakeSwap v2",
       kind: "v2",
       ...V2_POOLS["bsc-testnet"],
+      router: "0xD99D1c33F9fC3444f8101754aBC46c52416550D1",
       prefill: true,
       url: pancakeV2Url("bscTestnet"),
     },
@@ -364,6 +393,7 @@ export const DEXES: Partial<Record<TcChainKey, readonly DexOption[]>> = {
       name: "Uniswap v2",
       kind: "v2",
       ...V2_POOLS.sepolia,
+      router: "0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3",
       prefill: true,
       url: uniswapV2Url("sepolia"),
     },
@@ -402,4 +432,32 @@ export function v2Pools(chain: string, token: string): DexPool[] {
         ]
       : [],
   );
+}
+
+/** Stablecoins a new pool can pair with besides the network's coin (the price engine's quote tokens, checked there). */
+export const STABLE_PAIR_COINS: Partial<
+  Record<TcChainKey, readonly { symbol: string; address: `0x${string}`; decimals: number }[]>
+> = {
+  bsc: [
+    { symbol: "USDT", address: "0x55d398326f99059fF775485246999027B3197955", decimals: 18 },
+    { symbol: "USDC", address: "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d", decimals: 18 },
+  ],
+  ethereum: [
+    { symbol: "USDT", address: "0xdAC17F958D2ee523a2206206994597C13D831ec7", decimals: 6 },
+    { symbol: "USDC", address: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", decimals: 6 },
+  ],
+  base: [{ symbol: "USDC", address: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", decimals: 6 }],
+  arbitrum: [
+    { symbol: "USDT", address: "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9", decimals: 6 },
+    { symbol: "USDC", address: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831", decimals: 6 },
+  ],
+  polygon: [
+    { symbol: "USDT", address: "0xc2132D05D31c914a87C6611C10748AEb04B58e8F", decimals: 6 },
+    { symbol: "USDC", address: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359", decimals: 6 },
+  ],
+};
+
+/** The exchanges where "Add liquidity here" works on a network (v2 with a checked router), recommended first. */
+export function liquidityDexes(chain: string): readonly DexOption[] {
+  return dexOptions(chain).filter((d) => d.kind === "v2" && d.router && d.factory && d.initCodeHash);
 }

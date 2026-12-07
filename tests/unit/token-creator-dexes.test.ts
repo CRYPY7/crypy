@@ -102,9 +102,16 @@ describe("exchanges per network", () => {
   it("opens each exchange with the token chosen where the exchange allows it", () => {
     const [pancakeV2, pancakeV3] = dexOptions("bsc");
     expect(pancakeV2!.url(TOKEN)).toBe(
-      "https://pancakeswap.finance/v2/add/BNB/0x1234567890AbcdEF1234567890aBcdef12345678?chain=bsc",
+      "https://pancakeswap.finance/v2/add/BNB/0x1234567890AbcdEF1234567890aBcdef12345678?chain=bsc&persistChain=1",
     );
-    expect(pancakeV3!.url(TOKEN)).toContain("/add/BNB/0x1234567890AbcdEF1234567890aBcdef12345678?chain=bsc");
+    expect(pancakeV3!.url(TOKEN)).toContain(
+      "/add/BNB/0x1234567890AbcdEF1234567890aBcdef12345678?chain=bsc&persistChain=1",
+    );
+    // Every Uniswap v2 link names its network, so a wallet on another one still opens the right chain.
+    for (const chain of ["ethereum", "base", "arbitrum", "polygon", "sepolia"] as const) {
+      const uni = dexOptions(chain).find((d) => d.id === "uniswap-v2")!;
+      expect(uni.url(TOKEN), chain).toContain(`?chain=${chain}&`);
+    }
     const sushi = dexOptions("ethereum").find((d) => d.id === "sushiswap-v2")!;
     expect(sushi.prefill).toBe(false);
     // The recommended exchange is still the result page's default link.
