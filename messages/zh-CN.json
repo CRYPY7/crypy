@@ -6071,7 +6071,15 @@
       "extraNetwork": "再加一个网络：",
       "extraNone": "无",
       "extraVisitor": "用你的钱包登录（免费）即可再添加一个网络。",
-      "extraPro": "Pro 读取所有网络"
+      "extraPro": "Pro 读取所有网络",
+      "backupSave": "保存到文件",
+      "backupRestore": "从文件加载",
+      "backupNote": "备份文件只包含你钱包的公开地址和标签，在你的浏览器中生成和读取。",
+      "backupRestored": "已添加钱包：{count}。",
+      "backupSkipped": "因套餐钱包数量上限未添加：{count}。",
+      "backupError_tooLarge": "此文件太大，不可能是 CRYPY 投资组合备份。",
+      "backupError_notBackup": "此文件不是 CRYPY 投资组合备份。",
+      "backupError_empty": "备份中没有有效的钱包地址。"
     },
     "watchlist": {
       "loading": "加载中…",

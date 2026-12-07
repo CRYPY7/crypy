@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { PortfolioAccount, WatchForChanges } from "./account";
+import { PortfolioBackup } from "./backup";
 import { ChainIcon } from "@/components/chain-icon";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { formatUsd } from "@/lib/format/money";
@@ -558,6 +559,7 @@ export default function PortfolioTracker({
           </ul>
           <div className="w-full max-w-xl text-start">
             <PortfolioAccount s={s} data={data} save={writeSaved} />
+            <PortfolioBackup s={s} data={data} limit={maxWallets} save={writeSaved} />
           </div>
         </Panel>
         {addDialog}
@@ -678,6 +680,7 @@ export default function PortfolioTracker({
           </div>
         )}
         <PortfolioAccount s={s} data={data} save={writeSaved} />
+        <PortfolioBackup s={s} data={data} limit={maxWallets} save={writeSaved} />
 
         {summary.byChain.length > 0 && summary.totalUsd > 0 && (
           <div className="mt-5">

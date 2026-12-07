@@ -6071,7 +6071,15 @@
       "extraNetwork": "Bir ağ daha:",
       "extraNone": "Yok",
       "extraVisitor": "Bir ağ daha eklemek için cüzdanınızla giriş yapın (ücretsiz).",
-      "extraPro": "Pro tüm ağları okur"
+      "extraPro": "Pro tüm ağları okur",
+      "backupSave": "Dosyaya kaydet",
+      "backupRestore": "Dosyadan yükle",
+      "backupNote": "Yedek dosyası yalnızca cüzdanlarınızın herkese açık adreslerini ve etiketlerini içerir. Tarayıcınızda oluşturulur ve okunur.",
+      "backupRestored": "Eklenen cüzdan: {count}.",
+      "backupSkipped": "Planınızın cüzdan sınırı nedeniyle eklenmeyen: {count}.",
+      "backupError_tooLarge": "Bu dosya bir CRYPY portföy yedeği olamayacak kadar büyük.",
+      "backupError_notBackup": "Bu dosya bir CRYPY portföy yedeği değil.",
+      "backupError_empty": "Yedekte geçerli cüzdan adresi yok."
     },
     "watchlist": {
       "loading": "Yükleniyor…",

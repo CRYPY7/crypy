@@ -6071,7 +6071,15 @@
       "extraNetwork": "Una red más:",
       "extraNone": "Ninguna",
       "extraVisitor": "Inicia sesión con tu wallet (gratis) para añadir una red más.",
-      "extraPro": "Pro lee todas las redes"
+      "extraPro": "Pro lee todas las redes",
+      "backupSave": "Guardar en un archivo",
+      "backupRestore": "Cargar desde un archivo",
+      "backupNote": "El archivo de copia solo contiene las direcciones públicas de tus wallets y sus etiquetas. Se crea y se lee en tu navegador.",
+      "backupRestored": "Wallets añadidas: {count}.",
+      "backupSkipped": "No añadidas por el límite de wallets de tu plan: {count}.",
+      "backupError_tooLarge": "Este archivo es demasiado grande para ser una copia de portafolio de CRYPY.",
+      "backupError_notBackup": "Este archivo no es una copia de portafolio de CRYPY.",
+      "backupError_empty": "La copia no tiene direcciones de wallet válidas."
     },
     "watchlist": {
       "loading": "Cargando…",

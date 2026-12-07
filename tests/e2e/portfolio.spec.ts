@@ -133,3 +133,21 @@ test("B-034: balances show at once; safety badges say 'Checking…' until their 
     await expect.poll(() => safetyAsked.length, { timeout: 120_000 }).toBe(2);
   }
 });
+
+test("portfolio backup: restore wallets from a file into an empty portfolio (F-103)", async ({ page }) => {
+  await page.goto("/en/tools/portfolio");
+  const main = page.locator("#main");
+  await expect(main.getByRole("heading", { name: "Track all your wallets in one place" })).toBeVisible();
+  const input = main.getByTestId("portfolio-backup").locator('input[type="file"]');
+  await input.setInputFiles({ name: "x.json", mimeType: "application/json", buffer: Buffer.from('{"hello":1}') });
+  await expect(main.getByText("This file isn't a CRYPY portfolio backup.")).toBeVisible();
+  const backup = { kind: "crypy-portfolio", v: 1, wallets: [{ address: VITALIK, label: "From file", addedAt: 1 }] };
+  await input.setInputFiles({
+    name: "crypy-portfolio.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(backup)),
+  });
+  await expect(main.getByText("From file").first()).toBeVisible({ timeout: 30_000 });
+  const saved = await page.evaluate(() => localStorage.getItem("crypy.portfolio"));
+  expect(saved).toContain(VITALIK);
+});

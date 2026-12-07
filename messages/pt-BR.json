@@ -6071,7 +6071,15 @@
       "extraNetwork": "Mais uma rede:",
       "extraNone": "Nenhuma",
       "extraVisitor": "Entre com sua carteira (grátis) para adicionar mais uma rede.",
-      "extraPro": "O Pro lê todas as redes"
+      "extraPro": "O Pro lê todas as redes",
+      "backupSave": "Salvar em um arquivo",
+      "backupRestore": "Carregar de um arquivo",
+      "backupNote": "O arquivo de backup contém só os endereços públicos das suas carteiras e os rótulos. Ele é criado e lido no seu navegador.",
+      "backupRestored": "Carteiras adicionadas: {count}.",
+      "backupSkipped": "Não adicionadas por causa do limite de carteiras do seu plano: {count}.",
+      "backupError_tooLarge": "Este arquivo é grande demais para ser um backup de portfólio do CRYPY.",
+      "backupError_notBackup": "Este arquivo não é um backup de portfólio do CRYPY.",
+      "backupError_empty": "O backup não tem endereços de carteira válidos."
     },
     "watchlist": {
       "loading": "Carregando…",

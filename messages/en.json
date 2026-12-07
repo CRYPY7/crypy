@@ -6198,7 +6198,15 @@
       "extraNetwork": "One more network:",
       "extraNone": "None",
       "extraVisitor": "Sign in with your wallet (free) to add one more network.",
-      "extraPro": "Pro reads every network"
+      "extraPro": "Pro reads every network",
+      "backupSave": "Save to a file",
+      "backupRestore": "Load from a file",
+      "backupNote": "The backup file holds only your wallets' public addresses and labels. It's made and read in your browser.",
+      "backupRestored": "Wallets added: {count}.",
+      "backupSkipped": "Not added because of your plan's wallet limit: {count}.",
+      "backupError_tooLarge": "This file is too large to be a CRYPY portfolio backup.",
+      "backupError_notBackup": "This file isn't a CRYPY portfolio backup.",
+      "backupError_empty": "The backup has no valid wallet addresses."
     },
     "watchlist": {
       "loading": "Loading…",

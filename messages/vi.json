@@ -6071,7 +6071,15 @@
       "extraNetwork": "Thêm một mạng:",
       "extraNone": "Không",
       "extraVisitor": "Đăng nhập bằng ví của bạn (miễn phí) để thêm một mạng.",
-      "extraPro": "Pro đọc mọi mạng"
+      "extraPro": "Pro đọc mọi mạng",
+      "backupSave": "Lưu vào tệp",
+      "backupRestore": "Tải từ tệp",
+      "backupNote": "Tệp sao lưu chỉ chứa địa chỉ công khai và nhãn của các ví. Tệp được tạo và đọc trong trình duyệt của bạn.",
+      "backupRestored": "Số ví đã thêm: {count}.",
+      "backupSkipped": "Không thêm do giới hạn ví của gói: {count}.",
+      "backupError_tooLarge": "Tệp này quá lớn để là bản sao lưu danh mục CRYPY.",
+      "backupError_notBackup": "Tệp này không phải bản sao lưu danh mục CRYPY.",
+      "backupError_empty": "Bản sao lưu không có địa chỉ ví hợp lệ."
     },
     "watchlist": {
       "loading": "Đang tải…",
