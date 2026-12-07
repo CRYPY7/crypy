@@ -8219,6 +8219,41 @@
       "partial": "Some tokens moved during this period may be missing (very many transfers).",
       "noArchive": "{wallet} on {chain}: past balances can't be read right now.",
       "failed": "{wallet} on {chain}: this couldn't be read right now. Try again later."
+    },
+    "buyImport": {
+      "button": "Import buys from a CSV file",
+      "hint": "An exchange's trade export (Binance, Coinbase, Kraken and others) or your own sheet with the columns asset, side (buy or sell), amount and price (USD). The file is read in this browser only; nothing is uploaded.",
+      "choose": "Coin",
+      "use": "Use these buys",
+      "used": "{asset}: {count} buy rows filled in from your file.",
+      "read": "{trades} trades read, for {assets} coins.",
+      "skippedNotUsd": "{count} trades not priced in US dollars or a dollar stablecoin were left out.",
+      "skippedNotTrade": "{count} rows were not buys or sells (deposits, sends and the like) and were left out.",
+      "skippedUnreadable": "{count} rows could not be read and were left out.",
+      "feesLeftOut": "{count} fees paid in another coin were not counted.",
+      "cut": "Only the first {max} rows were read.",
+      "combined": "There were more buys than the calculator's {max} rows, so they were combined into one row at their average price (the same total cost).",
+      "sellsIgnored": "The file also has {count} sells of this coin; this calculator uses the buys only.",
+      "errors": {
+        "empty": "The file is empty.",
+        "too-large": "The file is too large (1 MB at most).",
+        "no-columns": "No columns for the coin, the amount and the price (or total) were found. Use your exchange's trade history export, or a sheet with the columns asset, side, amount and price.",
+        "secret": "This file looks like it holds a recovery phrase or a private key, so it was not read. CRYPY never needs them.",
+        "no-trades": "No buys priced in US dollars or a dollar stablecoin were found in this file.",
+        "read": "The file could not be read."
+      },
+      "title": "Your buy prices",
+      "intro": "Import your exchange trade history to see today's price against what you paid, next to your holdings.",
+      "clear": "Remove buy prices",
+      "colCoin": "Coin",
+      "colAverage": "Average buy",
+      "colBought": "Bought",
+      "colCost": "Cost",
+      "colTrades": "Buys / sells",
+      "trades": "{buys} / {sells}",
+      "note": "Average buy price = what the buys cost, fees included, ÷ the amount bought. From your file's own prices; kept in this browser only. An estimate, not tax advice.",
+      "colVsBuy": "vs. your buy",
+      "vsBuyNote": "\"vs. your buy\": today's price against your average buy price from your file, on the amount held now. Only coins and well-known tokens are matched, by symbol. An estimate, not tax advice."
     }
   },
   "seo": {

@@ -28,6 +28,41 @@ test("profit calculator: average cost, profit and break-even from two buys", asy
   expect(requests).toEqual([]);
 });
 
+test("profit calculator: buys imported from an exchange CSV, read in the browser only (F-102)", async ({ page }) => {
+  await page.goto("/en/tools/profit-calculator", { waitUntil: "networkidle" });
+  const requests = trackRequests(page);
+  const file = (lines: string[]) => ({
+    name: "trades.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(lines.join("\n")),
+  });
+  await page
+    .getByTestId("buy-file")
+    .setInputFiles(
+      file([
+        "asset,side,amount,price,fee",
+        "ETH,buy,1,2000,5",
+        "ETH,buy,1,3000,5",
+        "ETH,sell,0.5,3500,0",
+        "BTC,buy,0.1,40000,0",
+      ]),
+    );
+  const status = page.getByTestId("profit-import-status");
+  await expect(status).toContainText("4 trades read, for 2 coins.");
+  // Two coins: the visitor picks one (largest cost first).
+  await page.getByTestId("profit-import-asset").selectOption("ETH");
+  await page.getByRole("button", { name: "Use these buys" }).click();
+  await expect(status).toContainText("ETH: 2 buy rows filled in from your file.");
+  await expect(status).toContainText("The file also has 1 sells of this coin");
+  await expect(page.getByRole("textbox", { name: "Price paid per coin (buy 2)" })).toHaveValue("3000");
+  await expect(page.getByRole("textbox", { name: "Buy fees (optional)" })).toHaveValue("10");
+  await page.getByRole("textbox", { name: "Selling price" }).fill("2000");
+  await expect(page.getByText("-$1,010.00")).toBeVisible();
+  await page.getByTestId("buy-file").setInputFiles(file(["name,city", "a,b"]));
+  await expect(page.getByRole("alert").filter({ hasText: "No columns for the coin" })).toBeVisible();
+  expect(requests).toEqual([]);
+});
+
 test("bytecode comparer: the example is the same code with different metadata", async ({ page }) => {
   await page.goto("/en/tools/bytecode-compare", { waitUntil: "networkidle" });
   const requests = trackRequests(page);

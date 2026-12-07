@@ -8092,6 +8092,41 @@
       "partial": "Bu dönemde taşınan bazı tokenler eksik olabilir (çok fazla transfer).",
       "noArchive": "{chain} üzerinde {wallet}: geçmiş bakiyeler şu anda okunamıyor.",
       "failed": "{chain} üzerinde {wallet}: şu anda okunamadı. Daha sonra tekrar deneyin."
+    },
+    "buyImport": {
+      "button": "CSV dosyasından alımları içe aktar",
+      "hint": "Bir borsanın işlem dışa aktarımı (Binance, Coinbase, Kraken ve diğerleri) veya asset, side (buy ya da sell), amount ve price (USD) sütunlarını içeren kendi tablonuz. Dosya yalnızca bu tarayıcıda okunur; hiçbir şey yüklenmez.",
+      "choose": "Coin",
+      "use": "Bu alımları kullan",
+      "used": "{asset}: dosyanızdan {count} alım satırı dolduruldu.",
+      "read": "{assets} coin için {trades} işlem okundu.",
+      "skippedNotUsd": "ABD doları veya dolar stablecoin'i ile fiyatlanmayan {count} işlem dışarıda bırakıldı.",
+      "skippedNotTrade": "Alım ya da satım olmayan {count} satır (yatırma, gönderme vb.) dışarıda bırakıldı.",
+      "skippedUnreadable": "Okunamayan {count} satır dışarıda bırakıldı.",
+      "feesLeftOut": "Başka bir coin ile ödenen {count} ücret hesaba katılmadı.",
+      "cut": "Yalnızca ilk {max} satır okundu.",
+      "combined": "Alımlar hesaplayıcının {max} satırından fazlaydı, bu yüzden ortalama fiyatlarıyla tek bir satırda birleştirildi (toplam maliyet aynı).",
+      "sellsIgnored": "Dosyada bu coin'in {count} satışı da var; bu hesaplayıcı yalnızca alımları kullanır.",
+      "errors": {
+        "empty": "Dosya boş.",
+        "too-large": "Dosya çok büyük (en fazla 1 MB).",
+        "no-columns": "Coin, miktar ve fiyat (veya toplam) sütunları bulunamadı. Borsanızın işlem geçmişi dışa aktarımını ya da asset, side, amount ve price sütunlarını içeren bir tablo kullanın.",
+        "secret": "Bu dosya bir kurtarma ifadesi veya özel anahtar içeriyor gibi görünüyor, bu yüzden okunmadı. CRYPY bunlara asla ihtiyaç duymaz.",
+        "no-trades": "Bu dosyada ABD doları veya dolar stablecoin'i ile fiyatlanmış alım bulunamadı.",
+        "read": "Dosya okunamadı."
+      },
+      "title": "Alış fiyatlarınız",
+      "intro": "Varlıklarınızın yanında bugünkü fiyatı ödediğiniz fiyatla karşılaştırmak için borsa işlem geçmişinizi içe aktarın.",
+      "clear": "Alış fiyatlarını kaldır",
+      "colCoin": "Coin",
+      "colAverage": "Ortalama alış",
+      "colBought": "Alınan",
+      "colCost": "Maliyet",
+      "colTrades": "Alım / satım",
+      "trades": "{buys} / {sells}",
+      "note": "Ortalama alış fiyatı = ücretler dahil alımların maliyeti ÷ alınan miktar. Dosyanızın kendi fiyatlarıyla; yalnızca bu tarayıcıda saklanır. Bir tahmindir, vergi danışmanlığı değildir.",
+      "colVsBuy": "alışınıza göre",
+      "vsBuyNote": "\"Alışınıza göre\": bugünkü fiyatın dosyanızdaki ortalama alış fiyatınızla karşılaştırması, şu an elinizdeki miktar üzerinden. Yalnızca coin'ler ve bilinen token'lar sembolle eşleştirilir. Bir tahmindir, vergi danışmanlığı değildir."
     }
   },
   "seo": {

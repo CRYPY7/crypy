@@ -8092,6 +8092,41 @@
       "partial": "Pueden faltar algunos tokens movidos en este periodo (muchísimas transferencias).",
       "noArchive": "{wallet} en {chain}: ahora no se pueden leer saldos pasados.",
       "failed": "{wallet} en {chain}: no se pudo leer ahora. Inténtalo más tarde."
+    },
+    "buyImport": {
+      "button": "Importar compras desde un archivo CSV",
+      "hint": "La exportación de operaciones de un exchange (Binance, Coinbase, Kraken y otros) o tu propia hoja con las columnas asset, side (buy o sell), amount y price (USD). El archivo se lee solo en este navegador; no se sube nada.",
+      "choose": "Moneda",
+      "use": "Usar estas compras",
+      "used": "{asset}: {count} filas de compra rellenadas desde tu archivo.",
+      "read": "{trades} operaciones leídas, de {assets} monedas.",
+      "skippedNotUsd": "Se omitieron {count} operaciones que no tenían precio en dólares estadounidenses ni en una stablecoin de dólar.",
+      "skippedNotTrade": "Se omitieron {count} filas que no eran compras ni ventas (depósitos, envíos y similares).",
+      "skippedUnreadable": "Se omitieron {count} filas que no se pudieron leer.",
+      "feesLeftOut": "No se contaron {count} comisiones pagadas en otra moneda.",
+      "cut": "Solo se leyeron las primeras {max} filas.",
+      "combined": "Había más compras que las {max} filas de la calculadora, así que se combinaron en una fila a su precio medio (el mismo coste total).",
+      "sellsIgnored": "El archivo también tiene {count} ventas de esta moneda; esta calculadora usa solo las compras.",
+      "errors": {
+        "empty": "El archivo está vacío.",
+        "too-large": "El archivo es demasiado grande (1 MB como máximo).",
+        "no-columns": "No se encontraron columnas para la moneda, la cantidad y el precio (o el total). Usa la exportación del historial de operaciones de tu exchange, o una hoja con las columnas asset, side, amount y price.",
+        "secret": "Este archivo parece contener una frase de recuperación o una clave privada, así que no se leyó. CRYPY nunca las necesita.",
+        "no-trades": "No se encontraron compras con precio en dólares estadounidenses ni en una stablecoin de dólar en este archivo.",
+        "read": "No se pudo leer el archivo."
+      },
+      "title": "Tus precios de compra",
+      "intro": "Importa tu historial de operaciones del exchange para ver el precio de hoy frente a lo que pagaste, junto a tus activos.",
+      "clear": "Quitar precios de compra",
+      "colCoin": "Moneda",
+      "colAverage": "Compra media",
+      "colBought": "Comprado",
+      "colCost": "Coste",
+      "colTrades": "Compras / ventas",
+      "trades": "{buys} / {sells}",
+      "note": "Precio medio de compra = lo que costaron las compras, comisiones incluidas, ÷ la cantidad comprada. Con los precios de tu propio archivo; guardado solo en este navegador. Una estimación, no asesoramiento fiscal.",
+      "colVsBuy": "vs. tu compra",
+      "vsBuyNote": "\"vs. tu compra\": el precio de hoy frente a tu precio medio de compra de tu archivo, sobre la cantidad que tienes ahora. Solo se emparejan monedas y tokens conocidos, por símbolo. Una estimación, no asesoramiento fiscal."
     }
   },
   "seo": {

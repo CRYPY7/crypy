@@ -97,6 +97,43 @@ Last updated: 2026-12-07
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
 
+## Phase 3 step 6a: Buy prices from a CSV file (F-102, F-240, Free) 2026-12-07 (branch `next-features`, local, not pushed)
+
+- **What it does:** imports buy prices from an exchange's trade export (Binance, Coinbase, Kraken, OKX, Bybit and
+  the like) or the visitor's own sheet (`asset, side, amount, price`, optional `fee`, `date`). Columns are found by
+  their header names; semicolon files with decimal commas work too.
+  - **Profit Calculator:** "Import buys from a CSV file" fills the buys and the buy fees for one coin (chosen when
+    the file has several). More than 10 buys are combined into one row at their average price (the same cost).
+    Sells in the file are counted and named, not used.
+  - **Portfolio:** a new "Your buy prices" panel keeps each coin's average buy price, amount bought, cost and number
+    of buys and sells in this browser (`crypy.portfolio.buyPrices`). The holdings table gains a "vs. your buy"
+    column: today's price against the average buy, in % and in USD on the amount held now. Only the chain's own
+    coins and CRYPY's checked list of well-known tokens are matched, by symbol, so a look-alike token never
+    borrows a real coin's buy price.
+- **Honesty rules:** only trades priced in US dollars or a dollar stablecoin are used. Every other kind of row is
+  counted and named in the result: other currencies, deposits and sends, unreadable rows, and fees paid in another
+  coin. Fees paid in the coin itself are valued at the trade price. The page says the figures are an estimate, not
+  tax advice. A file that holds a recovery phrase, or names a private key, is refused unread.
+- **API cost:** none. The file is read in the browser; nothing is uploaded and nothing is looked up. The e2e tests
+  check that no request is sent.
+- **Level:** Free (per the plan).
+- **Files:**
+  - `lib/portfolio/buy-import.ts`: CSV reading, column detection, pairs, summaries and saved prices.
+  - `modules/tools/shared/buy-file.tsx`
+  - `profit-calculator/csv-import.tsx`
+  - `portfolio/buy-prices.tsx`
+  - messages `utilities.buyImport` in all 7 languages.
+- **Tests:**
+  - unit `tests/unit/buy-import.test.ts`: Binance, Coinbase and Kraken exports, a semicolon sheet, errors and
+    secrets, combined rows, saved prices, and the comparison with today's price.
+  - e2e `u5-tools.spec.ts`: a profit-calculator import.
+  - e2e `portfolio.spec.ts`: buy prices with fixed answers.
+- **Checks:**
+  - typecheck, lint, unit tests (1,238 passed, 156 skipped) and build pass.
+  - e2e portfolio and u5-tools: 30 passed. Foundation and languages passed in the run before. In that run, one live
+    test (two real wallets, desktop) did not finish reading; it passed on the next run.
+  - CSS 84,478 bytes, unchanged: a new class (`-mt-2`) that pushed it over the budget was replaced.
+
 ## Phase 3 step 5: Portfolio history (F-095, Pro with a free 7-day preview) 2026-12-07 (branch `next-features`, local, not pushed)
 
 - **What it does:** a new "Portfolio history" panel on the Portfolio tool. One click reads the saved wallets' value at

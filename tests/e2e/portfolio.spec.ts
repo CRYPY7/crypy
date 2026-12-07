@@ -280,3 +280,86 @@ test("Portfolio history: the 7-day preview from fixed answers; longer periods ar
   expect(asked.find((a) => a.chain === "bsc")!.tokens.map((t) => t.address)).toEqual([CAKE]);
   expect(asked.every((a) => a.range === "7d")).toBe(true);
 });
+
+// F-240: buy prices from a CSV file, read in the browser only, shown as "vs. your buy" next to the holdings.
+test("buy prices from a CSV file: kept in this browser, compared with today's price", async ({ page }) => {
+  const native = (chain: string, symbol: string) => ({
+    chain,
+    coverage: "full",
+    visible: [
+      {
+        chain,
+        kind: "native",
+        symbol,
+        name: symbol,
+        amount: { raw: "1000000000000000000", decimals: 18 },
+        priceUsd: 600,
+        valueUsd: 600,
+      },
+    ],
+    hidden: [],
+    unpricedCount: 0,
+    totalUsd: 600,
+  });
+  await page.route("**/api/v1/address/*/portfolio*", (route) =>
+    route.fulfill({
+      json: route.request().url().includes("part=safety")
+        ? {
+            ok: true,
+            data: { approvals: { attention: 0, chains: [] }, flagged: { tokens: [] } },
+            meta: { sources: [] },
+          }
+        : {
+            ok: true,
+            data: {
+              overview: {
+                chains: [native("ethereum", "ETH"), native("bsc", "BNB")],
+                unavailable: [],
+                pricesAvailable: true,
+              },
+            },
+            meta: { sources: [] },
+          },
+    }),
+  );
+  await page.goto("/en/tools/portfolio");
+  await page.evaluate(
+    (a) =>
+      localStorage.setItem(
+        "crypy.portfolio",
+        JSON.stringify({ v: 1, wallets: [{ address: a, label: "Main", addedAt: 1 }], snapshot: null }),
+      ),
+    VITALIK,
+  );
+  await page.reload();
+  const panel = page.locator("#main").getByTestId("buy-prices");
+  await expect(panel.getByRole("heading", { name: "Your buy prices" })).toBeVisible({ timeout: 60_000 });
+  const uploads: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() !== "GET" && !r.url().includes("/portfolio")) uploads.push(r.url());
+  });
+  await panel.getByTestId("buy-file").setInputFiles({
+    name: "trades.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(
+      [
+        "Date(UTC),Pair,Side,Price,Executed,Amount,Fee",
+        "2026-01-02 10:00:00,ETHUSDT,BUY,400,1ETH,400USDT,0USDT",
+        "2026-01-03 10:00:00,BNBUSDT,BUY,300,2BNB,600USDT,0USDT",
+        "2026-01-04 10:00:00,BNBEUR,BUY,280,1BNB,280EUR,0EUR",
+      ].join("\n"),
+    ),
+  });
+  await expect(panel.getByTestId("buy-prices-status")).toContainText("2 trades read, for 2 coins.");
+  await expect(panel.getByTestId("buy-prices-status")).toContainText("1 trades not priced in US dollars");
+  await expect(panel.getByTestId("buy-prices-table")).toContainText("$400.00");
+  // Held now: 1 ETH and 1 BNB at $600 each.
+  const vs = page.locator("#main").getByTestId("vs-buy");
+  await expect(vs).toHaveCount(2);
+  await expect(vs.filter({ hasText: "+50%" })).toContainText("+$200.00");
+  await expect(vs.filter({ hasText: "+100%" })).toContainText("+$300.00");
+  expect(await page.evaluate(() => localStorage.getItem("crypy.portfolio.buyPrices"))).toContain('"asset":"ETH"');
+  expect(uploads).toEqual([]);
+  await panel.getByRole("button", { name: "Remove buy prices" }).click();
+  await expect(vs).toHaveCount(0);
+});

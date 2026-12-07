@@ -8092,6 +8092,41 @@
       "partial": "此期间转移过的部分代币可能缺失(转账过多)。",
       "noArchive": "{chain} 上的 {wallet}:暂时无法读取历史余额。",
       "failed": "{chain} 上的 {wallet}:暂时无法读取,请稍后再试。"
+    },
+    "buyImport": {
+      "button": "从 CSV 文件导入买入记录",
+      "hint": "交易所的成交记录导出文件（Binance、Coinbase、Kraken 等），或包含 asset、side（buy 或 sell）、amount 和 price（USD）列的自制表格。文件仅在此浏览器中读取，不会上传任何内容。",
+      "choose": "币种",
+      "use": "使用这些买入记录",
+      "used": "{asset}：已从你的文件填入 {count} 行买入。",
+      "read": "已读取 {trades} 笔交易，涉及 {assets} 个币种。",
+      "skippedNotUsd": "已排除 {count} 笔不以美元或美元稳定币计价的交易。",
+      "skippedNotTrade": "已排除 {count} 行非买入或卖出的记录（充值、转出等）。",
+      "skippedUnreadable": "已排除 {count} 行无法读取的记录。",
+      "feesLeftOut": "未计入 {count} 笔以其他币种支付的手续费。",
+      "cut": "仅读取了前 {max} 行。",
+      "combined": "买入记录超过计算器的 {max} 行，因此已按平均价格合并为一行（总成本相同）。",
+      "sellsIgnored": "文件中还有该币种的 {count} 笔卖出；此计算器只使用买入记录。",
+      "errors": {
+        "empty": "文件为空。",
+        "too-large": "文件过大（最多 1 MB）。",
+        "no-columns": "未找到币种、数量和价格（或总额）列。请使用交易所的成交历史导出文件，或包含 asset、side、amount 和 price 列的表格。",
+        "secret": "此文件似乎包含助记词或私钥，因此未被读取。CRYPY 从不需要它们。",
+        "no-trades": "此文件中没有找到以美元或美元稳定币计价的买入记录。",
+        "read": "无法读取该文件。"
+      },
+      "title": "你的买入价格",
+      "intro": "导入交易所成交历史，即可在持仓旁对比今日价格与你的买入成本。",
+      "clear": "移除买入价格",
+      "colCoin": "币种",
+      "colAverage": "平均买入价",
+      "colBought": "已买入",
+      "colCost": "成本",
+      "colTrades": "买入 / 卖出",
+      "trades": "{buys} / {sells}",
+      "note": "平均买入价 = 买入成本（含手续费）÷ 买入数量。使用你文件中的价格；仅保存在此浏览器中。仅为估算，不构成税务建议。",
+      "colVsBuy": "相对买入价",
+      "vsBuyNote": "“相对买入价”：今日价格与你文件中平均买入价的对比，按当前持有数量计算。仅按符号匹配原生币和知名代币。仅为估算，不构成税务建议。"
     }
   },
   "seo": {

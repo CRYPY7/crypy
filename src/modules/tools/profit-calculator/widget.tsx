@@ -3,6 +3,8 @@
 import { useId, useState } from "react";
 import { type Dec, toDisplay, toPlain } from "@/lib/math/decimal";
 import { type CommonStrings, Figure, LinkButton, NumberField, Panel, ValueRow, fill } from "../shared/ui";
+import type { BuyImportStrings } from "../shared/buy-file";
+import { ImportBuys } from "./csv-import";
 import { type Buy, MAX_BUYS, type ProfitError, profitCalc } from "./profit";
 
 export interface ProfitStrings {
@@ -42,10 +44,12 @@ export function ProfitCalculator({
   strings,
   common,
   locale,
+  importStrings,
 }: {
   strings: ProfitStrings;
   common: CommonStrings;
   locale: string;
+  importStrings: BuyImportStrings;
 }) {
   const id = useId();
   const [buys, setBuys] = useState<Buy[]>([EMPTY_BUY]);
@@ -72,6 +76,13 @@ export function ProfitCalculator({
 
   return (
     <Panel>
+      <ImportBuys
+        s={importStrings}
+        onUse={(rows, fees) => {
+          setBuys(rows.length ? rows : [EMPTY_BUY]);
+          setBuyFees(fees);
+        }}
+      />
       <fieldset>
         <legend className="mb-3 font-heading text-lg font-semibold">{strings.buysTitle}</legend>
         <ol className="grid gap-4">

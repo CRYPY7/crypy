@@ -17,6 +17,8 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { PortfolioAccount, WatchForChanges } from "./account";
 import { PortfolioBackup } from "./backup";
+import { BuyPrices, matchesBuyPrice, useBuyPrices } from "./buy-prices";
+import { versusBuy } from "@/lib/portfolio/buy-import";
 import { ManualEntries } from "./manual";
 import { ChainIcon } from "@/components/chain-icon";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -214,9 +216,11 @@ export default function PortfolioTracker({
   txPrefix,
   activityStrings,
   historyStrings,
+  buyStrings,
   suspiciousStrings,
 }: PortfolioProps) {
   const { state: wallet } = useWallet();
+  const buyPrices = useBuyPrices();
   // The saved portfolio, read from this browser (undefined on the server and before hydration).
   const raw = useSyncExternalStore(subscribeSaved, readSaved, () => undefined);
   const data = useMemo(() => (raw === undefined ? null : parsePortfolio(raw)), [raw]);
@@ -983,6 +987,7 @@ export default function PortfolioTracker({
                   <th className="px-2 py-2 text-start font-medium">{s.colChains}</th>
                   <th className="px-2 py-2 text-end font-medium">{s.colAmount}</th>
                   <th className="px-2 py-2 text-end font-medium">{s.colValue}</th>
+                  {buyPrices.size > 0 && <th className="px-2 py-2 text-end font-medium">{buyStrings.colVsBuy}</th>}
                   <th className="px-4 py-2 text-end font-medium sm:px-6">{s.colWallets}</th>
                 </tr>
               </thead>
@@ -1019,12 +1024,16 @@ export default function PortfolioTracker({
                         usd(h.valueUsd, locale)
                       )}
                     </td>
+                    {buyPrices.size > 0 && <VsBuy h={h} buyPrices={buyPrices} locale={locale} />}
                     <td className="px-4 py-2 text-end tabular-nums sm:px-6">{h.wallets}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          {buyPrices.size > 0 && (
+            <p className="px-4 pt-3 text-xs text-muted-foreground sm:px-6">{buyStrings.vsBuyNote}</p>
+          )}
           <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm text-muted-foreground sm:px-6">
             <span>{summary.hiddenSpam > 0 ? fill(s.spamHidden!, { count: summary.hiddenSpam }) : ""}</span>
             {summary.holdings.length > HOLDINGS_PAGE && (
@@ -1035,6 +1044,8 @@ export default function PortfolioTracker({
           </div>
         </Panel>
       )}
+
+      <BuyPrices s={buyStrings} locale={locale} />
 
       <PortfolioHistory
         s={historyStrings}
@@ -1072,6 +1083,34 @@ export default function PortfolioTracker({
       <p className="text-xs text-muted-foreground">{s.privacyNote}</p>
       {addDialog}
     </div>
+  );
+}
+
+/** Today's price against the visitor's average buy price (from their file), for coins and well-known tokens. */
+function VsBuy({
+  h,
+  buyPrices,
+  locale,
+}: {
+  h: { key: string; symbol: string; amount: number; valueUsd: number | null };
+  buyPrices: ReturnType<typeof useBuyPrices>;
+  locale: string;
+}) {
+  const bought = matchesBuyPrice(h.key) ? buyPrices.get(h.symbol.toUpperCase()) : undefined;
+  const vs = bought && h.valueUsd !== null ? versusBuy(bought.averageBuy, h.amount, h.valueUsd) : null;
+  if (!vs) return <td className="px-2 py-2 text-end text-muted-foreground">—</td>;
+  const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1, signDisplay: "always" });
+  return (
+    <td
+      className={cn("px-2 py-2 text-end tabular-nums", vs.usd < 0 ? "text-critical" : "text-low")}
+      data-testid="vs-buy"
+    >
+      {percent.format(vs.percent)}
+      <span className="block text-xs">
+        {vs.usd < 0 ? "−" : "+"}
+        {usd(Math.abs(vs.usd), locale)}
+      </span>
+    </td>
   );
 }
 

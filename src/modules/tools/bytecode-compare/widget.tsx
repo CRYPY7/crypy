@@ -170,10 +170,7 @@ function SettingsTable({ a, b, strings }: { a: Loaded; b: Loaded; strings: Bytec
       <h3 className="mb-2 font-heading text-base font-semibold">{strings.settingsTitle}</h3>
       <dl>
         {rows.map(([label, x, y, technical]) => (
-          <div
-            key={label}
-            className="grid gap-1 border-t border-border py-2 text-sm first:border-t-0 sm:grid-cols-4"
-          >
+          <div key={label} className="grid gap-1 border-t border-border py-2 text-sm first:border-t-0 sm:grid-cols-4">
             <dt className="text-muted-foreground">{label}</dt>
             <dd className={technical ? "technical break-all" : undefined} dir={technical ? "ltr" : undefined}>
               {x}

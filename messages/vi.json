@@ -8092,6 +8092,41 @@
       "partial": "Có thể thiếu một số token được chuyển trong khoảng thời gian này (quá nhiều giao dịch chuyển).",
       "noArchive": "{wallet} trên {chain}: hiện không đọc được số dư trước đây.",
       "failed": "{wallet} trên {chain}: hiện không đọc được. Hãy thử lại sau."
+    },
+    "buyImport": {
+      "button": "Nhập lệnh mua từ tệp CSV",
+      "hint": "Tệp xuất giao dịch của sàn (Binance, Coinbase, Kraken và các sàn khác) hoặc bảng tính của bạn với các cột asset, side (buy hoặc sell), amount và price (USD). Tệp chỉ được đọc trong trình duyệt này; không có gì được tải lên.",
+      "choose": "Đồng coin",
+      "use": "Dùng các lệnh mua này",
+      "used": "{asset}: đã điền {count} dòng mua từ tệp của bạn.",
+      "read": "Đã đọc {trades} giao dịch, cho {assets} đồng coin.",
+      "skippedNotUsd": "Đã bỏ qua {count} giao dịch không định giá bằng đô la Mỹ hoặc stablecoin đô la.",
+      "skippedNotTrade": "Đã bỏ qua {count} dòng không phải mua hay bán (nạp, gửi và tương tự).",
+      "skippedUnreadable": "Đã bỏ qua {count} dòng không đọc được.",
+      "feesLeftOut": "Không tính {count} khoản phí trả bằng đồng coin khác.",
+      "cut": "Chỉ đọc {max} dòng đầu tiên.",
+      "combined": "Số lệnh mua nhiều hơn {max} dòng của máy tính, nên chúng được gộp thành một dòng theo giá trung bình (cùng tổng chi phí).",
+      "sellsIgnored": "Tệp cũng có {count} lệnh bán đồng coin này; máy tính này chỉ dùng các lệnh mua.",
+      "errors": {
+        "empty": "Tệp trống.",
+        "too-large": "Tệp quá lớn (tối đa 1 MB).",
+        "no-columns": "Không tìm thấy cột cho đồng coin, số lượng và giá (hoặc tổng). Hãy dùng tệp xuất lịch sử giao dịch của sàn, hoặc bảng tính với các cột asset, side, amount và price.",
+        "secret": "Tệp này có vẻ chứa cụm từ khôi phục hoặc khóa riêng tư, nên không được đọc. CRYPY không bao giờ cần chúng.",
+        "no-trades": "Không tìm thấy lệnh mua nào định giá bằng đô la Mỹ hoặc stablecoin đô la trong tệp này.",
+        "read": "Không đọc được tệp."
+      },
+      "title": "Giá mua của bạn",
+      "intro": "Nhập lịch sử giao dịch từ sàn để xem giá hôm nay so với giá bạn đã trả, ngay cạnh tài sản của bạn.",
+      "clear": "Xóa giá mua",
+      "colCoin": "Đồng coin",
+      "colAverage": "Giá mua trung bình",
+      "colBought": "Đã mua",
+      "colCost": "Chi phí",
+      "colTrades": "Mua / bán",
+      "trades": "{buys} / {sells}",
+      "note": "Giá mua trung bình = chi phí các lệnh mua, gồm phí, ÷ số lượng đã mua. Theo giá trong chính tệp của bạn; chỉ lưu trong trình duyệt này. Đây là ước tính, không phải tư vấn thuế.",
+      "colVsBuy": "so với giá mua",
+      "vsBuyNote": "\"So với giá mua\": giá hôm nay so với giá mua trung bình trong tệp của bạn, trên số lượng đang nắm giữ. Chỉ các đồng coin và token phổ biến được ghép, theo ký hiệu. Đây là ước tính, không phải tư vấn thuế."
     }
   },
   "seo": {

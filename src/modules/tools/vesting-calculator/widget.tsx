@@ -91,8 +91,7 @@ export function VestingCalculator({
   const message = (field: VestingField) => (errors[field] ? s.errors[errors[field]!] : "");
   const v = result?.ok ? result.value : null;
   // Token counts: up to 4 decimals, and none at all for whole numbers (240, not 240.0000).
-  const num = (d: Dec) =>
-    toDisplay(d, { places: cmp(round(d, 4), round(d, 0)) === 0 ? 0 : 4, significant: 4, locale });
+  const num = (d: Dec) => toDisplay(d, { places: cmp(round(d, 4), round(d, 0)) === 0 ? 0 : 4, significant: 4, locale });
   const pct = (d: Dec) => `${toDisplay(d, { places: 2, significant: 3, locale })}%`;
   const date = (iso: string) =>
     new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
