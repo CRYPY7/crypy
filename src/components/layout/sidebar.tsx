@@ -78,6 +78,11 @@ export async function ToolsSidebar({ locale }: { locale: Locale }) {
                             {t("nav.new")}
                           </span>
                         )}
+                        {tool.status === "testnet" && (
+                          <span className="sidebar-label shrink-0 rounded bg-high/15 px-1 text-[10px] leading-4 text-high">
+                            {t("common.status.testnet")}
+                          </span>
+                        )}
                         {tool.status === "soon" && (
                           <span className="sidebar-label shrink-0 rounded bg-muted px-1 text-[10px] leading-4 text-muted-foreground">
                             {t("nav.soon")}

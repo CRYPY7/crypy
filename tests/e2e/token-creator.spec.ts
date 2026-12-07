@@ -1,31 +1,40 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Token Creator (revenue Phase B). The factories aren't deployed yet, so the tool stays "soon": the landing page shows
- * what it will cost and never offers a create link, and on the create page the Create button stays off.
+ * Token Creator (revenue Phase B), in the public test-network mode (owner decision 2026-12-07): the factories are on
+ * BNB Chain Testnet and Sepolia only, so the tool is open there, says so, and the main networks show "Coming soon".
  */
 
-test("the landing page shows the fees and the never-list, but no create link while it isn't live", async ({ page }) => {
+test("the landing page says it's open on test networks, with the fees, the never-list and the create link", async ({
+  page,
+}) => {
   await page.goto("/en/tools/token-creator");
   const main = page.locator("#main");
   await expect(main.getByRole("heading", { name: "Token Creator", level: 1 })).toBeVisible();
-  await expect(main.getByText("This tool isn't live yet")).toBeVisible();
-  await expect(main.getByText(/opens once its contracts are live and tested/)).toBeVisible();
+  await expect(main.getByRole("heading", { name: "Open on test networks" })).toBeVisible();
+  await expect(main.getByText(/free test coins, which have no value/)).toBeVisible();
+  await expect(main.getByText("This tool isn't live yet")).toHaveCount(0);
   const fees = main.getByRole("table");
   const row = (name: string) => fees.getByRole("row").filter({ has: page.getByRole("rowheader", { name }) });
   await expect(row("BNB Chain")).toContainText(/0\.1 BNB\s*0\.15 BNB/);
   await expect(row("Ethereum")).toContainText(/0\.03 ETH\s*0\.05 ETH/);
   await expect(main.getByRole("heading", { name: "What a CRYPY token can never do" })).toBeVisible();
-  await expect(main.getByRole("link", { name: "Create a token" })).toHaveCount(0);
+  await expect(main.getByRole("link", { name: "Create a token" })).toHaveAttribute("href", "/en/token-creator/new");
   await expect(main.getByText(/milestone/i)).toHaveCount(0);
 });
 
-test("the create page checks each step, previews the token and keeps Create off without a factory", async ({
+test("the create page starts on a test network, shows the main networks as coming, and checks each step", async ({
   page,
 }) => {
   await page.goto("/en/token-creator/new");
   const main = page.locator("#main");
   await expect(main.getByRole("heading", { name: "Create your token", level: 1 })).toBeVisible();
+  // Test networks only: a clear note, the main networks listed as "Coming soon" and not pickable.
+  await expect(main.getByText("Coins and tokens on a test network have no value.").first()).toBeVisible();
+  const networks = main.getByRole("group", { name: /Network/ });
+  await expect(networks.getByRole("radio", { name: /^BNB Chain Coming soon$/ })).toBeDisabled();
+  await expect(networks.getByRole("radio", { name: /^Ethereum Coming soon$/ })).toBeDisabled();
+  await expect(networks.getByRole("radio", { name: /^BNB Chain Testnet$/ })).toBeChecked();
   // The trust strip and the transparency section state only checkable facts: no audit claim without a report.
   await expect(main.getByRole("list", { name: "Why you can trust this tool" })).toContainText("Built on OpenZeppelin");
   await expect(main.getByText("Independently audited")).toHaveCount(0);
@@ -65,10 +74,9 @@ test("the create page checks each step, previews the token and keeps Create off 
   await expect(preview).toContainText("block anyone from selling");
   await main.getByRole("button", { name: "Next: Review" }).click();
 
-  // Step 3: no factory is deployed, so Create stays off and nothing asks the wallet.
+  // Step 3 on the test network: nothing asks a wallet before one is connected and the person presses Create.
   await expect(main.getByRole("heading", { name: /Step 3/ })).toBeVisible();
-  await expect(main.getByText("Token creation isn't open on BNB Chain yet.").first()).toBeVisible();
-  await expect(main.getByTestId("tc-create")).toBeDisabled();
+  await expect(main.getByText("Token creation isn't open on BNB Chain yet.")).toHaveCount(0);
   // "What buyers will see" previews the token scanner's own checks and levels, never a verdict.
   const buyers = main.getByRole("region", { name: "What buyers will see" });
   await expect(buyers).toContainText("Buying is blocked until trading opens");

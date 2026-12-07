@@ -97,6 +97,24 @@ Last updated: 2026-12-07
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
 
+## Public test-network mode 2026-12-07 (owner: open on test networks now, main networks tonight; local, not pushed)
+
+- **Switch:** the existing server setting `TOKEN_CREATOR_TESTNETS=on` (in `/opt/crypy/app/.env.local`). No new flag:
+  it is safe in production (test networks are read through their own public nodes, never reach other tools, and every
+  page says test coins have no value).
+- **Tool status from the deployments:** `tcToolStatus()` (config/token-creator.ts) makes the Token Creator / Add
+  Liquidity and the Token Lock "testnet" while only test networks have CRYPY's contracts and "live" as soon as a main
+  network address is added: opening BNB Chain tonight is the addresses only. A "testnet" tool is open, shows "Open on
+  test networks" on its page and a "Testnet" tag in the menu; main networks show "Coming soon" and can't be picked;
+  the forms start on BNB Chain Testnet. Test networks stay available next to the main ones while the setting is on.
+- **Fixed for production:** the CSP allowed the test networks' nodes only when the setting was on _at build time_
+  (GitHub's build doesn't have it), and the Add Liquidity page decided the same at build time; both now work with
+  the server's setting at run time.
+- **Crawlers:** the tool landing pages stay indexable (they describe the tool and say it's on test networks); the
+  create, lock, result and "My" pages stay noindex and show crawlers a short notice instead of reading networks.
+- **Tests:** `token-creator-public-testnets.test.ts` (4), CSP test updated; e2e (port 3200, build made without the
+  setting and served with it, as on the server): token-creator, token-lock, add-liquidity, layout, foundation pass.
+
 ## Lock page and sidebar fixes 2026-12-07 (owner's BSC testnet test of lock #2; local, not pushed)
 
 Checks: typecheck, lint, 1,177 unit tests, build (into `.next-a`), e2e on port 3200: 572 passed, 35 skipped; the

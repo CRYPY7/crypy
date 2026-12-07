@@ -58,6 +58,11 @@ export interface ChainOption {
   approved: Record<TokenKind, string>;
 }
 
+/** A main network CRYPY's contracts aren't on yet: listed as "Coming soon", never picked. */
+export function chainSoon(c: Pick<ChainOption, "testnet" | "kinds">): boolean {
+  return !c.testnet && !c.kinds.standard.configured && !c.kinds.tax.configured;
+}
+
 type Step = 1 | 2 | 3;
 
 const STEP_FIELDS: Record<1 | 2, FormField[]> = {
@@ -110,7 +115,10 @@ export function CreateFlow({
   const wallet = useWallet();
   const plan = usePlan();
   const [step, setStep] = useState<Step>(1);
-  const [form, setForm] = useState<TokenForm>(() => emptyForm(chains[0]?.key ?? "bsc"));
+  // The first network CRYPY's contracts are on (test networks while the main ones are coming).
+  const [form, setForm] = useState<TokenForm>(() =>
+    emptyForm((chains.find((c) => !chainSoon(c)) ?? chains[0])?.key ?? "bsc"),
+  );
   const [shown, setShown] = useState<Record<1 | 2, boolean>>({ 1: false, 2: false });
   const [salt] = useState(randomSalt);
   const [exampleNote, setExampleNote] = useState<string | null>(null);
@@ -457,10 +465,16 @@ function DetailsStep({
             <span className="block text-xs font-normal text-muted-foreground">{d.networkHint}</span>
           </>
         }
-        options={chains.map((c) => ({ key: c.key, label: c.shortName, icon: c.icon, testnet: c.testnet }))}
+        options={chains.map((c) => ({
+          key: c.key,
+          label: c.shortName,
+          icon: c.icon,
+          testnet: c.testnet,
+          soon: chainSoon(c),
+        }))}
         value={form.chain}
         onChange={(key) => set("chain", key as TcChainKey)}
-        titles={{ mainnets: d.mainnets, testnets: d.testnets, testnetTag: d.testnetTag }}
+        titles={{ mainnets: d.mainnets, testnets: d.testnets, testnetTag: d.testnetTag, soonTag: d.soonTag }}
       />
       {helper}
       <div className="flex flex-col gap-5 sm:flex-row">

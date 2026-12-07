@@ -69,7 +69,9 @@ export async function ToolPage({
   const howTo = t.has(`tools.${tool.id}.howTo`) ? (t.raw(`tools.${tool.id}.howTo`) as string[]) : [];
   const faq = t.has(`tools.${tool.id}.faq`) ? (t.raw(`tools.${tool.id}.faq`) as { q: string; a: string }[]) : [];
   // Beta tools work but have a named part still missing (the tool itself says which).
-  const live = (tool.status === "live" || tool.status === "beta") && Boolean(children);
+  // "testnet" tools work too (on test networks only, with a note below); their working parts come as `extra`.
+  const open = tool.status === "live" || tool.status === "beta" || tool.status === "testnet";
+  const live = open && Boolean(children);
   // Guides that lead to this tool, and the next useful tools (SEO_ROADMAP.md, Phase 2).
   const guides = getGuides(locale).filter((guide) => guide.tool === tool.id);
 
@@ -140,6 +142,15 @@ export async function ToolPage({
       </header>
 
       <p className="mt-6 max-w-3xl text-base">{t(`tools.${tool.id}.description`)}</p>
+      {tool.status === "testnet" && (
+        <div role="status" className="mt-6 flex gap-3 rounded-xl border border-high/40 bg-high/10 p-5">
+          <CircleAlert className="mt-0.5 size-5 shrink-0 text-high" aria-hidden="true" />
+          <div>
+            <h2 className="font-sans text-base font-semibold">{t("toolPage.testnetTitle")}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{t("toolPage.testnetText")}</p>
+          </div>
+        </div>
+      )}
       {live ? (
         <>
           {BROWSER_ONLY.includes(tool.id) && (
@@ -149,7 +160,7 @@ export async function ToolPage({
             {children}
           </section>
         </>
-      ) : (
+      ) : open ? null : (
         <>
           <p className="mt-2 text-sm text-muted-foreground">
             {t("common.youNeed")} <span className="text-foreground">{t(`tools.${tool.id}.input`)}</span>

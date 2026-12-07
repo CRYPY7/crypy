@@ -35,9 +35,11 @@ const contentSecurityPolicy = [
     "https://avalanche-c-chain-rpc.publicnode.com https://api.avax.network",
     "https://rpc.linea.build https://linea-rpc.publicnode.com https://linea.drpc.org",
     // ("Scan in my browser" reads balances from these same public nodes; tests/unit/csp.test.ts keeps them in step.)
-    // Token Creator / Token Lock test networks: only when the server offers them (TOKEN_CREATOR_TESTNETS=on).
-    // Same list as TOKEN_CREATOR_TESTNETS in src/config/token-creator.ts (tests/unit/csp.test.ts keeps them in step).
-    process.env.TOKEN_CREATOR_TESTNETS === "on" ? TESTNET_RPC_ORIGINS : "",
+    // Token Creator / Token Lock / Add Liquidity test networks (public, read-only nodes). Always allowed: these
+    // headers are fixed when the site is built (GitHub's build doesn't know the server's TOKEN_CREATOR_TESTNETS),
+    // and the pages only use them when the server offers the test networks. Same list as TOKEN_CREATOR_TESTNETS in
+    // src/config/token-creator.ts (tests/unit/csp.test.ts keeps them in step).
+    TESTNET_RPC_ORIGINS,
     // WalletConnect relay and services (only used after the user chooses WalletConnect)
     "wss://relay.walletconnect.org wss://relay.walletconnect.com https://*.walletconnect.org https://*.walletconnect.com https://api.web3modal.org https://*.reown.com",
     isDev ? "ws: wss:" : "",

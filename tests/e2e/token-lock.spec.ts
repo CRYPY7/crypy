@@ -1,16 +1,19 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Token and LP Lock (revenue Phase B). The lock contract isn't deployed yet, so the tool stays "soon": the landing page
- * shows what it costs and what every lock guarantees and never offers a lock link; on the lock form the Lock button
- * stays off, and a lock page says the contract isn't live.
+ * Token and LP Lock (revenue Phase B), in the public test-network mode (owner decision 2026-12-07): the lock contract
+ * is on BNB Chain Testnet and Sepolia only, so the tool is open there and says so; on a main network the Lock button
+ * stays off and a lock page says the contract isn't live there.
  */
 
-test("the landing page shows the fee and the guarantees, but no lock link while it isn't live", async ({ page }) => {
+test("the landing page says it's open on test networks, with the fee, the guarantees and the lock link", async ({
+  page,
+}) => {
   await page.goto("/en/tools/token-lock");
   const main = page.locator("#main");
   await expect(main.getByRole("heading", { name: "Token and LP Lock", level: 1 })).toBeVisible();
-  await expect(main.getByText("This tool isn't live yet")).toBeVisible();
+  await expect(main.getByRole("heading", { name: "Open on test networks" })).toBeVisible();
+  await expect(main.getByText("This tool isn't live yet")).toHaveCount(0);
   const fees = main.getByRole("table");
   const row = (name: string) => fees.getByRole("row").filter({ has: page.getByRole("rowheader", { name }) });
   await expect(row("BNB Chain")).toContainText("0.05 BNB");
@@ -19,10 +22,10 @@ test("the landing page shows the fee and the guarantees, but no lock link while 
   await expect(main.getByText("Non-custodial")).toBeVisible();
   // No audit report is configured, so the page never claims an audit.
   await expect(main.getByText("Audited contract")).toHaveCount(0);
-  await expect(main.getByRole("link", { name: "Lock tokens" })).toHaveCount(0);
+  await expect(main.getByRole("link", { name: "Lock tokens" }).first()).toBeVisible();
 });
 
-test("the lock form checks its fields, draws the schedule and keeps Lock off without a contract", async ({ page }) => {
+test("the lock form starts on a test network, checks its fields and draws the schedule", async ({ page }) => {
   await page.goto("/en/token-lock/new");
   const main = page.locator("#main");
   await expect(main.getByRole("heading", { name: "Lock tokens or liquidity", level: 1 })).toBeVisible();
@@ -76,12 +79,17 @@ test("the lock form checks its fields, draws the schedule and keeps Lock off wit
   await main.getByLabel("Wallet that can withdraw").blur();
   await expect(main.getByText("Enter a valid wallet address (0x followed by 40 characters).")).toBeVisible();
 
-  // The summary shows the two wallet steps; with no lock contract the Lock button stays off.
+  // The main networks are coming: listed, not pickable; the form starts on the test network.
+  const networks = main.getByRole("group", { name: /Network/ });
+  await expect(networks.getByRole("radio", { name: /^BNB Chain Coming soon$/ })).toBeDisabled();
+  await expect(networks.getByRole("radio", { name: /^BNB Chain Testnet$/ })).toBeChecked();
+  await expect(main.getByText("Coins and tokens on a test network have no value.").first()).toBeVisible();
+  // The summary shows the two wallet steps; nothing is sent without a wallet and a valid form.
   const summary = main.getByRole("complementary", { name: "Lock summary" });
   await expect(summary.getByText("Confirm the lock and pay the fee")).toBeVisible();
   await expect(summary.getByText(/never unlimited/)).toBeVisible();
-  await expect(summary.getByText("The lock contract isn't live on BNB Chain yet", { exact: false })).toBeVisible();
-  await expect(main.getByTestId("tl-lock")).toBeDisabled();
+  // No wallet yet: the summary offers to connect one instead of a Lock button.
+  await expect(main.getByTestId("tl-lock")).toHaveCount(0);
   const robots = await page.locator('meta[name="robots"]').getAttribute("content");
   expect(robots).toContain("noindex");
 });

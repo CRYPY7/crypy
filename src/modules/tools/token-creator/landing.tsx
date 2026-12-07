@@ -22,7 +22,8 @@ import { cn } from "@/lib/utils";
 export async function TokenCreatorLanding({ tool, locale }: { tool: ToolDefinition; locale: Locale }) {
   const t = await getTranslations("tools.token-creator.landing");
   const tc = await getTranslations("chains");
-  const live = tool.status === "live" || tool.status === "beta";
+  // "testnet": open on test networks only (the page says so above).
+  const live = tool.status === "live" || tool.status === "beta" || tool.status === "testnet";
   const never = t.raw("never") as string[];
   return (
     <div className="mt-8 flex max-w-3xl flex-col gap-8">

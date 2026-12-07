@@ -9,6 +9,7 @@
     "status": {
       "live": "已上线",
       "beta": "测试版",
+      "testnet": "测试网",
       "soon": "即将推出"
     },
     "arrivesIn": "计划在里程碑 {milestone} 推出",
@@ -1822,6 +1823,7 @@
           "mainnets": "主网",
           "testnets": "测试网",
           "testnetTag": "测试网",
+          "soonTag": "即将推出",
           "nameInfo": "允许使用字母、数字、单个空格以及 . , - _ & ( ) ! ' + :。请选择一个不容易与现有项目混淆的名称。",
           "symbolInfo": "钱包和交易所会在数量旁边显示符号，例如“250 SUN”。之后无法更改。",
           "supplyNote": "全部发送到您的钱包，或您在第 2 步中选择的钱包。",
@@ -3122,7 +3124,9 @@
     "faq": "常见问题",
     "runsLocally": "在您的浏览器中运行。您输入的内容不会发送到任何地方。",
     "favouriteAdd": "加入我的工具",
-    "favouriteRemove": "已在我的工具中"
+    "favouriteRemove": "已在我的工具中",
+    "testnetTitle": "已在测试网开放",
+    "testnetText": "现在就可以在 BNB Chain Testnet 和 Sepolia 上用免费的测试币试用（测试币没有价值）。BNB Chain 和 Ethereum 即将开放。"
   },
   "toolsDialog": {
     "title": "全部工具",

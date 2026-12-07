@@ -9,6 +9,7 @@
     "status": {
       "live": "Đang hoạt động",
       "beta": "Beta",
+      "testnet": "Testnet",
       "soon": "Sắp ra mắt"
     },
     "arrivesIn": "Dự kiến ở giai đoạn {milestone}",
@@ -1822,6 +1823,7 @@
           "mainnets": "Mạng chính",
           "testnets": "Mạng thử nghiệm",
           "testnetTag": "Testnet",
+          "soonTag": "Sắp ra mắt",
           "nameInfo": "Cho phép chữ cái, số, khoảng trắng đơn và . , - _ & ( ) ! ' + :. Hãy chọn tên không dễ bị nhầm với một dự án đã có.",
           "symbolInfo": "Ví và sàn hiển thị ký hiệu bên cạnh số lượng, ví dụ \"250 SUN\". Không thể đổi sau này.",
           "supplyNote": "Tất cả sẽ vào ví của bạn, hoặc vào ví bạn chọn ở bước 2.",
@@ -3122,7 +3124,9 @@
     "faq": "Hỏi và đáp",
     "runsLocally": "Chạy trong trình duyệt của bạn. Không có gì bạn nhập được gửi đi.",
     "favouriteAdd": "Thêm vào công cụ của tôi",
-    "favouriteRemove": "Đã trong công cụ của tôi"
+    "favouriteRemove": "Đã trong công cụ của tôi",
+    "testnetTitle": "Đã mở trên mạng thử nghiệm",
+    "testnetText": "Dùng thử ngay trên BNB Chain Testnet và Sepolia với coin thử nghiệm miễn phí, không có giá trị. BNB Chain và Ethereum sẽ sớm mở."
   },
   "toolsDialog": {
     "title": "Tất cả công cụ",

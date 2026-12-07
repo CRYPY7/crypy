@@ -31,6 +31,9 @@ export default defineConfig({
     // A fresh database for each run, separate from the one used in development.
     env: {
       PGLITE_DIR: "memory",
+      // The public test-network mode as on crypy.org: the Token Creator, Token Lock and Add Liquidity are open on
+      // BNB Chain Testnet and Sepolia while the main networks show "Coming soon".
+      TOKEN_CREATOR_TESTNETS: "on",
       // The daily token checks would add live network load to every test run; their logic has unit tests.
       CRYPY_WORKER_SKIP: "token-checks,health,prices",
       // A few test addresses open hundreds of live pages: the daily allowances (deep checks, lookups) would end the run

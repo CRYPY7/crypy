@@ -92,7 +92,7 @@ export function CreateLock({
   /** The helper under the network cards (wallet network, test coins, faucets). */
   networkHelp: NetworkHelpStrings;
   /** Group titles and the test network tag of the network cards. */
-  networkTitles: { mainnets: string; testnets: string; testnetTag: string };
+  networkTitles: { mainnets: string; testnets: string; testnetTag: string; soonTag: string };
   strings: LockCreateStrings;
   locale: string;
   /** Midnight UTC of today, in seconds (from the server, so the form's default dates are stable). */
@@ -109,7 +109,10 @@ export function CreateLock({
   const address = state.status === "connected" ? state.address : undefined;
 
   const [chainKey, setChainKey] = useState<TcChainKey>(
-    chains.some((c) => c.key === prefill?.chain) ? prefill!.chain : (chains[0]?.key ?? "bsc"),
+    chains.some((c) => c.key === prefill?.chain)
+      ? prefill!.chain
+      : // The first network the lock contract is on (test networks while the main ones are coming).
+        ((chains.find((c) => c.testnet || c.configured) ?? chains[0])?.key ?? "bsc"),
   );
   const chain = chains.find((c) => c.key === chainKey) ?? chains[0]!;
   const [tokenText, setTokenText] = useState(prefill?.token ?? "");
@@ -362,7 +365,13 @@ export function CreateLock({
               <NetworkCards
                 name="tl-chain"
                 legend={s.network}
-                options={chains.map((c) => ({ key: c.key, label: c.shortName, icon: c.icon, testnet: c.testnet }))}
+                options={chains.map((c) => ({
+                  key: c.key,
+                  label: c.shortName,
+                  icon: c.icon,
+                  testnet: c.testnet,
+                  soon: !c.testnet && !c.configured,
+                }))}
                 value={chain.key}
                 onChange={(key) => setChainKey(key as TcChainKey)}
                 titles={networkTitles}

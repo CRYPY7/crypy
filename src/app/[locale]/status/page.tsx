@@ -94,7 +94,7 @@ async function LiveStatus({ locale }: { locale: Locale }) {
   const groups: ComponentGroup[] = ["core", "tools", "chains", "alerts"];
   const ongoing = updates.filter((u) => u.state !== "fixed");
   const earlier = updates.filter((u) => u.state === "fixed");
-  const liveTools = tools.filter((tool) => tool.status !== "soon");
+  const liveTools = tools.filter((tool) => tool.status === "live" || tool.status === "beta");
 
   return (
     <div className="mt-6 flex flex-col gap-6">

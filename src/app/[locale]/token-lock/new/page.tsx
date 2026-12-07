@@ -131,6 +131,7 @@ async function CreateContent({ searchParams }: Pick<Props, "searchParams">) {
           mainnets: t("tools.token-creator.create.details.mainnets"),
           testnets: t("tools.token-creator.create.details.testnets"),
           testnetTag: t("tools.token-creator.create.details.testnetTag"),
+          soonTag: t("tools.token-creator.create.details.soonTag"),
         }}
         help={{
           moreInfo: t.raw("tools.token-lock.create.help.moreInfo") as string,

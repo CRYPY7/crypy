@@ -9,6 +9,7 @@
     "status": {
       "live": "Live",
       "beta": "Beta",
+      "testnet": "Testnet",
       "soon": "Coming soon"
     },
     "arrivesIn": "Planned for milestone {milestone}",
@@ -1822,6 +1823,7 @@
           "mainnets": "Main networks",
           "testnets": "Test networks",
           "testnetTag": "Testnet",
+          "soonTag": "Coming soon",
           "nameInfo": "Letters, numbers, single spaces and . , - _ & ( ) ! ' + : are allowed. Pick a name that can’t easily be confused with an existing project.",
           "symbolInfo": "Wallets and exchanges show the symbol next to amounts, for example \"250 SUN\". It can’t be changed later.",
           "supplyNote": "All of them go to your wallet, or to a wallet you choose in step 2.",
@@ -3249,7 +3251,9 @@
     "faq": "Questions and answers",
     "runsLocally": "Runs in your browser. Nothing you enter is sent anywhere.",
     "favouriteAdd": "Add to my tools",
-    "favouriteRemove": "In my tools"
+    "favouriteRemove": "In my tools",
+    "testnetTitle": "Open on test networks",
+    "testnetText": "Try it now on BNB Chain Testnet and Sepolia with free test coins, which have no value. BNB Chain and Ethereum open soon."
   },
   "toolsDialog": {
     "title": "All tools",

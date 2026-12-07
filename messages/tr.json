@@ -9,6 +9,7 @@
     "status": {
       "live": "Yayında",
       "beta": "Beta",
+      "testnet": "Testnet",
       "soon": "Yakında"
     },
     "arrivesIn": "{milestone} aşamasında planlanıyor",
@@ -1822,6 +1823,7 @@
           "mainnets": "Ana ağlar",
           "testnets": "Test ağları",
           "testnetTag": "Testnet",
+          "soonTag": "Yakında",
           "nameInfo": "Harfler, rakamlar, tek boşluklar ve . , - _ & ( ) ! ' + : kullanılabilir. Mevcut bir projeyle kolayca karıştırılamayacak bir ad seçin.",
           "symbolInfo": "Cüzdanlar ve borsalar sembolü tutarların yanında gösterir, örneğin \"250 SUN\". Daha sonra değiştirilemez.",
           "supplyNote": "Hepsi cüzdanınıza veya 2. adımda seçtiğiniz bir cüzdana gider.",
@@ -3122,7 +3124,9 @@
     "faq": "Sorular ve cevaplar",
     "runsLocally": "Tarayıcınızda çalışır. Girdiğiniz hiçbir şey bir yere gönderilmez.",
     "favouriteAdd": "Araçlarıma ekle",
-    "favouriteRemove": "Araçlarımda"
+    "favouriteRemove": "Araçlarımda",
+    "testnetTitle": "Test ağlarında açık",
+    "testnetText": "Şimdi BNB Chain Testnet ve Sepolia üzerinde, değeri olmayan ücretsiz test coinleriyle deneyin. BNB Chain ve Ethereum yakında açılıyor."
   },
   "toolsDialog": {
     "title": "Tüm araçlar",

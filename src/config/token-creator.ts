@@ -250,6 +250,22 @@ export function lockFor(chain: string): `0x${string}` | null {
   return address === "" ? null : address;
 }
 
+/**
+ * The status of the Token Creator / Add Liquidity ("factory") and Token Lock ("lock") in the tool list: "live" once a
+ * main network has the contract in `tokenCreatorDeployments`, "testnet" while only test networks have it, else "soon".
+ * So opening the main networks tonight is this file only: add the addresses, nothing else changes.
+ */
+export function tcToolStatus(
+  contract: "factory" | "lock",
+  deployments: readonly TokenCreatorDeployment[] = tokenCreatorDeployments,
+): "live" | "testnet" | "soon" {
+  const has = (d: TokenCreatorDeployment) =>
+    contract === "lock" ? d.lock !== "" : d.standardFactory !== "" || d.taxFactory !== "";
+  const deployed = deployments.filter(has);
+  if (deployed.some((d) => !testnetConfig(d.chain))) return "live";
+  return deployed.length > 0 ? "testnet" : "soon";
+}
+
 /** Every configured lock contract, for event reading. */
 export function configuredLocks(): { chain: TcChainKey; address: `0x${string}`; fromBlock: number }[] {
   return tokenCreatorDeployments.flatMap((d) =>

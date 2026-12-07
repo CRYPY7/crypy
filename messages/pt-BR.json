@@ -9,6 +9,7 @@
     "status": {
       "live": "Disponível",
       "beta": "Beta",
+      "testnet": "Testnet",
       "soon": "Em breve"
     },
     "arrivesIn": "Previsto para a etapa {milestone}",
@@ -1822,6 +1823,7 @@
           "mainnets": "Redes principais",
           "testnets": "Redes de teste",
           "testnetTag": "Testnet",
+          "soonTag": "Em breve",
           "nameInfo": "São permitidos letras, números, espaços simples e . , - _ & ( ) ! ' + :. Escolha um nome que não seja fácil de confundir com um projeto existente.",
           "symbolInfo": "Carteiras e exchanges mostram o símbolo ao lado das quantidades, por exemplo \"250 SUN\". Não pode ser mudado depois.",
           "supplyNote": "Todos vão para a sua carteira, ou para uma carteira que você escolher no passo 2.",
@@ -3122,7 +3124,9 @@
     "faq": "Perguntas e respostas",
     "runsLocally": "Funciona no seu navegador. Nada do que você digita é enviado para lugar nenhum.",
     "favouriteAdd": "Adicionar às minhas ferramentas",
-    "favouriteRemove": "Nas minhas ferramentas"
+    "favouriteRemove": "Nas minhas ferramentas",
+    "testnetTitle": "Aberto em redes de teste",
+    "testnetText": "Experimente agora na BNB Chain Testnet e na Sepolia com moedas de teste gratuitas, que não têm valor. BNB Chain e Ethereum abrem em breve."
   },
   "toolsDialog": {
     "title": "Todas as ferramentas",

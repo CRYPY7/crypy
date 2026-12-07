@@ -5,6 +5,8 @@
  * Adding a tool = one entry here + its texts in `messages/en.json` under `tools.<id>`.
  * `status` must stay "soon" until the tool works with real data and has been verified.
  */
+import { tcToolStatus } from "./token-creator";
+
 export const toolCategories = [
   "security",
   "wallet",
@@ -64,7 +66,11 @@ export const toolIds = [
 ] as const;
 export type ToolId = (typeof toolIds)[number];
 
-export type ToolStatus = "live" | "beta" | "soon";
+/**
+ * "testnet": open on test networks only (test coins, no value) while the main networks are coming. Only the Token
+ * Creator, Token Lock and Add Liquidity use it, decided by where CRYPY's contracts are deployed (below).
+ */
+export type ToolStatus = "live" | "beta" | "testnet" | "soon";
 
 export type ToolIconName =
   | "crosshair"
@@ -233,12 +239,24 @@ export const tools: readonly ToolDefinition[] = [
   { id: "tx-preview", category: "security", icon: "scan-eye", status: "live", milestone: "U7", isNew: true },
   // Revenue Phase A (owner decision 2026-12-04): preview free, full list with Pro or scan credits.
   { id: "holder-snapshot", category: "wallet", icon: "users", status: "live", milestone: "revenue-a", isNew: true },
-  // Revenue Phase B: stays "soon" until the factories are deployed and tested on-chain (owner's step).
-  { id: "token-creator", category: "developer", icon: "factory", status: "soon", milestone: "revenue-b" },
-  // Revenue Phase B: stays "soon" until the lock contract is deployed and tested on-chain (owner's step).
-  { id: "token-lock", category: "developer", icon: "lock", status: "soon", milestone: "revenue-b" },
-  // TC-3 (2026-12-07): opens with the Token Creator; until then only on test networks (TOKEN_CREATOR_TESTNETS=on).
-  { id: "add-liquidity", category: "developer", icon: "droplets", status: "soon", milestone: "revenue-b" },
+  // Revenue Phase B (owner decision 2026-12-07): open on test networks now; live as soon as a main-network address is
+  // in config/token-creator.ts (tcToolStatus). The test networks also need TOKEN_CREATOR_TESTNETS=on on the server.
+  {
+    id: "token-creator",
+    category: "developer",
+    icon: "factory",
+    status: tcToolStatus("factory"),
+    milestone: "revenue-b",
+  },
+  { id: "token-lock", category: "developer", icon: "lock", status: tcToolStatus("lock"), milestone: "revenue-b" },
+  // TC-3 (2026-12-07): opens with the Token Creator.
+  {
+    id: "add-liquidity",
+    category: "developer",
+    icon: "droplets",
+    status: tcToolStatus("factory"),
+    milestone: "revenue-b",
+  },
   // X-06 (2026-12-07): browser-only, no data source.
   {
     id: "vesting-calculator",
