@@ -678,7 +678,7 @@ const NOT_FOUND_IS_NOT_FINAL = new Set(["eth_getTransactionByHash", "eth_getTran
 const REFUSAL_MS = 10 * 60_000;
 const refusals = new Map<string, number>();
 const REFUSAL_PATTERN =
-  /archive|missing trie node|pruned|historical state|state (?:is )?not available|header not found|block range|range (?:is )?too (?:large|wide|big)|too many blocks|exceeds? (?:the )?(?:max(?:imum)? )?(?:block )?range|query returned more than|free tier/i;
+  /archive|missing trie node|pruned|historical state|state (?:is )?not available|header not found|block range|range (?:is )?too (?:large|wide|big)|too many blocks|exceeds? (?:the )?(?:max(?:imum)? )?(?:block )?range|range \d+ exceeds limit|query returned more than|free tier/i;
 
 export function noteRefusal(provider: Provider, method: string, error: unknown): void {
   const text = error instanceof Error ? `${error.message} ${(error as { details?: string }).details ?? ""}` : "";

@@ -194,3 +194,37 @@ test.describe("visitor", () => {
     await expect(card).toContainText("CRYPY Pro lists the 20 largest of the 3,000 newest transfers");
   });
 });
+
+// Phase 3 step 7 with live chain data: UNI's Uniswap v4 pools on Ethereum. Hook-free pools paired with a stablecoin or
+// ETH show a price and tested depth; pools with hooks carry the "Hooks" badge and no price. Pro lists up to 10.
+const UNI = "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984";
+test("Market tab lists the token's Uniswap v4 pools (Pro)", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto(`/en/token/ethereum/${UNI}/market`);
+  const card = page.locator("#main").getByTestId("v4-pools");
+  await expect(card.getByRole("heading", { name: "Uniswap v4 pools" })).toBeVisible({ timeout: 90_000 });
+  const rows = card.getByTestId("v4-pool-row");
+  const count = await rows.count();
+  if (count === 0) return await expect(card).toContainText("couldn't be read right now");
+  expect(count).toBeLessThanOrEqual(10);
+  await expect(rows.first()).toHaveAttribute("data-status", "priced");
+  await expect(rows.first()).toContainText(/\$[\d,.]+/);
+  await expect(rows.first()).toContainText("test sale with less than 5% loss");
+  for (const row of await card.locator('[data-status="hooks"]').all()) {
+    await expect(row.getByTestId("v4-pool-hooks")).toHaveText("Hooks");
+    await expect(row).toContainText("doesn't use it for a price");
+  }
+  await expect(card.getByText("Unlock more with CRYPY Pro")).toHaveCount(0);
+});
+
+test.describe("visitor (v4 pools)", () => {
+  test.use(asPlan("visitor"));
+
+  test("free plans see 3 Uniswap v4 pools", async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.goto(`/en/token/ethereum/${UNI}/market`);
+    const card = page.locator("#main").getByTestId("v4-pools");
+    await expect(card.getByRole("heading", { name: "Uniswap v4 pools" })).toBeVisible({ timeout: 90_000 });
+    expect(await card.getByTestId("v4-pool-row").count()).toBeLessThanOrEqual(3);
+  });
+});

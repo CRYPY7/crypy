@@ -19,6 +19,7 @@ import { OtherChains } from "@/components/entity/other-chains";
 import { TokenSecuritySection } from "@/components/entity/token-security";
 import { TokenMarketSection } from "@/components/entity/token-market-section";
 import { LargeTransfersCard } from "@/components/entity/token-large-transfers";
+import { V4PoolsCard } from "@/components/entity/token-v4-pools";
 import { sanitizeTokenText } from "@/lib/chains/sanitize";
 import { TokenStarButton } from "@/components/token-watch/star-button";
 import { MadeWithCrypyLine } from "@/components/entity/made-with-crypy";
@@ -217,6 +218,9 @@ export async function TokenContent({
               symbol={sanitizeTokenText(token.symbol, 12)}
               shown={plan.limits.largeTransfers}
             />
+          </Suspense>
+          <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl border bg-muted/40" />}>
+            <V4PoolsCard chainKey={chain.key} address={checksummed} locale={locale} shown={plan.limits.v4Pools} />
           </Suspense>
         </>
       )}

@@ -5711,6 +5711,26 @@
       "priceNote": "Dollar values use today's price, not the price at the time.",
       "pro": "CRYPY Pro lists the {pro} largest of the {proScanned} newest transfers, not only the top 5 of 1,000.",
       "unavailable": "The transfers couldn't be read right now."
+    },
+    "v4Pools": {
+      "title": "Uniswap v4 pools",
+      "intro": "This token's Uniswap v4 pools: the standard pools without hooks, and pools it was traded in or added to recently.",
+      "introStandard": "This token's standard Uniswap v4 pools without hooks. Its recent trades couldn't be searched just now, so pools with hooks may be missing.",
+      "none": "No Uniswap v4 pools found for this token.",
+      "unavailable": "Uniswap v4 pools couldn't be read right now. Try again later.",
+      "pair": "Paired with {symbol}",
+      "fee": "{fee} fee",
+      "feeDynamic": "Dynamic fee",
+      "hooks": "Hooks",
+      "hooksNote": "Custom code (hooks) runs on every trade in this pool, so CRYPY doesn't use it for a price.",
+      "hooksContract": "Hooks contract",
+      "poolId": "Pool {id}",
+      "depth": "Took a {usd} test sale with less than 5% loss",
+      "thin": "Too thin to price: a $5,000 test sale lost more than 5%.",
+      "untested": "Its test sales couldn't be quoted just now, so it isn't used for a price.",
+      "otherPair": "Paired with a token CRYPY has no US dollar price for, so no price is shown.",
+      "note": "Read directly from the blockchain. A pool's price can differ from what a trade gets, especially in small pools.",
+      "pro": "{count} more pools not shown. Pro lists up to {pro}."
     }
   },
   "wallet": {
@@ -8962,6 +8982,7 @@
       "tokenWatchItems": "Tokens in your token watchlist",
       "safeTransactions": "Safe multisig transactions (pending and past)",
       "largeTransfers": "Largest transfers listed (token page)",
+      "v4Pools": "Uniswap v4 pools listed (token page)",
       "largeTransferAlerts": "Tokens with the large-transfer alert",
       "portfolioHistoryDays": "Portfolio history (days)",
       "realizedPnlDays": "Profit and loss taken (days)"

@@ -6,6 +6,7 @@ import type { GasFacts } from "@/lib/gas/compute";
 import type { ControlHistory } from "@/lib/security/control-history";
 import type { MintHistory } from "@/lib/security/mints";
 import type { LargeTransfers } from "@/lib/security/large-transfers";
+import type { V4Pools } from "@/lib/security/v4-pools";
 import type { DeployerInfo } from "@/lib/security/deployer";
 import type { CodeFingerprint } from "@/lib/security/code-fingerprint";
 import type { SafeInfo } from "@/lib/safe/types";
@@ -514,6 +515,8 @@ export interface ChainFamilyAdapter {
   getMints?(chain: ChainConfig, address: string): Promise<MintHistory>;
   /** The largest of a token's newest transfers (F-125), from 1 to 3 pages; chains with the tokenSecurity capability. */
   getLargeTransfers?(chain: ChainConfig, address: string, pages: number): Promise<LargeTransfers>;
+  /** A token's Uniswap v4 pools (F-105, step 7); null on chains without Uniswap v4. */
+  getV4Pools?(chain: ChainConfig, address: string): Promise<V4Pools | null>;
   /** Who created a contract (F-069); chains with the tokenSecurity capability. */
   getDeployer?(chain: ChainConfig, address: string): Promise<DeployerInfo>;
   /** The contract's code fingerprint for the scam-clone check (F-193); "no-code" for wallets, null if too small. */

@@ -5584,6 +5584,26 @@
       "priceNote": "Giá trị đô la dùng giá hôm nay, không phải giá tại thời điểm đó.",
       "pro": "CRYPY Pro liệt kê {pro} giao dịch lớn nhất trong {proScanned} giao dịch chuyển mới nhất, không chỉ 5 giao dịch lớn nhất trong 1.000.",
       "unavailable": "Hiện không đọc được các giao dịch chuyển."
+    },
+    "v4Pools": {
+      "title": "Pool Uniswap v4",
+      "intro": "Các pool Uniswap v4 của token này: các pool tiêu chuẩn không có hook, và các pool mà token gần đây được giao dịch hoặc thêm vào.",
+      "introStandard": "Các pool Uniswap v4 tiêu chuẩn không có hook của token này. Hiện không tìm được các giao dịch gần đây, nên có thể thiếu các pool có hook.",
+      "none": "Không tìm thấy pool Uniswap v4 nào cho token này.",
+      "unavailable": "Hiện không đọc được các pool Uniswap v4. Vui lòng thử lại sau.",
+      "pair": "Ghép cặp với {symbol}",
+      "fee": "Phí {fee}",
+      "feeDynamic": "Phí động",
+      "hooks": "Hook",
+      "hooksNote": "Mã tùy chỉnh (hook) chạy trong mỗi giao dịch của pool này, nên CRYPY không dùng nó để lấy giá.",
+      "hooksContract": "Hợp đồng hook",
+      "poolId": "Pool {id}",
+      "depth": "Đã nhận một lệnh bán thử {usd} với mức lỗ dưới 5%",
+      "thin": "Quá mỏng để định giá: lệnh bán thử 5.000 $ lỗ hơn 5%.",
+      "untested": "Hiện không báo giá được các lệnh bán thử, nên pool này không được dùng để lấy giá.",
+      "otherPair": "Ghép cặp với một token mà CRYPY không có giá đô la Mỹ, nên không hiển thị giá.",
+      "note": "Đọc trực tiếp từ blockchain. Giá của một pool có thể khác với giá một giao dịch nhận được, nhất là ở các pool nhỏ.",
+      "pro": "Còn {count} pool chưa hiển thị. Pro liệt kê tới {pro} pool."
     }
   },
   "wallet": {
@@ -8570,6 +8590,7 @@
       "tokenWatchItems": "Token trong danh sách theo dõi token",
       "safeTransactions": "Giao dịch đa chữ ký Safe (đang chờ và đã qua)",
       "largeTransfers": "Các giao dịch chuyển lớn nhất được liệt kê (trang token)",
+      "v4Pools": "Số pool Uniswap v4 được liệt kê (trang token)",
       "largeTransferAlerts": "Token có cảnh báo giao dịch chuyển lớn",
       "portfolioHistoryDays": "Lịch sử danh mục (ngày)",
       "realizedPnlDays": "Lãi và lỗ đã chốt (ngày)"

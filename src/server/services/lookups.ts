@@ -12,6 +12,7 @@ import type { SecurityReport } from "@/lib/security/types";
 import type { ControlHistory } from "@/lib/security/control-history";
 import type { MintHistory } from "@/lib/security/mints";
 import type { LargeTransfers } from "@/lib/security/large-transfers";
+import type { V4Pools } from "@/lib/security/v4-pools";
 import type { DeployerInfo } from "@/lib/security/deployer";
 import type { SafeInfo } from "@/lib/safe/types";
 import type { TimelockInfo } from "@/lib/timelock/types";
@@ -218,6 +219,18 @@ export async function cachedLargeTransfers(
   if (!parsed || parsed.checksumValid === false) return null;
   const read = found.adapter.getLargeTransfers.bind(found.adapter);
   return runHeavy(() => read(found.chain, parsed.normalized, pages), "page");
+}
+
+/** A token's Uniswap v4 pools (step 7), cached 10 minutes; null on chains without Uniswap v4. */
+export async function cachedV4Pools(chainKey: string, address: string): Promise<V4Pools | null> {
+  "use cache";
+  cacheLife({ stale: 120, revalidate: 600, expire: 1_800 });
+  const found = adapterFor(chainKey);
+  if (!found?.adapter.getV4Pools || !found.chain.capabilities.tokenSecurity) return null;
+  const parsed = found.adapter.parseAddress(address);
+  if (!parsed || parsed.checksumValid === false) return null;
+  const read = found.adapter.getV4Pools.bind(found.adapter);
+  return runHeavy(() => read(found.chain, parsed.normalized), "page");
 }
 
 /** Who created a contract (F-069), cached 1 day (it never changes; other contracts by the same wallet rarely). */

@@ -97,6 +97,53 @@ Last updated: 2026-12-07
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
 
+## Phase 3 step 7: Uniswap v4 pools (F-105, Free, limited) 2026-12-07 (branch `next-features`, local, not pushed)
+
+- **What it does:**
+  - **Prices:** tokens that no Uniswap v2 / v3 (or PancakeSwap) pool could price now get a price from a Uniswap v4
+    pool. Only hook-free pools with the standard fee settings, paired with a stablecoin or the chain's coin, are used.
+    This runs only for tokens still without a price, so it adds no cost to tokens priced before.
+  - **Token page, Market tab:** a new "Uniswap v4 pools" card lists the token's v4 pools. It shows the paired currency,
+    the fee, and the price and tested depth of hook-free pools.
+  - **Hooked pools:** pools with hooks get a "Hooks" badge, the hooks contract (linked) and the line "custom code
+    runs on every trade in this pool, so CRYPY doesn't use it for a price". They are never priced.
+- **How a pool is found:**
+  - The standard hook-free pools are found by computing their pool ids.
+  - Pools the token traded in recently come from its newest transfers to or from the PoolManager and the PoolManager
+    events in those transactions.
+  - Each pool's settings come from its Initialize event or the PositionManager, and are checked against the pool id.
+    Pools the PositionManager doesn't know (common with hooks) get one Initialize log search by pool id.
+- **Depth test:** v4 pools have no balance of their own, so the V4Quoter simulates selling $5,000, $50,000 and
+  $500,000 of the paired currency into the pool. The largest sale that loses less than 5% is the pool's depth.
+  A pool that can't take $5,000 that way is "too thin to price". When the test sales can't be quoted at all (a
+  provider error), the pool says so instead of being called thin.
+- **Networks:** Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism and Avalanche (Uniswap's official
+  deployments; a live test checks each chain's StateView, PositionManager and V4Quoter report the same PoolManager).
+- **Level: Free, limited.** Free plans list 3 pools and Pro lists up to 10. Pools with hooks are sorted right after
+  the priced ones, so a free list still shows the warning. New plan limit `v4Pools` (3 / 3 / 10), with a row on the
+  Pro page in all 7 languages.
+- **API cost** (cached 10 minutes per token): 2 transfer-index pages (240 CU) or 2 log searches over the last 3,000
+  blocks, up to 6 receipts, at most 1 more log search, and 3 to 4 multicalls. The quote probes go in small batches of
+  about 6, because one provider refused a single call holding dozens of quotes. No paid API.
+- **Provider fix:** an Infura answer "range … exceeds limit of 10000" is now treated as a refusal, so the request moves
+  on to the next provider instead of failing.
+- **Tests:**
+  - Unit `uniswap-v4.test.ts` (9, fixed answers): real pool ids, key order, prices from sqrtPriceX96, depth from
+    probes, list order, fee percentages.
+  - Live `uniswap-v4-live.test.ts` (5, all passed):
+    - deployments on 7 chains;
+    - Ethereum ETH–USDC;
+    - recent pools on Base and Ethereum;
+    - WBTC, UNI and LINK priced from v4 within 0.2% of the v2 / v3 price;
+    - UNI's pool list priced, and a fresh Base pool with hooks found and labelled without a price.
+  - e2e `token-market.spec.ts`: UNI's pools on the Market tab (Pro up to 10, the first one priced, hooked rows
+    labelled), and free plans see at most 3.
+- **Checks run:** typecheck, lint, unit (1,254 passed), build, e2e token-market + foundation + languages + pro +
+  plan-limits (82 passed). CSS unchanged at 84,478 bytes.
+- **Known limits:** only pools the token traded in recently (newest 20 transfers each way) or the standard hook-free
+  pools are found; an older pool with hooks and no recent trades isn't listed. Dynamic-fee pools show their current
+  fee.
+
 ## Phase 3 step 6b: Realized profit and loss (F-097, Pro with a free 7-day preview) 2026-12-07 (branch `next-features`, local, not pushed)
 
 - **What it does:** a new "Profit and loss taken" panel on the Portfolio. One click reads what the saved wallets

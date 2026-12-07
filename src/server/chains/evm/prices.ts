@@ -3,6 +3,7 @@ import { type Hex, type PublicClient, erc20Abi, getAddress, zeroAddress } from "
 import { type ChainConfig, getChain } from "@/config/chains";
 import { type ChainDex, type DexConfig, type QuoteToken, chainDex } from "./dex";
 import { isConcentrated, poolQueries, priceCall } from "./pool-lookup";
+import { v4Prices } from "./v4-prices";
 
 /**
  * CRYPY's own price engine (zero-API-cost rule): USD prices read from DEX pools on-chain.
@@ -12,7 +13,8 @@ import { isConcentrated, poolQueries, priceCall } from "./pool-lookup";
  * Stablecoins anchor $1; the wrapped native coin is priced from its stablecoin pools first.
  * A pool with less than MIN_DEPTH_USD of quote tokens is ignored, so tiny scam pools can't set a price.
  * Two multicall rounds in total, whatever the number of tokens: (1) find pools for the native coin and every token,
- * plus any unknown token decimals; (2) read all pools. The native coin's price is computed first from the same
+ * plus any unknown token decimals; (2) read all pools. Tokens still without a price then get a third round: Uniswap
+ * v4's hook-free pools, depth-tested with the v4 quoter (v4-prices.ts). The native coin's price is computed first from the same
  * readings, then used for tokens quoted in the wrapped native coin.
  */
 export const MIN_DEPTH_USD = 5_000;
@@ -257,5 +259,11 @@ export async function getOnchainPrices(
   if (native) result.set(wrappedKey, native);
   const tokenReadings = readings.filter((r) => r.candidate.token.address.toLowerCase() !== wrappedKey);
   for (const [key, quote] of bestPrices(tokenReadings, quoteUsd)) result.set(key, quote);
+  // Round 3, only for tokens still without a price: Uniswap v4's hook-free pools (see v4-prices.ts).
+  const unpriced = toPrice.filter((t) => t.decimals >= 0 && !result.has(t.address.toLowerCase()));
+  if (unpriced.length > 0) {
+    const v4 = await v4Prices(client, chain, unpriced, quoteUsd, blockNumber).catch(() => new Map());
+    for (const [key, quote] of v4) result.set(key, quote);
+  }
   return { native, tokens: result };
 }

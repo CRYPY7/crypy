@@ -5584,6 +5584,26 @@
       "priceNote": "Los valores en dólares usan el precio de hoy, no el de ese momento.",
       "pro": "CRYPY Pro muestra las {pro} más grandes de las {proScanned} transferencias más recientes, no solo las 5 mayores de 1.000.",
       "unavailable": "No se pudieron leer las transferencias en este momento."
+    },
+    "v4Pools": {
+      "title": "Pools de Uniswap v4",
+      "intro": "Los pools de Uniswap v4 de este token: los pools estándar sin hooks y los pools en los que se negoció o se añadió recientemente.",
+      "introStandard": "Los pools estándar de Uniswap v4 sin hooks de este token. No se pudieron buscar sus operaciones recientes ahora, así que pueden faltar pools con hooks.",
+      "none": "No se encontraron pools de Uniswap v4 para este token.",
+      "unavailable": "No se pudieron leer los pools de Uniswap v4 en este momento. Inténtalo más tarde.",
+      "pair": "Emparejado con {symbol}",
+      "fee": "Comisión del {fee}",
+      "feeDynamic": "Comisión dinámica",
+      "hooks": "Hooks",
+      "hooksNote": "Código personalizado (hooks) se ejecuta en cada operación de este pool, así que CRYPY no lo usa para un precio.",
+      "hooksContract": "Contrato de hooks",
+      "poolId": "Pool {id}",
+      "depth": "Aceptó una venta de prueba de {usd} con menos del 5 % de pérdida",
+      "thin": "Demasiado pequeño para dar precio: una venta de prueba de 5000 $ perdió más del 5 %.",
+      "untested": "No se pudieron cotizar sus ventas de prueba en este momento, así que no se usa para un precio.",
+      "otherPair": "Emparejado con un token del que CRYPY no tiene precio en dólares, así que no se muestra precio.",
+      "note": "Leído directamente de la blockchain. El precio de un pool puede diferir de lo que obtiene una operación, sobre todo en pools pequeños.",
+      "pro": "{count} pools más sin mostrar. Pro muestra hasta {pro}."
     }
   },
   "wallet": {
@@ -8570,6 +8590,7 @@
       "tokenWatchItems": "Tokens en tu lista de seguimiento de tokens",
       "safeTransactions": "Transacciones de multifirma Safe (pendientes y pasadas)",
       "largeTransfers": "Transferencias más grandes listadas (página del token)",
+      "v4Pools": "Pools de Uniswap v4 listados (página del token)",
       "largeTransferAlerts": "Tokens con alerta de transferencias grandes",
       "portfolioHistoryDays": "Historial de la cartera (días)",
       "realizedPnlDays": "Ganancias y pérdidas realizadas (días)"

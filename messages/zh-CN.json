@@ -5584,6 +5584,26 @@
       "priceNote": "美元价值按今天的价格计算,而非转账当时的价格。",
       "pro": "CRYPY Pro 列出最新 {proScanned} 笔转账中最大的 {pro} 笔,而不只是 1,000 笔中的前 5 笔。",
       "unavailable": "暂时无法读取转账。"
+    },
+    "v4Pools": {
+      "title": "Uniswap v4 池",
+      "intro": "该代币的 Uniswap v4 池:不带 hooks 的标准池,以及最近有交易或添加流动性的池。",
+      "introStandard": "该代币不带 hooks 的标准 Uniswap v4 池。暂时无法搜索其最近的交易,因此可能缺少带 hooks 的池。",
+      "none": "未找到该代币的 Uniswap v4 池。",
+      "unavailable": "暂时无法读取 Uniswap v4 池,请稍后再试。",
+      "pair": "与 {symbol} 配对",
+      "fee": "{fee} 手续费",
+      "feeDynamic": "动态手续费",
+      "hooks": "Hooks",
+      "hooksNote": "该池的每笔交易都会运行自定义代码(hooks),因此 CRYPY 不用它来计算价格。",
+      "hooksContract": "Hooks 合约",
+      "poolId": "池 {id}",
+      "depth": "以低于 5% 的损失承接了 {usd} 的测试卖出",
+      "thin": "太浅,无法定价:5,000 美元的测试卖出损失超过 5%。",
+      "untested": "暂时无法为测试卖出报价,因此不用它来计算价格。",
+      "otherPair": "配对代币在 CRYPY 没有美元价格,因此不显示价格。",
+      "note": "直接从区块链读取。池的价格可能与实际交易所得不同,小池尤其如此。",
+      "pro": "还有 {count} 个池未显示。Pro 最多列出 {pro} 个。"
     }
   },
   "wallet": {
@@ -8570,6 +8590,7 @@
       "tokenWatchItems": "代币关注列表中的代币",
       "safeTransactions": "Safe 多签交易（待处理和历史）",
       "largeTransfers": "列出的最大转账(代币页面)",
+      "v4Pools": "列出的 Uniswap v4 池(代币页面)",
       "largeTransferAlerts": "开启大额转账提醒的代币",
       "portfolioHistoryDays": "投资组合历史(天)",
       "realizedPnlDays": "已实现盈亏（天）"
