@@ -18,6 +18,8 @@ import { localePath, toolPath } from "@/lib/routes";
 import { OtherChains } from "@/components/entity/other-chains";
 import { TokenSecuritySection } from "@/components/entity/token-security";
 import { TokenMarketSection } from "@/components/entity/token-market-section";
+import { LargeTransfersCard } from "@/components/entity/token-large-transfers";
+import { sanitizeTokenText } from "@/lib/chains/sanitize";
 import { TokenStarButton } from "@/components/token-watch/star-button";
 import { MadeWithCrypyLine } from "@/components/entity/made-with-crypy";
 import { TokenLocksSection } from "@/components/entity/token-locks";
@@ -198,7 +200,25 @@ export async function TokenContent({
           />
         </Suspense>
       ) : (
-        <TokenMarketSection chainKey={chain.key} address={checksummed} locale={locale} view={plan.limits.marketView} />
+        <>
+          <TokenMarketSection
+            chainKey={chain.key}
+            address={checksummed}
+            locale={locale}
+            view={plan.limits.marketView}
+          />
+          <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl border bg-muted/40" />}>
+            <LargeTransfersCard
+              chainKey={chain.key}
+              address={checksummed}
+              locale={locale}
+              supply={token.totalSupply.raw}
+              decimals={token.decimals}
+              symbol={sanitizeTokenText(token.symbol, 12)}
+              shown={plan.limits.largeTransfers}
+            />
+          </Suspense>
+        </>
       )}
 
       <Link

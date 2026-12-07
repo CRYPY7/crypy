@@ -49,6 +49,7 @@ const GROUPS: { id: "checks" | "scanning" | "tracking" | "exports"; rows: (keyof
       "fullDetails",
       "activityRows",
       "topHolders",
+      "largeTransfers",
       "scamClones",
       "approvalHistoriesPerDay",
       "txPreviewsPerDay",

@@ -5567,6 +5567,23 @@
       },
       "note": "Adlar, CRYPY'nin kendi borsa ve bilinen sözleşme listelerinden ve herkese açık dolandırıcılık listelerinden gelir. Adı olmayan bir adres yalnızca bilinmiyordur; iyi ya da kötü değildir. Spam token'lar hariç tutulur.",
       "pro": "CRYPY Pro, yalnızca ilk 3'ü değil, geçmişin ilk sayfasının tamamından 20'ye kadar karşı taraf ve uygulama gösterir."
+    },
+    "largeTransfers": {
+      "title": "En büyük son transferler",
+      "intro": "Bu tokenin transfer geçmişindeki en yeni {count} transferin en büyükleri.",
+      "introRecent": "Son {blocks} bloktaki en büyük transferler ({count} transfer).",
+      "none": "Bunlar arasında iki adres arasında transfer yok.",
+      "share": "arzın {share} kadarı",
+      "usd": "≈ {usd}",
+      "from": "Gönderen",
+      "to": "Alıcı",
+      "unknown": "Bilinmeyen cüzdan",
+      "tx": "İşlem",
+      "dateUnknown": "Tarih bilinmiyor",
+      "note": "Etiketler CRYPY'nin kendi listelerinden gelir: havuzlar, kilit sözleşmeleri, borsa cüzdanları (her borsanın yayımladığı listeden) ve bilinen sözleşmeler. Bilinmeyen bir cüzdan yalnızca bilinmiyordur; iyi ya da kötü değildir. Bir borsaya büyük bir transfer satıştan önce gelebilir, ama kanıt değildir.",
+      "priceNote": "Dolar değerleri o anki fiyatı değil, bugünkü fiyatı kullanır.",
+      "pro": "CRYPY Pro, 1.000 transferin en büyük 5'i yerine en yeni {proScanned} transferin en büyük {pro} tanesini listeler.",
+      "unavailable": "Transferler şu anda okunamadı."
     }
   },
   "wallet": {
@@ -8451,7 +8468,8 @@
       "siteChecksPerDay": "Günlük site kontrolü",
       "watchEveryMinutes": "İzlenen cüzdanların kontrolü",
       "tokenWatchItems": "Token izleme listenizdeki tokenler",
-      "safeTransactions": "Safe çoklu imza işlemleri (bekleyen ve geçmiş)"
+      "safeTransactions": "Safe çoklu imza işlemleri (bekleyen ve geçmiş)",
+      "largeTransfers": "Listelenen en büyük transferler (token sayfası)"
     },
     "yes": "Dahil",
     "no": "Dahil değil",

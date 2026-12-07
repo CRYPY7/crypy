@@ -5694,6 +5694,23 @@
       },
       "note": "Names come from CRYPY's own lists of exchanges and known contracts, and from public scam lists. An address without a name is simply unknown, not good or bad. Spam tokens are left out.",
       "pro": "CRYPY Pro shows up to 20 counterparties and apps from the full first page of history, not only the top 3."
+    },
+    "largeTransfers": {
+      "title": "Largest recent transfers",
+      "intro": "The largest of this token's {count} newest transfers, from its transfer history.",
+      "introRecent": "The largest transfers in the last {blocks} blocks ({count} transfers).",
+      "none": "No transfers between two addresses among these.",
+      "share": "{share} of supply",
+      "usd": "≈ {usd}",
+      "from": "From",
+      "to": "To",
+      "unknown": "Unknown wallet",
+      "tx": "Transaction",
+      "dateUnknown": "Date unknown",
+      "note": "Labels come from CRYPY's own lists: pools, lock contracts, exchange wallets (from each exchange's published list) and known contracts. An unknown wallet is only unknown, not good or bad. A big move to an exchange can come before a sale, but it isn't proof.",
+      "priceNote": "Dollar values use today's price, not the price at the time.",
+      "pro": "CRYPY Pro lists the {pro} largest of the {proScanned} newest transfers, not only the top 5 of 1,000.",
+      "unavailable": "The transfers couldn't be read right now."
     }
   },
   "wallet": {
@@ -8843,7 +8860,8 @@
       "siteChecksPerDay": "Site checks a day",
       "watchEveryMinutes": "Watched wallets checked",
       "tokenWatchItems": "Tokens in your token watchlist",
-      "safeTransactions": "Safe multisig transactions (pending and past)"
+      "safeTransactions": "Safe multisig transactions (pending and past)",
+      "largeTransfers": "Largest transfers listed (token page)"
     },
     "yes": "Included",
     "no": "Not included",

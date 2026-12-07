@@ -5567,6 +5567,23 @@
       },
       "note": "名称来自 CRYPY 自己的交易所和已知合约列表，以及公开的诈骗名单。没有名称的地址只是未知，不代表好或坏。垃圾代币已排除。",
       "pro": "CRYPY Pro 根据整页历史显示最多 20 个往来对象和应用，而不只是前 3 个。"
+    },
+    "largeTransfers": {
+      "title": "近期最大转账",
+      "intro": "根据转账历史,此代币最新 {count} 笔转账中金额最大的几笔。",
+      "introRecent": "最近 {blocks} 个区块中的最大转账(共 {count} 笔)。",
+      "none": "其中没有两个地址之间的转账。",
+      "share": "占供应量 {share}",
+      "usd": "≈ {usd}",
+      "from": "发送方",
+      "to": "接收方",
+      "unknown": "未知钱包",
+      "tx": "交易",
+      "dateUnknown": "日期未知",
+      "note": "标签来自 CRYPY 自己的列表:流动性池、锁仓合约、交易所钱包(来自各交易所公布的列表)和已知合约。未知钱包只是未知,无所谓好坏。大额转入交易所可能发生在卖出之前,但并非证据。",
+      "priceNote": "美元价值按今天的价格计算,而非转账当时的价格。",
+      "pro": "CRYPY Pro 列出最新 {proScanned} 笔转账中最大的 {pro} 笔,而不只是 1,000 笔中的前 5 笔。",
+      "unavailable": "暂时无法读取转账。"
     }
   },
   "wallet": {
@@ -8451,7 +8468,8 @@
       "siteChecksPerDay": "每日网站检查",
       "watchEveryMinutes": "关注钱包的检查频率",
       "tokenWatchItems": "代币关注列表中的代币",
-      "safeTransactions": "Safe 多签交易（待处理和历史）"
+      "safeTransactions": "Safe 多签交易（待处理和历史）",
+      "largeTransfers": "列出的最大转账(代币页面)"
     },
     "yes": "包含",
     "no": "不包含",

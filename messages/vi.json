@@ -5567,6 +5567,23 @@
       },
       "note": "Tên lấy từ danh sách riêng của CRYPY về sàn giao dịch và hợp đồng đã biết, cùng các danh sách lừa đảo công khai. Địa chỉ không có tên chỉ đơn giản là chưa biết, không tốt cũng không xấu. Token rác được loại bỏ.",
       "pro": "CRYPY Pro hiển thị tới 20 đối tác và ứng dụng từ toàn bộ trang lịch sử đầu tiên, không chỉ 3 mục đầu."
+    },
+    "largeTransfers": {
+      "title": "Các giao dịch chuyển lớn gần đây",
+      "intro": "Các giao dịch lớn nhất trong {count} giao dịch chuyển mới nhất của token này, theo lịch sử chuyển.",
+      "introRecent": "Các giao dịch chuyển lớn nhất trong {blocks} khối gần nhất ({count} giao dịch).",
+      "none": "Không có giao dịch chuyển nào giữa hai địa chỉ trong nhóm này.",
+      "share": "{share} tổng cung",
+      "usd": "≈ {usd}",
+      "from": "Từ",
+      "to": "Đến",
+      "unknown": "Ví chưa rõ",
+      "tx": "Giao dịch",
+      "dateUnknown": "Không rõ ngày",
+      "note": "Nhãn lấy từ danh sách riêng của CRYPY: pool, hợp đồng khóa, ví sàn giao dịch (từ danh sách do mỗi sàn công bố) và hợp đồng đã biết. Ví chưa rõ chỉ là chưa rõ, không tốt cũng không xấu. Một lượng lớn chuyển vào sàn có thể xảy ra trước khi bán, nhưng không phải bằng chứng.",
+      "priceNote": "Giá trị đô la dùng giá hôm nay, không phải giá tại thời điểm đó.",
+      "pro": "CRYPY Pro liệt kê {pro} giao dịch lớn nhất trong {proScanned} giao dịch chuyển mới nhất, không chỉ 5 giao dịch lớn nhất trong 1.000.",
+      "unavailable": "Hiện không đọc được các giao dịch chuyển."
     }
   },
   "wallet": {
@@ -8451,7 +8468,8 @@
       "siteChecksPerDay": "Lượt kiểm tra trang web mỗi ngày",
       "watchEveryMinutes": "Tần suất kiểm tra ví đang giám sát",
       "tokenWatchItems": "Token trong danh sách theo dõi token",
-      "safeTransactions": "Giao dịch đa chữ ký Safe (đang chờ và đã qua)"
+      "safeTransactions": "Giao dịch đa chữ ký Safe (đang chờ và đã qua)",
+      "largeTransfers": "Các giao dịch chuyển lớn nhất được liệt kê (trang token)"
     },
     "yes": "Có",
     "no": "Không có",

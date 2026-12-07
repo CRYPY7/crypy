@@ -11,6 +11,7 @@ import { evaluate } from "@/lib/security/evaluate";
 import type { SecurityReport } from "@/lib/security/types";
 import type { ControlHistory } from "@/lib/security/control-history";
 import type { MintHistory } from "@/lib/security/mints";
+import type { LargeTransfers } from "@/lib/security/large-transfers";
 import type { DeployerInfo } from "@/lib/security/deployer";
 import type { SafeInfo } from "@/lib/safe/types";
 import type { TimelockInfo } from "@/lib/timelock/types";
@@ -198,6 +199,25 @@ export async function cachedMints(chainKey: string, address: string): Promise<Mi
   const parsed = found.adapter.parseAddress(address);
   if (!parsed || parsed.checksumValid === false) return null;
   return found.adapter.getMints.bind(found.adapter)(found.chain, parsed.normalized);
+}
+
+/**
+ * The largest of a token's newest transfers (F-125), cached 5 minutes per page count (1 for free plans, 3 for Pro), so
+ * a busy token page costs at most one read of each size per 5 minutes however many people open it.
+ */
+export async function cachedLargeTransfers(
+  chainKey: string,
+  address: string,
+  pages: 1 | 3,
+): Promise<LargeTransfers | null> {
+  "use cache";
+  cacheLife({ stale: 120, revalidate: 300, expire: 900 });
+  const found = adapterFor(chainKey);
+  if (!found?.adapter.getLargeTransfers || !found.chain.capabilities.tokenSecurity) return null;
+  const parsed = found.adapter.parseAddress(address);
+  if (!parsed || parsed.checksumValid === false) return null;
+  const read = found.adapter.getLargeTransfers.bind(found.adapter);
+  return runHeavy(() => read(found.chain, parsed.normalized, pages), "page");
 }
 
 /** Who created a contract (F-069), cached 1 day (it never changes; other contracts by the same wallet rarely). */

@@ -6,6 +6,7 @@ import { getEvmGas } from "./gas";
 import { getEvmTokenSecurity } from "./security/token-security";
 import { getEvmControlHistory } from "./control-history";
 import { getEvmMints } from "./mints";
+import { getEvmLargeTransfers } from "./large-transfers";
 import { getEvmDeployer } from "./deployer";
 import { getEvmSafe } from "./safe";
 import { getEvmContactContracts } from "./contact-contracts";
@@ -181,6 +182,10 @@ export const evmAdapter: ChainFamilyAdapter = {
 
   getMints(chain, address) {
     return getEvmMints(chain, address);
+  },
+
+  getLargeTransfers(chain, address, pages) {
+    return getEvmLargeTransfers(chain, address, pages);
   },
 
   getDeployer(chain, address) {

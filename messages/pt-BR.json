@@ -5567,6 +5567,23 @@
       },
       "note": "Os nomes vêm das listas próprias da CRYPY de exchanges e contratos conhecidos, e de listas públicas de golpes. Um endereço sem nome é apenas desconhecido, nem bom nem ruim. Tokens de spam ficam de fora.",
       "pro": "O CRYPY Pro mostra até 20 contrapartes e apps de toda a primeira página do histórico, não só as 3 principais."
+    },
+    "largeTransfers": {
+      "title": "Maiores transferências recentes",
+      "intro": "As maiores entre as {count} transferências mais recentes deste token, pelo histórico de transferências.",
+      "introRecent": "As maiores transferências nos últimos {blocks} blocos ({count} transferências).",
+      "none": "Nenhuma transferência entre dois endereços neste grupo.",
+      "share": "{share} do fornecimento",
+      "usd": "≈ {usd}",
+      "from": "De",
+      "to": "Para",
+      "unknown": "Carteira desconhecida",
+      "tx": "Transação",
+      "dateUnknown": "Data desconhecida",
+      "note": "Os rótulos vêm das listas próprias da CRYPY: pools, contratos de bloqueio, carteiras de corretoras (da lista publicada por cada corretora) e contratos conhecidos. Uma carteira desconhecida é apenas desconhecida, nem boa nem ruim. Um movimento grande para uma corretora pode vir antes de uma venda, mas não é prova.",
+      "priceNote": "Os valores em dólar usam o preço de hoje, não o da época.",
+      "pro": "O CRYPY Pro lista as {pro} maiores entre as {proScanned} transferências mais recentes, não só as 5 maiores de 1.000.",
+      "unavailable": "Não foi possível ler as transferências agora."
     }
   },
   "wallet": {
@@ -8451,7 +8468,8 @@
       "siteChecksPerDay": "Verificações de sites por dia",
       "watchEveryMinutes": "Verificação das carteiras monitoradas",
       "tokenWatchItems": "Tokens na sua lista de tokens",
-      "safeTransactions": "Transações de multisig Safe (pendentes e passadas)"
+      "safeTransactions": "Transações de multisig Safe (pendentes e passadas)",
+      "largeTransfers": "Maiores transferências listadas (página do token)"
     },
     "yes": "Incluído",
     "no": "Não incluído",

@@ -97,6 +97,27 @@ Last updated: 2026-12-07
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
 
+## Phase 3 step 4b: Large transfers on the token page (F-125) 2026-12-07 (branch `next-features`, local, not pushed)
+
+- **What it does:** the token page's Market tab lists the largest of the token's newest transfers: amount, share of
+  supply, US dollar value at today's price (said so), date, a transaction link, and both sides labelled from CRYPY's
+  own lists (pool, lock contract, exchange wallet, known contract, burn address, the token itself) or "Unknown wallet".
+  Mints and burns are left to the mints card. Text says a big move to an exchange "can come before a sale, but it
+  isn't proof".
+- **Data and API cost:** Alchemy's transfer index, newest first, 1,000 a page: free plans 1 page (120 CU), Pro 3 pages
+  (360 CU); pool labels need a few `eth_call`s on free nodes; the price comes from the existing 5-minute quote cache.
+  Cached 5 minutes per token and page count, and run through the heavy-work queue. Without Alchemy: the last 1,000
+  blocks' Transfer events from free nodes (at most 5,000 events), said on the card.
+- **Level (Free, limited):** visitors and free accounts see the 5 largest of the newest 1,000 with a Pro note; Pro sees
+  the 20 largest of the newest 3,000. New plan limit `largeTransfers` (5 / 5 / 20), shown on the Pro page.
+- **Refactor:** the address labels used by Holder Snapshot moved to `server/chains/evm/security/address-labels.ts`
+  so both features use the same rules.
+- **Texts:** 7 languages. CSS 84,445 bytes (+80; 82 KB rounded, within budget).
+- **Tests:** unit `tests/unit/large-transfers.test.ts` (untrusted rows, ranking, pages, dollar values); live e2e in
+  `token-market.spec.ts` for Pro (up to 20, labels, transaction links, no Pro note) and visitors (at most 5, Pro note).
+- **Checks:** typecheck, lint, unit tests (1,213 passed) and build pass; e2e token-market, foundation, languages and
+  plan-limits pass (token-market 8 passed after a fix to tiny shares showing as 0%).
+
 ## Phase 3 step 4a: Whale list (F-127) 2026-12-07 (branch `next-features`, local, not pushed)
 
 - **What it does:** on the token page's Top holders card and in Holder Snapshot, unlabelled wallets holding 1% or more

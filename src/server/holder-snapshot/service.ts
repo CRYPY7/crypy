@@ -2,12 +2,10 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import { type PublicClient, erc20Abi, getAddress } from "viem";
 import { type ChainConfig, getChain } from "@/config/chains";
-import { exchangeWallet } from "@/config/exchange-wallets";
-import { burnAddresses, knownContract } from "@/config/known-contracts";
+import { burnAddresses } from "@/config/known-contracts";
 import { accountTypes } from "@/lib/batch-scan/read";
 import { type HolderCharts, HolderGrowth, dayOf, distribution } from "@/lib/holder-snapshot/charts";
 import {
-  type HolderLabel,
   type HolderRow,
   type RawTransfer,
   type SnapshotSummary,
@@ -26,8 +24,7 @@ import {
   getEvmClient,
   recordUsage,
 } from "@/server/chains/evm/providers";
-import { lockerAt } from "@/server/chains/evm/security/lockers";
-import { findPools } from "@/server/chains/evm/security/pools";
+import { addressLabels } from "@/server/chains/evm/security/address-labels";
 import { evmTokenDetails } from "@/server/chains/evm/token-details";
 import { discardBody } from "@/server/http/discard";
 import { limitedFetch } from "@/server/http/limit";
@@ -287,7 +284,7 @@ async function runJob(job: Job): Promise<void> {
         ranked = rankHolders(balances);
       }
     }
-    const labels = await labelsFor(
+    const labels = await addressLabels(
       chain,
       job.token,
       ranked.slice(0, TYPE_MAX).map((h) => h.address),
@@ -446,34 +443,6 @@ async function typesAt(client: PublicClient, addresses: string[], block: bigint)
     const chunk = addresses.slice(i, i + TYPE_CHUNK).map((a) => getAddress(a));
     const types = await accountTypes(client, chunk, block).catch(() => chunk.map(() => null));
     out.push(...types);
-  }
-  return out;
-}
-
-/** Labels for the largest holders: the token itself, its liquidity pools, lock contracts, exchange wallets and known contracts. */
-async function labelsFor(
-  chain: ChainConfig,
-  token: string,
-  addresses: string[],
-): Promise<Map<string, { label: HolderLabel; name: string | null }>> {
-  const out = new Map<string, { label: HolderLabel; name: string | null }>();
-  out.set(token.toLowerCase(), { label: "token", name: null });
-  const pools = await findPools(getEvmClient(chain), chain.key, token).catch(() => []);
-  for (const p of pools) out.set(p.address.toLowerCase(), { label: "pool", name: p.dex.name });
-  for (const a of addresses) {
-    if (out.has(a)) continue;
-    const locker = lockerAt(chain.key, a);
-    if (locker) {
-      out.set(a, { label: "locker", name: locker.name });
-      continue;
-    }
-    const exchange = exchangeWallet(chain.key, a);
-    if (exchange) {
-      out.set(a, { label: "exchange", name: exchange.exchange });
-      continue;
-    }
-    const known = knownContract(chain.key, a);
-    if (known) out.set(a, { label: known.kind === "burn" ? "burn" : "known", name: known.name });
   }
   return out;
 }

@@ -5567,6 +5567,23 @@
       },
       "note": "Los nombres vienen de las listas propias de CRYPY de exchanges y contratos conocidos, y de listas públicas de estafas. Una dirección sin nombre es simplemente desconocida, ni buena ni mala. Los tokens spam se omiten.",
       "pro": "CRYPY Pro muestra hasta 20 contrapartes y apps de toda la primera página del historial, no solo las 3 principales."
+    },
+    "largeTransfers": {
+      "title": "Transferencias recientes más grandes",
+      "intro": "Las más grandes de las {count} transferencias más recientes de este token, según su historial.",
+      "introRecent": "Las transferencias más grandes de los últimos {blocks} bloques ({count} transferencias).",
+      "none": "No hay transferencias entre dos direcciones en este grupo.",
+      "share": "{share} del suministro",
+      "usd": "≈ {usd}",
+      "from": "De",
+      "to": "A",
+      "unknown": "Billetera desconocida",
+      "tx": "Transacción",
+      "dateUnknown": "Fecha desconocida",
+      "note": "Las etiquetas vienen de las listas propias de CRYPY: pools, contratos de bloqueo, billeteras de exchanges (de la lista publicada por cada exchange) y contratos conocidos. Una billetera desconocida solo es desconocida, no buena ni mala. Un movimiento grande hacia un exchange puede anticipar una venta, pero no es una prueba.",
+      "priceNote": "Los valores en dólares usan el precio de hoy, no el de ese momento.",
+      "pro": "CRYPY Pro muestra las {pro} más grandes de las {proScanned} transferencias más recientes, no solo las 5 mayores de 1.000.",
+      "unavailable": "No se pudieron leer las transferencias en este momento."
     }
   },
   "wallet": {
@@ -8451,7 +8468,8 @@
       "siteChecksPerDay": "Comprobaciones de sitios al día",
       "watchEveryMinutes": "Revisión de billeteras vigiladas",
       "tokenWatchItems": "Tokens en tu lista de seguimiento de tokens",
-      "safeTransactions": "Transacciones de multifirma Safe (pendientes y pasadas)"
+      "safeTransactions": "Transacciones de multifirma Safe (pendientes y pasadas)",
+      "largeTransfers": "Transferencias más grandes listadas (página del token)"
     },
     "yes": "Incluido",
     "no": "No incluido",

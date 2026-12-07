@@ -156,3 +156,41 @@ test("Market tab explains when trade history can't be read", async ({ page }) =>
     `/en/token/bsc/${CAKE}`,
   );
 });
+
+// F-125 with live chain data: the largest of the newest transfers, each with a share of supply, both sides labelled
+// (or "Unknown wallet") and a transaction link. Pro: up to 20 from 3,000 transfers, no Pro note.
+test("Market tab lists the largest recent transfers (Pro)", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto(`/en/token/bsc/${CAKE}/market`);
+  const card = page.locator("#main").getByTestId("large-transfers");
+  await expect(card.getByRole("heading", { name: "Largest recent transfers" })).toBeVisible({ timeout: 90_000 });
+  if ((await card.getAttribute("data-coverage")) === "error") return;
+  const rows = card.getByTestId("large-transfer-row");
+  const count = await rows.count();
+  expect(count).toBeLessThanOrEqual(20);
+  if (count > 0) {
+    await expect(rows.first()).toContainText("Cake");
+    await expect(rows.first()).toContainText("of supply");
+    await expect(rows.first().getByTestId("large-transfer-label")).toHaveCount(2);
+    await expect(rows.first().getByRole("link", { name: "Transaction" })).toHaveAttribute(
+      "href",
+      /\/en\/tx\/0x[0-9a-f]{64}\?chain=bsc$/,
+    );
+  }
+  await expect(card).toContainText("not good or bad");
+  await expect(card.getByText("Unlock more with CRYPY Pro")).toHaveCount(0);
+});
+
+test.describe("visitor", () => {
+  test.use(asPlan("visitor"));
+
+  test("free plans see the 5 largest transfers and a Pro note", async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.goto(`/en/token/bsc/${CAKE}/market`);
+    const card = page.locator("#main").getByTestId("large-transfers");
+    await expect(card.getByRole("heading", { name: "Largest recent transfers" })).toBeVisible({ timeout: 90_000 });
+    if ((await card.getAttribute("data-coverage")) === "error") return;
+    expect(await card.getByTestId("large-transfer-row").count()).toBeLessThanOrEqual(5);
+    await expect(card).toContainText("CRYPY Pro lists the 20 largest of the 3,000 newest transfers");
+  });
+});

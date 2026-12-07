@@ -40,6 +40,8 @@ export interface Limits {
   safeTransactions: boolean;
   /** Top holders shown on a token page (Infinity = the full list). */
   topHolders: number;
+  /** Token page, Market tab (F-125): largest recent transfers listed (Pro also reads 3 pages of transfers, not 1). */
+  largeTransfers: number;
   /** Daily caps of single lookups that read the blockchain or a data service. */
   contractReadsPerDay: number;
   blockLookupsPerDay: number;
@@ -108,6 +110,7 @@ export const LIMITS: Record<Tier, Limits> = {
     scamClones: 3,
     safeTransactions: false,
     topHolders: 20,
+    largeTransfers: 5,
     contractReadsPerDay: 3,
     blockLookupsPerDay: 3,
     siteChecksPerDay: 5,
@@ -141,6 +144,7 @@ export const LIMITS: Record<Tier, Limits> = {
     scamClones: 10,
     safeTransactions: false,
     topHolders: 20,
+    largeTransfers: 5,
     contractReadsPerDay: 10,
     blockLookupsPerDay: 10,
     siteChecksPerDay: 20,
@@ -174,6 +178,7 @@ export const LIMITS: Record<Tier, Limits> = {
     scamClones: Infinity,
     safeTransactions: true,
     topHolders: Infinity,
+    largeTransfers: 20,
     contractReadsPerDay: Infinity,
     blockLookupsPerDay: Infinity,
     siteChecksPerDay: Infinity,

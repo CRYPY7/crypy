@@ -5,6 +5,7 @@ import type { ApprovalsFacts, ApprovalLead } from "@/lib/approvals/types";
 import type { GasFacts } from "@/lib/gas/compute";
 import type { ControlHistory } from "@/lib/security/control-history";
 import type { MintHistory } from "@/lib/security/mints";
+import type { LargeTransfers } from "@/lib/security/large-transfers";
 import type { DeployerInfo } from "@/lib/security/deployer";
 import type { CodeFingerprint } from "@/lib/security/code-fingerprint";
 import type { SafeInfo } from "@/lib/safe/types";
@@ -484,6 +485,8 @@ export interface ChainFamilyAdapter {
   getControlHistory?(chain: ChainConfig, address: string): Promise<ControlHistory>;
   /** A token's mints, newest first (F-064); chains with the tokenSecurity capability. */
   getMints?(chain: ChainConfig, address: string): Promise<MintHistory>;
+  /** The largest of a token's newest transfers (F-125), from 1 to 3 pages; chains with the tokenSecurity capability. */
+  getLargeTransfers?(chain: ChainConfig, address: string, pages: number): Promise<LargeTransfers>;
   /** Who created a contract (F-069); chains with the tokenSecurity capability. */
   getDeployer?(chain: ChainConfig, address: string): Promise<DeployerInfo>;
   /** The contract's code fingerprint for the scam-clone check (F-193); "no-code" for wallets, null if too small. */
