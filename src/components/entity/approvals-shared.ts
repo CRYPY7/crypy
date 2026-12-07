@@ -23,8 +23,9 @@ export function approvalNoteKey(
   kind: "token" | "nft-all" | "nft-one" | "permit2",
   spender: string,
   permit2: readonly string[],
-): "permit2Note" | "permit2HubNote" | null {
+): "permit2Note" | "permit2HubNote" | "nftAllNote" | null {
   if (kind === "permit2") return "permit2Note";
+  if (kind === "nft-all") return "nftAllNote";
   if (kind === "token" && permit2.includes(spender.toLowerCase())) return "permit2HubNote";
   return null;
 }

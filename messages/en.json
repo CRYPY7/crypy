@@ -4905,7 +4905,8 @@
         "batchFailed": "The batch didn't go through, so nothing changed and no fee was taken. You can try again or revoke one at a time.",
         "batchRejected": "You rejected the request in your wallet. Nothing was sent, no fee was taken and the approvals are unchanged.",
         "permit2Note": "Given through Permit2, often by a signature: this spender can take up to this much {symbol} from your wallet without asking again.",
-        "permit2HubNote": "This is the approval to Permit2 itself. Apps you sign a Permit2 message for can then spend your {symbol}. Revoking it stops all of them for this token."
+        "permit2HubNote": "This is the approval to Permit2 itself. Apps you sign a Permit2 message for can then spend your {symbol}. Revoking it stops all of them for this token.",
+        "nftAllNote": "Approve-all: this operator can move every {symbol} NFT you hold, and any you get later, without asking again. Revoke it if you no longer use this app."
       }
     },
     "activity": {

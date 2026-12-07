@@ -4778,7 +4778,8 @@
         "batchFailed": "Lô không hoàn tất, nên không có gì thay đổi và không thu phí. Bạn có thể thử lại hoặc thu hồi từng cái.",
         "batchRejected": "Bạn đã từ chối yêu cầu trong ví. Không có gì được gửi, không thu phí và các phê duyệt không thay đổi.",
         "permit2Note": "Được cấp qua Permit2, thường bằng một chữ ký: bên chi tiêu này có thể lấy tối đa chừng này {symbol} từ ví của bạn mà không cần hỏi lại.",
-        "permit2HubNote": "Đây là phê duyệt cho chính Permit2. Các ứng dụng mà bạn ký tin nhắn Permit2 có thể chi tiêu {symbol} của bạn. Thu hồi nó sẽ chặn tất cả chúng đối với token này."
+        "permit2HubNote": "Đây là phê duyệt cho chính Permit2. Các ứng dụng mà bạn ký tin nhắn Permit2 có thể chi tiêu {symbol} của bạn. Thu hồi nó sẽ chặn tất cả chúng đối với token này.",
+        "nftAllNote": "Phê duyệt tất cả: bên vận hành này có thể chuyển mọi NFT {symbol} bạn đang giữ, và cả những NFT bạn nhận sau này, mà không cần hỏi lại. Hãy thu hồi nếu bạn không còn dùng ứng dụng này."
       }
     },
     "activity": {

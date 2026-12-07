@@ -16,6 +16,10 @@ describe("approval notes (X-15, F-158)", () => {
     expect(approvalNoteKey("token", PERMIT2_CONTRACTS[1], P2)).toBe("permit2HubNote");
   });
 
+  it("explains approve-all for a whole NFT collection", () => {
+    expect(approvalNoteKey("nft-all", ROUTER, P2)).toBe("nftAllNote");
+  });
+
   it("adds nothing to a plain token approval or a single NFT", () => {
     expect(approvalNoteKey("token", ROUTER, P2)).toBeNull();
     expect(approvalNoteKey("nft-one", ROUTER, P2)).toBeNull();
@@ -23,6 +27,6 @@ describe("approval notes (X-15, F-158)", () => {
 
   it("has every note text in English", () => {
     const ui = en.entity.approvals.ui as Record<string, string>;
-    for (const k of ["permit2Note", "permit2HubNote"]) expect(ui[k]).toMatch(/\{symbol\}/);
+    for (const k of ["permit2Note", "permit2HubNote", "nftAllNote"]) expect(ui[k]).toMatch(/\{symbol\}/);
   });
 });
