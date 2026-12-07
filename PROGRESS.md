@@ -97,6 +97,39 @@ Last updated: 2026-12-07
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
 
+## Phase 3 step 8b: Balancer pools (F-105, Free, limited) 2026-12-07 (branch `next-features`, local, not pushed)
+
+- **What it does:** a new "Balancer pools" card on the token page's Market tab. It lists the Balancer v2 pools the
+  token was recently traded in or added to: the pool's name, its number of coins, and, when the pool also holds a
+  stablecoin or the wrapped coin, a price and a tested depth. The card is shown only when such pools are found (or
+  the search couldn't run).
+- **How:**
+  - Every Balancer v2 pool keeps its coins in one Vault (Balancer's official contract, the same address on every
+    network). CRYPY uses it on a network only when that Vault reports the network's wrapped coin, checked once a day.
+    A live check found it on Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism and Avalanche; not on Linea.
+  - The token's recent transfers (the same search the Uniswap v4 card uses, now shared in `recent-pool-txs.ts`) give
+    up to 6 transactions. Their Vault Swap and PoolBalanceChanged events name the pools (up to 12).
+  - The Vault's own `queryBatchSwap` (a read, nothing is sent) prices a $1,000 sale of the quote coin, then $5,000,
+    $50,000 and $500,000 sales test the depth: the largest sale losing less than 5%. A sale the pool refuses (for
+    example over its 30% trade limit) counts as too thin.
+- **Honesty:** anyone can create a Balancer pool and choose its name; the card says so. Statuses shown: priced, too
+  thin, refused a $1,000 sale (paused, empty or closed pool), couldn't be tested just now, or holds no stablecoin or
+  wrapped coin. A live check found a depegged thin rETH/USDC pool, which is shown as too thin, not priced.
+- **Not included:** Balancer v3 (a separate, newer Vault) isn't read yet. Only pools with recent trades are found.
+  Balancer prices aren't used by the price engine (Curve and Uniswap already cover these tokens).
+- **Level: Free, limited.** Same `morePools` limit: free plans list 3 pools, Pro up to 10. The Pro page row now
+  names Uniswap v4, Curve and Balancer pools in all 7 languages.
+- **API cost:** no paid API. One Vault read per network a day. For the card: the recent-transfer search (2 transfer
+  pages or log searches), up to 6 receipts, and 3 to 4 multicalls, cached 10 minutes.
+- **Tests:**
+  - Unit `balancer.test.ts` (5, fixed answers): event topics, the sale query's shape, the amount bought, list order
+    and the limit.
+  - Live `balancer-live.test.ts` (3, all passed): the Vault on 7 networks; BAL's 80/20 BAL–WETH pool priced within 3%
+    of its other price; rETH and wstETH pools priced only when they agree with other pools.
+  - e2e `token-market.spec.ts`: BAL's Balancer pools (Pro up to 10, the first priced), and free plans see at most 3.
+- **Checks run:** typecheck, lint, unit (1,265 passed), build, e2e token-market + foundation + languages + pro +
+  plan-limits (96 passed). CSS unchanged at 84,478 bytes.
+
 ## Phase 3 step 8a: Curve pools (F-105, Free, limited) 2026-12-07 (branch `next-features`, local, not pushed)
 
 - **What it does:**

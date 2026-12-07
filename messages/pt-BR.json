@@ -5618,6 +5618,24 @@
       "untested": "Não foi possível cotar as vendas de teste agora, então ele não é usado para um preço.",
       "note": "Lido diretamente da blockchain. Qualquer pessoa pode criar um pool na Curve: o nome é escolhido por quem o criou.",
       "pro": "Mais {count} pools não mostrados. O Pro lista até {pro}."
+    },
+    "balancerPools": {
+      "title": "Pools da Balancer",
+      "intro": "Pools da Balancer v2 em que este token foi negociado ou adicionado recentemente, encontrados pelo Vault da Balancer; cada um é testado com vendas quando também tem uma stablecoin ou a moeda embrulhada.",
+      "introNotSearched": "Não foi possível pesquisar as negociações recentes na Balancer agora, então pools podem estar faltando.",
+      "unavailable": "Não foi possível ler os pools da Balancer agora. Tente novamente mais tarde.",
+      "pair": "Preço contra {symbol}",
+      "with": "Pool com {symbol}",
+      "coins": "{count} moedas",
+      "unnamed": "Pool da Balancer",
+      "poolContract": "Pool",
+      "depth": "Aceitou uma venda de teste de {usd} com menos de 5% de perda",
+      "thin": "Pequeno demais para dar preço: uma venda de teste de US$ 5.000 perdeu mais de 5% ou foi recusada.",
+      "noTrade": "Recusou uma venda de teste de US$ 1.000 (o pool pode estar pausado, vazio ou fechado), então não é usado para um preço.",
+      "untested": "Não foi possível cotar as vendas de teste agora, então ele não é usado para um preço.",
+      "otherPair": "Não tem stablecoin nem moeda embrulhada, então a CRYPY não consegue testá-lo em dólares.",
+      "note": "Lido diretamente da blockchain. Só são encontrados pools com negociações recentes; pools da Balancer v3 ainda não são lidos. Qualquer pessoa pode criar um pool na Balancer e escolher o nome.",
+      "pro": "Mais {count} pools não mostrados. O Pro lista até {pro}."
     }
   },
   "wallet": {
@@ -8604,7 +8622,7 @@
       "tokenWatchItems": "Tokens na sua lista de tokens",
       "safeTransactions": "Transações de multisig Safe (pendentes e passadas)",
       "largeTransfers": "Maiores transferências listadas (página do token)",
-      "morePools": "Pools da Uniswap v4 e Curve listados, de cada um (página do token)",
+      "morePools": "Pools da Uniswap v4, Curve e Balancer listados, de cada um (página do token)",
       "largeTransferAlerts": "Tokens com alerta de transferências grandes",
       "portfolioHistoryDays": "Histórico da carteira (dias)",
       "realizedPnlDays": "Lucro e prejuízo realizados (dias)"

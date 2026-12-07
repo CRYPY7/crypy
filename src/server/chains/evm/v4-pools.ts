@@ -1,12 +1,12 @@
 import "server-only";
-import { type Hex, decodeAbiParameters, erc20Abi, getAddress, pad, zeroAddress } from "viem";
+import { type Hex, decodeAbiParameters, erc20Abi, getAddress, zeroAddress } from "viem";
 import type { ChainConfig } from "@/config/chains";
 import { sanitizeTokenText } from "@/lib/chains/sanitize";
 import { type V4PoolFact, type V4Pools, sortV4Pools } from "@/lib/security/v4-pools";
-import { assetTransfersPage } from "./alchemy-transfers";
 import { chainDex } from "./dex";
 import { getOnchainPrices } from "./prices";
-import { alchemyProvider, getEvmClient, logsClient } from "./providers";
+import { recentTransferHashes } from "./recent-pool-txs";
+import { getEvmClient, logsClient } from "./providers";
 import {
   type PoolKey,
   V4_EVENTS,
@@ -31,66 +31,14 @@ import { type Quote, type V4Candidate, readV4Candidates, v4Candidates } from "./
  * Cost: 2 transfer-index pages (240 CU) or 2 log searches, up to 6 receipts, at most 1 more log search, and 3–4
  * multicalls.
  */
-const RECENT_TRANSFERS = 20;
 const MAX_RECEIPTS = 6;
-const LOG_BLOCKS = 3_000n;
 /** Pools named only by id whose Initialize event is searched for. */
 const MAX_UNNAMED = 8;
-const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
-
-/** Transaction hashes of the token's newest transfers to or from the PoolManager. */
-async function recentHashes(chain: ChainConfig, token: string, poolManager: string): Promise<string[] | null> {
-  const provider = alchemyProvider(chain);
-  if (provider) {
-    const base = {
-      category: ["erc20"],
-      contractAddresses: [token],
-      order: "desc",
-      excludeZeroValue: true,
-      withMetadata: false,
-      maxCount: `0x${RECENT_TRANSFERS.toString(16)}`,
-    };
-    const pages = await Promise.all([
-      assetTransfersPage(provider, { ...base, fromAddress: poolManager }),
-      assetTransfersPage(provider, { ...base, toAddress: poolManager }),
-    ]);
-    const list = pages
-      .flatMap((p) => p.transfers)
-      .map((t) => t as { hash?: unknown; blockNum?: unknown })
-      .filter((t) => typeof t.hash === "string" && /^0x[0-9a-fA-F]{64}$/.test(t.hash))
-      .sort((a, b) => Number.parseInt(String(b.blockNum), 16) - Number.parseInt(String(a.blockNum), 16));
-    return [...new Set(list.map((t) => String(t.hash)))];
-  }
-  const client = logsClient(chain);
-  const head = await client.getBlockNumber();
-  const range = { fromBlock: `0x${(head > LOG_BLOCKS ? head - LOG_BLOCKS : 0n).toString(16)}`, toBlock: "latest" };
-  const pm = pad(getAddress(poolManager) as Hex);
-  const sides = await Promise.all(
-    [
-      [TRANSFER_TOPIC, pm, null],
-      [TRANSFER_TOPIC, null, pm],
-    ].map(
-      (topics) =>
-        client.request({
-          method: "eth_getLogs",
-          params: [{ address: getAddress(token), ...range, topics } as never],
-        }) as Promise<{ transactionHash: string; blockNumber: string }[]>,
-    ),
-  );
-  return [
-    ...new Set(
-      sides
-        .flat()
-        .sort((a, b) => Number.parseInt(b.blockNumber, 16) - Number.parseInt(a.blockNumber, 16))
-        .map((l) => l.transactionHash),
-    ),
-  ];
-}
 
 /** Pool keys named in those transactions: from Initialize events directly, else from the PositionManager. */
 async function recentKeys(chain: ChainConfig, token: string): Promise<{ keys: PoolKey[]; searched: boolean }> {
   const deployment = v4Deployments[chain.key]!;
-  const hashes = await recentHashes(chain, token, deployment.poolManager).catch(() => null);
+  const hashes = await recentTransferHashes(chain, token, deployment.poolManager).catch(() => null);
   if (hashes === null) return { keys: [], searched: false };
   const client = getEvmClient(chain);
   const receipts = await Promise.all(

@@ -14,6 +14,7 @@ import type { MintHistory } from "@/lib/security/mints";
 import type { LargeTransfers } from "@/lib/security/large-transfers";
 import type { V4Pools } from "@/lib/security/v4-pools";
 import type { CurvePools } from "@/lib/security/curve-pools";
+import type { BalancerPools } from "@/lib/security/balancer-pools";
 import type { DeployerInfo } from "@/lib/security/deployer";
 import type { SafeInfo } from "@/lib/safe/types";
 import type { TimelockInfo } from "@/lib/timelock/types";
@@ -243,6 +244,18 @@ export async function cachedCurvePools(chainKey: string, address: string): Promi
   const parsed = found.adapter.parseAddress(address);
   if (!parsed || parsed.checksumValid === false) return null;
   const read = found.adapter.getCurvePools.bind(found.adapter);
+  return runHeavy(() => read(found.chain, parsed.normalized), "page");
+}
+
+/** A token's Balancer v2 pools (F-105, step 8b), cached 10 minutes. */
+export async function cachedBalancerPools(chainKey: string, address: string): Promise<BalancerPools | null> {
+  "use cache";
+  cacheLife({ stale: 120, revalidate: 600, expire: 1_800 });
+  const found = adapterFor(chainKey);
+  if (!found?.adapter.getBalancerPools || !found.chain.capabilities.tokenSecurity) return null;
+  const parsed = found.adapter.parseAddress(address);
+  if (!parsed || parsed.checksumValid === false) return null;
+  const read = found.adapter.getBalancerPools.bind(found.adapter);
   return runHeavy(() => read(found.chain, parsed.normalized), "page");
 }
 

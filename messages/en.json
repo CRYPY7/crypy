@@ -5745,6 +5745,24 @@
       "untested": "Its test sales couldn't be quoted just now, so it isn't used for a price.",
       "note": "Read directly from the blockchain. Anyone can create a Curve pool: a pool's name is chosen by its creator.",
       "pro": "{count} more pools not shown. Pro lists up to {pro}."
+    },
+    "balancerPools": {
+      "title": "Balancer pools",
+      "intro": "Balancer v2 pools this token was recently traded in or added to, found through Balancer's Vault, each tested with sales when it also holds a stablecoin or the wrapped coin.",
+      "introNotSearched": "Recent Balancer trades couldn't be searched just now, so pools may be missing.",
+      "unavailable": "Balancer pools couldn't be read right now. Try again later.",
+      "pair": "Priced against {symbol}",
+      "with": "Pool with {symbol}",
+      "coins": "{count} coins",
+      "unnamed": "Balancer pool",
+      "poolContract": "Pool",
+      "depth": "Took a {usd} test sale with less than 5% loss",
+      "thin": "Too thin to price: a $5,000 test sale lost more than 5% or was refused.",
+      "noTrade": "Refused a $1,000 test sale (the pool may be paused, empty or closed), so it isn't used for a price.",
+      "untested": "Its test sales couldn't be quoted just now, so it isn't used for a price.",
+      "otherPair": "Holds no stablecoin or wrapped coin, so CRYPY can't test it in US dollars.",
+      "note": "Read directly from the blockchain. Only pools with recent trades are found; Balancer v3 pools aren't read yet. Anyone can create a Balancer pool and choose its name.",
+      "pro": "{count} more pools not shown. Pro lists up to {pro}."
     }
   },
   "wallet": {
@@ -8996,7 +9014,7 @@
       "tokenWatchItems": "Tokens in your token watchlist",
       "safeTransactions": "Safe multisig transactions (pending and past)",
       "largeTransfers": "Largest transfers listed (token page)",
-      "morePools": "Uniswap v4 and Curve pools listed, each (token page)",
+      "morePools": "Uniswap v4, Curve and Balancer pools listed, each (token page)",
       "largeTransferAlerts": "Tokens with the large-transfer alert",
       "portfolioHistoryDays": "Portfolio history (days)",
       "realizedPnlDays": "Profit and loss taken (days)"

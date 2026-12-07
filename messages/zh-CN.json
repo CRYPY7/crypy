@@ -5618,6 +5618,24 @@
       "untested": "暂时无法为测试卖出报价,因此不用它来计算价格。",
       "note": "直接从区块链读取。任何人都可以创建 Curve 池:池的名称由创建者决定。",
       "pro": "还有 {count} 个池未显示。Pro 最多列出 {pro} 个。"
+    },
+    "balancerPools": {
+      "title": "Balancer 池",
+      "intro": "通过 Balancer 的 Vault 找到的、该代币最近有交易或添加流动性的 Balancer v2 池;若池中也有稳定币或包装币,则用测试卖出检验。",
+      "introNotSearched": "暂时无法搜索 Balancer 上的最近交易,因此可能缺少一些池。",
+      "unavailable": "暂时无法读取 Balancer 池,请稍后再试。",
+      "pair": "以 {symbol} 计价",
+      "with": "含 {symbol} 的池",
+      "coins": "{count} 种币",
+      "unnamed": "Balancer 池",
+      "poolContract": "池",
+      "depth": "以低于 5% 的损失承接了 {usd} 的测试卖出",
+      "thin": "太浅,无法定价:5,000 美元的测试卖出损失超过 5% 或被拒绝。",
+      "noTrade": "拒绝了 1,000 美元的测试卖出(池可能已暂停、为空或已关闭),因此不用它来计算价格。",
+      "untested": "暂时无法为测试卖出报价,因此不用它来计算价格。",
+      "otherPair": "池中没有稳定币或包装币,因此 CRYPY 无法用美元检验。",
+      "note": "直接从区块链读取。只能找到最近有交易的池;暂不读取 Balancer v3 池。任何人都可以创建 Balancer 池并为其命名。",
+      "pro": "还有 {count} 个池未显示。Pro 最多列出 {pro} 个。"
     }
   },
   "wallet": {
@@ -8604,7 +8622,7 @@
       "tokenWatchItems": "代币关注列表中的代币",
       "safeTransactions": "Safe 多签交易（待处理和历史）",
       "largeTransfers": "列出的最大转账(代币页面)",
-      "morePools": "列出的 Uniswap v4 和 Curve 池,每种(代币页面)",
+      "morePools": "列出的 Uniswap v4、Curve 和 Balancer 池,每种(代币页面)",
       "largeTransferAlerts": "开启大额转账提醒的代币",
       "portfolioHistoryDays": "投资组合历史(天)",
       "realizedPnlDays": "已实现盈亏（天）"

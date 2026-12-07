@@ -5618,6 +5618,24 @@
       "untested": "Test satışları şu anda fiyatlanamadı, bu yüzden fiyat için kullanılmıyor.",
       "note": "Doğrudan blokzincirden okundu. Curve havuzunu herkes oluşturabilir: havuzun adını oluşturan kişi seçer.",
       "pro": "{count} havuz daha gösterilmiyor. Pro en fazla {pro} havuz listeler."
+    },
+    "balancerPools": {
+      "title": "Balancer havuzları",
+      "intro": "Bu tokenin yakın zamanda işlem gördüğü veya eklendiği Balancer v2 havuzları, Balancer'ın Vault'u üzerinden bulundu; bir stablecoin veya sarılı coin de içerenler test satışlarıyla denendi.",
+      "introNotSearched": "Balancer'daki son işlemler şu anda aranamadı, bu yüzden havuzlar eksik olabilir.",
+      "unavailable": "Balancer havuzları şu anda okunamadı. Daha sonra tekrar deneyin.",
+      "pair": "{symbol} karşısında fiyat",
+      "with": "{symbol} içeren havuz",
+      "coins": "{count} coin",
+      "unnamed": "Balancer havuzu",
+      "poolContract": "Havuz",
+      "depth": "{usd} tutarında test satışını %5'ten az kayıpla kabul etti",
+      "thin": "Fiyat için çok sığ: 5.000 $'lık test satışı %5'ten fazla kaybetti veya reddedildi.",
+      "noTrade": "1.000 $'lık test satışını reddetti (havuz duraklatılmış, boş veya kapalı olabilir), bu yüzden fiyat için kullanılmıyor.",
+      "untested": "Test satışları şu anda fiyatlanamadı, bu yüzden fiyat için kullanılmıyor.",
+      "otherPair": "Stablecoin veya sarılı coin içermiyor, bu yüzden CRYPY onu ABD doları ile test edemiyor.",
+      "note": "Doğrudan blokzincirden okundu. Yalnızca son işlemleri olan havuzlar bulunur; Balancer v3 havuzları henüz okunmuyor. Balancer havuzunu herkes oluşturabilir ve adını seçebilir.",
+      "pro": "{count} havuz daha gösterilmiyor. Pro en fazla {pro} havuz listeler."
     }
   },
   "wallet": {
@@ -8604,7 +8622,7 @@
       "tokenWatchItems": "Token izleme listenizdeki tokenler",
       "safeTransactions": "Safe çoklu imza işlemleri (bekleyen ve geçmiş)",
       "largeTransfers": "Listelenen en büyük transferler (token sayfası)",
-      "morePools": "Listelenen Uniswap v4 ve Curve havuzları, her biri için (token sayfası)",
+      "morePools": "Listelenen Uniswap v4, Curve ve Balancer havuzları, her biri için (token sayfası)",
       "largeTransferAlerts": "Büyük transfer uyarılı tokenler",
       "portfolioHistoryDays": "Portföy geçmişi (gün)",
       "realizedPnlDays": "Gerçekleşen kâr ve zarar (gün)"

@@ -5618,6 +5618,24 @@
       "untested": "Hiện không báo giá được các lệnh bán thử, nên pool này không được dùng để lấy giá.",
       "note": "Đọc trực tiếp từ blockchain. Ai cũng có thể tạo pool Curve: tên pool do người tạo đặt.",
       "pro": "Còn {count} pool chưa hiển thị. Pro liệt kê tới {pro} pool."
+    },
+    "balancerPools": {
+      "title": "Pool Balancer",
+      "intro": "Các pool Balancer v2 mà token này gần đây được giao dịch hoặc thêm vào, tìm qua Vault của Balancer; mỗi pool được kiểm tra bằng lệnh bán thử khi nó cũng có stablecoin hoặc coin bọc.",
+      "introNotSearched": "Hiện không tìm được các giao dịch gần đây trên Balancer, nên có thể thiếu pool.",
+      "unavailable": "Hiện không đọc được các pool Balancer. Vui lòng thử lại sau.",
+      "pair": "Định giá theo {symbol}",
+      "with": "Pool có {symbol}",
+      "coins": "{count} coin",
+      "unnamed": "Pool Balancer",
+      "poolContract": "Pool",
+      "depth": "Đã nhận một lệnh bán thử {usd} với mức lỗ dưới 5%",
+      "thin": "Quá mỏng để định giá: lệnh bán thử 5.000 $ lỗ hơn 5% hoặc bị từ chối.",
+      "noTrade": "Từ chối lệnh bán thử 1.000 $ (pool có thể đang tạm dừng, trống hoặc đã đóng), nên không được dùng để lấy giá.",
+      "untested": "Hiện không báo giá được các lệnh bán thử, nên pool này không được dùng để lấy giá.",
+      "otherPair": "Không có stablecoin hoặc coin bọc, nên CRYPY không thể kiểm tra bằng đô la Mỹ.",
+      "note": "Đọc trực tiếp từ blockchain. Chỉ tìm thấy các pool có giao dịch gần đây; pool Balancer v3 chưa được đọc. Ai cũng có thể tạo pool Balancer và đặt tên cho nó.",
+      "pro": "Còn {count} pool chưa hiển thị. Pro liệt kê tới {pro} pool."
     }
   },
   "wallet": {
@@ -8604,7 +8622,7 @@
       "tokenWatchItems": "Token trong danh sách theo dõi token",
       "safeTransactions": "Giao dịch đa chữ ký Safe (đang chờ và đã qua)",
       "largeTransfers": "Các giao dịch chuyển lớn nhất được liệt kê (trang token)",
-      "morePools": "Số pool Uniswap v4 và Curve được liệt kê, mỗi loại (trang token)",
+      "morePools": "Số pool Uniswap v4, Curve và Balancer được liệt kê, mỗi loại (trang token)",
       "largeTransferAlerts": "Token có cảnh báo giao dịch chuyển lớn",
       "portfolioHistoryDays": "Lịch sử danh mục (ngày)",
       "realizedPnlDays": "Lãi và lỗ đã chốt (ngày)"

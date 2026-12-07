@@ -42,7 +42,7 @@ export interface Limits {
   topHolders: number;
   /** Token page, Market tab (F-125): largest recent transfers listed (Pro also reads 3 pages of transfers, not 1). */
   largeTransfers: number;
-  /** Token page, Market tab (F-105): pools listed per design (Uniswap v4, Curve). */
+  /** Token page, Market tab (F-105): pools listed per design (Uniswap v4, Curve, Balancer). */
   morePools: number;
   /** Daily caps of single lookups that read the blockchain or a data service. */
   contractReadsPerDay: number;
