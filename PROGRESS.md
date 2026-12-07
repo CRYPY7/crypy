@@ -97,6 +97,23 @@ Last updated: 2026-12-07
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
 
+## Phase 3 step 3: Counterparties and contract usage (F-013, F-012) 2026-12-07 (branch `next-features`, local, not pushed)
+
+- **Who this wallet deals with (F-013):** on the Activity tab, the addresses it sent to or received from most, counted
+  by transactions on each side, with the newest date. Exchanges and scam-listed addresses get a label from CRYPY's
+  own lists. Self-transfers, zero amounts and spam tokens are left out.
+- **Apps and contracts used (F-012):** the known contracts among them (routers, wrapped coins and others CRYPY knows
+  by name), most used first.
+- **API cost: none extra.** Worked out from the transfers the tab already loaded, with CRYPY's own lists.
+- **Level (Free, limited):** free plans see the top 3 of each from the newest 20 transfers, with a Pro note; Pro sees
+  up to 20 of each from the whole first page. Marked "From recent activity"; an unknown address is "simply unknown, not
+  good or bad". Step 2 (.bnb names) was skipped: SPACE ID publishes no .bnb contract addresses to check on-chain.
+- **Texts:** 7 languages. No new CSS classes (84,365 bytes, unchanged).
+- **Tests:** unit `tests/unit/counterparties.test.ts`; the live Activity e2e checks the card when it appears. Checked
+  by hand on a live BNB Chain wallet: three counterparties listed with counts and dates, the Pro note shown.
+- **Checks:** typecheck, lint, unit tests (1,205 passed) and build pass; e2e activity, foundation and languages: 64
+  passed.
+
 ## Phase 3 step 1: Holder charts (F-066, F-067) 2026-12-07 (branch `next-features`, local, not pushed)
 
 Owner 13:53: "Lets go forward"; steps 1–4 of docs/PHASE-3-PLAN.md, in order.

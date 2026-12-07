@@ -5676,6 +5676,24 @@
       "value": "sends {amount} {coin}",
       "scheduledIn": "Scheduled in",
       "how": "Read from the timelock contract and its own events. A timelock makes changes wait before they run, so people can see them coming. CRYPY doesn't judge whether an operation is harmful: check what each call does before it runs."
+    },
+    "counterparties": {
+      "title": "Who this wallet deals with",
+      "heuristic": "From recent activity",
+      "intro": "Worked out from the {count} most recent transfers loaded here. Older history isn't included.",
+      "peopleTitle": "Most frequent counterparties",
+      "appsTitle": "Apps and contracts used",
+      "nonePeople": "No wallets or exchanges in these transfers.",
+      "noneApps": "No contracts CRYPY knows by name in these transfers.",
+      "counts": "Sent: {sent} · Received: {received} · {chain}",
+      "uses": "Transactions: {count} · {chain}",
+      "last": "last {date}",
+      "label": {
+        "exchange": "{name} (exchange)",
+        "flagged": "On a scam list"
+      },
+      "note": "Names come from CRYPY's own lists of exchanges and known contracts, and from public scam lists. An address without a name is simply unknown, not good or bad. Spam tokens are left out.",
+      "pro": "CRYPY Pro shows up to 20 counterparties and apps from the full first page of history, not only the top 3."
     }
   },
   "wallet": {

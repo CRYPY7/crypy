@@ -5549,6 +5549,24 @@
       "value": "envia {amount} {coin}",
       "scheduledIn": "Agendada em",
       "how": "Lido do contrato do timelock e dos seus próprios eventos. Um timelock faz as mudanças esperarem antes de serem executadas, para que as pessoas possam vê-las chegando. O CRYPY não julga se uma operação é prejudicial: verifique o que cada chamada faz antes de ser executada."
+    },
+    "counterparties": {
+      "title": "Com quem esta carteira negocia",
+      "heuristic": "Da atividade recente",
+      "intro": "Calculado a partir das {count} transferências mais recentes carregadas aqui. O histórico mais antigo não está incluído.",
+      "peopleTitle": "Contrapartes mais frequentes",
+      "appsTitle": "Apps e contratos usados",
+      "nonePeople": "Nenhuma carteira ou exchange nessas transferências.",
+      "noneApps": "Nenhum contrato que a CRYPY conheça pelo nome nessas transferências.",
+      "counts": "Enviado: {sent} · Recebido: {received} · {chain}",
+      "uses": "Transações: {count} · {chain}",
+      "last": "última {date}",
+      "label": {
+        "exchange": "{name} (exchange)",
+        "flagged": "Em uma lista de golpes"
+      },
+      "note": "Os nomes vêm das listas próprias da CRYPY de exchanges e contratos conhecidos, e de listas públicas de golpes. Um endereço sem nome é apenas desconhecido, nem bom nem ruim. Tokens de spam ficam de fora.",
+      "pro": "O CRYPY Pro mostra até 20 contrapartes e apps de toda a primeira página do histórico, não só as 3 principais."
     }
   },
   "wallet": {

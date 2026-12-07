@@ -29,6 +29,12 @@ test("activity tab lists transfers newest first, with filters, export and an hon
     // streams in (either findings with the heuristic label or the "none found" line, never "safe").
     const contacts = main.getByTestId("contact-contracts").or(main.getByTestId("contact-contracts-none"));
     if ((await contacts.count()) > 0) await expect(contacts.first()).toContainText(/closer look|doesn't mean/);
+    // F-013 / F-012: counterparties and apps used, from the transfers shown (labelled a heuristic, never a verdict).
+    const parties = main.getByTestId("counterparties");
+    if ((await parties.count()) > 0) {
+      await expect(parties).toContainText("From recent activity");
+      await expect(parties.getByRole("heading", { name: "Who this wallet deals with" })).toBeVisible();
+    }
   }
   await main.getByRole("button", { name: "NFTs" }).click();
   await expect(main.getByRole("button", { name: "NFTs" })).toHaveAttribute("aria-pressed", "true");

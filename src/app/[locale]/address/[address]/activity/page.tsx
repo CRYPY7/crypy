@@ -31,6 +31,9 @@ import { contactsToCheck, riskyContacts } from "@/lib/activity/risky";
 import { contactCandidates } from "@/lib/activity/contact-contracts";
 import { ContactContracts } from "@/components/entity/contact-contracts";
 import { addressFlags } from "@/server/security/lists";
+import { Counterparties } from "@/components/entity/counterparties";
+import { type CounterpartyLabel, MAX_COUNTERPARTIES, appsUsed, counterparties } from "@/lib/activity/counterparties";
+import { exchangeWallet } from "@/config/exchange-wallets";
 
 type Props = PageProps<"/[locale]/address/[address]/activity">;
 
@@ -118,6 +121,21 @@ async function ActivityContent({
     (chain, a) => !!knownContract(chain, a) || !!flags?.flagged[a]?.length,
   );
 
+  // F-013 / F-012: who the wallet deals with most and the known apps it uses, from the transfers already read (no extra
+  // reads). Free plans: the top 3 from the transfers they see; Pro: up to 20 from the whole first page.
+  const full = plan.limits.activityRows === Infinity;
+  const seen = full ? report.transfers : report.transfers.slice(0, plan.limits.activityRows);
+  const labelOf = (chain: string, a: string): CounterpartyLabel | null => {
+    if (flags?.flagged[a]?.length) return { kind: "flagged" };
+    const exchange = exchangeWallet(chain, a);
+    if (exchange) return { kind: "exchange", name: exchange.exchange };
+    const known = knownContract(chain, a);
+    return known ? { kind: "contract", name: known.name, type: known.kind } : null;
+  };
+  const parties = counterparties(result.address, seen, labelOf, new Set(report.hiddenTokens));
+  const people = parties.filter((c) => c.label?.kind !== "contract").slice(0, MAX_COUNTERPARTIES);
+  const apps = appsUsed(parties).slice(0, MAX_COUNTERPARTIES);
+
   const qr = await addressQrProps();
   return (
     <div className="flex flex-col gap-6">
@@ -162,6 +180,7 @@ async function ActivityContent({
       <Suspense fallback={null}>
         <ContactContracts candidates={contacts} locale={locale} />
       </Suspense>
+      <Counterparties people={people} apps={apps} transfers={seen.length} full={full} locale={locale} />
       <ActivityView
         owner={result.address}
         initial={{

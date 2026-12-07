@@ -5549,6 +5549,24 @@
       "value": "gửi {amount} {coin}",
       "scheduledIn": "Được lên lịch trong",
       "how": "Đọc từ hợp đồng timelock và các sự kiện của chính nó. Timelock buộc các thay đổi phải chờ trước khi chạy, để mọi người thấy trước. CRYPY không đánh giá một thao tác có gây hại hay không: hãy kiểm tra mỗi lệnh gọi làm gì trước khi nó chạy."
+    },
+    "counterparties": {
+      "title": "Ví này giao dịch với ai",
+      "heuristic": "Từ hoạt động gần đây",
+      "intro": "Tính từ {count} giao dịch chuyển gần nhất được tải ở đây. Không bao gồm lịch sử cũ hơn.",
+      "peopleTitle": "Đối tác thường xuyên nhất",
+      "appsTitle": "Ứng dụng và hợp đồng đã dùng",
+      "nonePeople": "Không có ví hay sàn nào trong các giao dịch chuyển này.",
+      "noneApps": "Không có hợp đồng nào CRYPY biết tên trong các giao dịch chuyển này.",
+      "counts": "Đã gửi: {sent} · Đã nhận: {received} · {chain}",
+      "uses": "Giao dịch: {count} · {chain}",
+      "last": "gần nhất {date}",
+      "label": {
+        "exchange": "{name} (sàn)",
+        "flagged": "Có trong danh sách lừa đảo"
+      },
+      "note": "Tên lấy từ danh sách riêng của CRYPY về sàn giao dịch và hợp đồng đã biết, cùng các danh sách lừa đảo công khai. Địa chỉ không có tên chỉ đơn giản là chưa biết, không tốt cũng không xấu. Token rác được loại bỏ.",
+      "pro": "CRYPY Pro hiển thị tới 20 đối tác và ứng dụng từ toàn bộ trang lịch sử đầu tiên, không chỉ 3 mục đầu."
     }
   },
   "wallet": {

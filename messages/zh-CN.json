@@ -5549,6 +5549,24 @@
       "value": "发送 {amount} {coin}",
       "scheduledIn": "排期交易",
       "how": "读取自时间锁合约及其自身事件。时间锁让变更在执行前等待，以便大家提前看到。CRYPY 不判断某个操作是否有害：请在执行前检查每个调用的作用。"
+    },
+    "counterparties": {
+      "title": "此钱包与谁往来",
+      "heuristic": "基于近期活动",
+      "intro": "根据此处已加载的最近 {count} 笔转账计算，不包括更早的历史。",
+      "peopleTitle": "最常往来的对象",
+      "appsTitle": "使用过的应用和合约",
+      "nonePeople": "这些转账中没有钱包或交易所。",
+      "noneApps": "这些转账中没有 CRYPY 能识别名称的合约。",
+      "counts": "发送：{sent} · 接收：{received} · {chain}",
+      "uses": "交易：{count} · {chain}",
+      "last": "最近 {date}",
+      "label": {
+        "exchange": "{name}（交易所）",
+        "flagged": "在诈骗名单上"
+      },
+      "note": "名称来自 CRYPY 自己的交易所和已知合约列表，以及公开的诈骗名单。没有名称的地址只是未知，不代表好或坏。垃圾代币已排除。",
+      "pro": "CRYPY Pro 根据整页历史显示最多 20 个往来对象和应用，而不只是前 3 个。"
     }
   },
   "wallet": {

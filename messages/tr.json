@@ -5549,6 +5549,24 @@
       "value": "{amount} {coin} gönderir",
       "scheduledIn": "Planlandığı işlem:",
       "how": "Timelock sözleşmesinden ve kendi olaylarından okundu. Timelock, değişikliklerin çalışmadan önce beklemesini sağlar; böylece insanlar onları önceden görebilir. CRYPY bir işlemin zararlı olup olmadığına karar vermez: her çağrının ne yaptığını çalışmadan önce kontrol edin."
+    },
+    "counterparties": {
+      "title": "Bu cüzdan kimlerle işlem yapıyor",
+      "heuristic": "Son etkinlikten",
+      "intro": "Burada yüklenen en son {count} transferden hesaplandı. Daha eski geçmiş dahil değil.",
+      "peopleTitle": "En sık karşı taraflar",
+      "appsTitle": "Kullanılan uygulamalar ve sözleşmeler",
+      "nonePeople": "Bu transferlerde cüzdan veya borsa yok.",
+      "noneApps": "Bu transferlerde CRYPY'nin adıyla bildiği sözleşme yok.",
+      "counts": "Gönderilen: {sent} · Alınan: {received} · {chain}",
+      "uses": "İşlem: {count} · {chain}",
+      "last": "son {date}",
+      "label": {
+        "exchange": "{name} (borsa)",
+        "flagged": "Dolandırıcılık listesinde"
+      },
+      "note": "Adlar, CRYPY'nin kendi borsa ve bilinen sözleşme listelerinden ve herkese açık dolandırıcılık listelerinden gelir. Adı olmayan bir adres yalnızca bilinmiyordur; iyi ya da kötü değildir. Spam token'lar hariç tutulur.",
+      "pro": "CRYPY Pro, yalnızca ilk 3'ü değil, geçmişin ilk sayfasının tamamından 20'ye kadar karşı taraf ve uygulama gösterir."
     }
   },
   "wallet": {
