@@ -8,11 +8,13 @@ import { buttonVariants } from "@/components/ui/button";
 import type enMessages from "@/../messages/en.json";
 import { buildXlsx } from "@/lib/export/xlsx";
 import { formatAmount, shortenId } from "@/lib/format/amount";
+import type { HolderCharts } from "@/lib/holder-snapshot/charts";
 import { type HolderRow, type SnapshotSummary } from "@/lib/holder-snapshot/replay";
 import { usePlan } from "@/lib/plans/use-plan";
 import { cn } from "@/lib/utils";
 import { plainAmount, safeCell } from "../batch-balance/results";
 import { Panel, fill, inputClass } from "../shared/ui";
+import { SnapshotCharts } from "./charts";
 
 export type HolderSnapshotStrings = (typeof enMessages)["utilities"]["holderSnapshot"];
 
@@ -36,6 +38,8 @@ interface DoneData {
   tier: "visitor" | "free" | "pro";
   scanCredits: number;
   rows: HolderRow[];
+  /** Holder charts: sent with the full list only (Pro or unlocked). */
+  charts: HolderCharts | null;
 }
 
 type View =
@@ -538,6 +542,20 @@ function SnapshotResult({
               {unlock.error}
             </p>
           )}
+        </Panel>
+      )}
+
+      {data.charts ? (
+        <SnapshotCharts s={s.charts} charts={data.charts} locale={locale} />
+      ) : (
+        <Panel className="flex flex-wrap items-center gap-3" data-testid="snapshot-charts-locked">
+          <ProLockedLink
+            href={proHref}
+            label={s.charts.lockedLabel}
+            badge={s.export.proTag}
+            className={buttonVariants({ variant: "outline", size: "sm" })}
+          />
+          <span className="text-sm text-muted-foreground">{s.charts.locked}</span>
         </Panel>
       )}
 

@@ -7838,7 +7838,27 @@
       "again": "Ảnh chụp mới",
       "untyped": "Chưa kiểm tra",
       "missing": "{amount} ({share} tổng cung) không thuộc về ai trong danh sách này. Một số token tạo hoặc chuyển coin mà không phát sự kiện Transfer chuẩn, nên các địa chỉ đang giữ chúng không xuất hiện trong lịch sử chuyển và có thể bị thiếu ở đây.",
-      "needSignIn": "Ảnh chụp người nắm giữ cần đăng nhập miễn phí bằng ví (1 lần mỗi ngày, không bao giờ là giao dịch) hoặc Pro (10 lần mỗi ngày)."
+      "needSignIn": "Ảnh chụp người nắm giữ cần đăng nhập miễn phí bằng ví (1 lần mỗi ngày, không bao giờ là giao dịch) hoặc Pro (10 lần mỗi ngày).",
+      "charts": {
+        "distributionTitle": "Nguồn cung được phân bổ thế nào",
+        "distributionNote": "Người nắm giữ được nhóm theo tỷ lệ nguồn cung mỗi người nắm. Pool, hợp đồng khóa và địa chỉ đốt ở đây được tính như mọi người nắm giữ khác.",
+        "groupCol": "Mỗi người nắm",
+        "holdersCol": "Người nắm giữ",
+        "shareCol": "Tỷ lệ nguồn cung",
+        "buckets": {
+          "over1": "Từ 1% trở lên",
+          "over01": "Từ 0,1% đến 1%",
+          "over001": "Từ 0,01% đến 0,1%",
+          "over0001": "Từ 0,001% đến 0,01%",
+          "rest": "Dưới 0,001%"
+        },
+        "growthTitle": "Số người nắm giữ theo thời gian",
+        "growthNote": "Các địa chỉ có số dư vào cuối mỗi ngày có giao dịch chuyển, theo lịch sử chuyển của token đến khối này. Token rebase hoặc reflection có thể khác.",
+        "growthLabel": "Người nắm giữ từ {first} đến {last}: từ {from} lên {to}",
+        "noGrowth": "Chưa đủ lịch sử để vẽ biểu đồ.",
+        "lockedLabel": "Biểu đồ người nắm giữ",
+        "locked": "Phân bổ nguồn cung và số người nắm giữ theo thời gian đi kèm danh sách đầy đủ: CRYPY Pro, hoặc mở khóa snapshot này bằng tín dụng."
+      }
     },
     "portfolioActivity": {
       "title": "Hoạt động gần đây",

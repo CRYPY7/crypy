@@ -18,7 +18,8 @@ const query = z.object({
 
 /**
  * GET /api/v1/holder-snapshots/{id}?offset&limit — the snapshot's progress, or when done its summary and rows. Without
- * the full list (Pro, or unlocked with credits) only the 50 largest holders are sent, with what unlocking costs.
+ * the full list (Pro, or unlocked with credits) only the 50 largest holders are sent, with what unlocking costs, and
+ * no holder charts.
  */
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const limit = scanPollLimiter(clientKey(request.headers));
@@ -56,6 +57,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       scanCredits: access.scanCredits,
       offset: unlocked ? q.data.offset : 0,
       rows,
+      // Holder charts come with the full list (Pro, or unlocked with credits); the headline numbers above stay free.
+      charts: unlocked ? result.charts : null,
     },
     { sources: ["alchemy-transfers", "on-chain"] },
   );

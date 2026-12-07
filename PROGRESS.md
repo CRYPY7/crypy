@@ -97,6 +97,24 @@ Last updated: 2026-12-07
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
 
+## Phase 3 step 1: Holder charts (F-066, F-067) 2026-12-07 (branch `next-features`, local, not pushed)
+
+Owner 13:53: "Lets go forward"; steps 1–4 of docs/PHASE-3-PLAN.md, in order.
+
+- **How the supply is spread (F-066):** under a finished Holder Snapshot, holders grouped by the share each one holds
+  (1% or more, 0.1–1%, 0.01–0.1%, 0.001–0.01%, under 0.001%), with each group's count and share of the supply.
+- **Holders over time (F-067):** the holder count at the end of each day with transfers, from the same replay of the
+  token's transfer history (at most 180 points, thinned evenly). The page says it comes from the transfer history.
+- **API cost: none extra.** The replay already read every transfer; the transfers are now asked for with their block
+  time (`withMetadata`), still one call per 1,000 transfers.
+- **Level:** the headline numbers (holders, top 10, top 50) stay free; the charts come with the full list (Pro, or the
+  snapshot unlocked with credits). Locked: a Pro link in its place, no chart data sent.
+- **Texts:** 7 languages. No new CSS classes (84,365 bytes, unchanged).
+- **Tests:** unit `tests/unit/holder-charts.test.ts` (groups, unknown supply, day-end counts equal to the plain replay,
+  thinning, day parsing); e2e Holder Snapshot spec checks the locked link and the charts after unlocking.
+- **Checks:** typecheck, lint, unit tests (1,203 passed) and build pass; e2e holder-snapshot, foundation and languages:
+  64 passed.
+
 ## Phase 3 plan written 2026-12-07 (plan only, nothing built)
 
 - `docs/PHASE-3-PLAN.md`: the bigger data features (holder charts, .bnb names, counterparties, large transfers and

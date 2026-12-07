@@ -5,12 +5,12 @@ import { type ChainConfig, getChain } from "@/config/chains";
 import { exchangeWallet } from "@/config/exchange-wallets";
 import { burnAddresses, knownContract } from "@/config/known-contracts";
 import { accountTypes } from "@/lib/batch-scan/read";
+import { type HolderCharts, HolderGrowth, dayOf, distribution } from "@/lib/holder-snapshot/charts";
 import {
   type HolderLabel,
   type HolderRow,
   type RawTransfer,
   type SnapshotSummary,
-  applyTransfers,
   rankHolders,
   shareOf,
   summarize,
@@ -79,6 +79,8 @@ export interface SnapshotResult {
   summary: SnapshotSummary;
   /** Balances were checked against the token at the block (false when no node kept that block's state). */
   checked: boolean;
+  /** Holder charts (F-066, F-067): from the same replay, no extra reads. Shown with the full list (Pro or unlocked). */
+  charts: HolderCharts;
 }
 
 interface Job {
@@ -250,11 +252,13 @@ async function runJob(job: Job): Promise<void> {
     ]);
     if (!details) throw new NotToken();
     const balances = new Map<string, bigint>();
+    // The replay also counts holders day by day (F-067): the same pass, no extra reads.
+    const growth = new HolderGrowth(balances);
     let pageKey: string | undefined;
     do {
       if (job.pages >= MAX_PAGES) throw new TooMany();
       const page = await transfersPage(provider, job.token, job.block, pageKey);
-      applyTransfers(balances, page.transfers);
+      growth.apply(page.transfers);
       job.pages++;
       job.transfers += page.transfers.length;
       pageKey = page.pageKey;
@@ -308,6 +312,7 @@ async function runJob(job: Job): Promise<void> {
       rows,
       summary: summarize(rows, supply, checked ? Math.min(ranked.length, VERIFY_MAX) : 0),
       checked,
+      charts: { distribution: distribution(rows, supply), growth: growth.series() },
     };
     job.status = "done";
     recordOutcome(
@@ -350,7 +355,7 @@ async function transfersPage(
   token: string,
   block: bigint,
   pageKey: string | undefined,
-): Promise<{ transfers: RawTransfer[]; pageKey?: string }> {
+): Promise<{ transfers: (RawTransfer & { day: string | null })[]; pageKey?: string }> {
   const method = "alchemy_getAssetTransfers";
   if (budgetExhausted(provider)) throw new BudgetExhaustedError(provider.name);
   await waitForAlchemy(alchemyUnits(method), PAGE_WAIT_MS);
@@ -362,7 +367,8 @@ async function transfersPage(
     category: ["erc20"],
     order: "asc",
     excludeZeroValue: true,
-    withMetadata: false,
+    // The block time of each transfer, for the holder-growth chart (same compute units as without it).
+    withMetadata: true,
     maxCount: `0x${PAGE_SIZE.toString(16)}`,
     ...(pageKey ? { pageKey } : {}),
   };
@@ -381,10 +387,14 @@ async function transfersPage(
   const json = (await response.json()) as { result?: { transfers?: unknown[]; pageKey?: string }; error?: unknown };
   if (json.error || !json.result) throw new Error("Transfers provider error");
   const wanted = token.toLowerCase();
-  const transfers: RawTransfer[] = [];
+  const transfers: (RawTransfer & { day: string | null })[] = [];
   for (const raw of json.result.transfers ?? []) {
     const t = parseTransfer(raw, wanted);
-    if (t) transfers.push(t);
+    if (t)
+      transfers.push({
+        ...t,
+        day: dayOf((raw as { metadata?: { blockTimestamp?: unknown } }).metadata?.blockTimestamp),
+      });
   }
   return { transfers, pageKey: json.result.pageKey || undefined };
 }

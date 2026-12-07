@@ -7838,7 +7838,27 @@
       "again": "Nueva instantánea",
       "untyped": "No comprobado",
       "missing": "{amount} ({share} del suministro) no lo tiene nadie de esta lista. Algunos tokens crean o mueven monedas sin el evento Transfer estándar, así que las direcciones que las tienen no aparecen en el historial de transferencias y pueden faltar aquí.",
-      "needSignIn": "Las instantáneas de holders necesitan un inicio de sesión gratis con tu billetera (1 al día, nunca es una transacción) o Pro (10 al día)."
+      "needSignIn": "Las instantáneas de holders necesitan un inicio de sesión gratis con tu billetera (1 al día, nunca es una transacción) o Pro (10 al día).",
+      "charts": {
+        "distributionTitle": "Cómo se reparte el suministro",
+        "distributionNote": "Titulares agrupados según la parte del suministro que tiene cada uno. Los pools, los contratos de bloqueo y las direcciones de quema cuentan aquí como cualquier titular.",
+        "groupCol": "Cada titular tiene",
+        "holdersCol": "Titulares",
+        "shareCol": "Parte del suministro",
+        "buckets": {
+          "over1": "1% o más",
+          "over01": "Del 0,1% al 1%",
+          "over001": "Del 0,01% al 0,1%",
+          "over0001": "Del 0,001% al 0,01%",
+          "rest": "Menos del 0,001%"
+        },
+        "growthTitle": "Titulares a lo largo del tiempo",
+        "growthNote": "Direcciones con saldo al final de cada día con transferencias, según el historial de transferencias del token hasta este bloque. Los tokens con rebase o reflexión pueden diferir.",
+        "growthLabel": "Titulares del {first} al {last}: de {from} a {to}",
+        "noGrowth": "Todavía no hay historial suficiente para un gráfico.",
+        "lockedLabel": "Gráficos de titulares",
+        "locked": "El reparto del suministro y la evolución de titulares vienen con la lista completa: CRYPY Pro, o desbloquea esta instantánea con créditos."
+      }
     },
     "portfolioActivity": {
       "title": "Actividad reciente",

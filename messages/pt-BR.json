@@ -7838,7 +7838,27 @@
       "again": "Novo snapshot",
       "untyped": "Não verificado",
       "missing": "{amount} ({share} da oferta) não está com ninguém desta lista. Alguns tokens criam ou movem moedas sem o evento Transfer padrão, então os endereços que as têm não aparecem no histórico de transferências e podem estar faltando aqui.",
-      "needSignIn": "Os snapshots de holders precisam de um login grátis com sua carteira (1 por dia, nunca é uma transação) ou do Pro (10 por dia)."
+      "needSignIn": "Os snapshots de holders precisam de um login grátis com sua carteira (1 por dia, nunca é uma transação) ou do Pro (10 por dia).",
+      "charts": {
+        "distributionTitle": "Como a oferta está distribuída",
+        "distributionNote": "Detentores agrupados pela parte da oferta que cada um tem. Pools, contratos de bloqueio e endereços de queima contam aqui como qualquer detentor.",
+        "groupCol": "Cada detentor tem",
+        "holdersCol": "Detentores",
+        "shareCol": "Parte da oferta",
+        "buckets": {
+          "over1": "1% ou mais",
+          "over01": "De 0,1% a 1%",
+          "over001": "De 0,01% a 0,1%",
+          "over0001": "De 0,001% a 0,01%",
+          "rest": "Menos de 0,001%"
+        },
+        "growthTitle": "Detentores ao longo do tempo",
+        "growthNote": "Endereços com saldo no fim de cada dia com transferências, pelo histórico de transferências do token até este bloco. Tokens com rebase ou reflexão podem diferir.",
+        "growthLabel": "Detentores de {first} a {last}: de {from} para {to}",
+        "noGrowth": "Ainda não há histórico suficiente para um gráfico.",
+        "lockedLabel": "Gráficos de detentores",
+        "locked": "A distribuição da oferta e a evolução dos detentores vêm com a lista completa: CRYPY Pro, ou desbloqueie este snapshot com créditos."
+      }
     },
     "portfolioActivity": {
       "title": "Atividade recente",

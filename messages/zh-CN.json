@@ -7838,7 +7838,27 @@
       "again": "新快照",
       "untyped": "未检查",
       "missing": "{amount}（占供应量的 {share}）不在本名单中任何人手里。有些代币在创建或转移时不发出标准的 Transfer 事件，因此持有这些代币的地址不会出现在转账历史中，这里可能缺少它们。",
-      "needSignIn": "持有人快照需要用你的钱包免费登录（每天 1 次，绝不会发起交易），或使用 Pro（每天 10 次）。"
+      "needSignIn": "持有人快照需要用你的钱包免费登录（每天 1 次，绝不会发起交易），或使用 Pro（每天 10 次）。",
+      "charts": {
+        "distributionTitle": "供应量如何分布",
+        "distributionNote": "按每位持有人所持供应量占比分组。流动性池、锁仓合约和销毁地址在这里与普通持有人一样计算。",
+        "groupCol": "每位持有人占比",
+        "holdersCol": "持有人",
+        "shareCol": "占供应量",
+        "buckets": {
+          "over1": "1% 及以上",
+          "over01": "0.1% 至 1%",
+          "over001": "0.01% 至 0.1%",
+          "over0001": "0.001% 至 0.01%",
+          "rest": "低于 0.001%"
+        },
+        "growthTitle": "持有人数量变化",
+        "growthNote": "根据代币截至此区块的转账历史，统计每个有转账的日子结束时有余额的地址。弹性供应（rebase）或反射型代币可能不同。",
+        "growthLabel": "{first} 至 {last} 的持有人：从 {from} 到 {to}",
+        "noGrowth": "历史数据还不足以生成图表。",
+        "lockedLabel": "持有人图表",
+        "locked": "供应分布和持有人数量变化随完整列表提供：CRYPY Pro，或用积分解锁此快照。"
+      }
     },
     "portfolioActivity": {
       "title": "最近动态",

@@ -48,6 +48,23 @@ const done = (unlocked: boolean, list: ReturnType<typeof rows>) => ({
     scanCredits: 5,
     offset: 0,
     rows: list,
+    // Holder charts come with the full list only.
+    charts: unlocked
+      ? {
+          distribution: [
+            { id: "over1", holders: 0, share: 0 },
+            { id: "over01", holders: 120, share: 0.0999 },
+            { id: "over001", holders: 0, share: 0 },
+            { id: "over0001", holders: 0, share: 0 },
+            { id: "rest", holders: 0, share: 0 },
+          ],
+          growth: [
+            { day: "2026-11-01", holders: 40 },
+            { day: "2026-11-15", holders: 90 },
+            { day: "2026-12-01", holders: 120 },
+          ],
+        }
+      : null,
   },
   meta: { sources: [], fetchedAt: "2026-12-04T00:00:00Z" },
 });
@@ -92,6 +109,9 @@ test.describe("as Pro (exports are Pro only)", () => {
     await expect(result).toContainText("Liquidity pool: Uniswap v2");
     await expect(page.getByTestId("snapshot-locked")).toContainText("Showing the 50 largest of 120 holders");
     await expect(page.getByTestId("snapshot-export")).toHaveCount(0);
+    // Charts are part of the full list: a Pro link until then.
+    await expect(page.getByTestId("snapshot-charts-locked")).toContainText("Holder charts");
+    await expect(page.getByTestId("snapshot-charts")).toHaveCount(0);
 
     await page.getByLabel("Wallets only (hide contracts, pools, lock contracts and burn addresses)").check();
     await expect(result.getByTestId("holder-row")).toHaveCount(49);
@@ -100,6 +120,10 @@ test.describe("as Pro (exports are Pro only)", () => {
     await page.getByTestId("snapshot-unlock").click();
     await expect(page.getByTestId("snapshot-locked")).toHaveCount(0);
     await expect(page.getByTestId("snapshot-export")).toBeVisible();
+    const charts = page.getByTestId("snapshot-charts");
+    await expect(charts.getByRole("heading", { name: "How the supply is spread" })).toBeVisible();
+    await expect(charts.getByRole("row", { name: /0\.1% to 1%/ })).toContainText("120");
+    await expect(charts.getByRole("img", { name: /Holders from Nov 1, 2026 to Dec 1, 2026: 40 to 120/ })).toBeVisible();
     await page.getByRole("button", { name: "Show more" }).click();
     await expect(result.getByTestId("holder-row")).toHaveCount(120);
 

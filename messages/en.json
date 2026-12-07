@@ -7965,7 +7965,27 @@
       "again": "New snapshot",
       "untyped": "Not checked",
       "missing": "{amount} ({share} of the supply) isn't held by anyone in this list. Some tokens create or move coins without the standard Transfer event, so the addresses holding them don't appear in the transfer history and may be missing here.",
-      "needSignIn": "Holder snapshots need a free sign-in with your wallet (1 a day, never a transaction) or Pro (10 a day)."
+      "needSignIn": "Holder snapshots need a free sign-in with your wallet (1 a day, never a transaction) or Pro (10 a day).",
+      "charts": {
+        "distributionTitle": "How the supply is spread",
+        "distributionNote": "Holders grouped by the share of the supply each one holds. Pools, lock contracts and burn addresses count like any holder here.",
+        "groupCol": "Each holder has",
+        "holdersCol": "Holders",
+        "shareCol": "Share of supply",
+        "buckets": {
+          "over1": "1% or more",
+          "over01": "0.1% to 1%",
+          "over001": "0.01% to 0.1%",
+          "over0001": "0.001% to 0.01%",
+          "rest": "Under 0.001%"
+        },
+        "growthTitle": "Holders over time",
+        "growthNote": "Addresses with a balance at the end of each day that had transfers, from the token's transfer history up to this block. Rebasing or reflection tokens can differ.",
+        "growthLabel": "Holders from {first} to {last}: {from} to {to}",
+        "noGrowth": "Not enough history for a chart yet.",
+        "lockedLabel": "Holder charts",
+        "locked": "How the supply is spread and the holder count over time come with the full list: CRYPY Pro, or unlock this snapshot with credits."
+      }
     },
     "portfolioActivity": {
       "title": "Recent activity",

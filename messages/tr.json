@@ -7838,7 +7838,27 @@
       "again": "Yeni anlık görüntü",
       "untyped": "Kontrol edilmedi",
       "missing": "{amount} (arzın {share} kadarı) bu listedeki kimsede değil. Bazı token'lar standart Transfer olayı olmadan coin oluşturur veya taşır; bu yüzden onları tutan adresler transfer geçmişinde görünmez ve burada eksik olabilir.",
-      "needSignIn": "Sahip anlık görüntüleri için cüzdanınızla ücretsiz giriş (günde 1, asla işlem değildir) ya da Pro (günde 10) gerekir."
+      "needSignIn": "Sahip anlık görüntüleri için cüzdanınızla ücretsiz giriş (günde 1, asla işlem değildir) ya da Pro (günde 10) gerekir.",
+      "charts": {
+        "distributionTitle": "Arz nasıl dağılıyor",
+        "distributionNote": "Sahipler, her birinin tuttuğu arz payına göre gruplanır. Havuzlar, kilit sözleşmeleri ve yakma adresleri burada her sahip gibi sayılır.",
+        "groupCol": "Her sahibin payı",
+        "holdersCol": "Sahipler",
+        "shareCol": "Arz payı",
+        "buckets": {
+          "over1": "%1 veya daha fazla",
+          "over01": "%0,1 ile %1 arası",
+          "over001": "%0,01 ile %0,1 arası",
+          "over0001": "%0,001 ile %0,01 arası",
+          "rest": "%0,001'in altı"
+        },
+        "growthTitle": "Zaman içinde sahipler",
+        "growthNote": "Transfer olan her günün sonunda bakiyesi olan adresler, token'ın bu bloğa kadarki transfer geçmişinden. Rebase veya yansıma token'larında fark olabilir.",
+        "growthLabel": "{first} ile {last} arasında sahipler: {from} → {to}",
+        "noGrowth": "Grafik için henüz yeterli geçmiş yok.",
+        "lockedLabel": "Sahip grafikleri",
+        "locked": "Arzın dağılımı ve zaman içindeki sahip sayısı tam listeyle gelir: CRYPY Pro veya bu anlık görüntünün kilidini kredilerle açın."
+      }
     },
     "portfolioActivity": {
       "title": "Son hareketler",
