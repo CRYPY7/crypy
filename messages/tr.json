@@ -5226,6 +5226,35 @@
         "none": "Bu cüzdanın gönderim yaptığı ve kontrol edilen {count} sözleşmeden hiçbiri yayımlanmamış değil ve {days} günden yeni değildi. Bu, güvenli oldukları anlamına gelmez.",
         "scope": "Kontrol edilen: burada yüklenen transferlerde, ağ başına bu cüzdanın gönderim yaptığı en son {count} sözleşmeye kadar. Kod Sourcify'dan; yaş zincirden okunur (\"yeni\", {days} günden az demektir)."
       }
+    },
+    "timelock": {
+      "title": "{chain} üzerinde timelock",
+      "kind": "Tür",
+      "kindOpenzeppelin": "OpenZeppelin TimelockController",
+      "kindCompound": "Compound tarzı timelock",
+      "minDelay": "En kısa bekleme",
+      "gracePeriod": "Hazır olduktan sonra çalıştırma süresi",
+      "hours": "{count, plural, one {# saat} other {# saat}}",
+      "days": "{count, plural, one {# gün} other {# gün}}",
+      "opsTitle": "Son planlanan işlemler ({count})",
+      "opsNone": "Aranan bloklarda planlanmış işlem yok.",
+      "more": "Yalnızca en yeni {count} işlem gösteriliyor.",
+      "since": "Son {blocks} blok tarandı, {date} tarihinden bu yana. Ücretsiz düğümler yalnızca yakın tarihli olayları tutar, bu yüzden daha önce planlanan işlemler listelenmez. Listelenen her işlemin durumu sözleşmeden okunur.",
+      "sinceNone": "Ücretsiz düğümler bu timelock'un son olaylarını döndürmedi, bu yüzden işlem listelenmiyor. Yukarıdaki ayarlar sözleşmeden okunur.",
+      "status": {
+        "waiting": "Bekliyor: {date} itibarıyla çalıştırılabilir",
+        "ready": "{date} tarihinden beri çalıştırılmaya hazır",
+        "executed": "Çalıştırıldı",
+        "cancelled": "İptal edildi",
+        "expired": "Süresi doldu: zamanında çalıştırılmadı",
+        "unknown": "Durum bilinmiyor"
+      },
+      "sensitive": "Hassas fonksiyon (sezgisel)",
+      "target": "Çağırır:",
+      "noCall": "fonksiyon çağrısı yok",
+      "value": "{amount} {coin} gönderir",
+      "scheduledIn": "Planlandığı işlem:",
+      "how": "Timelock sözleşmesinden ve kendi olaylarından okundu. Timelock, değişikliklerin çalışmadan önce beklemesini sağlar; böylece insanlar onları önceden görebilir. CRYPY bir işlemin zararlı olup olmadığına karar vermez: her çağrının ne yaptığını çalışmadan önce kontrol edin."
     }
   },
   "wallet": {

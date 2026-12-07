@@ -13,6 +13,7 @@ import type { ControlHistory } from "@/lib/security/control-history";
 import type { MintHistory } from "@/lib/security/mints";
 import type { DeployerInfo } from "@/lib/security/deployer";
 import type { SafeInfo } from "@/lib/safe/types";
+import type { TimelockInfo } from "@/lib/timelock/types";
 import type { ContactContractFacts } from "@/lib/activity/contact-contracts";
 import { type VanishedTx, parsePendingSeen, vanishedVerdict } from "@/lib/tx/vanished";
 import { type CloneCheck, matchTemplate } from "@/lib/security/scam-clone";
@@ -246,6 +247,17 @@ export async function cachedSafe(chainKey: string, address: string): Promise<Saf
   const parsed = found.adapter.parseAddress(address);
   if (!parsed || parsed.checksumValid === false) return null;
   return found.adapter.getSafe(found.chain, parsed.normalized);
+}
+
+/** Timelock inspector (F-174): settings and recent operations; cached 10 minutes (an operation's state can change). */
+export async function cachedTimelock(chainKey: string, address: string): Promise<TimelockInfo | null> {
+  "use cache";
+  cacheLife({ stale: 60, revalidate: 600, expire: 3_600 });
+  const found = adapterFor(chainKey);
+  if (!found?.adapter.getTimelock) return null;
+  const parsed = found.adapter.parseAddress(address);
+  if (!parsed || parsed.checksumValid === false) return null;
+  return found.adapter.getTimelock(found.chain, parsed.normalized);
 }
 
 /** Scam-clone check (F-193): the token's code fingerprint against the known honeypot templates. */

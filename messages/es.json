@@ -5226,6 +5226,35 @@
         "none": "No se encontró ningún contrato sin publicar o muy nuevo (menos de {days} días) entre los contratos revisados a los que envió esta wallet ({count}). Eso no significa que sean seguros.",
         "scope": "Revisados: hasta {count} de los contratos más recientes a los que envió esta wallet por red, en las transferencias cargadas aquí. Código según Sourcify; antigüedad leída de la cadena (\"nuevo\" significa menos de {days} días)."
       }
+    },
+    "timelock": {
+      "title": "Timelock en {chain}",
+      "kind": "Tipo",
+      "kindOpenzeppelin": "OpenZeppelin TimelockController",
+      "kindCompound": "Timelock estilo Compound",
+      "minDelay": "Espera mínima",
+      "gracePeriod": "Plazo para ejecutar una vez lista",
+      "hours": "{count, plural, one {# hora} other {# horas}}",
+      "days": "{count, plural, one {# día} other {# días}}",
+      "opsTitle": "Operaciones programadas recientemente ({count})",
+      "opsNone": "No se programó ninguna operación en los bloques revisados.",
+      "more": "Solo se muestran las {count} más recientes.",
+      "since": "Se revisaron los últimos {blocks} bloques, desde el {date}. Los nodos gratuitos solo guardan eventos recientes, así que las operaciones programadas antes no aparecen. El estado de cada operación listada se lee del contrato.",
+      "sinceNone": "Los nodos gratuitos no devolvieron los eventos recientes de este timelock, así que no se listan operaciones. Los ajustes de arriba se leen del contrato.",
+      "status": {
+        "waiting": "En espera: puede ejecutarse desde el {date}",
+        "ready": "Lista para ejecutarse desde el {date}",
+        "executed": "Ejecutada",
+        "cancelled": "Cancelada",
+        "expired": "Vencida: no se ejecutó a tiempo",
+        "unknown": "Estado desconocido"
+      },
+      "sensitive": "Función sensible (heurística)",
+      "target": "Llama a",
+      "noCall": "sin llamada a función",
+      "value": "envía {amount} {coin}",
+      "scheduledIn": "Programada en",
+      "how": "Leído del contrato del timelock y de sus propios eventos. Un timelock hace que los cambios esperen antes de ejecutarse, para que la gente pueda verlos venir. CRYPY no juzga si una operación es dañina: revisa qué hace cada llamada antes de que se ejecute."
     }
   },
   "wallet": {

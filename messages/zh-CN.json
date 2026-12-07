@@ -5226,6 +5226,35 @@
         "none": "在已检查的 {count} 个此钱包转账过的合约中，没有未公开代码或创建不到 {days} 天的合约。这并不代表它们安全。",
         "scope": "检查范围：此处已加载的转账中，每个网络此钱包最近转账过的最多 {count} 个合约。代码来源为 Sourcify；合约年龄从链上读取（“新”指不到 {days} 天）。"
       }
+    },
+    "timelock": {
+      "title": "{chain} 上的时间锁",
+      "kind": "类型",
+      "kindOpenzeppelin": "OpenZeppelin TimelockController",
+      "kindCompound": "Compound 式时间锁",
+      "minDelay": "最短等待时间",
+      "gracePeriod": "就绪后可执行的期限",
+      "hours": "{count, plural, other {# 小时}}",
+      "days": "{count, plural, other {# 天}}",
+      "opsTitle": "最近排期的操作（{count}）",
+      "opsNone": "在搜索的区块中没有排期的操作。",
+      "more": "仅显示最新的 {count} 个。",
+      "since": "已搜索最近 {blocks} 个区块，自 {date} 起。免费节点只保留近期事件，因此更早排期的操作不会列出。列出的每个操作的状态都读取自合约。",
+      "sinceNone": "免费节点没有返回此时间锁的近期事件，因此未列出任何操作。上面的设置读取自合约。",
+      "status": {
+        "waiting": "等待中：可于 {date} 起执行",
+        "ready": "自 {date} 起可执行",
+        "executed": "已执行",
+        "cancelled": "已取消",
+        "expired": "已过期：未按时执行",
+        "unknown": "状态未知"
+      },
+      "sensitive": "敏感函数（启发式）",
+      "target": "调用",
+      "noCall": "无函数调用",
+      "value": "发送 {amount} {coin}",
+      "scheduledIn": "排期交易",
+      "how": "读取自时间锁合约及其自身事件。时间锁让变更在执行前等待，以便大家提前看到。CRYPY 不判断某个操作是否有害：请在执行前检查每个调用的作用。"
     }
   },
   "wallet": {

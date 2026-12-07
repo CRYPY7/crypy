@@ -5353,6 +5353,35 @@
         "none": "No unpublished or very new (under {days} days) contract was found among the {count} checked that this wallet sent to. That doesn't mean they're safe.",
         "scope": "Checked: up to {count} of the latest contracts this wallet sent to per network, in the transfers loaded here. Source from Sourcify; age read from the chain (\"new\" means under {days} days)."
       }
+    },
+    "timelock": {
+      "title": "Timelock on {chain}",
+      "kind": "Type",
+      "kindOpenzeppelin": "OpenZeppelin TimelockController",
+      "kindCompound": "Compound-style Timelock",
+      "minDelay": "Minimum wait",
+      "gracePeriod": "Time to run once ready",
+      "hours": "{count, plural, one {# hour} other {# hours}}",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "opsTitle": "Recently scheduled operations ({count})",
+      "opsNone": "No operations were scheduled in the blocks searched.",
+      "more": "Only the newest {count} are shown.",
+      "since": "Searched the last {blocks} blocks, since {date}. Free nodes keep recent events only, so operations scheduled earlier aren't listed. Each listed operation's state is read from the contract.",
+      "sinceNone": "Free nodes didn't return this timelock's recent events, so no operations are listed. The settings above are read from the contract.",
+      "status": {
+        "waiting": "Waiting: can run from {date}",
+        "ready": "Ready to run since {date}",
+        "executed": "Executed",
+        "cancelled": "Cancelled",
+        "expired": "Expired: not run in time",
+        "unknown": "State unknown"
+      },
+      "sensitive": "Sensitive function (heuristic)",
+      "target": "Calls",
+      "noCall": "no function call",
+      "value": "sends {amount} {coin}",
+      "scheduledIn": "Scheduled in",
+      "how": "Read from the timelock contract and its own events. A timelock makes changes wait before they run, so people can see them coming. CRYPY doesn't judge whether an operation is harmful: check what each call does before it runs."
     }
   },
   "wallet": {

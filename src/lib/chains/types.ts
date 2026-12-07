@@ -1,3 +1,4 @@
+import type { TimelockInfo } from "@/lib/timelock/types";
 import type { ContactContractFacts } from "@/lib/activity/contact-contracts";
 import type { ChainActivity, Transfer } from "@/lib/activity/types";
 import type { ApprovalsFacts, ApprovalLead } from "@/lib/approvals/types";
@@ -493,6 +494,8 @@ export interface ChainFamilyAdapter {
   getContactContracts?(chain: ChainConfig, addresses: string[]): Promise<ContactContractFacts[]>;
   /** Safe multisig facts (F-166) read on-chain; null when the address isn't a Safe. */
   getSafe?(chain: ChainConfig, address: string): Promise<SafeInfo | null>;
+  /** Timelock settings and recently scheduled operations (F-174); null when the address isn't a timelock. */
+  getTimelock?(chain: ChainConfig, address: string): Promise<TimelockInfo | null>;
   /** Token prices now and about 24 hours ago (F-221), keyed by lower-case address. */
   getTokenQuotes?(
     chain: ChainConfig,

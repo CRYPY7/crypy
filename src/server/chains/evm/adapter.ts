@@ -1,3 +1,4 @@
+import { getEvmTimelock } from "./timelock";
 import { getEvmActivity } from "./activity";
 import { getEvmApprovals } from "./approvals";
 import { evmBlockAtTime, evmBlockTime } from "./block-time";
@@ -200,6 +201,10 @@ export const evmAdapter: ChainFamilyAdapter = {
 
   getSafe(chain, address) {
     return getEvmSafe(chain, address);
+  },
+
+  getTimelock(chain, address) {
+    return getEvmTimelock(chain, address);
   },
 
   async getCodeFingerprint(chain, address) {

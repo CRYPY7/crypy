@@ -5226,6 +5226,35 @@
         "none": "Nenhum contrato sem código publicado ou muito novo (menos de {days} dias) foi encontrado entre os contratos verificados para os quais esta carteira enviou ({count}). Isso não significa que sejam seguros.",
         "scope": "Verificados: até {count} dos contratos mais recentes para os quais esta carteira enviou por rede, nas transferências carregadas aqui. Código pelo Sourcify; idade lida da blockchain (\"novo\" significa menos de {days} dias)."
       }
+    },
+    "timelock": {
+      "title": "Timelock na {chain}",
+      "kind": "Tipo",
+      "kindOpenzeppelin": "OpenZeppelin TimelockController",
+      "kindCompound": "Timelock no estilo Compound",
+      "minDelay": "Espera mínima",
+      "gracePeriod": "Prazo para executar depois de pronta",
+      "hours": "{count, plural, one {# hora} other {# horas}}",
+      "days": "{count, plural, one {# dia} other {# dias}}",
+      "opsTitle": "Operações agendadas recentemente ({count})",
+      "opsNone": "Nenhuma operação foi agendada nos blocos verificados.",
+      "more": "Só as {count} mais recentes são mostradas.",
+      "since": "Foram verificados os últimos {blocks} blocos, desde {date}. Nós gratuitos guardam só eventos recentes, então operações agendadas antes não aparecem. O estado de cada operação listada é lido do contrato.",
+      "sinceNone": "Os nós gratuitos não retornaram os eventos recentes deste timelock, então nenhuma operação é listada. As configurações acima são lidas do contrato.",
+      "status": {
+        "waiting": "Aguardando: pode ser executada a partir de {date}",
+        "ready": "Pronta para executar desde {date}",
+        "executed": "Executada",
+        "cancelled": "Cancelada",
+        "expired": "Expirada: não foi executada a tempo",
+        "unknown": "Estado desconhecido"
+      },
+      "sensitive": "Função sensível (heurística)",
+      "target": "Chama",
+      "noCall": "sem chamada de função",
+      "value": "envia {amount} {coin}",
+      "scheduledIn": "Agendada em",
+      "how": "Lido do contrato do timelock e dos seus próprios eventos. Um timelock faz as mudanças esperarem antes de serem executadas, para que as pessoas possam vê-las chegando. O CRYPY não julga se uma operação é prejudicial: verifique o que cada chamada faz antes de ser executada."
     }
   },
   "wallet": {

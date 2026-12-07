@@ -11,6 +11,7 @@ import { AddressTabs } from "@/components/entity/address-tabs";
 import { ChainScopeBar } from "@/components/entity/chain-scope";
 import { DelegationNotices } from "@/components/entity/delegation";
 import { SafeCards } from "@/components/entity/safe-multisig";
+import { TimelockCards } from "@/components/entity/timelock";
 import { SavedSuspiciousCard } from "@/components/entity/saved-suspicious";
 import { EntityHeader, EntitySkeleton, Notice } from "@/components/entity/entity-parts";
 import { CheckingNotice, FreshLine, NotCheckedNotice, SavedNotice, SavedTag } from "@/components/entity/freshness";
@@ -211,6 +212,14 @@ async function AddressContent({
           lookups={result.lookups.filter((l) => scope.scan.includes(l.chain))}
           locale={locale}
           transactions={plan.limits.safeTransactions}
+        />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <TimelockCards
+          address={result.address}
+          lookups={result.lookups.filter((l) => scope.scan.includes(l.chain))}
+          locale={locale}
         />
       </Suspense>
 

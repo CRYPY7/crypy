@@ -5226,6 +5226,35 @@
         "none": "Trong {count} hợp đồng đã kiểm tra mà ví này gửi tới, không có hợp đồng nào chưa công khai mã hoặc mới dưới {days} ngày. Điều đó không có nghĩa là chúng an toàn.",
         "scope": "Đã kiểm tra: tối đa {count} hợp đồng gần nhất mà ví này gửi tới trên mỗi mạng, trong các giao dịch chuyển đã tải ở đây. Mã theo Sourcify; tuổi đọc từ chuỗi (\"mới\" nghĩa là dưới {days} ngày)."
       }
+    },
+    "timelock": {
+      "title": "Timelock trên {chain}",
+      "kind": "Loại",
+      "kindOpenzeppelin": "OpenZeppelin TimelockController",
+      "kindCompound": "Timelock kiểu Compound",
+      "minDelay": "Thời gian chờ tối thiểu",
+      "gracePeriod": "Thời hạn thực hiện khi đã sẵn sàng",
+      "hours": "{count, plural, other {# giờ}}",
+      "days": "{count, plural, other {# ngày}}",
+      "opsTitle": "Thao tác được lên lịch gần đây ({count})",
+      "opsNone": "Không có thao tác nào được lên lịch trong các khối đã tìm.",
+      "more": "Chỉ hiển thị {count} thao tác mới nhất.",
+      "since": "Đã tìm {blocks} khối gần nhất, từ {date}. Các node miễn phí chỉ giữ sự kiện gần đây, nên thao tác được lên lịch trước đó không được liệt kê. Trạng thái của mỗi thao tác trong danh sách được đọc từ hợp đồng.",
+      "sinceNone": "Các node miễn phí không trả về sự kiện gần đây của timelock này, nên không có thao tác nào được liệt kê. Các thiết lập ở trên được đọc từ hợp đồng.",
+      "status": {
+        "waiting": "Đang chờ: có thể thực hiện từ {date}",
+        "ready": "Sẵn sàng thực hiện từ {date}",
+        "executed": "Đã thực hiện",
+        "cancelled": "Đã hủy",
+        "expired": "Hết hạn: không được thực hiện kịp",
+        "unknown": "Không rõ trạng thái"
+      },
+      "sensitive": "Hàm nhạy cảm (heuristic)",
+      "target": "Gọi",
+      "noCall": "không gọi hàm",
+      "value": "gửi {amount} {coin}",
+      "scheduledIn": "Được lên lịch trong",
+      "how": "Đọc từ hợp đồng timelock và các sự kiện của chính nó. Timelock buộc các thay đổi phải chờ trước khi chạy, để mọi người thấy trước. CRYPY không đánh giá một thao tác có gây hại hay không: hãy kiểm tra mỗi lệnh gọi làm gì trước khi nó chạy."
     }
   },
   "wallet": {
