@@ -1,5 +1,6 @@
 import "server-only";
 import Link from "next/link";
+import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { ShieldCheck } from "lucide-react";
 import type { Locale } from "@/i18n/locales";
@@ -8,6 +9,9 @@ import { shortenId } from "@/lib/format/amount";
 import { localePath } from "@/lib/routes";
 import type { SafeInfo } from "@/lib/safe/types";
 import { cachedSafe } from "@/server/services/lookups";
+import { safeServiceSupports } from "@/server/safe/tx-service";
+import { ProLockedSection } from "@/components/plans/plan-gate";
+import { SafeTransactions } from "./safe-transactions";
 
 function AddressLink({ address, locale }: { address: string; locale: Locale }) {
   return (
@@ -31,10 +35,13 @@ export async function SafeCards({
   address,
   lookups,
   locale,
+  transactions = false,
 }: {
   address: string;
   lookups: readonly AddressLookup[];
   locale: Locale;
+  /** The plan shows the Safe's pending and past transactions (Pro, plan of 2026-12-05). */
+  transactions?: boolean;
 }) {
   const contracts = lookups.filter((l) => l.kind === "contract");
   if (contracts.length === 0) return null;
@@ -42,10 +49,10 @@ export async function SafeCards({
     (s): s is SafeInfo => s !== null,
   );
   if (found.length === 0) return null;
-  return <SafeList safes={found} locale={locale} />;
+  return <SafeList safes={found} locale={locale} transactions={transactions} />;
 }
 
-async function SafeList({ safes, locale }: { safes: SafeInfo[]; locale: Locale }) {
+async function SafeList({ safes, locale, transactions }: { safes: SafeInfo[]; locale: Locale; transactions: boolean }) {
   const t = await getTranslations();
   const k = (key: string, values?: Record<string, string | number>) =>
     t(`entity.safe.${key}` as "entity.safe.title", values);
@@ -118,6 +125,21 @@ async function SafeList({ safes, locale }: { safes: SafeInfo[]; locale: Locale }
             )}
             {s.modulesMore && <p className="mt-1 text-xs text-muted-foreground">{k("modulesMore")}</p>}
           </div>
+          {safeServiceSupports(s.chain) &&
+            (transactions ? (
+              <Suspense fallback={<p className="mt-3 text-xs text-muted-foreground">{k("tx.loading")}</p>}>
+                <SafeTransactions chain={s.chain} address={s.address} nonce={s.nonce} locale={locale} />
+              </Suspense>
+            ) : (
+              <ProLockedSection
+                locale={locale}
+                id={`safe-tx-${s.chain}`}
+                heading={k("tx.title")}
+                text={k("tx.lockText")}
+                rows={3}
+                className="mt-3"
+              />
+            ))}
           <p className="mt-3 text-xs text-muted-foreground">{k("how")}</p>
         </section>
       ))}

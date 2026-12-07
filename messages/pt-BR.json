@@ -4898,7 +4898,28 @@
       "modulesNone": "Sem módulos: só os signatários podem mover fundos.",
       "modulesWarning": "Cada módulo pode mover os fundos deste Safe sem a aprovação dos signatários. Verifique se você confia neles.",
       "modulesMore": "Há mais módulos ativos do que os mostrados (os 10 primeiros foram lidos).",
-      "how": "Lido agora do contrato Safe na blockchain. A configuração de um Safe não mostra se os signatários são confiáveis."
+      "how": "Lido agora do contrato Safe na blockchain. A configuração de um Safe não mostra se os signatários são confiáveis.",
+      "tx": {
+        "title": "Transações",
+        "loading": "Lendo as transações deste Safe…",
+        "lockText": "O Pro mostra as transações deste Safe aguardando assinaturas, quantas assinaturas faltam em cada uma e as últimas executadas.",
+        "pending": "Aguardando assinaturas ({count})",
+        "pendingNone": "Nada aguarda assinaturas.",
+        "recent": "Últimas executadas",
+        "recentNone": "Nenhuma transação executada encontrada.",
+        "signatures": "{count} de {required} assinaturas",
+        "send": "Envia {amount} {symbol}",
+        "call": "Chama {method}",
+        "plainCall": "Chamada de contrato",
+        "to": "para",
+        "nonce": "#{nonce}",
+        "delegate": "Chamada delegada: executa o código do destino com as permissões deste Safe.",
+        "failed": "Falhou",
+        "viewTx": "Ver transação",
+        "more": "Transações mais antigas não são mostradas.",
+        "unavailable": "Não foi possível ler a lista de transações do Safe agora. Tente de novo em alguns minutos.",
+        "source": "Do Transaction Service da Safe. Transações aguardando assinaturas são propostas: só entram na rede quando um signatário as executa."
+      }
     },
     "share": {
       "title": "Compartilhar esta verificação",
@@ -7769,7 +7790,8 @@
       "blockLookupsPerDay": "Buscas de data e bloco por dia",
       "siteChecksPerDay": "Verificações de sites por dia",
       "watchEveryMinutes": "Verificação das carteiras monitoradas",
-      "tokenWatchItems": "Tokens na sua lista de tokens"
+      "tokenWatchItems": "Tokens na sua lista de tokens",
+      "safeTransactions": "Transações de multisig Safe (pendentes e passadas)"
     },
     "yes": "Incluído",
     "no": "Não incluído",

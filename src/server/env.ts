@@ -127,6 +127,14 @@ const schema = z.object({
     .string()
     .regex(/^0x[0-9a-fA-F]{64}$/, "TOKEN_CREATOR_PASS_SIGNER_KEY must be 0x followed by 64 hex characters")
     .optional(),
+  /**
+   * Safe Transaction Service key (free, from Safe's developer dashboard). Optional: without it the service answers a
+   * small monthly allowance per server; the key raises it. Used only for Pro's Safe multisig transactions.
+   */
+  SAFE_API_KEY: z
+    .string()
+    .regex(/^[A-Za-z0-9._-]{20,2048}$/, "SAFE_API_KEY looks malformed")
+    .optional(),
   /** Etherscan API V2 key (covers Etherscan and BscScan), used only for source verification of created tokens. */
   ETHERSCAN_API_KEY: z
     .string()
@@ -172,6 +180,7 @@ const parsed = schema.safeParse({
   ADMIN_WALLETS: process.env.ADMIN_WALLETS || undefined,
   TOKEN_CREATOR_PASS_SIGNER_KEY: process.env.TOKEN_CREATOR_PASS_SIGNER_KEY || undefined,
   ETHERSCAN_API_KEY: process.env.ETHERSCAN_API_KEY || undefined,
+  SAFE_API_KEY: process.env.SAFE_API_KEY || undefined,
   TOKEN_CREATOR_EXPLORER_VERIFY: process.env.TOKEN_CREATOR_EXPLORER_VERIFY || undefined,
   TOKEN_CREATOR_TESTNETS: process.env.TOKEN_CREATOR_TESTNETS || undefined,
 });

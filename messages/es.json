@@ -4898,7 +4898,28 @@
       "modulesNone": "Sin módulos: solo los firmantes pueden mover fondos.",
       "modulesWarning": "Cada módulo puede mover los fondos de este Safe sin la aprobación de los firmantes. Comprueba que confías en ellos.",
       "modulesMore": "Hay más módulos activos de los mostrados (se leyeron los 10 primeros).",
-      "how": "Leído ahora mismo del contrato Safe en la cadena. La configuración de un Safe no indica si sus firmantes son de confianza."
+      "how": "Leído ahora mismo del contrato Safe en la cadena. La configuración de un Safe no indica si sus firmantes son de confianza.",
+      "tx": {
+        "title": "Transacciones",
+        "loading": "Leyendo las transacciones de este Safe…",
+        "lockText": "Pro muestra las transacciones de este Safe que esperan firmas, cuántas firmas le faltan a cada una y las últimas ejecutadas.",
+        "pending": "Esperando firmas ({count})",
+        "pendingNone": "Nada espera firmas.",
+        "recent": "Últimas ejecutadas",
+        "recentNone": "No se encontraron transacciones ejecutadas.",
+        "signatures": "{count} de {required} firmas",
+        "send": "Envía {amount} {symbol}",
+        "call": "Llama a {method}",
+        "plainCall": "Llamada a contrato",
+        "to": "a",
+        "nonce": "#{nonce}",
+        "delegate": "Llamada delegada: ejecuta el código del destino con los permisos de este Safe.",
+        "failed": "Fallida",
+        "viewTx": "Ver transacción",
+        "more": "No se muestran transacciones más antiguas.",
+        "unavailable": "No se pudo leer ahora la lista de transacciones de Safe. Inténtalo de nuevo en unos minutos.",
+        "source": "Del Transaction Service de Safe. Las transacciones que esperan firmas son propuestas: no están en la cadena hasta que un firmante las ejecuta."
+      }
     },
     "share": {
       "title": "Compartir esta comprobación",
@@ -7769,7 +7790,8 @@
       "blockLookupsPerDay": "Búsquedas de fecha y bloque al día",
       "siteChecksPerDay": "Comprobaciones de sitios al día",
       "watchEveryMinutes": "Revisión de billeteras vigiladas",
-      "tokenWatchItems": "Tokens en tu lista de seguimiento de tokens"
+      "tokenWatchItems": "Tokens en tu lista de seguimiento de tokens",
+      "safeTransactions": "Transacciones de multifirma Safe (pendientes y pasadas)"
     },
     "yes": "Incluido",
     "no": "No incluido",

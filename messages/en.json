@@ -5025,7 +5025,28 @@
       "modulesNone": "No modules: only the signers can move funds.",
       "modulesWarning": "Each module can move this Safe's funds without the signers' approval. Check that you trust them.",
       "modulesMore": "More modules are enabled than shown (the first 10 were read).",
-      "how": "Read from the Safe contract on-chain just now. A Safe's setup doesn't show whether its signers are trustworthy."
+      "how": "Read from the Safe contract on-chain just now. A Safe's setup doesn't show whether its signers are trustworthy.",
+      "tx": {
+        "title": "Transactions",
+        "loading": "Reading this Safe's transactions…",
+        "lockText": "Pro shows this Safe's transactions waiting for signatures, how many signatures each still needs, and its latest executed ones.",
+        "pending": "Waiting for signatures ({count})",
+        "pendingNone": "Nothing is waiting for signatures.",
+        "recent": "Latest executed",
+        "recentNone": "No executed transactions found.",
+        "signatures": "{count} of {required} signatures",
+        "send": "Sends {amount} {symbol}",
+        "call": "Calls {method}",
+        "plainCall": "Contract call",
+        "to": "to",
+        "nonce": "#{nonce}",
+        "delegate": "Delegate call: runs the target's code with this Safe's own permissions.",
+        "failed": "Failed",
+        "viewTx": "View transaction",
+        "more": "Older transactions aren't shown.",
+        "unavailable": "Safe's transaction list couldn't be read right now. Try again in a few minutes.",
+        "source": "From Safe's Transaction Service. Transactions waiting for signatures are proposals: they aren't on the chain until a signer executes them."
+      }
     },
     "share": {
       "title": "Share this check",
@@ -8160,7 +8181,8 @@
       "blockLookupsPerDay": "Timestamp and block lookups a day",
       "siteChecksPerDay": "Site checks a day",
       "watchEveryMinutes": "Watched wallets checked",
-      "tokenWatchItems": "Tokens in your token watchlist"
+      "tokenWatchItems": "Tokens in your token watchlist",
+      "safeTransactions": "Safe multisig transactions (pending and past)"
     },
     "yes": "Included",
     "no": "Not included",

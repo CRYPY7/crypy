@@ -210,6 +210,7 @@ async function AddressContent({
           address={result.address}
           lookups={result.lookups.filter((l) => scope.scan.includes(l.chain))}
           locale={locale}
+          transactions={plan.limits.safeTransactions}
         />
       </Suspense>
 

@@ -77,6 +77,14 @@ Last updated: 2026-12-06
   server applies it only on a free account's plan (`portfolioChains` in `lib/plans/plans.ts`): Pro reads every
   network a wallet uses, visitors see how to get one more (sign in) and the Pro link, and a stored choice can't
   widen a visitor's scan. API-cost: one more network's balances per wallet, within the plan's approved allowance.
+- **Safe multisig transactions (Pro).** Address pages of a Safe now list, for Pro, its transactions waiting for
+  signatures (nonce still ahead of the Safe's own, with "2 of 3 signatures") and its latest executed ones (links to
+  the transaction page), from Safe's own Transaction Service (api.safe.global). Owners, threshold and nonce are still
+  read from the contract. Other plans see the locked Pro section. The service's answers are checked field by field
+  (`lib/safe/transactions.ts`); method names only as plain identifiers. The Pro page now lists the row.
+  API-cost: free service; without a key it allows 5,000 requests per 30 days per server, so one request per Safe and
+  network, kept 2 minutes, with a daily budget (150 a day without a key, 2,000 with one) and a stop when the
+  service's own remaining count runs low. `SAFE_API_KEY` (free, Safe's developer dashboard) is optional.
 - **Test fix:** the status page test looks inside the Tools region (a streamed copy can exist for a moment).
 
 ## Overnight queue 2026-12-06 (branch `token-creator`, local only; nothing pushed or deployed)

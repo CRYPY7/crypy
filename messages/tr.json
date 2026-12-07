@@ -4898,7 +4898,28 @@
       "modulesNone": "Modül yok: fonları yalnızca imzacılar taşıyabilir.",
       "modulesWarning": "Her modül, imzacıların onayı olmadan bu Safe'in fonlarını taşıyabilir. Onlara güvendiğinizden emin olun.",
       "modulesMore": "Gösterilenden daha fazla modül etkin (ilk 10'u okundu).",
-      "how": "Az önce zincirdeki Safe sözleşmesinden okundu. Bir Safe'in yapılandırması imzacılarının güvenilir olup olmadığını göstermez."
+      "how": "Az önce zincirdeki Safe sözleşmesinden okundu. Bir Safe'in yapılandırması imzacılarının güvenilir olup olmadığını göstermez.",
+      "tx": {
+        "title": "İşlemler",
+        "loading": "Bu Safe'in işlemleri okunuyor…",
+        "lockText": "Pro, bu Safe'in imza bekleyen işlemlerini, her birinin kaç imzaya daha ihtiyacı olduğunu ve son yürütülenleri gösterir.",
+        "pending": "İmza bekleyenler ({count})",
+        "pendingNone": "İmza bekleyen bir şey yok.",
+        "recent": "Son yürütülenler",
+        "recentNone": "Yürütülmüş işlem bulunamadı.",
+        "signatures": "{required} imzadan {count}",
+        "send": "{amount} {symbol} gönderir",
+        "call": "{method} çağırır",
+        "plainCall": "Sözleşme çağrısı",
+        "to": "alıcı",
+        "nonce": "#{nonce}",
+        "delegate": "Delegate call: hedefin kodunu bu Safe'in kendi yetkileriyle çalıştırır.",
+        "failed": "Başarısız",
+        "viewTx": "İşlemi görüntüle",
+        "more": "Daha eski işlemler gösterilmiyor.",
+        "unavailable": "Safe'in işlem listesi şu anda okunamadı. Birkaç dakika sonra tekrar deneyin.",
+        "source": "Safe'in Transaction Service'inden. İmza bekleyen işlemler önerilerdir: bir imzacı yürütene kadar zincirde değildir."
+      }
     },
     "share": {
       "title": "Bu kontrolü paylaş",
@@ -7769,7 +7790,8 @@
       "blockLookupsPerDay": "Günlük zaman ve blok araması",
       "siteChecksPerDay": "Günlük site kontrolü",
       "watchEveryMinutes": "İzlenen cüzdanların kontrolü",
-      "tokenWatchItems": "Token izleme listenizdeki tokenler"
+      "tokenWatchItems": "Token izleme listenizdeki tokenler",
+      "safeTransactions": "Safe çoklu imza işlemleri (bekleyen ve geçmiş)"
     },
     "yes": "Dahil",
     "no": "Dahil değil",

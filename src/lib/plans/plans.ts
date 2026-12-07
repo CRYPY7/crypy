@@ -36,10 +36,7 @@ export interface Limits {
   marketView: MarketView;
   /** Look-alike tokens listed by the scam-clone check (Infinity = all). */
   scamClones: number;
-  /**
-   * Safe multisig: pending and past multisig transactions (owners and threshold are shown to everyone). Agreed for
-   * Pro, but CRYPY doesn't list Safe transactions yet, so the Pro page doesn't show this row.
-   */
+  /** Safe multisig: pending and past transactions (owners and threshold are shown to everyone). Pro only. */
   safeTransactions: boolean;
   /** Top holders shown on a token page (Infinity = the full list). */
   topHolders: number;

@@ -4898,7 +4898,28 @@
       "modulesNone": "没有模块：只有签名人能转移资金。",
       "modulesWarning": "每个模块都可以不经签名人批准转移该 Safe 的资金。请确认你信任它们。",
       "modulesMore": "启用的模块多于显示数量（已读取前 10 个）。",
-      "how": "刚刚从链上的 Safe 合约读取。Safe 的配置并不能说明其签名人是否可信。"
+      "how": "刚刚从链上的 Safe 合约读取。Safe 的配置并不能说明其签名人是否可信。",
+      "tx": {
+        "title": "交易",
+        "loading": "正在读取这个 Safe 的交易…",
+        "lockText": "Pro 显示这个 Safe 等待签名的交易、每笔还需要多少签名，以及最近已执行的交易。",
+        "pending": "等待签名（{count}）",
+        "pendingNone": "没有等待签名的交易。",
+        "recent": "最近已执行",
+        "recentNone": "未找到已执行的交易。",
+        "signatures": "已签 {count}/{required}",
+        "send": "发送 {amount} {symbol}",
+        "call": "调用 {method}",
+        "plainCall": "合约调用",
+        "to": "至",
+        "nonce": "#{nonce}",
+        "delegate": "委托调用（delegate call）：以这个 Safe 自己的权限运行目标合约的代码。",
+        "failed": "失败",
+        "viewTx": "查看交易",
+        "more": "未显示更早的交易。",
+        "unavailable": "暂时无法读取 Safe 的交易列表，请几分钟后再试。",
+        "source": "来自 Safe 的 Transaction Service。等待签名的交易只是提议：在签名者执行之前，它们不在链上。"
+      }
     },
     "share": {
       "title": "分享此次检查",
@@ -7769,7 +7790,8 @@
       "blockLookupsPerDay": "每日时间与区块查询",
       "siteChecksPerDay": "每日网站检查",
       "watchEveryMinutes": "关注钱包的检查频率",
-      "tokenWatchItems": "代币关注列表中的代币"
+      "tokenWatchItems": "代币关注列表中的代币",
+      "safeTransactions": "Safe 多签交易（待处理和历史）"
     },
     "yes": "包含",
     "no": "不包含",

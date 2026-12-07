@@ -4898,7 +4898,28 @@
       "modulesNone": "Không có mô-đun: chỉ người ký mới chuyển được tiền.",
       "modulesWarning": "Mỗi mô-đun có thể chuyển tiền của Safe này mà không cần người ký phê duyệt. Hãy chắc chắn bạn tin tưởng chúng.",
       "modulesMore": "Có nhiều mô-đun được bật hơn số hiển thị (đã đọc 10 mô-đun đầu).",
-      "how": "Vừa đọc từ hợp đồng Safe trên chuỗi. Cấu hình của Safe không cho biết người ký có đáng tin hay không."
+      "how": "Vừa đọc từ hợp đồng Safe trên chuỗi. Cấu hình của Safe không cho biết người ký có đáng tin hay không.",
+      "tx": {
+        "title": "Giao dịch",
+        "loading": "Đang đọc giao dịch của Safe này…",
+        "lockText": "Pro hiển thị các giao dịch của Safe này đang chờ chữ ký, mỗi giao dịch còn cần bao nhiêu chữ ký, và các giao dịch đã thực hiện gần nhất.",
+        "pending": "Đang chờ chữ ký ({count})",
+        "pendingNone": "Không có gì đang chờ chữ ký.",
+        "recent": "Đã thực hiện gần nhất",
+        "recentNone": "Không tìm thấy giao dịch đã thực hiện.",
+        "signatures": "{count} trên {required} chữ ký",
+        "send": "Gửi {amount} {symbol}",
+        "call": "Gọi {method}",
+        "plainCall": "Gọi hợp đồng",
+        "to": "đến",
+        "nonce": "#{nonce}",
+        "delegate": "Delegate call: chạy code của đích với chính quyền của Safe này.",
+        "failed": "Thất bại",
+        "viewTx": "Xem giao dịch",
+        "more": "Không hiển thị các giao dịch cũ hơn.",
+        "unavailable": "Hiện không đọc được danh sách giao dịch của Safe. Hãy thử lại sau vài phút.",
+        "source": "Từ Transaction Service của Safe. Giao dịch đang chờ chữ ký là đề xuất: chúng chưa có trên chuỗi cho đến khi một người ký thực hiện."
+      }
     },
     "share": {
       "title": "Chia sẻ lần kiểm tra này",
@@ -7769,7 +7790,8 @@
       "blockLookupsPerDay": "Lượt tra thời gian và khối mỗi ngày",
       "siteChecksPerDay": "Lượt kiểm tra trang web mỗi ngày",
       "watchEveryMinutes": "Tần suất kiểm tra ví đang giám sát",
-      "tokenWatchItems": "Token trong danh sách theo dõi token"
+      "tokenWatchItems": "Token trong danh sách theo dõi token",
+      "safeTransactions": "Giao dịch đa chữ ký Safe (đang chờ và đã qua)"
     },
     "yes": "Có",
     "no": "Không có",

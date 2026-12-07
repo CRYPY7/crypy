@@ -55,6 +55,7 @@ const GROUPS: { id: "checks" | "scanning" | "tracking" | "exports"; rows: (keyof
       "contractReadsPerDay",
       "blockLookupsPerDay",
       "siteChecksPerDay",
+      "safeTransactions",
     ],
   },
   {
