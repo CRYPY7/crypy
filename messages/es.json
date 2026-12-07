@@ -7022,12 +7022,40 @@
       "target": "Delega en",
       "oneSide": "Pega un segundo bytecode para comparar. Detalles del primero:",
       "note": "Que el código coincida no hace seguro un contrato: también importan el propietario, la configuración y el destino de cualquier proxy.",
-      "local": "Comparado en tu navegador; no se consulta ni se envía nada.",
+      "local": "El código pegado se compara en tu navegador y no se envía nada. Cargar desde una dirección pide al servidor de CRYPY que lea ese contrato de la blockchain.",
       "errors": {
         "format": "Solo se permiten caracteres hex (0–9, a–f).",
         "odd": "El hex debe tener un número par de caracteres (2 por byte).",
         "too-large": "Demasiado largo: como máximo 128 KB de bytecode."
-      }
+      },
+      "fromAddress": "O carga un contrato desplegado",
+      "network": "Red",
+      "address": "Dirección del contrato",
+      "load": "Cargar código",
+      "loading": "Cargando…",
+      "loadErrors": {
+        "invalid": "Introduce una dirección de contrato (0x seguido de 40 caracteres hexadecimales).",
+        "noCode": "No hay ningún contrato desplegado en esta dirección en {chain}.",
+        "failed": "No se pudo leer el código ahora. Inténtalo de nuevo en un minuto."
+      },
+      "loadedFrom": "Cargado de {chain}:",
+      "settingsTitle": "Ajustes leídos en la cadena",
+      "settings": {
+        "name": "Nombre del contrato (código publicado)",
+        "owner": "Propietario (owner())",
+        "implementation": "Implementación del proxy (EIP-1967)",
+        "admin": "Administrador del proxy (EIP-1967)",
+        "sourcify": "Código publicado en Sourcify"
+      },
+      "values": {
+        "none": "Ninguno",
+        "verified": "Sí",
+        "notVerified": "No",
+        "unknown": "No se pudo comprobar",
+        "same": "Igual",
+        "different": "Diferente"
+      },
+      "proxyHint": "Ambos son proxies: su propio código solo reenvía las llamadas. Carga las direcciones de sus implementaciones para comparar el código que realmente se ejecuta."
     },
     "nftUriDecoder": {
       "label": "Token URI o JSON de metadatos",

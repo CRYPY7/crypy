@@ -7022,12 +7022,40 @@
       "target": "委托给",
       "oneSide": "粘贴第二段字节码即可比较。第一段的详情：",
       "note": "代码一致并不代表合约安全：所有者、设置以及代理指向的目标同样重要。",
-      "local": "在你的浏览器中比较；不会查询或发送任何数据。",
+      "local": "粘贴的代码在你的浏览器中比较，不会发送任何内容。从地址加载时，会请 CRYPY 的服务器从区块链读取该合约。",
       "errors": {
         "format": "只能输入 hex 字符（0–9、a–f）。",
         "odd": "hex 字符数必须为偶数（每字节 2 个）。",
         "too-large": "太长：字节码最多 128 KB。"
-      }
+      },
+      "fromAddress": "或加载已部署的合约",
+      "network": "网络",
+      "address": "合约地址",
+      "load": "加载代码",
+      "loading": "加载中…",
+      "loadErrors": {
+        "invalid": "请输入合约地址（0x 后跟 40 个十六进制字符）。",
+        "noCode": "{chain} 上此地址没有部署合约。",
+        "failed": "暂时无法读取代码，请一分钟后重试。"
+      },
+      "loadedFrom": "已从 {chain} 加载：",
+      "settingsTitle": "链上读取的设置",
+      "settings": {
+        "name": "合约名称（已公开源码）",
+        "owner": "所有者（owner()）",
+        "implementation": "代理实现（EIP-1967）",
+        "admin": "代理管理员（EIP-1967）",
+        "sourcify": "源码已在 Sourcify 公开"
+      },
+      "values": {
+        "none": "无",
+        "verified": "是",
+        "notVerified": "否",
+        "unknown": "无法检查",
+        "same": "相同",
+        "different": "不同"
+      },
+      "proxyHint": "两者都是代理：它们自身的代码只转发调用。请加载它们的实现地址，比较真正运行的代码。"
     },
     "nftUriDecoder": {
       "label": "Token URI 或元数据 JSON",

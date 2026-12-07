@@ -181,7 +181,7 @@ export function toolForRoute(routePath: string): OutcomeTool | null {
     [/^\/api\/v1\/site-check/, "site-check"],
     [/^\/api\/v1\/address-flags/, "address-flags"],
     [/^\/api\/v1\/contract\/read/, "contract-read"],
-    [/^\/api\/v1\/contract\/abi/, "contract-abi"],
+    [/^\/api\/v1\/contract\/(abi|code)/, "contract-abi"],
     [/^\/api\/v1\/(account|auth|watchlist|alerts|portfolio)/, "account"],
   ];
   return rules.find(([pattern]) => pattern.test(p))?.[1] ?? null;

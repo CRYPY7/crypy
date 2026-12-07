@@ -44,6 +44,35 @@ test("bytecode comparer: the example is the same code with different metadata", 
   expect(requests).toEqual([]);
 });
 
+test("bytecode comparer: two deployed contracts side by side, with their settings (F-073)", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto("/en/tools/bytecode-compare", { waitUntil: "networkidle" });
+  const first = page.getByTestId("bytecode-load-a");
+  const second = page.getByTestId("bytecode-load-b");
+  await first.getByRole("combobox", { name: "Network" }).selectOption("ethereum");
+  await second.getByRole("combobox", { name: "Network" }).selectOption("ethereum");
+  // USDC and USDT on Ethereum: different code; USDC is an older OpenZeppelin proxy.
+  await first.getByRole("textbox", { name: "Contract address" }).fill("0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48");
+  await first.getByRole("button", { name: "Load code" }).click();
+  await second.getByRole("textbox", { name: "Contract address" }).fill("0xdAC17F958D2ee523a2206206994597C13D831ec7");
+  await second.getByRole("button", { name: "Load code" }).click();
+  await expect(page.getByTestId("bytecode-verdict")).toContainText("Different code", { timeout: 60_000 });
+  const settings = page.getByTestId("bytecode-settings");
+  await expect(settings).toContainText("Settings read on-chain");
+  await expect(settings).toContainText("Proxy implementation (EIP-1967)");
+  await expect(settings).toContainText("Different");
+  await expect(page.getByText("Loaded from Ethereum:").first()).toBeVisible();
+  // An address with no code is said plainly.
+  await first.getByRole("textbox", { name: "Contract address" }).fill("0x000000000000000000000000000000000000dEaD");
+  await first.getByRole("button", { name: "Load code" }).click();
+  await expect(first.getByText("No contract is deployed at this address on Ethereum.")).toBeVisible({
+    timeout: 30_000,
+  });
+  await first.getByRole("textbox", { name: "Contract address" }).fill("0x123");
+  await first.getByRole("button", { name: "Load code" }).click();
+  await expect(first.getByText(/Enter a contract address/)).toBeVisible();
+});
+
 test("NFT URI decoder: on-chain example shows traits and an image; a script is flagged", async ({ page }) => {
   await page.goto("/en/tools/nft-uri-decoder", { waitUntil: "networkidle" });
   const requests = trackRequests(page);

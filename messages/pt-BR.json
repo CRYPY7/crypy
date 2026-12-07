@@ -7022,12 +7022,40 @@
       "target": "Delega para",
       "oneSide": "Cole um segundo bytecode para comparar. Detalhes do primeiro:",
       "note": "Código igual não torna um contrato seguro: o dono, as configurações e o destino de qualquer proxy também importam.",
-      "local": "Comparado no seu navegador; nada é consultado nem enviado.",
+      "local": "O código colado é comparado no seu navegador e nada é enviado. Carregar de um endereço pede ao servidor do CRYPY que leia esse contrato da blockchain.",
       "errors": {
         "format": "Só são permitidos caracteres hex (0–9, a–f).",
         "odd": "O hex deve ter um número par de caracteres (2 por byte).",
         "too-large": "Longo demais: no máximo 128 KB de bytecode."
-      }
+      },
+      "fromAddress": "Ou carregue um contrato implantado",
+      "network": "Rede",
+      "address": "Endereço do contrato",
+      "load": "Carregar código",
+      "loading": "Carregando…",
+      "loadErrors": {
+        "invalid": "Digite um endereço de contrato (0x seguido de 40 caracteres hexadecimais).",
+        "noCode": "Não há contrato implantado neste endereço na {chain}.",
+        "failed": "Não foi possível ler o código agora. Tente de novo em um minuto."
+      },
+      "loadedFrom": "Carregado da {chain}:",
+      "settingsTitle": "Configurações lidas na blockchain",
+      "settings": {
+        "name": "Nome do contrato (código publicado)",
+        "owner": "Dono (owner())",
+        "implementation": "Implementação do proxy (EIP-1967)",
+        "admin": "Administrador do proxy (EIP-1967)",
+        "sourcify": "Código publicado no Sourcify"
+      },
+      "values": {
+        "none": "Nenhum",
+        "verified": "Sim",
+        "notVerified": "Não",
+        "unknown": "Não foi possível verificar",
+        "same": "Igual",
+        "different": "Diferente"
+      },
+      "proxyHint": "Ambos são proxies: o próprio código só repassa as chamadas. Carregue os endereços das implementações para comparar o código que realmente é executado."
     },
     "nftUriDecoder": {
       "label": "Token URI ou JSON de metadados",

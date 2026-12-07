@@ -7149,12 +7149,40 @@
       "target": "Delegates to",
       "oneSide": "Paste a second bytecode to compare. Details of the first:",
       "note": "Matching code doesn't make a contract safe: the owner, settings and any proxy target matter too.",
-      "local": "Compared in your browser; nothing is looked up or sent.",
+      "local": "Pasted code is compared in your browser and nothing is sent. Loading from an address asks CRYPY's server to read that contract from the blockchain.",
       "errors": {
         "format": "Only hex characters (0–9, a–f) are allowed.",
         "odd": "Hex must have an even number of characters (2 per byte).",
         "too-large": "Too long: at most 128 KB of bytecode."
-      }
+      },
+      "fromAddress": "Or load a deployed contract",
+      "network": "Network",
+      "address": "Contract address",
+      "load": "Load code",
+      "loading": "Loading…",
+      "loadErrors": {
+        "invalid": "Enter a contract address (0x followed by 40 hex characters).",
+        "noCode": "No contract is deployed at this address on {chain}.",
+        "failed": "The code couldn't be read right now. Try again in a minute."
+      },
+      "loadedFrom": "Loaded from {chain}:",
+      "settingsTitle": "Settings read on-chain",
+      "settings": {
+        "name": "Contract name (published source)",
+        "owner": "Owner (owner())",
+        "implementation": "Proxy implementation (EIP-1967)",
+        "admin": "Proxy admin (EIP-1967)",
+        "sourcify": "Source published on Sourcify"
+      },
+      "values": {
+        "none": "None",
+        "verified": "Yes",
+        "notVerified": "No",
+        "unknown": "Couldn't check",
+        "same": "Same",
+        "different": "Different"
+      },
+      "proxyHint": "Both are proxies: their own code only forwards calls. Load their implementation addresses to compare the code that actually runs."
     },
     "nftUriDecoder": {
       "label": "Token URI or metadata JSON",

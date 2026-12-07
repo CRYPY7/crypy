@@ -7022,12 +7022,40 @@
       "target": "Delege ettiği yer",
       "oneSide": "Karşılaştırmak için ikinci bir bytecode yapıştırın. Birincinin ayrıntıları:",
       "note": "Kodun eşleşmesi bir kontratı güvenli yapmaz: sahibi, ayarları ve varsa proxy hedefi de önemlidir.",
-      "local": "Tarayıcınızda karşılaştırılır; hiçbir şey sorgulanmaz veya gönderilmez.",
+      "local": "Yapıştırılan kod tarayıcınızda karşılaştırılır ve hiçbir şey gönderilmez. Bir adresten yüklemek, CRYPY sunucusundan o sözleşmeyi blokzincirden okumasını ister.",
       "errors": {
         "format": "Yalnızca hex karakterlere (0–9, a–f) izin verilir.",
         "odd": "Hex'in karakter sayısı çift olmalı (bayt başına 2).",
         "too-large": "Çok uzun: en fazla 128 KB bytecode."
-      }
+      },
+      "fromAddress": "Ya da dağıtılmış bir sözleşme yükleyin",
+      "network": "Ağ",
+      "address": "Sözleşme adresi",
+      "load": "Kodu yükle",
+      "loading": "Yükleniyor…",
+      "loadErrors": {
+        "invalid": "Bir sözleşme adresi girin (0x ve ardından 40 onaltılık karakter).",
+        "noCode": "{chain} üzerinde bu adreste dağıtılmış bir sözleşme yok.",
+        "failed": "Kod şu anda okunamadı. Bir dakika sonra tekrar deneyin."
+      },
+      "loadedFrom": "{chain} ağından yüklendi:",
+      "settingsTitle": "Zincirden okunan ayarlar",
+      "settings": {
+        "name": "Sözleşme adı (yayımlanmış kaynak)",
+        "owner": "Sahip (owner())",
+        "implementation": "Proxy uygulaması (EIP-1967)",
+        "admin": "Proxy yöneticisi (EIP-1967)",
+        "sourcify": "Kaynak Sourcify'da yayımlandı"
+      },
+      "values": {
+        "none": "Yok",
+        "verified": "Evet",
+        "notVerified": "Hayır",
+        "unknown": "Kontrol edilemedi",
+        "same": "Aynı",
+        "different": "Farklı"
+      },
+      "proxyHint": "İkisi de proxy: kendi kodları yalnızca çağrıları iletir. Gerçekten çalışan kodu karşılaştırmak için uygulama adreslerini yükleyin."
     },
     "nftUriDecoder": {
       "label": "Token URI veya meta veri JSON'u",

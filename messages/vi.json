@@ -7022,12 +7022,40 @@
       "target": "Ủy quyền cho",
       "oneSide": "Dán bytecode thứ hai để so sánh. Chi tiết của bytecode thứ nhất:",
       "note": "Mã trùng khớp không làm hợp đồng an toàn: chủ sở hữu, thiết lập và đích của proxy (nếu có) cũng quan trọng.",
-      "local": "Được so sánh trong trình duyệt của bạn; không tra cứu hay gửi đi bất cứ thứ gì.",
+      "local": "Mã được dán sẽ được so sánh trong trình duyệt của bạn và không gửi gì đi. Tải từ một địa chỉ sẽ yêu cầu máy chủ CRYPY đọc hợp đồng đó từ blockchain.",
       "errors": {
         "format": "Chỉ cho phép ký tự hex (0–9, a–f).",
         "odd": "Hex phải có số ký tự chẵn (2 ký tự mỗi byte).",
         "too-large": "Quá dài: tối đa 128 KB bytecode."
-      }
+      },
+      "fromAddress": "Hoặc tải một hợp đồng đã triển khai",
+      "network": "Mạng",
+      "address": "Địa chỉ hợp đồng",
+      "load": "Tải mã",
+      "loading": "Đang tải…",
+      "loadErrors": {
+        "invalid": "Nhập địa chỉ hợp đồng (0x theo sau là 40 ký tự hex).",
+        "noCode": "Không có hợp đồng nào được triển khai tại địa chỉ này trên {chain}.",
+        "failed": "Hiện không đọc được mã. Hãy thử lại sau một phút."
+      },
+      "loadedFrom": "Đã tải từ {chain}:",
+      "settingsTitle": "Thiết lập đọc từ chuỗi",
+      "settings": {
+        "name": "Tên hợp đồng (mã nguồn đã công bố)",
+        "owner": "Chủ sở hữu (owner())",
+        "implementation": "Bản triển khai proxy (EIP-1967)",
+        "admin": "Quản trị proxy (EIP-1967)",
+        "sourcify": "Mã nguồn đã công bố trên Sourcify"
+      },
+      "values": {
+        "none": "Không có",
+        "verified": "Có",
+        "notVerified": "Không",
+        "unknown": "Không kiểm tra được",
+        "same": "Giống nhau",
+        "different": "Khác nhau"
+      },
+      "proxyHint": "Cả hai đều là proxy: mã của chúng chỉ chuyển tiếp lệnh gọi. Hãy tải địa chỉ bản triển khai của chúng để so sánh mã thực sự chạy."
     },
     "nftUriDecoder": {
       "label": "Token URI hoặc JSON metadata",
