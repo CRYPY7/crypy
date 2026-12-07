@@ -24,6 +24,15 @@ export interface BalancesAtBlock {
   tokens: Map<string, bigint>;
 }
 
+/** A wallet's transfers for realized profit and loss (F-097). */
+export interface WalletTransfers {
+  transfers: Omit<Transfer, "valueNowUsd">[];
+  /** False when the index had more pages than were read (later transfers are missing). */
+  complete: boolean;
+  /** Coins moved by contracts (e.g. a token sold for the chain's coin) are included on this chain. */
+  internalIncluded: boolean;
+}
+
 export interface MovedToken {
   /** Lower-case contract address. */
   address: string;
@@ -530,6 +539,17 @@ export interface ChainFamilyAdapter {
     wallet: string,
     fromBlock: bigint,
   ): Promise<{ tokens: MovedToken[]; complete: boolean } | null>;
+  /**
+   * A wallet's coin and token transfers between two blocks, oldest first (F-097), at most `maxPages` index pages each
+   * way; null without a transfer index.
+   */
+  getWalletTransfers?(
+    chain: ChainConfig,
+    wallet: string,
+    fromBlock: bigint,
+    toBlock: bigint,
+    maxPages: number,
+  ): Promise<WalletTransfers | null>;
   /** The last block of a UTC day (yyyy-mm-dd); null while the day isn't over or before the chain started. */
   getDayCloseBlock?(chain: ChainConfig, day: string): Promise<bigint | null>;
   /**

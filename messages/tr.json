@@ -8127,6 +8127,38 @@
       "note": "Ortalama alış fiyatı = ücretler dahil alımların maliyeti ÷ alınan miktar. Dosyanızın kendi fiyatlarıyla; yalnızca bu tarayıcıda saklanır. Bir tahmindir, vergi danışmanlığı değildir.",
       "colVsBuy": "alışınıza göre",
       "vsBuyNote": "\"Alışınıza göre\": bugünkü fiyatın dosyanızdaki ortalama alış fiyatınızla karşılaştırması, şu an elinizdeki miktar üzerinden. Yalnızca coin'ler ve bilinen token'lar sembolle eşleştirilir. Bir tahmindir, vergi danışmanlığı değildir."
+    },
+    "realizedPnl": {
+      "title": "Gerçekleşen kâr ve zarar",
+      "intro": "Kayıtlı cüzdanlarınızın bir dönemde zincir üzerinde aldıkları ve sattıkları, ve satılanlar üzerinde gerçekleşmiş kâr veya zarar.",
+      "empty": "Kâr ve zararı görmek için bir cüzdan ekleyin ve bakiyelerinin yüklenmesini bekleyin.",
+      "rangeLabel": "Dönem",
+      "ranges": {
+        "7d": "7 gün",
+        "30d": "30 gün",
+        "90d": "90 gün"
+      },
+      "pro": "Pro",
+      "preview": "Ücretsiz planlar son 7 günü görür. CRYPY Pro 30 ve 90 günü gösterir.",
+      "reading": "İşlemler okunuyor… {done} / {total}",
+      "total": "{swaps} takasta gerçekleşti",
+      "pending": "Bazı günlerin fiyatları hâlâ hesaplanıyor. Birazdan kendiliğinden dolacak.",
+      "colToken": "Token",
+      "colBought": "Alınan (maliyet)",
+      "colSold": "Satılan (getiri)",
+      "colRealized": "Kâr veya zarar",
+      "noPrice": "fiyat yok",
+      "costUnknown": "maliyet bilinmiyor",
+      "noSwaps": "Bu dönemde takas bulunamadı.",
+      "method": "Nasıl hesaplanır: takas, bir cüzdanın tek işlemde bir varlık gönderip başka bir varlık aldığı işlemdir. Alımın maliyeti verilenin değeri, satışın getirisi geri gelenin değeridir; ikisi de o günün kapanış fiyatlarıyla (CRYPY'nin kendi DEX havuzu fiyatları). Kâr veya zarar = satışın getirisi − satılan miktarın ortalama maliyeti. Dönemden önce elde olanlar bir önceki günün kapanış fiyatıyla değerlenir; başkalarından alınan coin'ler o günün fiyatıyla eklenir; kayıtlı cüzdanlarınız arasındaki transferler taşımadır. Bugün, gün bitince dahil edilir.",
+      "estimate": "Bu, zincir üstü veriler ve günlük fiyatlarla yapılmış bir tahmindir, vergi danışmanlığı değildir. Borsalardaki işlemler, köprüler ve ödüller burada görünmez.",
+      "unknownNote": "{count} token, elde olduğu bilinen miktardan fazla satıldı (transfer listesinin başlangıcından önce ya da fiyatsız alındı): bu satışlar toplanmaz.",
+      "possibleSales": "{count} giden token transferi (o günün fiyatlarıyla {usd}) ağın kendi coin'i karşılığında satış olabilir: bu ağın transfer listesi sözleşmelerin geri ödediği coin'leri göstermediği için satış sayılmaz.",
+      "unpriced": "{count} takas tarafının o gün güvenilir fiyatı yoktu (çoğu zaman spam token'lar).",
+      "partial": "Bazı transferler veya token'lar eksik olabilir (çok fazla transfer).",
+      "noArchive": "{chain} ağında {wallet}: geçmiş bakiyeler ve fiyatlar şu an okunamıyor.",
+      "noIndex": "{chain} ağında {wallet}: transfer listesi şu an kullanılamıyor.",
+      "failed": "{chain} ağında {wallet}: şu an okunamadı. Daha sonra tekrar deneyin."
     }
   },
   "seo": {
@@ -8539,7 +8571,8 @@
       "safeTransactions": "Safe çoklu imza işlemleri (bekleyen ve geçmiş)",
       "largeTransfers": "Listelenen en büyük transferler (token sayfası)",
       "largeTransferAlerts": "Büyük transfer uyarılı tokenler",
-      "portfolioHistoryDays": "Portföy geçmişi (gün)"
+      "portfolioHistoryDays": "Portföy geçmişi (gün)",
+      "realizedPnlDays": "Gerçekleşen kâr ve zarar (gün)"
     },
     "yes": "Dahil",
     "no": "Dahil değil",

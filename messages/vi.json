@@ -8127,6 +8127,38 @@
       "note": "Giá mua trung bình = chi phí các lệnh mua, gồm phí, ÷ số lượng đã mua. Theo giá trong chính tệp của bạn; chỉ lưu trong trình duyệt này. Đây là ước tính, không phải tư vấn thuế.",
       "colVsBuy": "so với giá mua",
       "vsBuyNote": "\"So với giá mua\": giá hôm nay so với giá mua trung bình trong tệp của bạn, trên số lượng đang nắm giữ. Chỉ các đồng coin và token phổ biến được ghép, theo ký hiệu. Đây là ước tính, không phải tư vấn thuế."
+    },
+    "realizedPnl": {
+      "title": "Lãi và lỗ đã chốt",
+      "intro": "Những gì các ví đã lưu của bạn mua và bán on-chain trong một khoảng thời gian, cùng khoản lãi hoặc lỗ đã chốt trên phần đã bán.",
+      "empty": "Thêm một ví và chờ số dư tải xong để xem lãi và lỗ.",
+      "rangeLabel": "Khoảng thời gian",
+      "ranges": {
+        "7d": "7 ngày",
+        "30d": "30 ngày",
+        "90d": "90 ngày"
+      },
+      "pro": "Pro",
+      "preview": "Gói miễn phí xem 7 ngày gần nhất. CRYPY Pro hiển thị 30 và 90 ngày.",
+      "reading": "Đang đọc giao dịch… {done} / {total}",
+      "total": "đã chốt qua {swaps} lần hoán đổi",
+      "pending": "Giá của một số ngày vẫn đang được tính. Phần này sẽ tự điền sau giây lát.",
+      "colToken": "Token",
+      "colBought": "Đã mua (chi phí)",
+      "colSold": "Đã bán (thu về)",
+      "colRealized": "Lãi hoặc lỗ",
+      "noPrice": "không có giá",
+      "costUnknown": "không rõ chi phí",
+      "noSwaps": "Không tìm thấy lần hoán đổi nào trong khoảng thời gian này.",
+      "method": "Cách tính: một lần hoán đổi là một giao dịch trong đó ví gửi đi một tài sản và nhận về tài sản khác. Chi phí mua là giá trị của phần đã đưa đi, khoản thu từ bán là giá trị của phần nhận về, đều theo giá đóng cửa của ngày đó (giá từ pool DEX của chính CRYPY). Lãi hoặc lỗ = khoản thu từ bán − chi phí trung bình của số lượng đã bán. Tài sản có từ trước khoảng thời gian được định giá theo giá đóng cửa của ngày trước đó; coin nhận từ người khác được tính theo giá ngày đó; chuyển giữa các ví đã lưu của bạn là di chuyển. Ngày hôm nay được tính khi ngày kết thúc.",
+      "estimate": "Đây là ước tính từ dữ liệu on-chain và giá theo ngày, không phải tư vấn thuế. Giao dịch trên sàn, cầu nối và phần thưởng không hiển thị ở đây.",
+      "unknownNote": "{count} token đã được bán nhiều hơn số lượng được biết là đang giữ (mua trước khi danh sách chuyển khoản bắt đầu, hoặc không có giá): các lần bán đó không được cộng vào.",
+      "possibleSales": "{count} lần chuyển token ra ({usd} theo giá ngày đó) có thể là bán lấy coin gốc của mạng: danh sách chuyển khoản của mạng này không hiển thị coin do hợp đồng trả về, nên chúng không được tính là bán.",
+      "unpriced": "{count} phía hoán đổi không có giá đáng tin cậy vào ngày đó (thường là token rác).",
+      "partial": "Có thể thiếu một số chuyển khoản hoặc token (quá nhiều chuyển khoản).",
+      "noArchive": "{wallet} trên {chain}: hiện không đọc được số dư và giá trong quá khứ.",
+      "noIndex": "{wallet} trên {chain}: danh sách chuyển khoản hiện không có sẵn.",
+      "failed": "{wallet} trên {chain}: hiện không đọc được. Hãy thử lại sau."
     }
   },
   "seo": {
@@ -8539,7 +8571,8 @@
       "safeTransactions": "Giao dịch đa chữ ký Safe (đang chờ và đã qua)",
       "largeTransfers": "Các giao dịch chuyển lớn nhất được liệt kê (trang token)",
       "largeTransferAlerts": "Token có cảnh báo giao dịch chuyển lớn",
-      "portfolioHistoryDays": "Lịch sử danh mục (ngày)"
+      "portfolioHistoryDays": "Lịch sử danh mục (ngày)",
+      "realizedPnlDays": "Lãi và lỗ đã chốt (ngày)"
     },
     "yes": "Có",
     "no": "Không có",

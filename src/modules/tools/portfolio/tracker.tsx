@@ -40,6 +40,7 @@ import {
 } from "@/lib/portfolio/storage";
 import { PortfolioActivity } from "./activity";
 import { type HistorySource, PortfolioHistory } from "./history";
+import { type PnlSource, RealizedPnl } from "./realized";
 import { cn } from "@/lib/utils";
 import { Panel, fill, inputClass } from "@/modules/tools/shared/ui";
 import { useWallet } from "@/wallets/wallet-root";
@@ -217,6 +218,7 @@ export default function PortfolioTracker({
   activityStrings,
   historyStrings,
   buyStrings,
+  realizedStrings,
   suspiciousStrings,
 }: PortfolioProps) {
   const { state: wallet } = useWallet();
@@ -1065,6 +1067,21 @@ export default function PortfolioTracker({
         locale={locale}
         chainNames={chainNames}
         maxDays={(plan.tier === "pro" ? LIMITS.pro : LIMITS.free).portfolioHistoryDays}
+        extra={extra}
+        proHref={`/${locale}/pro`}
+      />
+
+      <RealizedPnl
+        s={realizedStrings}
+        sources={(data.wallets ?? []).flatMap((w): PnlSource[] => {
+          const load = loads[w.address];
+          if (load?.status !== "ok") return [];
+          return load.report.overview.chains.map((c) => ({ wallet: w.address, chain: c.chain }));
+        })}
+        wallets={data.wallets.map((w) => w.address)}
+        locale={locale}
+        chainNames={chainNames}
+        maxDays={(plan.tier === "pro" ? LIMITS.pro : LIMITS.free).realizedPnlDays}
         extra={extra}
         proHref={`/${locale}/pro`}
       />

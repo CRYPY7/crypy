@@ -97,6 +97,53 @@ Last updated: 2026-12-07
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
 
+## Phase 3 step 6b: Realized profit and loss (F-097, Pro with a free 7-day preview) 2026-12-07 (branch `next-features`, local, not pushed)
+
+- **What it does:** a new "Profit and loss taken" panel on the Portfolio. One click reads what the saved wallets
+  bought and sold on-chain during a period: 7 days free, 30 and 90 days on Pro. It shows the profit or loss taken,
+  per token and network: amount bought and its cost, amount sold and what it brought, and the result.
+- **Method** (shown on the page, "an estimate, not tax advice"):
+  - A swap is one transaction in which the wallet sent one asset and received another.
+  - A buy costs the value of what was given; a sale brought the value of what came back. Both use that day's
+    closing prices (foundation A).
+  - Average cost. Holdings at the start are valued at the closing price of the day before the period.
+  - Coins received from others join at that day's price. Sends leave at average cost, with no profit or loss.
+  - Transfers between the visitor's saved wallets are moves.
+  - A sale of more than was known to be held has an unknown cost and is not added up; the page says so.
+- **Honesty notes on the page:**
+  - On BNB Chain, Base and Arbitrum the transfer index has no internal transfers, so a token sold straight for the
+    chain's coin shows only one side. Those token sends are listed apart as "may be sales" (count and value); they
+    are not counted as sales.
+  - The page also names unpriced swap sides, cut-off lists and days still waiting for prices.
+- **Data and API cost per wallet and network, the first time:**
+  - Transfer-index pages, both ways: 7 days 2 × 120 CU, 30 days 4 × 120 CU, 90 days 6 × 120 CU.
+  - One old-state multicall for the opening balances (≈ 26 CU).
+  - Day blocks and closing prices of new trade days, shared and saved (at most 60 new days per call; the rest
+    "pending", asked again by the page).
+  - Answers are kept in memory for 15 minutes. Wallet addresses are never saved.
+- **Level:** Pro, with the free 7-day preview (`realizedPnlDays` 7 / 7 / 90, shown on the Pro page). The server
+  refuses longer periods for free plans (`status: locked`).
+- **Files:**
+  - `lib/portfolio/realized.ts`: the method, pure.
+  - `server/services/realized-pnl.ts`
+  - `chains/evm/wallet-transfers.ts` (adapter `getWalletTransfers`)
+  - route `POST /api/v1/address/{address}/realized`
+  - `modules/tools/portfolio/realized.tsx`
+  - messages `utilities.realizedPnl` and `pro.rows.realizedPnlDays` in all 7 languages.
+- **Tests:**
+  - unit `tests/unit/realized-pnl.test.ts` with fixed answers: buys, sells, opening holdings, gifts, own-wallet
+    moves, unknown cost, possible sales, pending, combining, and the service with a fixed adapter.
+  - Live `tests/unit/realized-pnl-live.test.ts` (LIVE=1) **was run on this PC and passed**: 7 real days for a busy
+    BNB Chain wallet (61 tokens, opening balances, prices, 52 "may be sales").
+  - Limit of the live check: that wallet made no swaps in those 7 days, so the swap calculation is checked by the
+    fixed-answer tests only.
+  - e2e `portfolio.spec.ts` adds the 7-day preview with fixed answers and the locked Pro periods.
+- **Checks:**
+  - typecheck, lint, unit tests (1,245 passed, 157 skipped) and build pass.
+  - e2e portfolio, foundation, languages, pro, plan-limits and u5-tools pass. The live two-wallet portfolio test
+    failed once in one run (a real wallet didn't finish reading) and passed on the next run.
+  - CSS 84,478 bytes.
+
 ## Phase 3 step 6a: Buy prices from a CSV file (F-102, F-240, Free) 2026-12-07 (branch `next-features`, local, not pushed)
 
 - **What it does:** imports buy prices from an exchange's trade export (Binance, Coinbase, Kraken, OKX, Bybit and
@@ -132,7 +179,7 @@ Last updated: 2026-12-07
   - typecheck, lint, unit tests (1,238 passed, 156 skipped) and build pass.
   - e2e portfolio and u5-tools: 30 passed. Foundation and languages passed in the run before. In that run, one live
     test (two real wallets, desktop) did not finish reading; it passed on the next run.
-  - CSS 84,478 bytes, unchanged: a new class (`-mt-2`) that pushed it over the budget was replaced.
+  - CSS 84,478 bytes, unchanged: a new negative-margin class that pushed it over the budget was replaced (class names are not quoted here: Tailwind scans Markdown too).
 
 ## Phase 3 step 5: Portfolio history (F-095, Pro with a free 7-day preview) 2026-12-07 (branch `next-features`, local, not pushed)
 

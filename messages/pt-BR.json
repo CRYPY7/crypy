@@ -8127,6 +8127,38 @@
       "note": "Preço médio de compra = o custo das compras, taxas incluídas, ÷ a quantidade comprada. Com os preços do seu próprio arquivo; guardado apenas neste navegador. Uma estimativa, não orientação fiscal.",
       "colVsBuy": "vs. sua compra",
       "vsBuyNote": "\"vs. sua compra\": o preço de hoje em comparação com o seu preço médio de compra do arquivo, sobre a quantidade que você tem agora. Só moedas e tokens conhecidos são associados, pelo símbolo. Uma estimativa, não orientação fiscal."
+    },
+    "realizedPnl": {
+      "title": "Lucro e prejuízo realizados",
+      "intro": "O que suas carteiras salvas compraram e venderam on-chain em um período, e o lucro ou prejuízo já realizado no que foi vendido.",
+      "empty": "Adicione uma carteira e deixe os saldos carregarem para ver o lucro e o prejuízo.",
+      "rangeLabel": "Período",
+      "ranges": {
+        "7d": "7 dias",
+        "30d": "30 dias",
+        "90d": "90 dias"
+      },
+      "pro": "Pro",
+      "preview": "Planos gratuitos veem os últimos 7 dias. O CRYPY Pro mostra 30 e 90 dias.",
+      "reading": "Lendo operações… {done} de {total}",
+      "total": "realizado em {swaps} swaps",
+      "pending": "Os preços de alguns dias ainda estão sendo calculados. Isso se completa sozinho em instantes.",
+      "colToken": "Token",
+      "colBought": "Comprado (custo)",
+      "colSold": "Vendido (recebido)",
+      "colRealized": "Lucro ou prejuízo",
+      "noPrice": "sem preço",
+      "costUnknown": "custo desconhecido",
+      "noSwaps": "Nenhum swap foi encontrado neste período.",
+      "method": "Como é calculado: um swap é uma transação em que uma carteira enviou um ativo e recebeu outro. Uma compra custa o valor do que foi entregue, e uma venda rendeu o valor do que voltou, ambos aos preços de fechamento daquele dia (preços de pools DEX da própria CRYPY). Lucro ou prejuízo = o que a venda rendeu − o custo médio da quantidade vendida. O que já existia antes do período é avaliado ao preço de fechamento do dia anterior; moedas recebidas de outras pessoas entram ao preço daquele dia; transferências entre suas carteiras salvas são movimentações. O dia de hoje entra quando ele termina.",
+      "estimate": "É uma estimativa com dados on-chain e preços diários, não orientação fiscal. Operações em corretoras, pontes e recompensas não aparecem aqui.",
+      "unknownNote": "{count} tokens foram vendidos em quantidades maiores do que se sabia haver (comprados antes do início da lista de transferências, ou sem preço): essas vendas não são somadas.",
+      "possibleSales": "{count} transferências de tokens enviadas ({usd} aos preços daquele dia) podem ser vendas pela moeda própria da rede: a lista de transferências desta rede não mostra moedas devolvidas por contratos, por isso não são contadas como vendas.",
+      "unpriced": "{count} lados de swaps não tinham preço confiável naquele dia (muitas vezes tokens de spam).",
+      "partial": "Algumas transferências ou tokens podem estar faltando (transferências demais).",
+      "noArchive": "{wallet} em {chain}: saldos e preços passados não podem ser lidos agora.",
+      "noIndex": "{wallet} em {chain}: a lista de transferências não está disponível agora.",
+      "failed": "{wallet} em {chain}: não foi possível ler agora. Tente mais tarde."
     }
   },
   "seo": {
@@ -8539,7 +8571,8 @@
       "safeTransactions": "Transações de multisig Safe (pendentes e passadas)",
       "largeTransfers": "Maiores transferências listadas (página do token)",
       "largeTransferAlerts": "Tokens com alerta de transferências grandes",
-      "portfolioHistoryDays": "Histórico da carteira (dias)"
+      "portfolioHistoryDays": "Histórico da carteira (dias)",
+      "realizedPnlDays": "Lucro e prejuízo realizados (dias)"
     },
     "yes": "Incluído",
     "no": "Não incluído",

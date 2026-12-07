@@ -40,6 +40,8 @@ const ALCHEMY_TIMEOUT_MS = 12_000;
  * Polygon.
  */
 const INTERNAL = new Set(["ethereum", "polygon"]);
+/** Coins moved by contracts (internal transfers) are in the transfer index on this chain. */
+export const internalTransfersIndexed = (chain: ChainConfig) => INTERNAL.has(chain.key);
 const METADATA = new Set(["ethereum", "base", "arbitrum", "polygon"]);
 const RECENT_BLOCKS: Record<string, bigint> = {
   bsc: 20_000n,

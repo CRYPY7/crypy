@@ -363,3 +363,124 @@ test("buy prices from a CSV file: kept in this browser, compared with today's pr
   await panel.getByRole("button", { name: "Remove buy prices" }).click();
   await expect(vs).toHaveCount(0);
 });
+
+// F-097 with fixed answers: asks only on a click, sends the other saved wallets, adds networks up; 30 and 90 days Pro.
+test("Profit and loss taken: the 7-day preview from fixed answers; longer periods are Pro", async ({ page }) => {
+  const coin = (chain: string, symbol: string) => ({
+    chain,
+    coverage: "full",
+    visible: [
+      {
+        chain,
+        kind: "native",
+        symbol,
+        name: symbol,
+        amount: { raw: "1000000000000000000", decimals: 18 },
+        priceUsd: 600,
+        valueUsd: 600,
+      },
+    ],
+    hidden: [],
+    unpricedCount: 0,
+    totalUsd: 600,
+  });
+  await page.route("**/api/v1/address/*/portfolio*", (route) =>
+    route.fulfill({
+      json: route.request().url().includes("part=safety")
+        ? {
+            ok: true,
+            data: { approvals: { attention: 0, chains: [] }, flagged: { tokens: [] } },
+            meta: { sources: [] },
+          }
+        : {
+            ok: true,
+            data: {
+              overview: {
+                chains: [coin("ethereum", "ETH"), coin("bsc", "BNB")],
+                unavailable: [],
+                pricesAvailable: true,
+              },
+            },
+            meta: { sources: [] },
+          },
+    }),
+  );
+  const asked: { chain: string; range: string; own: string[] }[] = [];
+  const row = (symbol: string, realized: number, extra: object = {}) => ({
+    token: symbol === "BNB" || symbol === "ETH" ? "native" : `0x${"1".repeat(40)}`,
+    symbol,
+    opening: 1,
+    openingCost: 500,
+    bought: 0,
+    boughtCost: 0,
+    sold: 1,
+    proceeds: 500 + realized,
+    received: 0,
+    sent: 0,
+    realized,
+    costUnknown: false,
+    swaps: 1,
+    ...extra,
+  });
+  await page.route("**/api/v1/address/*/realized", async (route) => {
+    const body = route.request().postDataJSON() as { chain: string; range: string; own: string[] };
+    asked.push(body);
+    const bsc = body.chain === "bsc";
+    await route.fulfill({
+      json: {
+        ok: true,
+        data: {
+          status: "ok",
+          range: body.range,
+          chain: body.chain,
+          rows: bsc
+            ? [row("BNB", 100), row("CAKE", 0, { bought: 50, boughtCost: 600, sold: 0, proceeds: 0 })]
+            : [row("ETH", -40)],
+          realized: bsc ? 100 : -40,
+          swaps: bsc ? 2 : 1,
+          possibleSales: bsc ? { count: 3, usd: 45 } : { count: 0, usd: 0 },
+          unpricedLegs: 0,
+          partial: false,
+          pending: false,
+        },
+        meta: { sources: [] },
+      },
+    });
+  });
+  const OTHER = "0x" + "b".repeat(40);
+  await page.goto("/en/tools/portfolio");
+  await page.evaluate(
+    ([a, b]) =>
+      localStorage.setItem(
+        "crypy.portfolio",
+        JSON.stringify({
+          v: 1,
+          wallets: [
+            { address: a, label: "Main", addedAt: 1 },
+            { address: b, label: "Other", addedAt: 2 },
+          ],
+          snapshot: null,
+        }),
+      ),
+    [VITALIK, OTHER],
+  );
+  await page.reload();
+  const panel = page.locator("#main").getByTestId("realized-pnl");
+  await expect(panel.getByRole("heading", { name: "Profit and loss taken" })).toBeVisible({ timeout: 60_000 });
+  await expect(panel.getByTestId("pnl-locked-30d")).toHaveAttribute("href", "/en/pro");
+  await expect(panel.getByTestId("pnl-locked-90d")).toHaveAttribute("href", "/en/pro");
+  expect(asked).toHaveLength(0);
+  await panel.getByRole("button", { name: "7 days" }).click();
+  // Two wallets × two networks: (+$100 − $40) × 2.
+  await expect(panel.getByTestId("pnl-total")).toHaveText("+$120.00", { timeout: 15_000 });
+  await expect(panel).toContainText("taken in 6 swaps");
+  await expect(panel.getByTestId("pnl-row").first()).toContainText("BNB");
+  await expect(panel.getByTestId("pnl-table")).toContainText("−$80.00");
+  await expect(panel.getByTestId("pnl-possible")).toContainText("6 token transfers out ($90.00");
+  await expect(panel).toContainText("not tax advice");
+  expect(asked).toHaveLength(4);
+  expect(asked.every((a) => a.range === "7d")).toBe(true);
+  // Each wallet sends the other saved wallet (moves between them aren't sales).
+  expect(asked.find((a) => a.own.some((w) => w.toLowerCase() === OTHER))).toBeTruthy();
+  expect(asked.every((a) => a.own.length === 1)).toBe(true);
+});

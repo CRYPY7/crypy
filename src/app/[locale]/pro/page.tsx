@@ -78,6 +78,7 @@ const GROUPS: { id: "checks" | "scanning" | "tracking" | "exports"; rows: (keyof
     rows: [
       "portfolioWallets",
       "portfolioHistoryDays",
+      "realizedPnlDays",
       "watchItems",
       "watchEveryMinutes",
       "largeTransferAlerts",

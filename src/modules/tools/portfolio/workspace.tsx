@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/locales";
 import { localePath } from "@/lib/routes";
 import type { PortfolioActivityStrings } from "./activity";
 import type { PortfolioHistoryStrings } from "./history";
+import type { RealizedStrings } from "./realized";
 import type { BuyImportStrings } from "../shared/buy-file";
 import { PortfolioTracker, type PortfolioStrings } from "./widget";
 
@@ -28,6 +29,7 @@ export async function PortfolioWorkspace({ locale }: { locale: Locale }) {
       activityStrings={t.raw("utilities.portfolioActivity") as PortfolioActivityStrings}
       historyStrings={t.raw("utilities.portfolioHistory") as PortfolioHistoryStrings}
       buyStrings={t.raw("utilities.buyImport") as BuyImportStrings}
+      realizedStrings={t.raw("utilities.realizedPnl") as RealizedStrings}
       suspiciousStrings={t.raw("entity.suspicious") as Record<string, string>}
     />
   );

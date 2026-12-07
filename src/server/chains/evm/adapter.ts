@@ -9,6 +9,7 @@ import { getEvmMints } from "./mints";
 import { getEvmLargeTransfers } from "./large-transfers";
 import { evmDayCloseBlock, evmPricesAtBlock } from "./daily-prices";
 import { evmBalancesAtBlock, evmTokensMovedSince } from "./balance-history";
+import { evmWalletTransfers } from "./wallet-transfers";
 import { getEvmDeployer } from "./deployer";
 import { getEvmSafe } from "./safe";
 import { getEvmContactContracts } from "./contact-contracts";
@@ -196,6 +197,9 @@ export const evmAdapter: ChainFamilyAdapter = {
 
   getTokensMovedSince(chain, wallet, fromBlock) {
     return evmTokensMovedSince(chain, wallet, fromBlock);
+  },
+  getWalletTransfers(chain, wallet, fromBlock, toBlock, maxPages) {
+    return evmWalletTransfers(chain, wallet, fromBlock, toBlock, maxPages);
   },
 
   getDayCloseBlock(chain, day) {

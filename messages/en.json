@@ -8254,6 +8254,38 @@
       "note": "Average buy price = what the buys cost, fees included, ÷ the amount bought. From your file's own prices; kept in this browser only. An estimate, not tax advice.",
       "colVsBuy": "vs. your buy",
       "vsBuyNote": "\"vs. your buy\": today's price against your average buy price from your file, on the amount held now. Only coins and well-known tokens are matched, by symbol. An estimate, not tax advice."
+    },
+    "realizedPnl": {
+      "title": "Profit and loss taken",
+      "intro": "What your saved wallets bought and sold on-chain during a period, and the profit or loss already taken on what was sold.",
+      "empty": "Add a wallet and let its balances load to see its profit and loss.",
+      "rangeLabel": "Period",
+      "ranges": {
+        "7d": "7 days",
+        "30d": "30 days",
+        "90d": "90 days"
+      },
+      "pro": "Pro",
+      "preview": "Free plans see the last 7 days. CRYPY Pro shows 30 and 90 days.",
+      "reading": "Reading trades… {done} of {total}",
+      "total": "taken in {swaps} swaps",
+      "pending": "Some days' prices are still being worked out. This fills in by itself in a moment.",
+      "colToken": "Token",
+      "colBought": "Bought (cost)",
+      "colSold": "Sold (brought)",
+      "colRealized": "Profit or loss",
+      "noPrice": "no price",
+      "costUnknown": "cost unknown",
+      "noSwaps": "No swaps were found in this period.",
+      "method": "How it's worked out: a swap is one transaction in which a wallet sent one asset and received another. A buy costs the value of what was given, a sale brought the value of what came back, both at that day's closing prices (CRYPY's own DEX-pool prices). Profit or loss = what a sale brought − the average cost of the amount sold. Holdings from before the period are valued at the closing price of the day before it; coins received from others join at that day's price; transfers between your saved wallets are moves. Today is included once the day ends.",
+      "estimate": "This is an estimate from on-chain data and daily prices, not tax advice. Trades on exchanges, bridges and rewards aren't seen here.",
+      "unknownNote": "{count} tokens were sold in amounts larger than known to be held (bought before the transfer list begins, or without a price): those sales aren't added up.",
+      "possibleSales": "{count} token transfers out ({usd} at that day's prices) may be sales for the network's own coin: this network's transfer list doesn't show coins paid back by contracts, so they aren't counted as sales.",
+      "unpriced": "{count} swap sides had no reliable price that day (often spam tokens).",
+      "partial": "Some transfers or tokens may be missing (very many transfers).",
+      "noArchive": "{wallet} on {chain}: past balances and prices can't be read right now.",
+      "noIndex": "{wallet} on {chain}: the transfer list isn't available right now.",
+      "failed": "{wallet} on {chain}: this couldn't be read right now. Try again later."
     }
   },
   "seo": {
@@ -8931,7 +8963,8 @@
       "safeTransactions": "Safe multisig transactions (pending and past)",
       "largeTransfers": "Largest transfers listed (token page)",
       "largeTransferAlerts": "Tokens with the large-transfer alert",
-      "portfolioHistoryDays": "Portfolio history (days)"
+      "portfolioHistoryDays": "Portfolio history (days)",
+      "realizedPnlDays": "Profit and loss taken (days)"
     },
     "yes": "Included",
     "no": "Not included",

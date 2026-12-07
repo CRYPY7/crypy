@@ -4,6 +4,7 @@ import { lazy, Suspense } from "react";
 import { Panel } from "@/modules/tools/shared/ui";
 import type { PortfolioActivityStrings } from "./activity";
 import type { PortfolioHistoryStrings } from "./history";
+import type { RealizedStrings } from "./realized";
 import type { BuyImportStrings } from "../shared/buy-file";
 
 export type PortfolioStrings = Record<string, string>;
@@ -23,6 +24,7 @@ export interface PortfolioProps {
   activityStrings: PortfolioActivityStrings;
   historyStrings: PortfolioHistoryStrings;
   buyStrings: BuyImportStrings;
+  realizedStrings: RealizedStrings;
   /** entity.suspicious (F-051). */
   suspiciousStrings: Record<string, string>;
 }
