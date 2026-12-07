@@ -5862,7 +5862,12 @@
       "chainsSaved": "Không đọc được lúc này, hiển thị lần đọc trước (tối đa 7 ngày): {chains}. Tổng có bao gồm phần này.",
       "chainsReading": "Vẫn đang đọc: {chains}. Tổng sẽ tự cập nhật trong giây lát.",
       "morePro": "Theo dõi tối đa {max} ví với Pro",
-      "proTag": "Pro"
+      "proTag": "Pro",
+      "networksIncluded": "Đã gồm: {chains}.",
+      "extraNetwork": "Thêm một mạng:",
+      "extraNone": "Không",
+      "extraVisitor": "Đăng nhập bằng ví của bạn (miễn phí) để thêm một mạng.",
+      "extraPro": "Pro đọc mọi mạng"
     },
     "watchlist": {
       "loading": "Đang tải…",

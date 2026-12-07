@@ -10,6 +10,8 @@ export interface PortfolioProps {
   strings: PortfolioStrings;
   locale: string;
   chainNames: Record<string, string>;
+  /** Networks a signed-in free account may add (balances supported, outside Ethereum and BNB Chain). */
+  extraNetworks?: string[];
   /** e.g. "/en/address/" */
   addressPrefix: string;
   /** e.g. "/en/token/" */

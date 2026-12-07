@@ -5989,7 +5989,12 @@
       "chainsSaved": "Couldn't read now, shown from an earlier reading (up to 7 days old): {chains}. Totals include them.",
       "chainsReading": "Still reading: {chains}. The total updates by itself in a moment.",
       "morePro": "Track up to {max} with Pro",
-      "proTag": "Pro"
+      "proTag": "Pro",
+      "networksIncluded": "Included: {chains}.",
+      "extraNetwork": "One more network:",
+      "extraNone": "None",
+      "extraVisitor": "Sign in with your wallet (free) to add one more network.",
+      "extraPro": "Pro reads every network"
     },
     "watchlist": {
       "loading": "Loading…",

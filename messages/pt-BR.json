@@ -5862,7 +5862,12 @@
       "chainsSaved": "Não foi possível ler agora; exibido de uma leitura anterior (de até 7 dias): {chains}. Os totais incluem esses valores.",
       "chainsReading": "Ainda lendo: {chains}. O total se atualiza sozinho em instantes.",
       "morePro": "Acompanhe até {max} com o Pro",
-      "proTag": "Pro"
+      "proTag": "Pro",
+      "networksIncluded": "Incluídas: {chains}.",
+      "extraNetwork": "Mais uma rede:",
+      "extraNone": "Nenhuma",
+      "extraVisitor": "Entre com sua carteira (grátis) para adicionar mais uma rede.",
+      "extraPro": "O Pro lê todas as redes"
     },
     "watchlist": {
       "loading": "Carregando…",

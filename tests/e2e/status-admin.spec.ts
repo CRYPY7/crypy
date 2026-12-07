@@ -33,14 +33,19 @@ test("status page: every tool and chain listed, nothing claimed before a check, 
   for (const group of ["Website", "Tools", "Chains", "Alerts and daily checks", "Features: live and coming"])
     await expect(page.getByRole("heading", { level: 2, name: group })).toBeVisible();
   await expect(
-    page.getByTestId("status-tool:token-security").getByRole("link", { name: "Token Security Scanner" }),
+    page
+      .getByRole("region", { name: "Tools" })
+      .getByTestId("status-tool:token-security")
+      .getByRole("link", { name: "Token Security Scanner" }),
   ).toHaveAttribute("href", "/en/tools/token-security");
   // Inside the shown region: while the page streams in, a hidden copy can exist for a moment.
   await expect(page.getByRole("region", { name: "Chains" }).getByTestId("status-chain:arbitrum")).toContainText(
     "Not checked yet",
   );
   // Browser-only tools work whenever the website does; the website isn't checked here, so they aren't claimed either.
-  await expect(page.getByTestId("status-tool:unit-converter")).toContainText("Not checked yet");
+  await expect(page.getByRole("region", { name: "Tools" }).getByTestId("status-tool:unit-converter")).toContainText(
+    "Not checked yet",
+  );
   // (Updates themselves are tested below; other test runs may have published one already.)
   await expect(page.getByRole("heading", { level: 2, name: "Updates" })).toBeVisible();
   await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);

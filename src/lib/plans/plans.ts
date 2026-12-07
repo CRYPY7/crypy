@@ -227,6 +227,16 @@ export function planChains(limits: Limits, capable: readonly string[], picked: r
   return capable.filter((c) => FREE_CHAINS.includes(c) || extra.includes(c));
 }
 
+/**
+ * Portfolio's chain choice as a `?chains=` value: Pro reads the networks each wallet uses; other plans read Ethereum and
+ * BNB Chain, plus the one network a signed-in free account chose (`extra`, never for visitors).
+ */
+export function portfolioChains(limits: Limits, extra: string | null): string {
+  if (limits.extraChains === Infinity) return "used";
+  const added = extra && limits.extraChains > 0 && !FREE_CHAINS.includes(extra) ? [extra] : [];
+  return [...FREE_CHAINS, ...added].join(",");
+}
+
 /** JSON-safe limits (Infinity is sent as null). */
 export function limitsJson(tier: Tier): Record<keyof Limits, number | boolean | string | null> {
   return Object.fromEntries(Object.entries(LIMITS[tier]).map(([k, v]) => [k, v === Infinity ? null : v])) as Record<

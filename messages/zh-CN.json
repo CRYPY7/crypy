@@ -5862,7 +5862,12 @@
       "chainsSaved": "目前无法读取，显示的是较早的读取结果（最多 7 天前）：{chains}。总额已包含这些数据。",
       "chainsReading": "仍在读取：{chains}。总额稍后会自动更新。",
       "morePro": "使用 Pro 最多跟踪 {max} 个",
-      "proTag": "Pro"
+      "proTag": "Pro",
+      "networksIncluded": "已包含：{chains}。",
+      "extraNetwork": "再加一个网络：",
+      "extraNone": "无",
+      "extraVisitor": "用你的钱包登录（免费）即可再添加一个网络。",
+      "extraPro": "Pro 读取所有网络"
     },
     "watchlist": {
       "loading": "加载中…",

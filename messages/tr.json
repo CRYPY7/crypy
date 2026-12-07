@@ -5862,7 +5862,12 @@
       "chainsSaved": "Şu anda okunamadı, daha önceki bir okuma (en fazla 7 günlük) gösteriliyor: {chains}. Toplamlara dahildir.",
       "chainsReading": "Hâlâ okunuyor: {chains}. Toplam birazdan kendiliğinden güncellenir.",
       "morePro": "Pro ile en fazla {max} cüzdan takip edin",
-      "proTag": "Pro"
+      "proTag": "Pro",
+      "networksIncluded": "Dahil: {chains}.",
+      "extraNetwork": "Bir ağ daha:",
+      "extraNone": "Yok",
+      "extraVisitor": "Bir ağ daha eklemek için cüzdanınızla giriş yapın (ücretsiz).",
+      "extraPro": "Pro tüm ağları okur"
     },
     "watchlist": {
       "loading": "Yükleniyor…",

@@ -23,7 +23,7 @@ import type { ChainHoldings } from "@/lib/portfolio/holdings";
 import { type WalletOverview, combinePortfolio, portfolioCsv } from "@/lib/portfolio/combine";
 import { concentration } from "@/lib/portfolio/concentration";
 import { checkWalletInput, cleanLabel } from "@/lib/portfolio/input";
-import { LIMITS } from "@/lib/plans/plans";
+import { FREE_CHAINS, LIMITS } from "@/lib/plans/plans";
 import { usePlan } from "@/lib/plans/use-plan";
 import {
   PORTFOLIO_KEY,
@@ -119,6 +119,36 @@ function stillReading(report: WalletReport): boolean {
 }
 const HOLDINGS_PAGE = 25;
 
+/**
+ * The one network a signed-in free account adds to Ethereum and BNB Chain (plan of 2026-12-05), kept in this browser
+ * with the rest of the portfolio. The server applies it only on a free account's plan.
+ */
+const EXTRA_KEY = "crypy.portfolioExtraChain";
+
+function readExtra(): string | null {
+  try {
+    const value = window.localStorage.getItem(EXTRA_KEY);
+    return value && /^[a-z0-9-]{1,32}$/.test(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+const extraListeners = new Set<() => void>();
+function subscribeExtra(listener: () => void) {
+  extraListeners.add(listener);
+  return () => extraListeners.delete(listener);
+}
+
+function portfolioUrl(address: string, part?: "safety") {
+  const query = new URLSearchParams();
+  if (part) query.set("part", part);
+  const extra = readExtra();
+  if (extra) query.set("extra", extra);
+  const text = query.toString();
+  return `/api/v1/address/${address}/portfolio${text ? `?${text}` : ""}`;
+}
+
 const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
 function usd(value: number, locale: string) {
@@ -175,6 +205,7 @@ export default function PortfolioTracker({
   strings: s,
   locale,
   chainNames,
+  extraNetworks = [],
   addressPrefix,
   tokenPrefix,
   txPrefix,
@@ -212,7 +243,7 @@ export default function PortfolioTracker({
         await new Promise((resolve) => setTimeout(resolve, COMPLETING_DELAY_MS));
         if (requests.current.get(address) !== id) return; // refreshed or removed meanwhile
         try {
-          const response = await fetch(`/api/v1/address/${address}/portfolio`, {
+          const response = await fetch(portfolioUrl(address), {
             headers: { accept: "application/json" },
           });
           const body = (await response.json()) as { ok: boolean; data?: WalletReport };
@@ -235,7 +266,7 @@ export default function PortfolioTracker({
         if (requests.current.get(address) !== id) continue; // refreshed or removed meanwhile
         let result: SafetyState;
         try {
-          const response = await fetch(`/api/v1/address/${address}/portfolio?part=safety`, {
+          const response = await fetch(portfolioUrl(address, "safety"), {
             headers: { accept: "application/json" },
           });
           const body = (await response.json()) as { ok: boolean; data?: SafetyReport };
@@ -269,7 +300,7 @@ export default function PortfolioTracker({
           const { address, id } = next;
           let result: LoadState;
           try {
-            const response = await fetch(`/api/v1/address/${address}/portfolio`, {
+            const response = await fetch(portfolioUrl(address), {
               headers: { accept: "application/json" },
             });
             const body = (await response.json()) as { ok: boolean; data?: WalletReport };
@@ -442,6 +473,21 @@ export default function PortfolioTracker({
   };
 
   const plan = usePlan();
+  // The extra network (free accounts): read from this browser after the first render (nothing on the server).
+  const extra = useSyncExternalStore(subscribeExtra, readExtra, () => null);
+  const chooseExtra = (value: string | null) => {
+    try {
+      if (value) window.localStorage.setItem(EXTRA_KEY, value);
+      else window.localStorage.removeItem(EXTRA_KEY);
+    } catch {
+      // Storage blocked: the choice can't be kept, so nothing changes.
+      return;
+    }
+    for (const listener of extraListeners) listener();
+    // Saved safety results were read without (or with another) extra network: read everything again.
+    writeSafetyCache({});
+    refresh();
+  };
 
   const exportCsv = () => {
     const url = URL.createObjectURL(new Blob([portfolioCsv(summary, chainName)], { type: "text/csv;charset=utf-8" }));
@@ -600,6 +646,37 @@ export default function PortfolioTracker({
             tone={flagged.length ? "bad" : undefined}
           />
         </dl>
+
+        {plan.loaded && plan.tier !== "pro" && (
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm" data-testid="portfolio-networks">
+            <span className="text-muted-foreground">
+              {fill(s.networksIncluded!, { chains: FREE_CHAINS.map(chainName).join(", ") })}
+            </span>
+            {plan.limits.extraChains > 0 ? (
+              <label className="flex items-center gap-2">
+                <span>{s.extraNetwork}</span>
+                <select
+                  value={extra ?? ""}
+                  onChange={(e) => chooseExtra(e.target.value || null)}
+                  disabled={loading}
+                  className="h-9 rounded-md border border-input bg-background px-2"
+                >
+                  <option value="">{s.extraNone}</option>
+                  {extraNetworks.map((key) => (
+                    <option key={key} value={key}>
+                      {chainName(key)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : (
+              <span className="text-muted-foreground">{s.extraVisitor}</span>
+            )}
+            <a href={`/${locale}/pro`} className="font-medium text-primary underline-offset-4 hover:underline">
+              {s.extraPro}
+            </a>
+          </div>
+        )}
         <PortfolioAccount s={s} data={data} save={writeSaved} />
 
         {summary.byChain.length > 0 && summary.totalUsd > 0 && (

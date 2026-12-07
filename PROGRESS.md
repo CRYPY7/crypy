@@ -70,6 +70,15 @@ Last updated: 2026-12-06
 | Token Creator and Token Lock (TC-1, BNB Chain, Ethereum) | 🟡 Built 2026-12-05/06 on branch `token-creator` (local): contracts tested, site ready; mainnet deploy by the owner |
 | Token Creator and Token Lock TC-2 (Base, Arbitrum)       | 🟡 Prepared 2026-12-06 (local): hidden until deployed; fees await the owner; Polygon blocked by the fee cap         |
 
+## Next features 2026-12-07 (branch `next-features` from `token-creator`, local only; nothing pushed or deployed)
+
+- **Portfolio: one more network for free accounts.** The approved Free/Pro plan (2026-12-05) lets a signed-in free
+  account add one network to Ethereum and BNB Chain; Portfolio now has that picker (kept in this browser). The
+  server applies it only on a free account's plan (`portfolioChains` in `lib/plans/plans.ts`): Pro reads every
+  network a wallet uses, visitors see how to get one more (sign in) and the Pro link, and a stored choice can't
+  widen a visitor's scan. API-cost: one more network's balances per wallet, within the plan's approved allowance.
+- **Test fix:** the status page test looks inside the Tools region (a streamed copy can exist for a moment).
+
 ## Overnight queue 2026-12-06 (branch `token-creator`, local only; nothing pushed or deployed)
 
 - **Reliability (402004d):** the saved-results browser tests failed in a full spec run because a balance reading kept

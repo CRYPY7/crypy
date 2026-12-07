@@ -1,6 +1,7 @@
 import "server-only";
 import { getTranslations } from "next-intl/server";
 import { liveChains } from "@/config/chains";
+import { FREE_CHAINS } from "@/lib/plans/plans";
 import type { Locale } from "@/i18n/locales";
 import { localePath } from "@/lib/routes";
 import type { PortfolioActivityStrings } from "./activity";
@@ -16,6 +17,9 @@ export async function PortfolioWorkspace({ locale }: { locale: Locale }) {
       strings={strings}
       locale={locale}
       chainNames={chainNames}
+      extraNetworks={liveChains
+        .filter((c) => c.capabilities.tokenBalances && !FREE_CHAINS.includes(c.key))
+        .map((c) => c.key)}
       addressPrefix={`${localePath(locale, "/address")}/`}
       tokenPrefix={`${localePath(locale, "/token")}/`}
       txPrefix={`${localePath(locale, "/tx")}/`}
