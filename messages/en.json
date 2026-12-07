@@ -8194,6 +8194,31 @@
       },
       "note": "A predicted address says nothing about what will be deployed there. Anyone can deploy different code to a CREATE2 address if they control the factory and the code allows it.",
       "local": "Computed in your browser; nothing is looked up or sent."
+    },
+    "portfolioHistory": {
+      "title": "Value over time",
+      "intro": "Your saved wallets' value at the close of each past day, from balances read on-chain at that day's last block and that day's prices.",
+      "empty": "Add a wallet and let its balances load to see its value over time.",
+      "rangeLabel": "Period",
+      "ranges": {
+        "7d": "7 days",
+        "30d": "30 days",
+        "1y": "1 year"
+      },
+      "pro": "Pro",
+      "preview": "Free plans see the last 7 days. CRYPY Pro shows 30 days and a year.",
+      "reading": "Reading past balances… {done} of {total}",
+      "at": "at the close of {day}",
+      "chartLabel": "Portfolio value from {from} on {first} to {to} on {last}",
+      "pending": "Older days' prices are still being worked out. This fills in by itself in a moment.",
+      "noValues": "No value could be worked out for this period.",
+      "byChain": "By network (last day)",
+      "byToken": "Largest holdings (last day)",
+      "method": "Each day uses that day's closing prices from CRYPY's own DEX-pool prices; today isn't included until the day ends. This is an estimate, not financial advice.",
+      "unpriced": "{count} holdings had no reliable price on the last day and are left out.",
+      "partial": "Some tokens moved during this period may be missing (very many transfers).",
+      "noArchive": "{wallet} on {chain}: past balances can't be read right now.",
+      "failed": "{wallet} on {chain}: this couldn't be read right now. Try again later."
     }
   },
   "seo": {
@@ -8870,7 +8895,8 @@
       "tokenWatchItems": "Tokens in your token watchlist",
       "safeTransactions": "Safe multisig transactions (pending and past)",
       "largeTransfers": "Largest transfers listed (token page)",
-      "largeTransferAlerts": "Tokens with the large-transfer alert"
+      "largeTransferAlerts": "Tokens with the large-transfer alert",
+      "portfolioHistoryDays": "Portfolio history (days)"
     },
     "yes": "Included",
     "no": "Not included",

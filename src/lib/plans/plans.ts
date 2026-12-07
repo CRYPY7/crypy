@@ -62,6 +62,8 @@ export interface Limits {
   richExports: boolean;
   /** Portfolio wallets. */
   portfolioWallets: number;
+  /** Portfolio history (F-095): the longest period shown, in days (free plans: the last 7 days as a preview). */
+  portfolioHistoryDays: number;
   /** Watchlist items (alerts need an account). */
   watchItems: number;
   /** Activity: CSV export. */
@@ -92,6 +94,7 @@ export const LIMITS: Record<Tier, Limits> = {
     browserScanWallets: 25,
     richExports: false,
     portfolioWallets: 2,
+    portfolioHistoryDays: 7,
     watchItems: 0,
     activityExport: false,
     activityOlderPages: 0,
@@ -127,6 +130,7 @@ export const LIMITS: Record<Tier, Limits> = {
     browserScanWallets: 50,
     richExports: false,
     portfolioWallets: 3,
+    portfolioHistoryDays: 7,
     watchItems: 1,
     activityExport: false,
     activityOlderPages: 0,
@@ -162,6 +166,7 @@ export const LIMITS: Record<Tier, Limits> = {
     browserScanWallets: 10_000,
     richExports: true,
     portfolioWallets: 50,
+    portfolioHistoryDays: 365,
     watchItems: 50,
     activityExport: true,
     activityOlderPages: Infinity,

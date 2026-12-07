@@ -18,6 +18,18 @@ export interface Amount {
   decimals: number;
 }
 
+/** Balances at one past block (F-095): raw amounts, tokens keyed by lower-case address (only those held). */
+export interface BalancesAtBlock {
+  native: bigint | null;
+  tokens: Map<string, bigint>;
+}
+
+export interface MovedToken {
+  /** Lower-case contract address. */
+  address: string;
+  decimals: number | null;
+}
+
 /** Prices read at one past block (foundation A), keyed by lower-case token address. */
 export interface PricesAtBlock {
   native: { usd: number; source: string } | null;
@@ -505,6 +517,19 @@ export interface ChainFamilyAdapter {
   getSafe?(chain: ChainConfig, address: string): Promise<SafeInfo | null>;
   /** Timelock settings and recently scheduled operations (F-174); null when the address isn't a timelock. */
   getTimelock?(chain: ChainConfig, address: string): Promise<TimelockInfo | null>;
+  /** A wallet's coin and token balances at a past block (F-095); null when no node keeps old state. */
+  getBalancesAtBlock?(
+    chain: ChainConfig,
+    wallet: string,
+    tokens: string[],
+    block: bigint,
+  ): Promise<BalancesAtBlock | null>;
+  /** Tokens a wallet sent or received since a block (F-095); null without a transfer index. */
+  getTokensMovedSince?(
+    chain: ChainConfig,
+    wallet: string,
+    fromBlock: bigint,
+  ): Promise<{ tokens: MovedToken[]; complete: boolean } | null>;
   /** The last block of a UTC day (yyyy-mm-dd); null while the day isn't over or before the chain started. */
   getDayCloseBlock?(chain: ChainConfig, day: string): Promise<bigint | null>;
   /**

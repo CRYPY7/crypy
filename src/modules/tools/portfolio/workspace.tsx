@@ -5,6 +5,7 @@ import { FREE_CHAINS } from "@/lib/plans/plans";
 import type { Locale } from "@/i18n/locales";
 import { localePath } from "@/lib/routes";
 import type { PortfolioActivityStrings } from "./activity";
+import type { PortfolioHistoryStrings } from "./history";
 import { PortfolioTracker, type PortfolioStrings } from "./widget";
 
 /** Server wrapper: translated strings and chain names. The portfolio itself lives in the visitor's browser. */
@@ -24,6 +25,7 @@ export async function PortfolioWorkspace({ locale }: { locale: Locale }) {
       tokenPrefix={`${localePath(locale, "/token")}/`}
       txPrefix={`${localePath(locale, "/tx")}/`}
       activityStrings={t.raw("utilities.portfolioActivity") as PortfolioActivityStrings}
+      historyStrings={t.raw("utilities.portfolioHistory") as PortfolioHistoryStrings}
       suspiciousStrings={t.raw("entity.suspicious") as Record<string, string>}
     />
   );

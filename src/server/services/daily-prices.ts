@@ -119,6 +119,29 @@ export async function dailyPrices(
   return { ...result, archive };
 }
 
+/** The last block of a closed UTC day on a network (saved once and shared); null before the chain existed. */
+export async function dayCloseBlock(chainKey: string, day: string, db?: Db): Promise<bigint | null> {
+  const found = adapterFor(chainKey);
+  if (!found || !isDay(day) || !isClosed(day)) return null;
+  return closeBlock(db ?? (await getDb()), found, chainKey, day);
+}
+
+async function closeBlock(
+  db: Db,
+  found: NonNullable<ReturnType<typeof adapterFor>>,
+  chainKey: string,
+  day: string,
+): Promise<bigint | null> {
+  const [saved] = await db
+    .select()
+    .from(dayBlocks)
+    .where(and(eq(dayBlocks.chain, chainKey), eq(dayBlocks.day, day)));
+  if (saved) return saved.block;
+  const block = await found.adapter.getDayCloseBlock!(found.chain, day);
+  if (block !== null) await db.insert(dayBlocks).values({ chain: chainKey, day, block }).onConflictDoNothing();
+  return block;
+}
+
 /** Reads one day for the tokens still missing and saves every answer ("no price" included). */
 async function readDay(
   db: Db,
@@ -128,19 +151,11 @@ async function readDay(
   tokens: { address: string; decimals: number | null }[],
   withNative: boolean,
 ): Promise<ReadOutcome> {
-  const [savedBlock] = await db
-    .select()
-    .from(dayBlocks)
-    .where(and(eq(dayBlocks.chain, chainKey), eq(dayBlocks.day, day)));
-  let block: bigint | null = savedBlock?.block ?? null;
+  const block = await closeBlock(db, found, chainKey, day);
   if (block === null) {
-    block = await found.adapter.getDayCloseBlock!(found.chain, day);
-    if (block === null) {
-      // Before the chain existed: nothing to price that day, saved as "no price".
-      await save(db, chainKey, day, 0n, withNative, tokens, null);
-      return "ok";
-    }
-    await db.insert(dayBlocks).values({ chain: chainKey, day, block }).onConflictDoNothing();
+    // Before the chain existed: nothing to price that day, saved as "no price".
+    await save(db, chainKey, day, 0n, withNative, tokens, null);
+    return "ok";
   }
   const prices = await found.adapter.getPricesAtBlock!(found.chain, tokens, block);
   if (!prices) return "no-archive";

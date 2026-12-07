@@ -8067,6 +8067,31 @@
       },
       "note": "预测地址不代表那里将部署什么。控制工厂的人在代码允许时可以向 CREATE2 地址部署不同的代码。",
       "local": "在你的浏览器中计算；不会查询或发送任何内容。"
+    },
+    "portfolioHistory": {
+      "title": "价值走势",
+      "intro": "你保存的钱包在过去每一天收盘时的价值:余额在当天最后一个区块从链上读取,并按当天的价格计算。",
+      "empty": "添加钱包并等待余额加载完成,即可查看价值走势。",
+      "rangeLabel": "时间段",
+      "ranges": {
+        "7d": "7 天",
+        "30d": "30 天",
+        "1y": "1 年"
+      },
+      "pro": "Pro",
+      "preview": "免费套餐可查看最近 7 天。CRYPY Pro 可查看 30 天和一年。",
+      "reading": "正在读取历史余额… {done} / {total}",
+      "at": "{day} 收盘时",
+      "chartLabel": "投资组合价值:{first} 为 {from},{last} 为 {to}",
+      "pending": "较早日期的价格仍在计算中,稍后会自动补全。",
+      "noValues": "无法计算此时间段的价值。",
+      "byChain": "按网络(最后一天)",
+      "byToken": "最大持仓(最后一天)",
+      "method": "每一天使用当天的收盘价,来自 CRYPY 自己的 DEX 池价格;今天要等这一天结束后才计入。这是估算,不构成财务建议。",
+      "unpriced": "{count} 项持仓在最后一天没有可靠价格,未计入。",
+      "partial": "此期间转移过的部分代币可能缺失(转账过多)。",
+      "noArchive": "{chain} 上的 {wallet}:暂时无法读取历史余额。",
+      "failed": "{chain} 上的 {wallet}:暂时无法读取,请稍后再试。"
     }
   },
   "seo": {
@@ -8478,7 +8503,8 @@
       "tokenWatchItems": "代币关注列表中的代币",
       "safeTransactions": "Safe 多签交易（待处理和历史）",
       "largeTransfers": "列出的最大转账(代币页面)",
-      "largeTransferAlerts": "开启大额转账提醒的代币"
+      "largeTransferAlerts": "开启大额转账提醒的代币",
+      "portfolioHistoryDays": "投资组合历史(天)"
     },
     "yes": "包含",
     "no": "不包含",

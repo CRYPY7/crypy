@@ -173,3 +173,110 @@ test("manual entries are labelled as entered by you and never change the on-chai
   await manual.getByRole("button", { name: "Remove My exchange BTC" }).click();
   await expect(manual.getByText("0.5 BTC")).toHaveCount(0);
 });
+
+// F-095 with fixed answers: "Value over time" asks only on a click, sends the held tokens, adds the networks up and
+// shows the 7-day preview; 30 days and a year are Pro (locked links for visitors).
+test("Portfolio history: the 7-day preview from fixed answers; longer periods are Pro", async ({ page }) => {
+  const CAKE = "0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82";
+  const chainHoldings = (chain: string, native: string) => ({
+    chain,
+    coverage: "full",
+    visible: [
+      {
+        chain,
+        kind: "native",
+        symbol: native,
+        name: native,
+        amount: { raw: "1000000000000000000", decimals: 18 },
+        priceUsd: 600,
+        valueUsd: 600,
+      },
+      ...(chain === "bsc"
+        ? [
+            {
+              chain,
+              kind: "token",
+              address: CAKE,
+              symbol: "CAKE",
+              name: "PancakeSwap",
+              amount: { raw: "100000000000000000000", decimals: 18 },
+              priceUsd: 2,
+              valueUsd: 200,
+            },
+          ]
+        : []),
+    ],
+    hidden: [],
+    unpricedCount: 0,
+    totalUsd: chain === "bsc" ? 800 : 600,
+  });
+  await page.route("**/api/v1/address/*/portfolio*", (route) =>
+    route.fulfill({
+      json: route.request().url().includes("part=safety")
+        ? {
+            ok: true,
+            data: { approvals: { attention: 0, chains: [] }, flagged: { tokens: [] } },
+            meta: { sources: [] },
+          }
+        : {
+            ok: true,
+            data: {
+              overview: {
+                chains: [chainHoldings("ethereum", "ETH"), chainHoldings("bsc", "BNB")],
+                unavailable: [],
+                pricesAvailable: true,
+              },
+            },
+            meta: { sources: [] },
+          },
+    }),
+  );
+  const asked: { chain: string; range: string; tokens: { address: string }[] }[] = [];
+  const days = ["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06"];
+  await page.route("**/api/v1/address/*/history", async (route) => {
+    const body = route.request().postDataJSON() as { chain: string; range: string; tokens: { address: string }[] };
+    asked.push(body);
+    const base = body.chain === "bsc" ? 700 : 500;
+    await route.fulfill({
+      json: {
+        ok: true,
+        data: {
+          status: "ok",
+          range: body.range,
+          chain: body.chain,
+          points: days.map((day, i) => ({ day, usd: base + i * 10, unpriced: 0 })),
+          parts: [{ token: "native", usd: base + 60 }],
+          partial: false,
+          pending: false,
+        },
+        meta: { sources: [] },
+      },
+    });
+  });
+  await page.goto("/en/tools/portfolio");
+  await page.evaluate(
+    (a) =>
+      localStorage.setItem(
+        "crypy.portfolio",
+        JSON.stringify({ v: 1, wallets: [{ address: a, label: "Main", addedAt: 1 }], snapshot: null }),
+      ),
+    VITALIK,
+  );
+  await page.reload();
+  const history = page.locator("#main").getByTestId("portfolio-history");
+  await expect(history.getByRole("heading", { name: "Value over time" })).toBeVisible({ timeout: 60_000 });
+  await expect(history.getByTestId("history-locked-30d")).toHaveAttribute("href", "/en/pro");
+  await expect(history.getByTestId("history-locked-1y")).toHaveAttribute("href", "/en/pro");
+  await expect(history).toContainText("Free plans see the last 7 days");
+  expect(asked).toHaveLength(0);
+  await history.getByRole("button", { name: "7 days" }).click();
+  // Two networks: $760 + $560 on the last day; +$120 over the week.
+  await expect(history.getByTestId("history-last")).toHaveText("$1,320.00", { timeout: 15_000 });
+  await expect(history).toContainText("+$120.00 (+10%)");
+  await expect(history.getByTestId("history-chart")).toBeVisible();
+  await expect(history.getByTestId("history-chains")).toContainText("BNB Chain");
+  await expect(history.getByTestId("history-tokens")).toContainText("BNB");
+  expect(asked.map((a) => a.chain).sort()).toEqual(["bsc", "ethereum"]);
+  expect(asked.find((a) => a.chain === "bsc")!.tokens.map((t) => t.address)).toEqual([CAKE]);
+  expect(asked.every((a) => a.range === "7d")).toBe(true);
+});

@@ -75,7 +75,14 @@ const GROUPS: { id: "checks" | "scanning" | "tracking" | "exports"; rows: (keyof
   },
   {
     id: "tracking",
-    rows: ["portfolioWallets", "watchItems", "watchEveryMinutes", "largeTransferAlerts", "tokenWatchItems"],
+    rows: [
+      "portfolioWallets",
+      "portfolioHistoryDays",
+      "watchItems",
+      "watchEveryMinutes",
+      "largeTransferAlerts",
+      "tokenWatchItems",
+    ],
   },
   { id: "exports", rows: ["richExports", "activityExport", "activityOlderPages", "freeBatchRevoke"] },
 ];

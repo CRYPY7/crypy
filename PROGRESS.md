@@ -97,6 +97,33 @@ Last updated: 2026-12-07
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
 
+## Phase 3 step 5: Portfolio history (F-095, Pro with a free 7-day preview) 2026-12-07 (branch `next-features`, local, not pushed)
+
+- **What it does:** a new "Portfolio history" panel on the Portfolio tool. One click reads the saved wallets' value at
+  the close of each past day: 7 days (free preview), 30 days and a year (53 weekly points) on Pro. It shows the latest
+  value, the change over the period, a line chart, each network's part and the largest tokens. Balances are read, not
+  replayed: one multicall per wallet, network and day at that day's last block on the old-state node, for the tokens
+  held now plus tokens moved during the period (Alchemy transfer index, one page each way, so sold tokens count on the
+  days they were held). Each day is valued with foundation A's closing prices; tokens without a reliable price that
+  day are counted as "unpriced", never guessed. Days still waiting for prices are asked again a few times.
+- **API cost per wallet and network, the first time:** 7 days ≈ 240 CU (transfer pages) + 180 CU (7 multicalls);
+  30 days ≈ 240 + 780 CU; a year ≈ 240 + 1,400 CU. Prices and day blocks are shared and saved once. Answers are kept in
+  memory for 15 minutes; wallet addresses are never saved. Rate-limited with the Portfolio limiter, run through the
+  heavy-work queue.
+- **Level:** Pro, with the free 7-day preview (`portfolioHistoryDays` 7 / 7 / 365, shown on the Pro page). Longer
+  periods show a "Pro" link for free plans; the server also refuses them (`status: locked`).
+- **Files:** `lib/portfolio/history.ts`, `server/services/portfolio-history.ts`, `chains/evm/balance-history.ts`
+  (adapter `getBalancesAtBlock`, `getTokensMovedSince`), route `POST /api/v1/address/{address}/history`,
+  `modules/tools/portfolio/history.tsx`; messages `utilities.portfolioHistory` and `pro.rows.portfolioHistoryDays` in
+  all 7 languages.
+- **Tests:** unit `tests/unit/portfolio-history.test.ts` with fixed answers (days, valuing a day, adding series, one
+  wallet with a sold token, cache). Live `tests/unit/portfolio-history-live.test.ts` (LIVE=1) **was run on this PC and
+  passed**: 7 real days for a busy BNB Chain wallet. e2e `portfolio.spec.ts` adds the 7-day preview with fixed answers
+  and the locked Pro periods.
+- **Checks:** typecheck, lint, unit tests (1,228 passed, 156 skipped) and build pass; e2e portfolio, foundation,
+  languages, pro and plan-limits: 88 passed. CSS 84,478 bytes (budget 82 KB rounded, unchanged by this step's few
+  classes).
+
 ## Phase 3 foundation A: Daily price history (own archive reads) 2026-12-07 (branch `next-features`, local, not pushed)
 
 Owner 14:18 (via the project assistant): own archive reads only, no DefiLlama.
@@ -110,7 +137,7 @@ Owner 14:18 (via the project assistant): own archive reads only, no DefiLlama.
   network and day, saved) and two multicalls at that block on the old-state node (Alchemy's archive when configured,
   about 52 CU, whatever the number of tokens). At most 14 new days per call, newest first; the rest are returned as
   "pending". Requests for the same day share one read. Without an old-state node the service says so (`archive:
-  false`) instead of guessing.
+false`) instead of guessing.
 - **Level:** no page of its own; it feeds Portfolio history (step 5) and realized profit and loss (step 6).
 - **Tests:** unit `tests/unit/daily-prices.test.ts` with fixed answers (days, read once, newest first, limit, saved
   "no price", new tokens only, no archive). Live `tests/unit/daily-prices-live.test.ts` (LIVE=1 with the key from

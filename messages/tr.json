@@ -8067,6 +8067,31 @@
       },
       "note": "Tahmin edilen bir adres, oraya ne dağıtılacağı hakkında hiçbir şey söylemez. Fabrikayı kontrol eden biri, kod izin veriyorsa bir CREATE2 adresine farklı kod dağıtabilir.",
       "local": "Tarayıcınızda hesaplanır; hiçbir şey sorgulanmaz veya gönderilmez."
+    },
+    "portfolioHistory": {
+      "title": "Zaman içinde değer",
+      "intro": "Kayıtlı cüzdanlarınızın geçmiş her günün kapanışındaki değeri: bakiyeler o günün son bloğunda zincirden okunur, o günün fiyatlarıyla değerlenir.",
+      "empty": "Zaman içindeki değeri görmek için bir cüzdan ekleyin ve bakiyelerinin yüklenmesini bekleyin.",
+      "rangeLabel": "Dönem",
+      "ranges": {
+        "7d": "7 gün",
+        "30d": "30 gün",
+        "1y": "1 yıl"
+      },
+      "pro": "Pro",
+      "preview": "Ücretsiz planlar son 7 günü görür. CRYPY Pro 30 günü ve bir yılı gösterir.",
+      "reading": "Geçmiş bakiyeler okunuyor… {done} / {total}",
+      "at": "{day} kapanışında",
+      "chartLabel": "Portföy değeri: {first} tarihinde {from}, {last} tarihinde {to}",
+      "pending": "Daha eski günlerin fiyatları hâlâ hesaplanıyor. Birazdan kendiliğinden tamamlanır.",
+      "noValues": "Bu dönem için değer hesaplanamadı.",
+      "byChain": "Ağa göre (son gün)",
+      "byToken": "En büyük varlıklar (son gün)",
+      "method": "Her gün, CRYPY'nin kendi DEX havuzu fiyatlarından o günün kapanış fiyatlarını kullanır; bugün, gün bitince eklenir. Bu bir tahmindir, finansal tavsiye değildir.",
+      "unpriced": "{count} varlığın son gün güvenilir fiyatı yoktu ve hesaba katılmadı.",
+      "partial": "Bu dönemde taşınan bazı tokenler eksik olabilir (çok fazla transfer).",
+      "noArchive": "{chain} üzerinde {wallet}: geçmiş bakiyeler şu anda okunamıyor.",
+      "failed": "{chain} üzerinde {wallet}: şu anda okunamadı. Daha sonra tekrar deneyin."
     }
   },
   "seo": {
@@ -8478,7 +8503,8 @@
       "tokenWatchItems": "Token izleme listenizdeki tokenler",
       "safeTransactions": "Safe çoklu imza işlemleri (bekleyen ve geçmiş)",
       "largeTransfers": "Listelenen en büyük transferler (token sayfası)",
-      "largeTransferAlerts": "Büyük transfer uyarılı tokenler"
+      "largeTransferAlerts": "Büyük transfer uyarılı tokenler",
+      "portfolioHistoryDays": "Portföy geçmişi (gün)"
     },
     "yes": "Dahil",
     "no": "Dahil değil",

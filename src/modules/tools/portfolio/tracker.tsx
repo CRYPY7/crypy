@@ -37,6 +37,7 @@ import {
   serializePortfolio,
 } from "@/lib/portfolio/storage";
 import { PortfolioActivity } from "./activity";
+import { type HistorySource, PortfolioHistory } from "./history";
 import { cn } from "@/lib/utils";
 import { Panel, fill, inputClass } from "@/modules/tools/shared/ui";
 import { useWallet } from "@/wallets/wallet-root";
@@ -212,6 +213,7 @@ export default function PortfolioTracker({
   tokenPrefix,
   txPrefix,
   activityStrings,
+  historyStrings,
   suspiciousStrings,
 }: PortfolioProps) {
   const { state: wallet } = useWallet();
@@ -1033,6 +1035,28 @@ export default function PortfolioTracker({
           </div>
         </Panel>
       )}
+
+      <PortfolioHistory
+        s={historyStrings}
+        sources={(data.wallets ?? []).flatMap((w): HistorySource[] => {
+          const load = loads[w.address];
+          if (load?.status !== "ok") return [];
+          return load.report.overview.chains.map((c) => ({
+            wallet: w.address,
+            chain: c.chain,
+            nativeSymbol: c.visible.find((h) => h.kind === "native")?.symbol ?? "",
+            tokens: c.visible
+              .filter((h) => h.kind === "token" && h.address && !h.spam)
+              .slice(0, 60)
+              .map((h) => ({ address: h.address!, decimals: h.amount.decimals, symbol: h.symbol })),
+          }));
+        })}
+        locale={locale}
+        chainNames={chainNames}
+        maxDays={(plan.tier === "pro" ? LIMITS.pro : LIMITS.free).portfolioHistoryDays}
+        extra={extra}
+        proHref={`/${locale}/pro`}
+      />
 
       <PortfolioActivity
         s={activityStrings}

@@ -8067,6 +8067,31 @@
       },
       "note": "Una dirección prevista no dice nada de lo que se desplegará allí. Cualquiera que controle la fábrica puede desplegar otro código en una dirección CREATE2 si el código lo permite.",
       "local": "Se calcula en tu navegador; no se consulta ni se envía nada."
+    },
+    "portfolioHistory": {
+      "title": "Valor a lo largo del tiempo",
+      "intro": "El valor de tus billeteras guardadas al cierre de cada día pasado, con saldos leídos en la cadena en el último bloque de ese día y los precios de ese día.",
+      "empty": "Agrega una billetera y espera a que carguen sus saldos para ver su valor a lo largo del tiempo.",
+      "rangeLabel": "Periodo",
+      "ranges": {
+        "7d": "7 días",
+        "30d": "30 días",
+        "1y": "1 año"
+      },
+      "pro": "Pro",
+      "preview": "Los planes gratuitos ven los últimos 7 días. CRYPY Pro muestra 30 días y un año.",
+      "reading": "Leyendo saldos pasados… {done} de {total}",
+      "at": "al cierre del {day}",
+      "chartLabel": "Valor de la cartera de {from} el {first} a {to} el {last}",
+      "pending": "Los precios de los días más antiguos aún se están calculando. Esto se completa solo en un momento.",
+      "noValues": "No se pudo calcular ningún valor para este periodo.",
+      "byChain": "Por red (último día)",
+      "byToken": "Mayores tenencias (último día)",
+      "method": "Cada día usa los precios de cierre de ese día, de los precios propios de CRYPY en pools DEX; hoy no se incluye hasta que termine el día. Es una estimación, no asesoramiento financiero.",
+      "unpriced": "{count} tenencias no tenían un precio fiable el último día y quedan fuera.",
+      "partial": "Pueden faltar algunos tokens movidos en este periodo (muchísimas transferencias).",
+      "noArchive": "{wallet} en {chain}: ahora no se pueden leer saldos pasados.",
+      "failed": "{wallet} en {chain}: no se pudo leer ahora. Inténtalo más tarde."
     }
   },
   "seo": {
@@ -8478,7 +8503,8 @@
       "tokenWatchItems": "Tokens en tu lista de seguimiento de tokens",
       "safeTransactions": "Transacciones de multifirma Safe (pendientes y pasadas)",
       "largeTransfers": "Transferencias más grandes listadas (página del token)",
-      "largeTransferAlerts": "Tokens con alerta de transferencias grandes"
+      "largeTransferAlerts": "Tokens con alerta de transferencias grandes",
+      "portfolioHistoryDays": "Historial de la cartera (días)"
     },
     "yes": "Incluido",
     "no": "No incluido",

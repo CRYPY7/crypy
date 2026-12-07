@@ -3,6 +3,7 @@
 import { lazy, Suspense } from "react";
 import { Panel } from "@/modules/tools/shared/ui";
 import type { PortfolioActivityStrings } from "./activity";
+import type { PortfolioHistoryStrings } from "./history";
 
 export type PortfolioStrings = Record<string, string>;
 
@@ -19,6 +20,7 @@ export interface PortfolioProps {
   /** e.g. "/en/tx/" */
   txPrefix: string;
   activityStrings: PortfolioActivityStrings;
+  historyStrings: PortfolioHistoryStrings;
   /** entity.suspicious (F-051). */
   suspiciousStrings: Record<string, string>;
 }

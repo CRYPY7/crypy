@@ -8067,6 +8067,31 @@
       },
       "note": "Một địa chỉ dự đoán không cho biết gì về thứ sẽ được triển khai ở đó. Ai kiểm soát factory có thể triển khai mã khác tới địa chỉ CREATE2 nếu mã cho phép.",
       "local": "Được tính trong trình duyệt của bạn; không tra cứu hay gửi gì đi."
+    },
+    "portfolioHistory": {
+      "title": "Giá trị theo thời gian",
+      "intro": "Giá trị các ví đã lưu vào cuối mỗi ngày đã qua, với số dư đọc trên chuỗi tại khối cuối cùng của ngày đó và giá của ngày đó.",
+      "empty": "Thêm một ví và chờ số dư tải xong để xem giá trị theo thời gian.",
+      "rangeLabel": "Khoảng thời gian",
+      "ranges": {
+        "7d": "7 ngày",
+        "30d": "30 ngày",
+        "1y": "1 năm"
+      },
+      "pro": "Pro",
+      "preview": "Gói miễn phí xem 7 ngày gần nhất. CRYPY Pro hiển thị 30 ngày và một năm.",
+      "reading": "Đang đọc số dư trước đây… {done} / {total}",
+      "at": "vào cuối ngày {day}",
+      "chartLabel": "Giá trị danh mục từ {from} ngày {first} đến {to} ngày {last}",
+      "pending": "Giá của các ngày cũ hơn vẫn đang được tính. Phần này sẽ tự cập nhật sau giây lát.",
+      "noValues": "Không tính được giá trị nào cho khoảng thời gian này.",
+      "byChain": "Theo mạng (ngày cuối)",
+      "byToken": "Tài sản lớn nhất (ngày cuối)",
+      "method": "Mỗi ngày dùng giá đóng cửa của ngày đó từ giá pool DEX riêng của CRYPY; hôm nay chỉ được thêm khi ngày kết thúc. Đây là ước tính, không phải lời khuyên tài chính.",
+      "unpriced": "{count} tài sản không có giá đáng tin cậy vào ngày cuối và không được tính.",
+      "partial": "Có thể thiếu một số token được chuyển trong khoảng thời gian này (quá nhiều giao dịch chuyển).",
+      "noArchive": "{wallet} trên {chain}: hiện không đọc được số dư trước đây.",
+      "failed": "{wallet} trên {chain}: hiện không đọc được. Hãy thử lại sau."
     }
   },
   "seo": {
@@ -8478,7 +8503,8 @@
       "tokenWatchItems": "Token trong danh sách theo dõi token",
       "safeTransactions": "Giao dịch đa chữ ký Safe (đang chờ và đã qua)",
       "largeTransfers": "Các giao dịch chuyển lớn nhất được liệt kê (trang token)",
-      "largeTransferAlerts": "Token có cảnh báo giao dịch chuyển lớn"
+      "largeTransferAlerts": "Token có cảnh báo giao dịch chuyển lớn",
+      "portfolioHistoryDays": "Lịch sử danh mục (ngày)"
     },
     "yes": "Có",
     "no": "Không có",

@@ -1,0 +1,109 @@
+/**
+ * Portfolio history (F-095): the value of the saved wallets at the close of past days. Pure and browser-safe: the
+ * server reads balances at each day's last block and the day's prices (foundation A); this file picks the days, values
+ * them, and adds wallets and networks together. Values are USD at each day's own closing prices.
+ */
+import { lastClosedDays } from "@/lib/prices/days";
+
+export type HistoryRange = "7d" | "30d" | "1y";
+export const HISTORY_RANGES: readonly HistoryRange[] = ["7d", "30d", "1y"];
+/** Days each range covers (the plan limit `portfolioHistoryDays` decides which ranges a plan may open). */
+export const RANGE_DAYS: Record<HistoryRange, number> = { "7d": 7, "30d": 30, "1y": 365 };
+/** Most tokens valued per wallet and network (held now plus moved during the period). */
+export const MAX_HISTORY_TOKENS = 60;
+
+/** The days shown for a range: every day for 7 and 30 days, every 7th day for a year (53 points), oldest first. */
+export function historyDays(range: HistoryRange, now = Date.now()): string[] {
+  const days = lastClosedDays(RANGE_DAYS[range], now);
+  if (range !== "1y") return days;
+  // Yesterday is always included; then every 7th day back.
+  return days.filter((_, i) => (days.length - 1 - i) % 7 === 0);
+}
+
+export interface HistoryPoint {
+  day: string;
+  /** Value of the priced holdings at the day's close; null while that day's prices are still being worked out. */
+  usd: number | null;
+  /** Holdings that day without a reliable price (left out of the value). */
+  unpriced: number;
+}
+
+export interface TokenPart {
+  /** Lower-case address, or "native". */
+  token: string;
+  usd: number;
+}
+
+export interface ChainHistory {
+  chain: string;
+  points: HistoryPoint[];
+  /** The largest parts at the last point (at most 8). */
+  parts: TokenPart[];
+  /** Some tokens moved during the period may be missing (the transfer list was cut off). */
+  partial: boolean;
+}
+
+/** USD value of a raw amount at a price per whole token. */
+export function valueOf(raw: bigint, decimals: number, usd: number): number {
+  if (raw <= 0n || !Number.isFinite(usd) || usd <= 0) return 0;
+  const scale = 10n ** BigInt(Math.max(0, decimals - 8));
+  const whole = Number(raw / scale) / 10 ** Math.min(decimals, 8);
+  return whole * usd;
+}
+
+/**
+ * Value one day: balances (raw, by token) × that day's prices. Tokens without a price count as unpriced; a day whose
+ * prices aren't ready yet (`prices` undefined) has no value.
+ */
+export function valueDay(
+  balances: ReadonlyMap<string, bigint>,
+  decimals: (token: string) => number | null,
+  prices: ReadonlyMap<string, { usd: number | null }> | undefined,
+): { usd: number | null; unpriced: number; parts: TokenPart[] } {
+  if (!prices) return { usd: null, unpriced: 0, parts: [] };
+  let usd = 0;
+  let unpriced = 0;
+  const parts: TokenPart[] = [];
+  for (const [token, raw] of balances) {
+    if (raw <= 0n) continue;
+    const price = prices.get(token)?.usd ?? null;
+    const d = decimals(token);
+    if (price === null || d === null) {
+      unpriced++;
+      continue;
+    }
+    const value = valueOf(raw, d, price);
+    usd += value;
+    parts.push({ token, usd: value });
+  }
+  parts.sort((a, b) => b.usd - a.usd);
+  return { usd, unpriced, parts };
+}
+
+/**
+ * Adds several wallets' and networks' series by day. A day is only complete when every series has a value for it;
+ * otherwise it is null (shown as "still being worked out"), never a partial total that would look like a drop.
+ */
+export function sumSeries(series: readonly HistoryPoint[][]): HistoryPoint[] {
+  const days = [...new Set(series.flatMap((s) => s.map((p) => p.day)))].sort();
+  return days.map((day) => {
+    let usd: number | null = 0;
+    let unpriced = 0;
+    for (const s of series) {
+      const p = s.find((x) => x.day === day);
+      if (!p || p.usd === null) usd = null;
+      else if (usd !== null) usd += p.usd;
+      unpriced += p?.unpriced ?? 0;
+    }
+    return { day, usd, unpriced };
+  });
+}
+
+/** Change from the first to the last known value (null when either is missing or the start is zero). */
+export function change(points: readonly HistoryPoint[]): { usd: number; percent: number | null } | null {
+  const known = points.filter((p) => p.usd !== null);
+  const first = known[0]?.usd;
+  const last = known[known.length - 1]?.usd;
+  if (first === undefined || last === undefined || first === null || last === null || known.length < 2) return null;
+  return { usd: last - first, percent: first > 0 ? (last - first) / first : null };
+}
