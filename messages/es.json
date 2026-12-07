@@ -103,6 +103,15 @@
         "contract": "Contrato inteligente",
         "tx": "Transacción"
       }
+    },
+    "qr": {
+      "scan": "Escanear QR",
+      "title": "Escanea el código QR de una wallet",
+      "hint": "Apunta la cámara al código QR. Se lee en tu navegador; no se envía ninguna imagen.",
+      "unsupported": "Este navegador no puede leer códigos QR. Pega o escribe la dirección.",
+      "denied": "No se pudo abrir la cámara. Permite el acceso a la cámara para este sitio o pega la dirección.",
+      "noAddress": "Se encontró un código QR, pero no contiene una dirección de wallet. Prueba con otro.",
+      "close": "Cerrar el escáner"
     }
   },
   "home": {

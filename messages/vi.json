@@ -103,6 +103,15 @@
         "contract": "Hợp đồng thông minh",
         "tx": "Giao dịch"
       }
+    },
+    "qr": {
+      "scan": "Quét QR",
+      "title": "Quét mã QR của ví",
+      "hint": "Hướng camera vào mã QR. Mã được đọc trong trình duyệt; không gửi hình ảnh nào.",
+      "unsupported": "Trình duyệt này không đọc được mã QR. Hãy dán hoặc nhập địa chỉ.",
+      "denied": "Không mở được camera. Hãy cho phép trang này dùng camera, hoặc dán địa chỉ.",
+      "noAddress": "Đã thấy mã QR nhưng không chứa địa chỉ ví. Hãy thử mã khác.",
+      "close": "Đóng trình quét"
     }
   },
   "home": {

@@ -1,7 +1,8 @@
 "use client";
 
 import { ChainIcon } from "@/components/chain-icon";
-import { Loader2, Search, X } from "lucide-react";
+import { Loader2, QrCode, Search, X } from "lucide-react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
@@ -11,6 +12,10 @@ import { classifySearch } from "@/lib/search/classify";
 import { formatAmount } from "@/lib/format/amount";
 import { localePath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
+import type { QrStrings } from "./qr-scanner";
+
+// F-213: the camera reader is loaded only when "Scan QR" is clicked.
+const QrScanner = dynamic(() => import("./qr-scanner"), { ssr: false });
 
 export type SearchMessageKey =
   "invalid" | "empty" | "bad-checksum" | "not-found-tx" | "ens-not-found" | "unavailable" | "rate-limited" | "error";
@@ -26,6 +31,7 @@ export interface SearchStrings {
   /** Contains "{chains}". */
   partial: string;
   result: Record<SearchMessageKey, string>;
+  qr: QrStrings;
   chains: Record<string, string>;
   nativeSymbols: Record<string, string>;
   /** Templates with {count}, {total}, {chains}, {amount}, {symbol}. */
@@ -99,6 +105,8 @@ export function UniversalSearch({
   const router = useRouter();
   const [value, setValue] = useState("");
   const [state, setState] = useState<State>({ kind: "idle" });
+  const [scanning, setScanning] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
   const hero = variant === "hero";
   const rootRef = useRef<HTMLDivElement>(null);
   const open = state.kind === "message" || state.kind === "choose";
@@ -233,6 +241,7 @@ export function UniversalSearch({
             <Search className={cn("shrink-0 text-muted-foreground", hero ? "size-5" : "size-4")} aria-hidden="true" />
           )}
           <input
+            ref={inputRef}
             id={`${id}-q`}
             name="q"
             type="text"
@@ -256,11 +265,34 @@ export function UniversalSearch({
           />
         </div>
         {hero && (
+          <button
+            type="button"
+            onClick={() => setScanning(true)}
+            className={buttonVariants({ variant: "outline", size: "xl" })}
+            data-testid="qr-scan"
+          >
+            <QrCode aria-hidden="true" />
+            {strings.qr.scan}
+          </button>
+        )}
+        {hero && (
           <button type="submit" disabled={loading} className={cn(buttonVariants({ size: "xl" }), "grow sm:grow-0")}>
             {strings.submit}
           </button>
         )}
       </form>
+      {scanning && (
+        <QrScanner
+          strings={strings.qr}
+          onClose={() => setScanning(false)}
+          onAddress={(address) => {
+            setScanning(false);
+            setValue(address);
+            setState({ kind: "idle" });
+            inputRef.current?.focus();
+          }}
+        />
+      )}
       <div
         id={`${id}-result`}
         aria-live="polite"

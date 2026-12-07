@@ -103,6 +103,15 @@
         "contract": "Smart contract",
         "tx": "Transaction"
       }
+    },
+    "qr": {
+      "scan": "Scan QR",
+      "title": "Scan a wallet QR code",
+      "hint": "Point the camera at the QR code. It's read in your browser; no image is sent.",
+      "unsupported": "This browser can't read QR codes. Paste or type the address instead.",
+      "denied": "The camera couldn't be opened. Allow camera access for this site, or paste the address instead.",
+      "noAddress": "A QR code was found, but it holds no wallet address. Try another one.",
+      "close": "Close the scanner"
     }
   },
   "home": {

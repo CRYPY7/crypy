@@ -103,6 +103,15 @@
         "contract": "Akıllı kontrat",
         "tx": "İşlem"
       }
+    },
+    "qr": {
+      "scan": "QR tara",
+      "title": "Bir cüzdan QR kodunu tarayın",
+      "hint": "Kamerayı QR koduna doğrultun. Tarayıcınızda okunur; hiçbir görüntü gönderilmez.",
+      "unsupported": "Bu tarayıcı QR kodlarını okuyamıyor. Adresi yapıştırın veya yazın.",
+      "denied": "Kamera açılamadı. Bu site için kamera erişimine izin verin ya da adresi yapıştırın.",
+      "noAddress": "Bir QR kodu bulundu ama cüzdan adresi içermiyor. Başka birini deneyin.",
+      "close": "Tarayıcıyı kapat"
     }
   },
   "home": {

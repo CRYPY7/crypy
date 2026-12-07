@@ -103,6 +103,15 @@
         "contract": "Contrato inteligente",
         "tx": "Transação"
       }
+    },
+    "qr": {
+      "scan": "Ler QR",
+      "title": "Leia o QR code de uma carteira",
+      "hint": "Aponte a câmera para o QR code. Ele é lido no seu navegador; nenhuma imagem é enviada.",
+      "unsupported": "Este navegador não consegue ler QR codes. Cole ou digite o endereço.",
+      "denied": "Não foi possível abrir a câmera. Permita o acesso à câmera para este site ou cole o endereço.",
+      "noAddress": "Um QR code foi encontrado, mas não contém endereço de carteira. Tente outro.",
+      "close": "Fechar o leitor"
     }
   },
   "home": {

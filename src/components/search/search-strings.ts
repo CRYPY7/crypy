@@ -24,6 +24,7 @@ export async function getSearchStrings(): Promise<SearchStrings> {
       "rate-limited": t("search.result.rate-limited"),
       error: t("search.result.error"),
     },
+    qr: t.raw("search.qr") as SearchStrings["qr"],
     chains: Object.fromEntries(chains.map((chain) => [chain.key, t(`chains.${chain.key}`)])),
     nativeSymbols: Object.fromEntries(chains.map((chain) => [chain.key, chain.nativeSymbol])),
     found: t.raw("search.found") as SearchStrings["found"],
