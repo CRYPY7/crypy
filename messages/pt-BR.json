@@ -2918,6 +2918,44 @@
       ],
       "seoTitle": "Busca de pools de tokens: v2, reservas e preço | CRYPY",
       "seoDescription": "Encontre os pools v2 de um token na PancakeSwap, Uniswap, SushiSwap, Aerodrome, Camelot e QuickSwap: endereço, reservas e preço spot. Grátis."
+    },
+    "address-predictor": {
+      "name": "Previsor de endereço de contrato",
+      "question": "Que endereço este contrato terá?",
+      "description": "Calcule o endereço de um contrato antes da implantação, a partir do implantador e do nonce (CREATE) ou da fábrica, do salt e do init code (CREATE2).",
+      "input": "Implantador e nonce, ou fábrica, salt e código",
+      "cta": "Calcular",
+      "features": [
+        "CREATE a partir do implantador e do nonce",
+        "CREATE2 a partir da fábrica, do salt e do init code ou do hash dele",
+        "Funciona no seu navegador, o mesmo resultado em todas as redes EVM"
+      ],
+      "howTo": [
+        "Escolha CREATE ou CREATE2.",
+        "Digite o implantador e o nonce, ou a fábrica, o salt e o init code (ou o hash dele).",
+        "Copie o endereço previsto."
+      ],
+      "faq": [
+        {
+          "q": "Como é calculado um endereço CREATE?",
+          "a": "São os últimos 20 bytes do hash Keccak-256 da codificação RLP do endereço do implantador e do nonce. O nonce de uma carteira é a contagem de transações enviadas; o de um contrato conta os contratos criados e começa em 1."
+        },
+        {
+          "q": "Como é calculado um endereço CREATE2?",
+          "a": "EIP-1014: os últimos 20 bytes de keccak256(0xff ++ fábrica ++ salt ++ keccak256(init code)). Não depende do nonce, então o endereço é conhecido antes da implantação e é o mesmo em toda rede onde a fábrica tem o mesmo endereço."
+        },
+        {
+          "q": "Um endereço previsto significa que o contrato é seguro?",
+          "a": "Não. Só diz onde o código seria implantado. Verifique o contrato implantado quando existir, por exemplo com o Token Security ou o Contract Reader do CRYPY."
+        },
+        {
+          "q": "Meus dados são enviados para algum lugar?",
+          "a": "Não. Tudo é calculado no seu navegador."
+        }
+      ],
+      "seoTitle": "Previsor de endereço de contrato (CREATE e CREATE2) | CRYPY",
+      "seoDescription": "Preveja o endereço de um contrato inteligente antes da implantação a partir do implantador e do nonce, ou de uma fábrica CREATE2, do salt e do init code. Funciona no seu navegador.",
+      "shortName": "Previsor de endereço"
     }
   },
   "toolPage": {
@@ -7649,6 +7687,35 @@
         "unavailable": "Não foi possível ler a rede agora. Tente de novo em um minuto.",
         "rate-limited": "Buscas demais em pouco tempo. Aguarde um momento e tente de novo."
       }
+    },
+    "addressPredictor": {
+      "method": "Método",
+      "create": "CREATE (implantador e nonce)",
+      "create2": "CREATE2 (fábrica, salt e código)",
+      "deployer": "Endereço do implantador",
+      "nonce": "Nonce",
+      "nonceHelp": "Para uma carteira: quantas transações ela enviou antes da implantação. Para um contrato: quantos contratos ele criou, começando em 1.",
+      "factory": "Endereço da fábrica (implantador)",
+      "salt": "Salt",
+      "saltHelp": "Hex, até 32 bytes. Um valor menor é completado com zeros à esquerda, como faz bytes32(uint256(x)).",
+      "codeIs": "Eu tenho",
+      "initCode": "o init code",
+      "initCodeHash": "o hash dele",
+      "codeLabel": "Init code (bytecode de criação com os argumentos do construtor)",
+      "hashLabel": "Hash do init code (Keccak-256, 32 bytes)",
+      "result": "Endereço de contrato previsto",
+      "resultNote": "É o mesmo em todas as redes EVM com os mesmos dados.",
+      "usedSalt": "Salt usado (32 bytes)",
+      "usedHash": "Hash do init code usado",
+      "errors": {
+        "badAddress": "Digite um endereço: 0x seguido de 40 caracteres hexadecimais.",
+        "badNonce": "O nonce deve ser um número inteiro de 0 a 18446744073709551615.",
+        "badSalt": "O salt deve ser hex começando com 0x, com no máximo 32 bytes (64 caracteres hex).",
+        "badCode": "O init code deve ser hex começando com 0x, em bytes inteiros, com no máximo 128 KB.",
+        "badHash": "O hash deve ser 0x seguido de 64 caracteres hexadecimais."
+      },
+      "note": "Um endereço previsto não diz nada sobre o que será implantado ali. Quem controla a fábrica pode implantar outro código num endereço CREATE2, se o código permitir.",
+      "local": "Calculado no seu navegador; nada é consultado nem enviado."
     }
   },
   "seo": {

@@ -59,12 +59,14 @@ export const toolIds = [
   "token-lock",
   "vesting-calculator",
   "pool-lookup",
+  "address-predictor",
 ] as const;
 export type ToolId = (typeof toolIds)[number];
 
 export type ToolStatus = "live" | "beta" | "soon";
 
 export type ToolIconName =
+  | "crosshair"
   | "shield-alert"
   | "key-round"
   | "wallet"
@@ -197,6 +199,7 @@ export const tools: readonly ToolDefinition[] = [
     isNew: true,
   },
   { id: "keccak-hash", category: "developer", icon: "hash", status: "live", milestone: "U3", isNew: true },
+  { id: "address-predictor", category: "developer", icon: "crosshair", status: "live", milestone: "U10", isNew: true },
   { id: "abi-encoder", category: "developer", icon: "braces", status: "live", milestone: "U3", isNew: true },
   { id: "encoding-converter", category: "developer", icon: "repeat", status: "live", milestone: "U3", isNew: true },
   { id: "json-csv", category: "developer", icon: "sheet", status: "live", milestone: "U3", isNew: true },

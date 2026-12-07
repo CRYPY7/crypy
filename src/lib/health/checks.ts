@@ -125,7 +125,7 @@ export const statusComponents: readonly StatusComponent[] = [
   toolComponent("bitcoin-fee", []),
   toolComponent("address-book", []),
   toolComponent("profit-calculator", []),
-  toolComponent("bytecode-compare", []),
+  toolComponent("bytecode-compare", [], chainChecks),
   toolComponent("nft-uri-decoder", []),
   toolComponent("calldata-gas", []),
   toolComponent("site-checker", []),
@@ -137,6 +137,7 @@ export const statusComponents: readonly StatusComponent[] = [
   toolComponent("token-lock", ["database"], chainChecks),
   toolComponent("vesting-calculator", []),
   toolComponent("pool-lookup", [], chainChecks),
+  toolComponent("address-predictor", []),
   ...liveChains.map((c) => ({
     id: `chain:${c.key}`,
     group: "chains" as const,

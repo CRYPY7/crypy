@@ -2918,6 +2918,44 @@
       ],
       "seoTitle": "代币流动性池查询：v2 池、储备与价格 | CRYPY",
       "seoDescription": "查找代币在 PancakeSwap、Uniswap、SushiSwap、Aerodrome、Camelot 和 QuickSwap 上的 v2 池：池地址、储备和现货价格。免费，无需钱包。"
+    },
+    "address-predictor": {
+      "name": "合约地址预测器",
+      "question": "这个合约会得到什么地址？",
+      "description": "在部署前算出合约地址：根据部署者和 nonce（CREATE），或工厂、salt 和 init code（CREATE2）。",
+      "input": "部署者和 nonce，或工厂、salt 和代码",
+      "cta": "预测",
+      "features": [
+        "根据部署者和 nonce 计算 CREATE",
+        "根据工厂、salt 和 init code 或其哈希计算 CREATE2",
+        "在浏览器中运行，所有 EVM 网络结果相同"
+      ],
+      "howTo": [
+        "选择 CREATE 或 CREATE2。",
+        "输入部署者和 nonce，或工厂、salt 和 init code（或其哈希）。",
+        "复制预测的地址。"
+      ],
+      "faq": [
+        {
+          "q": "CREATE 地址如何计算？",
+          "a": "它是部署者地址与 nonce 的 RLP 编码经 Keccak-256 哈希后的最后 20 字节。钱包的 nonce 是已发送交易数；合约的 nonce 统计其创建的合约数，从 1 开始。"
+        },
+        {
+          "q": "CREATE2 地址如何计算？",
+          "a": "EIP-1014：keccak256(0xff ++ 工厂 ++ salt ++ keccak256(init code)) 的最后 20 字节。它不依赖 nonce，因此部署前即可知道地址，并且在工厂地址相同的所有链上都一样。"
+        },
+        {
+          "q": "预测地址是否意味着合约安全？",
+          "a": "不。它只说明代码会部署在哪里。合约存在后，请检查合约本身，例如使用 CRYPY 的 Token Security 或 Contract Reader。"
+        },
+        {
+          "q": "我的输入会被发送到别处吗？",
+          "a": "不会。一切都在你的浏览器中计算。"
+        }
+      ],
+      "seoTitle": "合约地址预测器（CREATE 与 CREATE2）| CRYPY",
+      "seoDescription": "根据部署者和 nonce，或 CREATE2 工厂、salt 和 init code，在部署前预测智能合约地址。在浏览器中运行。",
+      "shortName": "地址预测"
     }
   },
   "toolPage": {
@@ -7649,6 +7687,35 @@
         "unavailable": "暂时无法读取网络，请一分钟后再试。",
         "rate-limited": "短时间内查询过多，请稍候再试。"
       }
+    },
+    "addressPredictor": {
+      "method": "方式",
+      "create": "CREATE（部署者和 nonce）",
+      "create2": "CREATE2（工厂、salt 和代码）",
+      "deployer": "部署者地址",
+      "nonce": "Nonce",
+      "nonceHelp": "钱包：部署前已发送的交易数。合约：已创建的合约数，从 1 开始。",
+      "factory": "工厂（部署者）地址",
+      "salt": "Salt",
+      "saltHelp": "十六进制，最多 32 字节。较短的值会在左侧补零，与 bytes32(uint256(x)) 相同。",
+      "codeIs": "我有",
+      "initCode": "init code",
+      "initCodeHash": "它的哈希",
+      "codeLabel": "Init code（含构造函数参数的创建字节码）",
+      "hashLabel": "Init code 哈希（Keccak-256，32 字节）",
+      "result": "预测的合约地址",
+      "resultNote": "相同输入在所有 EVM 网络上都相同。",
+      "usedSalt": "使用的 salt（32 字节）",
+      "usedHash": "使用的 init code 哈希",
+      "errors": {
+        "badAddress": "请输入地址：0x 后跟 40 个十六进制字符。",
+        "badNonce": "nonce 必须是 0 到 18446744073709551615 之间的整数。",
+        "badSalt": "salt 必须是以 0x 开头的十六进制，最多 32 字节（64 个十六进制字符）。",
+        "badCode": "init code 必须是以 0x 开头的完整字节十六进制，最多 128 KB。",
+        "badHash": "哈希必须是 0x 后跟 64 个十六进制字符。"
+      },
+      "note": "预测地址不代表那里将部署什么。控制工厂的人在代码允许时可以向 CREATE2 地址部署不同的代码。",
+      "local": "在你的浏览器中计算；不会查询或发送任何内容。"
     }
   },
   "seo": {

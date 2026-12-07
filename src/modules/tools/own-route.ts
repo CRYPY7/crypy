@@ -40,6 +40,7 @@ export const ownRouteTools: readonly ToolId[] = [
   "contract-reader",
   "vesting-calculator",
   "pool-lookup",
+  "address-predictor",
   "holder-snapshot",
   "tx-preview",
   "token-creator",

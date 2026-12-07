@@ -2918,6 +2918,44 @@
       ],
       "seoTitle": "Tra cứu pool token: pool v2, dự trữ và giá | CRYPY",
       "seoDescription": "Tìm pool v2 của một token trên PancakeSwap, Uniswap, SushiSwap, Aerodrome, Camelot và QuickSwap: địa chỉ pool, dự trữ và giá giao ngay. Miễn phí."
+    },
+    "address-predictor": {
+      "name": "Dự đoán địa chỉ hợp đồng",
+      "question": "Hợp đồng này sẽ có địa chỉ nào?",
+      "description": "Tính địa chỉ của hợp đồng trước khi triển khai, từ bên triển khai và nonce (CREATE) hoặc factory, salt và init code (CREATE2).",
+      "input": "Bên triển khai và nonce, hoặc factory, salt và mã",
+      "cta": "Dự đoán",
+      "features": [
+        "CREATE từ bên triển khai và nonce",
+        "CREATE2 từ factory, salt và init code hoặc mã băm của nó",
+        "Chạy trong trình duyệt, cùng kết quả trên mọi mạng EVM"
+      ],
+      "howTo": [
+        "Chọn CREATE hoặc CREATE2.",
+        "Nhập bên triển khai và nonce, hoặc factory, salt và init code (hoặc mã băm).",
+        "Sao chép địa chỉ dự đoán."
+      ],
+      "faq": [
+        {
+          "q": "Địa chỉ CREATE được tính thế nào?",
+          "a": "Đó là 20 byte cuối của mã băm Keccak-256 của bản mã hóa RLP gồm địa chỉ bên triển khai và nonce. Nonce của ví là số giao dịch đã gửi; nonce của hợp đồng đếm số hợp đồng nó đã tạo và bắt đầu từ 1."
+        },
+        {
+          "q": "Địa chỉ CREATE2 được tính thế nào?",
+          "a": "EIP-1014: 20 byte cuối của keccak256(0xff ++ factory ++ salt ++ keccak256(init code)). Nó không phụ thuộc nonce, nên địa chỉ được biết trước khi triển khai và giống nhau trên mọi chuỗi nơi factory có cùng địa chỉ."
+        },
+        {
+          "q": "Địa chỉ dự đoán có nghĩa là hợp đồng an toàn không?",
+          "a": "Không. Nó chỉ cho biết mã sẽ được triển khai ở đâu. Hãy kiểm tra chính hợp đồng khi đã có, ví dụ bằng Token Security hoặc Contract Reader của CRYPY."
+        },
+        {
+          "q": "Dữ liệu tôi nhập có bị gửi đi đâu không?",
+          "a": "Không. Mọi thứ được tính trong trình duyệt của bạn."
+        }
+      ],
+      "seoTitle": "Dự đoán địa chỉ hợp đồng (CREATE và CREATE2) | CRYPY",
+      "seoDescription": "Dự đoán địa chỉ hợp đồng thông minh trước khi triển khai từ bên triển khai và nonce, hoặc từ factory CREATE2, salt và init code. Chạy trong trình duyệt.",
+      "shortName": "Dự đoán địa chỉ"
     }
   },
   "toolPage": {
@@ -7649,6 +7687,35 @@
         "unavailable": "Hiện không đọc được mạng. Hãy thử lại sau một phút.",
         "rate-limited": "Quá nhiều lượt tra cứu trong thời gian ngắn. Hãy đợi một chút rồi thử lại."
       }
+    },
+    "addressPredictor": {
+      "method": "Cách",
+      "create": "CREATE (bên triển khai và nonce)",
+      "create2": "CREATE2 (factory, salt và mã)",
+      "deployer": "Địa chỉ bên triển khai",
+      "nonce": "Nonce",
+      "nonceHelp": "Với ví: số giao dịch ví đã gửi trước khi triển khai. Với hợp đồng: số hợp đồng nó đã tạo, bắt đầu từ 1.",
+      "factory": "Địa chỉ factory (bên triển khai)",
+      "salt": "Salt",
+      "saltHelp": "Hex, tối đa 32 byte. Giá trị ngắn hơn được thêm số 0 ở bên trái, như bytes32(uint256(x)).",
+      "codeIs": "Tôi có",
+      "initCode": "init code",
+      "initCodeHash": "mã băm của nó",
+      "codeLabel": "Init code (bytecode khởi tạo kèm đối số constructor)",
+      "hashLabel": "Mã băm init code (Keccak-256, 32 byte)",
+      "result": "Địa chỉ hợp đồng dự đoán",
+      "resultNote": "Giống nhau trên mọi mạng EVM với cùng dữ liệu đầu vào.",
+      "usedSalt": "Salt đã dùng (32 byte)",
+      "usedHash": "Mã băm init code đã dùng",
+      "errors": {
+        "badAddress": "Nhập địa chỉ: 0x theo sau là 40 ký tự hex.",
+        "badNonce": "Nonce phải là số nguyên từ 0 đến 18446744073709551615.",
+        "badSalt": "Salt phải là hex bắt đầu bằng 0x, tối đa 32 byte (64 ký tự hex).",
+        "badCode": "Init code phải là hex bắt đầu bằng 0x, đủ byte, tối đa 128 KB.",
+        "badHash": "Mã băm phải là 0x theo sau là 64 ký tự hex."
+      },
+      "note": "Một địa chỉ dự đoán không cho biết gì về thứ sẽ được triển khai ở đó. Ai kiểm soát factory có thể triển khai mã khác tới địa chỉ CREATE2 nếu mã cho phép.",
+      "local": "Được tính trong trình duyệt của bạn; không tra cứu hay gửi gì đi."
     }
   },
   "seo": {

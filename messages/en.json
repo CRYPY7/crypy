@@ -3045,6 +3045,44 @@
       ],
       "seoTitle": "Token Pool Lookup: v2 Pools, Reserves & Price | CRYPY",
       "seoDescription": "Find a token's v2 liquidity pools on PancakeSwap, Uniswap, SushiSwap, Aerodrome, Camelot and QuickSwap: pool address, reserves and spot price. Free."
+    },
+    "address-predictor": {
+      "name": "Contract Address Predictor",
+      "question": "What address will this contract get?",
+      "description": "Work out a contract's address before it is deployed, from the deployer and nonce (CREATE) or the factory, salt and init code (CREATE2).",
+      "input": "Deployer and nonce, or factory, salt and code",
+      "cta": "Predict",
+      "features": [
+        "CREATE from deployer and nonce",
+        "CREATE2 from factory, salt and init code or its hash",
+        "Runs in your browser, the same answer on every EVM network"
+      ],
+      "howTo": [
+        "Choose CREATE or CREATE2.",
+        "Enter the deployer and nonce, or the factory, salt and init code (or its hash).",
+        "Copy the predicted address."
+      ],
+      "faq": [
+        {
+          "q": "How is a CREATE address worked out?",
+          "a": "It is the last 20 bytes of the Keccak-256 hash of the RLP encoding of the deployer's address and nonce. A wallet's nonce is its count of sent transactions; a contract's nonce counts the contracts it created and starts at 1."
+        },
+        {
+          "q": "How is a CREATE2 address worked out?",
+          "a": "EIP-1014: the last 20 bytes of keccak256(0xff ++ factory ++ salt ++ keccak256(init code)). It doesn't depend on the nonce, so the address is known before deployment and stays the same on every chain where the factory has the same address."
+        },
+        {
+          "q": "Does a predicted address mean the contract is safe?",
+          "a": "No. It only says where code would be deployed. Check the deployed contract itself, for example with CRYPY's Token Security or Contract Reader, once it exists."
+        },
+        {
+          "q": "Is my input sent anywhere?",
+          "a": "No. Everything is computed in your browser."
+        }
+      ],
+      "seoTitle": "Contract Address Predictor (CREATE and CREATE2) | CRYPY",
+      "seoDescription": "Predict a smart contract's address before deployment from the deployer and nonce, or from a CREATE2 factory, salt and init code. Runs in your browser.",
+      "shortName": "Address Predictor"
     }
   },
   "toolPage": {
@@ -7776,6 +7814,35 @@
         "unavailable": "The network couldn't be read just now. Try again in a minute.",
         "rate-limited": "Too many lookups in a short time. Wait a moment and try again."
       }
+    },
+    "addressPredictor": {
+      "method": "Method",
+      "create": "CREATE (deployer and nonce)",
+      "create2": "CREATE2 (factory, salt and code)",
+      "deployer": "Deployer address",
+      "nonce": "Nonce",
+      "nonceHelp": "For a wallet: how many transactions it has sent before the deployment. For a contract: how many contracts it has created, starting at 1.",
+      "factory": "Factory (deployer) address",
+      "salt": "Salt",
+      "saltHelp": "Hex, up to 32 bytes. A shorter value is padded with zeros on the left, as bytes32(uint256(x)) does.",
+      "codeIs": "I have",
+      "initCode": "the init code",
+      "initCodeHash": "its hash",
+      "codeLabel": "Init code (creation bytecode with constructor arguments)",
+      "hashLabel": "Init code hash (Keccak-256, 32 bytes)",
+      "result": "Predicted contract address",
+      "resultNote": "The same on every EVM network, for the same inputs.",
+      "usedSalt": "Salt used (32 bytes)",
+      "usedHash": "Init code hash used",
+      "errors": {
+        "badAddress": "Enter an address: 0x followed by 40 hex characters.",
+        "badNonce": "The nonce must be a whole number from 0 up to 18446744073709551615.",
+        "badSalt": "The salt must be hex starting with 0x, at most 32 bytes (64 hex characters).",
+        "badCode": "The init code must be hex starting with 0x, whole bytes, at most 128 KB.",
+        "badHash": "The hash must be 0x followed by 64 hex characters."
+      },
+      "note": "A predicted address says nothing about what will be deployed there. Anyone can deploy different code to a CREATE2 address if they control the factory and the code allows it.",
+      "local": "Computed in your browser; nothing is looked up or sent."
     }
   },
   "seo": {

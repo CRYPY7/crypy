@@ -2918,6 +2918,44 @@
       ],
       "seoTitle": "Token havuz arama: v2 havuzlar, rezerv ve fiyat | CRYPY",
       "seoDescription": "Bir tokenın PancakeSwap, Uniswap, SushiSwap, Aerodrome, Camelot ve QuickSwap v2 havuzlarını bulun: havuz adresi, rezervler ve spot fiyat. Ücretsiz."
+    },
+    "address-predictor": {
+      "name": "Sözleşme Adresi Tahmincisi",
+      "question": "Bu sözleşme hangi adresi alacak?",
+      "description": "Bir sözleşmenin adresini dağıtılmadan önce bulun: dağıtan ve nonce (CREATE) ya da fabrika, salt ve init code (CREATE2) ile.",
+      "input": "Dağıtan ve nonce ya da fabrika, salt ve kod",
+      "cta": "Hesapla",
+      "features": [
+        "Dağıtan ve nonce ile CREATE",
+        "Fabrika, salt ve init code ya da hash'i ile CREATE2",
+        "Tarayıcınızda çalışır, her EVM ağında aynı sonuç"
+      ],
+      "howTo": [
+        "CREATE veya CREATE2'yi seçin.",
+        "Dağıtanı ve nonce'u ya da fabrikayı, salt'ı ve init code'u (veya hash'ini) girin.",
+        "Tahmin edilen adresi kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Bir CREATE adresi nasıl hesaplanır?",
+          "a": "Dağıtanın adresi ve nonce'unun RLP kodlamasının Keccak-256 hash'inin son 20 baytıdır. Bir cüzdanın nonce'u gönderdiği işlem sayısıdır; bir sözleşmenin nonce'u oluşturduğu sözleşmeleri sayar ve 1'den başlar."
+        },
+        {
+          "q": "Bir CREATE2 adresi nasıl hesaplanır?",
+          "a": "EIP-1014: keccak256(0xff ++ fabrika ++ salt ++ keccak256(init code)) değerinin son 20 baytı. Nonce'a bağlı değildir; bu yüzden adres dağıtımdan önce bilinir ve fabrikanın aynı adreste olduğu her zincirde aynıdır."
+        },
+        {
+          "q": "Tahmin edilen adres, sözleşmenin güvenli olduğu anlamına mı gelir?",
+          "a": "Hayır. Yalnızca kodun nereye dağıtılacağını söyler. Sözleşme oluştuğunda onu kontrol edin, örneğin CRYPY'nin Token Security veya Contract Reader araçlarıyla."
+        },
+        {
+          "q": "Girdilerim bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır."
+        }
+      ],
+      "seoTitle": "Sözleşme Adresi Tahmincisi (CREATE ve CREATE2) | CRYPY",
+      "seoDescription": "Bir akıllı sözleşmenin adresini dağıtımdan önce dağıtan ve nonce ya da CREATE2 fabrikası, salt ve init code ile tahmin edin. Tarayıcınızda çalışır.",
+      "shortName": "Adres Tahmincisi"
     }
   },
   "toolPage": {
@@ -7649,6 +7687,35 @@
         "unavailable": "Ağ şu an okunamadı. Bir dakika sonra tekrar deneyin.",
         "rate-limited": "Kısa sürede çok fazla arama. Biraz bekleyip tekrar deneyin."
       }
+    },
+    "addressPredictor": {
+      "method": "Yöntem",
+      "create": "CREATE (dağıtan ve nonce)",
+      "create2": "CREATE2 (fabrika, salt ve kod)",
+      "deployer": "Dağıtan adres",
+      "nonce": "Nonce",
+      "nonceHelp": "Bir cüzdan için: dağıtımdan önce gönderdiği işlem sayısı. Bir sözleşme için: oluşturduğu sözleşme sayısı, 1'den başlayarak.",
+      "factory": "Fabrika (dağıtan) adresi",
+      "salt": "Salt",
+      "saltHelp": "Hex, en fazla 32 bayt. Daha kısa bir değer, bytes32(uint256(x)) gibi soldan sıfırla doldurulur.",
+      "codeIs": "Elimde",
+      "initCode": "init code",
+      "initCodeHash": "hash'i",
+      "codeLabel": "Init code (yapıcı argümanlarıyla oluşturma bayt kodu)",
+      "hashLabel": "Init code hash'i (Keccak-256, 32 bayt)",
+      "result": "Tahmin edilen sözleşme adresi",
+      "resultNote": "Aynı girdilerle her EVM ağında aynıdır.",
+      "usedSalt": "Kullanılan salt (32 bayt)",
+      "usedHash": "Kullanılan init code hash'i",
+      "errors": {
+        "badAddress": "Bir adres girin: 0x ve ardından 40 onaltılık karakter.",
+        "badNonce": "Nonce, 0 ile 18446744073709551615 arasında bir tam sayı olmalıdır.",
+        "badSalt": "Salt, 0x ile başlayan ve en fazla 32 bayt (64 onaltılık karakter) olan hex olmalıdır.",
+        "badCode": "Init code, 0x ile başlayan, tam baytlardan oluşan ve en fazla 128 KB olan hex olmalıdır.",
+        "badHash": "Hash, 0x ve ardından 64 onaltılık karakter olmalıdır."
+      },
+      "note": "Tahmin edilen bir adres, oraya ne dağıtılacağı hakkında hiçbir şey söylemez. Fabrikayı kontrol eden biri, kod izin veriyorsa bir CREATE2 adresine farklı kod dağıtabilir.",
+      "local": "Tarayıcınızda hesaplanır; hiçbir şey sorgulanmaz veya gönderilmez."
     }
   },
   "seo": {

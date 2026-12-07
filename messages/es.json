@@ -2918,6 +2918,44 @@
       ],
       "seoTitle": "Búsqueda de pools de tokens: v2, reservas y precio | CRYPY",
       "seoDescription": "Encuentra los pools v2 de un token en PancakeSwap, Uniswap, SushiSwap, Aerodrome, Camelot y QuickSwap: dirección, reservas y precio spot. Gratis."
+    },
+    "address-predictor": {
+      "name": "Predictor de direcciones de contrato",
+      "question": "¿Qué dirección tendrá este contrato?",
+      "description": "Calcula la dirección de un contrato antes de desplegarlo, a partir del desplegador y el nonce (CREATE) o de la fábrica, el salt y el init code (CREATE2).",
+      "input": "Desplegador y nonce, o fábrica, salt y código",
+      "cta": "Calcular",
+      "features": [
+        "CREATE a partir del desplegador y el nonce",
+        "CREATE2 a partir de la fábrica, el salt y el init code o su hash",
+        "Funciona en tu navegador, el mismo resultado en todas las redes EVM"
+      ],
+      "howTo": [
+        "Elige CREATE o CREATE2.",
+        "Introduce el desplegador y el nonce, o la fábrica, el salt y el init code (o su hash).",
+        "Copia la dirección prevista."
+      ],
+      "faq": [
+        {
+          "q": "¿Cómo se calcula una dirección CREATE?",
+          "a": "Son los últimos 20 bytes del hash Keccak-256 de la codificación RLP de la dirección del desplegador y su nonce. El nonce de una wallet es su número de transacciones enviadas; el de un contrato cuenta los contratos que creó y empieza en 1."
+        },
+        {
+          "q": "¿Cómo se calcula una dirección CREATE2?",
+          "a": "EIP-1014: los últimos 20 bytes de keccak256(0xff ++ fábrica ++ salt ++ keccak256(init code)). No depende del nonce, así que la dirección se conoce antes del despliegue y es la misma en toda cadena donde la fábrica tenga la misma dirección."
+        },
+        {
+          "q": "¿Una dirección prevista significa que el contrato es seguro?",
+          "a": "No. Solo dice dónde se desplegaría el código. Revisa el contrato desplegado cuando exista, por ejemplo con Token Security o Contract Reader de CRYPY."
+        },
+        {
+          "q": "¿Se envían mis datos a algún sitio?",
+          "a": "No. Todo se calcula en tu navegador."
+        }
+      ],
+      "seoTitle": "Predictor de direcciones de contrato (CREATE y CREATE2) | CRYPY",
+      "seoDescription": "Calcula la dirección de un contrato inteligente antes del despliegue a partir del desplegador y el nonce, o de una fábrica CREATE2, el salt y el init code. Funciona en tu navegador.",
+      "shortName": "Predictor de direcciones"
     }
   },
   "toolPage": {
@@ -7649,6 +7687,35 @@
         "unavailable": "No se pudo leer la red en este momento. Inténtalo de nuevo en un minuto.",
         "rate-limited": "Demasiadas búsquedas en poco tiempo. Espera un momento y vuelve a intentarlo."
       }
+    },
+    "addressPredictor": {
+      "method": "Método",
+      "create": "CREATE (desplegador y nonce)",
+      "create2": "CREATE2 (fábrica, salt y código)",
+      "deployer": "Dirección del desplegador",
+      "nonce": "Nonce",
+      "nonceHelp": "Para una wallet: cuántas transacciones envió antes del despliegue. Para un contrato: cuántos contratos ha creado, empezando en 1.",
+      "factory": "Dirección de la fábrica (desplegador)",
+      "salt": "Salt",
+      "saltHelp": "Hex, hasta 32 bytes. Un valor más corto se rellena con ceros a la izquierda, como hace bytes32(uint256(x)).",
+      "codeIs": "Tengo",
+      "initCode": "el init code",
+      "initCodeHash": "su hash",
+      "codeLabel": "Init code (bytecode de creación con los argumentos del constructor)",
+      "hashLabel": "Hash del init code (Keccak-256, 32 bytes)",
+      "result": "Dirección de contrato prevista",
+      "resultNote": "Es la misma en todas las redes EVM con los mismos datos.",
+      "usedSalt": "Salt usado (32 bytes)",
+      "usedHash": "Hash del init code usado",
+      "errors": {
+        "badAddress": "Introduce una dirección: 0x seguido de 40 caracteres hexadecimales.",
+        "badNonce": "El nonce debe ser un número entero de 0 a 18446744073709551615.",
+        "badSalt": "El salt debe ser hex que empiece por 0x, de 32 bytes como máximo (64 caracteres hex).",
+        "badCode": "El init code debe ser hex que empiece por 0x, en bytes completos, de 128 KB como máximo.",
+        "badHash": "El hash debe ser 0x seguido de 64 caracteres hexadecimales."
+      },
+      "note": "Una dirección prevista no dice nada de lo que se desplegará allí. Cualquiera que controle la fábrica puede desplegar otro código en una dirección CREATE2 si el código lo permite.",
+      "local": "Se calcula en tu navegador; no se consulta ni se envía nada."
     }
   },
   "seo": {

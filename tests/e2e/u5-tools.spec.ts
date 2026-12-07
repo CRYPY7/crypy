@@ -105,3 +105,16 @@ test("calldata gas: an ERC-20 transfer's intrinsic gas and floor", async ({ page
   );
   expect(requests).toEqual([]);
 });
+
+test("contract address predictor: CREATE and CREATE2 examples, in the browser (X-04)", async ({ page }) => {
+  await page.goto("/en/tools/address-predictor", { waitUntil: "networkidle" });
+  const requests = trackRequests(page);
+  await page.getByRole("button", { name: "Try an example" }).click();
+  await expect(page.getByTestId("predicted-address")).toContainText("0xcd234A471b72ba2F1Ccf0A70FCABA648a5eeCD8d");
+  await page.getByRole("radio", { name: "CREATE2 (factory, salt and code)" }).check();
+  await page.getByRole("button", { name: "Try an example" }).click();
+  await expect(page.getByTestId("predicted-address")).toContainText("0x4D1A2e2bB4F88F0250f26Ffff098B0b30B26BF38");
+  await page.getByRole("textbox", { name: "Salt" }).fill("0xzz");
+  await expect(page.getByText(/The salt must be hex/)).toBeVisible();
+  expect(requests).toEqual([]);
+});
