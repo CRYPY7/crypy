@@ -448,20 +448,20 @@
     "watchlist": {
       "name": "Seguimiento y alertas",
       "question": "Avísame cuando una billetera se mueva",
-      "description": "Recibe un mensaje en Telegram cuando una billetera que sigues envía, recibe o da una nueva aprobación, o cuando cambia la seguridad o la liquidez de un token. Inicia sesión con tu billetera: sin contraseña ni correo.",
+      "description": "Recibe un mensaje de Telegram o una notificación del navegador cuando una wallet que vigilas envía, recibe o da una nueva aprobación, o cuando cambia la seguridad o la liquidez de un token. Inicia sesión con tu wallet: sin contraseña ni email.",
       "input": "Inicio de sesión con billetera (un mensaje firmado, sin transacción) y Telegram",
       "cta": "Configurar alertas",
       "features": [
         "Inicia sesión con tu billetera: un mensaje firmado gratis, nunca una transacción",
-        "Sigue 3 direcciones o tokens gratis (50 con CRYPY Pro), en todas las cadenas compatibles, revisados más o menos cada minuto",
+        "Vigila 1 dirección o token gratis (50 con CRYPY Pro), en todas las cadenas compatibles, revisado aproximadamente cada minuto",
         "Por elemento: monedas y tokens enviados o recibidos por encima de un monto, nuevas aprobaciones, grandes caídas de valor y cambios en la seguridad y la liquidez de un token",
-        "Alertas en Telegram con horas de silencio, más un historial en esta página",
+        "Alertas en Telegram o como notificaciones del navegador, con horas de silencio, más un historial en esta página",
         "Descarga tus datos o elimina tu cuenta cuando quieras"
       ],
       "howTo": [
         "Pulsa Iniciar sesión y aprueba el mensaje en tu billetera. Comprueba que mencione este sitio y diga que no es una transacción.",
         "Añade una billetera o un token para seguir, ponle una etiqueta y elige qué debe activar una alerta.",
-        "Pulsa Conectar Telegram, abre nuestro bot y pulsa Iniciar. Desde entonces, las alertas llegan ahí."
+        "Pulsa Conectar Telegram, abre nuestro bot y pulsa Start, o activa las notificaciones del navegador. Las alertas llegarán ahí a partir de entonces."
       ],
       "faq": [
         {
@@ -4556,7 +4556,12 @@
         "codeNone": "No se encontraron funciones de este tipo en el código del contrato.",
         "noEvidence": "Sin comprobar: la prueba de trading no pudo ejecutarse y no hay respuesta externa.",
         "note": "«No encontrado» significa que ninguna de estas comprobaciones lo encontró, no que el token sea seguro. Los propietarios pueden cambiar ajustes después de una comprobación.",
-        "noProvider": "{provider} no tenía respuesta para este token."
+        "noProvider": "{provider} no tenía respuesta para este token.",
+        "limitNow": {
+          "tx": "Ahora, leído del {getter} del token: como máximo {amount} {symbol} por transacción ({percent}% del suministro).",
+          "wallet": "Ahora, leído del {getter} del token: como máximo {amount} {symbol} por wallet ({percent}% del suministro).",
+          "whole": "Ahora, leído del {getter} del token: igual o mayor que todo el suministro, así que de momento no limita nada. Puede que el propietario aún pueda bajarlo."
+        }
       },
       "scamClone": {
         "title": "Mismo código que estafas conocidas",

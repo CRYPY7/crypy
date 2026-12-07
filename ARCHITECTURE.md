@@ -1502,7 +1502,9 @@ current)` (lib/security/control-history.ts, pure) halves the range between block
   blacklist) = external, parsed into the optional `ExternalFacts.restrictions` (older saved answers lack it).
 - New owner power `whitelist` (bytecode signatures + source name rule, severity medium); the trading switch is split
   from `pause` by function name. The card `RestrictionsCard` sits under the trade test. No extra network reads.
-- Not covered: the current values of limits and cooldowns (storage layouts vary per contract).
+- Current max-transaction and max-wallet values (2026-12-07): `limit-values.ts` reads well-known public getters
+  (`_maxTxAmount`, `maxWalletSize`…) when their selector is in the code; shown under the limits row (heuristic: the
+  meaning comes from the name). Cooldown values and limits kept in private storage are still not read.
 
 ## 12zk. Risky contacts on the Activity tab (F-049, 2026-12-04)
 
@@ -1580,6 +1582,28 @@ current)` (lib/security/control-history.ts, pure) halves the range between block
   and lock itself; the site never sends a transaction. After creating, `lib/token-creator/onchain.ts` lists the
   exchanges per network (v2 pools can be locked; v3/v4 shown as not lockable; tax tokens only on exchanges that handle
   them).
+
+## 12zza. Next features (branch `next-features`, 2026-12-07; local, not deployed)
+
+- **Portfolio extra network:** `portfolioChains(limits, extra)` (lib/plans/plans.ts) → the portfolio service's
+  `scope()`; `GET /api/v1/portfolio?extra=` is honoured only on a free account's plan. The choice lives in
+  localStorage `crypy.portfolioExtraChain` (read through `useSyncExternalStore`).
+- **Safe transactions (Pro):** `server/safe/tx-service.ts` reads Safe's Transaction Service (checksummed address,
+  2-minute cache, daily budget 150 / 2,000 with `SAFE_API_KEY`, pause when its own remaining count is low);
+  `lib/safe/transactions.ts` checks every field; `SafeTransactions` inside `SafeCards`, locked for other plans.
+- **Replaced or dropped (F-031):** a pending read saves sender and nonce (saved kind `pending-tx`, 7 days); a later
+  "not found" reads the sender's nonce (adapter `getNonce`) → `vanishedVerdict` (`lib/tx/vanished.ts`).
+- **Vesting calculator (X-06):** `modules/tools/vesting-calculator/vesting.ts`, exact decimals, browser only; the
+  straight-line rule matches CrypyLock's gradual unlock.
+- **Pool lookup (F-104):** `lib/pools/v2-exchanges.ts` reads the Token Creator's `DEXES` (v2 entries only);
+  `server/chains/evm/v2-pairs.ts` computes each CREATE2 pool address and reads tokens + pools in one multicall (a pool
+  counts only when `token0` matches); `server/pool-lookup/service.ts` (1-minute cache) → `GET /api/v1/pool-lookup`.
+- **Browser notifications (F-225):** `push_subscriptions` (migration 0016); `server/push/webpush.ts` (RFC 8291
+  aes128gcm + RFC 8292 VAPID with node:crypto), `store.ts` (max 10 browsers, endpoint allowlist from
+  `lib/push/endpoint.ts`), `deliver.ts` (`pushToUser`). `deliverQueued` sends to browsers and Telegram; an alert is
+  sent when one channel took it. APIs: `POST/DELETE /api/v1/alerts/push`, `POST /api/v1/alerts/push/test`.
+  `public/push-sw.js` is registered only on "Turn on"; it shows notifications and opens same-site paths only.
+  Keys: `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` (`node scripts/vapid-keys.mjs`); without them the option is hidden.
 
 ## 13. Performance budget
 

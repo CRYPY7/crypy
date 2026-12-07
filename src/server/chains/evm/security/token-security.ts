@@ -8,6 +8,7 @@ import { type GoPlusResult, goPlusToken, sourcifyVerified } from "@/server/secur
 import { getOnchainPrices } from "../prices";
 import { getEvmClient } from "../providers";
 import { HAS_ROLE_SELECTOR, PROXY_SLOTS, minimalProxyTarget, powersIn, selectorsIn } from "./bytecode";
+import { readLimitValues } from "./limit-values";
 import { readPoolHolders } from "./lp-holders";
 import { findPools, poolUsd, readPools, verifyLeadPools } from "./pools";
 import { type TokenBasics, isTokenAnswer } from "./token-basics";
@@ -191,6 +192,11 @@ export async function getEvmTokenSecurity(
     ),
   ]);
   const codes = [code, ...(implCode && implCode !== "0x" ? [implCode] : [])];
+  const limitValues = await withTimeout(
+    readLimitValues(client, token, codes).catch(() => null),
+    OPTIONAL_MS,
+    null,
+  );
   const roleBased = codes.some((c) => selectorsIn(c).has(HAS_ROLE_SELECTOR));
   const ownerFacts: OwnerFacts = {
     owner,
@@ -248,6 +254,7 @@ export async function getEvmTokenSecurity(
     source,
     external: goplus.status === "ok" ? goplus.facts : null,
     externalStatus: goplus.status,
+    limitValues,
   };
 }
 

@@ -448,20 +448,20 @@
     "watchlist": {
       "name": "Watchlist & Alerts",
       "question": "Tell me when a wallet moves",
-      "description": "Get a Telegram message when a wallet you watch sends, receives or gives a new approval, or a token's security or liquidity changes. Sign in with your wallet: no password, no email.",
+      "description": "Get a Telegram message or a browser notification when a wallet you watch sends, receives or gives a new approval, or a token's security or liquidity changes. Sign in with your wallet: no password, no email.",
       "input": "Wallet sign-in (a signed message, no transaction) and Telegram",
       "cta": "Set up alerts",
       "features": [
         "Sign in with your wallet: a free signed message, never a transaction",
-        "Watch 3 addresses or tokens for free (50 with CRYPY Pro), on every supported chain, checked about every minute",
+        "Watch 1 address or token for free (50 with CRYPY Pro), on every supported chain, checked about every minute",
         "Per item: coins and tokens sent or received above an amount, new approvals, big drops in value, token security and liquidity changes",
-        "Alerts in Telegram with quiet hours, plus a history on this page",
+        "Alerts in Telegram or as browser notifications, with quiet hours, plus a history on this page",
         "Download your data or delete your account at any time"
       ],
       "howTo": [
         "Press Sign in and approve the message in your wallet. Check that it names this site and says it's not a transaction.",
         "Add a wallet or a token to watch, give it a label, and choose what should trigger an alert.",
-        "Press Connect Telegram, open our bot and press Start. Alerts arrive there from then on."
+        "Press Connect Telegram, open our bot and press Start, or turn on browser notifications. Alerts arrive there from then on."
       ],
       "faq": [
         {
@@ -4683,7 +4683,12 @@
         "codeNone": "No matching functions found in the contract's code.",
         "noEvidence": "Not checked: the trade test couldn't run and no outside answer is available.",
         "note": "\"Not found\" means none of these checks found it, not that the token is safe. Owners can change settings after a check.",
-        "noProvider": "{provider} had no answer for this token."
+        "noProvider": "{provider} had no answer for this token.",
+        "limitNow": {
+          "tx": "Now, read from the token's {getter}: at most {amount} {symbol} per transaction ({percent}% of the supply).",
+          "wallet": "Now, read from the token's {getter}: at most {amount} {symbol} per wallet ({percent}% of the supply).",
+          "whole": "Now, read from the token's {getter}: set to the whole supply or more, so it doesn't limit anything at the moment. The owner may still be able to lower it."
+        }
       },
       "scamClone": {
         "title": "Same code as known scams",

@@ -448,20 +448,20 @@
     "watchlist": {
       "name": "İzleme Listesi ve Uyarılar",
       "question": "Bir cüzdan hareket edince bana haber ver",
-      "description": "İzlediğiniz bir cüzdan gönderdiğinde, aldığında veya yeni bir onay verdiğinde ya da bir tokenın güvenliği veya likiditesi değiştiğinde Telegram mesajı alın. Cüzdanınızla giriş yapın: şifre veya e-posta yok.",
+      "description": "İzlediğiniz bir cüzdan gönderdiğinde, aldığında veya yeni bir onay verdiğinde ya da bir tokenın güvenliği veya likiditesi değiştiğinde Telegram mesajı veya tarayıcı bildirimi alın. Cüzdanınızla giriş yapın: şifre yok, e-posta yok.",
       "input": "Cüzdanla giriş (imzalı bir mesaj, işlem değil) ve Telegram",
       "cta": "Uyarıları kur",
       "features": [
         "Cüzdanınızla giriş yapın: ücretsiz imzalı bir mesaj, asla bir işlem değil",
-        "3 adresi veya tokenı ücretsiz izleyin (CRYPY Pro ile 50), desteklenen tüm ağlarda, yaklaşık dakikada bir kontrol edilir",
+        "1 adresi veya tokenı ücretsiz izleyin (CRYPY Pro ile 50), desteklenen her zincirde, yaklaşık her dakika kontrol edilir",
         "Her öğe için: belirli tutarın üzerinde coin ve token gönderme veya alma, yeni onaylar, büyük değer düşüşleri ve token güvenliği ile likiditesindeki değişiklikler",
-        "Sessiz saatlerle Telegram uyarıları ve bu sayfada geçmiş",
+        "Telegram'da veya tarayıcı bildirimi olarak uyarılar, sessiz saatlerle, ayrıca bu sayfada bir geçmiş",
         "Verilerinizi indirin veya hesabınızı istediğiniz zaman silin"
       ],
       "howTo": [
         "Giriş yap'a dokunun ve mesajı cüzdanınızda onaylayın. Bu siteyi andığını ve bir işlem olmadığını söylediğini kontrol edin.",
         "İzlemek için bir cüzdan veya token ekleyin, bir etiket verin ve neyin uyarı tetikleyeceğini seçin.",
-        "Telegram'ı bağla'ya dokunun, botumuzu açın ve Başlat'a dokunun. Bundan sonra uyarılar oraya gelir."
+        "Telegram'ı bağla'ya basın, botumuzu açıp Start'a basın ya da tarayıcı bildirimlerini açın. Uyarılar bundan sonra oraya gelir."
       ],
       "faq": [
         {
@@ -4556,7 +4556,12 @@
         "codeNone": "Kontratın kodunda eşleşen fonksiyon bulunmadı.",
         "noEvidence": "Kontrol edilmedi: işlem testi çalışamadı ve dış kaynaktan yanıt yok.",
         "note": "“Bulunmadı”, bu kontrollerin hiçbirinin bulamadığı anlamına gelir; tokenin güvenli olduğu anlamına gelmez. Sahipler kontrolden sonra ayarları değiştirebilir.",
-        "noProvider": "{provider} bu token için yanıt vermedi."
+        "noProvider": "{provider} bu token için yanıt vermedi.",
+        "limitNow": {
+          "tx": "Şu an, tokenın {getter} değerinden okunan: işlem başına en fazla {amount} {symbol} (arzın %{percent} kadarı).",
+          "wallet": "Şu an, tokenın {getter} değerinden okunan: cüzdan başına en fazla {amount} {symbol} (arzın %{percent} kadarı).",
+          "whole": "Şu an, tokenın {getter} değerinden okunan: arzın tamamına eşit veya fazla, yani şu an hiçbir şeyi sınırlamıyor. Sahip yine de düşürebilir."
+        }
       },
       "scamClone": {
         "title": "Bilinen dolandırıcılıklarla aynı kod",

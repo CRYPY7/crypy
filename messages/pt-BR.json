@@ -448,20 +448,20 @@
     "watchlist": {
       "name": "Monitoramento e alertas",
       "question": "Me avise quando uma carteira se mexer",
-      "description": "Receba uma mensagem no Telegram quando uma carteira que você monitora envia, recebe ou dá uma nova aprovação, ou quando muda a segurança ou a liquidez de um token. Entre com sua carteira: sem senha nem e-mail.",
+      "description": "Receba uma mensagem no Telegram ou uma notificação do navegador quando uma carteira que você acompanha envia, recebe ou dá uma nova aprovação, ou quando a segurança ou a liquidez de um token muda. Entre com sua carteira: sem senha, sem e-mail.",
       "input": "Entrada com a carteira (uma mensagem assinada, sem transação) e Telegram",
       "cta": "Configurar alertas",
       "features": [
         "Entre com sua carteira: uma mensagem assinada grátis, nunca uma transação",
-        "Monitore 3 endereços ou tokens de graça (50 com o CRYPY Pro), em todas as redes compatíveis, verificados mais ou menos a cada minuto",
+        "Acompanhe 1 endereço ou token de graça (50 com o CRYPY Pro), em todas as redes compatíveis, verificado mais ou menos a cada minuto",
         "Por item: moedas e tokens enviados ou recebidos acima de um valor, novas aprovações, grandes quedas de valor e mudanças na segurança e na liquidez de um token",
-        "Alertas no Telegram com horário de silêncio, mais um histórico nesta página",
+        "Alertas no Telegram ou como notificações do navegador, com horário de silêncio, além de um histórico nesta página",
         "Baixe seus dados ou apague sua conta quando quiser"
       ],
       "howTo": [
         "Toque em Entrar e aprove a mensagem na sua carteira. Confira se ela cita este site e diz que não é uma transação.",
         "Adicione uma carteira ou um token para monitorar, dê um rótulo e escolha o que deve gerar um alerta.",
-        "Toque em Conectar Telegram, abra nosso bot e toque em Iniciar. A partir daí, os alertas chegam lá."
+        "Clique em Conectar Telegram, abra nosso bot e toque em Start, ou ative as notificações do navegador. A partir daí, os alertas chegam lá."
       ],
       "faq": [
         {
@@ -4556,7 +4556,12 @@
         "codeNone": "Nenhuma função desse tipo foi encontrada no código do contrato.",
         "noEvidence": "Não verificado: o teste de negociação não pôde rodar e não há resposta externa.",
         "note": "“Não encontrado” quer dizer que nenhuma destas verificações encontrou, não que o token seja seguro. Os donos podem mudar configurações depois de uma verificação.",
-        "noProvider": "A {provider} não tinha resposta para este token."
+        "noProvider": "A {provider} não tinha resposta para este token.",
+        "limitNow": {
+          "tx": "Agora, lido do {getter} do token: no máximo {amount} {symbol} por transação ({percent}% do fornecimento).",
+          "wallet": "Agora, lido do {getter} do token: no máximo {amount} {symbol} por carteira ({percent}% do fornecimento).",
+          "whole": "Agora, lido do {getter} do token: igual ou maior que todo o fornecimento, então no momento não limita nada. O dono ainda pode conseguir reduzi-lo."
+        }
       },
       "scamClone": {
         "title": "Mesmo código de golpes conhecidos",

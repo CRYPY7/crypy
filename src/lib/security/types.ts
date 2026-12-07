@@ -253,6 +253,18 @@ export interface TokenSecurityFacts {
    * owner's powers have hard limits in the code, and their current values are read from the token. Absent otherwise.
    */
   template?: TemplateFacts | null;
+  /** Current max-transaction / max-wallet values from the token's own getters (absent in older saved answers). */
+  limitValues?: LimitValues | null;
+}
+
+/** A limit read now from a public getter; `raw` is an integer string in the token's smallest unit. */
+export interface LimitValue {
+  getter: string;
+  raw: string;
+}
+export interface LimitValues {
+  maxTx: LimitValue | null;
+  maxWallet: LimitValue | null;
 }
 
 /** A CRYPY template token's limits and current settings, read from the token itself. Amounts: raw integer strings. */

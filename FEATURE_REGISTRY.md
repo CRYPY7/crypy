@@ -96,6 +96,11 @@ make). The checklist decides the order; this registry keeps the catalog statuses
 - **Batch Scanner extras, built 2026-12-04 (owner's choice, Batch Scanner Part B):** wallets that can't pay gas, ENS
   names for the scanned wallets, and "find other tokens these wallets hold" with "Add to scan" (plan limits per search
   and per day). See ARCHITECTURE.md §12d.
+- **Next features, built 2026-12-07 (branch `next-features`, local; coordinator's queue for the owner):**
+  Portfolio's extra network for free accounts (no new ID); Safe multisig transactions for Pro (F-166 follow-up);
+  replaced or dropped pending transactions (F-031 → Existing); vesting calculator (X-06 → Existing); pool lookup for
+  v2 pools (F-104 → Existing / Needs improvement: v3/v4 pools are on the token Market tab only); browser notifications
+  for watchlist alerts (F-225 → Existing; needs the server's VAPID keys). See ARCHITECTURE.md §12zza.
 - **Safe multisig viewer, built 2026-12-05 (F-166 → Existing, owner's morning list):** an address that is a Safe
   shows its signers, threshold, version, nonce, modules, guard and fallback handler, read on-chain. See ARCHITECTURE.md
   §12zu.

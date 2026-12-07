@@ -433,7 +433,7 @@ export async function TokenSecurityReportView({
       <div className="grid items-start gap-4 lg:grid-cols-[1.4fr_1fr]">
         <div className="flex flex-col gap-4">
           <TradeCard t={t} report={report} locale={locale} dexes={dexes} />
-          <RestrictionsCard t={t} report={report} />
+          <RestrictionsCard t={t} report={report} locale={locale} />
           <OwnerCard t={t} report={report} locale={locale} />
           {afterOwner}
           {shownChecks.length > 0 && <ChecksCard t={t} checks={shownChecks} />}
@@ -581,7 +581,7 @@ export function evidenceText(t: T, e: RestrictionEvidence): string {
 }
 
 /** F-053: what could stop a holder from selling or sending, per kind, with the evidence for each. */
-function RestrictionsCard({ t, report }: { t: T; report: SecurityReport }) {
+function RestrictionsCard({ t, report, locale }: { t: T; report: SecurityReport; locale: Locale }) {
   const rows = transferRestrictions(report);
   const provider = report.facts.external?.provider ?? "GoPlus";
   const R = `${K}.restrictions`;
@@ -630,6 +630,7 @@ function RestrictionsCard({ t, report }: { t: T; report: SecurityReport }) {
                   {t(row.state === "not-checked" ? `${R}.noEvidence` : `${R}.codeNone`)}
                 </span>
               )}
+              {row.kind === "limits" && <LimitValuesLines t={t} report={report} locale={locale} />}
             </span>
           </li>
         ))}
@@ -638,6 +639,45 @@ function RestrictionsCard({ t, report }: { t: T; report: SecurityReport }) {
         {t(`${R}.note`)} {!report.facts.external && t(`${R}.noProvider`, { provider })}
       </p>
     </Card>
+  );
+}
+
+/** Current max-transaction / max-wallet values read from the token's getters (F-053 follow-up). */
+function LimitValuesLines({ t, report, locale }: { t: T; report: SecurityReport; locale: Locale }) {
+  const values = report.facts.limitValues;
+  if (!values) return null;
+  const R = `${K}.restrictions.limitNow`;
+  const { decimals, totalSupply, symbol } = report.facts.token;
+  const supply = BigInt(totalSupply);
+  const line = (kind: "tx" | "wallet", v: { getter: string; raw: string } | null) => {
+    if (!v) return null;
+    const raw = BigInt(v.raw);
+    const text =
+      supply > 0n && raw >= supply
+        ? t(`${R}.whole`, { getter: `${v.getter}()` })
+        : t(`${R}.${kind}`, {
+            getter: `${v.getter}()`,
+            amount: formatAmount(v.raw, decimals, locale, 2),
+            symbol: symbol || "",
+            percent:
+              supply > 0n
+                ? new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(
+                    Number((raw * 1_000_000n) / supply) / 10_000,
+                  )
+                : "?",
+          });
+    return (
+      <li key={kind} className="flex flex-wrap items-start gap-x-2 gap-y-1 text-xs" data-testid={`limit-now-${kind}`}>
+        <ClassChip t={t} cls="heuristic" />
+        <bdi className="min-w-0 flex-1">{text}</bdi>
+      </li>
+    );
+  };
+  return (
+    <ul className="mt-1.5 flex flex-col gap-1">
+      {line("tx", values.maxTx)}
+      {line("wallet", values.maxWallet)}
+    </ul>
   );
 }
 

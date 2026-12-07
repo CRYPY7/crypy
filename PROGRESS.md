@@ -132,6 +132,17 @@ Last updated: 2026-12-06
   Full browser run: 558 passed, 36 skipped, 2 failed (both the watchlist test above, both screen sizes; fixed, and the
   watchlist spec then passed: 10 passed, 2 skipped).
 
+- **Docs and Watchlist texts:** ARCHITECTURE §12zza and FEATURE_REGISTRY describe this branch. The Watchlist tool
+  card and how-to (7 languages) now mention browser notifications, and the free allowance now says 1 watched
+  item (it wrongly said 3; the code allows 1 free, 50 with Pro).
+- **F-053 follow-up: current max-transaction and max-wallet values.** Token Security → Transfer restrictions now shows
+  the value read from the token itself when a well-known public getter (`_maxTxAmount`, `maxTransactionAmount`,
+  `maxWalletSize`, `maxWallet`…) is in its code: "at most X TOKEN per transaction (Y% of the supply)", or that it is
+  set to the whole supply (no limit now; the owner may lower it). Labelled heuristic (the meaning comes from the
+  getter's name). One extra multicall, only for tokens with such a getter, with the usual optional-read time limit:
+  light, Free. Cooldown values and limits kept in private storage are still not read. Unit tests: getter detection
+  (incl. a selector hidden in PUSH data), one multicall, failed or malformed answers dropped.
+
 ## Overnight queue 2026-12-06 (branch `token-creator`, local only; nothing pushed or deployed)
 
 - **Reliability (402004d):** the saved-results browser tests failed in a full spec run because a balance reading kept

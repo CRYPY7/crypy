@@ -448,20 +448,20 @@
     "watchlist": {
       "name": "Theo dõi và cảnh báo",
       "question": "Báo tôi khi một ví có biến động",
-      "description": "Nhận tin nhắn Telegram khi ví bạn theo dõi gửi, nhận hoặc cấp phê duyệt mới, hoặc khi bảo mật hay thanh khoản của một token thay đổi. Đăng nhập bằng ví: không mật khẩu, không email.",
+      "description": "Nhận tin nhắn Telegram hoặc thông báo trình duyệt khi một ví bạn theo dõi gửi, nhận hoặc cấp một quyền phê duyệt mới, hoặc khi độ an toàn hay thanh khoản của một token thay đổi. Đăng nhập bằng ví: không mật khẩu, không email.",
       "input": "Đăng nhập bằng ví (một tin nhắn được ký, không phải giao dịch) và Telegram",
       "cta": "Thiết lập cảnh báo",
       "features": [
         "Đăng nhập bằng ví: một tin nhắn ký miễn phí, không bao giờ là giao dịch",
-        "Theo dõi miễn phí 3 địa chỉ hoặc token (50 với CRYPY Pro), trên mọi mạng được hỗ trợ, kiểm tra khoảng mỗi phút",
+        "Theo dõi miễn phí 1 địa chỉ hoặc token (50 với CRYPY Pro), trên mọi chuỗi được hỗ trợ, kiểm tra khoảng mỗi phút",
         "Cho từng mục: gửi hoặc nhận coin và token trên một mức, phê duyệt mới, giá trị giảm mạnh và thay đổi về bảo mật, thanh khoản của token",
-        "Cảnh báo Telegram có giờ yên lặng, kèm lịch sử trên trang này",
+        "Cảnh báo qua Telegram hoặc thông báo trình duyệt, có giờ yên lặng, kèm lịch sử trên trang này",
         "Tải dữ liệu của bạn hoặc xóa tài khoản bất cứ lúc nào"
       ],
       "howTo": [
         "Chạm Đăng nhập và chấp thuận tin nhắn trong ví. Kiểm tra rằng nó nhắc đến trang này và nói đây không phải giao dịch.",
         "Thêm ví hoặc token để theo dõi, đặt nhãn và chọn điều gì sẽ kích hoạt cảnh báo.",
-        "Chạm Kết nối Telegram, mở bot của chúng tôi và chạm Bắt đầu. Từ đó cảnh báo sẽ đến đó."
+        "Nhấn Kết nối Telegram, mở bot của chúng tôi và nhấn Start, hoặc bật thông báo trình duyệt. Từ đó cảnh báo sẽ đến đó."
       ],
       "faq": [
         {
@@ -4556,7 +4556,12 @@
         "codeNone": "Không tìm thấy hàm phù hợp trong mã của hợp đồng.",
         "noEvidence": "Chưa kiểm tra: giao dịch thử không chạy được và không có câu trả lời từ bên ngoài.",
         "note": "“Không thấy” nghĩa là không kiểm tra nào ở đây tìm thấy, không có nghĩa token an toàn. Chủ sở hữu có thể đổi cài đặt sau khi kiểm tra.",
-        "noProvider": "{provider} không có câu trả lời cho token này."
+        "noProvider": "{provider} không có câu trả lời cho token này.",
+        "limitNow": {
+          "tx": "Hiện tại, đọc từ {getter} của token: tối đa {amount} {symbol} mỗi giao dịch ({percent}% tổng cung).",
+          "wallet": "Hiện tại, đọc từ {getter} của token: tối đa {amount} {symbol} mỗi ví ({percent}% tổng cung).",
+          "whole": "Hiện tại, đọc từ {getter} của token: bằng hoặc lớn hơn toàn bộ tổng cung, nên lúc này không giới hạn gì. Chủ sở hữu có thể vẫn hạ được nó."
+        }
       },
       "scamClone": {
         "title": "Mã giống các vụ lừa đảo đã biết",
