@@ -161,6 +161,13 @@ export const scanPollLimiter = createRateLimiter({ limit: 300, windowMs: 60_000 
  * Its own budget, so it doesn't use up a visitor's searches.
  */
 export const portfolioLimiter = createRateLimiter({ limit: 60, windowMs: 60_000 });
+/**
+ * Portfolio history and realized profit and loss (release check 2026-12-07): each request reads past balances or
+ * transfers and can work out new daily prices (old-state reads, saved for everyone). Its own budget with a daily cap,
+ * so one visitor can't keep the old-state node busy all day: 60 a minute and 2,000 a day (a Pro portfolio of 20
+ * wallets on 8 networks is 160 requests per click).
+ */
+export const archiveLimiter = combineLimiters(testRunMinute(60, 240), dailyCap(2_000));
 
 /** M8: sign-in steps (one-time code, signature check). Low, since a person signs in rarely. */
 export const authLimiter = createRateLimiter({ limit: 20, windowMs: 60_000 });

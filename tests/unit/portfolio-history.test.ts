@@ -14,7 +14,11 @@ const SPAM = "0x" + "6".repeat(40);
 const E18 = 10n ** 18n;
 const NOW = Date.parse("2026-12-07T12:00:00Z");
 const blockOf = (day: string) => BigInt(Date.parse(`${day}T00:00:00Z`) / 1000);
-const reads = { balances: [] as { tokens: string[]; block: bigint }[], moved: 0 };
+const reads = {
+  balances: [] as { tokens: string[]; block: bigint }[],
+  moved: 0,
+  priced: [] as { address: string; decimals: number | null }[],
+};
 
 vi.mock("@/server/chains/registry", () => ({
   registry: {
@@ -41,18 +45,21 @@ vi.mock("@/server/chains/registry", () => ({
           map.set(SPAM, 1_000_000n * E18);
           return { native: 2n * E18, tokens: map };
         },
-        getPricesAtBlock: async (_c: unknown, tokens: { address: string }[]) => ({
-          native: { usd: 500, source: "test" },
-          tokens: new Map<string, { usd: number; source: string }>(
-            tokens.flatMap((t): [string, { usd: number; source: string }][] =>
-              t.address === CAKE
-                ? [[t.address, { usd: 2, source: "test" }]]
-                : t.address === SOLD
-                  ? [[t.address, { usd: 3, source: "test" }]]
-                  : [],
+        getPricesAtBlock: async (_c: unknown, tokens: { address: string; decimals: number | null }[]) => (
+          reads.priced.push(...tokens),
+          {
+            native: { usd: 500, source: "test" },
+            tokens: new Map<string, { usd: number; source: string }>(
+              tokens.flatMap((t): [string, { usd: number; source: string }][] =>
+                t.address === CAKE
+                  ? [[t.address, { usd: 2, source: "test" }]]
+                  : t.address === SOLD
+                    ? [[t.address, { usd: 3, source: "test" }]]
+                    : [],
+              ),
             ),
-          ),
-        }),
+          }
+        ),
       },
     ],
   },
@@ -143,6 +150,16 @@ describe("one wallet's history", () => {
     // Asked again within 15 minutes: the saved answer, no new reads.
     await walletHistory("bsc", WALLET, "7d", [{ address: CAKE, decimals: 18 }], NOW);
     expect(reads.balances).toHaveLength(7);
+  });
+
+  it("shared daily prices never use decimals sent by the visitor; an answer is kept per decimals sent", async () => {
+    // Prices saved for everyone were read with decimals from the chain (null = the price method reads them).
+    expect(reads.priced.length).toBeGreaterThan(0);
+    expect(reads.priced.every((t) => t.decimals === null)).toBe(true);
+    // The same wallet and token with other (wrong) decimals is not answered from the first visitor's saved answer.
+    const before = reads.balances.length;
+    await walletHistory("bsc", WALLET, "7d", [{ address: CAKE, decimals: 6 }], NOW);
+    expect(reads.balances.length).toBeGreaterThan(before);
   });
 
   it("unknown networks say so", async () => {

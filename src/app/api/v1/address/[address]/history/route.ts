@@ -7,7 +7,7 @@ import { sameOrigin } from "@/server/auth/request";
 import { readBodyJson } from "@/server/http/body";
 import { fail, ok } from "@/server/http/response";
 import { requestAccess } from "@/server/plans/access";
-import { clientKey, portfolioLimiter } from "@/server/rate-limit";
+import { archiveLimiter, clientKey } from "@/server/rate-limit";
 import { walletHistory } from "@/server/services/portfolio-history";
 
 const body = z.strictObject({
@@ -36,7 +36,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   if (!sameOrigin(request).ok) return fail("FORBIDDEN");
   const { address } = await params;
   if (!/^0x[0-9a-fA-F]{40}$/.test(address)) return fail("INVALID_INPUT");
-  const limit = portfolioLimiter(clientKey(request.headers));
+  const limit = archiveLimiter(clientKey(request.headers));
   if (!limit.allowed) return fail("RATE_LIMITED", { "Retry-After": String(limit.retryAfterSeconds) });
   const parsed = body.safeParse(await readBodyJson(request, 16_000));
   if (!parsed.success) return fail("INVALID_INPUT");

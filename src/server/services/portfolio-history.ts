@@ -53,8 +53,9 @@ export async function walletHistory(
   const heldList = held
     .filter((t) => /^0x[0-9a-fA-F]{40}$/.test(t.address))
     .map((t) => ({ address: t.address.toLowerCase(), decimals: t.decimals }));
+  // Decimals are part of the key: they come from the visitor, so one visitor's answer is never served for another's.
   const key = `${chainKey}:${owner}:${range}:${heldList
-    .map((t) => t.address)
+    .map((t) => `${t.address}/${t.decimals}`)
     .sort()
     .join(",")}`;
   const cached = cache.get(key);
@@ -119,9 +120,11 @@ async function read(
 
   // Prices only for tokens actually held on some day (spam airdrops that left at once cost nothing).
   const heldSomeday = [...new Set([...balances.values()].flatMap((m) => [...m.keys()]))].filter((t) => t !== NATIVE);
+  // Saved prices are shared by everyone, so they never use decimals sent by a visitor: the price method reads each
+  // token's decimals from the chain (release check 2026-12-07).
   const priced = await dailyPrices(
     chainKey,
-    heldSomeday.map((t) => ({ address: t, decimals: decimals.get(t) ?? null })),
+    heldSomeday.map((t) => ({ address: t, decimals: null })),
     days,
     { maxReads: 60, now },
   );

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { combineLimiters, createRateLimiter, pageLimiter } from "@/server/rate-limit";
+import { archiveLimiter, combineLimiters, createRateLimiter, pageLimiter } from "@/server/rate-limit";
 
 describe("rate limits with a minute and a day window (U8)", () => {
   it("allows a request only when every window allows it", () => {
@@ -23,6 +23,17 @@ describe("rate limits with a minute and a day window (U8)", () => {
     let allowed = 0;
     for (let i = 0; i < 30; i++) if (pageLimiter("visitor-u8", t).allowed) allowed += 1;
     expect(allowed).toBe(20);
+  });
+
+  it("portfolio history and profit and loss: 60 a minute and 2,000 a day per visitor (release check)", () => {
+    const t = 7_000_000;
+    let minute = 0;
+    for (let i = 0; i < 61; i++) if (archiveLimiter("visitor-archive-a", t).allowed) minute += 1;
+    expect(minute).toBe(60);
+    let day = 0;
+    for (let m = 0; m < 34; m++)
+      for (let i = 0; i < 60; i++) if (archiveLimiter("visitor-archive-b", t + m * 61_000).allowed) day += 1;
+    expect(day).toBe(2_000);
   });
 
   describe("browser test runs", () => {
