@@ -111,6 +111,10 @@ Last updated: 2026-12-06
   tests (Spanish and Russian alerts, buttons and links, page language, Telegram app language); the English texts are
   unchanged, so the existing alert tests pass as before.
 
+- **Checks (2026-12-07, after round 2):** typecheck, lint, 1,129 unit tests (151 skipped) and the build pass. Full
+  browser run: 564 passed, 36 skipped, 0 failed. The shared CSS file is at its 82 KB budget (a new class pushed it
+  1 KB over; fixed by reusing an existing one, b32495c).
+
 ## Next features 2026-12-07 (branch `next-features` from `token-creator`, local only; nothing pushed or deployed)
 
 - **Portfolio: one more network for free accounts.** The approved Free/Pro plan (2026-12-05) lets a signed-in free
