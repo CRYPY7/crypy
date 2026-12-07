@@ -1605,6 +1605,26 @@ current)` (lib/security/control-history.ts, pure) halves the range between block
   `public/push-sw.js` is registered only on "Turn on"; it shows notifications and opens same-site paths only.
   Keys: `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` (`node scripts/vapid-keys.mjs`); without them the option is hidden.
 
+## 12zzb. Approved gaps, round 2 (branch `next-features`, 2026-12-07; local, not deployed)
+
+- **Contract age** (`server/chains/evm/contract-age.ts`): creation block by halving the range with eth_getCode on
+  `oldStateClient` (25–30 reads), then the block's time; memo cache, a week when found, 10 minutes when unknown. Used
+  by approvals (`MAX_AGE_CHECKS` 3 spenders without a GoPlus date, in parallel with Sourcify), contact contracts and
+  the deployer card's age line (`deployer-age`, heuristic note under 7 days, `deployer-new`).
+- **Contact contracts** (F-049 follow-up): `lib/activity/contact-contracts.ts` (pure: `contactCandidates`,
+  `contactFindings`, `NEW_CONTACT_DAYS` 30, `MAX_CONTACT_CONTRACTS` 5) → adapter `getContactContracts`
+  (`server/chains/evm/contact-contracts.ts`: account types, known-factory pools skipped by `factory()`, Sourcify,
+  age for unpublished ones) → `cachedContactContracts` (1 day) → `ContactContracts` card streamed on the Activity tab.
+- **Bridge destinations**: `tx-logs.ts` decodes `bridge-deposit` events (Across `FundsDeposited`, OP Stack
+  `ETHBridgeInitiated` / `ERC20BridgeInitiated`); `config/protocols.ts` marks `bridgeEvents` and single
+  `destination`s; `lib/tx/protocol.ts` adds `NamedAction.bridge` (chain, chain id, recipient, source) only for an
+  event the called, listed bridge emitted for the sender.
+- **Alert language**: `users.locale` (migration 0017) saved by `server/alerts/locale.ts` from the Watchlist page's
+  requests (Referer path). `lib/alerts/texts.ts` (`alertTexts`, `englishAlerts`) and `server/alerts/texts.ts`
+  (`textsFor`, English fallback) give each watcher's texts to `lib/alerts/build.ts`; `format.ts`, `deliver.ts`, the
+  test routes and `telegram/bot.ts` (`telegramLocale` for unlinked chats) use the same. Texts live in
+  `alertMessages` of each messages file.
+
 ## 13. Performance budget
 
 Rules added in M9 (accessibility and speed):
