@@ -5604,6 +5604,20 @@
       "otherPair": "CRYPY'nin ABD doları fiyatı olmadığı bir tokenle eşleşmiş, bu yüzden fiyat gösterilmiyor.",
       "note": "Doğrudan blokzincirden okundu. Bir havuzun fiyatı, özellikle küçük havuzlarda, bir işlemin aldığından farklı olabilir.",
       "pro": "{count} havuz daha gösterilmiyor. Pro en fazla {pro} havuz listeler."
+    },
+    "curvePools": {
+      "title": "Curve havuzları",
+      "intro": "Bu tokenin stablecoin'ler ve ağın coin'i ile Curve havuzları, Curve'ün kendi kaydına göre; her biri test satışlarıyla denendi.",
+      "unavailable": "Curve havuzları şu anda okunamadı. Daha sonra tekrar deneyin.",
+      "pair": "{symbol} ile eşleşmiş",
+      "unnamed": "Curve havuzu",
+      "poolContract": "Havuz",
+      "depth": "{usd} tutarında test satışını %5'ten az kayıpla kabul etti",
+      "thin": "Fiyat için çok sığ: 5.000 $'lık test satışı %5'ten fazla kaybetti.",
+      "noTrade": "1.000 $'lık test satışına yanıt vermedi (havuz boş veya kapalı olabilir), bu yüzden fiyat için kullanılmıyor.",
+      "untested": "Test satışları şu anda fiyatlanamadı, bu yüzden fiyat için kullanılmıyor.",
+      "note": "Doğrudan blokzincirden okundu. Curve havuzunu herkes oluşturabilir: havuzun adını oluşturan kişi seçer.",
+      "pro": "{count} havuz daha gösterilmiyor. Pro en fazla {pro} havuz listeler."
     }
   },
   "wallet": {
@@ -8590,7 +8604,7 @@
       "tokenWatchItems": "Token izleme listenizdeki tokenler",
       "safeTransactions": "Safe çoklu imza işlemleri (bekleyen ve geçmiş)",
       "largeTransfers": "Listelenen en büyük transferler (token sayfası)",
-      "v4Pools": "Listelenen Uniswap v4 havuzları (token sayfası)",
+      "morePools": "Listelenen Uniswap v4 ve Curve havuzları, her biri için (token sayfası)",
       "largeTransferAlerts": "Büyük transfer uyarılı tokenler",
       "portfolioHistoryDays": "Portföy geçmişi (gün)",
       "realizedPnlDays": "Gerçekleşen kâr ve zarar (gün)"

@@ -5604,6 +5604,20 @@
       "otherPair": "Pareado com um token sem preço em dólar na CRYPY, então nenhum preço é mostrado.",
       "note": "Lido diretamente da blockchain. O preço de um pool pode ser diferente do que uma negociação obtém, principalmente em pools pequenos.",
       "pro": "Mais {count} pools não mostrados. O Pro lista até {pro}."
+    },
+    "curvePools": {
+      "title": "Pools da Curve",
+      "intro": "Os pools da Curve deste token contra stablecoins e a moeda da rede, conforme o próprio registro da Curve, cada um testado com vendas.",
+      "unavailable": "Não foi possível ler os pools da Curve agora. Tente novamente mais tarde.",
+      "pair": "Pareado com {symbol}",
+      "unnamed": "Pool da Curve",
+      "poolContract": "Pool",
+      "depth": "Aceitou uma venda de teste de {usd} com menos de 5% de perda",
+      "thin": "Pequeno demais para dar preço: uma venda de teste de US$ 5.000 perdeu mais de 5%.",
+      "noTrade": "Não respondeu a uma venda de teste de US$ 1.000 (o pool pode estar vazio ou fechado), então não é usado para um preço.",
+      "untested": "Não foi possível cotar as vendas de teste agora, então ele não é usado para um preço.",
+      "note": "Lido diretamente da blockchain. Qualquer pessoa pode criar um pool na Curve: o nome é escolhido por quem o criou.",
+      "pro": "Mais {count} pools não mostrados. O Pro lista até {pro}."
     }
   },
   "wallet": {
@@ -8590,7 +8604,7 @@
       "tokenWatchItems": "Tokens na sua lista de tokens",
       "safeTransactions": "Transações de multisig Safe (pendentes e passadas)",
       "largeTransfers": "Maiores transferências listadas (página do token)",
-      "v4Pools": "Pools da Uniswap v4 listados (página do token)",
+      "morePools": "Pools da Uniswap v4 e Curve listados, de cada um (página do token)",
       "largeTransferAlerts": "Tokens com alerta de transferências grandes",
       "portfolioHistoryDays": "Histórico da carteira (dias)",
       "realizedPnlDays": "Lucro e prejuízo realizados (dias)"

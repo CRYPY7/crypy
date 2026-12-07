@@ -3,6 +3,7 @@ import { type Hex, type PublicClient, erc20Abi, getAddress, zeroAddress } from "
 import { type ChainConfig, getChain } from "@/config/chains";
 import { type ChainDex, type DexConfig, type QuoteToken, chainDex } from "./dex";
 import { isConcentrated, poolQueries, priceCall } from "./pool-lookup";
+import { curvePrices } from "./curve-prices";
 import { v4Prices } from "./v4-prices";
 
 /**
@@ -14,7 +15,8 @@ import { v4Prices } from "./v4-prices";
  * A pool with less than MIN_DEPTH_USD of quote tokens is ignored, so tiny scam pools can't set a price.
  * Two multicall rounds in total, whatever the number of tokens: (1) find pools for the native coin and every token,
  * plus any unknown token decimals; (2) read all pools. Tokens still without a price then get a third round: Uniswap
- * v4's hook-free pools, depth-tested with the v4 quoter (v4-prices.ts). The native coin's price is computed first from the same
+ * v4's hook-free pools, depth-tested with the v4 quoter (v4-prices.ts), then a fourth: Curve's pools from its own
+ * registry, depth-tested with each pool's get_dy (curve-prices.ts). The native coin's price is computed first from the same
  * readings, then used for tokens quoted in the wrapped native coin.
  */
 export const MIN_DEPTH_USD = 5_000;
@@ -264,6 +266,12 @@ export async function getOnchainPrices(
   if (unpriced.length > 0) {
     const v4 = await v4Prices(client, chain, unpriced, quoteUsd, blockNumber).catch(() => new Map());
     for (const [key, quote] of v4) result.set(key, quote);
+  }
+  // Round 4, for tokens still without a price: Curve (see curve-prices.ts).
+  const stillUnpriced = unpriced.filter((t) => !result.has(t.address.toLowerCase()));
+  if (stillUnpriced.length > 0) {
+    const curve = await curvePrices(client, chain, stillUnpriced, quoteUsd, blockNumber).catch(() => new Map());
+    for (const [key, quote] of curve) result.set(key, quote);
   }
   return { native, tokens: result };
 }

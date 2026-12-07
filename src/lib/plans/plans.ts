@@ -42,8 +42,8 @@ export interface Limits {
   topHolders: number;
   /** Token page, Market tab (F-125): largest recent transfers listed (Pro also reads 3 pages of transfers, not 1). */
   largeTransfers: number;
-  /** Token page, Market tab (F-105): Uniswap v4 pools listed. */
-  v4Pools: number;
+  /** Token page, Market tab (F-105): pools listed per design (Uniswap v4, Curve). */
+  morePools: number;
   /** Daily caps of single lookups that read the blockchain or a data service. */
   contractReadsPerDay: number;
   blockLookupsPerDay: number;
@@ -121,7 +121,7 @@ export const LIMITS: Record<Tier, Limits> = {
     safeTransactions: false,
     topHolders: 20,
     largeTransfers: 5,
-    v4Pools: 3,
+    morePools: 3,
     contractReadsPerDay: 3,
     blockLookupsPerDay: 3,
     siteChecksPerDay: 5,
@@ -159,7 +159,7 @@ export const LIMITS: Record<Tier, Limits> = {
     safeTransactions: false,
     topHolders: 20,
     largeTransfers: 5,
-    v4Pools: 3,
+    morePools: 3,
     contractReadsPerDay: 10,
     blockLookupsPerDay: 10,
     siteChecksPerDay: 20,
@@ -197,7 +197,7 @@ export const LIMITS: Record<Tier, Limits> = {
     safeTransactions: true,
     topHolders: Infinity,
     largeTransfers: 20,
-    v4Pools: 10,
+    morePools: 10,
     contractReadsPerDay: Infinity,
     blockLookupsPerDay: Infinity,
     siteChecksPerDay: Infinity,

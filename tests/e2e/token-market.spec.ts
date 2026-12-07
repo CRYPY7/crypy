@@ -228,3 +228,33 @@ test.describe("visitor (v4 pools)", () => {
     expect(await card.getByTestId("v4-pool-row").count()).toBeLessThanOrEqual(3);
   });
 });
+
+// Phase 3 step 8 with live chain data: stETH's Curve pools on Ethereum, from Curve's own registry. The deepest is the
+// ETH pool, priced and depth-tested; free plans see at most 3 pools.
+const STETH = "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84";
+test("Market tab lists the token's Curve pools (Pro)", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto(`/en/token/ethereum/${STETH}/market`);
+  const card = page.locator("#main").getByTestId("curve-pools");
+  await expect(card.getByRole("heading", { name: "Curve pools" })).toBeVisible({ timeout: 90_000 });
+  const rows = card.getByTestId("curve-pool-row");
+  const count = await rows.count();
+  if (count === 0) return await expect(card).toContainText("couldn't be read right now");
+  expect(count).toBeLessThanOrEqual(10);
+  await expect(rows.first()).toHaveAttribute("data-status", "priced");
+  await expect(rows.first()).toContainText("test sale with less than 5% loss");
+  await expect(rows.first().getByRole("link")).toHaveAttribute("href", /\/en\/address\/0x[0-9a-fA-F]{40}$/);
+  await expect(card).toContainText("Anyone can create a Curve pool");
+});
+
+test.describe("visitor (Curve pools)", () => {
+  test.use(asPlan("visitor"));
+
+  test("free plans see 3 Curve pools", async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.goto(`/en/token/ethereum/${STETH}/market`);
+    const card = page.locator("#main").getByTestId("curve-pools");
+    await expect(card.getByRole("heading", { name: "Curve pools" })).toBeVisible({ timeout: 90_000 });
+    expect(await card.getByTestId("curve-pool-row").count()).toBeLessThanOrEqual(3);
+  });
+});

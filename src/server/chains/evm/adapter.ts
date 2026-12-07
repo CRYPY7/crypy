@@ -11,6 +11,7 @@ import { evmDayCloseBlock, evmPricesAtBlock } from "./daily-prices";
 import { evmBalancesAtBlock, evmTokensMovedSince } from "./balance-history";
 import { evmWalletTransfers } from "./wallet-transfers";
 import { getEvmV4Pools } from "./v4-pools";
+import { getEvmCurvePools } from "./curve-pools";
 import { getEvmDeployer } from "./deployer";
 import { getEvmSafe } from "./safe";
 import { getEvmContactContracts } from "./contact-contracts";
@@ -201,6 +202,9 @@ export const evmAdapter: ChainFamilyAdapter = {
   },
   getV4Pools(chain, address) {
     return getEvmV4Pools(chain, address);
+  },
+  getCurvePools(chain, address) {
+    return getEvmCurvePools(chain, address);
   },
   getWalletTransfers(chain, wallet, fromBlock, toBlock, maxPages) {
     return evmWalletTransfers(chain, wallet, fromBlock, toBlock, maxPages);

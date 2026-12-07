@@ -5604,6 +5604,20 @@
       "otherPair": "配对代币在 CRYPY 没有美元价格,因此不显示价格。",
       "note": "直接从区块链读取。池的价格可能与实际交易所得不同,小池尤其如此。",
       "pro": "还有 {count} 个池未显示。Pro 最多列出 {pro} 个。"
+    },
+    "curvePools": {
+      "title": "Curve 池",
+      "intro": "根据 Curve 自己的注册表,该代币与稳定币及网络原生币配对的 Curve 池,每个都经过测试卖出检验。",
+      "unavailable": "暂时无法读取 Curve 池,请稍后再试。",
+      "pair": "与 {symbol} 配对",
+      "unnamed": "Curve 池",
+      "poolContract": "池",
+      "depth": "以低于 5% 的损失承接了 {usd} 的测试卖出",
+      "thin": "太浅,无法定价:5,000 美元的测试卖出损失超过 5%。",
+      "noTrade": "未响应 1,000 美元的测试卖出(池可能为空或已关闭),因此不用它来计算价格。",
+      "untested": "暂时无法为测试卖出报价,因此不用它来计算价格。",
+      "note": "直接从区块链读取。任何人都可以创建 Curve 池:池的名称由创建者决定。",
+      "pro": "还有 {count} 个池未显示。Pro 最多列出 {pro} 个。"
     }
   },
   "wallet": {
@@ -8590,7 +8604,7 @@
       "tokenWatchItems": "代币关注列表中的代币",
       "safeTransactions": "Safe 多签交易（待处理和历史）",
       "largeTransfers": "列出的最大转账(代币页面)",
-      "v4Pools": "列出的 Uniswap v4 池(代币页面)",
+      "morePools": "列出的 Uniswap v4 和 Curve 池,每种(代币页面)",
       "largeTransferAlerts": "开启大额转账提醒的代币",
       "portfolioHistoryDays": "投资组合历史(天)",
       "realizedPnlDays": "已实现盈亏（天）"

@@ -27,7 +27,7 @@ export async function V4PoolsCard({
   chainKey: string;
   address: string;
   locale: Locale;
-  /** Pools the plan lists (`v4Pools` limit). */
+  /** Pools the plan lists (`morePools` limit). */
   shown: number;
 }) {
   const t = await getTranslations();

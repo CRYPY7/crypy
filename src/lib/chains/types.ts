@@ -7,6 +7,7 @@ import type { ControlHistory } from "@/lib/security/control-history";
 import type { MintHistory } from "@/lib/security/mints";
 import type { LargeTransfers } from "@/lib/security/large-transfers";
 import type { V4Pools } from "@/lib/security/v4-pools";
+import type { CurvePools } from "@/lib/security/curve-pools";
 import type { DeployerInfo } from "@/lib/security/deployer";
 import type { CodeFingerprint } from "@/lib/security/code-fingerprint";
 import type { SafeInfo } from "@/lib/safe/types";
@@ -517,6 +518,8 @@ export interface ChainFamilyAdapter {
   getLargeTransfers?(chain: ChainConfig, address: string, pages: number): Promise<LargeTransfers>;
   /** A token's Uniswap v4 pools (F-105, step 7); null on chains without Uniswap v4. */
   getV4Pools?(chain: ChainConfig, address: string): Promise<V4Pools | null>;
+  /** A token's Curve pools (F-105, step 8); null on chains where Curve has no registry. */
+  getCurvePools?(chain: ChainConfig, address: string): Promise<CurvePools | null>;
   /** Who created a contract (F-069); chains with the tokenSecurity capability. */
   getDeployer?(chain: ChainConfig, address: string): Promise<DeployerInfo>;
   /** The contract's code fingerprint for the scam-clone check (F-193); "no-code" for wallets, null if too small. */

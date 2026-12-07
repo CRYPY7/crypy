@@ -5731,6 +5731,20 @@
       "otherPair": "Paired with a token CRYPY has no US dollar price for, so no price is shown.",
       "note": "Read directly from the blockchain. A pool's price can differ from what a trade gets, especially in small pools.",
       "pro": "{count} more pools not shown. Pro lists up to {pro}."
+    },
+    "curvePools": {
+      "title": "Curve pools",
+      "intro": "This token's Curve pools against stablecoins and the network's coin, as listed by Curve's own registry, each tested with sales.",
+      "unavailable": "Curve pools couldn't be read right now. Try again later.",
+      "pair": "Paired with {symbol}",
+      "unnamed": "Curve pool",
+      "poolContract": "Pool",
+      "depth": "Took a {usd} test sale with less than 5% loss",
+      "thin": "Too thin to price: a $5,000 test sale lost more than 5%.",
+      "noTrade": "Didn't answer a $1,000 test sale (the pool may be empty or closed), so it isn't used for a price.",
+      "untested": "Its test sales couldn't be quoted just now, so it isn't used for a price.",
+      "note": "Read directly from the blockchain. Anyone can create a Curve pool: a pool's name is chosen by its creator.",
+      "pro": "{count} more pools not shown. Pro lists up to {pro}."
     }
   },
   "wallet": {
@@ -8982,7 +8996,7 @@
       "tokenWatchItems": "Tokens in your token watchlist",
       "safeTransactions": "Safe multisig transactions (pending and past)",
       "largeTransfers": "Largest transfers listed (token page)",
-      "v4Pools": "Uniswap v4 pools listed (token page)",
+      "morePools": "Uniswap v4 and Curve pools listed, each (token page)",
       "largeTransferAlerts": "Tokens with the large-transfer alert",
       "portfolioHistoryDays": "Portfolio history (days)",
       "realizedPnlDays": "Profit and loss taken (days)"

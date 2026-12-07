@@ -13,6 +13,7 @@ import type { ControlHistory } from "@/lib/security/control-history";
 import type { MintHistory } from "@/lib/security/mints";
 import type { LargeTransfers } from "@/lib/security/large-transfers";
 import type { V4Pools } from "@/lib/security/v4-pools";
+import type { CurvePools } from "@/lib/security/curve-pools";
 import type { DeployerInfo } from "@/lib/security/deployer";
 import type { SafeInfo } from "@/lib/safe/types";
 import type { TimelockInfo } from "@/lib/timelock/types";
@@ -230,6 +231,18 @@ export async function cachedV4Pools(chainKey: string, address: string): Promise<
   const parsed = found.adapter.parseAddress(address);
   if (!parsed || parsed.checksumValid === false) return null;
   const read = found.adapter.getV4Pools.bind(found.adapter);
+  return runHeavy(() => read(found.chain, parsed.normalized), "page");
+}
+
+/** A token's Curve pools (F-105, step 8), cached 10 minutes. */
+export async function cachedCurvePools(chainKey: string, address: string): Promise<CurvePools | null> {
+  "use cache";
+  cacheLife({ stale: 120, revalidate: 600, expire: 1_800 });
+  const found = adapterFor(chainKey);
+  if (!found?.adapter.getCurvePools || !found.chain.capabilities.tokenSecurity) return null;
+  const parsed = found.adapter.parseAddress(address);
+  if (!parsed || parsed.checksumValid === false) return null;
+  const read = found.adapter.getCurvePools.bind(found.adapter);
   return runHeavy(() => read(found.chain, parsed.normalized), "page");
 }
 

@@ -5604,6 +5604,20 @@
       "otherPair": "Ghép cặp với một token mà CRYPY không có giá đô la Mỹ, nên không hiển thị giá.",
       "note": "Đọc trực tiếp từ blockchain. Giá của một pool có thể khác với giá một giao dịch nhận được, nhất là ở các pool nhỏ.",
       "pro": "Còn {count} pool chưa hiển thị. Pro liệt kê tới {pro} pool."
+    },
+    "curvePools": {
+      "title": "Pool Curve",
+      "intro": "Các pool Curve của token này với stablecoin và coin của mạng, theo sổ đăng ký riêng của Curve, mỗi pool được kiểm tra bằng lệnh bán thử.",
+      "unavailable": "Hiện không đọc được các pool Curve. Vui lòng thử lại sau.",
+      "pair": "Ghép cặp với {symbol}",
+      "unnamed": "Pool Curve",
+      "poolContract": "Pool",
+      "depth": "Đã nhận một lệnh bán thử {usd} với mức lỗ dưới 5%",
+      "thin": "Quá mỏng để định giá: lệnh bán thử 5.000 $ lỗ hơn 5%.",
+      "noTrade": "Không phản hồi lệnh bán thử 1.000 $ (pool có thể trống hoặc đã đóng), nên không được dùng để lấy giá.",
+      "untested": "Hiện không báo giá được các lệnh bán thử, nên pool này không được dùng để lấy giá.",
+      "note": "Đọc trực tiếp từ blockchain. Ai cũng có thể tạo pool Curve: tên pool do người tạo đặt.",
+      "pro": "Còn {count} pool chưa hiển thị. Pro liệt kê tới {pro} pool."
     }
   },
   "wallet": {
@@ -8590,7 +8604,7 @@
       "tokenWatchItems": "Token trong danh sách theo dõi token",
       "safeTransactions": "Giao dịch đa chữ ký Safe (đang chờ và đã qua)",
       "largeTransfers": "Các giao dịch chuyển lớn nhất được liệt kê (trang token)",
-      "v4Pools": "Số pool Uniswap v4 được liệt kê (trang token)",
+      "morePools": "Số pool Uniswap v4 và Curve được liệt kê, mỗi loại (trang token)",
       "largeTransferAlerts": "Token có cảnh báo giao dịch chuyển lớn",
       "portfolioHistoryDays": "Lịch sử danh mục (ngày)",
       "realizedPnlDays": "Lãi và lỗ đã chốt (ngày)"

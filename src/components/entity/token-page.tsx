@@ -20,6 +20,7 @@ import { TokenSecuritySection } from "@/components/entity/token-security";
 import { TokenMarketSection } from "@/components/entity/token-market-section";
 import { LargeTransfersCard } from "@/components/entity/token-large-transfers";
 import { V4PoolsCard } from "@/components/entity/token-v4-pools";
+import { CurvePoolsCard } from "@/components/entity/token-curve-pools";
 import { sanitizeTokenText } from "@/lib/chains/sanitize";
 import { TokenStarButton } from "@/components/token-watch/star-button";
 import { MadeWithCrypyLine } from "@/components/entity/made-with-crypy";
@@ -220,7 +221,10 @@ export async function TokenContent({
             />
           </Suspense>
           <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl border bg-muted/40" />}>
-            <V4PoolsCard chainKey={chain.key} address={checksummed} locale={locale} shown={plan.limits.v4Pools} />
+            <V4PoolsCard chainKey={chain.key} address={checksummed} locale={locale} shown={plan.limits.morePools} />
+          </Suspense>
+          <Suspense fallback={null}>
+            <CurvePoolsCard chainKey={chain.key} address={checksummed} locale={locale} shown={plan.limits.morePools} />
           </Suspense>
         </>
       )}

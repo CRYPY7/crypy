@@ -97,6 +97,42 @@ Last updated: 2026-12-07
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
 
+## Phase 3 step 8a: Curve pools (F-105, Free, limited) 2026-12-07 (branch `next-features`, local, not pushed)
+
+- **What it does:**
+  - **Prices:** tokens that no Uniswap v2 / v3 / v4 or PancakeSwap pool could price now get a price from Curve. This
+    is round 4 of the price engine and runs only for tokens still without a price. For example, crvUSD on Ethereum
+    is now priced from its Curve pools.
+  - **Token page, Market tab:** a new "Curve pools" card. It lists the token's pools against stablecoins, the wrapped
+    coin or the coin, with the pool's name from Curve's registry, the price and the tested depth. The card is shown
+    only when Curve lists pools for the token.
+- **How:**
+  - Curve's official AddressProvider names each network's MetaRegistry (entry 7, read once a day).
+  - A live check found registries on all 8 networks: Ethereum 2,522 pools, BNB Chain 452, Base 1,178, Arbitrum 689,
+    Polygon 1,667, Optimism 237, Avalanche 59, Linea 0.
+  - The registry gives the pools holding the token and a quote coin (up to 3 per coin) and their coin indices. Pools
+    reached only through a base pool are left out.
+  - Each pool is asked what selling $1,000 of the quote coin gets; that is the price. The pool's own `get_dy` is used,
+    in whichever of its two forms the pool answers.
+  - Sales of $5,000, $50,000 and $500,000 test the depth, as for Uniswap v4: the largest sale losing less than 5%.
+- **Honesty:**
+  - Anyone can create a Curve pool, and the pool's creator chooses its name. The card says so.
+  - Statuses shown: priced, too thin, didn't answer a $1,000 test sale (empty or closed pool), or couldn't be tested
+    just now.
+- **Level: Free, limited.** Free plans list 3 pools and Pro lists up to 10. The plan limit is now `morePools`
+  (renamed from `v4Pools`, which was never pushed). Its Pro page row reads "Uniswap v4 and Curve pools listed, each"
+  in all 7 languages.
+- **API cost:** no paid API. One AddressProvider read per network a day. For the card: 4 to 5 multicalls, cached
+  10 minutes. For prices: the same reads, only for tokens no other pool priced.
+- **Tests:**
+  - Unit `curve.test.ts` (4, fixed answers): candidates, base-pool routes skipped, the get_dy form, price and depth,
+    list order.
+  - Live `curve-live.test.ts` (3, all passed): registries on 8 networks; stETH, crvUSD, CRV and WBTC priced from Curve
+    alone within 1.7% of the other pools; stETH's pool list (the ETH pools priced at $500,000 depth).
+  - e2e `token-market.spec.ts`: stETH's Curve pools (Pro up to 10, the first one priced), and free plans see at most 3.
+- **Checks run:** typecheck, lint, unit (1,260 passed), build, e2e token-market + foundation + languages + pro +
+  plan-limits (92 passed). CSS unchanged at 84,478 bytes.
+
 ## Release check of `next-features` against `origin/main` 2026-12-07 (local, not pushed)
 
 - **Checks run (final, on the fixed code):** unit 1,256 passed (162 live tests skipped), build passed, full e2e on
