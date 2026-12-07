@@ -1669,6 +1669,30 @@ current)` (lib/security/control-history.ts, pure) halves the range between block
 - **QR reader** (F-213): `lib/search/qr-address.ts` (pure) + `components/search/qr-scanner.tsx` (BarcodeDetector,
   next/dynamic from `universal-search.tsx`).
 
+## 12zzd. Phase 3 data features (branch `next-features`, 2026-12-07; local, not deployed)
+
+- **Daily closing prices** (foundation A): tables `daily_prices` (chain, token or `native`, day, usd or null,
+  source, block) and `day_blocks` (chain, day, last block), migration `0018_daily_prices` (two new tables, applied on
+  connect like the others). `server/services/daily-prices.ts` (`dailyPrices`, `dayCloseBlock`, at most `maxReads` new
+  days per call, the rest `pending`) → adapter `getDayCloseBlock` / `getPricesAtBlock`
+  (`server/chains/evm/daily-prices.ts`, the live price method at an old block on `oldStateClient`). Shared by
+  everyone; prices are always read with decimals from the chain, never with decimals a visitor sent.
+- **Portfolio history** (F-095) and **realized profit and loss** (F-097): `POST /api/v1/address/{address}/history`
+  and `/realized` → `server/services/portfolio-history.ts` / `realized-pnl.ts` (15-minute in-memory caches, run on
+  `runHeavy("portfolio")`). Same-origin only, zod-checked bodies, `planChains` for the network, the plan's
+  `portfolioHistoryDays` / `realizedPnlDays` checked on the server (`locked` otherwise). `archiveLimiter`: 60 a
+  minute and 2,000 a day per visitor. Wallet addresses are never saved.
+- **CSV buy prices** (F-102, F-240): `lib/portfolio/buy-import.ts`, browser only (the file never leaves the
+  browser): 1 MB, 5,000 rows, 50 assets; files that look like they hold a recovery phrase or name a private key are
+  refused.
+- **Large transfers** (F-125) and their alert (F-126): `server/chains/evm/large-transfers.ts` → `cachedLargeTransfers`
+  → `LargeTransfersCard` (Market tab, rows and pages by plan); the alert is Pro only, checked when saving
+  (`server/services/watchlist.ts`) and again by the checker each round (`largeAllowed`).
+- **Uniswap v4** (F-105): `server/chains/evm/uniswap-v4.ts` (deployments, pool ids, ABIs), `v4-prices.ts` (round 3 of
+  the price engine for tokens still unpriced; hook-free standard pools only; depth from V4Quoter probes in small
+  batches), `v4-pools.ts` (a token's pools) → `cachedV4Pools` (10 minutes) → `V4PoolsCard`. Pools with hooks are
+  labelled and never priced. Plan limit `v4Pools`.
+
 ## 13. Performance budget
 
 Rules added in M9 (accessibility and speed):

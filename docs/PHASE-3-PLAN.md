@@ -1,6 +1,6 @@
 # CRYPY — Phase 3 plan: the bigger data features
 
-Written 2026-12-07 on branch `next-features`. **This is a plan only: nothing in it is built.** It updates Phase 3 of
+Written 2026-12-07 on branch `next-features`. **Status (2026-12-07, evening):** foundation A (CRYPY's own archive reads, no DefiLlama), steps 1, 3, 4, 5, 6 and 7 are built on `next-features` (local, not deployed; see PROGRESS.md). opBNB, .bnb names and the indexer (B) were skipped by the owner's choice. The text below is the original plan. It updates Phase 3 of
 the doc "CRYPY — Full roadmap: now, next and later" (2026-12-05) and the "Stage L — later" list in
 DEVELOPMENT_ROADMAP.md. It also takes into account what has been built since then. Every feature still needs a short
 usefulness check and the owner's approval before it is built, as the standing rule says.
@@ -23,13 +23,13 @@ usefulness check and the owner's approval before it is built, as the standing ru
 
 ## Already done since the 2026-12-05 list
 
-| Item in the old Phase 3 list | Status |
-|---|---|
-| More EVM chains: Optimism, Avalanche, Linea (X-18) | ✅ Built 2026-12-04 (prices, gas pages, payments, lockers) |
-| Aerodrome prices on Base (X-14) | ✅ Built 2026-12-04 (Solidly-style pairs and Slipstream pools) |
-| All pools of a token (F-105) | 🟡 Mostly built: the Market tab finds up to 8 pools on the exchanges CRYPY reads, and Pool lookup reads any v2 or v3 pool. Still missing: Uniswap v4, Curve and Balancer pools (see 7) |
-| Top holders (F-065) | ✅ Built 2026-12-05. It provides the data the whale list (4) needs |
-| More lockers (X-13: GemPad, Mudra, DXLock) | ⛔ Still blocked: no official contract addresses are published (see 10) |
+| Item in the old Phase 3 list                       | Status                                                                                                                                                                                 |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| More EVM chains: Optimism, Avalanche, Linea (X-18) | ✅ Built 2026-12-04 (prices, gas pages, payments, lockers)                                                                                                                             |
+| Aerodrome prices on Base (X-14)                    | ✅ Built 2026-12-04 (Solidly-style pairs and Slipstream pools)                                                                                                                         |
+| All pools of a token (F-105)                       | 🟡 Mostly built: the Market tab finds up to 8 pools on the exchanges CRYPY reads, and Pool lookup reads any v2 or v3 pool. Still missing: Uniswap v4, Curve and Balancer pools (see 7) |
+| Top holders (F-065)                                | ✅ Built 2026-12-05. It provides the data the whale list (4) needs                                                                                                                     |
+| More lockers (X-13: GemPad, Mudra, DXLock)         | ⛔ Still blocked: no official contract addresses are published (see 10)                                                                                                                |
 
 ## Two shared foundations (decide these first)
 
@@ -253,20 +253,20 @@ Several features need the same two pieces. Building each piece once keeps the co
 
 ## Summary table
 
-| # | Feature | Level | Main source | Cost per use | Effort (days) |
-|---|---|---|---|---|---|
-| 1 | Holder charts (F-066, F-067) | Free headline, charts Pro or credit | Holder Snapshot replay | none extra | 2 |
-| 2 | .bnb names (F-251) | Free | SPACE ID contracts | 2–3 calls, cached | 1 |
-| 3 | Counterparties and contract usage (F-013, F-012) | Free top 3, full list Pro | Activity transfer pages | 120–2,400 CU | 2–3 |
-| 4 | Large transfers, alerts, whales (F-125, F-126, F-127) | Free limited, alerts Pro | Token transfers, Watchlist checker | 120–360 CU; alerts ongoing | 3–4 |
-| A | Daily price history (foundation) | — | DefiLlama (terms check) or own archive reads | once per token and day | 2 |
-| 5 | Portfolio history (F-095) | Pro, 7-day free preview | Wallet transfers + A | 500–1,500 CU per wallet once | 4–5 |
-| 6 | Realized profit and loss (F-097); CSV buy prices (F-102, F-240) | Pro; CSV Free | Wallet swaps + A; browser | like 5; CSV none | 4–5; CSV 1 |
-| 7 | More pool designs (Uniswap v4, Curve, Balancer) | Free limited | Each design's contracts | a few calls, cached | 2–3 for v4 |
-| B | Indexer (foundation) | — | Free nodes, own database | grows with traffic | 4–6 |
-| 8 | Token Market Stage 2; full My pools list | Pro for long history | B | grows with traffic | 1–2 weeks incl. B |
-| 9 | opBNB | Pro network | Free public nodes | like other networks | 1–2 |
-| 10 | More lockers (X-13) | Free | Locker contracts | a few calls | ½ each, blocked |
+| #   | Feature                                                         | Level                               | Main source                                  | Cost per use                 | Effort (days)     |
+| --- | --------------------------------------------------------------- | ----------------------------------- | -------------------------------------------- | ---------------------------- | ----------------- |
+| 1   | Holder charts (F-066, F-067)                                    | Free headline, charts Pro or credit | Holder Snapshot replay                       | none extra                   | 2                 |
+| 2   | .bnb names (F-251)                                              | Free                                | SPACE ID contracts                           | 2–3 calls, cached            | 1                 |
+| 3   | Counterparties and contract usage (F-013, F-012)                | Free top 3, full list Pro           | Activity transfer pages                      | 120–2,400 CU                 | 2–3               |
+| 4   | Large transfers, alerts, whales (F-125, F-126, F-127)           | Free limited, alerts Pro            | Token transfers, Watchlist checker           | 120–360 CU; alerts ongoing   | 3–4               |
+| A   | Daily price history (foundation)                                | —                                   | DefiLlama (terms check) or own archive reads | once per token and day       | 2                 |
+| 5   | Portfolio history (F-095)                                       | Pro, 7-day free preview             | Wallet transfers + A                         | 500–1,500 CU per wallet once | 4–5               |
+| 6   | Realized profit and loss (F-097); CSV buy prices (F-102, F-240) | Pro; CSV Free                       | Wallet swaps + A; browser                    | like 5; CSV none             | 4–5; CSV 1        |
+| 7   | More pool designs (Uniswap v4, Curve, Balancer)                 | Free limited                        | Each design's contracts                      | a few calls, cached          | 2–3 for v4        |
+| B   | Indexer (foundation)                                            | —                                   | Free nodes, own database                     | grows with traffic           | 4–6               |
+| 8   | Token Market Stage 2; full My pools list                        | Pro for long history                | B                                            | grows with traffic           | 1–2 weeks incl. B |
+| 9   | opBNB                                                           | Pro network                         | Free public nodes                            | like other networks          | 1–2               |
+| 10  | More lockers (X-13)                                             | Free                                | Locker contracts                             | a few calls                  | ½ each, blocked   |
 
 ## Recommended order
 

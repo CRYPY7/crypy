@@ -97,6 +97,45 @@ Last updated: 2026-12-07
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
 
+## Release check of `next-features` against `origin/main` 2026-12-07 (local, not pushed)
+
+- **Checks run (final, on the fixed code):** unit 1,256 passed (162 live tests skipped), build passed, full e2e on
+  port 3200: 619 passed, 35 skipped, none failed (7.1 minutes). CSS 84,478 bytes. A baseline run before the fixes
+  also passed (unit 1,254, e2e 618).
+- **Migration 0018** (`0018_daily_prices`): only adds two tables (`daily_prices`, `day_blocks`) and their unique
+  indexes. No existing table changes. It runs automatically when the server first connects to the database (Drizzle
+  migrator in `server/db/client.ts`, both PostgreSQL and PGlite). The journal order is correct (index 18, after 0017).
+- **Security review of the Phase 3 commits** (df5a67b to a001e6b):
+  - **Fixed: shared prices could use decimals sent by a visitor.** Portfolio history passed the token decimals from
+    the request body into the daily-price reads, which are saved for everyone. Wrong decimals could have saved a
+    wrong price for a token and day. The reads now take decimals from the chain. The 15-minute answer cache is also
+    keyed by the decimals sent.
+  - **Fixed: no daily cap on the archive endpoints.** Portfolio history and realized profit and loss shared the
+    Portfolio limiter (60 a minute, no daily cap). They now have their own limiter: 60 a minute and 2,000 a day per
+    visitor.
+  - **Checked, no change needed:**
+    - Both new APIs accept same-origin requests only. Bodies are checked with zod: addresses, at most 60 tokens,
+      at most 50 own wallets, and a body size limit.
+    - The network is checked against the plan on the server, and so are longer periods (`locked` otherwise).
+    - Every call has a fixed cost cap: at most 60 new price days, 53 balance reads and 1 to 3 transfer pages.
+    - Wallet addresses are never saved, only kept in 15-minute memory caches. The new tables hold tokens, days and
+      blocks only.
+    - Large transfers and Uniswap v4 pools are limited by plan on the server and run behind the page limiter.
+    - The large-transfer alert is checked as Pro when it is saved and again by the checker every round.
+    - Holder charts are only sent with the full holder list.
+    - "My pools" reads at most 10 created tokens and 50 locks.
+    - The CSV import never leaves the browser. It has a size check before reading, row and asset caps, a linear
+      parser, and a refusal of files that look like they hold a recovery phrase or private key.
+- **Production settings:** the only new one is `TOKEN_CREATOR_TESTNETS=on` (already in `.env.example`). Archive reads
+  use the existing `ALCHEMY_API_KEY`; nothing else is new. `BSC_RPC_URL` and `ETH_RPC_URL` appear only in the
+  fork tests.
+- **Archive access:** checked live with the Alchemy key on the owner's PC. It read balances 100,000 and 5,000,000
+  blocks back on all 8 networks (Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche, Linea). The
+  server's own key was not visible from here. If it is a different key or app, those networks must be enabled on it.
+  If old state can't be read, Portfolio history and realized profit and loss say past balances can't be read right
+  now; nothing breaks.
+- **Docs:** ARCHITECTURE.md section 12zzd (Phase 3 data features); the Phase 3 plan now says what was built.
+
 ## Phase 3 step 7: Uniswap v4 pools (F-105, Free, limited) 2026-12-07 (branch `next-features`, local, not pushed)
 
 - **What it does:**
