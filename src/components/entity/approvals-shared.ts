@@ -14,3 +14,17 @@ export function fill(text: string, vars: Record<string, string | number>): strin
 
 /** Long NFT item ids (some collections use hashes as ids) are shortened for display. */
 export const shortItemId = (id: string) => (id.length > 12 ? `${id.slice(0, 6)}…${id.slice(-4)}` : id);
+
+/**
+ * The plain-words line under an approval's spender (X-15 Permit2, F-158 approve-all), as a message key: what this
+ * kind of permission lets the spender do. `permit2` lists the Permit2 deployments (lower case). Texts only, no reads.
+ */
+export function approvalNoteKey(
+  kind: "token" | "nft-all" | "nft-one" | "permit2",
+  spender: string,
+  permit2: readonly string[],
+): "permit2Note" | "permit2HubNote" | null {
+  if (kind === "permit2") return "permit2Note";
+  if (kind === "token" && permit2.includes(spender.toLowerCase())) return "permit2HubNote";
+  return null;
+}

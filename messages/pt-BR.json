@@ -4776,7 +4776,9 @@
         "batchFeeNotReported": "O lote foi concluído, mas não conseguimos registrar a taxa agora. Você não precisa fazer mais nada.",
         "batchTestFailed": "A revogação {n} falhou no teste, então nada foi enviado e nenhuma taxa foi cobrada.",
         "batchFailed": "O lote não foi concluído, então nada mudou e nenhuma taxa foi cobrada. Você pode tentar de novo ou revogar uma de cada vez.",
-        "batchRejected": "Você rejeitou a solicitação na sua carteira. Nada foi enviado, nenhuma taxa foi cobrada e as aprovações não mudaram."
+        "batchRejected": "Você rejeitou a solicitação na sua carteira. Nada foi enviado, nenhuma taxa foi cobrada e as aprovações não mudaram.",
+        "permit2Note": "Dado pelo Permit2, muitas vezes com uma assinatura: este gastador pode tirar até esta quantia de {symbol} da sua carteira sem pedir de novo.",
+        "permit2HubNote": "Esta é a aprovação ao próprio Permit2. Apps para os quais você assina uma mensagem do Permit2 podem então gastar seu {symbol}. Revogá-la interrompe todos eles para este token."
       }
     },
     "activity": {

@@ -4776,7 +4776,9 @@
         "batchFeeNotReported": "Parti gerçekleşti ancak ücreti şu anda kaydedemedik. Sizin başka bir şey yapmanız gerekmiyor.",
         "batchTestFailed": "{n}. iptal testi geçemedi, bu yüzden hiçbir şey gönderilmedi ve ücret alınmadı.",
         "batchFailed": "Parti gerçekleşmedi, bu yüzden hiçbir şey değişmedi ve ücret alınmadı. Tekrar deneyebilir veya tek tek iptal edebilirsiniz.",
-        "batchRejected": "İsteği cüzdanınızda reddettiniz. Hiçbir şey gönderilmedi, ücret alınmadı ve onaylar değişmedi."
+        "batchRejected": "İsteği cüzdanınızda reddettiniz. Hiçbir şey gönderilmedi, ücret alınmadı ve onaylar değişmedi.",
+        "permit2Note": "Permit2 üzerinden, çoğu zaman bir imzayla verildi: bu harcayıcı cüzdanınızdan bu miktara kadar {symbol} alabilir, tekrar sormadan.",
+        "permit2HubNote": "Bu, Permit2'nin kendisine verilen onaydır. Permit2 mesajı imzaladığınız uygulamalar {symbol} tokeninizi harcayabilir. İptal etmek bu token için hepsini durdurur."
       }
     },
     "activity": {

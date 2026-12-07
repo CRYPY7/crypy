@@ -4776,7 +4776,9 @@
         "batchFeeNotReported": "El lote se completó, pero no pudimos registrar la comisión ahora. No necesitas hacer nada más.",
         "batchTestFailed": "La revocación {n} falló su prueba, así que no se envió nada ni se cobró comisión.",
         "batchFailed": "El lote no se completó, así que nada cambió y no se cobró comisión. Puedes intentarlo de nuevo o revocar de una en una.",
-        "batchRejected": "Rechazaste la solicitud en tu billetera. No se envió nada, no se cobró comisión y las aprobaciones no cambiaron."
+        "batchRejected": "Rechazaste la solicitud en tu billetera. No se envió nada, no se cobró comisión y las aprobaciones no cambiaron.",
+        "permit2Note": "Dado a través de Permit2, a menudo con una firma: este gastador puede tomar hasta esta cantidad de {symbol} de tu wallet sin volver a pedirlo.",
+        "permit2HubNote": "Esta es la aprobación al propio Permit2. Las apps a las que firmes un mensaje de Permit2 pueden gastar tu {symbol}. Revocarla las detiene a todas para este token."
       }
     },
     "activity": {

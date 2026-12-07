@@ -13,7 +13,7 @@ import { MAX_BATCH_REVOKES } from "@/wallets/evm/batch-revoke";
 import type { ApprovalsReport } from "@/server/services/approvals";
 import type { RevokeRequest } from "@/wallets/types";
 import { useWallet } from "@/wallets/wallet-root";
-import { type ApprovalsChainInfo, type ApprovalsStrings, fill, shortItemId } from "./approvals-shared";
+import { type ApprovalsChainInfo, type ApprovalsStrings, approvalNoteKey, fill, shortItemId } from "./approvals-shared";
 import { CheckingNotice, NotCheckedNotice, SavedNotice } from "./freshness";
 import { BatchRevokeDialog } from "./batch-revoke-dialog";
 import { RevokeDialog, type RevokeTarget } from "./revoke-dialog";
@@ -539,6 +539,7 @@ function ApprovalRow({
           ? s.spenderUnreadable
           : (r.spender.name ?? s.spenderContract);
   const permit2Name = PERMIT2_NAMES[r.permit2?.toLowerCase() ?? ""] ?? "Permit2";
+  const note = approvalNoteKey(r.kind, r.spender.address, Object.keys(PERMIT2_NAMES));
   const spenderTitle =
     r.kind === "permit2" ? fill(s.viaPermit2!, { permit2: permit2Name, name: spenderKind! }) : spenderKind;
   const riskLabel = {
@@ -612,6 +613,7 @@ function ApprovalRow({
             {r.unused && <Badge className="bg-muted text-muted-foreground">{s.badgeUnused}</Badge>}
             {r.spamToken && <Badge className="bg-muted text-muted-foreground">{s.badgeSpam}</Badge>}
           </span>
+          {note && <span className="text-xs text-muted-foreground">{fill(s[note]!, { symbol: r.token.symbol })}</span>}
           {!r.spender.name && r.spender.goplusName && (
             <span className="text-xs text-muted-foreground">{fill(s.goplusName!, { name: r.spender.goplusName })}</span>
           )}
