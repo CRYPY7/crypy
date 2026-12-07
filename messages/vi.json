@@ -3068,7 +3068,9 @@
         "totalChain": "Tổng giá trị · {chain}",
         "unpricedGroup": "{count, plural, one {# token không có giá đáng tin cậy} other {# token không có giá đáng tin cậy}}",
         "moreNotListed": "{count, plural, one {Còn # mục không được liệt kê ở đây để trang chạy nhanh.} other {Còn # mục không được liệt kê ở đây để trang chạy nhanh.}}",
-        "unpricedNote": "Các token này không có pool DEX đủ sâu để có giá đáng tin cậy, nên không được tính vào tổng. Phần lớn token lạ được gửi tới ví mà không ai yêu cầu đều vô giá trị hoặc là lừa đảo: đừng cố bán chúng trên các trang lạ."
+        "unpricedNote": "Các token này không có pool DEX đủ sâu để có giá đáng tin cậy, nên không được tính vào tổng. Phần lớn token lạ được gửi tới ví mà không ai yêu cầu đều vô giá trị hoặc là lừa đảo: đừng cố bán chúng trên các trang lạ.",
+        "exportCsv": "Tải số dư (CSV)",
+        "proTag": "Pro"
       },
       "lookupAnyway": "Vẫn tra cứu",
       "identity": {

@@ -3068,7 +3068,9 @@
         "totalChain": "总价值 · {chain}",
         "unpricedGroup": "{count, plural, one {# 个没有可靠价格的代币} other {# 个没有可靠价格的代币}}",
         "moreNotListed": "{count, plural, one {为保持页面速度，另有 # 个未列出。} other {为保持页面速度，另有 # 个未列出。}}",
-        "unpricedNote": "这些代币没有足够深的 DEX 池子来提供可靠价格，因此不计入总额。大多数未经请求发送到钱包的陌生代币毫无价值或是骗局：不要尝试在陌生网站上卖出它们。"
+        "unpricedNote": "这些代币没有足够深的 DEX 池子来提供可靠价格，因此不计入总额。大多数未经请求发送到钱包的陌生代币毫无价值或是骗局：不要尝试在陌生网站上卖出它们。",
+        "exportCsv": "下载余额（CSV）",
+        "proTag": "Pro"
       },
       "lookupAnyway": "仍然查询",
       "identity": {

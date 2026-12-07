@@ -3068,7 +3068,9 @@
         "totalChain": "Toplam değer · {chain}",
         "unpricedGroup": "{count, plural, one {Güvenilir fiyatı olmayan # token} other {Güvenilir fiyatı olmayan # token}}",
         "moreNotListed": "{count, plural, one {Sayfanın hızlı olması için # tane daha burada listelenmedi.} other {Sayfanın hızlı olması için # tane daha burada listelenmedi.}}",
-        "unpricedNote": "Bu tokenların güvenilir fiyat için yeterince derin bir DEX havuzu yok, bu yüzden toplama dahil edilmez. İstenmeden cüzdanlara gönderilen bilinmeyen tokenların çoğu değersizdir veya dolandırıcılıktır: bunları bilinmeyen sitelerde satmaya çalışmayın."
+        "unpricedNote": "Bu tokenların güvenilir fiyat için yeterince derin bir DEX havuzu yok, bu yüzden toplama dahil edilmez. İstenmeden cüzdanlara gönderilen bilinmeyen tokenların çoğu değersizdir veya dolandırıcılıktır: bunları bilinmeyen sitelerde satmaya çalışmayın.",
+        "exportCsv": "Bakiyeleri indir (CSV)",
+        "proTag": "Pro"
       },
       "lookupAnyway": "Yine de ara",
       "identity": {

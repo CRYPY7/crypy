@@ -3068,7 +3068,9 @@
         "totalChain": "Valor total · {chain}",
         "unpricedGroup": "{count, plural, one {# token sem preço confiável} other {# tokens sem preço confiável}}",
         "moreNotListed": "{count, plural, one {Mais # não aparece aqui, para manter a página rápida.} other {Mais # não aparecem aqui, para manter a página rápida.}}",
-        "unpricedNote": "Estes tokens não têm um pool DEX profundo o bastante para um preço confiável, então não entram no total. A maioria dos tokens desconhecidos enviados a carteiras sem pedir não vale nada ou é golpe: não tente vendê-los em sites desconhecidos."
+        "unpricedNote": "Estes tokens não têm um pool DEX profundo o bastante para um preço confiável, então não entram no total. A maioria dos tokens desconhecidos enviados a carteiras sem pedir não vale nada ou é golpe: não tente vendê-los em sites desconhecidos.",
+        "exportCsv": "Baixar saldos (CSV)",
+        "proTag": "Pro"
       },
       "lookupAnyway": "Pesquisar mesmo assim",
       "identity": {

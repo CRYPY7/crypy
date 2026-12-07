@@ -12,6 +12,9 @@ import { ChainScopeBar } from "@/components/entity/chain-scope";
 import { DelegationNotices } from "@/components/entity/delegation";
 import { SafeCards } from "@/components/entity/safe-multisig";
 import { TimelockCards } from "@/components/entity/timelock";
+import { HoldingsExport } from "@/components/entity/holdings-export";
+import { ProLockedLink } from "@/components/plans/pro-locked";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { SavedSuspiciousCard } from "@/components/entity/saved-suspicious";
 import { EntityHeader, EntitySkeleton, Notice } from "@/components/entity/entity-parts";
 import { CheckingNotice, FreshLine, NotCheckedNotice, SavedNotice, SavedTag } from "@/components/entity/freshness";
@@ -366,6 +369,26 @@ async function AddressContent({
             </span>
           </Notice>
         ))}
+
+      {shownOverview.chains.length > 0 && (
+        <div className="flex justify-end" data-testid="holdings-export">
+          {plan.limits.richExports ? (
+            <HoldingsExport
+              address={result.address}
+              chains={shownOverview.chains}
+              label={t("entity.address.balances.exportCsv")}
+            />
+          ) : (
+            <ProLockedLink
+              href={localePath(locale, "/pro")}
+              label={t("entity.address.balances.exportCsv")}
+              badge={t("entity.address.balances.proTag")}
+              className={buttonVariants({ variant: "outline", size: "sm" })}
+              testId="holdings-csv-pro"
+            />
+          )}
+        </div>
+      )}
 
       {shownOverview.chains.length > 0 && (
         <TotalValue
