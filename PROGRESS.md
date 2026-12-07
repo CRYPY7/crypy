@@ -70,7 +70,14 @@ Last updated: 2026-12-06
 | Token Creator and Token Lock (TC-1, BNB Chain, Ethereum) | 🟡 Built 2026-12-05/06 on branch `token-creator` (local): contracts tested, site ready; mainnet deploy by the owner |
 | Token Creator and Token Lock TC-2 (Base, Arbitrum)       | 🟡 Prepared 2026-12-06 (local): hidden until deployed; fees await the owner; Polygon blocked by the fee cap         |
 
-## Roadmap batches 2A and 2B 2026-12-07 (branch `next-features`, local only; nothing pushed or deployed)
+## Live on crypy.org 2026-12-07
+
+- The owner pushed `token-creator` and `next-features`, fast-forwarded `main` to 8764188 and ran `update.sh`
+  (GitHub's build, no gap). Migrations 0014–0017 ran on start. VAPID keys set on the server; the owner's browser
+  notification test worked. Rollback point: 57df994. Token Creator and Token Lock pages are public but stay off
+  (no main-network contracts; test networks off).
+
+## Roadmap batches 2A and 2B 2026-12-07 (branch `next-features`, pushed and live 2026-12-07)
 
 From the published roadmap "CRYPY — Full roadmap: now, next and later". One commit each.
 
