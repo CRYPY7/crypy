@@ -116,6 +116,12 @@ Last updated: 2026-12-07
   - the values, a dry run, the gas estimate, the deploy command and `cast` checks;
   - the site switch: filling the `bsc` row makes the tools live on their own;
   - the `.env.local` values, emergencies, and a later move to a Safe.
+- No hardware wallet (owner, 2026-12-07). MAINNET-LAUNCH.md now deploys from a fresh, single-use deployer:
+  - created with `cast wallet new crypy-bsc-deployer --eoa`, straight into an encrypted keystore, so the key is never shown or typed;
+  - funded with 0.01 BNB from 0xEa59…;
+  - dry run, then deploy, both with `--account crypy-bsc-deployer`;
+  - `cast` checks that the deployer holds no timelock role;
+  - the leftover BNB is sent back to 0xEa59…, and the deployer is abandoned.
 - Gas estimate: a dry run against BNB Chain on 2026-12-07 (simulation only, nothing sent) estimated 18.4M gas (forge estimate, with its 30% margin), about 0.00092 BNB at 0.05 gwei.
 - Checks: typecheck, lint and unit tests (1,183 passed) all pass. The build passes. e2e for token-creator, token-lock, add-liquidity and foundation: 48 passed.
 

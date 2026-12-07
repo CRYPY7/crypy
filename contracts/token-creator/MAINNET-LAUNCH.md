@@ -48,12 +48,32 @@ Keep this wallet on a hardware device if you can.
       forge build
       forge test
       ```
-- [ ] **Decide which wallet sends the deploy (the deployer).** It pays the gas, and it owns nothing afterwards: every role goes to the timelock and to `0xEa59…7bb`.
-  - **Best: a hardware wallet account** (Ledger or Trezor). On a Ledger, open the Ethereum app and allow blind signing, which contract deployment needs. The same app signs for BNB Chain. The commands below use `--ledger`; for a Trezor, use `--trezor` instead.
-  - The deployer can be `0xEa59…7bb` itself, if that wallet is on a hardware device.
-  - **If you have no hardware wallet: stop and ask first.** Do not use a private key or the keystore (`--account`) on mainnet.
-- [ ] **Put gas money in the deployer: at least 0.01 BNB.** The dry run needs about 0.001 BNB at today's price (section 3).
-      `0xEa59…7bb` held about 0.0132 BNB on 2026-12-07.
+- [ ] **Create a fresh, single-use deployer wallet.**
+  - The deployer only pays the gas. Afterwards it owns nothing and controls nothing: every role goes to the timelock and to `0xEa59…7bb`.
+  - You have no hardware wallet, so Foundry creates this wallet directly inside an encrypted file (a keystore) on your PC.
+  - Its key is never shown, typed, pasted or exported, and it never comes from MetaMask.
+  - Use a name different from `crypy-testnet`:
+      ```powershell
+      cast wallet new crypy-bsc-deployer --eoa
+      ```
+  - Foundry asks for a password twice, in a hidden prompt.
+    - Choose a **strong** password you have not used anywhere else.
+    - Type it only into that prompt, never into a file, a variable or a chat.
+  - It prints only the new **address** and the keystore file path (in `~\.foundry\keystores\`).
+    If a private key is ever printed, stop: don't use that wallet, and ask.
+  - Check the name and the address (the second line asks for the password):
+      ```powershell
+      cast wallet list
+      cast wallet address --account crypy-bsc-deployer
+      ```
+- [ ] **Fund it from `0xEa59…7bb` with 0.01 BNB** on BNB Chain (not BNB Beacon Chain or opBNB), from MetaMask or Trust Wallet as a normal send.
+  - The deploy needs about 0.001 BNB at today's price (section 3). The rest comes back in section 5.
+  - `0xEa59…7bb` held about 0.0132 BNB on 2026-12-07.
+  - Check that it arrived:
+      ```powershell
+      cast balance <deployer address> --ether --rpc-url https://bsc-dataseed.bnbchain.org
+      ```
+- [ ] Alternative, only if you later have a Ledger or Trezor: use `--ledger` (or `--trezor`) in place of `--account crypy-bsc-deployer` in sections 2 and 4.
 
 ## 1. Set the values (same PowerShell window)
 
@@ -63,7 +83,7 @@ $env:CRYPY_TREASURY = "0xEa59C9588E41ab0A654AA26d6849388fB597e7bb"    # receives
 $env:CRYPY_PASS_SIGNER = "0x0000000000000000000000000000000000000000" # Pro passes off at launch
 $env:CRYPY_DAILY_LIMIT = "20"                                         # 20 new tokens per factory per UTC day
 $env:ALLOW_EOA_TREASURY = "1"                                         # your choice: a plain wallet, not a Safe
-$env:DEPLOYER = "0x..."                                               # the hardware wallet address that pays the gas
+$env:DEPLOYER = "0x..."                                               # the NEW deployer address from section 0 (not 0xEa59…)
 ```
 
 Only the exact value `1` turns the plain-wallet mode on. Without it, the script stops with "CRYPY_SAFE must be a deployed Safe".
@@ -89,8 +109,10 @@ Pro users pay half, through a pass. Passes are off at launch.
 ## 2. Dry run (simulation only, nothing is sent)
 
 ```powershell
-forge script script/DeployCrypyFactories.s.sol --rpc-url https://bsc-dataseed.bnbchain.org --ledger --sender $env:DEPLOYER
+forge script script/DeployCrypyFactories.s.sol --rpc-url https://bsc-dataseed.bnbchain.org --account crypy-bsc-deployer --sender $env:DEPLOYER
 ```
+
+It asks for the keystore password (hidden prompt). Nothing is sent without `--broadcast`.
 
 - [ ] It ends with `SIMULATION COMPLETE` and no error.
 - [ ] It prints five `WARNING:` lines naming `0xEa59C9588E41ab0A654AA26d6849388fB597e7bb` as guardian, proposer, executor and fee receiver.
@@ -124,10 +146,10 @@ Per transaction (estimate, with margin):
 ## 4. Deploy
 
 ```powershell
-forge script script/DeployCrypyFactories.s.sol --rpc-url https://bsc-dataseed.bnbchain.org --ledger --sender $env:DEPLOYER --broadcast --verify --verifier sourcify
+forge script script/DeployCrypyFactories.s.sol --rpc-url https://bsc-dataseed.bnbchain.org --account crypy-bsc-deployer --sender $env:DEPLOYER --broadcast --verify --verifier sourcify
 ```
 
-- [ ] Confirm each of the 4 transactions on the hardware wallet screen.
+- [ ] Type the keystore password when asked. Forge then sends the 4 transactions one after another.
 - [ ] If the run hangs on a tiny tip, stop it (Ctrl+C) and run the same command with `--resume --legacy --with-gas-price 0.1gwei` added.
       `--resume` continues the same run and does not deploy twice.
 - [ ] The run prints the 4 addresses at the end. Copy them, together with the 4 transaction hashes, from
@@ -165,9 +187,11 @@ cast call $tl "getMinDelay()(uint256)" --rpc-url $rpc   # 172800 (48 hours)
 cast call $tl "hasRole(bytes32,address)(bool)" 0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1 $w --rpc-url $rpc   # PROPOSER: true
 cast call $tl "hasRole(bytes32,address)(bool)" 0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63 $w --rpc-url $rpc   # EXECUTOR: true
 cast call $tl "hasRole(bytes32,address)(bool)" 0x0000000000000000000000000000000000000000000000000000000000000000 $env:DEPLOYER --rpc-url $rpc   # ADMIN for the deployer: false
+cast call $tl "hasRole(bytes32,address)(bool)" 0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1 $env:DEPLOYER --rpc-url $rpc   # PROPOSER for the deployer: false
+cast call $tl "hasRole(bytes32,address)(bool)" 0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63 $env:DEPLOYER --rpc-url $rpc   # EXECUTOR for the deployer: false
 ```
 
-- [ ] Every value matches.
+- [ ] Every value matches. The deployer appears nowhere: it is not the owner, guardian, treasury or a timelock role.
 - [ ] All 4 receipts show status 1.
 - [ ] On sourcify.dev, the timelock, both factories and the lock show **exact match**.
       The two template code stores can't be verified there. That is expected, because they hold raw template bytes, not a compiled contract.
@@ -176,6 +200,20 @@ cast call $tl "hasRole(bytes32,address)(bool)" 0x0000000000000000000000000000000
   1. Call `setCreationPaused(true)` on the standard factory (on BscScan's "Write Contract" page, or with your wallet).
   2. Check that the create page says new tokens are paused.
   3. Set it back to `false`.
+
+### Send the deployer's leftover BNB back, then abandon it
+
+Do this only after every check above passes. The deployer controls nothing, so once it is empty it can be forgotten.
+
+```powershell
+$bal = [bigint](cast balance $env:DEPLOYER --rpc-url $rpc)
+$value = $bal - [bigint]21000 * [bigint]100000000   # balance minus the gas for one plain send at 0.1 gwei
+cast send $w --value $value --gas-limit 21000 --gas-price 0.1gwei --legacy --account crypy-bsc-deployer --rpc-url $rpc
+cast balance $env:DEPLOYER --ether --rpc-url $rpc   # 0.000000000000000000 (or a few wei)
+```
+
+- [ ] The leftover arrived at `0xEa59…7bb`.
+- [ ] Optional: delete `~\.foundry\keystores\crypy-bsc-deployer`. Never reuse this deployer for Ethereum: make a new one for each chain's launch.
 
 ## 6. Switch the site on (a normal release)
 
@@ -306,7 +344,7 @@ Uniswap v2), in case you decide to change the contracts later.
      there. Liquidity can be tested on BSC testnet or Sepolia.
 2. Put the addresses and deploy blocks in `tokenCreatorDeployments` (`src/config/token-creator.ts`). The rows for
    `base-sepolia` and `arbitrum-sepolia` are already there, empty.
-3. **Mainnet:** 2-of-3 Safes on Base and Arbitrum. Approve the fees. Dry run, then deploy from the hardware wallet.
+3. **Mainnet:** 2-of-3 Safes on Base and Arbitrum. Approve the fees. Dry run, then deploy from a fresh single-use deployer (section 0).
    Read-only checks and Sourcify, as in sections 2–5.
    - RPCs: `https://base-rpc.publicnode.com`, `https://arbitrum-one-rpc.publicnode.com`.
 4. Fill the `base` and `arbitrum` rows in `tokenCreatorDeployments`. The networks then appear in the Token Creator and
