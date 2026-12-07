@@ -199,6 +199,8 @@ test("top holders: 20 largest with labels, top-10 share without pools", async ({
   // Ranks 2–11 (the pool is skipped): 999…990 millionths = 0.99%.
   await expect(card.getByTestId("top-holders-top10")).toHaveText("Top 10 holders hold 0.99%");
   await expect(card).toContainText("4,321 holders");
+  // F-127: no unlabelled wallet holds 1% or more in this fixture.
+  await expect(card.getByTestId("top-holders-whales")).toContainText("No whales");
   await expect(card.getByRole("link", { name: "Full list and exports in Holder Snapshot" })).toHaveAttribute(
     "href",
     `/en/tools/holder-snapshot?chain=ethereum&token=${TOKEN}`,

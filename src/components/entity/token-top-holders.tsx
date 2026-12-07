@@ -28,8 +28,9 @@ export async function TopHoldersCard({
     labels: TopHoldersStrings["labels"];
     types: TopHoldersStrings["types"];
     errors: TopHoldersStrings["errors"];
+    whales: TopHoldersStrings["whales"];
   };
-  const own = t.raw(K) as Omit<TopHoldersStrings, "labels" | "types" | "errors"> & {
+  const own = t.raw(K) as Omit<TopHoldersStrings, "labels" | "types" | "errors" | "whales"> & {
     title: string;
     unavailable: string;
   };
@@ -54,7 +55,13 @@ export async function TopHoldersCard({
       </div>
       {available ? (
         <TopHoldersClient
-          s={{ ...own, labels: snapshot.labels, types: snapshot.types, errors: snapshot.errors }}
+          s={{
+            ...own,
+            labels: snapshot.labels,
+            types: snapshot.types,
+            errors: snapshot.errors,
+            whales: snapshot.whales,
+          }}
           chain={chainKey}
           token={address}
           locale={locale}

@@ -5,7 +5,13 @@ import { useEffect, useRef, useState } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { shortenId } from "@/lib/format/amount";
 import type { HolderLabel, HolderRow, HolderType, SnapshotSummary } from "@/lib/holder-snapshot/replay";
-import { TOP_HOLDERS_SHOWN, concentration, countsForConcentration } from "@/lib/holder-snapshot/top-holders";
+import {
+  TOP_HOLDERS_SHOWN,
+  concentration,
+  countsForConcentration,
+  isWhale,
+  whales,
+} from "@/lib/holder-snapshot/top-holders";
 import { cn } from "@/lib/utils";
 
 export interface TopHoldersStrings {
@@ -31,6 +37,7 @@ export interface TopHoldersStrings {
   labels: Record<HolderLabel, string>;
   types: Record<HolderType, string>;
   errors: Record<string, string>;
+  whales: { label: string; some: string; none: string; note: string };
 }
 
 interface Done {
@@ -171,6 +178,7 @@ export function TopHoldersClient({
   const { data } = view;
   const shown = data.rows.slice(0, TOP_HOLDERS_SHOWN);
   const top = concentration(data.rows);
+  const whaleCount = whales(data.rows);
   return (
     <div className="flex flex-col gap-3 text-sm" data-testid="top-holders">
       <div className="rounded-xl border bg-background px-3 py-2.5">
@@ -182,6 +190,15 @@ export function TopHoldersClient({
           {fill(s.holders, { count: data.summary.holders.toLocaleString(locale) })} ·{" "}
           {fill(s.block, { block: data.block })}
           {view.shared ? ` · ${s.shared}` : ""}
+        </p>
+        <p className="mt-1 text-xs" data-testid="top-holders-whales">
+          {whaleCount.count === 0
+            ? s.whales.none
+            : fill(s.whales.some, {
+                count: whaleCount.count.toLocaleString(locale),
+                share: percent(whaleCount.share),
+              })}{" "}
+          <span className="text-muted-foreground">{s.whales.note}</span>
         </p>
       </div>
       <div className="overflow-x-auto" role="group" tabIndex={0} aria-label={s.address}>
@@ -217,9 +234,11 @@ export function TopHoldersClient({
                 <td className="py-1">
                   {r.label
                     ? [s.labels[r.label], r.labelName].filter(Boolean).join(": ")
-                    : r.type
-                      ? s.types[r.type]
-                      : "—"}
+                    : isWhale(r)
+                      ? s.whales.label
+                      : r.type
+                        ? s.types[r.type]
+                        : "—"}
                 </td>
               </tr>
             ))}

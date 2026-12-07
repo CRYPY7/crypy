@@ -7876,6 +7876,12 @@
         "noGrowth": "Grafik için henüz yeterli geçmiş yok.",
         "lockedLabel": "Sahip grafikleri",
         "locked": "Arzın dağılımı ve zaman içindeki sahip sayısı tam listeyle gelir: CRYPY Pro veya bu anlık görüntünün kilidini kredilerle açın."
+      },
+      "whales": {
+        "label": "Balina (bilinmeyen cüzdan)",
+        "some": "Balinalar: etiketsiz {count} cüzdanın her biri %1 veya daha fazlasına sahip, toplam arzın {share} kadarı.",
+        "none": "Balina yok: etiketsiz hiçbir cüzdan arzın %1 veya daha fazlasına sahip değil.",
+        "note": "Borsalar, havuzlar, kilit sözleşmeleri, yakım adresleri ve bilinen sözleşmeler etiketlenir ve sayılmaz. Büyük bir bilinmeyen cüzdan yalnızca büyüktür; iyi ya da kötü değildir."
       }
     },
     "portfolioActivity": {

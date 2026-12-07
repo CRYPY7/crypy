@@ -104,6 +104,7 @@ test.describe("as Pro (exports are Pro only)", () => {
     await expect(result).toContainText("PEPE on Ethereum at block 21,000,000", { timeout: 10_000 });
     expect(started).toEqual([{ chain: "ethereum", token: TOKEN }]);
     await expect(result.getByTestId("holder-row")).toHaveCount(50);
+    await expect(page.getByTestId("snapshot-whales")).toContainText("No whales");
     // The fixed answer's holders hold far less than the supply: the page says so.
     await expect(page.getByTestId("snapshot-missing")).toContainText("isn't held by anyone in this list");
     await expect(result).toContainText("Liquidity pool: Uniswap v2");

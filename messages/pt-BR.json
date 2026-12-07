@@ -7876,6 +7876,12 @@
         "noGrowth": "Ainda não há histórico suficiente para um gráfico.",
         "lockedLabel": "Gráficos de detentores",
         "locked": "A distribuição da oferta e a evolução dos detentores vêm com a lista completa: CRYPY Pro, ou desbloqueie este snapshot com créditos."
+      },
+      "whales": {
+        "label": "Baleia (carteira desconhecida)",
+        "some": "Baleias: {count} carteiras sem rótulo têm cada uma 1% ou mais, juntas {share} do fornecimento.",
+        "none": "Sem baleias: nenhuma carteira sem rótulo tem 1% ou mais do fornecimento.",
+        "note": "Corretoras, pools, contratos de bloqueio, endereços de queima e contratos conhecidos são rotulados e não contam. Uma carteira grande desconhecida é apenas grande, nem boa nem ruim."
       }
     },
     "portfolioActivity": {

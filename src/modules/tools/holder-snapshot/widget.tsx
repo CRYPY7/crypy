@@ -10,6 +10,7 @@ import { buildXlsx } from "@/lib/export/xlsx";
 import { formatAmount, shortenId } from "@/lib/format/amount";
 import type { HolderCharts } from "@/lib/holder-snapshot/charts";
 import { type HolderRow, type SnapshotSummary } from "@/lib/holder-snapshot/replay";
+import { isWhale, whales } from "@/lib/holder-snapshot/top-holders";
 import { usePlan } from "@/lib/plans/use-plan";
 import { cn } from "@/lib/utils";
 import { plainAmount, safeCell } from "../batch-balance/results";
@@ -453,6 +454,7 @@ function SnapshotResult({
     if (supply <= 0n || gap * 1000n <= supply) return null;
     return { amount: gap.toString(), share: Number((gap * 1_000_000n) / supply) / 1_000_000 };
   })();
+  const whaleCount = whales(rows);
   const cards: [string, string][] = [
     [s.summary.holders, number.format(summary.holders)],
     [s.summary.top10, summary.top10 === null ? "—" : percent.format(summary.top10)],
@@ -499,6 +501,15 @@ function SnapshotResult({
             })}
           </p>
         )}
+        <p className="text-sm" data-testid="snapshot-whales">
+          {whaleCount.count === 0
+            ? s.whales.none
+            : fill(s.whales.some, {
+                count: number.format(whaleCount.count),
+                share: percent.format(whaleCount.share),
+              })}{" "}
+          <span className="text-xs text-muted-foreground">{s.whales.note}</span>
+        </p>
         <ul className="flex flex-col gap-1 text-xs text-muted-foreground">
           <li>{data.checked ? fill(s.checked, { count: number.format(summary.verified) }) : s.notChecked}</li>
           {summary.corrected > 0 && <li>{fill(s.corrected, { count: number.format(summary.corrected) })}</li>}
@@ -651,6 +662,10 @@ function SnapshotResult({
                     {r.label ? (
                       <span className="rounded-full bg-muted px-2 py-0.5">
                         {[s.labels[r.label], r.labelName].filter(Boolean).join(": ")}
+                      </span>
+                    ) : isWhale(r) ? (
+                      <span className="rounded-full bg-high/14 px-2 py-0.5 font-semibold text-high" data-testid="whale">
+                        {s.whales.label}
                       </span>
                     ) : r.type ? (
                       s.types[r.type]

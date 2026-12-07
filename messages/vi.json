@@ -7876,6 +7876,12 @@
         "noGrowth": "Chưa đủ lịch sử để vẽ biểu đồ.",
         "lockedLabel": "Biểu đồ người nắm giữ",
         "locked": "Phân bổ nguồn cung và số người nắm giữ theo thời gian đi kèm danh sách đầy đủ: CRYPY Pro, hoặc mở khóa snapshot này bằng tín dụng."
+      },
+      "whales": {
+        "label": "Cá voi (ví chưa rõ)",
+        "some": "Cá voi: {count} ví không nhãn, mỗi ví giữ từ 1% trở lên, cộng lại {share} tổng cung.",
+        "none": "Không có cá voi: không ví không nhãn nào giữ từ 1% tổng cung trở lên.",
+        "note": "Sàn giao dịch, pool, hợp đồng khóa, địa chỉ đốt và hợp đồng đã biết được gắn nhãn và không được tính. Một ví lớn chưa rõ chỉ là lớn, không tốt cũng không xấu."
       }
     },
     "portfolioActivity": {

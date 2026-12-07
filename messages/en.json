@@ -8003,6 +8003,12 @@
         "noGrowth": "Not enough history for a chart yet.",
         "lockedLabel": "Holder charts",
         "locked": "How the supply is spread and the holder count over time come with the full list: CRYPY Pro, or unlock this snapshot with credits."
+      },
+      "whales": {
+        "label": "Whale (unknown wallet)",
+        "some": "Whales: {count} unlabelled wallets hold 1% or more each, {share} of the supply together.",
+        "none": "No whales: no unlabelled wallet holds 1% or more of the supply.",
+        "note": "Exchanges, pools, lock contracts, burn addresses and known contracts are labelled and not counted. A big unknown wallet is only big, not good or bad."
       }
     },
     "portfolioActivity": {

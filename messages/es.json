@@ -7876,6 +7876,12 @@
         "noGrowth": "Todavía no hay historial suficiente para un gráfico.",
         "lockedLabel": "Gráficos de titulares",
         "locked": "El reparto del suministro y la evolución de titulares vienen con la lista completa: CRYPY Pro, o desbloquea esta instantánea con créditos."
+      },
+      "whales": {
+        "label": "Ballena (billetera desconocida)",
+        "some": "Ballenas: {count} billeteras sin etiqueta tienen cada una el 1 % o más, en total el {share} del suministro.",
+        "none": "Sin ballenas: ninguna billetera sin etiqueta tiene el 1 % o más del suministro.",
+        "note": "Los exchanges, pools, contratos de bloqueo, direcciones de quema y contratos conocidos están etiquetados y no se cuentan. Una billetera grande desconocida solo es grande, no buena ni mala."
       }
     },
     "portfolioActivity": {

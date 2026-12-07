@@ -42,3 +42,29 @@ export function concentration(
   }
   return { share: Math.min(1, share), holders, skipped };
 }
+
+/**
+ * Whale list (F-127): unlabelled holders with at least this share of the supply. Exchanges, pools, locks, burn
+ * addresses, the token itself and known contracts are labelled, so they are never counted as whales; a big address
+ * nobody named stays "unknown", never named.
+ */
+export const WHALE_SHARE = 0.01;
+
+export function isWhale(row: Pick<HolderRow, "label" | "share" | "type">): boolean {
+  return !row.label && row.type !== "contract" && row.share !== null && row.share >= WHALE_SHARE;
+}
+
+/** Whales among the rows and the share of the supply they hold together. */
+export function whales(rows: readonly Pick<HolderRow, "label" | "share" | "type">[]): {
+  count: number;
+  share: number;
+} {
+  const list = rows.filter(isWhale);
+  return {
+    count: list.length,
+    share: Math.min(
+      1,
+      list.reduce((sum, r) => sum + (r.share ?? 0), 0),
+    ),
+  };
+}

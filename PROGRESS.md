@@ -97,6 +97,20 @@ Last updated: 2026-12-07
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
 
+## Phase 3 step 4a: Whale list (F-127) 2026-12-07 (branch `next-features`, local, not pushed)
+
+- **What it does:** on the token page's Top holders card and in Holder Snapshot, unlabelled wallets holding 1% or more
+  of the supply are marked "Whale (unknown wallet)", with a line saying how many there are and how much they hold
+  together. Exchanges, pools, lock contracts, burn addresses, the token itself and known contracts are labelled and
+  never counted; contracts aren't either. A big unknown wallet is "only big, not good or bad", never named.
+- **API cost: none.** Uses the rows the snapshot already read.
+- **Level: Free** (labels on data already shown; the lists themselves keep their own limits).
+- **Texts:** 7 languages. No new CSS classes (84,365 bytes, unchanged).
+- **Tests:** unit `tests/unit/top-holders.test.ts` (whale rule, totals); e2e token-security and holder-snapshot check
+  the whale line.
+- **Checks:** typecheck, lint, unit tests (1,207 passed) and build pass; e2e holder-snapshot, token-security,
+  foundation and languages: 78 passed.
+
 ## Phase 3 step 3: Counterparties and contract usage (F-013, F-012) 2026-12-07 (branch `next-features`, local, not pushed)
 
 - **Who this wallet deals with (F-013):** on the Activity tab, the addresses it sent to or received from most, counted

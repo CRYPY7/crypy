@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { exchangeWallet, exchangeWalletsFor } from "@/config/exchange-wallets";
 import type { HolderLabel } from "@/lib/holder-snapshot/replay";
-import { concentration, countsForConcentration } from "@/lib/holder-snapshot/top-holders";
+import { WHALE_SHARE, concentration, countsForConcentration, isWhale, whales } from "@/lib/holder-snapshot/top-holders";
 
 const row = (share: number | null, label: HolderLabel | null = null) => ({ share, label });
 
@@ -44,5 +44,35 @@ describe("exchange wallets", () => {
     expect(exchangeWalletsFor("bsc")).toHaveLength(16);
     for (const a of [...exchangeWalletsFor("ethereum"), ...exchangeWalletsFor("bsc")])
       expect(a).toMatch(/^0x[0-9a-f]{40}$/);
+  });
+});
+
+describe("whales (F-127)", () => {
+  const w = (
+    share: number | null,
+    label: HolderLabel | null = null,
+    type: "wallet" | "contract" | null = "wallet",
+  ) => ({
+    share,
+    label,
+    type,
+  });
+
+  it("only unlabelled wallets with 1% or more are whales", () => {
+    expect(WHALE_SHARE).toBe(0.01);
+    expect(isWhale(w(0.01))).toBe(true);
+    expect(isWhale(w(0.2, null, null))).toBe(true);
+    expect(isWhale(w(0.0099))).toBe(false);
+    expect(isWhale(w(null))).toBe(false);
+    expect(isWhale(w(0.3, null, "contract"))).toBe(false);
+    for (const label of ["exchange", "pool", "burn", "locker", "token", "known"] as const)
+      expect(isWhale(w(0.3, label))).toBe(false);
+  });
+
+  it("counts whales and adds their shares", () => {
+    const list = whales([w(0.4, "pool"), w(0.1), w(0.05), w(0.02, "exchange"), w(0.005)]);
+    expect(list.count).toBe(2);
+    expect(list.share).toBeCloseTo(0.15, 9);
+    expect(whales([w(0.005)])).toEqual({ count: 0, share: 0 });
   });
 });
