@@ -43,4 +43,5 @@ export const relatedTools: Record<ToolId, readonly [ToolId, ToolId, ToolId]> = {
   "token-creator": ["token-security", "contract-reader", "holder-snapshot"],
   "token-lock": ["token-security", "holder-snapshot", "token-creator"],
   "vesting-calculator": ["profit-calculator", "token-lock", "timestamp-block"],
+  "pool-lookup": ["token-security", "contract-reader", "slippage-calculator"],
 };

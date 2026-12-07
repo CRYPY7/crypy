@@ -2880,6 +2880,44 @@
       ],
       "seoTitle": "代币归属计算器：锁定期与解锁计划 | CRYPY",
       "seoDescription": "查看归属代币何时解锁：锁定期、开始时解锁、按月或线性释放、逐月表格以及任意日期的已解锁数量。免费，在浏览器中完成计算，无需连接钱包，也不会发送任何数据。"
+    },
+    "pool-lookup": {
+      "name": "流动性池查询",
+      "shortName": "池查询",
+      "question": "这个代币在哪里交易？它的池里有多少？",
+      "description": "查找代币在 PancakeSwap、Uniswap、SushiSwap、Aerodrome、Camelot 和 QuickSwap v2 上的流动性池：池地址、每个池持有的数量及其对应的价格，直接从链上读取。",
+      "input": "代币地址",
+      "cta": "查找池",
+      "features": [
+        "CRYPY 已知的该网络每个 v2 交易所的池地址",
+        "每个池中两种代币的数量和现货价格",
+        "即使还没有人添加流动性，也能显示池的地址"
+      ],
+      "howTo": [
+        "选择网络并粘贴代币的合约地址。",
+        "第二个代币留空则与网络的封装币（WBNB、WETH 或 WPOL）配对，也可以粘贴另一个代币。",
+        "点击“查找池”，查看每个交易所的池、其持有量和价格。"
+      ],
+      "faq": [
+        {
+          "q": "会检查哪些交易所？",
+          "a": "CRYPY 为每个网络维护的 v2 交易所列表：BNB Chain 上的 PancakeSwap v2，Ethereum 上的 Uniswap v2 和 SushiSwap v2，Base 上的 Uniswap v2 和 Aerodrome（波动池），Arbitrum 上的 Uniswap v2 和 Camelot v2，以及 Polygon 上的 QuickSwap v2 和 Uniswap v2。集中流动性池（Uniswap v3/v4、PancakeSwap v3）不在此范围内；代币页面的“市场”标签会列出它们。"
+        },
+        {
+          "q": "为什么能显示还不存在的池？",
+          "a": "在这些交易所，池的地址由两个代币的地址预先确定。CRYPY 先算出这个地址，再向链上查询那里是否有池以及持有多少。"
+        },
+        {
+          "q": "价格准确吗？",
+          "a": "这是读取时根据池储备计算的现货价格，未计入交易所手续费和价格影响。实际交易得到的会更少，小池尤其如此。"
+        },
+        {
+          "q": "有池就说明代币安全吗？",
+          "a": "不是。任何人都可以为任何代币创建池。请在 Token Security 中检查该代币的合约权限、流动性锁定和交易测试。"
+        }
+      ],
+      "seoTitle": "代币流动性池查询：v2 池、储备与价格 | CRYPY",
+      "seoDescription": "查找代币在 PancakeSwap、Uniswap、SushiSwap、Aerodrome、Camelot 和 QuickSwap 上的 v2 池：池地址、储备和现货价格。免费，无需钱包。"
     }
   },
   "toolPage": {
@@ -7480,6 +7518,39 @@
         "total-range": "1 到 600 个月。",
         "cliff-range": "0 到总时长之间。",
         "over-100": "不能超过 100%。"
+      }
+    },
+    "poolLookup": {
+      "network": "网络",
+      "tokenA": "代币地址",
+      "tokenB": "配对代币（可选）",
+      "tokenBHint": "留空：网络的封装币（{symbol}）。",
+      "placeholder": "0x… 代币地址",
+      "find": "查找池",
+      "finding": "正在读取池…",
+      "example": "试试示例（BNB Chain 上的 USDT）",
+      "exchangesNote": "检查的交易所：{exchanges}。",
+      "pair": "{a} / {b} 池",
+      "found": "已找到池",
+      "none": "尚无池",
+      "empty": "空池",
+      "poolAddress": "池地址",
+      "inPool": "池中的 {symbol}",
+      "priceLabel": "现货价格",
+      "price": "1 {a} = {price} {b}",
+      "lpSupply": "现有 LP 代币",
+      "noneNote": "还没有人在这个交易所为该交易对添加流动性。这是它的池将来所在的地址。",
+      "tokenLink": "在 Token Security 中检查此代币 →",
+      "note": "现货价格来自每个池的储备，未计入手续费和价格影响。有池并不代表代币安全。",
+      "unnamed": "（无符号）",
+      "errors": {
+        "address": "请输入代币地址（0x 加 40 个字符）。",
+        "address-b": "请输入有效的第二个代币地址，或留空。",
+        "not-token": "其中一个地址在此网络上不是代币。",
+        "same-token": "请选择两个不同的代币。",
+        "unsupported": "此网络暂不支持池查询。",
+        "unavailable": "暂时无法读取网络，请一分钟后再试。",
+        "rate-limited": "短时间内查询过多，请稍候再试。"
       }
     }
   },

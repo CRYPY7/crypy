@@ -2880,6 +2880,44 @@
       ],
       "seoTitle": "Token vesting hesaplayıcı: cliff ve açılım takvimi | CRYPY",
       "seoDescription": "Vesting'deki tokenların ne zaman açıldığını görün: cliff, başlangıçta açılan kısım, aylık veya düz çizgi, ay ay tablo ve her tarih. Ücretsiz, tarayıcınızda."
+    },
+    "pool-lookup": {
+      "name": "Havuz arama",
+      "shortName": "Havuz arama",
+      "question": "Bu token nerede işlem görüyor ve havuzlarında ne kadar var?",
+      "description": "Bir tokenın PancakeSwap, Uniswap, SushiSwap, Aerodrome, Camelot ve QuickSwap v2 üzerindeki likidite havuzlarını bulun: havuz adresi, her havuzun içeriği ve verdiği fiyat, doğrudan zincirden.",
+      "input": "Bir token adresi",
+      "cta": "Havuzları bul",
+      "features": [
+        "CRYPY'nin bu ağ için bildiği her v2 borsasında havuz adresleri",
+        "Her havuzdaki iki tokenın miktarı ve spot fiyat",
+        "Kimse likidite eklemeden önce bile havuzun adresini gösterir"
+      ],
+      "howTo": [
+        "Ağı seçin ve tokenın kontrat adresini yapıştırın.",
+        "Ağın sarılmış coini (WBNB, WETH veya WPOL) ile eşlemek için ikinci tokenı boş bırakın ya da başka bir token yapıştırın.",
+        "Her borsanın havuzunu, içeriğini ve fiyatı görmek için “Havuzları bul”a basın."
+      ],
+      "faq": [
+        {
+          "q": "Hangi borsalar kontrol ediliyor?",
+          "a": "Her ağ için CRYPY'nin kendi listesindeki v2 borsaları: BNB Chain'de PancakeSwap v2, Ethereum'da Uniswap v2 ve SushiSwap v2, Base'de Uniswap v2 ve Aerodrome (volatil havuzlar), Arbitrum'da Uniswap v2 ve Camelot v2, Polygon'da QuickSwap v2 ve Uniswap v2. Yoğunlaştırılmış havuzlar (Uniswap v3/v4, PancakeSwap v3) burada yok; token sayfasının Piyasa sekmesi bunları listeler."
+        },
+        {
+          "q": "Henüz olmayan bir havuzu nasıl gösterebiliyor?",
+          "a": "Bu borsalarda bir havuzun adresi iki token adresiyle önceden belirlenir. CRYPY adresi hesaplar, sonra zincire orada bir havuz olup olmadığını ve ne tuttuğunu sorar."
+        },
+        {
+          "q": "Fiyat kesin mi?",
+          "a": "Okuma anındaki havuz rezervlerinden çıkan spot fiyattır; borsa ücreti ve fiyat etkisi hariçtir. Gerçek bir işlem, özellikle küçük bir havuzda, daha az alır."
+        },
+        {
+          "q": "Havuz olması tokenın güvenli olduğu anlamına mı gelir?",
+          "a": "Hayır. Herkes her token için havuz oluşturabilir. Kontratın yetkileri, likidite kilitleri ve işlem testi için tokenı Token Security'de kontrol edin."
+        }
+      ],
+      "seoTitle": "Token havuz arama: v2 havuzlar, rezerv ve fiyat | CRYPY",
+      "seoDescription": "Bir tokenın PancakeSwap, Uniswap, SushiSwap, Aerodrome, Camelot ve QuickSwap v2 havuzlarını bulun: havuz adresi, rezervler ve spot fiyat. Ücretsiz."
     }
   },
   "toolPage": {
@@ -7480,6 +7518,39 @@
         "total-range": "1 ile 600 ay arası.",
         "cliff-range": "0'dan toplam süreye kadar.",
         "over-100": "%100'ü geçemez."
+      }
+    },
+    "poolLookup": {
+      "network": "Ağ",
+      "tokenA": "Token adresi",
+      "tokenB": "Eşlendiği token (isteğe bağlı)",
+      "tokenBHint": "Boş: ağın sarılmış coini ({symbol}).",
+      "placeholder": "0x… token adresi",
+      "find": "Havuzları bul",
+      "finding": "Havuzlar okunuyor…",
+      "example": "Örnek dene (BNB Chain'de USDT)",
+      "exchangesNote": "Kontrol edilen borsalar: {exchanges}.",
+      "pair": "{a} / {b} havuzları",
+      "found": "Havuz bulundu",
+      "none": "Henüz havuz yok",
+      "empty": "Boş havuz",
+      "poolAddress": "Havuz adresi",
+      "inPool": "Havuzdaki {symbol}",
+      "priceLabel": "Spot fiyat",
+      "price": "1 {a} = {price} {b}",
+      "lpSupply": "Mevcut LP token",
+      "noneNote": "Bu borsada bu çift için henüz kimse likidite eklemedi. Havuzu bu adreste olacak.",
+      "tokenLink": "Bu tokenı Token Security'de kontrol et →",
+      "note": "Spot fiyatlar her havuzun rezervlerinden gelir; ücretler ve fiyat etkisi hariçtir. Bir havuz, tokenın güvenli olup olmadığı hakkında bir şey söylemez.",
+      "unnamed": "(sembol yok)",
+      "errors": {
+        "address": "Bir token adresi girin (0x ve ardından 40 karakter).",
+        "address-b": "İkinci token için geçerli bir adres girin ya da boş bırakın.",
+        "not-token": "Bu adreslerden biri bu ağda bir token değil.",
+        "same-token": "İki farklı token seçin.",
+        "unsupported": "Havuz arama bu ağda kullanılamıyor.",
+        "unavailable": "Ağ şu an okunamadı. Bir dakika sonra tekrar deneyin.",
+        "rate-limited": "Kısa sürede çok fazla arama. Biraz bekleyip tekrar deneyin."
       }
     }
   },

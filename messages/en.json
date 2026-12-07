@@ -3007,6 +3007,44 @@
       ],
       "seoTitle": "Token Vesting Calculator: Cliff & Unlock Schedule | CRYPY",
       "seoDescription": "See when vested tokens unlock: cliff, unlock at the start, monthly or straight-line release, a month-by-month table and any date. Free, in your browser."
+    },
+    "pool-lookup": {
+      "name": "Pool Lookup",
+      "shortName": "Pool lookup",
+      "question": "Where does this token trade, and how much is in its pools?",
+      "description": "Find a token's liquidity pools on PancakeSwap, Uniswap, SushiSwap, Aerodrome, Camelot and QuickSwap v2: the pool address, what each pool holds and the price it implies, read from the chain.",
+      "input": "A token address",
+      "cta": "Find pools",
+      "features": [
+        "Pool addresses on every v2 exchange CRYPY knows for the network",
+        "Both tokens' amounts in each pool and the spot price",
+        "Shows a pool's address even before anyone adds liquidity"
+      ],
+      "howTo": [
+        "Choose the network and paste the token's contract address.",
+        "Leave the second token empty to pair it with the network's wrapped coin (WBNB, WETH or WPOL), or paste another token.",
+        "Press “Find pools” to see each exchange's pool, what it holds and the price."
+      ],
+      "faq": [
+        {
+          "q": "Which exchanges are checked?",
+          "a": "The v2 exchanges in CRYPY's own list for each network: PancakeSwap v2 on BNB Chain, Uniswap v2 and SushiSwap v2 on Ethereum, Uniswap v2 and Aerodrome (volatile pools) on Base, Uniswap v2 and Camelot v2 on Arbitrum, and QuickSwap v2 and Uniswap v2 on Polygon. Concentrated pools (Uniswap v3/v4, PancakeSwap v3) aren't covered here; the token page's Market tab lists those."
+        },
+        {
+          "q": "How can it show a pool that doesn't exist yet?",
+          "a": "On these exchanges a pool's address is fixed in advance by the two token addresses. CRYPY works it out, then asks the chain whether a pool is there and what it holds."
+        },
+        {
+          "q": "Is the price exact?",
+          "a": "It is the spot price from the pool's reserves at the moment of reading, before the exchange fee and price impact. A real trade gets less, especially in a small pool."
+        },
+        {
+          "q": "Does a pool mean the token is safe?",
+          "a": "No. Anyone can create a pool for any token. Check the token on Token Security for its contract's powers, its liquidity locks and a trade test."
+        }
+      ],
+      "seoTitle": "Token Pool Lookup: v2 Pools, Reserves & Price | CRYPY",
+      "seoDescription": "Find a token's v2 liquidity pools on PancakeSwap, Uniswap, SushiSwap, Aerodrome, Camelot and QuickSwap: pool address, reserves and spot price. Free."
     }
   },
   "toolPage": {
@@ -7608,6 +7646,39 @@
         "cliff-range": "From 0 up to the total length.",
         "over-100": "Can't be more than 100%."
       }
+    },
+    "poolLookup": {
+      "network": "Network",
+      "tokenA": "Token address",
+      "tokenB": "Paired with (optional)",
+      "tokenBHint": "Empty: the network's wrapped coin ({symbol}).",
+      "placeholder": "0x… token address",
+      "find": "Find pools",
+      "finding": "Reading pools…",
+      "example": "Try an example (USDT on BNB Chain)",
+      "exchangesNote": "Exchanges checked: {exchanges}.",
+      "pair": "{a} / {b} pools",
+      "found": "Pool found",
+      "none": "No pool yet",
+      "empty": "Empty pool",
+      "poolAddress": "Pool address",
+      "inPool": "{symbol} in the pool",
+      "priceLabel": "Spot price",
+      "price": "1 {a} = {price} {b}",
+      "lpSupply": "LP tokens in existence",
+      "noneNote": "Nobody has added liquidity for this pair on this exchange. The address is where its pool will be.",
+      "tokenLink": "Check this token on Token Security →",
+      "note": "Spot prices come from each pool's reserves, before fees and price impact. A pool says nothing about whether a token is safe.",
+      "unnamed": "(no symbol)",
+      "errors": {
+        "address": "Enter a token address (0x followed by 40 characters).",
+        "address-b": "Enter a valid second token address, or leave it empty.",
+        "not-token": "One of these addresses isn't a token on this network.",
+        "same-token": "Choose two different tokens.",
+        "unsupported": "Pool lookup isn't available on this network.",
+        "unavailable": "The network couldn't be read just now. Try again in a minute.",
+        "rate-limited": "Too many lookups in a short time. Wait a moment and try again."
+      }
     }
   },
   "seo": {
@@ -8171,6 +8242,7 @@
         "portfolio-safety": "Portfolio safety checks",
         "timestamp-block": "Timestamp & block",
         "token-info": "Token info (batch scanner)",
+        "pool-lookup": "Pool lookup",
         "site-check": "Website Safety Check",
         "address-flags": "Drainer address check",
         "account": "Sign-in, watchlist and alerts",

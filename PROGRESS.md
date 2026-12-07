@@ -99,6 +99,16 @@ Last updated: 2026-12-06
   table with totals, and how much is unlocked on any date. Exact decimals, in the browser; nothing is sent.
   The Token Lock form links to it when "Gradual" is chosen, and the calculator links back to Token Lock.
   API-cost: none (Free). Unit tests for the maths, browser tests for the page and the link.
+- **F-104: Pool lookup** (`/tools/pool-lookup`, Developer). A token's v2 pools with another token (default: the
+  network's wrapped coin) on the exchanges of the Token Creator's list (`DEXES` in `lib/token-creator/onchain.ts`):
+  PancakeSwap v2 (BNB Chain), Uniswap v2 and SushiSwap v2 (Ethereum), Uniswap v2 and Aerodrome volatile (Base),
+  Uniswap v2 and Camelot v2 (Arbitrum), QuickSwap v2 and Uniswap v2 (Polygon). Each pool address is computed (CREATE2),
+  so a pair with no pool yet still shows where its pool will be; a pool counts only when its `token0` matches the pair.
+  Shows both reserves, the spot price and the LP supply, with links to the pool's address page and the token's
+  Token Security page. Reader in `server/chains/evm/v2-pairs.ts`, API `GET /api/v1/pool-lookup`. Concentrated pools
+  (v3/v4) are not covered here (the token page's Market tab lists them). API-cost: one multicall per lookup (4 + 3
+  per exchange, at most 2 exchanges), cached a minute, behind the search rate limit: light, Free. Unit tests (reader
+  with a stand-in multicall, prices); browser tests read USDT/WBNB on PancakeSwap v2 live, plus axe.
 - **Test fix:** the status page test looks inside the Tools region (a streamed copy can exist for a moment).
 
 ## Overnight queue 2026-12-06 (branch `token-creator`, local only; nothing pushed or deployed)

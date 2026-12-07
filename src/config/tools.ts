@@ -58,6 +58,7 @@ export const toolIds = [
   "token-creator",
   "token-lock",
   "vesting-calculator",
+  "pool-lookup",
 ] as const;
 export type ToolId = (typeof toolIds)[number];
 
@@ -96,6 +97,7 @@ export type ToolIconName =
   | "wrench"
   | "trending-up"
   | "hourglass"
+  | "waves"
   | "git-compare"
   | "image"
   | "gauge"
@@ -240,6 +242,8 @@ export const tools: readonly ToolDefinition[] = [
     milestone: "U9",
     isNew: true,
   },
+  // F-104 (2026-12-07): v2 pools from the chain, on the Token Creator's exchange list. One multicall: Free.
+  { id: "pool-lookup", category: "developer", icon: "waves", status: "live", milestone: "U9", isNew: true },
 ];
 
 export function getTool(id: string): ToolDefinition | undefined {

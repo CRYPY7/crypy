@@ -2880,6 +2880,44 @@
       ],
       "seoTitle": "Máy tính vesting token: cliff và lịch mở khóa | CRYPY",
       "seoDescription": "Xem khi nào token vesting được mở khóa: cliff, mở lúc bắt đầu, theo tháng hoặc đường thẳng, bảng từng tháng và bất kỳ ngày nào. Miễn phí, trong trình duyệt."
+    },
+    "pool-lookup": {
+      "name": "Tra cứu pool",
+      "shortName": "Tra cứu pool",
+      "question": "Token này giao dịch ở đâu và pool của nó có bao nhiêu?",
+      "description": "Tìm các pool thanh khoản của một token trên PancakeSwap, Uniswap, SushiSwap, Aerodrome, Camelot và QuickSwap v2: địa chỉ pool, lượng mỗi pool đang giữ và mức giá tương ứng, đọc trực tiếp từ chuỗi.",
+      "input": "Một địa chỉ token",
+      "cta": "Tìm pool",
+      "features": [
+        "Địa chỉ pool trên mọi sàn v2 mà CRYPY biết cho mạng đó",
+        "Lượng của cả hai token trong mỗi pool và giá giao ngay",
+        "Hiện địa chỉ pool ngay cả trước khi có ai thêm thanh khoản"
+      ],
+      "howTo": [
+        "Chọn mạng và dán địa chỉ hợp đồng của token.",
+        "Để trống token thứ hai để ghép với coin bọc của mạng (WBNB, WETH hoặc WPOL), hoặc dán một token khác.",
+        "Nhấn “Tìm pool” để xem pool của từng sàn, lượng nó giữ và giá."
+      ],
+      "faq": [
+        {
+          "q": "Những sàn nào được kiểm tra?",
+          "a": "Các sàn v2 trong danh sách riêng của CRYPY cho từng mạng: PancakeSwap v2 trên BNB Chain, Uniswap v2 và SushiSwap v2 trên Ethereum, Uniswap v2 và Aerodrome (pool biến động) trên Base, Uniswap v2 và Camelot v2 trên Arbitrum, QuickSwap v2 và Uniswap v2 trên Polygon. Pool tập trung (Uniswap v3/v4, PancakeSwap v3) không có ở đây; tab Thị trường trên trang token liệt kê chúng."
+        },
+        {
+          "q": "Làm sao hiện được một pool chưa tồn tại?",
+          "a": "Trên các sàn này, địa chỉ của pool được xác định trước từ địa chỉ của hai token. CRYPY tính ra địa chỉ đó rồi hỏi chuỗi xem có pool ở đó không và nó giữ gì."
+        },
+        {
+          "q": "Giá có chính xác không?",
+          "a": "Đó là giá giao ngay theo dự trữ của pool tại lúc đọc, chưa tính phí sàn và tác động giá. Giao dịch thật nhận ít hơn, nhất là ở pool nhỏ."
+        },
+        {
+          "q": "Có pool nghĩa là token an toàn?",
+          "a": "Không. Ai cũng có thể tạo pool cho bất kỳ token nào. Hãy kiểm tra token trên Token Security để xem quyền của hợp đồng, khóa thanh khoản và một lần thử giao dịch."
+        }
+      ],
+      "seoTitle": "Tra cứu pool token: pool v2, dự trữ và giá | CRYPY",
+      "seoDescription": "Tìm pool v2 của một token trên PancakeSwap, Uniswap, SushiSwap, Aerodrome, Camelot và QuickSwap: địa chỉ pool, dự trữ và giá giao ngay. Miễn phí."
     }
   },
   "toolPage": {
@@ -7480,6 +7518,39 @@
         "total-range": "Từ 1 đến 600 tháng.",
         "cliff-range": "Từ 0 đến tổng thời hạn.",
         "over-100": "Không quá 100%."
+      }
+    },
+    "poolLookup": {
+      "network": "Mạng",
+      "tokenA": "Địa chỉ token",
+      "tokenB": "Ghép với (không bắt buộc)",
+      "tokenBHint": "Để trống: coin bọc của mạng ({symbol}).",
+      "placeholder": "0x… địa chỉ token",
+      "find": "Tìm pool",
+      "finding": "Đang đọc pool…",
+      "example": "Thử ví dụ (USDT trên BNB Chain)",
+      "exchangesNote": "Các sàn được kiểm tra: {exchanges}.",
+      "pair": "Pool {a} / {b}",
+      "found": "Đã tìm thấy pool",
+      "none": "Chưa có pool",
+      "empty": "Pool trống",
+      "poolAddress": "Địa chỉ pool",
+      "inPool": "{symbol} trong pool",
+      "priceLabel": "Giá giao ngay",
+      "price": "1 {a} = {price} {b}",
+      "lpSupply": "Số token LP đang có",
+      "noneNote": "Chưa ai thêm thanh khoản cho cặp này trên sàn này. Đây là địa chỉ mà pool sẽ có.",
+      "tokenLink": "Kiểm tra token này trên Token Security →",
+      "note": "Giá giao ngay lấy từ dự trữ của từng pool, chưa tính phí và tác động giá. Việc có pool không cho biết token có an toàn hay không.",
+      "unnamed": "(không có ký hiệu)",
+      "errors": {
+        "address": "Nhập địa chỉ token (0x và 40 ký tự).",
+        "address-b": "Nhập địa chỉ hợp lệ cho token thứ hai, hoặc để trống.",
+        "not-token": "Một trong các địa chỉ này không phải token trên mạng này.",
+        "same-token": "Chọn hai token khác nhau.",
+        "unsupported": "Tra cứu pool chưa có trên mạng này.",
+        "unavailable": "Hiện không đọc được mạng. Hãy thử lại sau một phút.",
+        "rate-limited": "Quá nhiều lượt tra cứu trong thời gian ngắn. Hãy đợi một chút rồi thử lại."
       }
     }
   },

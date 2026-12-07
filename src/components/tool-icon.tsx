@@ -40,6 +40,7 @@ import {
   TrendingDown,
   TrendingUp,
   Hourglass,
+  Waves,
   Wallet,
   Wrench,
 } from "lucide-react";
@@ -78,6 +79,7 @@ const icons = {
   wrench: Wrench,
   "trending-up": TrendingUp,
   hourglass: Hourglass,
+  waves: Waves,
   "git-compare": GitCompare,
   image: Image,
   gauge: Gauge,

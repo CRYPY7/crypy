@@ -2880,6 +2880,44 @@
       ],
       "seoTitle": "Calculadora de vesting de tokens: cliff y desbloqueo | CRYPY",
       "seoDescription": "Mira cuándo se desbloquean tus tokens: cliff, desbloqueo al inicio, liberación mensual o lineal, tabla mes a mes y cualquier fecha. Gratis, en tu navegador."
+    },
+    "pool-lookup": {
+      "name": "Búsqueda de pools",
+      "shortName": "Búsqueda de pools",
+      "question": "¿Dónde se negocia este token y cuánto hay en sus pools?",
+      "description": "Encuentra los pools de liquidez de un token en PancakeSwap, Uniswap, SushiSwap, Aerodrome, Camelot y QuickSwap v2: la dirección del pool, lo que contiene cada uno y el precio que implica, leído de la cadena.",
+      "input": "Una dirección de token",
+      "cta": "Buscar pools",
+      "features": [
+        "Direcciones de pool en cada exchange v2 que CRYPY conoce para la red",
+        "Las cantidades de ambos tokens en cada pool y el precio spot",
+        "Muestra la dirección de un pool incluso antes de que alguien añada liquidez"
+      ],
+      "howTo": [
+        "Elige la red y pega la dirección del contrato del token.",
+        "Deja vacío el segundo token para emparejarlo con la moneda envuelta de la red (WBNB, WETH o WPOL), o pega otro token.",
+        "Pulsa «Buscar pools» para ver el pool de cada exchange, lo que contiene y el precio."
+      ],
+      "faq": [
+        {
+          "q": "¿Qué exchanges se revisan?",
+          "a": "Los exchanges v2 de la lista propia de CRYPY para cada red: PancakeSwap v2 en BNB Chain, Uniswap v2 y SushiSwap v2 en Ethereum, Uniswap v2 y Aerodrome (pools volátiles) en Base, Uniswap v2 y Camelot v2 en Arbitrum, y QuickSwap v2 y Uniswap v2 en Polygon. Los pools concentrados (Uniswap v3/v4, PancakeSwap v3) no se cubren aquí; la pestaña Mercado de la página del token los lista."
+        },
+        {
+          "q": "¿Cómo puede mostrar un pool que aún no existe?",
+          "a": "En estos exchanges la dirección de un pool queda fijada de antemano por las direcciones de los dos tokens. CRYPY la calcula y luego pregunta a la cadena si hay un pool y qué contiene."
+        },
+        {
+          "q": "¿El precio es exacto?",
+          "a": "Es el precio spot según las reservas del pool en el momento de la lectura, antes de la comisión del exchange y del impacto en el precio. Una operación real recibe menos, sobre todo en un pool pequeño."
+        },
+        {
+          "q": "¿Que haya un pool significa que el token es seguro?",
+          "a": "No. Cualquiera puede crear un pool para cualquier token. Revisa el token en Token Security para ver los poderes de su contrato, sus bloqueos de liquidez y una prueba de operación."
+        }
+      ],
+      "seoTitle": "Búsqueda de pools de tokens: v2, reservas y precio | CRYPY",
+      "seoDescription": "Encuentra los pools v2 de un token en PancakeSwap, Uniswap, SushiSwap, Aerodrome, Camelot y QuickSwap: dirección, reservas y precio spot. Gratis."
     }
   },
   "toolPage": {
@@ -7480,6 +7518,39 @@
         "total-range": "Entre 1 y 600 meses.",
         "cliff-range": "De 0 hasta la duración total.",
         "over-100": "No puede superar el 100%."
+      }
+    },
+    "poolLookup": {
+      "network": "Red",
+      "tokenA": "Dirección del token",
+      "tokenB": "Emparejado con (opcional)",
+      "tokenBHint": "Vacío: la moneda envuelta de la red ({symbol}).",
+      "placeholder": "0x… dirección del token",
+      "find": "Buscar pools",
+      "finding": "Leyendo pools…",
+      "example": "Probar un ejemplo (USDT en BNB Chain)",
+      "exchangesNote": "Exchanges revisados: {exchanges}.",
+      "pair": "Pools {a} / {b}",
+      "found": "Pool encontrado",
+      "none": "Aún sin pool",
+      "empty": "Pool vacío",
+      "poolAddress": "Dirección del pool",
+      "inPool": "{symbol} en el pool",
+      "priceLabel": "Precio spot",
+      "price": "1 {a} = {price} {b}",
+      "lpSupply": "Tokens LP en circulación",
+      "noneNote": "Nadie ha añadido liquidez para este par en este exchange. Esta es la dirección donde estará su pool.",
+      "tokenLink": "Revisar este token en Token Security →",
+      "note": "Los precios spot salen de las reservas de cada pool, antes de comisiones e impacto en el precio. Un pool no dice nada sobre si un token es seguro.",
+      "unnamed": "(sin símbolo)",
+      "errors": {
+        "address": "Escribe una dirección de token (0x seguido de 40 caracteres).",
+        "address-b": "Escribe una dirección válida para el segundo token o déjalo vacío.",
+        "not-token": "Una de estas direcciones no es un token en esta red.",
+        "same-token": "Elige dos tokens distintos.",
+        "unsupported": "La búsqueda de pools no está disponible en esta red.",
+        "unavailable": "No se pudo leer la red en este momento. Inténtalo de nuevo en un minuto.",
+        "rate-limited": "Demasiadas búsquedas en poco tiempo. Espera un momento y vuelve a intentarlo."
       }
     }
   },

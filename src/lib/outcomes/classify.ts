@@ -23,6 +23,7 @@ export type OutcomeTool =
   | "portfolio-safety"
   | "timestamp-block"
   | "token-info"
+  | "pool-lookup"
   | "site-check"
   | "address-flags"
   | "contract-abi"
@@ -50,6 +51,7 @@ export const OUTCOME_TOOLS: readonly OutcomeTool[] = [
   "portfolio-safety",
   "timestamp-block",
   "token-info",
+  "pool-lookup",
   "site-check",
   "address-flags",
   "contract-abi",
