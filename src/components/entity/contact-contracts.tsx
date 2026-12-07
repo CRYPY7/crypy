@@ -62,7 +62,7 @@ export async function ContactContracts({ candidates, locale }: { candidates: Con
             </span>
           </h2>
           <p className="text-muted-foreground">{k("intro")}</p>
-          <ul className="flex flex-col divide-y divide-medium/20">
+          <ul className="flex flex-col divide-y divide-border">
             {findings.map((f) => (
               <li key={`${f.chain}:${f.address}`} className="flex flex-col gap-0.5 py-2" data-testid="contact-contract">
                 <span>
