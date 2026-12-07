@@ -5207,7 +5207,16 @@
       "approvalsLink": "授权标签页",
       "scope": "只检查了本页已加载的转账。",
       "none": "{count, plural, other {本页所示转账中的 # 个地址都不在我们检查的盗币和诈骗名单上。}}这并不代表它们安全。",
-      "notLoaded": "此服务器目前没有加载 ScamSniffer 名单，因此只检查了 CRYPY 自己的名单。"
+      "notLoaded": "此服务器目前没有加载 ScamSniffer 名单，因此只检查了 CRYPY 自己的名单。",
+      "contracts": {
+        "title": "{count, plural, other {此钱包转账过的 # 个合约值得仔细查看}}",
+        "intro": "未公开代码或非常新的合约并不能证明是骗局，但盗币合约往往两者兼具。已知交易所及其资金池不在其列。",
+        "sent": "{count, plural, other {在 {chain} 上转账过 # 次：}}",
+        "unverified": "代码未在 Sourcify 公开",
+        "new": "{days, plural, =0 {在最近一次转账前不到一天创建} other {在最近一次转账前 # 天创建}}",
+        "none": "在已检查的 {count} 个此钱包转账过的合约中，没有未公开代码或创建不到 {days} 天的合约。这并不代表它们安全。",
+        "scope": "检查范围：此处已加载的转账中，每个网络此钱包最近转账过的最多 {count} 个合约。代码来源为 Sourcify；合约年龄从链上读取（“新”指不到 {days} 天）。"
+      }
     }
   },
   "wallet": {

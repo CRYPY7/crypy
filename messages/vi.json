@@ -5207,7 +5207,16 @@
       "approvalsLink": "thẻ Phê duyệt",
       "scope": "Chỉ các lần chuyển đã tải trên trang này được kiểm tra.",
       "none": "{count, plural, other {Không địa chỉ nào trong # địa chỉ của các lần chuyển hiển thị ở đây nằm trong danh sách drainer và lừa đảo chúng tôi kiểm tra.}} Điều đó không có nghĩa là chúng an toàn.",
-      "notLoaded": "Danh sách ScamSniffer hiện chưa được tải trên máy chủ này, nên chỉ danh sách riêng của CRYPY được kiểm tra."
+      "notLoaded": "Danh sách ScamSniffer hiện chưa được tải trên máy chủ này, nên chỉ danh sách riêng của CRYPY được kiểm tra.",
+      "contracts": {
+        "title": "{count, plural, other {# hợp đồng mà ví này đã gửi tới cần xem kỹ hơn}}",
+        "intro": "Mã chưa công khai hoặc hợp đồng rất mới không chứng minh là lừa đảo, nhưng drainer thường có cả hai. Các sàn đã biết và pool của chúng được bỏ qua.",
+        "sent": "{count, plural, other {Đã gửi tới # lần trên {chain}:}}",
+        "unverified": "Mã chưa được công khai trên Sourcify",
+        "new": "{days, plural, =0 {Được tạo chưa đầy một ngày trước lần chuyển gần nhất tới nó} other {Được tạo # ngày trước lần chuyển gần nhất tới nó}}",
+        "none": "Trong {count} hợp đồng đã kiểm tra mà ví này gửi tới, không có hợp đồng nào chưa công khai mã hoặc mới dưới {days} ngày. Điều đó không có nghĩa là chúng an toàn.",
+        "scope": "Đã kiểm tra: tối đa {count} hợp đồng gần nhất mà ví này gửi tới trên mỗi mạng, trong các giao dịch chuyển đã tải ở đây. Mã theo Sourcify; tuổi đọc từ chuỗi (\"mới\" nghĩa là dưới {days} ngày)."
+      }
     }
   },
   "wallet": {

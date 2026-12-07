@@ -5207,7 +5207,16 @@
       "approvalsLink": "Onaylar sekmesi",
       "scope": "Yalnızca bu sayfada yüklenen transferler kontrol edildi.",
       "none": "{count, plural, one {Gösterilen transferlerdeki # adres, kontrol ettiğimiz drainer ve dolandırıcılık listelerinde değil.} other {Gösterilen transferlerdeki # adresin hiçbiri kontrol ettiğimiz drainer ve dolandırıcılık listelerinde değil.}} Bu, güvenli oldukları anlamına gelmez.",
-      "notLoaded": "ScamSniffer listesi şu anda bu sunucuda yüklü değil; bu yüzden yalnızca CRYPY'nin kendi listesi kontrol edildi."
+      "notLoaded": "ScamSniffer listesi şu anda bu sunucuda yüklü değil; bu yüzden yalnızca CRYPY'nin kendi listesi kontrol edildi.",
+      "contracts": {
+        "title": "{count, plural, other {Bu cüzdanın gönderim yaptığı # sözleşme daha yakından incelenmeli}}",
+        "intro": "Yayımlanmamış kod veya çok yeni bir sözleşme dolandırıcılığın kanıtı değildir, ancak drainer'larda genellikle ikisi de bulunur. Bilinen borsalar ve havuzları dahil edilmez.",
+        "sent": "{count, plural, one {{chain} üzerinde bir kez gönderildi:} other {{chain} üzerinde # kez gönderildi:}}",
+        "unverified": "Kod Sourcify'da yayımlanmamış",
+        "new": "{days, plural, =0 {Kendisine yapılan son transferden bir günden kısa süre önce oluşturuldu} other {Kendisine yapılan son transferden # gün önce oluşturuldu}}",
+        "none": "Bu cüzdanın gönderim yaptığı ve kontrol edilen {count} sözleşmeden hiçbiri yayımlanmamış değil ve {days} günden yeni değildi. Bu, güvenli oldukları anlamına gelmez.",
+        "scope": "Kontrol edilen: burada yüklenen transferlerde, ağ başına bu cüzdanın gönderim yaptığı en son {count} sözleşmeye kadar. Kod Sourcify'dan; yaş zincirden okunur (\"yeni\", {days} günden az demektir)."
+      }
     }
   },
   "wallet": {

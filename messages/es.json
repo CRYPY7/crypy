@@ -5207,7 +5207,16 @@
       "approvalsLink": "pestaña Aprobaciones",
       "scope": "Solo se comprobaron las transferencias cargadas en esta página.",
       "none": "{count, plural, one {La # dirección de las transferencias mostradas no está en las listas de drainers y estafas que consultamos.} other {Ninguna de las # direcciones de las transferencias mostradas está en las listas de drainers y estafas que consultamos.}} Eso no significa que sean seguras.",
-      "notLoaded": "La lista de ScamSniffer no está cargada ahora en este servidor, así que solo se comprobó la lista propia de CRYPY."
+      "notLoaded": "La lista de ScamSniffer no está cargada ahora en este servidor, así que solo se comprobó la lista propia de CRYPY.",
+      "contracts": {
+        "title": "{count, plural, one {# contrato al que esta wallet envió merece una revisión} other {# contratos a los que esta wallet envió merecen una revisión}}",
+        "intro": "Un código no publicado o un contrato muy reciente no prueban una estafa, pero los drainers suelen tener ambas cosas. Se omiten los exchanges conocidos y sus pools.",
+        "sent": "{count, plural, one {Enviado una vez en {chain}:} other {Enviado # veces en {chain}:}}",
+        "unverified": "Código no publicado en Sourcify",
+        "new": "{days, plural, =0 {Creado menos de un día antes de la última transferencia} one {Creado # día antes de la última transferencia} other {Creado # días antes de la última transferencia}}",
+        "none": "No se encontró ningún contrato sin publicar o muy nuevo (menos de {days} días) entre los contratos revisados a los que envió esta wallet ({count}). Eso no significa que sean seguros.",
+        "scope": "Revisados: hasta {count} de los contratos más recientes a los que envió esta wallet por red, en las transferencias cargadas aquí. Código según Sourcify; antigüedad leída de la cadena (\"nuevo\" significa menos de {days} días)."
+      }
     }
   },
   "wallet": {

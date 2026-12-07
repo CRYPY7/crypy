@@ -28,6 +28,8 @@ import { observe } from "@/server/outcomes/record";
 import { classifyActivity } from "@/lib/outcomes/classify";
 import { RiskyContacts } from "@/components/entity/risky-contacts";
 import { contactsToCheck, riskyContacts } from "@/lib/activity/risky";
+import { contactCandidates } from "@/lib/activity/contact-contracts";
+import { ContactContracts } from "@/components/entity/contact-contracts";
 import { addressFlags } from "@/server/security/lists";
 
 type Props = PageProps<"/[locale]/address/[address]/activity">;
@@ -109,6 +111,12 @@ async function ActivityContent({
   const toCheck = contactsToCheck(result.address, report.transfers);
   const flags = toCheck.length > 0 ? await addressFlags(toCheck).catch(() => null) : null;
   const risky = flags ? riskyContacts(result.address, report.transfers, flags.flagged) : [];
+  // F-049 follow-up: unpublished or very new contracts it sent to (streams in; known names and list matches skipped).
+  const contacts = contactCandidates(
+    result.address,
+    report.transfers,
+    (chain, a) => !!knownContract(chain, a) || !!flags?.flagged[a]?.length,
+  );
 
   const qr = await addressQrProps();
   return (
@@ -151,6 +159,9 @@ async function ActivityContent({
           t={t}
         />
       )}
+      <Suspense fallback={null}>
+        <ContactContracts candidates={contacts} locale={locale} />
+      </Suspense>
       <ActivityView
         owner={result.address}
         initial={{

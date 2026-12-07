@@ -81,6 +81,15 @@ Last updated: 2026-12-06
   a node that keeps old state the age is simply unknown (nothing is guessed). Unit tests with a stand-in node; the
   token browser test checks CAKE's age line.
 
+- **Unverified or very new contracts in the risky contacts check (F-049 follow-up).** The Activity tab now also checks
+  the contracts the wallet sent to (newest first, from the transfers loaded on the page; known names, list matches and
+  pools of known exchanges left out): code not published on Sourcify, or created less than 30 days before the latest
+  transfer to it (CRYPY's own contract age). Findings stream in under the list check with the heuristic label; with
+  none, one line says so and that this doesn't mean safe. Through the chain adapter (`getContactContracts`), cached a
+  day. API-cost: one type read, one multicall, up to 5 Sourcify checks and 5 age searches per network per page,
+  cached: Free, limited. Tried live on vitalik.eth's Ethereum activity (none found among the contracts checked).
+  Unit tests for picking and judging; the activity browser test checks the result line when it appears.
+
 ## Next features 2026-12-07 (branch `next-features` from `token-creator`, local only; nothing pushed or deployed)
 
 - **Portfolio: one more network for free accounts.** The approved Free/Pro plan (2026-12-05) lets a signed-in free

@@ -5334,7 +5334,16 @@
       "approvalsLink": "Approvals tab",
       "scope": "Only the transfers loaded on this page were checked.",
       "none": "{count, plural, one {The # address in the transfers shown here isn't on the drainer and scam lists we check.} other {None of the # addresses in the transfers shown here are on the drainer and scam lists we check.}} That doesn't mean they're safe.",
-      "notLoaded": "ScamSniffer's list isn't loaded on this server right now, so only CRYPY's own list was checked."
+      "notLoaded": "ScamSniffer's list isn't loaded on this server right now, so only CRYPY's own list was checked.",
+      "contracts": {
+        "title": "{count, plural, one {# contract this wallet sent to deserves a closer look} other {# contracts this wallet sent to deserve a closer look}}",
+        "intro": "Unpublished code or a very young contract isn't proof of a scam, but drainers often have both. Known exchanges and their pools are left out.",
+        "sent": "{count, plural, one {Sent to once on {chain}:} other {Sent to # times on {chain}:}}",
+        "unverified": "Code not published on Sourcify",
+        "new": "{days, plural, =0 {Created less than a day before the latest transfer to it} one {Created # day before the latest transfer to it} other {Created # days before the latest transfer to it}}",
+        "none": "No unpublished or very new (under {days} days) contract was found among the {count} checked that this wallet sent to. That doesn't mean they're safe.",
+        "scope": "Checked: up to {count} of the latest contracts this wallet sent to per network, in the transfers loaded here. Source from Sourcify; age read from the chain (\"new\" means under {days} days)."
+      }
     }
   },
   "wallet": {

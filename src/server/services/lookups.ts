@@ -13,6 +13,7 @@ import type { ControlHistory } from "@/lib/security/control-history";
 import type { MintHistory } from "@/lib/security/mints";
 import type { DeployerInfo } from "@/lib/security/deployer";
 import type { SafeInfo } from "@/lib/safe/types";
+import type { ContactContractFacts } from "@/lib/activity/contact-contracts";
 import { type VanishedTx, parsePendingSeen, vanishedVerdict } from "@/lib/tx/vanished";
 import { type CloneCheck, matchTemplate } from "@/lib/security/scam-clone";
 import { scamTemplates } from "@/config/scam-templates";
@@ -303,4 +304,23 @@ export async function tokenSecurityReport(
       .catch(() => null),
   ]);
   return facts ? evaluate({ ...facts, template }) : null;
+}
+
+/**
+ * Contracts a wallet sent to on one chain (F-049 follow-up): published source and age, known pools left out. The
+ * addresses are sorted, lower-case and joined by commas (at most 20). Cached 1 day: a contract's age never changes
+ * and publishing a source is rare. Free, limited: 5 contracts per network per page.
+ */
+export async function cachedContactContracts(chainKey: string, addressList: string): Promise<ContactContractFacts[]> {
+  "use cache";
+  cacheLife({ stale: 3_600, revalidate: 86_400, expire: 604_800 });
+  const found = adapterFor(chainKey);
+  if (!found?.adapter.getContactContracts) return [];
+  const addresses = addressList
+    .split(",")
+    .filter((a) => /^0x[0-9a-f]{40}$/.test(a))
+    .slice(0, 20);
+  if (addresses.length === 0) return [];
+  const read = found.adapter.getContactContracts.bind(found.adapter);
+  return runHeavy(() => read(found.chain, addresses), "page");
 }

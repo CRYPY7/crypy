@@ -25,6 +25,10 @@ test("activity tab lists transfers newest first, with filters, export and an hon
     // F-049: the transfers shown were checked against the drainer / scam lists; a result is always stated.
     await expect(main.getByTestId("risky-none").or(main.getByTestId("risky-contacts"))).toBeVisible();
     await expect(main.getByText(/That doesn't mean they're safe|not proof/).first()).toBeVisible();
+    // F-049 follow-up: contracts it sent to are checked for unpublished code and age; when there are any, a result
+    // streams in (either findings with the heuristic label or the "none found" line, never "safe").
+    const contacts = main.getByTestId("contact-contracts").or(main.getByTestId("contact-contracts-none"));
+    if ((await contacts.count()) > 0) await expect(contacts.first()).toContainText(/closer look|doesn't mean/);
   }
   await main.getByRole("button", { name: "NFTs" }).click();
   await expect(main.getByRole("button", { name: "NFTs" })).toHaveAttribute("aria-pressed", "true");

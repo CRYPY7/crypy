@@ -7,6 +7,7 @@ import { getEvmControlHistory } from "./control-history";
 import { getEvmMints } from "./mints";
 import { getEvmDeployer } from "./deployer";
 import { getEvmSafe } from "./safe";
+import { getEvmContactContracts } from "./contact-contracts";
 import { getEvmTokenQuotes } from "./token-quotes";
 import { codeFingerprint } from "@/lib/security/code-fingerprint";
 import "server-only";
@@ -191,6 +192,10 @@ export const evmAdapter: ChainFamilyAdapter = {
 
   getNonce(chain, address) {
     return getEvmClient(chain).getTransactionCount({ address: getAddress(address.toLowerCase()), blockTag: "latest" });
+  },
+
+  getContactContracts(chain, addresses) {
+    return getEvmContactContracts(chain, addresses);
   },
 
   getSafe(chain, address) {
