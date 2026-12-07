@@ -57,6 +57,7 @@ export const toolIds = [
   "holder-snapshot",
   "token-creator",
   "token-lock",
+  "vesting-calculator",
 ] as const;
 export type ToolId = (typeof toolIds)[number];
 
@@ -94,6 +95,7 @@ export type ToolIconName =
   | "book-user"
   | "wrench"
   | "trending-up"
+  | "hourglass"
   | "git-compare"
   | "image"
   | "gauge"
@@ -229,6 +231,15 @@ export const tools: readonly ToolDefinition[] = [
   { id: "token-creator", category: "developer", icon: "factory", status: "soon", milestone: "revenue-b" },
   // Revenue Phase B: stays "soon" until the lock contract is deployed and tested on-chain (owner's step).
   { id: "token-lock", category: "developer", icon: "lock", status: "soon", milestone: "revenue-b" },
+  // X-06 (2026-12-07): browser-only, no data source.
+  {
+    id: "vesting-calculator",
+    category: "calculators",
+    icon: "hourglass",
+    status: "live",
+    milestone: "U9",
+    isNew: true,
+  },
 ];
 
 export function getTool(id: string): ToolDefinition | undefined {

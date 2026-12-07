@@ -2519,7 +2519,8 @@
             "y2": "2 yıl"
           },
           "example": "Örneği yükle",
-          "exampleNote": "Örnek takvim dolduruldu: 6 ay boyunca hiçbir şeyin kilidi açılmaz, sonra bir yıl boyunca her gün biraz açılır. Token ve miktarı her zaman siz seçersiniz."
+          "exampleNote": "Örnek takvim dolduruldu: 6 ay boyunca hiçbir şeyin kilidi açılmaz, sonra bir yıl boyunca her gün biraz açılır. Token ve miktarı her zaman siz seçersiniz.",
+          "calculator": "Aylık miktarları vesting hesaplayıcısıyla hesaplayın"
         },
         "owner": {
           "label": "Çekim yapabilecek cüzdan",
@@ -2841,6 +2842,44 @@
         "more": "En yeni 50 kilit gösteriliyor.",
         "note": "CRYPY'nin kilit sözleşmesinden okundu. Bir kilit, projenin güvenli olduğu anlamına gelmez."
       }
+    },
+    "vesting-calculator": {
+      "name": "Token vesting hesaplayıcı",
+      "shortName": "Vesting hesaplayıcı",
+      "question": "Vesting'deki tokenlarım ne zaman açılır?",
+      "description": "Bir miktar, başlangıç tarihi, cliff ve süre girin; bir vesting takviminin her bölümünün ne zaman açıldığını ay ay görün.",
+      "input": "Miktar, başlangıç tarihi, cliff ve süre",
+      "cta": "Hesapla",
+      "features": [
+        "Cliff, başlangıçta açılan kısım ve aylık ya da düz çizgi açılım",
+        "Kümülatif toplamlarla ay ay tablo",
+        "Seçtiğiniz herhangi bir tarihte ne kadarının açık olduğu"
+      ],
+      "howTo": [
+        "Token sayısını ve takvimin başladığı tarihi yazın.",
+        "Kaç ay süreceğini, isteğe bağlı cliff'i ve başlangıçta açılan kısmı girin.",
+        "Aylık adımlar veya düz çizgi seçin; tabloyu okuyun ya da bir tarihi kontrol edin."
+      ],
+      "faq": [
+        {
+          "q": "Cliff nedir?",
+          "a": "Takvimin başındaki bekleme süresi. Bitene kadar başka bir şey açılmaz; sonra kalan kısım bitiş tarihine kadar ay ay veya düz bir çizgide açılır."
+        },
+        {
+          "q": "Aylık adımlar ile düz çizgi arasındaki fark nedir?",
+          "a": "Aylık adımlar her aylık tarihte eşit bir parça açar. Düz çizgi her saniye biraz açar, bu yüzden miktar sürekli artar. İkisi aylık tarihlerde aynı toplamlara ulaşır."
+        },
+        {
+          "q": "Bu, CRYPY Token Lock ile aynı mı?",
+          "a": "Düz çizgi seçeneği kademeli bir Token Lock ile aynı kuralı izler: açılım başlamadan önce hiçbir şey, sonra bitiş tarihine kadar düz bir çizgi. Açılım başlamadan önceki süreyi cliff olarak girin."
+        },
+        {
+          "q": "Yazdıklarım bir sunucuya gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır."
+        }
+      ],
+      "seoTitle": "Token vesting hesaplayıcı: cliff ve açılım takvimi | CRYPY",
+      "seoDescription": "Vesting'deki tokenların ne zaman açıldığını görün: cliff, başlangıçta açılan kısım, aylık veya düz çizgi, ay ay tablo ve her tarih. Ücretsiz, tarayıcınızda."
     }
   },
   "toolPage": {
@@ -7390,6 +7429,58 @@
       "unavailable": "{chains}: bazı cüzdanlar için şu anda okunamadı.",
       "values": "Değerler o zamanki değil, bugünkü fiyatları kullanır.",
       "viewTx": "Gör"
+    },
+    "vestingCalculator": {
+      "amount": "Takvimdeki tokenlar",
+      "amountHint": "Vesting'deki toplam token sayısı.",
+      "start": "Başlangıç tarihi",
+      "startHint": "Takvimin başladığı gün (UTC).",
+      "totalMonths": "Toplam süre",
+      "totalMonthsHint": "Başlangıçtan her şeyin açılmasına kadar geçen ay.",
+      "cliffMonths": "Cliff (isteğe bağlı)",
+      "cliffMonthsHint": "Başlangıçtan sonra başka bir şey açılmadan geçen ay.",
+      "atStart": "Başlangıçta açılan (isteğe bağlı)",
+      "atStartHint": "Başlangıç tarihinde açılan kısım, ör. 10.",
+      "release": "Cliff'ten sonra:",
+      "linear": "Düz çizgi (her saniye)",
+      "monthly": "Aylık adımlar",
+      "months": "ay",
+      "results": "Takvim",
+      "empty": "Takvimi görmek için token sayısını yazın.",
+      "atStartValue": "Başlangıçta açılan",
+      "cliffEnd": "Cliff sonu",
+      "cliffEndHelp": "Bu tarihten önce başka bir şey açılmaz.",
+      "end": "Tamamen açık",
+      "perMonth": "Cliff'ten sonra her ay açılan",
+      "perMonthLinear": "Cliff'ten sonra ayda açılan (ortalama)",
+      "perMonthNone": "Kalanın tamamı son tarihte açılır.",
+      "checkTitle": "Bir tarihte ne kadarı açık?",
+      "checkDate": "Kontrol edilecek tarih",
+      "checkResult": "{amount} açık (toplamın {percent} kadarı).",
+      "checkBefore": "Başlangıç tarihinden önce hiçbir şey açık değil.",
+      "tableTitle": "Ay ay",
+      "tableMonth": "Ay",
+      "tableDate": "Tarih",
+      "tableReleased": "O ay açılan",
+      "tableTotal": "Toplam açılan",
+      "showAll": "{count} satırın tümünü göster",
+      "lockNote": "Düz çizgi seçeneği, kademeli bir CRYPY Token Lock ile aynı kuralı izler.",
+      "lockLink": "Token Lock hakkında",
+      "note": "Yazdığınız sayılara dayalı bir tahmin. Gerçek bir vesting sözleşmesi yuvarlamayı veya zamanı kendi yöntemiyle yapabilir: koşullarını kontrol edin.",
+      "local": "Yazdıklarınızla tarayıcınızda hesaplanır; hiçbir şey sorgulanmaz veya gönderilmez.",
+      "errors": {
+        "empty": "Bu alan gerekli.",
+        "format": "1000 veya 2.5 gibi bir sayı yazın.",
+        "negative": "Negatif olamaz.",
+        "comma": "Ondalık için nokta kullanın (2.5); virgül yalnızca binlerde (1,000).",
+        "too-large": "Çok büyük.",
+        "too-precise": "Çok fazla ondalık basamak.",
+        "date": "Bir tarih seçin.",
+        "whole": "Tam ay yazın, ör. 12.",
+        "total-range": "1 ile 600 ay arası.",
+        "cliff-range": "0'dan toplam süreye kadar.",
+        "over-100": "%100'ü geçemez."
+      }
     }
   },
   "seo": {

@@ -93,6 +93,12 @@ Last updated: 2026-12-06
   activity. Never seen pending here: the normal "not found". API-cost: one nonce read, only on such pages (light,
   free). New adapter method `getNonce`. Tested with unit tests (verdict and the saved-results flow); a real
   replaced or dropped transaction can't be produced in browser tests.
+- **X-06: vesting calculator** (`/tools/vesting-calculator`, Calculators). Amount, start date, cliff, total length
+  and an optional part at the start; after the cliff the rest unlocks in monthly steps or in a straight line (the
+  same rule as a gradual Token Lock). Shows the cliff end, the monthly amount, the full-unlock date, a month-by-month
+  table with totals, and how much is unlocked on any date. Exact decimals, in the browser; nothing is sent.
+  The Token Lock form links to it when "Gradual" is chosen, and the calculator links back to Token Lock.
+  API-cost: none (Free). Unit tests for the maths, browser tests for the page and the link.
 - **Test fix:** the status page test looks inside the Tools region (a streamed copy can exist for a moment).
 
 ## Overnight queue 2026-12-06 (branch `token-creator`, local only; nothing pushed or deployed)
@@ -605,10 +611,8 @@ be test-run on the latest block today, so the batch is correctly refused.
 
 Not built / known gaps:
 
-- Safe multisig transactions (agreed as Pro): CRYPY doesn't list Safe transactions yet, so the Pro page doesn't show
-  the row. The `safeTransactions` limit is ready for when it is built.
-- Portfolio's "one more network" for free accounts isn't in the Portfolio screen yet: free Portfolio reads Ethereum
-  and BNB Chain (the address pages' chain menu does offer the extra network).
+- Safe multisig transactions and Portfolio's "one more network" for free accounts: built 2026-12-07 on branch
+  `next-features` (see "Next features 2026-12-07").
 - Past-date scans and saved scan lists were already Pro only.
 - The token security and market APIs are shared and edge-cached, so their plan views are applied on the page, not in
   the API answer.

@@ -2519,7 +2519,8 @@
             "y2": "2 năm"
           },
           "example": "Tải ví dụ",
-          "exampleNote": "Đã điền lịch mẫu: không có gì được mở khóa trong 6 tháng, sau đó mở một ít mỗi ngày trong một năm. Token và số lượng luôn do bạn chọn."
+          "exampleNote": "Đã điền lịch mẫu: không có gì được mở khóa trong 6 tháng, sau đó mở một ít mỗi ngày trong một năm. Token và số lượng luôn do bạn chọn.",
+          "calculator": "Tính số lượng mỗi tháng bằng máy tính vesting"
         },
         "owner": {
           "label": "Ví có thể rút",
@@ -2841,6 +2842,44 @@
         "more": "Đang hiển thị 50 khoản khóa mới nhất.",
         "note": "Đọc từ hợp đồng khóa của CRYPY. Một khoản khóa không có nghĩa là dự án an toàn."
       }
+    },
+    "vesting-calculator": {
+      "name": "Máy tính vesting token",
+      "shortName": "Máy tính vesting",
+      "question": "Khi nào token vesting của tôi được mở khóa?",
+      "description": "Nhập số lượng, ngày bắt đầu, cliff và thời hạn để xem từng phần của lịch vesting được mở khóa khi nào, theo từng tháng.",
+      "input": "Số lượng, ngày bắt đầu, cliff và thời hạn",
+      "cta": "Tính",
+      "features": [
+        "Cliff, mở khóa lúc bắt đầu và mở theo tháng hoặc theo đường thẳng",
+        "Bảng theo từng tháng với tổng lũy kế",
+        "Lượng đã mở khóa vào bất kỳ ngày nào bạn chọn"
+      ],
+      "howTo": [
+        "Nhập số token và ngày lịch bắt đầu.",
+        "Đặt số tháng kéo dài, cliff (không bắt buộc) và phần mở khóa lúc bắt đầu.",
+        "Chọn bước theo tháng hoặc đường thẳng, rồi xem bảng hoặc kiểm tra một ngày."
+      ],
+      "faq": [
+        {
+          "q": "Cliff là gì?",
+          "a": "Khoảng chờ ở đầu lịch. Không có gì thêm được mở khóa cho đến khi nó kết thúc; sau đó phần còn lại được mở theo từng tháng hoặc theo đường thẳng đến ngày kết thúc."
+        },
+        {
+          "q": "Bước theo tháng khác đường thẳng thế nào?",
+          "a": "Bước theo tháng mở một phần bằng nhau vào mỗi ngày hằng tháng. Đường thẳng mở một chút mỗi giây nên số lượng tăng đều. Cả hai đạt cùng tổng vào các ngày hằng tháng."
+        },
+        {
+          "q": "Có khớp với Token Lock của CRYPY không?",
+          "a": "Lựa chọn đường thẳng theo cùng quy tắc với Token Lock dần dần: không mở gì trước khi bắt đầu mở khóa, sau đó theo đường thẳng đến ngày kết thúc. Nhập thời gian trước khi mở khóa bắt đầu làm cliff."
+        },
+        {
+          "q": "Những gì tôi nhập có được gửi đến máy chủ không?",
+          "a": "Không. Mọi thứ được tính trong trình duyệt của bạn."
+        }
+      ],
+      "seoTitle": "Máy tính vesting token: cliff và lịch mở khóa | CRYPY",
+      "seoDescription": "Xem khi nào token vesting được mở khóa: cliff, mở lúc bắt đầu, theo tháng hoặc đường thẳng, bảng từng tháng và bất kỳ ngày nào. Miễn phí, trong trình duyệt."
     }
   },
   "toolPage": {
@@ -7390,6 +7429,58 @@
       "unavailable": "{chains}: hiện không đọc được cho một số ví.",
       "values": "Giá trị dùng giá hôm nay, không phải giá tại thời điểm đó.",
       "viewTx": "Xem"
+    },
+    "vestingCalculator": {
+      "amount": "Số token trong lịch",
+      "amountHint": "Tổng số token đang vesting.",
+      "start": "Ngày bắt đầu",
+      "startHint": "Ngày lịch bắt đầu (UTC).",
+      "totalMonths": "Tổng thời hạn",
+      "totalMonthsHint": "Số tháng từ lúc bắt đầu đến khi mở khóa hết.",
+      "cliffMonths": "Cliff (không bắt buộc)",
+      "cliffMonthsHint": "Số tháng sau khi bắt đầu mà không có gì thêm được mở.",
+      "atStart": "Mở khóa lúc bắt đầu (không bắt buộc)",
+      "atStartHint": "Phần mở khóa vào ngày bắt đầu, ví dụ 10.",
+      "release": "Sau cliff:",
+      "linear": "Đường thẳng (mỗi giây)",
+      "monthly": "Bước theo tháng",
+      "months": "tháng",
+      "results": "Lịch",
+      "empty": "Nhập số token để xem lịch.",
+      "atStartValue": "Mở khóa lúc bắt đầu",
+      "cliffEnd": "Kết thúc cliff",
+      "cliffEndHelp": "Không có gì thêm được mở trước ngày này.",
+      "end": "Mở khóa hoàn toàn",
+      "perMonth": "Mở khóa mỗi tháng sau cliff",
+      "perMonthLinear": "Mở khóa mỗi tháng sau cliff (trung bình)",
+      "perMonthNone": "Toàn bộ phần còn lại mở vào ngày cuối.",
+      "checkTitle": "Đã mở khóa bao nhiêu vào một ngày?",
+      "checkDate": "Ngày cần kiểm tra",
+      "checkResult": "Đã mở khóa {amount} ({percent} tổng số).",
+      "checkBefore": "Chưa có gì được mở khóa trước ngày bắt đầu.",
+      "tableTitle": "Theo từng tháng",
+      "tableMonth": "Tháng",
+      "tableDate": "Ngày",
+      "tableReleased": "Mở trong tháng",
+      "tableTotal": "Tổng đã mở",
+      "showAll": "Hiện cả {count} dòng",
+      "lockNote": "Lựa chọn đường thẳng theo cùng quy tắc với Token Lock dần dần của CRYPY.",
+      "lockLink": "Về Token Lock",
+      "note": "Ước tính từ các số bạn nhập. Hợp đồng vesting thật có thể làm tròn hoặc tính thời gian theo cách riêng: hãy kiểm tra điều khoản của nó.",
+      "local": "Tính trong trình duyệt của bạn từ dữ liệu bạn nhập; không truy vấn hay gửi gì.",
+      "errors": {
+        "empty": "Cần nhập mục này.",
+        "format": "Nhập một số, như 1000 hoặc 2.5.",
+        "negative": "Không được âm.",
+        "comma": "Dùng dấu chấm cho số thập phân (2.5); dấu phẩy chỉ giữa hàng nghìn (1,000).",
+        "too-large": "Quá lớn.",
+        "too-precise": "Quá nhiều chữ số thập phân.",
+        "date": "Chọn một ngày.",
+        "whole": "Nhập số tháng nguyên, như 12.",
+        "total-range": "Từ 1 đến 600 tháng.",
+        "cliff-range": "Từ 0 đến tổng thời hạn.",
+        "over-100": "Không quá 100%."
+      }
     }
   },
   "seo": {

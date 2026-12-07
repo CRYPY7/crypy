@@ -143,6 +143,7 @@ async function CreateContent({ searchParams }: Pick<Props, "searchParams">) {
           lockBase: localePath(locale, "/token-lock"),
           tokenBase: localePath(locale, "/token"),
           mine: localePath(locale, "/token-lock/mine"),
+          vesting: localePath(locale, "/tools/vesting-calculator"),
         }}
       />
       <SecuritySection

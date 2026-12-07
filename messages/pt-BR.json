@@ -2519,7 +2519,8 @@
             "y2": "2 anos"
           },
           "example": "Carregar exemplo",
-          "exampleNote": "Cronograma de exemplo preenchido: nada desbloqueia por 6 meses, depois um pouco a cada dia durante um ano. O token e a quantidade são sempre escolha sua."
+          "exampleNote": "Cronograma de exemplo preenchido: nada desbloqueia por 6 meses, depois um pouco a cada dia durante um ano. O token e a quantidade são sempre escolha sua.",
+          "calculator": "Calcule os valores mensais com a calculadora de vesting"
         },
         "owner": {
           "label": "Carteira que pode sacar",
@@ -2841,6 +2842,44 @@
         "more": "Mostrando os 50 bloqueios mais recentes.",
         "note": "Lido do contrato de bloqueio do CRYPY. Um bloqueio não significa que o projeto é seguro."
       }
+    },
+    "vesting-calculator": {
+      "name": "Calculadora de vesting de tokens",
+      "shortName": "Calculadora de vesting",
+      "question": "Quando meus tokens em vesting são liberados?",
+      "description": "Informe uma quantidade, uma data de início, um cliff e uma duração para ver quando cada parte de um cronograma de vesting é liberada, mês a mês.",
+      "input": "Quantidade, data de início, cliff e duração",
+      "cta": "Calcular",
+      "features": [
+        "Cliff, liberação no início e liberação mensal ou em linha reta",
+        "Uma tabela mês a mês com totais acumulados",
+        "Quanto está liberado em qualquer data que você escolher"
+      ],
+      "howTo": [
+        "Digite o número de tokens e a data em que o cronograma começa.",
+        "Defina quantos meses ele dura, um cliff opcional e a parte liberada no início.",
+        "Escolha passos mensais ou linha reta e leia a tabela ou confira uma data."
+      ],
+      "faq": [
+        {
+          "q": "O que é um cliff?",
+          "a": "Um período de espera no início do cronograma. Nada mais é liberado até ele terminar; depois, o restante é liberado mês a mês ou em linha reta até a data final."
+        },
+        {
+          "q": "Qual a diferença entre passos mensais e linha reta?",
+          "a": "Passos mensais liberam uma parte igual em cada data mensal. A linha reta libera um pouco a cada segundo, então a quantidade cresce de forma contínua. Os dois chegam aos mesmos totais nas datas mensais."
+        },
+        {
+          "q": "Isso corresponde ao Token Lock do CRYPY?",
+          "a": "A opção em linha reta segue a mesma regra de um Token Lock gradual: nada antes do início da liberação e depois uma linha reta até a data final. Use como cliff o tempo antes de a liberação começar."
+        },
+        {
+          "q": "O que eu digito é enviado a algum servidor?",
+          "a": "Não. Tudo é calculado no seu navegador."
+        }
+      ],
+      "seoTitle": "Calculadora de vesting de tokens: cliff e liberação | CRYPY",
+      "seoDescription": "Veja quando tokens em vesting são liberados: cliff, liberação no início, mensal ou em linha reta, tabela mês a mês e qualquer data. Grátis, no seu navegador."
     }
   },
   "toolPage": {
@@ -7390,6 +7429,58 @@
       "unavailable": "{chains}: não foi possível ler para algumas carteiras agora.",
       "values": "Os valores usam os preços de hoje, não os da época.",
       "viewTx": "Ver"
+    },
+    "vestingCalculator": {
+      "amount": "Tokens no cronograma",
+      "amountHint": "O número total de tokens em vesting.",
+      "start": "Data de início",
+      "startHint": "O dia em que o cronograma começa (UTC).",
+      "totalMonths": "Duração total",
+      "totalMonthsHint": "Meses desde o início até tudo estar liberado.",
+      "cliffMonths": "Cliff (opcional)",
+      "cliffMonthsHint": "Meses após o início antes de qualquer nova liberação.",
+      "atStart": "Liberado no início (opcional)",
+      "atStartHint": "Parte da quantidade liberada na data de início, ex.: 10.",
+      "release": "Após o cliff:",
+      "linear": "Linha reta (a cada segundo)",
+      "monthly": "Passos mensais",
+      "months": "meses",
+      "results": "Cronograma",
+      "empty": "Digite o número de tokens para ver o cronograma.",
+      "atStartValue": "Liberado no início",
+      "cliffEnd": "Fim do cliff",
+      "cliffEndHelp": "Nada mais é liberado antes desta data.",
+      "end": "Totalmente liberado",
+      "perMonth": "Liberado a cada mês após o cliff",
+      "perMonthLinear": "Liberado por mês após o cliff (em média)",
+      "perMonthNone": "Todo o restante é liberado na última data.",
+      "checkTitle": "Quanto está liberado em uma data?",
+      "checkDate": "Data para conferir",
+      "checkResult": "{amount} liberado ({percent} do total).",
+      "checkBefore": "Nada está liberado antes da data de início.",
+      "tableTitle": "Mês a mês",
+      "tableMonth": "Mês",
+      "tableDate": "Data",
+      "tableReleased": "Liberado no mês",
+      "tableTotal": "Liberado no total",
+      "showAll": "Mostrar todas as {count} linhas",
+      "lockNote": "A opção em linha reta segue a mesma regra de um Token Lock gradual do CRYPY.",
+      "lockLink": "Sobre o Token Lock",
+      "note": "Uma estimativa a partir dos números que você digita. Um contrato de vesting real pode arredondar ou contar o tempo do seu jeito: confira os termos dele.",
+      "local": "Calculado no seu navegador com o que você digita; nada é consultado ou enviado.",
+      "errors": {
+        "empty": "Este campo é necessário.",
+        "format": "Digite um número, como 1000 ou 2.5.",
+        "negative": "Não pode ser negativo.",
+        "comma": "Use ponto para decimais (2.5); vírgulas só entre milhares (1,000).",
+        "too-large": "Grande demais.",
+        "too-precise": "Casas decimais demais.",
+        "date": "Escolha uma data.",
+        "whole": "Digite meses inteiros, como 12.",
+        "total-range": "Entre 1 e 600 meses.",
+        "cliff-range": "De 0 até a duração total.",
+        "over-100": "Não pode passar de 100%."
+      }
     }
   },
   "seo": {

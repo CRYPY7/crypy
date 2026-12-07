@@ -2519,7 +2519,8 @@
             "y2": "2 años"
           },
           "example": "Cargar ejemplo",
-          "exampleNote": "Calendario de ejemplo completado: no se desbloquea nada durante 6 meses y después un poco cada día durante un año. El token y la cantidad siempre los eliges tú."
+          "exampleNote": "Calendario de ejemplo completado: no se desbloquea nada durante 6 meses y después un poco cada día durante un año. El token y la cantidad siempre los eliges tú.",
+          "calculator": "Calcula los importes mensuales con la calculadora de vesting"
         },
         "owner": {
           "label": "Billetera que puede retirar",
@@ -2841,6 +2842,44 @@
         "more": "Se muestran los 50 bloqueos más recientes.",
         "note": "Leído del contrato de bloqueo de CRYPY. Un bloqueo no significa que el proyecto sea seguro."
       }
+    },
+    "vesting-calculator": {
+      "name": "Calculadora de vesting de tokens",
+      "shortName": "Calculadora de vesting",
+      "question": "¿Cuándo se desbloquean mis tokens en vesting?",
+      "description": "Indica una cantidad, una fecha de inicio, un cliff y una duración para ver cuándo se desbloquea cada parte de un calendario de vesting, mes a mes.",
+      "input": "Cantidad, fecha de inicio, cliff y duración",
+      "cta": "Calcular",
+      "features": [
+        "Cliff, desbloqueo al inicio y liberación mensual o en línea recta",
+        "Una tabla mes a mes con totales acumulados",
+        "Cuánto está desbloqueado en la fecha que elijas"
+      ],
+      "howTo": [
+        "Escribe el número de tokens y la fecha en que empieza el calendario.",
+        "Indica cuántos meses dura, un cliff opcional y la parte que se desbloquea al inicio.",
+        "Elige pasos mensuales o línea recta y lee la tabla o comprueba una fecha."
+      ],
+      "faq": [
+        {
+          "q": "¿Qué es un cliff?",
+          "a": "Un periodo de espera al inicio del calendario. No se desbloquea nada más hasta que termina; después, el resto se desbloquea mes a mes o en línea recta hasta la fecha final."
+        },
+        {
+          "q": "¿Qué diferencia hay entre pasos mensuales y línea recta?",
+          "a": "Los pasos mensuales desbloquean una parte igual en cada fecha mensual. La línea recta desbloquea un poco cada segundo, así que la cantidad crece de forma continua. Ambos llegan a los mismos totales en las fechas mensuales."
+        },
+        {
+          "q": "¿Coincide con el Token Lock de CRYPY?",
+          "a": "La opción en línea recta sigue la misma regla que un Token Lock gradual: nada antes del inicio del desbloqueo y luego una línea recta hasta la fecha final. Pon como cliff el tiempo antes de que empiece el desbloqueo."
+        },
+        {
+          "q": "¿Se envía a algún servidor lo que escribo?",
+          "a": "No. Todo se calcula en tu navegador."
+        }
+      ],
+      "seoTitle": "Calculadora de vesting de tokens: cliff y desbloqueo | CRYPY",
+      "seoDescription": "Mira cuándo se desbloquean tus tokens: cliff, desbloqueo al inicio, liberación mensual o lineal, tabla mes a mes y cualquier fecha. Gratis, en tu navegador."
     }
   },
   "toolPage": {
@@ -7390,6 +7429,58 @@
       "unavailable": "{chains}: no se pudo leer para algunas wallets ahora.",
       "values": "Los valores usan los precios de hoy, no los del momento.",
       "viewTx": "Ver"
+    },
+    "vestingCalculator": {
+      "amount": "Tokens del calendario",
+      "amountHint": "El número total de tokens en vesting.",
+      "start": "Fecha de inicio",
+      "startHint": "El día en que empieza el calendario (UTC).",
+      "totalMonths": "Duración total",
+      "totalMonthsHint": "Meses desde el inicio hasta que todo esté desbloqueado.",
+      "cliffMonths": "Cliff (opcional)",
+      "cliffMonthsHint": "Meses tras el inicio antes de que se desbloquee nada más.",
+      "atStart": "Desbloqueado al inicio (opcional)",
+      "atStartHint": "Parte de la cantidad que se desbloquea en la fecha de inicio, p. ej. 10.",
+      "release": "Tras el cliff:",
+      "linear": "Línea recta (cada segundo)",
+      "monthly": "Pasos mensuales",
+      "months": "meses",
+      "results": "Calendario",
+      "empty": "Escribe el número de tokens para ver el calendario.",
+      "atStartValue": "Desbloqueado al inicio",
+      "cliffEnd": "Fin del cliff",
+      "cliffEndHelp": "No se desbloquea nada más antes de esta fecha.",
+      "end": "Totalmente desbloqueado",
+      "perMonth": "Desbloqueado cada mes tras el cliff",
+      "perMonthLinear": "Desbloqueado por mes tras el cliff (de media)",
+      "perMonthNone": "Todo lo restante se desbloquea en la última fecha.",
+      "checkTitle": "¿Cuánto está desbloqueado en una fecha?",
+      "checkDate": "Fecha a comprobar",
+      "checkResult": "{amount} desbloqueado ({percent} del total).",
+      "checkBefore": "No hay nada desbloqueado antes de la fecha de inicio.",
+      "tableTitle": "Mes a mes",
+      "tableMonth": "Mes",
+      "tableDate": "Fecha",
+      "tableReleased": "Desbloqueado ese mes",
+      "tableTotal": "Desbloqueado en total",
+      "showAll": "Mostrar las {count} filas",
+      "lockNote": "La opción en línea recta sigue la misma regla que un Token Lock gradual de CRYPY.",
+      "lockLink": "Sobre Token Lock",
+      "note": "Una estimación a partir de los números que escribes. Un contrato de vesting real puede redondear o contar el tiempo a su manera: revisa sus condiciones.",
+      "local": "Calculado en tu navegador con lo que escribes; no se consulta ni se envía nada.",
+      "errors": {
+        "empty": "Este dato es necesario.",
+        "format": "Escribe un número, como 1000 o 2.5.",
+        "negative": "No puede ser negativo.",
+        "comma": "Usa un punto para los decimales (2.5); comas solo entre miles (1,000).",
+        "too-large": "Demasiado grande.",
+        "too-precise": "Demasiados decimales.",
+        "date": "Elige una fecha.",
+        "whole": "Escribe meses enteros, como 12.",
+        "total-range": "Entre 1 y 600 meses.",
+        "cliff-range": "De 0 hasta la duración total.",
+        "over-100": "No puede superar el 100%."
+      }
     }
   },
   "seo": {

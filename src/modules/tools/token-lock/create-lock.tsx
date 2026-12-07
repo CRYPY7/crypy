@@ -97,7 +97,7 @@ export function CreateLock({
   locale: string;
   /** Midnight UTC of today, in seconds (from the server, so the form's default dates are stable). */
   today: number;
-  links: { pro: string; lockBase: string; tokenBase: string; mine: string };
+  links: { pro: string; lockBase: string; tokenBase: string; mine: string; vesting: string };
   /** From a link (e.g. the Token Creator result page): network and token to lock, still checked like typed input. */
   prefill?: { chain: TcChainKey; token: string } | null;
   /** Words of the "?" panels and the guide their "Learn more" links open. */
@@ -644,6 +644,13 @@ export function CreateLock({
               />
             )}
             {caption && <p className="text-sm">{caption}</p>}
+            {gradual && (
+              <p className="text-xs text-muted-foreground">
+                <Link href={links.vesting} prefetch={false} className="font-medium text-primary hover:underline">
+                  {s.schedule.calculator}
+                </Link>
+              </p>
+            )}
             <p className="text-xs text-muted-foreground">{s.schedule.utc}</p>
           </Section>
 

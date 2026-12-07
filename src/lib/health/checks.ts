@@ -135,6 +135,7 @@ export const statusComponents: readonly StatusComponent[] = [
   toolComponent("holder-snapshot", [], chainChecks),
   toolComponent("token-creator", ["database"], chainChecks),
   toolComponent("token-lock", ["database"], chainChecks),
+  toolComponent("vesting-calculator", []),
   ...liveChains.map((c) => ({
     id: `chain:${c.key}`,
     group: "chains" as const,

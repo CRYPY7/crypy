@@ -39,6 +39,7 @@ import {
   ShieldAlert,
   TrendingDown,
   TrendingUp,
+  Hourglass,
   Wallet,
   Wrench,
 } from "lucide-react";
@@ -76,6 +77,7 @@ const icons = {
   "book-user": BookUser,
   wrench: Wrench,
   "trending-up": TrendingUp,
+  hourglass: Hourglass,
   "git-compare": GitCompare,
   image: Image,
   gauge: Gauge,

@@ -68,6 +68,9 @@ test("the lock form checks its fields, draws the schedule and keeps Lock off wit
   await expect(main.getByText("Full unlock must be after the unlock start.")).toBeVisible();
   await main.getByLabel("Fully unlocked").fill("2099-01-01");
   await expect(main.getByText("Full unlock must be after the unlock start.")).toHaveCount(0);
+  await expect(
+    main.getByRole("link", { name: "Work out the monthly amounts with the vesting calculator" }),
+  ).toHaveAttribute("href", "/en/tools/vesting-calculator");
 
   await main.getByLabel("Wallet that can withdraw").fill("me");
   await main.getByLabel("Wallet that can withdraw").blur();

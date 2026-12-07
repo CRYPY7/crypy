@@ -2646,7 +2646,8 @@
             "y2": "2 years"
           },
           "example": "Load example",
-          "exampleNote": "Example schedule filled in: nothing unlocks for 6 months, then a little every day for a year. The token and amount are always yours to choose."
+          "exampleNote": "Example schedule filled in: nothing unlocks for 6 months, then a little every day for a year. The token and amount are always yours to choose.",
+          "calculator": "Work out the monthly amounts with the vesting calculator"
         },
         "owner": {
           "label": "Wallet that can withdraw",
@@ -2968,6 +2969,44 @@
         "more": "Showing the newest 50 locks.",
         "note": "Read from CRYPY's lock contract. A lock doesn't mean the project is safe."
       }
+    },
+    "vesting-calculator": {
+      "name": "Token Vesting Calculator",
+      "shortName": "Vesting Calculator",
+      "question": "When do my vested tokens unlock?",
+      "description": "Enter an amount, a start date, a cliff and a length to see when each part of a vesting schedule unlocks, month by month.",
+      "input": "Amount, start date, cliff and length",
+      "cta": "Calculate",
+      "features": [
+        "Cliff, an unlock at the start, and monthly or straight-line release",
+        "A month-by-month table with running totals",
+        "How much is unlocked on any date you pick"
+      ],
+      "howTo": [
+        "Type the number of tokens and the date the schedule starts.",
+        "Set how many months it lasts, an optional cliff, and any part unlocked at the start.",
+        "Choose monthly steps or a straight line, then read the table or check a date."
+      ],
+      "faq": [
+        {
+          "q": "What is a cliff?",
+          "a": "A waiting period at the start of a schedule. Nothing more unlocks until it ends; after it, the rest unlocks month by month or in a straight line until the end date."
+        },
+        {
+          "q": "What is the difference between monthly steps and a straight line?",
+          "a": "Monthly steps unlock an equal part on each monthly date. A straight line unlocks a little every second, so the amount grows smoothly. Both reach the same totals on the monthly dates."
+        },
+        {
+          "q": "Does this match CRYPY's Token Lock?",
+          "a": "The straight-line option follows the same rule as a gradual Token Lock: nothing before the unlock start, then a straight line to the end date. Set the cliff to the time before unlocking starts."
+        },
+        {
+          "q": "Is anything I type sent to a server?",
+          "a": "No. Everything is worked out in your browser."
+        }
+      ],
+      "seoTitle": "Token Vesting Calculator: Cliff & Unlock Schedule | CRYPY",
+      "seoDescription": "See when vested tokens unlock: cliff, unlock at the start, monthly or straight-line release, a month-by-month table and any date. Free, in your browser."
     }
   },
   "toolPage": {
@@ -7517,6 +7556,58 @@
       "unavailable": "{chains}: couldn't be read for some wallets right now.",
       "values": "Values use today's prices, not the price at the time.",
       "viewTx": "View"
+    },
+    "vestingCalculator": {
+      "amount": "Tokens in the schedule",
+      "amountHint": "The total number of tokens that vest.",
+      "start": "Start date",
+      "startHint": "The day the schedule starts (UTC).",
+      "totalMonths": "Total length",
+      "totalMonthsHint": "Months from the start until everything is unlocked.",
+      "cliffMonths": "Cliff (optional)",
+      "cliffMonthsHint": "Months after the start before anything more unlocks.",
+      "atStart": "Unlocked at the start (optional)",
+      "atStartHint": "Part of the amount that unlocks on the start date, e.g. 10.",
+      "release": "After the cliff:",
+      "linear": "Straight line (every second)",
+      "monthly": "Monthly steps",
+      "months": "months",
+      "results": "Schedule",
+      "empty": "Type the number of tokens to see the schedule.",
+      "atStartValue": "Unlocked at the start",
+      "cliffEnd": "Cliff ends",
+      "cliffEndHelp": "Nothing more unlocks before this date.",
+      "end": "Fully unlocked",
+      "perMonth": "Unlocked each month after the cliff",
+      "perMonthLinear": "Unlocked per month after the cliff (on average)",
+      "perMonthNone": "Everything left unlocks on the last date.",
+      "checkTitle": "How much is unlocked on a date?",
+      "checkDate": "Date to check",
+      "checkResult": "{amount} unlocked ({percent} of the total).",
+      "checkBefore": "Nothing is unlocked before the start date.",
+      "tableTitle": "Month by month",
+      "tableMonth": "Month",
+      "tableDate": "Date",
+      "tableReleased": "Unlocked that month",
+      "tableTotal": "Unlocked in total",
+      "showAll": "Show all {count} rows",
+      "lockNote": "The straight-line option follows the same rule as a gradual CRYPY Token Lock.",
+      "lockLink": "About Token Lock",
+      "note": "An estimate from the numbers you type. A real vesting contract may round amounts or count time in its own way: check its terms.",
+      "local": "Worked out in your browser from what you type; nothing is looked up or sent.",
+      "errors": {
+        "empty": "This is needed.",
+        "format": "Enter a number, like 1000 or 2.5.",
+        "negative": "Can't be negative.",
+        "comma": "Use a dot for decimals (2.5); commas only between thousands (1,000).",
+        "too-large": "Too large.",
+        "too-precise": "Too many decimal places.",
+        "date": "Choose a date.",
+        "whole": "Enter whole months, like 12.",
+        "total-range": "Between 1 and 600 months.",
+        "cliff-range": "From 0 up to the total length.",
+        "over-100": "Can't be more than 100%."
+      }
     }
   },
   "seo": {
