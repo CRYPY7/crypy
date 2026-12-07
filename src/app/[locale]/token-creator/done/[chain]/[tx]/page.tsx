@@ -19,6 +19,7 @@ import { localePath, toolPath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { NextSteps, ShareButton } from "@/modules/tools/token-creator/next-steps";
 import type { CreateStrings, DoneStrings, TrustStrings } from "@/modules/tools/token-creator/strings";
+import type { AddLiquidityStrings } from "@/modules/tools/add-liquidity/strings";
 import { TestnetBar } from "@/modules/tools/token-creator/trust";
 import { AddToWallet, type AddToWalletStrings } from "@/wallets/add-to-wallet";
 import { pageAccess } from "@/server/page-guard";
@@ -239,6 +240,16 @@ async function DoneContent({ params }: Props) {
             status={t.raw("tools.token-creator.create.status") as CreateStrings["status"]}
             errors={t.raw("tools.token-creator.create.errors") as CreateStrings["errors"]}
             lockBase={lockBase}
+            liquidityChain={{
+              key: chain.key,
+              name: chainName,
+              evmChainId: chain.evmChainId,
+              nativeSymbol: chain.nativeSymbol,
+              testnet: Boolean(chain.testnet),
+              explorer: chain.explorer.url,
+            }}
+            liquidityStrings={t.raw("tools.add-liquidity.panel") as AddLiquidityStrings}
+            locale={locale}
           />
         ) : (
           <Notice tone="warning">{t("search.result.unavailable")}</Notice>

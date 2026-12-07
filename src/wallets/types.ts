@@ -114,7 +114,80 @@ export interface WalletActions {
   createLock(order: LockOrder, onStep: (step: LockStep) => void): Promise<LockOutcome>;
   /** Token Lock owner actions: withdraw, make longer, move to another wallet. On click only. */
   lockAction(action: LockAction, onStep: (step: CreateStep) => void): Promise<OwnerActionOutcome>;
+  /** Add liquidity (TC-3): the pool, balances and token rules, read from the network. Nothing is signed. */
+  liquidityState(request: LiquidityRequest): Promise<LiquidityState>;
+  /** Add liquidity: test what can be tested now (approvals still needed, or the deposit itself). Nothing is signed. */
+  previewAddLiquidity(order: LiquidityOrder): Promise<LiquidityPreview>;
+  /** Add liquidity: exact approvals (if needed), then the router's addLiquidity (add-liquidity-runner.ts). On click only. */
+  addLiquidity(order: LiquidityOrder, onStep: (step: LiquidityStep) => void): Promise<LiquidityOutcome>;
 }
+
+/** Which pool to read: a token and a pair coin ("native" or a stablecoin's address) on one exchange. */
+export interface LiquidityRequest {
+  chainId: number;
+  /** DexOption id with a checked router (lib/token-creator/onchain.ts). */
+  dexId: string;
+  token: string;
+  /** "native" for the network's coin (the router wraps it), else a configured stablecoin. */
+  pair: string;
+  /** The connected wallet, when there is one (balances, allowances and token rules are read for it). */
+  account: string | null;
+}
+
+export interface LiquidityState {
+  status: "ok" | "not-a-token" | "unsupported" | "unreachable";
+  /** The pool's address (fixed in advance by CREATE2) and whether it holds liquidity. */
+  pool: string | null;
+  exists: boolean;
+  /** Raw units, decimal strings, in the order (token, pair coin); "0" for a new pool. */
+  tokenReserve: string;
+  pairReserve: string;
+  totalSupply: string;
+  /** The token's total supply (raw), for the market value at the starting price. */
+  token: { symbol: string; decimals: number; totalSupply: string } | null;
+  pairCoin: { symbol: string; decimals: number };
+  /** For the connected wallet (null without one). */
+  balances: { token: string; pair: string } | null;
+  /** Rules of CRYPY-style tax tokens, when the token has them (null for plain tokens). */
+  rules: {
+    exempt: boolean;
+    tradingOpen: boolean;
+    poolMarked: boolean;
+    sellTaxBps: number;
+    maxTx: string;
+  } | null;
+}
+
+/** One deposit: exact amounts (raw units) and the minimums from the slippage, worked out by lib/liquidity/v2.ts. */
+export interface LiquidityOrder {
+  chainId: number;
+  dexId: string;
+  account: string;
+  token: string;
+  pair: string;
+  tokenAmount: string;
+  pairAmount: string;
+  tokenMin: string;
+  pairMin: string;
+  /** Unix seconds; the router refuses the transaction after it. */
+  deadline: number;
+}
+
+export type LiquidityStep = CreateStep | "approve" | "approvePair" | "approving";
+
+export interface LiquidityPreview {
+  /** The deposit itself was tested (only possible once both allowances cover it). */
+  tested: boolean;
+  /** Approvals still needed: the token, and the pair coin when it is a stablecoin. */
+  approvals: ("token" | "pair")[];
+  gasCost: string | null;
+  reason: string | null;
+}
+
+export type LiquidityOutcome =
+  | { status: "added"; hash: string; pool: string; liquidity: string | null }
+  | { status: "sent"; hash: string }
+  | { status: CreateFailure; hash?: string; reason?: string };
 
 /** One lock: token, exact amount (raw units), withdrawal wallet, unlock times, fee read from the contract. */
 export interface LockOrder {

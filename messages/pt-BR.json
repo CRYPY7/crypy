@@ -2852,6 +2852,151 @@
         "note": "Lido do contrato de bloqueio do CRYPY. Um bloqueio não significa que o projeto é seguro."
       }
     },
+    "add-liquidity": {
+      "name": "Adicionar liquidez",
+      "shortName": "Adicionar liquidez",
+      "question": "Como adiciono liquidez para o meu token?",
+      "description": "Adicione um token e BNB, ETH ou uma stablecoin a um pool v2 da PancakeSwap ou da Uniswap a partir da sua própria carteira, com o preço inicial, a sua parte do pool e cada etapa da carteira mostrados antes de assinar. A CRYPY não cobra taxa.",
+      "input": "O endereço do token, as quantidades e uma carteira que as tenha",
+      "cta": "Adicionar liquidez",
+      "notLive": "Adicionar liquidez abre junto com o Criador de tokens. Até lá, você pode ler como funciona.",
+      "seoTitle": "Adicionar liquidez na PancakeSwap ou Uniswap v2 | CRYPY",
+      "seoDescription": "Crie um pool ou adicione a um a partir da sua própria carteira: preço inicial, valor de mercado e parte do pool antes de assinar, só aprovações exatas, sem taxa da CRYPY.",
+      "features": [
+        "Crie um pool novo ou adicione a um existente",
+        "Preço inicial, valor de mercado e parte do pool mostrados antes de assinar",
+        "Só aprovações exatas, nunca ilimitadas, e sem taxa da CRYPY"
+      ],
+      "howTo": [
+        "Cole o endereço do token e escolha a rede, a exchange e a moeda do par.",
+        "Informe as quantidades. Em um pool existente, a outra quantidade é preenchida pelo preço dele.",
+        "Confira a prévia e confirme a aprovação e o depósito na sua carteira.",
+        "Se quiser, bloqueie os tokens LP recebidos com o Token Lock."
+      ],
+      "faq": [
+        {
+          "q": "A CRYPY guarda as minhas moedas?",
+          "a": "Não. A sua carteira as envia direto para os contratos de router e de pool da própria exchange. Nenhum contrato da CRYPY participa, e a CRYPY não cobra taxa."
+        },
+        {
+          "q": "Por que a primeira liquidez importa?",
+          "a": "Ela define o preço inicial: a proporção entre as duas quantidades. Assim que as negociações começam, qualquer pessoa pode negociar a esse preço, então confira antes de assinar."
+        },
+        {
+          "q": "Por que só pools v2?",
+          "a": "Um pool v2 dá tokens LP, que podem ser bloqueados no Token Lock para mostrar aos compradores que a liquidez fica. Posições v3 e v4 são NFTs e ainda não podem ser bloqueadas lá; use a página da própria exchange para elas."
+        },
+        {
+          "q": "O que é slippage?",
+          "a": "O quanto o preço pode mudar entre a assinatura e a confirmação. Se mudar mais, a transação falha e nada é adicionado; você paga só a taxa de rede."
+        }
+      ],
+      "panel": {
+        "title": "Adicionar liquidez aqui",
+        "intro": "A sua carteira adiciona as moedas direto ao pool da própria exchange. A CRYPY não cobra taxa e nunca guarda as suas moedas.",
+        "network": "Rede",
+        "tokenLabel": "Endereço do contrato do token",
+        "tokenHint": "Cole o endereço do contrato do token (0x…).",
+        "tokenInvalid": "Este não é um endereço de contrato válido: começa com 0x seguido de 40 letras e números.",
+        "exchange": "Exchange",
+        "exchangeInfo": "Só pools v2, porque os tokens LP deles podem ser bloqueados no Token Lock.",
+        "pairWith": "Parear com",
+        "pairInfo": "A moeda pela qual o seu token é trocado. A moeda da própria rede é a escolha mais comum.",
+        "connectText": "Conecte a sua carteira para ver os saldos e adicionar liquidez.",
+        "connect": "Conectar carteira",
+        "loading": "Lendo o pool e os seus saldos…",
+        "notAToken": "Nenhum token foi encontrado neste endereço nesta rede.",
+        "unsupported": "Adicionar liquidez aqui não está disponível para esta rede ou exchange. Use a página da própria exchange.",
+        "unreachable": "Não foi possível ler a rede agora.",
+        "retry": "Tentar de novo",
+        "newPool": "Pool novo",
+        "newPoolText": "Ainda não existe um pool {pair} com liquidez na {exchange}. O seu depósito o cria e define o preço inicial.",
+        "existingPool": "Pool existente",
+        "existingPoolText": "Preço atual: 1 {token} = {price} {coin}. As suas quantidades seguem este preço, então a outra quantidade é preenchida para você.",
+        "amountToken": "{symbol} a adicionar",
+        "amountPair": "{symbol} a adicionar",
+        "balance": "Saldo:",
+        "max": "Máx.",
+        "autoFilled": "Preenchido pelo preço atual do pool.",
+        "slippage": "Slippage",
+        "slippageInfo": "Se o preço mudar mais do que isso antes de a transação ser confirmada, ela falha e nada é adicionado. Você paga só a taxa de rede.",
+        "slippageNew": "Em um pool novo, as quantidades são usadas exatamente como informadas. Se alguém criar o pool antes com outro preço, a sua transação falha em vez de adicionar ao preço dessa pessoa.",
+        "moreInfo": "Mais sobre: {label}",
+        "preview": {
+          "title": "Antes de assinar",
+          "startPrice": "Preço inicial",
+          "currentPrice": "Preço",
+          "usd": "≈ {value} por token",
+          "marketCap": "Valor de mercado a este preço",
+          "share": "A sua parte do pool",
+          "lpTokens": "Tokens LP que você recebe (aprox.)",
+          "minimums": "O mínimo que será usado",
+          "deadline": "Transação válida por",
+          "deadlineValue": "{minutes} minutos",
+          "noFee": "A CRYPY não cobra taxa para adicionar liquidez. Você paga só a taxa de rede.",
+          "gas": "Taxa de rede (estimativa)"
+        },
+        "warnings": {
+          "setsPrice": "A primeira liquidez define o preço do token. Confira bem o preço inicial: assim que as negociações começam, qualquer pessoa pode comprar a esse preço.",
+          "small": "É muito pouca liquidez. Poucas negociações podem mudar muito o preço, e os compradores podem ver o pool como arriscado.",
+          "notExempt": "As negociações ainda não estão abertas e esta carteira não está isenta das regras de negociação do token, então o token recusaria a transferência. Adicione liquidez a partir da carteira dona do token ou abra as negociações primeiro.",
+          "tax": "Esta carteira não está isenta e o pool está marcado, então a taxa de venda do token ({percent}) é descontada dos tokens que você adiciona.",
+          "maxTx": "Esta quantidade passa da maior negociação permitida pelo token, então a transferência falharia. Adicione uma quantidade menor ou use uma carteira isenta.",
+          "notEnough": "A sua carteira não tem o suficiente para estas quantidades."
+        },
+        "steps": {
+          "title": "Etapas na carteira",
+          "approve": "Permitir que a exchange use os seus {symbol}",
+          "approvePair": "Permitir que a exchange use os seus {symbol}",
+          "add": "Adicionar liquidez na {exchange}",
+          "exact": "Exatamente esta quantidade, nunca ilimitada.",
+          "alreadyApproved": "Já permitido para esta quantidade."
+        },
+        "button": "Adicionar liquidez",
+        "status": {
+          "checking": "Verificando…",
+          "switching": "Trocando a rede na sua carteira…",
+          "approving": "Zerando a permissão anterior…",
+          "approve": "Confirme a permissão de {symbol} na sua carteira…",
+          "approvePair": "Confirme a permissão de {symbol} na sua carteira…",
+          "testing": "Testando a transação…",
+          "confirm": "Confirme na sua carteira…",
+          "pending": "Aguardando a rede…"
+        },
+        "done": {
+          "title": "Liquidez adicionada",
+          "text": "As suas moedas estão no pool e os tokens LP estão na sua carteira.",
+          "lpReceived": "Tokens LP recebidos",
+          "pool": "Pool",
+          "tx": "Transação",
+          "lock": "Bloquear esta liquidez",
+          "lockText": "Bloquear os tokens LP mostra aos compradores que a liquidez não pode ser retirada antes da hora.",
+          "again": "Adicionar mais"
+        },
+        "errors": {
+          "rejected": "Você cancelou o pedido na sua carteira. Nada foi enviado.",
+          "wrongAccount": "A carteira conectada mudou. Conecte de novo a carteira que você usou aqui e tente novamente.",
+          "wrongNetwork": "Troque a sua carteira para {network} e tente novamente.",
+          "insufficientFunds": "Não há {symbol} suficiente para a quantidade e a taxa de rede.",
+          "reverted": "A transação falhou na rede. As suas moedas continuam na sua carteira; só a taxa de rede foi usada.",
+          "failed": "Algo deu errado. Nada foi adicionado.",
+          "sent": "Enviada. A rede ainda não confirmou; confira a sua carteira ou o explorador em instantes.",
+          "reasons": {
+            "invalid-order": "Estas quantidades não podem ser usadas. Confira e tente novamente.",
+            "unreachable": "Não foi possível ler a rede agora. Tente novamente.",
+            "approve-failed": "O token recusou a permissão. Ele pode restringir aprovações.",
+            "insufficient-funds": "Não há moedas suficientes para a quantidade e a taxa de rede.",
+            "expired": "A transação demorou demais e expirou. Tente novamente.",
+            "price-moved": "O preço do pool mudou mais do que o seu slippage permite. Tente novamente ou permita mais slippage.",
+            "transfer-failed": "O token recusou a transferência para o pool. Ele pode ter regras de negociação (negociações ainda fechadas, limites ou uma taxa) que bloqueiam esta carteira.",
+            "too-small": "Estas quantidades são pequenas demais para criar tokens LP.",
+            "test-failed": "O teste desta transação falhou, então nada foi pedido à sua carteira. Confira as quantidades e as regras do token.",
+            "TradingNotOpen": "As negociações deste token ainda não estão abertas."
+          }
+        },
+        "external": "Ou use a página da própria exchange:"
+      }
+    },
     "vesting-calculator": {
       "name": "Calculadora de vesting de tokens",
       "shortName": "Calculadora de vesting",

@@ -2852,6 +2852,151 @@
         "note": "Đọc từ hợp đồng khóa của CRYPY. Một khoản khóa không có nghĩa là dự án an toàn."
       }
     },
+    "add-liquidity": {
+      "name": "Thêm thanh khoản",
+      "shortName": "Thêm thanh khoản",
+      "question": "Làm sao để thêm thanh khoản cho token của tôi?",
+      "description": "Thêm token cùng BNB, ETH hoặc một stablecoin vào pool v2 của PancakeSwap hoặc Uniswap từ chính ví của bạn, với giá khởi điểm, phần của bạn trong pool và từng bước trên ví được hiển thị trước khi ký. CRYPY không thu phí.",
+      "input": "Địa chỉ token, số lượng và một ví đang giữ chúng",
+      "cta": "Thêm thanh khoản",
+      "notLive": "Thêm thanh khoản sẽ mở cùng với Trình tạo token. Trong lúc chờ, bạn có thể đọc cách nó hoạt động.",
+      "seoTitle": "Thêm thanh khoản trên PancakeSwap hoặc Uniswap v2 | CRYPY",
+      "seoDescription": "Tạo pool hoặc thêm vào pool có sẵn từ chính ví của bạn: giá khởi điểm, giá trị thị trường và phần pool hiển thị trước khi ký, chỉ phê duyệt chính xác, không phí CRYPY.",
+      "features": [
+        "Tạo pool mới hoặc thêm vào pool có sẵn",
+        "Giá khởi điểm, giá trị thị trường và phần pool hiển thị trước khi ký",
+        "Chỉ phê duyệt chính xác, không bao giờ không giới hạn, và không phí CRYPY"
+      ],
+      "howTo": [
+        "Dán địa chỉ token và chọn mạng, sàn và đồng ghép cặp.",
+        "Nhập số lượng. Với pool có sẵn, số lượng còn lại được điền theo giá của pool.",
+        "Kiểm tra bản xem trước, rồi xác nhận phê duyệt và khoản nạp trong ví.",
+        "Nếu muốn, hãy khóa token LP nhận được bằng Token Lock."
+      ],
+      "faq": [
+        {
+          "q": "CRYPY có giữ coin của tôi không?",
+          "a": "Không. Ví của bạn gửi thẳng đến hợp đồng router và pool của chính sàn. Không có hợp đồng nào của CRYPY tham gia và CRYPY không thu phí."
+        },
+        {
+          "q": "Vì sao thanh khoản đầu tiên quan trọng?",
+          "a": "Nó đặt giá khởi điểm: tỉ lệ giữa hai số lượng. Khi giao dịch bắt đầu, bất kỳ ai cũng có thể giao dịch ở giá đó, vì vậy hãy kiểm tra trước khi ký."
+        },
+        {
+          "q": "Vì sao chỉ có pool v2?",
+          "a": "Pool v2 cho bạn token LP, có thể khóa trong Token Lock để người mua thấy thanh khoản sẽ ở lại. Vị thế v3 và v4 là NFT và chưa thể khóa ở đó; hãy dùng trang của chính sàn cho chúng."
+        },
+        {
+          "q": "Trượt giá là gì?",
+          "a": "Mức giá có thể thay đổi giữa lúc ký và lúc xác nhận. Nếu thay đổi nhiều hơn, giao dịch thất bại và không có gì được thêm; bạn chỉ trả phí mạng."
+        }
+      ],
+      "panel": {
+        "title": "Thêm thanh khoản tại đây",
+        "intro": "Ví của bạn thêm coin thẳng vào pool của chính sàn. CRYPY không thu phí và không bao giờ giữ coin của bạn.",
+        "network": "Mạng",
+        "tokenLabel": "Địa chỉ hợp đồng token",
+        "tokenHint": "Dán địa chỉ hợp đồng của token (0x…).",
+        "tokenInvalid": "Đây không phải địa chỉ hợp đồng hợp lệ: bắt đầu bằng 0x, theo sau là 40 chữ cái và chữ số.",
+        "exchange": "Sàn",
+        "exchangeInfo": "Chỉ pool v2, vì token LP của chúng có thể khóa trong Token Lock.",
+        "pairWith": "Ghép cặp với",
+        "pairInfo": "Đồng mà token của bạn được hoán đổi. Đồng gốc của mạng là lựa chọn phổ biến nhất.",
+        "connectText": "Kết nối ví để xem số dư và thêm thanh khoản.",
+        "connect": "Kết nối ví",
+        "loading": "Đang đọc pool và số dư của bạn…",
+        "notAToken": "Không tìm thấy token tại địa chỉ này trên mạng này.",
+        "unsupported": "Không thể thêm thanh khoản tại đây cho mạng hoặc sàn này. Hãy dùng trang của chính sàn.",
+        "unreachable": "Hiện không đọc được mạng.",
+        "retry": "Thử lại",
+        "newPool": "Pool mới",
+        "newPoolText": "Chưa có pool {pair} nào có thanh khoản trên {exchange}. Khoản nạp của bạn sẽ tạo pool và đặt giá khởi điểm.",
+        "existingPool": "Pool có sẵn",
+        "existingPoolText": "Giá hiện tại: 1 {token} = {price} {coin}. Số lượng của bạn theo giá này, nên số lượng còn lại được điền sẵn.",
+        "amountToken": "{symbol} cần thêm",
+        "amountPair": "{symbol} cần thêm",
+        "balance": "Số dư:",
+        "max": "Tối đa",
+        "autoFilled": "Được điền theo giá hiện tại của pool.",
+        "slippage": "Trượt giá",
+        "slippageInfo": "Nếu giá thay đổi nhiều hơn mức này trước khi giao dịch được xác nhận, giao dịch thất bại và không có gì được thêm. Bạn chỉ trả phí mạng.",
+        "slippageNew": "Với pool mới, số lượng được dùng đúng như bạn nhập. Nếu ai đó tạo pool trước với giá khác, giao dịch của bạn sẽ thất bại thay vì thêm theo giá của họ.",
+        "moreInfo": "Tìm hiểu thêm: {label}",
+        "preview": {
+          "title": "Trước khi ký",
+          "startPrice": "Giá khởi điểm",
+          "currentPrice": "Giá",
+          "usd": "≈ {value} mỗi token",
+          "marketCap": "Giá trị thị trường ở mức giá này",
+          "share": "Phần của bạn trong pool",
+          "lpTokens": "Token LP bạn nhận (khoảng)",
+          "minimums": "Mức tối thiểu sẽ được dùng",
+          "deadline": "Giao dịch có hiệu lực trong",
+          "deadlineValue": "{minutes} phút",
+          "noFee": "CRYPY không thu phí thêm thanh khoản. Bạn chỉ trả phí mạng.",
+          "gas": "Phí mạng (ước tính)"
+        },
+        "warnings": {
+          "setsPrice": "Thanh khoản đầu tiên đặt giá của token. Hãy kiểm tra kỹ giá khởi điểm: khi giao dịch bắt đầu, bất kỳ ai cũng có thể mua ở giá đó.",
+          "small": "Thanh khoản này rất ít. Vài giao dịch có thể làm giá thay đổi mạnh, và người mua có thể thấy pool rủi ro.",
+          "notExempt": "Giao dịch chưa mở và ví này không được miễn khỏi quy tắc giao dịch của token, nên token sẽ từ chối chuyển. Hãy thêm thanh khoản từ ví chủ sở hữu token, hoặc mở giao dịch trước.",
+          "tax": "Ví này không được miễn và pool đã được đánh dấu, nên thuế bán của token ({percent}) bị trừ vào số token bạn thêm.",
+          "maxTx": "Số lượng này vượt quá giao dịch lớn nhất mà token cho phép, nên lệnh chuyển sẽ thất bại. Hãy thêm số lượng nhỏ hơn hoặc dùng ví được miễn.",
+          "notEnough": "Ví của bạn không đủ cho các số lượng này."
+        },
+        "steps": {
+          "title": "Các bước trên ví",
+          "approve": "Cho phép sàn dùng {symbol} của bạn",
+          "approvePair": "Cho phép sàn dùng {symbol} của bạn",
+          "add": "Thêm thanh khoản trên {exchange}",
+          "exact": "Đúng số lượng này, không bao giờ không giới hạn.",
+          "alreadyApproved": "Đã cho phép với số lượng này."
+        },
+        "button": "Thêm thanh khoản",
+        "status": {
+          "checking": "Đang kiểm tra…",
+          "switching": "Đang chuyển mạng trong ví…",
+          "approving": "Đang đặt lại quyền cũ…",
+          "approve": "Xác nhận quyền dùng {symbol} trong ví…",
+          "approvePair": "Xác nhận quyền dùng {symbol} trong ví…",
+          "testing": "Đang thử giao dịch…",
+          "confirm": "Xác nhận trong ví…",
+          "pending": "Đang chờ mạng…"
+        },
+        "done": {
+          "title": "Đã thêm thanh khoản",
+          "text": "Coin của bạn đã ở trong pool và token LP đã ở trong ví.",
+          "lpReceived": "Token LP đã nhận",
+          "pool": "Pool",
+          "tx": "Giao dịch",
+          "lock": "Khóa thanh khoản này",
+          "lockText": "Khóa token LP cho người mua thấy thanh khoản không thể bị rút sớm.",
+          "again": "Thêm nữa"
+        },
+        "errors": {
+          "rejected": "Bạn đã hủy yêu cầu trong ví. Không có gì được gửi.",
+          "wrongAccount": "Ví đang kết nối đã thay đổi. Hãy kết nối lại ví bạn đã dùng ở đây và thử lại.",
+          "wrongNetwork": "Hãy chuyển ví sang {network} và thử lại.",
+          "insufficientFunds": "Không đủ {symbol} cho số lượng và phí mạng.",
+          "reverted": "Giao dịch thất bại trên mạng. Coin của bạn vẫn ở trong ví; chỉ phí mạng đã được dùng.",
+          "failed": "Đã xảy ra lỗi. Không có gì được thêm.",
+          "sent": "Đã gửi. Mạng chưa xác nhận; hãy kiểm tra ví hoặc trình khám phá sau ít phút.",
+          "reasons": {
+            "invalid-order": "Không thể dùng các số lượng này. Hãy kiểm tra và thử lại.",
+            "unreachable": "Hiện không đọc được mạng. Hãy thử lại.",
+            "approve-failed": "Token đã từ chối quyền. Có thể nó hạn chế việc phê duyệt.",
+            "insufficient-funds": "Không đủ coin cho số lượng và phí mạng.",
+            "expired": "Giao dịch mất quá lâu và đã hết hạn. Hãy thử lại.",
+            "price-moved": "Giá của pool thay đổi nhiều hơn mức trượt giá bạn cho phép. Hãy thử lại hoặc cho phép trượt giá cao hơn.",
+            "transfer-failed": "Token đã từ chối chuyển vào pool. Có thể nó có quy tắc giao dịch (chưa mở giao dịch, giới hạn hoặc thuế) chặn ví này.",
+            "too-small": "Các số lượng này quá nhỏ để tạo token LP.",
+            "test-failed": "Bản thử của giao dịch này thất bại, nên ví của bạn chưa được hỏi. Hãy kiểm tra số lượng và quy tắc của token.",
+            "TradingNotOpen": "Token này chưa mở giao dịch."
+          }
+        },
+        "external": "Hoặc dùng trang của chính sàn:"
+      }
+    },
     "vesting-calculator": {
       "name": "Máy tính vesting token",
       "shortName": "Máy tính vesting",

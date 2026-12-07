@@ -1583,6 +1583,13 @@ current)` (lib/security/control-history.ts, pure) halves the range between block
   exchanges per network (v2 pools can be locked; v3/v4 shown as not lockable; tax tokens only on exchanges that handle
   them).
 
+- **Add Liquidity (TC-3 part 1, 2026-12-07):** `lib/liquidity/v2.ts` (pure v2 math: quote, minimums, first-deposit
+  LP, share, BigInt prices, locale-aware amount parsing); `DexOption.router` and `liquidityDexes()` /
+  `STABLE_PAIR_COINS` in `lib/token-creator/onchain.ts`; `wallets/evm/add-liquidity.ts` (reviewed builders +
+  asserts) and `add-liquidity-runner.ts` (state read in one multicall, preview, approve → test → send);
+  `modules/tools/add-liquidity/panel.tsx` (lazy, used by the result page and `/tools/add-liquidity`). Fork tests:
+  `pnpm test:fork` (`vitest.fork.config.ts`, `tests/fork/`), anvil on ports 8611/8612.
+
 ## 12zza. Next features (branch `next-features`, 2026-12-07; local, not deployed)
 
 - **Portfolio extra network:** `portfolioChains(limits, extra)` (lib/plans/plans.ts) → the portfolio service's

@@ -2852,6 +2852,151 @@
         "note": "Leído del contrato de bloqueo de CRYPY. Un bloqueo no significa que el proyecto sea seguro."
       }
     },
+    "add-liquidity": {
+      "name": "Añadir liquidez",
+      "shortName": "Añadir liquidez",
+      "question": "¿Cómo añado liquidez para mi token?",
+      "description": "Añade un token y BNB, ETH o una stablecoin a un pool v2 de PancakeSwap o Uniswap desde tu propia billetera, con el precio inicial, tu parte del pool y cada paso de la billetera a la vista antes de firmar. CRYPY no cobra comisión.",
+      "input": "La dirección del token, las cantidades y una billetera que las tenga",
+      "cta": "Añadir liquidez",
+      "notLive": "Añadir liquidez se abre junto con el Creador de tokens. Hasta entonces puedes leer cómo funciona.",
+      "seoTitle": "Añadir liquidez en PancakeSwap o Uniswap v2 | CRYPY",
+      "seoDescription": "Crea un pool o añade a uno desde tu propia billetera: precio inicial, valor de mercado y parte del pool antes de firmar, solo aprobaciones exactas, sin comisión de CRYPY.",
+      "features": [
+        "Crea un pool nuevo o añade a uno existente",
+        "Precio inicial, valor de mercado y parte del pool antes de firmar",
+        "Solo aprobaciones exactas, nunca ilimitadas, y sin comisión de CRYPY"
+      ],
+      "howTo": [
+        "Pega la dirección del token y elige la red, el exchange y la moneda del par.",
+        "Introduce las cantidades. En un pool existente, la otra cantidad se calcula con su precio.",
+        "Revisa la vista previa y confirma la aprobación y el depósito en tu billetera.",
+        "Si quieres, bloquea los tokens LP que recibes con Token Lock."
+      ],
+      "faq": [
+        {
+          "q": "¿CRYPY guarda mis monedas?",
+          "a": "No. Tu billetera las envía directamente a los contratos del router y del pool del propio exchange. No interviene ningún contrato de CRYPY y CRYPY no cobra comisión."
+        },
+        {
+          "q": "¿Por qué importa la primera liquidez?",
+          "a": "Fija el precio inicial: la proporción entre las dos cantidades. En cuanto empieza el trading, cualquiera puede operar a ese precio, así que revísalo antes de firmar."
+        },
+        {
+          "q": "¿Por qué solo pools v2?",
+          "a": "Un pool v2 te da tokens LP, que pueden bloquearse en Token Lock para mostrar a los compradores que la liquidez se queda. Las posiciones v3 y v4 son NFT y aún no se pueden bloquear ahí; usa la página del propio exchange para ellas."
+        },
+        {
+          "q": "¿Qué es el deslizamiento (slippage)?",
+          "a": "Cuánto puede moverse el precio entre la firma y la confirmación. Si se mueve más, la transacción falla y no se añade nada; solo pagas la comisión de red."
+        }
+      ],
+      "panel": {
+        "title": "Añadir liquidez aquí",
+        "intro": "Tu billetera añade las monedas directamente al pool del propio exchange. CRYPY no cobra comisión y nunca guarda tus monedas.",
+        "network": "Red",
+        "tokenLabel": "Dirección del contrato del token",
+        "tokenHint": "Pega la dirección del contrato del token (0x…).",
+        "tokenInvalid": "No es una dirección de contrato válida: empieza por 0x seguido de 40 letras y números.",
+        "exchange": "Exchange",
+        "exchangeInfo": "Solo pools v2, porque sus tokens LP se pueden bloquear en Token Lock.",
+        "pairWith": "Emparejar con",
+        "pairInfo": "La moneda por la que se intercambia tu token. La moneda propia de la red es la opción más habitual.",
+        "connectText": "Conecta tu billetera para ver tus saldos y añadir liquidez.",
+        "connect": "Conectar billetera",
+        "loading": "Leyendo el pool y tus saldos…",
+        "notAToken": "No se encontró ningún token en esta dirección en esta red.",
+        "unsupported": "Añadir liquidez aquí no está disponible para esta red o este exchange. Usa la página del propio exchange.",
+        "unreachable": "No se pudo leer la red en este momento.",
+        "retry": "Reintentar",
+        "newPool": "Pool nuevo",
+        "newPoolText": "Aún no existe un pool {pair} con liquidez en {exchange}. Tu depósito lo crea y fija el precio inicial.",
+        "existingPool": "Pool existente",
+        "existingPoolText": "Precio actual: 1 {token} = {price} {coin}. Tus cantidades siguen este precio, así que la otra cantidad se rellena sola.",
+        "amountToken": "{symbol} a añadir",
+        "amountPair": "{symbol} a añadir",
+        "balance": "Saldo:",
+        "max": "Máx.",
+        "autoFilled": "Calculado con el precio actual del pool.",
+        "slippage": "Deslizamiento",
+        "slippageInfo": "Si el precio se mueve más que esto antes de que se confirme tu transacción, falla y no se añade nada. Solo pagas la comisión de red.",
+        "slippageNew": "En un pool nuevo, las cantidades se usan tal como las introduces. Si alguien crea el pool antes con otro precio, tu transacción falla en vez de añadir a su precio.",
+        "moreInfo": "Más sobre: {label}",
+        "preview": {
+          "title": "Antes de firmar",
+          "startPrice": "Precio inicial",
+          "currentPrice": "Precio",
+          "usd": "≈ {value} por token",
+          "marketCap": "Valor de mercado a este precio",
+          "share": "Tu parte del pool",
+          "lpTokens": "Tokens LP que recibes (aprox.)",
+          "minimums": "Lo mínimo que se usará",
+          "deadline": "Transacción válida durante",
+          "deadlineValue": "{minutes} minutos",
+          "noFee": "CRYPY no cobra comisión por añadir liquidez. Solo pagas la comisión de red.",
+          "gas": "Comisión de red (estimada)"
+        },
+        "warnings": {
+          "setsPrice": "La primera liquidez fija el precio del token. Revisa bien el precio inicial: en cuanto empieza el trading, cualquiera puede comprar a ese precio.",
+          "small": "Es muy poca liquidez. Unas pocas operaciones pueden mover mucho el precio, y los compradores pueden ver el pool como arriesgado.",
+          "notExempt": "El trading aún no está abierto y esta billetera no está exenta de las reglas de trading del token, así que el token rechazaría la transferencia. Añade liquidez desde la billetera propietaria del token o abre el trading primero.",
+          "tax": "Esta billetera no está exenta y el pool está marcado, así que el impuesto de venta del token ({percent}) se descuenta de los tokens que añades.",
+          "maxTx": "Esta cantidad supera la operación máxima permitida del token, así que la transferencia fallaría. Añade una cantidad menor o usa una billetera exenta.",
+          "notEnough": "Tu billetera no tiene suficiente para estas cantidades."
+        },
+        "steps": {
+          "title": "Pasos en la billetera",
+          "approve": "Permitir que el exchange use tus {symbol}",
+          "approvePair": "Permitir que el exchange use tus {symbol}",
+          "add": "Añadir liquidez en {exchange}",
+          "exact": "Por exactamente esta cantidad, nunca ilimitado.",
+          "alreadyApproved": "Ya permitido para esta cantidad."
+        },
+        "button": "Añadir liquidez",
+        "status": {
+          "checking": "Comprobando…",
+          "switching": "Cambiando de red en tu billetera…",
+          "approving": "Restableciendo el permiso anterior…",
+          "approve": "Confirma el permiso de {symbol} en tu billetera…",
+          "approvePair": "Confirma el permiso de {symbol} en tu billetera…",
+          "testing": "Probando la transacción…",
+          "confirm": "Confirma en tu billetera…",
+          "pending": "Esperando a la red…"
+        },
+        "done": {
+          "title": "Liquidez añadida",
+          "text": "Tus monedas están en el pool y los tokens LP están en tu billetera.",
+          "lpReceived": "Tokens LP recibidos",
+          "pool": "Pool",
+          "tx": "Transacción",
+          "lock": "Bloquear esta liquidez",
+          "lockText": "Bloquear los tokens LP muestra a los compradores que la liquidez no se puede retirar antes de tiempo.",
+          "again": "Añadir más"
+        },
+        "errors": {
+          "rejected": "Cancelaste la solicitud en tu billetera. No se envió nada.",
+          "wrongAccount": "La billetera conectada cambió. Vuelve a conectar la billetera que usaste aquí e inténtalo de nuevo.",
+          "wrongNetwork": "Cambia tu billetera a {network} e inténtalo de nuevo.",
+          "insufficientFunds": "No hay suficiente {symbol} para la cantidad y la comisión de red.",
+          "reverted": "La transacción falló en la red. Tus monedas siguen en tu billetera; solo se usó la comisión de red.",
+          "failed": "Algo salió mal. No se añadió nada.",
+          "sent": "Enviada. La red aún no la ha confirmado; revisa tu billetera o el explorador en un momento.",
+          "reasons": {
+            "invalid-order": "Estas cantidades no se pueden usar. Revísalas e inténtalo de nuevo.",
+            "unreachable": "No se pudo leer la red en este momento. Inténtalo de nuevo.",
+            "approve-failed": "El token rechazó el permiso. Puede que restrinja las aprobaciones.",
+            "insufficient-funds": "No hay suficientes monedas para la cantidad y la comisión de red.",
+            "expired": "La transacción tardó demasiado y caducó. Inténtalo de nuevo.",
+            "price-moved": "El precio del pool se movió más de lo que permite tu deslizamiento. Inténtalo de nuevo o permite más deslizamiento.",
+            "transfer-failed": "El token rechazó la transferencia al pool. Puede tener reglas de trading (trading aún no abierto, límites o un impuesto) que bloquean esta billetera.",
+            "too-small": "Estas cantidades son demasiado pequeñas para crear tokens LP.",
+            "test-failed": "La prueba de esta transacción falló, así que no se le pidió nada a tu billetera. Revisa las cantidades y las reglas del token.",
+            "TradingNotOpen": "El trading de este token aún no está abierto."
+          }
+        },
+        "external": "O usa la página del propio exchange:"
+      }
+    },
     "vesting-calculator": {
       "name": "Calculadora de vesting de tokens",
       "shortName": "Calculadora de vesting",

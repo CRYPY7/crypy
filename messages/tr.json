@@ -2852,6 +2852,151 @@
         "note": "CRYPY'nin kilit sözleşmesinden okundu. Bir kilit, projenin güvenli olduğu anlamına gelmez."
       }
     },
+    "add-liquidity": {
+      "name": "Likidite Ekle",
+      "shortName": "Likidite Ekle",
+      "question": "Tokenım için nasıl likidite eklerim?",
+      "description": "Kendi cüzdanınızdan bir PancakeSwap veya Uniswap v2 havuzuna token ve BNB, ETH ya da bir stablecoin ekleyin; başlangıç fiyatı, havuzdaki payınız ve cüzdandaki her adım imzalamadan önce gösterilir. CRYPY ücret almaz.",
+      "input": "Tokenın adresi, miktarlar ve bunları tutan bir cüzdan",
+      "cta": "Likidite ekle",
+      "notLive": "Likidite Ekle, Token Oluşturucu ile birlikte açılır. O zamana kadar nasıl çalıştığını okuyabilirsiniz.",
+      "seoTitle": "PancakeSwap veya Uniswap v2'ye Likidite Ekle | CRYPY",
+      "seoDescription": "Kendi cüzdanınızdan havuz oluşturun veya mevcut bir havuza ekleyin: başlangıç fiyatı, piyasa değeri ve havuz payı imzalamadan önce, yalnızca tam onaylar, CRYPY ücreti yok.",
+      "features": [
+        "Yeni bir havuz oluşturun veya mevcut bir havuza ekleyin",
+        "Başlangıç fiyatı, piyasa değeri ve havuz payı imzalamadan önce gösterilir",
+        "Yalnızca tam onaylar, asla sınırsız değil, ve CRYPY ücreti yok"
+      ],
+      "howTo": [
+        "Tokenın adresini yapıştırın; ağı, borsayı ve eşleşecek coini seçin.",
+        "Miktarları girin. Mevcut bir havuzda diğer miktar havuzun fiyatına göre doldurulur.",
+        "Önizlemeyi kontrol edin, ardından onayı ve yatırmayı cüzdanınızda onaylayın.",
+        "İsterseniz aldığınız LP tokenlarını Token Lock ile kilitleyin."
+      ],
+      "faq": [
+        {
+          "q": "CRYPY coinlerimi tutuyor mu?",
+          "a": "Hayır. Cüzdanınız onları doğrudan borsanın kendi router ve havuz sözleşmelerine gönderir. Hiçbir CRYPY sözleşmesi yer almaz ve CRYPY ücret almaz."
+        },
+        {
+          "q": "İlk likidite neden önemli?",
+          "a": "Başlangıç fiyatını belirler: iki miktar arasındaki oran. İşlemler başladığında herkes bu fiyattan işlem yapabilir; bu yüzden imzalamadan önce kontrol edin."
+        },
+        {
+          "q": "Neden yalnızca v2 havuzları?",
+          "a": "Bir v2 havuzu size LP tokenları verir; bunlar alıcılara likiditenin kalacağını göstermek için Token Lock'ta kilitlenebilir. v3 ve v4 pozisyonları NFT'dir ve orada henüz kilitlenemez; onlar için borsanın kendi sayfasını kullanın."
+        },
+        {
+          "q": "Kayma (slippage) nedir?",
+          "a": "İmzalama ile onay arasında fiyatın ne kadar değişebileceği. Daha fazla değişirse işlem başarısız olur ve hiçbir şey eklenmez; yalnızca ağ ücretini ödersiniz."
+        }
+      ],
+      "panel": {
+        "title": "Likiditeyi burada ekleyin",
+        "intro": "Cüzdanınız coinleri doğrudan borsanın kendi havuzuna ekler. CRYPY ücret almaz ve coinlerinizi asla tutmaz.",
+        "network": "Ağ",
+        "tokenLabel": "Token sözleşme adresi",
+        "tokenHint": "Tokenın sözleşme adresini yapıştırın (0x…).",
+        "tokenInvalid": "Bu geçerli bir sözleşme adresi değil: 0x ile başlar ve ardından 40 harf ve rakam gelir.",
+        "exchange": "Borsa",
+        "exchangeInfo": "Yalnızca v2 havuzları, çünkü LP tokenları Token Lock'ta kilitlenebilir.",
+        "pairWith": "Eşleştir",
+        "pairInfo": "Tokenınızın takas edildiği coin. En yaygın seçim ağın kendi coinidir.",
+        "connectText": "Bakiyelerinizi görmek ve likidite eklemek için cüzdanınızı bağlayın.",
+        "connect": "Cüzdan bağla",
+        "loading": "Havuz ve bakiyeleriniz okunuyor…",
+        "notAToken": "Bu ağda bu adreste bir token bulunamadı.",
+        "unsupported": "Bu ağ veya borsa için burada likidite eklenemiyor. Bunun yerine borsanın kendi sayfasını kullanın.",
+        "unreachable": "Ağ şu anda okunamadı.",
+        "retry": "Tekrar dene",
+        "newPool": "Yeni havuz",
+        "newPoolText": "{exchange} üzerinde henüz likiditesi olan bir {pair} havuzu yok. Yatırdığınız miktar onu oluşturur ve başlangıç fiyatını belirler.",
+        "existingPool": "Mevcut havuz",
+        "existingPoolText": "Güncel fiyat: 1 {token} = {price} {coin}. Miktarlarınız bu fiyatı izler, bu yüzden diğer miktar sizin için doldurulur.",
+        "amountToken": "Eklenecek {symbol}",
+        "amountPair": "Eklenecek {symbol}",
+        "balance": "Bakiye:",
+        "max": "Maks.",
+        "autoFilled": "Havuzun güncel fiyatına göre dolduruldu.",
+        "slippage": "Kayma",
+        "slippageInfo": "İşleminiz onaylanmadan önce fiyat bundan fazla değişirse işlem başarısız olur ve hiçbir şey eklenmez. Yalnızca ağ ücretini ödersiniz.",
+        "slippageNew": "Yeni bir havuzda miktarlar tam girdiğiniz gibi kullanılır. Biri havuzu önce başka bir fiyatla oluşturursa, işleminiz onun fiyatından eklemek yerine başarısız olur.",
+        "moreInfo": "Daha fazla bilgi: {label}",
+        "preview": {
+          "title": "İmzalamadan önce",
+          "startPrice": "Başlangıç fiyatı",
+          "currentPrice": "Fiyat",
+          "usd": "≈ token başına {value}",
+          "marketCap": "Bu fiyatla piyasa değeri",
+          "share": "Havuzdaki payınız",
+          "lpTokens": "Alacağınız LP tokenları (yaklaşık)",
+          "minimums": "Kullanılacak en az miktar",
+          "deadline": "İşlemin geçerlilik süresi",
+          "deadlineValue": "{minutes} dakika",
+          "noFee": "CRYPY likidite eklemek için ücret almaz. Yalnızca ağ ücretini ödersiniz.",
+          "gas": "Ağ ücreti (tahmini)"
+        },
+        "warnings": {
+          "setsPrice": "İlk likidite tokenın fiyatını belirler. Başlangıç fiyatını dikkatle kontrol edin: işlemler başladığında herkes bu fiyattan alabilir.",
+          "small": "Bu çok az likidite. Birkaç işlem fiyatı çok oynatabilir ve alıcılar havuzu riskli görebilir.",
+          "notExempt": "İşlemler henüz açık değil ve bu cüzdan tokenın işlem kurallarından muaf değil, bu yüzden token transferi reddeder. Likiditeyi tokenın sahibi olan cüzdandan ekleyin veya önce işlemleri açın.",
+          "tax": "Bu cüzdan muaf değil ve havuz işaretli, bu yüzden tokenın satış vergisi ({percent}) eklediğiniz tokenlardan kesilir.",
+          "maxTx": "Bu miktar tokenın izin verdiği en büyük işlemin üzerinde, bu yüzden transfer başarısız olur. Daha küçük bir miktar ekleyin veya muaf bir cüzdan kullanın.",
+          "notEnough": "Cüzdanınızda bu miktarlar için yeterli bakiye yok."
+        },
+        "steps": {
+          "title": "Cüzdan adımları",
+          "approve": "Borsanın {symbol} kullanmasına izin ver",
+          "approvePair": "Borsanın {symbol} kullanmasına izin ver",
+          "add": "{exchange} üzerinde likidite ekle",
+          "exact": "Tam olarak bu miktar için, asla sınırsız değil.",
+          "alreadyApproved": "Bu miktar için zaten izin verildi."
+        },
+        "button": "Likidite ekle",
+        "status": {
+          "checking": "Kontrol ediliyor…",
+          "switching": "Cüzdanınızda ağ değiştiriliyor…",
+          "approving": "Eski izin sıfırlanıyor…",
+          "approve": "{symbol} iznini cüzdanınızda onaylayın…",
+          "approvePair": "{symbol} iznini cüzdanınızda onaylayın…",
+          "testing": "İşlem test ediliyor…",
+          "confirm": "Cüzdanınızda onaylayın…",
+          "pending": "Ağ bekleniyor…"
+        },
+        "done": {
+          "title": "Likidite eklendi",
+          "text": "Coinleriniz havuzda, LP tokenları cüzdanınızda.",
+          "lpReceived": "Alınan LP tokenları",
+          "pool": "Havuz",
+          "tx": "İşlem",
+          "lock": "Bu likiditeyi kilitle",
+          "lockText": "LP tokenlarını kilitlemek, alıcılara likiditenin erken çekilemeyeceğini gösterir.",
+          "again": "Daha fazla ekle"
+        },
+        "errors": {
+          "rejected": "Cüzdanınızda isteği iptal ettiniz. Hiçbir şey gönderilmedi.",
+          "wrongAccount": "Bağlı cüzdan değişti. Burada kullandığınız cüzdanı yeniden bağlayıp tekrar deneyin.",
+          "wrongNetwork": "Cüzdanınızı {network} ağına geçirip tekrar deneyin.",
+          "insufficientFunds": "Miktar ve ağ ücreti için yeterli {symbol} yok.",
+          "reverted": "İşlem ağda başarısız oldu. Coinleriniz cüzdanınızda kaldı; yalnızca ağ ücreti kullanıldı.",
+          "failed": "Bir sorun oluştu. Hiçbir şey eklenmedi.",
+          "sent": "Gönderildi. Ağ henüz onaylamadı; biraz sonra cüzdanınızı veya gezgini kontrol edin.",
+          "reasons": {
+            "invalid-order": "Bu miktarlar kullanılamaz. Kontrol edip tekrar deneyin.",
+            "unreachable": "Ağ şu anda okunamadı. Tekrar deneyin.",
+            "approve-failed": "Token izni reddetti. Onayları kısıtlıyor olabilir.",
+            "insufficient-funds": "Miktar ve ağ ücreti için yeterli coin yok.",
+            "expired": "İşlem çok uzun sürdü ve süresi doldu. Tekrar deneyin.",
+            "price-moved": "Havuzun fiyatı kayma ayarınızın izin verdiğinden fazla değişti. Tekrar deneyin veya daha fazla kaymaya izin verin.",
+            "transfer-failed": "Token havuza transferi reddetti. Bu cüzdanı engelleyen işlem kuralları (işlemler henüz kapalı, limitler veya vergi) olabilir.",
+            "too-small": "Bu miktarlar LP tokenı oluşturmak için çok küçük.",
+            "test-failed": "Bu işlemin testi başarısız oldu, bu yüzden cüzdanınıza bir şey sorulmadı. Miktarları ve tokenın kurallarını kontrol edin.",
+            "TradingNotOpen": "Bu token için işlemler henüz açık değil."
+          }
+        },
+        "external": "Ya da borsanın kendi sayfasını kullanın:"
+      }
+    },
     "vesting-calculator": {
       "name": "Token vesting hesaplayıcı",
       "shortName": "Vesting hesaplayıcı",

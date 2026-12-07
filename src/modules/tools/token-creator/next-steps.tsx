@@ -1,19 +1,28 @@
 "use client";
 
 import { Check, ExternalLink, Link2, Loader2 } from "lucide-react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useState } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
 import type { TcChainKey } from "@/config/token-creator";
 import { shortenId } from "@/lib/format/amount";
-import { type DexOption, dexOptions, dexTakesTaxTokens, v2Pools } from "@/lib/token-creator/onchain";
+import { type DexOption, dexOptions, dexTakesTaxTokens, liquidityDexes, v2Pools } from "@/lib/token-creator/onchain";
 import { cn } from "@/lib/utils";
 import type { CreateStep, TokenOwnerAction } from "@/wallets/types";
 import { useWallet } from "@/wallets/wallet-root";
 import { fill } from "../shared/ui";
 import { type HelpStrings, HelpProvider, InfoTip } from "./info-tip";
 import type { CreateStrings, DoneStrings } from "./strings";
+import type { LiquidityChain } from "../add-liquidity/panel";
+import type { AddLiquidityStrings } from "../add-liquidity/strings";
+
+// The built-in add-liquidity panel (TC-3) loads only when its step is open.
+const AddLiquidityPanel = dynamic(() => import("../add-liquidity/panel").then((m) => m.AddLiquidityPanel), {
+  ssr: false,
+  loading: () => <Loader2 aria-hidden="true" className="size-4 animate-spin" />,
+});
 
 type Action = TokenOwnerAction["action"];
 
@@ -39,6 +48,9 @@ export function NextSteps({
   status,
   errors,
   lockBase,
+  liquidityChain,
+  liquidityStrings,
+  locale,
 }: {
   chain: TcChainKey;
   chainName: string;
@@ -60,6 +72,10 @@ export function NextSteps({
   errors: CreateStrings["errors"];
   /** The lock form; null where the lock isn't on this network. The chosen pool's LP token is added here. */
   lockBase: string | null;
+  /** The network, for "Add liquidity here" (TC-3); null hides the built-in way (the exchange's page stays). */
+  liquidityChain: LiquidityChain | null;
+  liquidityStrings: AddLiquidityStrings;
+  locale: string;
 }) {
   const router = useRouter();
   const { state, actions, openWallet } = useWallet();
@@ -127,6 +143,7 @@ export function NextSteps({
   );
 
   const exchange = dex?.name ?? "";
+  const builtIn = dex ? liquidityDexes(chain).some((d) => d.id === dex.id) : false;
   const steps: StepProps[] = [];
   if (poolToMark && markedPool)
     steps.push({
@@ -160,9 +177,24 @@ export function NextSteps({
           <p>{fill(s.liquidityText, { coin: nativeSymbol, exchange })}</p>
           {dex.kind === "concentrated" && <p>{fill(s.concentratedNote, { exchange })}</p>}
           {dex.solidly && <p>{fill(s.solidlyLockNote, { exchange })}</p>}
+          {liquidityChain && builtIn && (
+            <div className="rounded-xl border border-border bg-background p-4">
+              <AddLiquidityPanel
+                chains={[liquidityChain]}
+                fixed={{ chain, token }}
+                dexId={dex.id}
+                strings={liquidityStrings}
+                locale={locale}
+                lockBase={lockBase}
+                nativeOnly={kind === "tax"}
+                onAdded={() => router.refresh()}
+              />
+            </div>
+          )}
           {!dex.prefill && <p>{fill(s.liquidityManual, { exchange })}</p>}
           {
             <>
+              {liquidityChain && builtIn && <p className="text-xs font-medium">{liquidityStrings.external}</p>}
               <a
                 href={dex.url(token)}
                 target="_blank"

@@ -57,6 +57,7 @@ export const toolIds = [
   "holder-snapshot",
   "token-creator",
   "token-lock",
+  "add-liquidity",
   "vesting-calculator",
   "pool-lookup",
   "address-predictor",
@@ -236,6 +237,8 @@ export const tools: readonly ToolDefinition[] = [
   { id: "token-creator", category: "developer", icon: "factory", status: "soon", milestone: "revenue-b" },
   // Revenue Phase B: stays "soon" until the lock contract is deployed and tested on-chain (owner's step).
   { id: "token-lock", category: "developer", icon: "lock", status: "soon", milestone: "revenue-b" },
+  // TC-3 (2026-12-07): opens with the Token Creator; until then only on test networks (TOKEN_CREATOR_TESTNETS=on).
+  { id: "add-liquidity", category: "developer", icon: "droplets", status: "soon", milestone: "revenue-b" },
   // X-06 (2026-12-07): browser-only, no data source.
   {
     id: "vesting-calculator",

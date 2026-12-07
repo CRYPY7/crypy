@@ -45,4 +45,5 @@ export const ownRouteTools: readonly ToolId[] = [
   "tx-preview",
   "token-creator",
   "token-lock",
+  "add-liquidity",
 ];

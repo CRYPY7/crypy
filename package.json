@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
+    "test:fork": "vitest run --config vitest.fork.config.ts",
     "test:e2e": "playwright test",
     "i18n:check": "vitest run tests/unit/i18n.test.ts",
     "format": "prettier --write .",

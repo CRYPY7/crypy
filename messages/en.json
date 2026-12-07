@@ -2979,6 +2979,151 @@
         "note": "Read from CRYPY's lock contract. A lock doesn't mean the project is safe."
       }
     },
+    "add-liquidity": {
+      "name": "Add Liquidity",
+      "shortName": "Add Liquidity",
+      "question": "How do I add liquidity for my token?",
+      "description": "Add a token and BNB, ETH or a stablecoin to a PancakeSwap or Uniswap v2 pool from your own wallet, with the starting price, your share of the pool and every wallet step shown before you sign. CRYPY takes no fee.",
+      "input": "The token's address, the amounts, and a wallet that holds them",
+      "cta": "Add liquidity",
+      "notLive": "Add Liquidity opens together with the Token Creator. Until then you can read how it works.",
+      "seoTitle": "Add Liquidity to PancakeSwap or Uniswap v2 | CRYPY",
+      "seoDescription": "Create a pool or add to one from your own wallet: starting price, market value and pool share shown before you sign, exact approvals only, no CRYPY fee.",
+      "features": [
+        "Create a new pool or add to an existing one",
+        "Starting price, market value and pool share shown before you sign",
+        "Exact approvals only, never unlimited, and no CRYPY fee"
+      ],
+      "howTo": [
+        "Paste the token's address and choose the network, the exchange and the pair coin.",
+        "Enter the amounts. For an existing pool, the other amount is filled in from its price.",
+        "Check the preview, then confirm the approval and the deposit in your wallet.",
+        "If you want, lock the LP tokens you receive with Token Lock."
+      ],
+      "faq": [
+        {
+          "q": "Does CRYPY hold my coins?",
+          "a": "No. Your wallet sends them straight to the exchange's own router and pool contracts. No CRYPY contract is involved, and CRYPY takes no fee."
+        },
+        {
+          "q": "Why does the first liquidity matter?",
+          "a": "It sets the starting price: the ratio between the two amounts. Once trading starts, anyone can trade at that price, so check it before you sign."
+        },
+        {
+          "q": "Why only v2 pools?",
+          "a": "A v2 pool gives you LP tokens, which can be locked in Token Lock to show buyers that the liquidity stays. v3 and v4 positions are NFTs and can't be locked there yet; use the exchange's own page for them."
+        },
+        {
+          "q": "What is slippage?",
+          "a": "How far the price may move between signing and confirmation. If it moves more, the transaction fails and nothing is added; you pay only the network fee."
+        }
+      ],
+      "panel": {
+        "title": "Add liquidity here",
+        "intro": "Your wallet adds the coins straight to the exchange's own pool. CRYPY takes no fee and never holds your coins.",
+        "network": "Network",
+        "tokenLabel": "Token contract address",
+        "tokenHint": "Paste the token's contract address (0x…).",
+        "tokenInvalid": "This isn't a valid contract address: it starts with 0x followed by 40 letters and digits.",
+        "exchange": "Exchange",
+        "exchangeInfo": "Only v2 pools, because their LP tokens can be locked in Token Lock.",
+        "pairWith": "Pair with",
+        "pairInfo": "The coin traders swap your token for. The network's own coin is the most common choice.",
+        "connectText": "Connect your wallet to see your balances and add liquidity.",
+        "connect": "Connect wallet",
+        "loading": "Reading the pool and your balances…",
+        "notAToken": "No token was found at this address on this network.",
+        "unsupported": "Adding liquidity here isn't available for this network or exchange. Use the exchange's own page instead.",
+        "unreachable": "The network couldn't be read just now.",
+        "retry": "Try again",
+        "newPool": "New pool",
+        "newPoolText": "No {pair} pool with liquidity exists on {exchange} yet. Your deposit creates it and sets the starting price.",
+        "existingPool": "Existing pool",
+        "existingPoolText": "Current price: 1 {token} = {price} {coin}. Your amounts follow this price, so the other amount is filled in for you.",
+        "amountToken": "{symbol} to add",
+        "amountPair": "{symbol} to add",
+        "balance": "Balance:",
+        "max": "Max",
+        "autoFilled": "Filled in from the pool's current price.",
+        "slippage": "Slippage",
+        "slippageInfo": "If the price moves more than this before your transaction is confirmed, it fails and nothing is added. You only pay the network fee.",
+        "slippageNew": "For a new pool, the amounts are used exactly as entered. If someone creates the pool first at another price, your transaction fails instead of adding at their price.",
+        "moreInfo": "More about: {label}",
+        "preview": {
+          "title": "Before you sign",
+          "startPrice": "Starting price",
+          "currentPrice": "Price",
+          "usd": "≈ {value} per token",
+          "marketCap": "Market value at this price",
+          "share": "Your share of the pool",
+          "lpTokens": "LP tokens you receive (about)",
+          "minimums": "Least that will be used",
+          "deadline": "Transaction valid for",
+          "deadlineValue": "{minutes} minutes",
+          "noFee": "CRYPY charges no fee for adding liquidity. You pay only the network fee.",
+          "gas": "Network fee (estimate)"
+        },
+        "warnings": {
+          "setsPrice": "The first liquidity sets the token's price. Check the starting price carefully: once trading starts, anyone can buy at that price.",
+          "small": "This is very little liquidity. A few trades can move the price a lot, and buyers may see the pool as risky.",
+          "notExempt": "Trading isn't open yet and this wallet isn't exempt from the token's trading rules, so the token would refuse the transfer. Add liquidity from the token's owner wallet, or open trading first.",
+          "tax": "This wallet isn't exempt and the pool is marked, so the token's {percent} sell tax is taken from the tokens you add.",
+          "maxTx": "This amount is above the token's largest allowed trade, so the transfer would fail. Add a smaller amount, or use an exempt wallet.",
+          "notEnough": "Your wallet doesn't hold enough for these amounts."
+        },
+        "steps": {
+          "title": "Wallet steps",
+          "approve": "Allow the exchange to use your {symbol}",
+          "approvePair": "Allow the exchange to use your {symbol}",
+          "add": "Add liquidity on {exchange}",
+          "exact": "For exactly this amount, never unlimited.",
+          "alreadyApproved": "Already allowed for this amount."
+        },
+        "button": "Add liquidity",
+        "status": {
+          "checking": "Checking…",
+          "switching": "Switching network in your wallet…",
+          "approving": "Resetting the old allowance…",
+          "approve": "Confirm the {symbol} allowance in your wallet…",
+          "approvePair": "Confirm the {symbol} allowance in your wallet…",
+          "testing": "Testing the transaction…",
+          "confirm": "Confirm in your wallet…",
+          "pending": "Waiting for the network…"
+        },
+        "done": {
+          "title": "Liquidity added",
+          "text": "Your coins are in the pool and the LP tokens are in your wallet.",
+          "lpReceived": "LP tokens received",
+          "pool": "Pool",
+          "tx": "Transaction",
+          "lock": "Lock this liquidity",
+          "lockText": "Locking the LP tokens shows buyers that the liquidity can't be pulled out early.",
+          "again": "Add more"
+        },
+        "errors": {
+          "rejected": "You cancelled the request in your wallet. Nothing was sent.",
+          "wrongAccount": "The connected wallet changed. Reconnect the wallet you used here and try again.",
+          "wrongNetwork": "Switch your wallet to {network} and try again.",
+          "insufficientFunds": "Not enough {symbol} for the amount and the network fee.",
+          "reverted": "The transaction failed on the network. Your coins stayed in your wallet; only the network fee was used.",
+          "failed": "Something went wrong. Nothing was added.",
+          "sent": "Sent. The network hasn't confirmed it yet; check your wallet or the explorer in a moment.",
+          "reasons": {
+            "invalid-order": "These amounts can't be used. Check them and try again.",
+            "unreachable": "The network couldn't be read just now. Try again.",
+            "approve-failed": "The token refused the allowance. It may restrict approvals.",
+            "insufficient-funds": "Not enough coins for the amount and the network fee.",
+            "expired": "The transaction took too long and expired. Try again.",
+            "price-moved": "The pool's price moved more than your slippage allows. Try again, or allow more slippage.",
+            "transfer-failed": "The token refused the transfer to the pool. It may have trading rules (trading not open yet, limits or a tax) that block this wallet.",
+            "too-small": "These amounts are too small to create LP tokens.",
+            "test-failed": "The test of this transaction failed, so your wallet wasn't asked. Check the amounts and the token's rules.",
+            "TradingNotOpen": "Trading isn't open yet for this token."
+          }
+        },
+        "external": "Or use the exchange's own page:"
+      }
+    },
     "vesting-calculator": {
       "name": "Token Vesting Calculator",
       "shortName": "Vesting Calculator",

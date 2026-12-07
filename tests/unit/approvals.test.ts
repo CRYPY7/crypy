@@ -194,7 +194,7 @@ describe("revoke transactions (the only transactions CRYPY builds)", () => {
     expect(() => buildRevoke({ ...r, spender: "0x123" })).toThrow(/address/);
   });
 
-  it("only the reviewed revoke, batch revoke, sign-in, payment and token creator runners can ask a wallet to send or sign", () => {
+  it("only the reviewed revoke, batch revoke, sign-in, payment, token creator, lock and liquidity runners can ask a wallet to send or sign", () => {
     const files: string[] = [];
     const walk = (dir: string) => {
       for (const name of readdirSync(dir)) {
@@ -210,6 +210,7 @@ describe("revoke transactions (the only transactions CRYPY builds)", () => {
     expect(users.map((f) => f.replaceAll("\\", "/")).sort()).toEqual([
       // Server-side only: signs Pro discount passes with CRYPY's own pass key (never a user's wallet).
       "src/server/token-creator/pass.ts",
+      "src/wallets/evm/add-liquidity-runner.ts",
       "src/wallets/evm/batch-revoke-runner.ts",
       "src/wallets/evm/create-token-runner.ts",
       "src/wallets/evm/pay-runner.ts",
@@ -256,6 +257,17 @@ describe("revoke transactions (the only transactions CRYPY builds)", () => {
     expect(lock).toMatch(/tx = buildCreateLock\(order\)/);
     expect(lock).toMatch(/tx = buildLockAction\(action\)/);
     expect(lock).not.toMatch(/maxUint256|2n \*\* 256n/);
+    // The Add Liquidity runner sends two kinds of transaction (exact approve, the router deposit), both from
+    // add-liquidity.ts; never an unlimited approval.
+    const liquidity = readFileSync("src/wallets/evm/add-liquidity-runner.ts", "utf8").replace(
+      /\/\*[\s\S]*?\*\/|\/\/.*$/gm,
+      "",
+    );
+    expect(liquidity).not.toMatch(/\b(writeContract|signMessage|signTypedData|sendCalls|eth_sign\b|personal_sign)/);
+    expect(liquidity.match(/\bsendTransaction\(/g)).toHaveLength(2);
+    expect(liquidity).toMatch(/const tx = buildApproveForRouter\(order, side, reset\)/);
+    expect(liquidity).toMatch(/tx = buildAddLiquidity\(order\)/);
+    expect(liquidity).not.toMatch(/maxUint256|2n \*\* 256n/);
     // The pass signer runs on the server with its own key and only signs typed data.
     const pass = readFileSync("src/server/token-creator/pass.ts", "utf8");
     expect(pass).toMatch(/^import "server-only";/);

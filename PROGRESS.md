@@ -1,6 +1,6 @@
 # CRYPY — Progress
 
-Last updated: 2026-12-06
+Last updated: 2026-12-07
 
 ## Milestones
 
@@ -69,6 +69,33 @@ Last updated: 2026-12-06
 | Paid features Part 2: batch revoke (#11)                 | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending                        |
 | Token Creator and Token Lock (TC-1, BNB Chain, Ethereum) | 🟡 Built 2026-12-05/06 on branch `token-creator` (local): contracts tested, site ready; mainnet deploy by the owner |
 | Token Creator and Token Lock TC-2 (Base, Arbitrum)       | 🟡 Prepared 2026-12-06 (local): hidden until deployed; fees await the owner; Polygon blocked by the fee cap         |
+
+## Add Liquidity inside CRYPY (TC-3 part 1) 2026-12-07 (branch `next-features`, local, not pushed)
+
+- **What:** "Add liquidity here" on the Token Creator result page (step 2; the exchange's own page stays as the second
+  option) and the standalone tool `/tools/add-liquidity?chain=&token=` (Developer group, status "soon" until the Token
+  Creator opens; shown on test networks when `TOKEN_CREATOR_TESTNETS=on`). v2 pools only; no CRYPY contract: the
+  wallet calls the exchange's own router. Pair coin: the network's coin, or USDT/USDC where listed.
+- **Flow:** amounts with Max and 25/50/75%; new pool: starting price, ≈ $ (native coin on mainnets, stablecoins at
+  $1), market value and pool share; existing pool: current price and the other side filled in; slippage 0.5% (1%,
+  2%), exact amounts for a first deposit; deadline 20 minutes; exact approvals (reset to 0 first when needed), tested
+  with eth_call before the wallet opens; result: LP received, pool, transaction and "Lock this liquidity" (Token Lock
+  prefilled). Warnings: first liquidity sets the price, under $1,000, trading not open for a wallet that isn't exempt,
+  sell tax on a marked pool, above maxTx, not enough balance. "CRYPY charges no fee" is shown.
+- **Safety:** routers only from `lib/token-creator/onchain.ts` (each checked on-chain 2026-12-07: `factory()` and
+  `WETH()` match); builders in `wallets/evm/add-liquidity.ts` decode the calldata again (router, function, amounts,
+  recipient = the wallet, value, deadline ≤ 30 min, minimums no more than 5% below); the runner is on the reviewed
+  send list (ESLint and `approvals.test.ts`). Amounts typed with "," or "." read correctly in all 7 languages.
+- **API-cost:** one multicall of public reads per token/exchange/pair choice, plus gas estimates in the browser
+  (the person's own wallet RPC); the native price comes from the cached batch-prices route. **Free.**
+- **Tests:** `tests/unit/add-liquidity.test.ts` (16: math, parsing, builders, router list); fork test
+  `pnpm test:fork` (`tests/fork/add-liquidity.fork.ts`): the page's own transactions against the real PancakeSwap v2
+  router (BNB Chain) and Uniswap v2 router (Ethereum) on a local anvil copy: new pool, adding to it, and a refused
+  deposit when the price moved: **6 passed**. Typecheck, lint, 1,177 unit tests and the build (into `.next-a`, so the
+  owner's dev server was not touched) passed. e2e not run (it would need port 3000, where the owner's dev server runs).
+- **PancakeSwap links:** BSC testnet now opens `pancake.xyz/v2/add/tBNB/<token>?stablePoolType=classic&chain=bscTestnet&persistChain=1`
+  (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
+  name the chain. Unit tests for each.
 
 ## Live on crypy.org 2026-12-07
 
