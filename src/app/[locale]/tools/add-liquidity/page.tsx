@@ -12,7 +12,12 @@ import { localePath } from "@/lib/routes";
 import { liquidityDexes } from "@/lib/token-creator/onchain";
 import type { LiquidityChain } from "@/modules/tools/add-liquidity/panel";
 import { AddLiquidityStandalone } from "@/modules/tools/add-liquidity/standalone";
-import type { AddLiquidityStrings } from "@/modules/tools/add-liquidity/strings";
+import type {
+  AddLiquidityStrings,
+  LiquidityTabStrings,
+  PoolsStrings,
+  RemoveLiquidityStrings,
+} from "@/modules/tools/add-liquidity/strings";
 import { TestnetBar } from "@/modules/tools/token-creator/trust";
 import { tcChain, tcChainKeys, tcChainName, testnetsOn } from "@/server/token-creator/networks";
 
@@ -24,9 +29,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Add liquidity (TC-3): the panel adds to a v2 pool through the exchange's own router, from the person's wallet. It
+ * Liquidity (TC-3): Add, Remove and My pools. The panels add to and remove from a v2 pool through the exchange's own
+ * router, from the person's wallet; My pools reads positions through /api/v1/liquidity/positions. It
  * opens with the Token Creator; until then it is offered only where the test networks are switched on, for trials.
- * Nothing on this page calls CRYPY's data providers: the pool is read in the browser through the wallet's network.
+ * The pages read pools in the browser through the wallet's network; only My pools asks CRYPY's server (multicalls).
  */
 export default async function Page() {
   const locale = await localeParam();
@@ -78,8 +84,12 @@ async function Panel({ locale, live }: { locale: Locale; live: boolean }) {
       <AddLiquidityStandalone
         chains={chains}
         strings={t.raw("tools.add-liquidity.panel") as AddLiquidityStrings}
+        remove={t.raw("tools.add-liquidity.remove") as RemoveLiquidityStrings}
+        pools={t.raw("tools.add-liquidity.pools") as PoolsStrings}
+        tabs={t.raw("tools.add-liquidity.tabs") as LiquidityTabStrings}
         locale={locale}
         lockBase={lockChain ? localePath(locale, "/token-lock/new") : null}
+        locksUrl={lockChain ? localePath(locale, "/token-lock/mine") : null}
       />
     </div>
   );

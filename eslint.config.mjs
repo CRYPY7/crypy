@@ -112,11 +112,13 @@ const eslintConfig = defineConfig([
     // The reviewed Token Creator flow: may send the creation (to the configured CRYPY factory) and the token owner's
     // next steps, both checked by create-token.ts.
     // The reviewed add-liquidity flow (TC-3): exact approvals for the configured router and its addLiquidity, both
-    // checked by add-liquidity.ts.
+    // checked by add-liquidity.ts; and the remove-liquidity flow (TC-3 part 2): the exact LP approval and the router's
+    // removeLiquidity, checked by remove-liquidity.ts.
     files: [
       "src/wallets/evm/create-token-runner.ts",
       "src/wallets/evm/token-lock-runner.ts",
       "src/wallets/evm/add-liquidity-runner.ts",
+      "src/wallets/evm/remove-liquidity-runner.ts",
     ],
     rules: {
       "no-restricted-imports": [

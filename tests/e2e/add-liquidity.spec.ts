@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Add Liquidity (TC-3) in the public test-network mode (owner decision 2026-12-07): open on BNB Chain Testnet and
- * Sepolia with a clear note, main networks not offered yet. The panel reads pools only after a token is entered and
- * never asks a wallet before the person presses the button.
+ * Liquidity Manager (TC-3 parts 1 and 2) in the public test-network mode (owner decision 2026-12-07): open on BNB
+ * Chain Testnet and Sepolia with a clear note, main networks not offered yet. The panels read pools only after a token
+ * is entered and never ask a wallet before the person presses a button.
  */
 
 test("the page is open on test networks only, with the test-coin note and a 'Testnet' tag in the menu", async ({
@@ -11,7 +11,7 @@ test("the page is open on test networks only, with the test-coin note and a 'Tes
 }) => {
   await page.goto("/en/tools/add-liquidity?chain=sepolia");
   const main = page.locator("#main");
-  await expect(main.getByRole("heading", { name: "Add Liquidity", level: 1 })).toBeVisible();
+  await expect(main.getByRole("heading", { name: "Liquidity Manager", level: 1 })).toBeVisible();
   await expect(main.getByRole("heading", { name: "Open on test networks" })).toBeVisible();
   await expect(main.getByText("Coins and tokens on a test network have no value.")).toBeVisible();
   await expect(main.getByText("This tool isn't live yet")).toHaveCount(0);
@@ -28,4 +28,53 @@ test("the page is open on test networks only, with the test-coin note and a 'Tes
 
   // The desktop menu tags the tool (the group may be folded, so the text is checked, not its visibility).
   await expect(page.locator('#tools-sidebar a[href="/en/tools/add-liquidity"]')).toContainText("Testnet");
+});
+
+test("Add, Remove and My pools are tabs of one page, kept in the link", async ({ page }) => {
+  await page.goto("/en/tools/add-liquidity");
+  const main = page.locator("#main");
+  const tabs = main.getByRole("tablist", { name: "Liquidity" });
+  await expect(tabs.getByRole("tab")).toHaveText(["Add", "Remove", "My pools"]);
+  await expect(tabs.getByRole("tab", { name: "Add" })).toHaveAttribute("aria-selected", "true");
+
+  // Remove: the same pool choice; without a wallet nothing is read and the wallet is offered.
+  await tabs.getByRole("tab", { name: "Remove" }).click();
+  await expect(page).toHaveURL(/tab=remove/);
+  await expect(main.getByRole("heading", { name: "Remove liquidity", level: 2 })).toBeVisible();
+  await main.getByTestId("remove-token").fill("0x701a181dc607448D6a8c0c8aE45bdf9A9cA1b0bA");
+  await expect(main.getByText("Connect your wallet to see your LP tokens and remove liquidity.")).toBeVisible();
+  await expect(main.getByTestId("liquidity-remove")).toHaveCount(0);
+
+  // My pools: a pasted address is checked before anything is read; the list's limits are explained up front.
+  await tabs.getByRole("tab", { name: "My pools" }).click();
+  await expect(page).toHaveURL(/tab=pools/);
+  await expect(main.getByRole("heading", { name: "My pools", level: 2 })).toBeVisible();
+  await main.getByTestId("pools-owner").fill("0x12");
+  await expect(main.getByRole("button", { name: "Show pools" })).toBeDisabled();
+  await main.getByTestId("pools-lookup").fill("0xabc");
+  await expect(main.getByText(/isn't a valid contract address/).first()).toBeVisible();
+
+  // A link straight to a tab opens it.
+  await page.goto("/en/tools/add-liquidity?tab=remove&chain=sepolia");
+  await expect(main.getByRole("heading", { name: "Remove liquidity", level: 2 })).toBeVisible();
+  await expect(main.getByRole("combobox", { name: "Network" })).toHaveValue("sepolia");
+});
+
+test("the positions API checks its input and never needs a sign-in", async ({ request }) => {
+  const bad = await request.get("/api/v1/liquidity/positions?chain=sepolia&owner=0x12");
+  expect(bad.status()).toBe(400);
+  const unknown = await request.get(
+    "/api/v1/liquidity/positions?chain=optimism&owner=0x00000000000000000000000000000000000000A1",
+  );
+  expect(unknown.status()).toBe(400);
+});
+
+test("'Lock this liquidity' opens the lock form with the LP amount filled in", async ({ page }) => {
+  await page.goto("/en/token-lock/new?chain=bsc-testnet&token=0x701a181dc607448D6a8c0c8aE45bdf9A9cA1b0bA&amount=12.5");
+  await expect(page.locator("#tl-amount")).toHaveValue("12.5");
+});
+
+test("the lock form ignores anything but a plain amount in its link", async ({ page }) => {
+  await page.goto("/en/token-lock/new?chain=bsc-testnet&token=0x701a181dc607448D6a8c0c8aE45bdf9A9cA1b0bA&amount=1e9");
+  await expect(page.locator("#tl-amount")).toHaveValue("");
 });

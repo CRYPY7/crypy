@@ -2855,15 +2855,15 @@
       }
     },
     "add-liquidity": {
-      "name": "添加流动性",
-      "shortName": "添加流动性",
-      "question": "如何为我的代币添加流动性？",
-      "description": "用你自己的钱包，把代币和 BNB、ETH 或稳定币添加到 PancakeSwap 或 Uniswap v2 池中；签名前会显示初始价格、你在池中的份额以及钱包中的每一步。CRYPY 不收取任何费用。",
+      "name": "流动性管理",
+      "shortName": "流动性",
+      "question": "如何为我的代币添加或移除流动性？",
+      "description": "把代币和 BNB、ETH 或稳定币添加到 PancakeSwap 或 Uniswap v2 资金池，随时取回，并查看你的资金池——全部用你自己的钱包完成。每个数量和每个钱包步骤都会在签名前显示。CRYPY 不收取费用。",
       "input": "代币地址、数量，以及持有这些资产的钱包",
-      "cta": "添加流动性",
+      "cta": "管理流动性",
       "notLive": "添加流动性将与代币创建器一同开放。在此之前，你可以先了解它的工作方式。",
-      "seoTitle": "在 PancakeSwap 或 Uniswap v2 添加流动性 | CRYPY",
-      "seoDescription": "用你自己的钱包创建池或向现有池添加：签名前显示初始价格、市值和池份额，仅精确授权，CRYPY 不收费。",
+      "seoTitle": "在 PancakeSwap 或 Uniswap v2 添加或移除流动性 | CRYPY",
+      "seoDescription": "用你自己的钱包创建资金池、添加或移除流动性：签名前显示价格、资金池份额和数量，只做精确授权，CRYPY 不收费。",
       "features": [
         "创建新池或向现有池添加",
         "签名前显示初始价格、市值和池份额",
@@ -2997,6 +2997,98 @@
           }
         },
         "external": "或使用交易所自己的页面："
+      },
+      "tabs": {
+        "label": "流动性",
+        "add": "添加",
+        "remove": "移除",
+        "pools": "我的资金池"
+      },
+      "remove": {
+        "title": "移除流动性",
+        "intro": "你的钱包把 LP 代币还给交易所自己的资金池，并取回两种币。CRYPY 不收取费用，也从不保管你的币。",
+        "connectText": "连接钱包，查看你的 LP 代币并移除流动性。",
+        "noPool": "{exchange} 上没有该代币有流动性的 {pair} 资金池。",
+        "yourLp": "你的 LP 代币",
+        "noLp": "这个钱包没有该资金池的 LP 代币。",
+        "share": "你在资金池中的份额",
+        "worth": "约等于",
+        "amount": "要移除的 LP 代币",
+        "amountInfo": "LP 代币是你存入资金池的凭证。移除时，你按资金池当前的余额取回两种币中属于你的那一份，可能与你存入时不同。",
+        "amountInvalid": "请输入不超过你 LP 余额的数量。",
+        "locked": "该资金池还有 {amount} 个 LP 代币在你的 CRYPY 锁仓中。在解锁并从锁仓中取出之前，无法移除它们。",
+        "withdrawable": "其中 {amount} 个现在可以从锁仓中取出。",
+        "openLocks": "打开我的锁仓",
+        "preview": {
+          "title": "签名之前",
+          "receive": "你将收到（约）",
+          "minimums": "资金池最少支付",
+          "share": "移除的资金池份额",
+          "deadline": "交易有效期",
+          "deadlineValue": "{minutes} 分钟",
+          "gas": "网络费用（估算）",
+          "noFee": "CRYPY 不对移除流动性收费。你只需支付网络费用。"
+        },
+        "warnings": {
+          "tax": "该代币在转账时收取费用，因此你收到的 {symbol} 可能少于显示的数量。",
+          "notOpen": "该代币尚未开放交易，且这个钱包不在豁免名单中，因此代币可能拒绝支付。请用代币所有者钱包移除，或先开放交易。",
+          "feeForm": "该代币的转账有规则，因此使用交易所针对转账收费代币的移除方式。普通代币也同样适用。"
+        },
+        "steps": {
+          "title": "钱包步骤",
+          "approve": "允许交易所使用你的 LP 代币",
+          "remove": "在 {exchange} 移除流动性",
+          "exact": "仅限这个数量，绝不无限授权。",
+          "alreadyApproved": "已为这个数量授权。"
+        },
+        "button": "移除流动性",
+        "status": {
+          "checking": "正在检查…",
+          "switching": "正在钱包中切换网络…",
+          "approve": "请在钱包中确认 LP 授权…",
+          "testing": "正在测试交易…",
+          "confirm": "请在钱包中确认…",
+          "pending": "正在等待网络…"
+        },
+        "done": {
+          "title": "流动性已移除",
+          "text": "币已回到你的钱包。",
+          "received": "资金池支付了",
+          "taxNote": "扣除代币自身费用之前。",
+          "tx": "交易",
+          "again": "继续移除"
+        },
+        "reasons": {
+          "lp-balance": "你的钱包没有这么多 LP 代币，或者授权尚未生效。请稍后再试。",
+          "too-small": "数量太小：其中一种币会被舍入为零。",
+          "price-moved": "资金池余额的变化超过了你的滑点设置。请重试，或允许更高的滑点。",
+          "transfer-failed": "代币拒绝支付。它可能有阻止此操作的交易规则（尚未开放交易、限额或税费）。"
+        }
+      },
+      "pools": {
+        "title": "我的资金池",
+        "intro": "某个钱包用 CRYPY 创建的代币的流动性仓位，以及你查询的任意代币或资金池。",
+        "owner": "钱包",
+        "ownerHint": "你已连接的钱包，或粘贴任意地址查看它的资金池（只读）。",
+        "useMine": "使用我的钱包",
+        "lookup": "查询代币或资金池",
+        "lookupInfo": "粘贴代币的合约地址，查看它与本网络币和稳定币组成的资金池；或粘贴资金池本身的（LP）地址。",
+        "lookupHint": "可选：代币的合约地址或资金池（LP）地址。",
+        "show": "显示资金池",
+        "loading": "正在读取资金池…",
+        "empty": "没有找到该钱包用 CRYPY 创建的代币的资金池。查询代币或资金池可查看其他资金池。",
+        "unknown": "在这个网络上，没有找到你查询的地址对应的、CRYPY 可读取的资金池。",
+        "limit": "列出的是：该钱包用 CRYPY 创建的代币的资金池，以及你查询的代币或资金池。要列出一个钱包的所有资金池，需要 CRYPY 没有运行的索引。",
+        "error": "暂时无法读取资金池。请稍后再试。",
+        "inWallet": "在钱包中",
+        "inLock": "在 CRYPY 锁仓中",
+        "share": "资金池份额",
+        "worth": "约等于",
+        "crypy": "用 CRYPY 创建",
+        "add": "继续添加",
+        "remove": "移除",
+        "lock": "锁仓",
+        "noShare": "这个钱包在该资金池中没有份额。"
       }
     },
     "vesting-calculator": {

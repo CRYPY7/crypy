@@ -217,3 +217,34 @@ export function percentOf(balance: bigint, percent: number): bigint {
 export function maxSpendable(balance: bigint, reserve: bigint): bigint {
   return balance > reserve ? balance - reserve : 0n;
 }
+
+export interface Withdrawal {
+  /** What the pool pays out for the LP tokens, raw units (before any token tax). */
+  token: bigint;
+  pair: bigint;
+  /** The least of each side the transaction may pay (slippage), raw units. */
+  tokenMin: bigint;
+  pairMin: bigint;
+  /** The part of the pool these LP tokens are, in parts per million. */
+  sharePpm: number;
+}
+
+/**
+ * What removing `liquidity` LP tokens pays out (UniswapV2Pair.burn: each side's reserve × liquidity ÷ supply, rounded
+ * down). Null when nothing can be removed: no supply, more than the supply, or a side that rounds to zero (the pool
+ * refuses that with INSUFFICIENT_LIQUIDITY_BURNED). The exchange's protocol fee may mint a little LP first, so the real
+ * payout can be a hair lower; the slippage minimums cover that.
+ */
+export function withdrawal(pool: PoolNow | null, liquidity: bigint, slippageBps: number): Withdrawal | null {
+  if (!pool || liquidity <= 0n || pool.totalSupply <= 0n || liquidity > pool.totalSupply) return null;
+  const token = (liquidity * pool.tokenReserve) / pool.totalSupply;
+  const pair = (liquidity * pool.pairReserve) / pool.totalSupply;
+  if (token <= 0n || pair <= 0n) return null;
+  return {
+    token,
+    pair,
+    tokenMin: minAmount(token, slippageBps),
+    pairMin: minAmount(pair, slippageBps),
+    sharePpm: Number((liquidity * 1_000_000n) / pool.totalSupply),
+  };
+}

@@ -2855,15 +2855,15 @@
       }
     },
     "add-liquidity": {
-      "name": "Thêm thanh khoản",
-      "shortName": "Thêm thanh khoản",
-      "question": "Làm sao để thêm thanh khoản cho token của tôi?",
-      "description": "Thêm token cùng BNB, ETH hoặc một stablecoin vào pool v2 của PancakeSwap hoặc Uniswap từ chính ví của bạn, với giá khởi điểm, phần của bạn trong pool và từng bước trên ví được hiển thị trước khi ký. CRYPY không thu phí.",
+      "name": "Quản lý thanh khoản",
+      "shortName": "Thanh khoản",
+      "question": "Làm sao để thêm hoặc rút thanh khoản cho token của tôi?",
+      "description": "Thêm token cùng BNB, ETH hoặc stablecoin vào pool v2 trên PancakeSwap hay Uniswap, rút ra lại và xem các pool của bạn, tất cả từ ví của chính bạn. Mọi số lượng và mọi bước trong ví đều hiện trước khi bạn ký. CRYPY không thu phí.",
       "input": "Địa chỉ token, số lượng và một ví đang giữ chúng",
-      "cta": "Thêm thanh khoản",
+      "cta": "Quản lý thanh khoản",
       "notLive": "Thêm thanh khoản sẽ mở cùng với Trình tạo token. Trong lúc chờ, bạn có thể đọc cách nó hoạt động.",
-      "seoTitle": "Thêm thanh khoản trên PancakeSwap hoặc Uniswap v2 | CRYPY",
-      "seoDescription": "Tạo pool hoặc thêm vào pool có sẵn từ chính ví của bạn: giá khởi điểm, giá trị thị trường và phần pool hiển thị trước khi ký, chỉ phê duyệt chính xác, không phí CRYPY.",
+      "seoTitle": "Thêm hoặc rút thanh khoản trên PancakeSwap hoặc Uniswap v2 | CRYPY",
+      "seoDescription": "Tạo pool, thêm hoặc rút thanh khoản từ ví của bạn: giá, tỷ lệ trong pool và số lượng hiện trước khi ký, chỉ phê duyệt đúng số lượng, CRYPY không thu phí.",
       "features": [
         "Tạo pool mới hoặc thêm vào pool có sẵn",
         "Giá khởi điểm, giá trị thị trường và phần pool hiển thị trước khi ký",
@@ -2997,6 +2997,98 @@
           }
         },
         "external": "Hoặc dùng trang của chính sàn:"
+      },
+      "tabs": {
+        "label": "Thanh khoản",
+        "add": "Thêm",
+        "remove": "Rút",
+        "pools": "Pool của tôi"
+      },
+      "remove": {
+        "title": "Rút thanh khoản",
+        "intro": "Ví của bạn trả token LP về pool của chính sàn và nhận lại cả hai đồng coin. CRYPY không thu phí và không bao giờ giữ coin của bạn.",
+        "connectText": "Kết nối ví để xem token LP của bạn và rút thanh khoản.",
+        "noPool": "Không có pool {pair} nào có thanh khoản trên {exchange} cho token này.",
+        "yourLp": "Token LP của bạn",
+        "noLp": "Ví này không có token LP nào của pool này.",
+        "share": "Tỷ lệ của bạn trong pool",
+        "worth": "Tương đương khoảng",
+        "amount": "Số token LP muốn rút",
+        "amountInfo": "Token LP là biên nhận cho số coin của bạn trong pool. Khi rút, bạn nhận phần của mình ở cả hai coin theo số dư hiện tại của pool, có thể khác với lúc bạn nạp vào.",
+        "amountInvalid": "Nhập số lượng không vượt quá số dư LP của bạn.",
+        "locked": "Còn {amount} token LP của pool này nằm trong khóa CRYPY của bạn. Chúng chưa thể rút cho đến khi mở khóa và bạn rút chúng ra khỏi khóa.",
+        "withdrawable": "Trong đó {amount} có thể rút khỏi khóa ngay bây giờ.",
+        "openLocks": "Mở các khóa của tôi",
+        "preview": {
+          "title": "Trước khi ký",
+          "receive": "Bạn nhận (khoảng)",
+          "minimums": "Mức tối thiểu pool có thể trả",
+          "share": "Phần pool được rút",
+          "deadline": "Giao dịch có hiệu lực trong",
+          "deadlineValue": "{minutes} phút",
+          "gas": "Phí mạng (ước tính)",
+          "noFee": "CRYPY không thu phí khi rút thanh khoản. Bạn chỉ trả phí mạng."
+        },
+        "warnings": {
+          "tax": "Token này thu phí khi chuyển, nên bạn có thể nhận ít {symbol} hơn số hiển thị.",
+          "notOpen": "Token này chưa mở giao dịch và ví này không được miễn, nên token có thể từ chối chi trả. Hãy rút từ ví chủ sở hữu token, hoặc mở giao dịch trước.",
+          "feeForm": "Việc chuyển token này có quy tắc, nên dùng cách rút của sàn dành cho token thu phí khi chuyển. Cách này cũng dùng được với token thông thường."
+        },
+        "steps": {
+          "title": "Các bước trong ví",
+          "approve": "Cho phép sàn dùng token LP của bạn",
+          "remove": "Rút thanh khoản trên {exchange}",
+          "exact": "Đúng số lượng này, không bao giờ không giới hạn.",
+          "alreadyApproved": "Đã cho phép với số lượng này."
+        },
+        "button": "Rút thanh khoản",
+        "status": {
+          "checking": "Đang kiểm tra…",
+          "switching": "Đang chuyển mạng trong ví…",
+          "approve": "Xác nhận quyền dùng LP trong ví…",
+          "testing": "Đang thử giao dịch…",
+          "confirm": "Xác nhận trong ví…",
+          "pending": "Đang chờ mạng…"
+        },
+        "done": {
+          "title": "Đã rút thanh khoản",
+          "text": "Coin đã về lại ví của bạn.",
+          "received": "Pool đã trả",
+          "taxNote": "Trước phí riêng của token.",
+          "tx": "Giao dịch",
+          "again": "Rút thêm"
+        },
+        "reasons": {
+          "lp-balance": "Ví của bạn không có nhiều token LP như vậy, hoặc quyền dùng chưa được ghi nhận. Hãy thử lại sau giây lát.",
+          "too-small": "Số lượng này quá nhỏ: một trong hai coin sẽ bị làm tròn về 0.",
+          "price-moved": "Số dư của pool đã thay đổi nhiều hơn mức trượt giá bạn cho phép. Hãy thử lại hoặc cho phép trượt giá cao hơn.",
+          "transfer-failed": "Token đã từ chối chi trả. Token có thể có quy tắc giao dịch (chưa mở giao dịch, giới hạn hoặc thuế) chặn việc này."
+        }
+      },
+      "pools": {
+        "title": "Pool của tôi",
+        "intro": "Các vị thế thanh khoản của token mà một ví đã tạo bằng CRYPY, và của bất kỳ token hay pool nào bạn tra cứu.",
+        "owner": "Ví",
+        "ownerHint": "Ví bạn đã kết nối, hoặc dán bất kỳ địa chỉ nào để xem các pool của nó (chỉ xem).",
+        "useMine": "Dùng ví của tôi",
+        "lookup": "Tra cứu token hoặc pool",
+        "lookupInfo": "Dán địa chỉ hợp đồng của token để xem các pool của nó với coin của mạng và các stablecoin, hoặc địa chỉ của chính pool (LP).",
+        "lookupHint": "Không bắt buộc: địa chỉ hợp đồng của token hoặc địa chỉ của pool (LP).",
+        "show": "Hiện pool",
+        "loading": "Đang đọc các pool…",
+        "empty": "Không tìm thấy pool nào cho các token mà ví này đã tạo bằng CRYPY. Hãy tra cứu một token hoặc pool để xem pool khác.",
+        "unknown": "Không tìm thấy pool nào CRYPY đọc được cho địa chỉ bạn tra cứu trên mạng này.",
+        "limit": "Được liệt kê: pool của các token mà ví này tạo bằng CRYPY, và token hoặc pool bạn tra cứu. Danh sách mọi pool của một ví cần một chỉ mục mà CRYPY không vận hành.",
+        "error": "Hiện chưa đọc được các pool. Hãy thử lại sau giây lát.",
+        "inWallet": "Trong ví",
+        "inLock": "Trong khóa CRYPY",
+        "share": "Tỷ lệ trong pool",
+        "worth": "Tương đương khoảng",
+        "crypy": "Tạo bằng CRYPY",
+        "add": "Thêm nữa",
+        "remove": "Rút",
+        "lock": "Khóa",
+        "noShare": "Ví này không có phần nào trong pool này."
       }
     },
     "vesting-calculator": {

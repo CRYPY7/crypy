@@ -90,9 +90,11 @@ async function CreateContent({ searchParams }: Pick<Props, "searchParams">) {
   const query = await searchParams;
   const qChain = typeof query.chain === "string" ? query.chain : "";
   const qToken = typeof query.token === "string" ? query.token : "";
+  // An amount from a link is a plain decimal ("12.5"); it only fills the field, which is checked like typed input.
+  const qAmount = typeof query.amount === "string" && /^\d{1,40}(\.\d{1,36})?$/.test(query.amount) ? query.amount : "";
   const prefill =
     chains.some((c) => c.key === qChain) && isAddress(qToken, { strict: false })
-      ? { chain: qChain as TcChainKey, token: qToken }
+      ? { chain: qChain as TcChainKey, token: qToken, amount: qAmount }
       : null;
 
   const facts = await transparencyFacts(["lock", "timelock"]);

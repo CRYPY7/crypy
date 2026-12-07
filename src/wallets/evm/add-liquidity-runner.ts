@@ -20,6 +20,7 @@ import {
   waitForTransactionReceipt,
 } from "wagmi/actions";
 import { type Hex, decodeEventLog, erc20Abi, getAddress, parseAbi, zeroAddress } from "viem";
+import { sanitizeTokenText } from "@/lib/chains/sanitize";
 import type {
   CreateFailure,
   LiquidityOrder,
@@ -131,7 +132,8 @@ export async function liquidityState(config: Config, request: LiquidityRequest):
   }
   const decimals = ok<number>(r[1]);
   if (decimals === null || decimals > 36) return empty("not-a-token");
-  const symbol = String(ok<string>(r[0]) ?? "").slice(0, 24);
+  // Third-party text: control and direction characters removed, length capped.
+  const symbol = sanitizeTokenText(ok<string>(r[0]), 24);
   const reserves = ok<readonly [bigint, bigint, number]>(r[6]);
   const token0 = ok<string>(r[7]);
   const supply = ok<bigint>(r[8]) ?? 0n;
@@ -154,7 +156,7 @@ export async function liquidityState(config: Config, request: LiquidityRequest):
     token: { symbol, decimals, totalSupply: String(ok<bigint>(r[14]) ?? 0n) },
     pairCoin: route.native
       ? { symbol: nativeSymbol, decimals: 18 }
-      : { symbol: String(ok<string>(r[3]) ?? ""), decimals: ok<number>(r[4]) ?? 18 },
+      : { symbol: sanitizeTokenText(ok<string>(r[3]), 24), decimals: ok<number>(r[4]) ?? 18 },
     balances: account
       ? {
           token: String(ok<bigint>(r[2]) ?? 0n),

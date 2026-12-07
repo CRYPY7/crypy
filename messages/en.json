@@ -2982,15 +2982,15 @@
       }
     },
     "add-liquidity": {
-      "name": "Add Liquidity",
-      "shortName": "Add Liquidity",
-      "question": "How do I add liquidity for my token?",
-      "description": "Add a token and BNB, ETH or a stablecoin to a PancakeSwap or Uniswap v2 pool from your own wallet, with the starting price, your share of the pool and every wallet step shown before you sign. CRYPY takes no fee.",
+      "name": "Liquidity Manager",
+      "shortName": "Liquidity",
+      "question": "How do I add or remove liquidity for my token?",
+      "description": "Add a token and BNB, ETH or a stablecoin to a PancakeSwap or Uniswap v2 pool, take it out again, and see your pools, all from your own wallet. Every amount and wallet step is shown before you sign. CRYPY takes no fee.",
       "input": "The token's address, the amounts, and a wallet that holds them",
-      "cta": "Add liquidity",
+      "cta": "Manage liquidity",
       "notLive": "Add Liquidity opens together with the Token Creator. Until then you can read how it works.",
-      "seoTitle": "Add Liquidity to PancakeSwap or Uniswap v2 | CRYPY",
-      "seoDescription": "Create a pool or add to one from your own wallet: starting price, market value and pool share shown before you sign, exact approvals only, no CRYPY fee.",
+      "seoTitle": "Add or Remove Liquidity on PancakeSwap or Uniswap v2 | CRYPY",
+      "seoDescription": "Create a pool, add to it or take liquidity out from your own wallet: prices, pool share and amounts shown before you sign, exact approvals only, no CRYPY fee.",
       "features": [
         "Create a new pool or add to an existing one",
         "Starting price, market value and pool share shown before you sign",
@@ -3124,6 +3124,98 @@
           }
         },
         "external": "Or use the exchange's own page:"
+      },
+      "tabs": {
+        "label": "Liquidity",
+        "add": "Add",
+        "remove": "Remove",
+        "pools": "My pools"
+      },
+      "remove": {
+        "title": "Remove liquidity",
+        "intro": "Your wallet returns LP tokens to the exchange's own pool and gets both coins back. CRYPY takes no fee and never holds your coins.",
+        "connectText": "Connect your wallet to see your LP tokens and remove liquidity.",
+        "noPool": "There is no {pair} pool with liquidity on {exchange} for this token.",
+        "yourLp": "Your LP tokens",
+        "noLp": "This wallet holds no LP tokens of this pool.",
+        "share": "Your share of the pool",
+        "worth": "They stand for about",
+        "amount": "LP tokens to remove",
+        "amountInfo": "LP tokens are your receipt for the coins in the pool. Removing them gives back your share of both coins at today's pool balance, which can differ from what you put in.",
+        "amountInvalid": "Enter an amount up to your LP balance.",
+        "locked": "{amount} more LP tokens of this pool are in your CRYPY lock. They can't be removed until they unlock and you withdraw them from the lock.",
+        "withdrawable": "{amount} of them can be withdrawn from the lock now.",
+        "openLocks": "Open my locks",
+        "preview": {
+          "title": "Before you sign",
+          "receive": "You receive (about)",
+          "minimums": "Least the pool may pay",
+          "share": "Share of the pool removed",
+          "deadline": "Transaction valid for",
+          "deadlineValue": "{minutes} minutes",
+          "gas": "Network fee (estimate)",
+          "noFee": "CRYPY charges no fee for removing liquidity. You pay only the network fee."
+        },
+        "warnings": {
+          "tax": "This token takes a fee on transfers, so you may receive less {symbol} than shown.",
+          "notOpen": "Trading isn't open yet for this token and this wallet isn't exempt, so the token may refuse to pay out. Remove from the token's owner wallet, or open trading first.",
+          "feeForm": "This token's transfers have rules, so the exchange's fee-on-transfer form of the removal is used. It works for normal tokens too."
+        },
+        "steps": {
+          "title": "Wallet steps",
+          "approve": "Allow the exchange to use your LP tokens",
+          "remove": "Remove liquidity on {exchange}",
+          "exact": "For exactly this amount, never unlimited.",
+          "alreadyApproved": "Already allowed for this amount."
+        },
+        "button": "Remove liquidity",
+        "status": {
+          "checking": "Checking…",
+          "switching": "Switching network in your wallet…",
+          "approve": "Confirm the LP allowance in your wallet…",
+          "testing": "Testing the transaction…",
+          "confirm": "Confirm in your wallet…",
+          "pending": "Waiting for the network…"
+        },
+        "done": {
+          "title": "Liquidity removed",
+          "text": "The coins are back in your wallet.",
+          "received": "The pool paid",
+          "taxNote": "Before the token's own fee.",
+          "tx": "Transaction",
+          "again": "Remove more"
+        },
+        "reasons": {
+          "lp-balance": "Your wallet doesn't hold that many LP tokens, or the allowance hasn't arrived yet. Try again in a moment.",
+          "too-small": "This amount is too small: one of the coins would round down to zero.",
+          "price-moved": "The pool's balance moved more than your slippage allows. Try again, or allow more slippage.",
+          "transfer-failed": "The token refused to pay out. It may have trading rules (trading not open yet, limits or a tax) that block this."
+        }
+      },
+      "pools": {
+        "title": "My pools",
+        "intro": "Liquidity positions of the tokens a wallet created with CRYPY, and of any token or pool you look up.",
+        "owner": "Wallet",
+        "ownerHint": "Your connected wallet, or paste any address to view its pools (read-only).",
+        "useMine": "Use my wallet",
+        "lookup": "Look up a token or pool",
+        "lookupInfo": "Paste a token's contract address to see its pools against the network's coin and the stablecoins, or a pool's own (LP) address.",
+        "lookupHint": "Optional: a token's contract address or a pool's (LP) address.",
+        "show": "Show pools",
+        "loading": "Reading pools…",
+        "empty": "No pools were found for the tokens this wallet created with CRYPY. Look up a token or pool to see others.",
+        "unknown": "No pool CRYPY can read was found for the address you looked up on this network.",
+        "limit": "Listed: pools of tokens created with CRYPY by this wallet, and the token or pool you look up. A list of every pool a wallet holds would need an index CRYPY doesn't run.",
+        "error": "The pools couldn't be read just now. Try again in a moment.",
+        "inWallet": "In the wallet",
+        "inLock": "In CRYPY lock",
+        "share": "Share of the pool",
+        "worth": "Stands for about",
+        "crypy": "Created with CRYPY",
+        "add": "Add more",
+        "remove": "Remove",
+        "lock": "Lock",
+        "noShare": "This wallet holds none of this pool."
       }
     },
     "vesting-calculator": {

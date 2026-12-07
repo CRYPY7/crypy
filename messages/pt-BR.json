@@ -2855,15 +2855,15 @@
       }
     },
     "add-liquidity": {
-      "name": "Adicionar liquidez",
-      "shortName": "Adicionar liquidez",
-      "question": "Como adiciono liquidez para o meu token?",
-      "description": "Adicione um token e BNB, ETH ou uma stablecoin a um pool v2 da PancakeSwap ou da Uniswap a partir da sua própria carteira, com o preço inicial, a sua parte do pool e cada etapa da carteira mostrados antes de assinar. A CRYPY não cobra taxa.",
+      "name": "Gerenciador de liquidez",
+      "shortName": "Liquidez",
+      "question": "Como adiciono ou retiro liquidez do meu token?",
+      "description": "Adicione um token e BNB, ETH ou uma stablecoin a um pool v2 da PancakeSwap ou da Uniswap, retire quando quiser e veja seus pools, tudo pela sua própria carteira. Cada valor e cada etapa da carteira aparecem antes de você assinar. A CRYPY não cobra taxa.",
       "input": "O endereço do token, as quantidades e uma carteira que as tenha",
-      "cta": "Adicionar liquidez",
+      "cta": "Gerenciar liquidez",
       "notLive": "Adicionar liquidez abre junto com o Criador de tokens. Até lá, você pode ler como funciona.",
-      "seoTitle": "Adicionar liquidez na PancakeSwap ou Uniswap v2 | CRYPY",
-      "seoDescription": "Crie um pool ou adicione a um a partir da sua própria carteira: preço inicial, valor de mercado e parte do pool antes de assinar, só aprovações exatas, sem taxa da CRYPY.",
+      "seoTitle": "Adicionar ou retirar liquidez na PancakeSwap ou Uniswap v2 | CRYPY",
+      "seoDescription": "Crie um pool, adicione ou retire liquidez pela sua própria carteira: preços, participação e valores antes de assinar, apenas aprovações exatas, sem taxa da CRYPY.",
       "features": [
         "Crie um pool novo ou adicione a um existente",
         "Preço inicial, valor de mercado e parte do pool mostrados antes de assinar",
@@ -2997,6 +2997,98 @@
           }
         },
         "external": "Ou use a página da própria exchange:"
+      },
+      "tabs": {
+        "label": "Liquidez",
+        "add": "Adicionar",
+        "remove": "Retirar",
+        "pools": "Meus pools"
+      },
+      "remove": {
+        "title": "Retirar liquidez",
+        "intro": "Sua carteira devolve os tokens LP ao pool da própria exchange e recebe as duas moedas de volta. A CRYPY não cobra taxa e nunca guarda suas moedas.",
+        "connectText": "Conecte sua carteira para ver seus tokens LP e retirar liquidez.",
+        "noPool": "Não há pool {pair} com liquidez na {exchange} para este token.",
+        "yourLp": "Seus tokens LP",
+        "noLp": "Esta carteira não tem tokens LP deste pool.",
+        "share": "Sua participação no pool",
+        "worth": "Equivalem a cerca de",
+        "amount": "Tokens LP a retirar",
+        "amountInfo": "Os tokens LP são o seu comprovante das moedas no pool. Ao retirá-los, você recebe sua parte das duas moedas pelo saldo atual do pool, que pode ser diferente do que você colocou.",
+        "amountInvalid": "Digite um valor até o seu saldo de LP.",
+        "locked": "Outros {amount} tokens LP deste pool estão no seu bloqueio da CRYPY. Eles não podem ser retirados até serem desbloqueados e você sacá-los do bloqueio.",
+        "withdrawable": "{amount} deles já podem ser sacados do bloqueio.",
+        "openLocks": "Abrir meus bloqueios",
+        "preview": {
+          "title": "Antes de assinar",
+          "receive": "Você recebe (aprox.)",
+          "minimums": "O mínimo que o pool pode pagar",
+          "share": "Parte do pool retirada",
+          "deadline": "Transação válida por",
+          "deadlineValue": "{minutes} minutos",
+          "gas": "Taxa de rede (estimativa)",
+          "noFee": "A CRYPY não cobra taxa para retirar liquidez. Você paga apenas a taxa de rede."
+        },
+        "warnings": {
+          "tax": "Este token cobra uma taxa nas transferências, então você pode receber menos {symbol} do que o mostrado.",
+          "notOpen": "As negociações deste token ainda não foram abertas e esta carteira não é isenta, então o token pode se recusar a pagar. Retire pela carteira dona do token ou abra as negociações primeiro.",
+          "feeForm": "As transferências deste token têm regras, então é usada a forma da exchange para tokens com taxa nas transferências. Ela também funciona com tokens normais."
+        },
+        "steps": {
+          "title": "Etapas na carteira",
+          "approve": "Permitir que a exchange use seus tokens LP",
+          "remove": "Retirar liquidez na {exchange}",
+          "exact": "Exatamente esta quantidade, nunca ilimitada.",
+          "alreadyApproved": "Já permitido para esta quantidade."
+        },
+        "button": "Retirar liquidez",
+        "status": {
+          "checking": "Verificando…",
+          "switching": "Trocando de rede na sua carteira…",
+          "approve": "Confirme a permissão de LP na sua carteira…",
+          "testing": "Testando a transação…",
+          "confirm": "Confirme na sua carteira…",
+          "pending": "Aguardando a rede…"
+        },
+        "done": {
+          "title": "Liquidez retirada",
+          "text": "As moedas voltaram para a sua carteira.",
+          "received": "O pool pagou",
+          "taxNote": "Antes da taxa do próprio token.",
+          "tx": "Transação",
+          "again": "Retirar mais"
+        },
+        "reasons": {
+          "lp-balance": "Sua carteira não tem tantos tokens LP, ou a permissão ainda não chegou. Tente de novo em instantes.",
+          "too-small": "Este valor é pequeno demais: uma das moedas seria arredondada para zero.",
+          "price-moved": "O saldo do pool mudou mais do que o seu slippage permite. Tente de novo ou permita mais slippage.",
+          "transfer-failed": "O token se recusou a pagar. Ele pode ter regras de negociação (negociação ainda fechada, limites ou um imposto) que impedem isso."
+        }
+      },
+      "pools": {
+        "title": "Meus pools",
+        "intro": "Posições de liquidez dos tokens que uma carteira criou com a CRYPY e de qualquer token ou pool que você consultar.",
+        "owner": "Carteira",
+        "ownerHint": "Sua carteira conectada, ou cole qualquer endereço para ver os pools dele (somente leitura).",
+        "useMine": "Usar minha carteira",
+        "lookup": "Consultar um token ou pool",
+        "lookupInfo": "Cole o endereço do contrato de um token para ver os pools dele com a moeda da rede e as stablecoins, ou o endereço do próprio pool (LP).",
+        "lookupHint": "Opcional: o endereço do contrato de um token ou de um pool (LP).",
+        "show": "Mostrar pools",
+        "loading": "Lendo os pools…",
+        "empty": "Nenhum pool foi encontrado para os tokens que esta carteira criou com a CRYPY. Consulte um token ou pool para ver outros.",
+        "unknown": "Nenhum pool que a CRYPY consiga ler foi encontrado nesta rede para o endereço consultado.",
+        "limit": "Listados: os pools dos tokens que esta carteira criou com a CRYPY e o token ou pool consultado. Uma lista de todos os pools de uma carteira exigiria um índice que a CRYPY não mantém.",
+        "error": "Não foi possível ler os pools agora. Tente de novo em instantes.",
+        "inWallet": "Na carteira",
+        "inLock": "No bloqueio da CRYPY",
+        "share": "Participação no pool",
+        "worth": "Equivale a cerca de",
+        "crypy": "Criado com a CRYPY",
+        "add": "Adicionar mais",
+        "remove": "Retirar",
+        "lock": "Bloquear",
+        "noShare": "Esta carteira não tem nada deste pool."
       }
     },
     "vesting-calculator": {

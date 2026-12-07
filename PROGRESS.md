@@ -97,6 +97,37 @@ Last updated: 2026-12-07
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
 
+## Liquidity Manager: Remove liquidity and My pools (TC-3 part 2) 2026-12-07 (branch `next-features`, local, not pushed)
+
+- **Release check first.**
+  - Full e2e: 587 passed, 0 failed.
+  - Security review of the branch (Add Liquidity transactions, deploy script). Two fixes:
+    - token symbols read by the Add Liquidity panel now go through `sanitizeTokenText`;
+    - "Lock this liquidity" now fills in the LP amount just received (`&amount=`, a plain decimal checked by the lock page).
+  - No other findings. A small leftover router allowance remains possible when the pool price moves within the slippage (official router only).
+- **Placement.** `/tools/add-liquidity` is now the "Liquidity Manager", with tabs Add, Remove and My pools in the link (`?tab=`). The tool keeps its id and route, so the Token Creator links keep working.
+- **Remove.**
+  - Network, token, exchange and pair coin, as in Add.
+  - Shows the LP balance, the pool share, what the LP stands for, and the LP kept in the wallet's CRYPY locks (with a link to them).
+  - Amounts: 25/50/75%/Max or an exact amount. Slippage 0.5/1/2%. 20-minute deadline.
+  - Exact LP approval, then `removeLiquidityETH`, or `removeLiquidity` for stablecoins.
+  - Tokens with transfer rules use `removeLiquidityETHSupportingFeeOnTransferTokens`. If the plain form fails on the token's transfer, the page switches to it automatically.
+  - Every transaction is tested with eth_call before the wallet opens. The result shows what the pool paid (Burn event).
+  - Warnings: transfer fee, trading not open.
+- **My pools.**
+  - Positions of the connected wallet, or of any pasted address (read-only, no Remove or Lock buttons).
+  - Covers the tokens it created with CRYPY (at most 10) plus one looked-up token or pool (LP) address.
+  - Shows LP in the wallet, LP in CRYPY's lock, the share and what it stands for.
+  - Buttons: Add more, Remove, Lock.
+  - A full list of every pool a wallet holds would need an indexer; the page says so.
+- **API cost: Free.** Remove reads through the wallet's network (2–4 multicalls). My pools: 3–5 RPC multicalls per request, rate-limited like the Token Creator. No paid source.
+- **Texts:** 7 languages, with "?" help on the amount and the lookup.
+- **Tests:**
+  - Unit: `tests/unit/remove-liquidity.test.ts` (9 tests); the approvals test lists the new runner (2 sends, exact approval).
+  - Fork: `pnpm test:fork` (14 passed) against the real PancakeSwap v2 and Uniswap v2 routers. Partial removal pays exactly as predicted; minimums not met remove nothing; the fee form removes the rest; a 3% fee-on-transfer token fails the plain form as "transfer-failed" and works with the fee form.
+  - e2e: tabs, links, the API's input checks, and the lock amount prefill.
+- **Checks:** typecheck, lint, unit tests (1,192 passed) and build all pass. e2e for add-liquidity, token-creator, token-lock, foundation and layout: 70 passed. CSS unchanged at 84,365 bytes.
+
 ## Mainnet launch prep 2026-12-07 (docs, script and config only; nothing deployed; local, not pushed)
 
 - Owner's choice: one plain wallet, `0xEa59C9588E41ab0A654AA26d6849388fB597e7bb`, does four jobs.

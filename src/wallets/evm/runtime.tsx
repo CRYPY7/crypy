@@ -13,6 +13,7 @@ import { runPayment } from "./pay-runner";
 import { previewCreateToken, runCreateToken, runTokenOwnerAction } from "./create-token-runner";
 import { previewLock, runCreateLock, runLockAction } from "./token-lock-runner";
 import { liquidityState, previewAddLiquidity, runAddLiquidity } from "./add-liquidity-runner";
+import { previewRemoveLiquidity, removalState, runRemoveLiquidity } from "./remove-liquidity-runner";
 import { WalletDialog } from "./wallet-dialog";
 
 const config = createWalletConfig();
@@ -49,6 +50,9 @@ const actions: WalletActions = {
   liquidityState: (request) => liquidityState(config, request),
   previewAddLiquidity: (order) => previewAddLiquidity(config, order),
   addLiquidity: (order, onStep) => runAddLiquidity(config, order, onStep),
+  removalState: (request) => removalState(config, request),
+  previewRemoveLiquidity: (order) => previewRemoveLiquidity(config, order),
+  removeLiquidity: (order, onStep) => runRemoveLiquidity(config, order, onStep),
 };
 
 /**

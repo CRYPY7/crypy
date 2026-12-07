@@ -1,5 +1,5 @@
 /**
- * Add Liquidity (TC-3) against the REAL PancakeSwap v2 router on BNB Chain and the REAL Uniswap v2 router on Ethereum,
+ * Add and Remove Liquidity (TC-3 parts 1 and 2) against the REAL PancakeSwap v2 router on BNB Chain and the REAL Uniswap v2 router on Ethereum,
  * on a local anvil fork: nothing is sent to any chain and no key is used (the test wallet is an impersonated address
  * on the fork). The transactions are the ones the page builds (wallets/evm/add-liquidity.ts) and the expected LP
  * amounts come from lib/liquidity/v2.ts, so the math and the calldata are checked against the exchanges themselves.
@@ -20,9 +20,11 @@ import {
   parseAbi,
 } from "viem";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { deposit } from "@/lib/liquidity/v2";
+import { deposit, withdrawal } from "@/lib/liquidity/v2";
 import { buildAddLiquidity, buildApproveForRouter, routeOf } from "@/wallets/evm/add-liquidity";
-import type { LiquidityOrder } from "@/wallets/types";
+import { buildApproveLp, buildRemoveLiquidity } from "@/wallets/evm/remove-liquidity";
+import { removalReason } from "@/wallets/evm/remove-liquidity-runner";
+import type { LiquidityOrder, RemovalOrder } from "@/wallets/types";
 
 const E18 = 10n ** 18n;
 const ME = getAddress("0x00000000000000000000000000000000c0ffee01");
@@ -31,6 +33,11 @@ const mock = JSON.parse(readFileSync("contracts/token-creator/out/LockMocks.sol/
   bytecode: { object: Hex };
 };
 const mockAbi = parseAbi(["function mint(address to, uint256 amount)", "constructor(string n, string s)"]);
+// A token that burns 3% of every transfer (same file): the router's plain coin removal can't forward it.
+const feeToken = JSON.parse(
+  readFileSync("contracts/token-creator/out/LockMocks.sol/FeeOnTransferToken.json", "utf8"),
+) as { bytecode: { object: Hex } };
+const feeTokenAbi = parseAbi(["function mint(address to, uint256 amount)", "constructor(uint256 bps)"]);
 const pairAbi = parseAbi([
   "function getReserves() view returns (uint112, uint112, uint32)",
   "function token0() view returns (address)",
@@ -225,6 +232,165 @@ for (const c of CASES) {
         /INSUFFICIENT_B_AMOUNT/,
       );
       expect(await poolNow(pool)).toEqual(before);
+    });
+
+    async function removal(liquidity: bigint, slippageBps: number, feeOnTransfer: boolean) {
+      const base = { chainId: c.chainId, dexId: c.dexId, token, pair: "native" as const };
+      const { pool } = routeOf(base);
+      const before = (await poolNow(pool))!;
+      const w = withdrawal(before, liquidity, slippageBps)!;
+      expect(w).not.toBeNull();
+      const order: RemovalOrder = {
+        ...base,
+        account: ME,
+        liquidity: liquidity.toString(),
+        tokenMin: w.tokenMin.toString(),
+        pairMin: w.pairMin.toString(),
+        deadline: (await now()) + 1200,
+        feeOnTransfer,
+      };
+      return { pool, before, w, order };
+    }
+
+    it("removes part of the position: the pool pays exactly what the page predicts, after an exact LP approval", async (ctx) => {
+      if (!ready) ctx.skip();
+      const base = { chainId: c.chainId, dexId: c.dexId, token, pair: "native" as const };
+      const { pool, router } = routeOf(base);
+      const lp = await pub.readContract({ address: pool, abi: pairAbi, functionName: "balanceOf", args: [ME] });
+      const r = await removal(lp / 2n, 50, false);
+      const t = await now();
+      await send(buildApproveLp(r.order));
+      const tokensBefore = await pub.readContract({
+        address: token,
+        abi: erc20Abi,
+        functionName: "balanceOf",
+        args: [ME],
+      });
+      await send(buildRemoveLiquidity(r.order, t));
+      const after = (await poolNow(pool))!;
+      // No trades happened, so the exchange's protocol fee mints nothing: the payout is exact.
+      expect(r.before.tokenReserve - after.tokenReserve).toBe(r.w.token);
+      expect(r.before.pairReserve - after.pairReserve).toBe(r.w.pair);
+      const tokensAfter = await pub.readContract({
+        address: token,
+        abi: erc20Abi,
+        functionName: "balanceOf",
+        args: [ME],
+      });
+      expect(tokensAfter - tokensBefore).toBe(r.w.token);
+      expect(await pub.readContract({ address: pool, abi: pairAbi, functionName: "balanceOf", args: [ME] })).toBe(
+        lp - lp / 2n,
+      );
+      // Exact approval: nothing is left allowed to the router afterwards.
+      expect(
+        await pub.readContract({ address: pool, abi: erc20Abi, functionName: "allowance", args: [ME, router] }),
+      ).toBe(0n);
+    });
+
+    it("fails safely when the pool would pay less than the minimums, removing nothing", async (ctx) => {
+      if (!ready) ctx.skip();
+      const base = { chainId: c.chainId, dexId: c.dexId, token, pair: "native" as const };
+      const { pool } = routeOf(base);
+      const lp = await pub.readContract({ address: pool, abi: pairAbi, functionName: "balanceOf", args: [ME] });
+      const r = await removal(lp / 4n, 50, false);
+      const order = { ...r.order, tokenMin: (r.w.token + 1n).toString() };
+      const t = await now();
+      await send(buildApproveLp(order));
+      const tx = buildRemoveLiquidity(order, t);
+      await expect(pub.call({ account: ME, to: tx.to, data: tx.data, value: 0n })).rejects.toThrow(
+        /INSUFFICIENT_A_AMOUNT|INSUFFICIENT_B_AMOUNT/,
+      );
+      expect(await poolNow(pool)).toEqual(r.before);
+    });
+
+    it("removes the rest with the fee-on-transfer form, which also works for a plain token", async (ctx) => {
+      if (!ready) ctx.skip();
+      const base = { chainId: c.chainId, dexId: c.dexId, token, pair: "native" as const };
+      const { pool } = routeOf(base);
+      const lp = await pub.readContract({ address: pool, abi: pairAbi, functionName: "balanceOf", args: [ME] });
+      const r = await removal(lp, 50, true);
+      const t = await now();
+      await send(buildApproveLp(r.order));
+      const tokensBefore = await pub.readContract({
+        address: token,
+        abi: erc20Abi,
+        functionName: "balanceOf",
+        args: [ME],
+      });
+      await send(buildRemoveLiquidity(r.order, t));
+      const tokensAfter = await pub.readContract({
+        address: token,
+        abi: erc20Abi,
+        functionName: "balanceOf",
+        args: [ME],
+      });
+      expect(tokensAfter - tokensBefore).toBe(r.w.token);
+      expect(await pub.readContract({ address: pool, abi: pairAbi, functionName: "balanceOf", args: [ME] })).toBe(0n);
+    });
+
+    it("a token with a fee on transfers: the plain coin removal fails as 'transfer-failed', the fee form works", async (ctx) => {
+      if (!ready) ctx.skip();
+      const deployed = await wallet.deployContract({
+        abi: feeTokenAbi,
+        bytecode: feeToken.bytecode.object,
+        args: [300n],
+      });
+      const taxed = (await pub.waitForTransactionReceipt({ hash: deployed })).contractAddress!;
+      await send({
+        to: taxed,
+        data: encodeFunctionData({ abi: feeTokenAbi, functionName: "mint", args: [ME, 1_000_000n * E18] }),
+        value: 0n,
+      });
+      const base = { chainId: c.chainId, dexId: c.dexId, token: taxed, pair: "native" as const };
+      const { pool } = routeOf(base);
+      const addOrder: LiquidityOrder = {
+        ...base,
+        account: ME,
+        tokenAmount: (100_000n * E18).toString(),
+        pairAmount: E18.toString(),
+        tokenMin: (100_000n * E18).toString(),
+        pairMin: E18.toString(),
+        deadline: (await now()) + 1200,
+      };
+      let t = await now();
+      await send(buildApproveForRouter(addOrder, "token", false));
+      await send(buildAddLiquidity(addOrder, t));
+      const [[r0, r1], token0, supply] = await Promise.all([
+        pub.readContract({ address: pool, abi: pairAbi, functionName: "getReserves" }),
+        pub.readContract({ address: pool, abi: pairAbi, functionName: "token0" }),
+        pub.readContract({ address: pool, abi: pairAbi, functionName: "totalSupply" }),
+      ]);
+      const tokenFirst = getAddress(token0) === getAddress(taxed);
+      const poolState = { tokenReserve: tokenFirst ? r0 : r1, pairReserve: tokenFirst ? r1 : r0, totalSupply: supply };
+      const lp = await pub.readContract({ address: pool, abi: pairAbi, functionName: "balanceOf", args: [ME] });
+      const w = withdrawal(poolState, lp, 50)!;
+      const order: RemovalOrder = {
+        ...base,
+        account: ME,
+        liquidity: lp.toString(),
+        tokenMin: w.tokenMin.toString(),
+        pairMin: w.pairMin.toString(),
+        deadline: (await now()) + 1200,
+        feeOnTransfer: false,
+      };
+      t = await now();
+      await send(buildApproveLp(order));
+      const plain = buildRemoveLiquidity(order, t);
+      const error = await pub.call({ account: ME, to: plain.to, data: plain.data, value: 0n }).then(
+        () => null,
+        (e: unknown) => e,
+      );
+      expect(error).not.toBeNull();
+      expect(removalReason(error)).toBe("transfer-failed");
+      // The page then switches to the fee form, which forwards what the router actually received.
+      const before = await pub.readContract({ address: taxed, abi: erc20Abi, functionName: "balanceOf", args: [ME] });
+      await send(buildRemoveLiquidity({ ...order, feeOnTransfer: true }, t));
+      const after = await pub.readContract({ address: taxed, abi: erc20Abi, functionName: "balanceOf", args: [ME] });
+      // Two 3% cuts (pool → router, router → wallet): the wallet gets about 94% of what the pool paid.
+      expect(after - before).toBe(
+        w.token - (w.token * 300n) / 10_000n - ((w.token - (w.token * 300n) / 10_000n) * 300n) / 10_000n,
+      );
+      expect(await pub.readContract({ address: pool, abi: pairAbi, functionName: "balanceOf", args: [ME] })).toBe(0n);
     });
   });
 }

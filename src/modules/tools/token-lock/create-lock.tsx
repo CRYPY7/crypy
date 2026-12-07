@@ -99,7 +99,7 @@ export function CreateLock({
   today: number;
   links: { pro: string; lockBase: string; tokenBase: string; mine: string; vesting: string };
   /** From a link (e.g. the Token Creator result page): network and token to lock, still checked like typed input. */
-  prefill?: { chain: TcChainKey; token: string } | null;
+  prefill?: { chain: TcChainKey; token: string; amount?: string } | null;
   /** Words of the "?" panels and the guide their "Learn more" links open. */
   help: HelpStrings;
 }) {
@@ -116,7 +116,7 @@ export function CreateLock({
   );
   const chain = chains.find((c) => c.key === chainKey) ?? chains[0]!;
   const [tokenText, setTokenText] = useState(prefill?.token ?? "");
-  const [amount, setAmount] = useState("");
+  const [amount, setAmount] = useState(prefill?.amount ?? "");
   const [gradual, setGradual] = useState(false);
   const [start, setStart] = useState(() => secondsToDate(today + 182 * DAY));
   const [end, setEnd] = useState(() => secondsToDate(today + 182 * DAY));

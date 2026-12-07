@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, Check, Loader2, Lock } from "lucide-react";
+import { Check, Loader2, Lock } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
@@ -34,6 +34,7 @@ import type {
 import { useWallet } from "@/wallets/wallet-root";
 import { fill, inputClass } from "../shared/ui";
 import { InfoTip } from "../token-creator/info-tip";
+import { PoolPicker, Warning } from "./pool-picker";
 import type { AddLiquidityStrings } from "./strings";
 
 export interface LiquidityChain {
@@ -93,7 +94,7 @@ export function AddLiquidityPanel({
   /** Tax tokens on the result page: only the pool with the network's coin (the one the token marks). */
   nativeOnly?: boolean;
   /** The standalone page's starting network and token (from its link); both stay editable. */
-  initial?: { chain: TcChainKey | null; token: string } | null;
+  initial?: { chain: TcChainKey | null; token: string; dexId?: string; pair?: string } | null;
 }) {
   const { state: wallet, actions, openWallet } = useWallet();
   const account = wallet.status === "connected" ? wallet.address : null;
@@ -105,10 +106,10 @@ export function AddLiquidityPanel({
   const token = (fixed?.token ?? tokenText).trim();
   const validToken = ADDRESS.test(token);
   const dexes = chain ? liquidityDexes(chain.key) : [];
-  const [ownDex, setOwnDex] = useState("");
+  const [ownDex, setOwnDex] = useState(initial?.dexId ?? "");
   const dex = dexes.find((d) => d.id === (dexFromParent ?? ownDex)) ?? dexes[0];
   const stables = chain && !nativeOnly ? (STABLE_PAIR_COINS[chain.key] ?? []) : [];
-  const [pairChoice, setPairChoice] = useState("native");
+  const [pairChoice, setPairChoice] = useState(initial?.pair ?? "native");
   const pair = pairChoice === "native" || stables.some((c) => c.address === pairChoice) ? pairChoice : "native";
 
   const [tokenInput, setTokenInput] = useState("");
@@ -312,7 +313,12 @@ export function AddLiquidityPanel({
   };
 
   if (!chain) return null;
-  const lockUrl = result && lockBase ? `${lockBase}?chain=${chain.key}&token=${result.pool}` : null;
+  // The lock form opens on this pool's LP token with the amount just received (v2 LP tokens have 18 decimals).
+  const lockUrl =
+    result && lockBase
+      ? `${lockBase}?chain=${chain.key}&token=${result.pool}` +
+        (result.liquidity ? `&amount=${significant(BigInt(result.liquidity), 18, 40)}` : "")
+      : null;
 
   if (result)
     return (
@@ -394,98 +400,22 @@ export function AddLiquidityPanel({
         </div>
       )}
 
-      {!fixed && (
-        <div className="grid gap-3 sm:grid-cols-[12rem_1fr]">
-          <label className="flex flex-col gap-1.5">
-            <span className="font-medium text-foreground">{s.network}</span>
-            <select
-              value={chain.key}
-              onChange={(e) => setChainKey(e.target.value as TcChainKey)}
-              className={inputClass}
-            >
-              {chains.map((c) => (
-                <option key={c.key} value={c.key}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="flex flex-col gap-1.5">
-            <span className="font-medium text-foreground">{s.tokenLabel}</span>
-            <input
-              value={tokenText}
-              onChange={(e) => setTokenText(e.target.value)}
-              placeholder="0x…"
-              autoComplete="off"
-              spellCheck={false}
-              dir="ltr"
-              aria-invalid={tokenText.trim() !== "" && !validToken}
-              data-testid="liquidity-token"
-              className={cn(inputClass, "technical")}
-            />
-            <span className="text-xs text-muted-foreground">
-              {tokenText.trim() !== "" && !validToken ? s.tokenInvalid : s.tokenHint}
-            </span>
-          </label>
-        </div>
-      )}
-
-      {dexFromParent === undefined && dexes.length > 1 && (
-        <fieldset className="flex flex-col gap-1.5">
-          <legend className="mb-1 font-medium text-foreground">
-            {s.exchange}
-            <InfoTip id="al-help-dex" label={s.exchange} text={s.exchangeInfo} moreInfo={s.moreInfo} />
-          </legend>
-          <div className="flex flex-wrap gap-2">
-            {dexes.map((d) => (
-              <label
-                key={d.id}
-                className={cn(
-                  "flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2",
-                  dex?.id === d.id ? "border-primary bg-primary/8" : "border-border hover:bg-muted",
-                )}
-              >
-                <input
-                  type="radio"
-                  name="liquidity-dex"
-                  checked={dex?.id === d.id}
-                  onChange={() => setOwnDex(d.id)}
-                  className="size-4"
-                />
-                {d.name}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      )}
-
-      {stables.length > 0 && (
-        <fieldset className="flex flex-col gap-1.5">
-          <legend className="mb-1 font-medium text-foreground">
-            {s.pairWith}
-            <InfoTip id="al-help-pair" label={s.pairWith} text={s.pairInfo} moreInfo={s.moreInfo} />
-          </legend>
-          <div className="flex w-fit flex-wrap rounded-lg border border-border p-1">
-            {[
-              { id: "native", label: chain.nativeSymbol },
-              ...stables.map((c) => ({ id: c.address, label: c.symbol })),
-            ].map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                aria-pressed={pair === option.id}
-                onClick={() => setPairChoice(option.id)}
-                className={cn(
-                  "rounded-md px-3 py-1.5 font-medium",
-                  pair === option.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted",
-                )}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-      )}
+      <PoolPicker
+        chains={chains}
+        chain={chain}
+        onChain={setChainKey}
+        tokenText={tokenText}
+        onToken={setTokenText}
+        showToken={!fixed}
+        dexes={dexFromParent === undefined ? dexes : null}
+        dexId={dex?.id}
+        onDex={setOwnDex}
+        stables={stables}
+        pair={pair}
+        onPair={setPairChoice}
+        idPrefix="liquidity"
+        s={s}
+      />
 
       {!account ? (
         <div className="flex flex-wrap items-center gap-3 rounded-lg bg-muted p-3">
@@ -716,20 +646,6 @@ export function AddLiquidityPanel({
         </>
       )}
     </div>
-  );
-}
-
-function Warning({ tone, children }: { tone: "critical" | "high"; children: React.ReactNode }) {
-  return (
-    <li
-      className={cn(
-        "flex items-start gap-2 rounded-lg p-3",
-        tone === "critical" ? "bg-critical/8 text-critical" : "bg-high/10 text-high",
-      )}
-    >
-      <AlertTriangle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-      <span>{children}</span>
-    </li>
   );
 }
 

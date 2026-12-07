@@ -214,6 +214,7 @@ describe("revoke transactions (the only transactions CRYPY builds)", () => {
       "src/wallets/evm/batch-revoke-runner.ts",
       "src/wallets/evm/create-token-runner.ts",
       "src/wallets/evm/pay-runner.ts",
+      "src/wallets/evm/remove-liquidity-runner.ts",
       "src/wallets/evm/revoke-runner.ts",
       "src/wallets/evm/sign-in-runner.ts",
       "src/wallets/evm/token-lock-runner.ts",
@@ -268,6 +269,17 @@ describe("revoke transactions (the only transactions CRYPY builds)", () => {
     expect(liquidity).toMatch(/const tx = buildApproveForRouter\(order, side, reset\)/);
     expect(liquidity).toMatch(/tx = buildAddLiquidity\(order\)/);
     expect(liquidity).not.toMatch(/maxUint256|2n \*\* 256n/);
+    // The Remove Liquidity runner sends two kinds of transaction (exact LP approve, the router removal), both from
+    // remove-liquidity.ts; never an unlimited approval.
+    const removal = readFileSync("src/wallets/evm/remove-liquidity-runner.ts", "utf8").replace(
+      /\/\*[\s\S]*?\*\/|\/\/.*$/gm,
+      "",
+    );
+    expect(removal).not.toMatch(/\b(writeContract|signMessage|signTypedData|sendCalls|eth_sign\b|personal_sign)/);
+    expect(removal.match(/\bsendTransaction\(/g)).toHaveLength(2);
+    expect(removal).toMatch(/const approve = buildApproveLp\(order\)/);
+    expect(removal).toMatch(/tx = buildRemoveLiquidity\(order\)/);
+    expect(removal).not.toMatch(/maxUint256|2n \*\* 256n/);
     // The pass signer runs on the server with its own key and only signs typed data.
     const pass = readFileSync("src/server/token-creator/pass.ts", "utf8");
     expect(pass).toMatch(/^import "server-only";/);

@@ -1589,6 +1589,14 @@ current)` (lib/security/control-history.ts, pure) halves the range between block
   asserts) and `add-liquidity-runner.ts` (state read in one multicall, preview, approve → test → send);
   `modules/tools/add-liquidity/panel.tsx` (lazy, used by the result page and `/tools/add-liquidity`). Fork tests:
   `pnpm test:fork` (`vitest.fork.config.ts`, `tests/fork/`), anvil on ports 8611/8612.
+- **Liquidity Manager (TC-3 part 2, 2026-12-07):** `/tools/add-liquidity` has three tabs (`?tab=add|remove|pools`,
+  plus `chain`, `token`, `dex`, `pair`): one tool, one route, one set of network rules.
+  - Remove: `withdrawal()` in `lib/liquidity/v2.ts`; `wallets/evm/remove-liquidity.ts` (reviewed builders + asserts:
+    exact LP approval, `removeLiquidity`, `removeLiquidityETH`, or `removeLiquidityETHSupportingFeeOnTransferTokens`);
+    `remove-liquidity-runner.ts` (pool, LP balance, allowance and the wallet's locked LP, preview, approve → test → send);
+    `modules/tools/add-liquidity/remove-panel.tsx`. The pool choice is shared with Add (`pool-picker.tsx`).
+  - My pools: `server/liquidity/positions.ts` + `GET /api/v1/liquidity/positions`. No index: tokens the address
+    created with CRYPY (at most 10) plus one looked-up token or LP address; pools by CREATE2, then multicalls.
 
 ## 12zza. Next features (branch `next-features`, 2026-12-07; local, not deployed)
 

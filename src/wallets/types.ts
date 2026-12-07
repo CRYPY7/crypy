@@ -120,6 +120,12 @@ export interface WalletActions {
   previewAddLiquidity(order: LiquidityOrder): Promise<LiquidityPreview>;
   /** Add liquidity: exact approvals (if needed), then the router's addLiquidity (add-liquidity-runner.ts). On click only. */
   addLiquidity(order: LiquidityOrder, onStep: (step: LiquidityStep) => void): Promise<LiquidityOutcome>;
+  /** Remove liquidity (TC-3 part 2): the pool plus the wallet's LP tokens, allowance and locked LP. Nothing is signed. */
+  removalState(request: LiquidityRequest): Promise<RemovalState>;
+  /** Remove liquidity: test the LP approval or the removal itself. Nothing is signed. */
+  previewRemoveLiquidity(order: RemovalOrder): Promise<RemovalPreview>;
+  /** Remove liquidity: exact LP approval (if needed), then the router's removeLiquidity (remove-liquidity-runner.ts). */
+  removeLiquidity(order: RemovalOrder, onStep: (step: RemovalStep) => void): Promise<RemovalOutcome>;
 }
 
 /** Which pool to read: a token and a pair coin ("native" or a stablecoin's address) on one exchange. */
@@ -186,6 +192,53 @@ export interface LiquidityPreview {
 
 export type LiquidityOutcome =
   | { status: "added"; hash: string; pool: string; liquidity: string | null }
+  | { status: "sent"; hash: string }
+  | { status: CreateFailure; hash?: string; reason?: string };
+
+/** The pool as for adding, plus the connected wallet's LP tokens. */
+export interface RemovalState extends LiquidityState {
+  /** For the connected wallet (null without one): LP held, the router's LP allowance, LP held for it by CRYPY's lock. */
+  lp: {
+    balance: string;
+    allowance: string;
+    /** LP tokens still in the wallet's CRYPY locks for this pool (raw), and how much of that can be withdrawn now. */
+    locked: string;
+    withdrawable: string;
+  } | null;
+}
+
+/** One removal: the exact LP amount and the least of each side the pool may pay (slippage), raw units. */
+export interface RemovalOrder {
+  chainId: number;
+  dexId: string;
+  account: string;
+  token: string;
+  /** "native" (the router unwraps the coin) or a configured stablecoin. */
+  pair: string;
+  liquidity: string;
+  tokenMin: string;
+  pairMin: string;
+  /** Unix seconds; the router refuses the transaction after it. */
+  deadline: number;
+  /**
+   * The network's coin pool of a token that takes a fee on transfers: the router's
+   * removeLiquidityETHSupportingFeeOnTransferTokens (it forwards what it actually received).
+   */
+  feeOnTransfer: boolean;
+}
+
+export type RemovalStep = CreateStep | "approve";
+
+export interface RemovalPreview {
+  tested: boolean;
+  /** The router still needs an LP approval (exact amount). */
+  approve: boolean;
+  gasCost: string | null;
+  reason: string | null;
+}
+
+export type RemovalOutcome =
+  | { status: "removed"; hash: string; pool: string; token: string | null; pair: string | null }
   | { status: "sent"; hash: string }
   | { status: CreateFailure; hash?: string; reason?: string };
 
