@@ -7,7 +7,16 @@
 import { type AlertTexts, englishAlerts } from "./texts";
 
 export type AlertKind =
-  "sent" | "received" | "moved" | "approval" | "value-drop" | "security" | "liquidity" | "poisoning" | "mint";
+  | "sent"
+  | "received"
+  | "moved"
+  | "approval"
+  | "value-drop"
+  | "security"
+  | "liquidity"
+  | "poisoning"
+  | "mint"
+  | "large-transfer";
 export type AlertSeverity = "info" | "good" | "warn" | "danger";
 
 export interface AlertDetails {
@@ -44,6 +53,7 @@ const ICON: Record<AlertKind, string> = {
   liquidity: "⚠️",
   poisoning: "🚩",
   mint: "🪙",
+  "large-transfer": "🐋",
 };
 
 export function escapeHtml(text: string): string {

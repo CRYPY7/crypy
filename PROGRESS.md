@@ -97,6 +97,29 @@ Last updated: 2026-12-07
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
 
+## Phase 3 step 4c: Large-transfer alert (F-126, Pro) 2026-12-07 (branch `next-features`, local, not pushed)
+
+- **What it does:** on a watched token, a new Watchlist choice "Large transfer": an alert (Telegram, browser, history)
+  when one transfer moves at least 0.1%, 0.5%, 1%, 2% or 5% of the supply (default 1%). The alert says who sent and
+  received it, with names only from CRYPY's own lists; a move into an exchange wallet is a warning, otherwise info,
+  and the text says it "isn't proof". Mints and burns are left to the mint alert. At most 5 alerts per token per round.
+- **How it is checked:** each checker round, one `eth_getLogs` per network for the Transfer events of every watched
+  token with the alert on (contract-address filter, free providers, not Alchemy), with its own cursor and adaptive
+  step, so the wallet searches are unchanged. Supplies come from one multicall for the tokens that moved. First round
+  starts from now; nothing older is alerted.
+- **API cost:** one log search per network per round while anyone has the alert on (none otherwise), plus a multicall
+  when a watched token moved. Free providers only.
+- **Level: Pro only**, at most 10 tokens per account (new plan limit `largeTransferAlerts`: 0 / 0 / 10, on the Pro
+  page). Turning it on without Pro is refused (403), above the limit refused (409), with a clear message; asking for it
+  when adding an item saves it switched off. Items keep the choice when Pro ends, but the checker skips them until
+  Pro again. Free accounts see the choice with a "See Pro" link instead of a switch.
+- **Texts:** 7 languages (Watchlist, alert messages, Pro page row). No new CSS.
+- **Tests:** unit `tests/unit/large-transfer-alerts.test.ts` (share rule, alert text and severity, who is watched, a
+  checker round with fixed answers: only the watched token is searched, the cursor moves) and
+  `tests/unit/watchlist.test.ts` (Pro only, the 10-token limit, thresholds). e2e watchlist checks the free view.
+- **Checks:** typecheck, lint, unit tests (1,219 passed) and build pass; e2e watchlist, foundation, languages,
+  plan-limits, browser-alerts (78 passed) and pro (12 passed).
+
 ## Phase 3 step 4b: Large transfers on the token page (F-125) 2026-12-07 (branch `next-features`, local, not pushed)
 
 - **What it does:** the token page's Market tab lists the largest of the token's newest transfers: amount, share of

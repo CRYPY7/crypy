@@ -6540,7 +6540,15 @@
       "pushUnsupported": "此浏览器无法显示网站通知。在 iPhone 和 iPad 上，请先将 CRYPY 添加到主屏幕。",
       "pushError": "暂时无法更改通知设置，请一分钟后再试。",
       "pushFull": "你的账户已在 10 个浏览器中开启通知。请先在其中一个浏览器中关闭。",
-      "pushPrivacy": "每条通知都为此浏览器加密；浏览器厂商的推送服务只负责转发。"
+      "pushPrivacy": "每条通知都为此浏览器加密；浏览器厂商的推送服务只负责转发。",
+      "ruleLarge": "大额转账",
+      "ruleLargeHint": "单笔转账达到供应量的 {percent} 或以上,大约每分钟检查一次",
+      "ruleLargeAmount": "大额转账:最低供应量占比",
+      "ruleLargeOption": "供应量的 {percent}",
+      "ruleLargePro": "查看 Pro",
+      "ruleLargeProHint": "Pro:单笔转账移动此代币大部分供应量时提醒",
+      "errLargePro": "大额转账提醒是 CRYPY Pro 的功能。",
+      "errLargeLimit": "已达到你的套餐可开启大额转账提醒的代币数量。请先在其他代币上关闭。"
     },
     "tokenWatch": {
       "title": "关注的代币",
@@ -8469,7 +8477,8 @@
       "watchEveryMinutes": "关注钱包的检查频率",
       "tokenWatchItems": "代币关注列表中的代币",
       "safeTransactions": "Safe 多签交易（待处理和历史）",
-      "largeTransfers": "列出的最大转账(代币页面)"
+      "largeTransfers": "列出的最大转账(代币页面)",
+      "largeTransferAlerts": "开启大额转账提醒的代币"
     },
     "yes": "包含",
     "no": "不包含",
@@ -9077,6 +9086,10 @@
     "botCodeInvalid": "该代码无效。请在监控页面获取新代码后重试。",
     "botDisconnected": "已断开。你将不再在这里收到 CRYPY 提醒。",
     "botNotConnected": "此聊天尚未连接。",
-    "botDisconnectedFromSite": "已与 CRYPY 断开。你将不再在这里收到提醒。"
+    "botDisconnectedFromSite": "已与 CRYPY 断开。你将不再在这里收到提醒。",
+    "largeTitle": "{name}:单笔转账移动了 {amount} {symbol}(占供应量 {share}%)",
+    "largeSummary": "大额转账 · {chain}",
+    "largeLine": "从 {from} 到 {to}",
+    "largeNote": "链上读取。名称来自 CRYPY 自己的列表;大额转入交易所可能发生在卖出之前,但并非证据。"
   }
 }

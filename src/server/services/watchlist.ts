@@ -10,7 +10,9 @@ import {
   MAX_WATCH_ITEMS,
   type WatchItem,
   type WatchItemInput,
+  type TokenRules,
   addressRulesSchema,
+  largeTransferOn,
   ownWalletDefaults,
   tokenDefaults,
   tokenRulesSchema,
@@ -87,6 +89,19 @@ export async function addWatchItem(
       .from(watchItems)
       .where(eq(watchItems.userId, userId));
     if (total >= Math.min(max, MAX_WATCH_ITEMS)) return { ok: false, reason: "full", max } as const;
+    // F-126: a new token item may start with the large-transfer alert only on Pro, within the plan's token limit;
+    // otherwise it is saved switched off (the person can turn it on later from the Watchlist).
+    if (input.kind === "token" && largeTransferOn(rules as TokenRules)) {
+      const large = LIMITS[tierOf(owner ?? null)].largeTransferAlerts;
+      const tokens = await tx
+        .select({ rules: watchItems.rules })
+        .from(watchItems)
+        .where(and(eq(watchItems.userId, userId), eq(watchItems.kind, "token")));
+      if (tokens.filter((o) => largeTransferOn(o.rules as TokenRules)).length >= large) {
+        const current = (rules as TokenRules).largeTransfer!;
+        rules = { ...(rules as TokenRules), largeTransfer: { ...current, on: false } };
+      }
+    }
     const inserted = await tx
       .insert(watchItems)
       .values({ userId, kind: input.kind, chain, target, label: cleanLabel(input.label), rules })
@@ -102,7 +117,7 @@ export async function updateWatchItem(
   id: string,
   patch: { label?: string; rules?: unknown; muted?: boolean },
   db?: Db,
-): Promise<WatchItem | null | "invalid"> {
+): Promise<WatchItem | null | "invalid" | "pro" | "limit"> {
   const database = db ?? (await getDb());
   const [row] = await database
     .select()
@@ -116,6 +131,22 @@ export async function updateWatchItem(
     // The rules must fit the item's kind (an address can't get token rules and the reverse).
     const parsed = (row.kind === "token" ? tokenRulesSchema : addressRulesSchema).safeParse(patch.rules);
     if (!parsed.success) return "invalid";
+    // F-126: turning the large-transfer alert on is Pro only, for a limited number of tokens (each costs a search
+    // every round). Items that already have it keep it when a plan ends; the checker skips them until Pro again.
+    const wasOn = row.kind === "token" && largeTransferOn(row.rules as TokenRules);
+    if (row.kind === "token" && largeTransferOn(parsed.data as TokenRules) && !wasOn) {
+      const [owner] = await database
+        .select({ plan: users.plan, planUntil: users.planUntil })
+        .from(users)
+        .where(eq(users.id, userId));
+      const max = LIMITS[tierOf(owner ?? null)].largeTransferAlerts;
+      if (max === 0) return "pro";
+      const others = await database
+        .select({ rules: watchItems.rules })
+        .from(watchItems)
+        .where(and(eq(watchItems.userId, userId), eq(watchItems.kind, "token")));
+      if (others.filter((o) => largeTransferOn(o.rules as TokenRules)).length >= max) return "limit";
+    }
     values.rules = parsed.data;
   }
   if (Object.keys(values).length === 0) return toItem(row);

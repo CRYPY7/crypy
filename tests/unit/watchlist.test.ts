@@ -118,6 +118,56 @@ describe("watchlist", () => {
     expect(updated).toMatchObject({ label: "Cold wallet", rules: { approvals: { on: true } } });
   });
 
+  it("the large-transfer alert (F-126) is Pro only, for a limited number of tokens", async () => {
+    const large = (on: boolean, percent = 1) => ({ ...tokenDefaults, largeTransfer: { on, percent } });
+    const free = await newUser("free");
+    const freeToken = await svc.addWatchItem(
+      free.userId,
+      OWN,
+      { kind: "token", chain: "bsc", target: addr(3), label: "" },
+      free.db,
+    );
+    if (!freeToken.ok) throw new Error("add failed");
+    expect(await svc.updateWatchItem(free.userId, freeToken.item.id, { rules: large(true) }, free.db)).toBe("pro");
+    // Asking for it when adding saves it switched off on a free plan.
+    const free2 = await newUser("free");
+    const asked = await svc.addWatchItem(
+      free2.userId,
+      OWN,
+      { kind: "token", chain: "bsc", target: addr(4), label: "", rules: large(true, 0.5) },
+      free2.db,
+    );
+    expect(asked.ok && asked.item.rules).toEqual(large(false, 0.5));
+
+    const pro = await newUser();
+    const ids: string[] = [];
+    for (let i = 1; i <= LIMITS.pro.largeTransferAlerts + 1; i++) {
+      const added = await svc.addWatchItem(
+        pro.userId,
+        OWN,
+        { kind: "token", chain: "bsc", target: addr(100 + i), label: "" },
+        pro.db,
+      );
+      if (!added.ok) throw new Error("add failed");
+      ids.push(added.item.id);
+    }
+    for (const id of ids.slice(0, -1))
+      expect(await svc.updateWatchItem(pro.userId, id, { rules: large(true) }, pro.db)).toMatchObject({
+        rules: large(true),
+      });
+    expect(await svc.updateWatchItem(pro.userId, ids.at(-1)!, { rules: large(true) }, pro.db)).toBe("limit");
+    // Changing the threshold of one already on is fine; turning one off frees a place.
+    expect(await svc.updateWatchItem(pro.userId, ids[0]!, { rules: large(true, 5) }, pro.db)).toMatchObject({
+      rules: large(true, 5),
+    });
+    await svc.updateWatchItem(pro.userId, ids[0]!, { rules: large(false) }, pro.db);
+    expect(await svc.updateWatchItem(pro.userId, ids.at(-1)!, { rules: large(true) }, pro.db)).toMatchObject({
+      rules: large(true),
+    });
+    // Thresholds stay within 0.01–10% of the supply.
+    expect(await svc.updateWatchItem(pro.userId, ids[1]!, { rules: large(true, 50) }, pro.db)).toBe("invalid");
+  });
+
   it("input validation rejects junk and unknown fields", () => {
     expect(watchItemInput.safeParse({ kind: "address", target: "0x123" }).success).toBe(false);
     expect(watchItemInput.safeParse({ kind: "address", target: OWN, extra: 1 }).success).toBe(false);

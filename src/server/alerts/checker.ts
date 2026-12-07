@@ -23,6 +23,9 @@ import {
   poisoningAlerts,
   rememberPeers,
   securityChanges,
+  MAX_LARGE_PER_ROUND,
+  isLargeTransfer,
+  largeTransferAlert,
   tokenAlert,
   transferAlerts,
   valueDrop,
@@ -42,7 +45,9 @@ import { readSavedForSubjects, saveResults } from "@/server/saved/store";
 import type { SavedActivity } from "@/server/services/activity";
 import { liquiditySummary } from "@/lib/security/liquidity";
 import type { SecurityReport } from "@/lib/security/types";
-import { type AddressRules, type TokenRules, mintOn } from "@/lib/watchlist/rules";
+import { type AddressRules, type TokenRules, largeTransferOn, mintOn } from "@/lib/watchlist/rules";
+import { LIMITS, tierOf } from "@/lib/plans/plans";
+import { exchangeWallet } from "@/config/exchange-wallets";
 import { supplyIncrease } from "@/lib/security/mints";
 import { coinTransfersInRange } from "@/server/chains/evm/activity";
 import { getOnchainPrices } from "@/server/chains/evm/prices";
@@ -181,6 +186,8 @@ interface Watched {
     state: ItemState;
     checkedAt: number;
     texts?: AlertTexts;
+    /** The large-transfer alert runs for this item (watcher on Pro, within the plan's token limit; F-126). */
+    large?: boolean;
   }[];
   addressItems: { target: WatchTarget; state: ItemState }[];
 }
@@ -196,7 +203,7 @@ interface ItemState {
 
 export async function loadWatched(db: Db): Promise<Watched> {
   const rows = await db
-    .select({ item: watchItems, locale: users.locale })
+    .select({ item: watchItems, locale: users.locale, plan: users.plan, planUntil: users.planUntil })
     .from(watchItems)
     .innerJoin(users, eq(watchItems.userId, users.id))
     .where(eq(watchItems.muted, false));
@@ -204,7 +211,8 @@ export async function loadWatched(db: Db): Promise<Watched> {
   // Alerts are written in each watcher's site language.
   const languages = new Map<string, AlertTexts>();
   for (const locale of new Set(rows.map((r) => r.locale))) languages.set(locale, await textsFor(locale));
-  for (const { item, locale } of rows) {
+  const largeCount = new Map<string, number>();
+  for (const { item, locale, plan, planUntil } of rows) {
     const state = (item.state ?? {}) as ItemState;
     const texts = languages.get(locale);
     if (item.kind === "address") {
@@ -229,10 +237,20 @@ export async function loadWatched(db: Db): Promise<Watched> {
         state,
         checkedAt: state.checkedAt ?? 0,
         texts,
+        large: largeAllowed(item.userId, item.rules as TokenRules, tierOf({ plan, planUntil }), largeCount),
       });
     }
   }
   return watched;
+}
+
+/** F-126: Pro only, and at most the plan's number of tokens per person (the rest wait until one is turned off). */
+function largeAllowed(userId: string, rules: TokenRules, tier: ReturnType<typeof tierOf>, used: Map<string, number>) {
+  if (!largeTransferOn(rules)) return false;
+  const n = used.get(userId) ?? 0;
+  if (n >= LIMITS[tier].largeTransferAlerts) return false;
+  used.set(userId, n + 1);
+  return true;
 }
 
 // ---- Token details -----------------------------------------------------------------------------------------------
@@ -264,6 +282,8 @@ async function searchLogs(
   from: bigint,
   to: bigint,
   queries: Topic[][],
+  /** Only events of these contracts (one filter for every query). */
+  contracts?: string[],
 ): Promise<{ logs: RawLog[]; reached: bigint }> {
   // Never Alchemy: its free plan allows 10 blocks per search, which would use up its daily budget in hours.
   const client = logsClient(chain);
@@ -278,7 +298,14 @@ async function searchLogs(
           (topics) =>
             client.request({
               method: "eth_getLogs",
-              params: [{ fromBlock: `0x${start.toString(16)}`, toBlock: `0x${end.toString(16)}`, topics }],
+              params: [
+                {
+                  fromBlock: `0x${start.toString(16)}`,
+                  toBlock: `0x${end.toString(16)}`,
+                  topics,
+                  ...(contracts ? { address: contracts } : {}),
+                },
+              ],
             } as never) as Promise<RawLog[]>,
         ),
       );
@@ -437,6 +464,90 @@ export async function scanChain(chain: ChainConfig, watched: Watched, db: Db): P
   );
 
   await saveCursor(reached);
+  return drafts;
+}
+
+// ---- Large transfers of watched tokens (F-126, Pro) -----------------------------------------------------------------
+
+const supplyAbi = parseAbi(["function totalSupply() view returns (uint256)"]);
+
+/**
+ * One search per round for the Transfer events of every watched token with the large-transfer alert on (a
+ * contract-address filter, so wallet-wide searches above stay as they are), on the free providers, with its own
+ * cursor and step. Supplies are read in one multicall for the tokens that moved.
+ */
+export async function scanLargeTransfers(chain: ChainConfig, watched: Watched, db: Db): Promise<AlertDraft[]> {
+  const items = watched.tokens.filter((t) => t.chain === chain.key && t.large);
+  const tokens = [...new Set(items.map((t) => t.address))];
+  const key = `${chain.key}:large`;
+  const client = getEvmClient(chain);
+  const [cursor] = await db.select().from(checkerCursors).where(eq(checkerCursors.chain, key));
+  if (tokens.length === 0) {
+    if (cursor) await db.delete(checkerCursors).where(eq(checkerCursors.chain, key));
+    return [];
+  }
+  const head = await client.getBlockNumber();
+  const to = head - (CONFIRMATIONS[chain.key] ?? 5n);
+  const saveCursor = (block: bigint) =>
+    db
+      .insert(checkerCursors)
+      .values({ chain: key, lastBlock: block, updatedAt: new Date() })
+      .onConflictDoUpdate({ target: checkerCursors.chain, set: { lastBlock: block, updatedAt: new Date() } });
+  // First round for this network: start from now; nothing older is alerted.
+  if (!cursor) {
+    await saveCursor(to);
+    return [];
+  }
+  let from = cursor.lastBlock + 1n;
+  if (from > to) return [];
+  const maxSpan = BigInt(Math.ceil(MAX_LOOKBACK_MS / (BLOCK_MS[chain.key] ?? 2_000)));
+  if (to - from + 1n > maxSpan) from = to - maxSpan + 1n;
+
+  const mem = chainMemory(key);
+  const drafts: AlertDraft[] = [];
+  let reached = from - 1n;
+  for (let i = 0; i < tokens.length; i += ADDRESS_BATCH) {
+    const batch = tokens.slice(i, i + ADDRESS_BATCH);
+    const found = await searchLogs(chain, mem, from, to, [[TOPICS.transfer]], batch);
+    reached = i === 0 || found.reached < reached ? found.reached : reached;
+    const moves = found.logs
+      .map(decodeTransfer)
+      .filter((m): m is Movement => m !== null && m.standard === "erc20" && batch.includes(m.token));
+    const moved = [...new Set(moves.map((m) => m.token))];
+    if (moved.length === 0) continue;
+    const supplies = await client
+      .multicall({
+        contracts: moved.map((t) => ({ address: t as `0x${string}`, abi: supplyAbi, functionName: "totalSupply" })),
+        allowFailure: true,
+      })
+      .catch(() => null);
+    const supplyOf = new Map<string, bigint>();
+    moved.forEach((t, k) => {
+      const r = supplies?.[k];
+      if (r?.status === "success" && typeof r.result === "bigint" && r.result > 0n) supplyOf.set(t, r.result);
+    });
+    const details = await tokenInfo(client, chain.key, moved);
+    const labelOf = (a: string) => {
+      const exchange = exchangeWallet(chain.key, a);
+      if (exchange) return { name: exchange.exchange, exchange: true };
+      const known = knownContract(chain.key, a);
+      return known ? { name: known.name, exchange: false } : null;
+    };
+    for (const item of items) {
+      const supply = supplyOf.get(item.address);
+      const d = details.get(item.address);
+      if (!supply || !d) continue;
+      const percent = item.rules.largeTransfer?.percent ?? 1;
+      moves
+        .filter((m) => m.token === item.address && isLargeTransfer(m, supply, percent))
+        .sort((a, b) => (b.amount! > a.amount! ? 1 : b.amount! < a.amount! ? -1 : 0))
+        .slice(0, MAX_LARGE_PER_ROUND)
+        .forEach((m) =>
+          drafts.push(largeTransferAlert(item, chainInfo(chain), d, { ...m, amount: m.amount! }, supply, labelOf)),
+        );
+    }
+  }
+  if (reached >= from) await saveCursor(reached);
   return drafts;
 }
 
@@ -765,6 +876,13 @@ export async function checkRound(db?: Db, now = Date.now()): Promise<{ alerts: n
     if (r.status === "fulfilled") drafts.push(...r.value);
     else errors.push(`${chains[i]!.key}: ${(r.reason as Error)?.message ?? "failed"}`);
   });
+  if (watched.tokens.some((t) => t.large)) {
+    const large = await Promise.allSettled(chains.map((chain) => scanLargeTransfers(chain, watched, database)));
+    large.forEach((r, i) => {
+      if (r.status === "fulfilled") drafts.push(...r.value);
+      else errors.push(`${chains[i]!.key} large transfers: ${(r.reason as Error)?.message ?? "failed"}`);
+    });
+  }
   if (watched.addressItems.length || watched.tokens.length) {
     try {
       drafts.push(...(await hourlyChecks(watched, database, now)));

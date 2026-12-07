@@ -145,6 +145,12 @@ test("watch, choose alerts, rename, remove, download and delete the account", as
   await expect(items).toHaveCount(1);
   // F-064: a newly watched token alerts on new mints by default.
   await expect(items.first().getByRole("switch", { name: /New tokens minted/ })).toHaveCount(1);
+  // F-126: the large-transfer alert is Pro only: a free account sees what it does and a link to Pro, no switch.
+  await expect(items.first().getByTestId("rule-large-pro").getByRole("link", { name: "See Pro" })).toHaveAttribute(
+    "href",
+    "/en/pro",
+  );
+  await expect(items.first().getByRole("switch", { name: "Large transfer" })).toHaveCount(0);
 
   // Download: the export holds the address and the remaining item, nothing else personal.
   const exported = await page.request.get("/api/v1/account/export");

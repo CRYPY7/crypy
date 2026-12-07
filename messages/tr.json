@@ -6540,7 +6540,15 @@
       "pushUnsupported": "Bu tarayıcı web sitelerinden bildirim gösteremiyor. iPhone ve iPad'de önce CRYPY'yi Ana Ekran'a ekleyin.",
       "pushError": "Bildirimler şu an değiştirilemedi. Bir dakika sonra tekrar deneyin.",
       "pushFull": "Hesabınızda bildirimler zaten 10 tarayıcıda açık. Önce birinde kapatın.",
-      "pushPrivacy": "Her bildirim bu tarayıcı için şifrelenir; tarayıcı üreticisinin push hizmeti yalnızca iletir."
+      "pushPrivacy": "Her bildirim bu tarayıcı için şifrelenir; tarayıcı üreticisinin push hizmeti yalnızca iletir.",
+      "ruleLarge": "Büyük transfer",
+      "ruleLargeHint": "Arzın {percent} veya daha fazlası tek transferde, yaklaşık her dakika kontrol edilir",
+      "ruleLargeAmount": "Büyük transfer: arzdan en küçük pay",
+      "ruleLargeOption": "arzın {percent} kadarı",
+      "ruleLargePro": "Pro'yu gör",
+      "ruleLargeProHint": "Pro: tek bir transfer bu tokenin arzının büyük bir kısmını taşıdığında uyarı",
+      "errLargePro": "Büyük transfer uyarısı CRYPY Pro'nun parçasıdır.",
+      "errLargeLimit": "Planınızın büyük transfer uyarılı token sayısına ulaştınız. Önce başka bir tokende kapatın."
     },
     "tokenWatch": {
       "title": "Takip edilen token'lar",
@@ -8469,7 +8477,8 @@
       "watchEveryMinutes": "İzlenen cüzdanların kontrolü",
       "tokenWatchItems": "Token izleme listenizdeki tokenler",
       "safeTransactions": "Safe çoklu imza işlemleri (bekleyen ve geçmiş)",
-      "largeTransfers": "Listelenen en büyük transferler (token sayfası)"
+      "largeTransfers": "Listelenen en büyük transferler (token sayfası)",
+      "largeTransferAlerts": "Büyük transfer uyarılı tokenler"
     },
     "yes": "Dahil",
     "no": "Dahil değil",
@@ -9077,6 +9086,10 @@
     "botCodeInvalid": "Bu kod geçerli değil. İzleme listesi sayfasından yeni bir kod alıp tekrar deneyin.",
     "botDisconnected": "Bağlantı kesildi. Artık burada CRYPY uyarıları almayacaksınız.",
     "botNotConnected": "Bu sohbet bağlı değil.",
-    "botDisconnectedFromSite": "CRYPY bağlantısı kesildi. Artık burada uyarı almayacaksınız."
+    "botDisconnectedFromSite": "CRYPY bağlantısı kesildi. Artık burada uyarı almayacaksınız.",
+    "largeTitle": "{name}: tek transferde {amount} {symbol} taşındı (arzın %{share} kadarı)",
+    "largeSummary": "Büyük transfer · {chain}",
+    "largeLine": "Gönderen {from}, alıcı {to}",
+    "largeNote": "Zincir üzerinden okundu. İsimler CRYPY'nin kendi listelerinden gelir; bir borsaya büyük bir transfer satıştan önce gelebilir, ama kanıt değildir."
   }
 }

@@ -6540,7 +6540,15 @@
       "pushUnsupported": "Este navegador no puede mostrar notificaciones de sitios web. En iPhone y iPad, añade primero CRYPY a la pantalla de inicio.",
       "pushError": "No se pudieron cambiar las notificaciones en este momento. Inténtalo de nuevo en un minuto.",
       "pushFull": "Las notificaciones ya están activadas en 10 navegadores de tu cuenta. Desactívalas primero en uno de ellos.",
-      "pushPrivacy": "Cada notificación se cifra para este navegador; el servicio push del fabricante del navegador solo la transmite."
+      "pushPrivacy": "Cada notificación se cifra para este navegador; el servicio push del fabricante del navegador solo la transmite.",
+      "ruleLarge": "Transferencia grande",
+      "ruleLargeHint": "Una transferencia del {percent} del suministro o más, revisado aproximadamente cada minuto",
+      "ruleLargeAmount": "Transferencia grande: porcentaje mínimo del suministro",
+      "ruleLargeOption": "{percent} del suministro",
+      "ruleLargePro": "Ver Pro",
+      "ruleLargeProHint": "Pro: una alerta cuando una sola transferencia mueve una parte grande del suministro de este token",
+      "errLargePro": "La alerta de transferencias grandes es parte de CRYPY Pro.",
+      "errLargeLimit": "Llegaste al número de tokens con alerta de transferencias grandes de tu plan. Desactívala primero en otro token."
     },
     "tokenWatch": {
       "title": "Tokens seguidos",
@@ -8469,7 +8477,8 @@
       "watchEveryMinutes": "Revisión de billeteras vigiladas",
       "tokenWatchItems": "Tokens en tu lista de seguimiento de tokens",
       "safeTransactions": "Transacciones de multifirma Safe (pendientes y pasadas)",
-      "largeTransfers": "Transferencias más grandes listadas (página del token)"
+      "largeTransfers": "Transferencias más grandes listadas (página del token)",
+      "largeTransferAlerts": "Tokens con alerta de transferencias grandes"
     },
     "yes": "Incluido",
     "no": "No incluido",
@@ -9077,6 +9086,10 @@
     "botCodeInvalid": "Ese código no es válido. Consigue uno nuevo en la página de seguimiento y vuelve a intentarlo.",
     "botDisconnected": "Desconectado. Ya no recibirás alertas de CRYPY aquí.",
     "botNotConnected": "Este chat no está conectado.",
-    "botDisconnectedFromSite": "Desconectado de CRYPY. Ya no recibirás alertas aquí."
+    "botDisconnectedFromSite": "Desconectado de CRYPY. Ya no recibirás alertas aquí.",
+    "largeTitle": "{name}: {amount} {symbol} movidos en una transferencia ({share}% del suministro)",
+    "largeSummary": "Transferencia grande · {chain}",
+    "largeLine": "De {from} a {to}",
+    "largeNote": "Leído en la cadena. Los nombres vienen de las listas propias de CRYPY; un movimiento grande hacia un exchange puede anticipar una venta, pero no es una prueba."
   }
 }

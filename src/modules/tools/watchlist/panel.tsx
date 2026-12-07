@@ -20,7 +20,16 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } fr
 import { checkWalletInput, cleanLabel } from "@/lib/portfolio/input";
 import { PORTFOLIO_KEY, type SavedWallet, parsePortfolio } from "@/lib/portfolio/storage";
 import { cn } from "@/lib/utils";
-import { type AddressRules, type TokenRules, type WatchItem, mintOn, poisoningOn } from "@/lib/watchlist/rules";
+import {
+  type AddressRules,
+  DEFAULT_LARGE_TRANSFER_PERCENT,
+  LARGE_TRANSFER_PERCENTS,
+  type TokenRules,
+  type WatchItem,
+  largeTransferOn,
+  mintOn,
+  poisoningOn,
+} from "@/lib/watchlist/rules";
 import { LIMITS } from "@/lib/plans/plans";
 import { usePlan } from "@/lib/plans/use-plan";
 import { Panel, fill, inputClass } from "@/modules/tools/shared/ui";
@@ -281,7 +290,8 @@ function SignedIn({
     if (result.ok) setItems((prev) => prev?.map((i) => (i.id === item.id ? result.data.item : i)) ?? prev);
     else {
       setItems((prev) => prev?.map((i) => (i.id === item.id ? before : i)) ?? prev);
-      setError(s.errSave!);
+      // F-126: the large-transfer alert is Pro only (403) and limited to a number of tokens (409).
+      setError(result.status === 403 ? s.errLargePro! : result.status === 409 ? s.errLargeLimit! : s.errSave!);
     }
   };
 
@@ -394,6 +404,7 @@ function SignedIn({
                     ? `${tokenPrefix}${item.chain}/${item.target}`
                     : `${addressPrefix}${item.target}`
                 }
+                pro={plan.tier === "pro"}
                 onRules={(rules) => void patch(item, { rules })}
                 onRename={() => setRenaming(item)}
                 onRemove={() => void remove(item)}
@@ -454,6 +465,7 @@ function ItemRow({
   chainNames,
   locale,
   href,
+  pro,
   onRules,
   onRename,
   onRemove,
@@ -465,6 +477,8 @@ function ItemRow({
   chainNames: Record<string, string>;
   locale: string;
   href: string;
+  /** The large-transfer alert is offered on Pro only (F-126). */
+  pro: boolean;
   onRules: (rules: AddressRules | TokenRules) => void;
   onRename: () => void;
   onRemove: () => void;
@@ -558,6 +572,7 @@ function ItemRow({
             checked={mintOn(item.rules as TokenRules)}
             onChange={(on) => onRules({ ...(item.rules as TokenRules), mint: { on } })}
           />
+          <LargeTransferRule rules={item.rules as TokenRules} s={s} pro={pro} locale={locale} onChange={onRules} />
         </div>
       )}
     </li>
@@ -634,6 +649,63 @@ function AddressRulesEditor({
         onChange={(on) => onChange({ ...rules, poisoning: { on } })}
       />
     </div>
+  );
+}
+
+/** F-126: a transfer of at least X% of the supply. Pro only; free plans see what it does and a link to Pro. */
+function LargeTransferRule({
+  rules,
+  s,
+  pro,
+  locale,
+  onChange,
+}: {
+  rules: TokenRules;
+  s: Strings;
+  pro: boolean;
+  locale: string;
+  onChange: (rules: TokenRules) => void;
+}) {
+  const on = largeTransferOn(rules);
+  const percent = rules.largeTransfer?.percent ?? DEFAULT_LARGE_TRANSFER_PERCENT;
+  const format = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 2 });
+  if (!pro && !on)
+    return (
+      <div
+        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border p-3"
+        data-testid="rule-large-pro"
+      >
+        <div className="min-w-0">
+          <p className="text-sm font-medium">{s.ruleLarge}</p>
+          <p className="text-xs text-muted-foreground">{s.ruleLargeProHint}</p>
+        </div>
+        <a href={`/${locale}/pro`} className="text-xs font-semibold text-primary underline">
+          {s.ruleLargePro}
+        </a>
+      </div>
+    );
+  return (
+    <RuleSwitch
+      label={s.ruleLarge!}
+      hint={fill(s.ruleLargeHint!, { percent: format.format(percent / 100) })}
+      checked={on}
+      onChange={(next) => onChange({ ...rules, largeTransfer: { on: next, percent } })}
+      extra={
+        <select
+          aria-label={s.ruleLargeAmount!}
+          value={String(percent)}
+          disabled={!on}
+          onChange={(e) => onChange({ ...rules, largeTransfer: { on, percent: Number(e.target.value) } })}
+          className="h-9 rounded-lg border border-input bg-card px-2 text-sm disabled:opacity-50"
+        >
+          {LARGE_TRANSFER_PERCENTS.map((v) => (
+            <option key={v} value={String(v)}>
+              {fill(s.ruleLargeOption!, { percent: format.format(v / 100) })}
+            </option>
+          ))}
+        </select>
+      }
+    />
   );
 }
 

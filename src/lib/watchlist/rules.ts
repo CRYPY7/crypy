@@ -28,6 +28,11 @@ export const tokenRulesSchema = z.strictObject({
   liquidity: z.strictObject({ on: z.boolean() }),
   /** New tokens minted (F-064). Missing on items saved before it existed: off (see mintOn). */
   mint: z.strictObject({ on: z.boolean() }).optional(),
+  /**
+   * A transfer of at least `percent`% of the supply (F-126, Pro only: each round reads the token's Transfer events).
+   * Missing on items saved before it existed: off.
+   */
+  largeTransfer: z.strictObject({ on: z.boolean(), percent: z.number().min(0.01).max(10) }).optional(),
 });
 
 export type AddressRules = z.infer<typeof addressRulesSchema>;
@@ -61,6 +66,13 @@ export const tokenDefaults: TokenRules = { security: { on: true }, liquidity: { 
 
 /** Are new-mint alerts on? Items saved before the choice existed: off (it wasn't offered when they were added). */
 export const mintOn = (rules: TokenRules) => rules.mint?.on ?? false;
+
+/** Large-transfer thresholds offered, in % of the supply (F-126). */
+export const LARGE_TRANSFER_PERCENTS = [0.1, 0.5, 1, 2, 5] as const;
+export const DEFAULT_LARGE_TRANSFER_PERCENT = 1;
+
+/** Are large-transfer alerts on? Off unless chosen (Pro only). */
+export const largeTransferOn = (rules: TokenRules) => rules.largeTransfer?.on ?? false;
 
 export const watchItemInput = z.discriminatedUnion("kind", [
   z.strictObject({

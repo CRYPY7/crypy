@@ -6540,7 +6540,15 @@
       "pushUnsupported": "Trình duyệt này không hiện được thông báo từ trang web. Trên iPhone và iPad, hãy thêm CRYPY vào Màn hình chính trước.",
       "pushError": "Hiện không thể thay đổi thông báo. Hãy thử lại sau một phút.",
       "pushFull": "Thông báo đã bật trên 10 trình duyệt trong tài khoản của bạn. Hãy tắt ở một trình duyệt trước.",
-      "pushPrivacy": "Mỗi thông báo được mã hóa cho trình duyệt này; dịch vụ push của hãng trình duyệt chỉ chuyển tiếp."
+      "pushPrivacy": "Mỗi thông báo được mã hóa cho trình duyệt này; dịch vụ push của hãng trình duyệt chỉ chuyển tiếp.",
+      "ruleLarge": "Giao dịch chuyển lớn",
+      "ruleLargeHint": "Một giao dịch chuyển từ {percent} tổng cung trở lên, kiểm tra khoảng mỗi phút",
+      "ruleLargeAmount": "Giao dịch chuyển lớn: tỷ lệ tổng cung tối thiểu",
+      "ruleLargeOption": "{percent} tổng cung",
+      "ruleLargePro": "Xem Pro",
+      "ruleLargeProHint": "Pro: cảnh báo khi một giao dịch chuyển một phần lớn tổng cung của token này",
+      "errLargePro": "Cảnh báo giao dịch chuyển lớn thuộc CRYPY Pro.",
+      "errLargeLimit": "Bạn đã đạt số token có cảnh báo giao dịch chuyển lớn của gói. Hãy tắt nó ở token khác trước."
     },
     "tokenWatch": {
       "title": "Token đang theo dõi",
@@ -8469,7 +8477,8 @@
       "watchEveryMinutes": "Tần suất kiểm tra ví đang giám sát",
       "tokenWatchItems": "Token trong danh sách theo dõi token",
       "safeTransactions": "Giao dịch đa chữ ký Safe (đang chờ và đã qua)",
-      "largeTransfers": "Các giao dịch chuyển lớn nhất được liệt kê (trang token)"
+      "largeTransfers": "Các giao dịch chuyển lớn nhất được liệt kê (trang token)",
+      "largeTransferAlerts": "Token có cảnh báo giao dịch chuyển lớn"
     },
     "yes": "Có",
     "no": "Không có",
@@ -9077,6 +9086,10 @@
     "botCodeInvalid": "Mã đó không hợp lệ. Hãy lấy mã mới trên trang theo dõi và thử lại.",
     "botDisconnected": "Đã ngắt kết nối. Bạn sẽ không nhận cảnh báo CRYPY ở đây nữa.",
     "botNotConnected": "Cuộc trò chuyện này chưa được kết nối.",
-    "botDisconnectedFromSite": "Đã ngắt kết nối khỏi CRYPY. Bạn sẽ không nhận cảnh báo ở đây nữa."
+    "botDisconnectedFromSite": "Đã ngắt kết nối khỏi CRYPY. Bạn sẽ không nhận cảnh báo ở đây nữa.",
+    "largeTitle": "{name}: {amount} {symbol} được chuyển trong một giao dịch ({share}% tổng cung)",
+    "largeSummary": "Giao dịch chuyển lớn · {chain}",
+    "largeLine": "Từ {from} đến {to}",
+    "largeNote": "Đọc trên chuỗi. Tên lấy từ danh sách riêng của CRYPY; một lượng lớn chuyển vào sàn có thể xảy ra trước khi bán, nhưng không phải bằng chứng."
   }
 }

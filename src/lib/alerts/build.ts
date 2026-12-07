@@ -589,3 +589,58 @@ export function tokenAlert(
     dedupeKey: `${kind}:${item.itemId}:${new Date(now).toISOString().slice(0, 10)}:${changes.join("|").slice(0, 200)}`,
   };
 }
+
+/** Most large-transfer alerts per token per round (a burst of big moves is one story, not a flood of messages). */
+export const MAX_LARGE_PER_ROUND = 5;
+
+/**
+ * Is this transfer at least `percent`% of the supply? Moves between two addresses only (mints and burns have their
+ * own alert); compared in whole numbers, never floats.
+ */
+export function isLargeTransfer(
+  m: { from: string; to: string; amount: bigint | null },
+  supply: bigint,
+  percent: number,
+): boolean {
+  const zero = "0x0000000000000000000000000000000000000000";
+  if (m.amount === null || m.amount === 0n || supply <= 0n || m.from === zero || m.to === zero || m.from === m.to)
+    return false;
+  // percent has at most 2 decimals (0.01–10): amount / supply >= percent / 100  ⇔  amount * 10_000 >= supply * percent * 100.
+  return m.amount * 10_000n >= supply * BigInt(Math.round(percent * 100));
+}
+
+/** F-126: a watched token moved in one large transfer (Pro). Names come from CRYPY's own lists, never guessed. */
+export function largeTransferAlert(
+  item: { itemId: string; userId: string; label: string; chain: string; address: string; texts?: AlertTexts },
+  chain: ChainInfo,
+  token: { symbol: string; decimals: number },
+  m: { txHash: string; logIndex: number; from: string; to: string; amount: bigint },
+  supply: bigint,
+  labelOf: (address: string) => { name: string; exchange: boolean } | null,
+): AlertDraft {
+  const name = item.label || token.symbol || shortenId(item.address);
+  const { t, locale } = textsOf(item);
+  const amount = formatAmount(m.amount.toString(), token.decimals, locale, 2);
+  const share = Number((m.amount * 1_000_000n) / supply) / 10_000;
+  const who = (a: string) => {
+    const known = labelOf(a);
+    return known ? `${known.name} (${shortenId(a)})` : shortenId(a);
+  };
+  // A big move into an exchange wallet can come before a sale: shown as a warning, never as proof.
+  const toExchange = labelOf(m.to)?.exchange === true;
+  return {
+    userId: item.userId,
+    itemId: item.itemId,
+    kind: "large-transfer",
+    severity: toExchange ? "warn" : "info",
+    chain: chain.key,
+    title: t("largeTitle", { name, amount, symbol: token.symbol, share: String(share) }),
+    details: {
+      summary: t("largeSummary", { chain: chain.name }),
+      lines: [t("largeLine", { from: who(m.from), to: who(m.to) }), t("largeNote")],
+      path: `/tx/${m.txHash}?chain=${chain.key}`,
+      muteItemId: item.itemId,
+    },
+    dedupeKey: `large:${item.itemId}:${m.txHash}:${m.logIndex}`,
+  };
+}

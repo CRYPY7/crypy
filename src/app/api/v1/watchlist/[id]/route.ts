@@ -23,6 +23,8 @@ export async function PATCH(request: NextRequest, { params }: Params) {
     if (!user) return fail("UNAUTHORIZED");
     const item = await updateWatchItem(user.userId, id, parsed.data);
     if (item === "invalid") return fail("INVALID_INPUT");
+    if (item === "pro") return fail("FORBIDDEN");
+    if (item === "limit") return fail("CONFLICT");
     if (!item) return fail("NOT_FOUND");
     return ok({ item }, { sources: [] });
   } catch {

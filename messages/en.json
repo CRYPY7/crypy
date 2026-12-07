@@ -6667,7 +6667,15 @@
       "pushUnsupported": "This browser can't show notifications from websites. On iPhone and iPad, add CRYPY to your Home Screen first.",
       "pushError": "Notifications couldn't be changed just now. Try again in a minute.",
       "pushFull": "Notifications are already on in 10 browsers for your account. Turn them off in one of them first.",
-      "pushPrivacy": "Each notification is encrypted for this browser; the browser maker's push service only passes it on."
+      "pushPrivacy": "Each notification is encrypted for this browser; the browser maker's push service only passes it on.",
+      "ruleLarge": "Large transfer",
+      "ruleLargeHint": "One transfer of {percent} of the supply or more, checked about every minute",
+      "ruleLargeAmount": "Large transfer: smallest share of supply",
+      "ruleLargeOption": "{percent} of supply",
+      "ruleLargePro": "See Pro",
+      "ruleLargeProHint": "Pro: an alert when one transfer moves a big share of this token's supply",
+      "errLargePro": "The large-transfer alert is part of CRYPY Pro.",
+      "errLargeLimit": "You've reached your plan's number of tokens with the large-transfer alert. Turn it off on another token first."
     },
     "tokenWatch": {
       "title": "Followed tokens",
@@ -8861,7 +8869,8 @@
       "watchEveryMinutes": "Watched wallets checked",
       "tokenWatchItems": "Tokens in your token watchlist",
       "safeTransactions": "Safe multisig transactions (pending and past)",
-      "largeTransfers": "Largest transfers listed (token page)"
+      "largeTransfers": "Largest transfers listed (token page)",
+      "largeTransferAlerts": "Tokens with the large-transfer alert"
     },
     "yes": "Included",
     "no": "Not included",
@@ -9469,6 +9478,10 @@
     "botCodeInvalid": "That code isn't valid. Get a new one on the Watchlist page and try again.",
     "botDisconnected": "Disconnected. You won't get CRYPY alerts here any more.",
     "botNotConnected": "This chat isn't connected.",
-    "botDisconnectedFromSite": "Disconnected from CRYPY. You won't get alerts here any more."
+    "botDisconnectedFromSite": "Disconnected from CRYPY. You won't get alerts here any more.",
+    "largeTitle": "{name}: {amount} {symbol} moved in one transfer ({share}% of supply)",
+    "largeSummary": "Large transfer · {chain}",
+    "largeLine": "From {from} to {to}",
+    "largeNote": "Read on-chain. Names come from CRYPY's own lists; a big move to an exchange can come before a sale, but it isn't proof."
   }
 }

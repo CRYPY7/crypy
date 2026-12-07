@@ -49,6 +49,8 @@ export interface Limits {
   txPreviewsPerDay: number;
   /** Token watchlist kept in the browser. */
   tokenWatchItems: number;
+  /** Watched tokens with the large-transfer alert on (F-126: each is searched every round; Pro only). */
+  largeTransferAlerts: number;
   /** How often watched wallets are checked, in minutes. */
   watchEveryMinutes: number;
   /** Bulk scan on CRYPY's servers: wallets per scan and scans per UTC day. */
@@ -117,6 +119,7 @@ export const LIMITS: Record<Tier, Limits> = {
     txPreviewsPerDay: 2,
     tokenWatchItems: 3,
     watchEveryMinutes: 60,
+    largeTransferAlerts: 0,
   },
   free: {
     serverScanWallets: 50,
@@ -151,6 +154,7 @@ export const LIMITS: Record<Tier, Limits> = {
     txPreviewsPerDay: 5,
     tokenWatchItems: 10,
     watchEveryMinutes: 60,
+    largeTransferAlerts: 0,
   },
   pro: {
     serverScanWallets: 10_000,
@@ -185,6 +189,7 @@ export const LIMITS: Record<Tier, Limits> = {
     txPreviewsPerDay: Infinity,
     tokenWatchItems: 100,
     watchEveryMinutes: 5,
+    largeTransferAlerts: 10,
   },
 };
 

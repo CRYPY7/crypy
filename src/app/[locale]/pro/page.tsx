@@ -73,7 +73,10 @@ const GROUPS: { id: "checks" | "scanning" | "tracking" | "exports"; rows: (keyof
       "fullHolderLists",
     ],
   },
-  { id: "tracking", rows: ["portfolioWallets", "watchItems", "watchEveryMinutes", "tokenWatchItems"] },
+  {
+    id: "tracking",
+    rows: ["portfolioWallets", "watchItems", "watchEveryMinutes", "largeTransferAlerts", "tokenWatchItems"],
+  },
   { id: "exports", rows: ["richExports", "activityExport", "activityOlderPages", "freeBatchRevoke"] },
 ];
 const TRUST_ICONS = [Coins, CalendarClock, Wallet, ShieldCheck];
