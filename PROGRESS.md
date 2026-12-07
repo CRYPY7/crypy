@@ -97,6 +97,13 @@ Last updated: 2026-12-07
   (the owner found pancakeswap.finance didn't load tBNB); BNB Chain links add `persistChain=1`; Uniswap links already
   name the chain. Unit tests for each.
 
+## Phase 3 plan written 2026-12-07 (plan only, nothing built)
+
+- `docs/PHASE-3-PLAN.md`: the bigger data features (holder charts, .bnb names, counterparties, large transfers and
+  whales, portfolio history, realized profit and loss, more pool designs, Token Market Stage 2 and its indexer, opBNB,
+  more lockers), each with what it does, usefulness, level, data source and cost, effort and risks; two shared
+  foundations (daily price history, indexer); the recommended order and the owner's decisions.
+
 ## Token Creator and Lock launch polish 2026-12-07 (branch `next-features`, local, not pushed)
 
 - **Share cards (link previews).**
