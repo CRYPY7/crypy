@@ -125,6 +125,12 @@ Last updated: 2026-12-06
   subscription, blocked permission, server refuses unknown push addresses). A real push service round trip can only
   be tried on a real server with keys (morning step).
 - **Test fix:** the status page test looks inside the Tools region (a streamed copy can exist for a moment).
+- **Test fix:** the watchlist test accepts either correct line under the count: "once an hour" (free plan) or "aren't
+  being checked" (a server started with `CRYPY_WORKER=off`, as in the local `.env.local`). Before, it passed only when
+  the alerts data arrived after the check.
+- **Checks (2026-12-07, after all six items):** typecheck, lint, 1,109 unit tests (151 skipped) and the build pass.
+  Full browser run: 558 passed, 36 skipped, 2 failed (both the watchlist test above, both screen sizes; fixed, and the
+  watchlist spec then passed: 10 passed, 2 skipped).
 
 ## Overnight queue 2026-12-06 (branch `token-creator`, local only; nothing pushed or deployed)
 

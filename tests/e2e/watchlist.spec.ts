@@ -91,7 +91,10 @@ test("watch, choose alerts, rename, remove, download and delete the account", as
     "href",
     "/en/pro",
   );
-  await expect(main.getByText("Alerts are sent at most once an hour on your plan.", { exact: false })).toBeVisible();
+  // Hourly on the free plan; a server started with CRYPY_WORKER=off (e.g. a local .env) says alerts aren't checked.
+  await expect(
+    main.getByText(/Alerts are sent at most once an hour on your plan\.|Alerts aren't being checked on this server/),
+  ).toBeVisible();
   await items
     .first()
     .getByRole("button", { name: /^Stop watching/ })
