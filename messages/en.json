@@ -3836,6 +3836,14 @@
             "EXECUTE_SUB_PLAN": "Run a nested list of commands."
           }
         }
+      },
+      "vanished": {
+        "replacedTitle": "This transaction was replaced",
+        "replacedText": "CRYPY saw this transaction waiting on {chain}. Its sender has since confirmed another transaction with the same number (nonce {nonce}), for example a \"speed up\" or \"cancel\" in the wallet, so this one can never confirm.",
+        "droppedTitle": "This transaction is no longer waiting",
+        "droppedText": "CRYPY saw this transaction waiting on {chain}, but the network no longer has it and it isn't in any block. Its number (nonce {nonce}) is still unused, so it was dropped from the waiting pool, often because of a low fee. The wallet may send it again or send another transaction with that number.",
+        "sender": "See the sender's latest transactions",
+        "how": "Told from the sender's transaction count, read from the chain just now, and the sender and number saved while it was waiting. Nothing else is assumed."
       }
     },
     "otherChains": {

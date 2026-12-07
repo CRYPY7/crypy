@@ -3709,6 +3709,14 @@
             "EXECUTE_SUB_PLAN": "İç içe bir komut listesini çalıştırır."
           }
         }
+      },
+      "vanished": {
+        "replacedTitle": "Bu işlem değiştirildi",
+        "replacedText": "CRYPY bu işlemi {chain} ağında beklerken gördü. Gönderen o zamandan beri aynı numaralı (nonce {nonce}) başka bir işlemi onaylattı; örneğin cüzdandaki bir \"hızlandır\" veya \"iptal et\", bu yüzden bu işlem asla onaylanamaz.",
+        "droppedTitle": "Bu işlem artık beklemiyor",
+        "droppedText": "CRYPY bu işlemi {chain} ağında beklerken gördü, ancak ağda artık yok ve hiçbir blokta değil. Numarası (nonce {nonce}) hâlâ kullanılmadı; yani bekleme havuzundan düştü, çoğu zaman düşük ücret yüzünden. Cüzdan onu yeniden gönderebilir veya o numarayla başka bir işlem gönderebilir.",
+        "sender": "Gönderenin son işlemlerini görün",
+        "how": "Gönderenin zincirden az önce okunan işlem sayısından ve işlem beklerken kaydedilen gönderen ve numaradan anlaşıldı. Başka bir şey varsayılmadı."
       }
     },
     "otherChains": {

@@ -85,6 +85,14 @@ Last updated: 2026-12-06
   API-cost: free service; without a key it allows 5,000 requests per 30 days per server, so one request per Safe and
   network, kept 2 minutes, with a daily budget (150 a day without a key, 2,000 with one) and a stop when the
   service's own remaining count runs low. `SAFE_API_KEY` (free, Safe's developer dashboard) is optional.
+- **F-031: replaced or dropped pending transactions.** While a transaction page reads a transaction as pending, its
+  sender and nonce are saved (saved results, kind `pending-tx`, 7 days; public data only). If the network later
+  doesn't know the hash, the page no longer says only "not found": the sender's nonce, read from the chain, tells
+  "replaced" (nonce moved past it: a speed-up, cancel or other transaction confirmed instead; it can never confirm)
+  from "dropped" (nonce still unused: it left the waiting pool and may be sent again), with a link to the sender's
+  activity. Never seen pending here: the normal "not found". API-cost: one nonce read, only on such pages (light,
+  free). New adapter method `getNonce`. Tested with unit tests (verdict and the saved-results flow); a real
+  replaced or dropped transaction can't be produced in browser tests.
 - **Test fix:** the status page test looks inside the Tools region (a streamed copy can exist for a moment).
 
 ## Overnight queue 2026-12-06 (branch `token-creator`, local only; nothing pushed or deployed)

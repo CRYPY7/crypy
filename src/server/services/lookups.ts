@@ -13,6 +13,7 @@ import type { ControlHistory } from "@/lib/security/control-history";
 import type { MintHistory } from "@/lib/security/mints";
 import type { DeployerInfo } from "@/lib/security/deployer";
 import type { SafeInfo } from "@/lib/safe/types";
+import { type VanishedTx, parsePendingSeen, vanishedVerdict } from "@/lib/tx/vanished";
 import { type CloneCheck, matchTemplate } from "@/lib/security/scam-clone";
 import { scamTemplates } from "@/config/scam-templates";
 import { isEnsName } from "@/lib/search/classify";
@@ -109,9 +110,34 @@ export async function cachedTxDetails(chainKey: string, hash: string): Promise<T
     void saveResults("transaction", details.hash, [{ chain: chainKey, data: details }]);
     cacheLife({ stale: 60, revalidate: 300, expire: 3_600 });
   } else {
+    // F-031: remember a pending transaction's sender and nonce, so a later "not found" can say what happened.
+    if (details?.status === "pending" && typeof details.from === "string" && Number.isSafeInteger(details.nonce))
+      void saveResults("pending-tx", details.hash, [
+        { chain: chainKey, data: { from: details.from.toLowerCase(), nonce: details.nonce, seenAt: Date.now() } },
+      ]);
     cacheLife({ stale: 10, revalidate: 15, expire: 120 });
   }
   return details;
+}
+
+/**
+ * F-031: a transaction the network doesn't know (any more). If this site saw it pending, whether it was replaced (the
+ * sender's nonce moved past it) or dropped (still unused); null when it was never seen here or the chain can't say.
+ */
+export async function cachedVanishedTx(chainKey: string, hash: string): Promise<VanishedTx | null> {
+  "use cache";
+  cacheLife({ stale: 10, revalidate: 15, expire: 120 });
+  const found = adapterFor(chainKey);
+  const parsedHash = found?.adapter.getNonce ? found.adapter.parseTxId(hash) : null;
+  if (!parsedHash) return null;
+  const saved = await readSavedOne<unknown>("pending-tx", parsedHash, chainKey);
+  const seen = saved ? parsePendingSeen(saved.data) : null;
+  if (!seen) return null;
+  try {
+    return vanishedVerdict(seen, await found!.adapter.getNonce!(found!.chain, seen.from));
+  } catch {
+    return null;
+  }
 }
 
 export function explorerLink(chainKey: string, kind: "address" | "tx" | "token", id: string): string | null {

@@ -3709,6 +3709,14 @@
             "EXECUTE_SUB_PLAN": "Executa uma lista aninhada de comandos."
           }
         }
+      },
+      "vanished": {
+        "replacedTitle": "Esta transação foi substituída",
+        "replacedText": "O CRYPY viu esta transação aguardando na {chain}. Desde então o remetente confirmou outra transação com o mesmo número (nonce {nonce}), por exemplo um \"acelerar\" ou \"cancelar\" na carteira, então esta nunca poderá ser confirmada.",
+        "droppedTitle": "Esta transação não está mais aguardando",
+        "droppedText": "O CRYPY viu esta transação aguardando na {chain}, mas a rede não a tem mais e ela não está em nenhum bloco. O número dela (nonce {nonce}) continua sem uso, então ela saiu da fila de espera, muitas vezes por taxa baixa. A carteira pode enviá-la de novo ou enviar outra transação com esse número.",
+        "sender": "Ver as últimas transações do remetente",
+        "how": "Deduzido da contagem de transações do remetente, lida da rede agora, e do remetente e número salvos enquanto ela aguardava. Nada mais é presumido."
       }
     },
     "otherChains": {

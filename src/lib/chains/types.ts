@@ -470,6 +470,8 @@ export interface ChainFamilyAdapter {
   getDeployer?(chain: ChainConfig, address: string): Promise<DeployerInfo>;
   /** The contract's code fingerprint for the scam-clone check (F-193); "no-code" for wallets, null if too small. */
   getCodeFingerprint?(chain: ChainConfig, address: string): Promise<CodeFingerprint | null | "no-code">;
+  /** How many transactions an address has confirmed (its next nonce), for F-031's replaced-or-dropped check. */
+  getNonce?(chain: ChainConfig, address: string): Promise<number>;
   /** Safe multisig facts (F-166) read on-chain; null when the address isn't a Safe. */
   getSafe?(chain: ChainConfig, address: string): Promise<SafeInfo | null>;
   /** Token prices now and about 24 hours ago (F-221), keyed by lower-case address. */

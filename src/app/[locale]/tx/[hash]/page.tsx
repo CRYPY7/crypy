@@ -41,7 +41,7 @@ import { DailyLimitNotice, ProLockedSection } from "@/components/plans/plan-gate
 import { ProLockedLink } from "@/components/plans/pro-locked";
 import { pageDeepCheck } from "@/server/plans/page";
 import { SavedNotice } from "@/components/entity/freshness";
-import { cachedResolve, cachedTxDetails, explorerLink } from "@/server/services/lookups";
+import { cachedResolve, cachedTxDetails, cachedVanishedTx, explorerLink } from "@/server/services/lookups";
 import { observe } from "@/server/outcomes/record";
 import { classifyTransaction } from "@/lib/outcomes/classify";
 
@@ -123,6 +123,34 @@ async function TxContent({ params, searchParams }: Props) {
   }
   const chainName = t(`chains.${chain.key}`);
   if (!tx) {
+    // F-031: seen pending here before? Then say whether it was replaced or dropped, from the sender's nonce.
+    const vanished = await cachedVanishedTx(chain.key, hash).catch(() => null);
+    if (vanished) {
+      const values = {
+        nonce: new Intl.NumberFormat(locale).format(vanished.nonce),
+        chain: chainName,
+      };
+      return (
+        <Notice
+          tone={vanished.verdict === "replaced" ? "info" : "warning"}
+          title={t(`entity.tx.vanished.${vanished.verdict}Title`)}
+        >
+          <p data-testid="tx-vanished" data-verdict={vanished.verdict}>
+            {t(`entity.tx.vanished.${vanished.verdict}Text`, values)}
+          </p>
+          <p className="mt-2">
+            <Link
+              href={localePath(locale, `/address/${vanished.from}/activity?chains=${chain.key}`)}
+              prefetch={false}
+              className="text-primary hover:underline"
+            >
+              {t("entity.tx.vanished.sender")}
+            </Link>
+          </p>
+          <p className="mt-2 text-xs text-muted-foreground">{t("entity.tx.vanished.how")}</p>
+        </Notice>
+      );
+    }
     return (
       <Notice tone="warning" title={t("entity.tx.notFound", { chain: chainName })}>
         {t("entity.tx.notFoundHelp")}{" "}

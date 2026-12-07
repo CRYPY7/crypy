@@ -27,7 +27,9 @@ export type SavedKind =
   /** Approval history (2026-12-04): (kind, token, spender) the wallet once approved, re-read by the Approvals list. */
   | "approval-leads"
   /** F-051 follow-up: a watched wallet's real contacts (address → last seen, ms), for the Watchlist poisoning check. */
-  | "peer-contacts";
+  | "peer-contacts"
+  /** F-031: a pending transaction's sender and nonce, to tell "replaced" from "dropped" once the network forgets it. */
+  | "pending-tx";
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -51,6 +53,7 @@ export const MAX_AGE_MS: Record<SavedKind, number> = {
   "approval-leads": 90 * DAY,
   /** Contacts are forgotten after 30 days (PEER_DAYS), saved or not. */
   "peer-contacts": 30 * DAY,
+  "pending-tx": 7 * DAY,
 };
 
 /** Deleted this long after the subject was last looked up. */

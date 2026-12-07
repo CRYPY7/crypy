@@ -3709,6 +3709,14 @@
             "EXECUTE_SUB_PLAN": "Ejecuta una lista anidada de comandos."
           }
         }
+      },
+      "vanished": {
+        "replacedTitle": "Esta transacción fue reemplazada",
+        "replacedText": "CRYPY vio esta transacción en espera en {chain}. Desde entonces su remitente confirmó otra transacción con el mismo número (nonce {nonce}), por ejemplo un \"acelerar\" o \"cancelar\" en la wallet, así que esta nunca podrá confirmarse.",
+        "droppedTitle": "Esta transacción ya no está en espera",
+        "droppedText": "CRYPY vio esta transacción en espera en {chain}, pero la red ya no la tiene y no está en ningún bloque. Su número (nonce {nonce}) sigue sin usarse, así que salió de la cola de espera, a menudo por una comisión baja. La wallet puede enviarla de nuevo o enviar otra transacción con ese número.",
+        "sender": "Ver las últimas transacciones del remitente",
+        "how": "Deducido del recuento de transacciones del remitente, leído de la cadena ahora mismo, y del remitente y el número guardados mientras esperaba. No se supone nada más."
       }
     },
     "otherChains": {

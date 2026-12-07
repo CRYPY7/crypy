@@ -3709,6 +3709,14 @@
             "EXECUTE_SUB_PLAN": "Chạy một danh sách lệnh lồng nhau."
           }
         }
+      },
+      "vanished": {
+        "replacedTitle": "Giao dịch này đã bị thay thế",
+        "replacedText": "CRYPY đã thấy giao dịch này đang chờ trên {chain}. Sau đó người gửi đã xác nhận một giao dịch khác cùng số thứ tự (nonce {nonce}), ví dụ \"tăng tốc\" hoặc \"hủy\" trong ví, nên giao dịch này không bao giờ được xác nhận.",
+        "droppedTitle": "Giao dịch này không còn chờ nữa",
+        "droppedText": "CRYPY đã thấy giao dịch này đang chờ trên {chain}, nhưng mạng không còn giữ nó và nó không nằm trong khối nào. Số thứ tự của nó (nonce {nonce}) vẫn chưa được dùng, nên nó đã rơi khỏi hàng chờ, thường do phí thấp. Ví có thể gửi lại hoặc gửi một giao dịch khác với số đó.",
+        "sender": "Xem các giao dịch gần nhất của người gửi",
+        "how": "Suy ra từ số giao dịch của người gửi, vừa đọc từ chuỗi, cùng người gửi và số thứ tự đã lưu khi nó đang chờ. Không giả định gì thêm."
       }
     },
     "otherChains": {

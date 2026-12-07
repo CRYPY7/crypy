@@ -19,7 +19,8 @@ const { registry } = await import("@/server/chains/registry");
 const { cachedGas } = await import("@/server/services/gas");
 const { cachedApprovals } = await import("@/server/services/approvals");
 const { cachedActivity } = await import("@/server/services/activity");
-const { cachedTokenSecurity, cachedTxDetails, resolveAddressPage } = await import("@/server/services/lookups");
+const { cachedTokenSecurity, cachedTxDetails, cachedVanishedTx, resolveAddressPage } =
+  await import("@/server/services/lookups");
 const { pageOverview } = await import("@/server/services/overview");
 const { resetFreshOrSaved } = await import("@/server/saved/fresh-or-saved");
 // The native coin's price is shared for a minute (R1 part 2); these tests change it between steps.
@@ -237,6 +238,26 @@ describe("saved results in the services", () => {
     expect(saved?.savedAt).toBeTruthy();
     expect(saved?.status).toBe("success");
     await expect(cachedTxDetails("ethereum", PENDING)).rejects.toThrow("all providers down");
+  });
+
+  it("F-031: a pending transaction the network later forgets is told replaced or dropped from the sender's nonce", async () => {
+    const GONE = "0x" + "ef".repeat(32);
+    const FROM = "0x7777777777777777777777777777777777777777";
+    let known = true;
+    vi.spyOn(evm, "getTransactionDetails").mockImplementation(async (_chain, hash) =>
+      known ? ({ hash, status: "pending", from: FROM, nonce: 9, confirmations: null, finalized: null } as never) : null,
+    );
+    const nonce = vi.spyOn(evm, "getNonce").mockResolvedValue(9);
+    await cachedTxDetails("ethereum", GONE);
+    await settle();
+    known = false;
+    expect(await cachedTxDetails("ethereum", GONE)).toBeNull();
+    expect((await cachedVanishedTx("ethereum", GONE))?.verdict).toBe("dropped");
+    nonce.mockResolvedValue(10);
+    expect((await cachedVanishedTx("ethereum", GONE))?.verdict).toBe("replaced");
+    expect(nonce).toHaveBeenCalledWith(expect.anything(), FROM);
+    // Never seen pending here: nothing is claimed.
+    expect(await cachedVanishedTx("ethereum", "0x" + "12".repeat(32))).toBeNull();
   });
 
   it("address page: when no chain answers the lookup, a valid address still opens (its saved readings can show)", async () => {

@@ -189,6 +189,10 @@ export const evmAdapter: ChainFamilyAdapter = {
     return getEvmTokenQuotes(chain, tokens);
   },
 
+  getNonce(chain, address) {
+    return getEvmClient(chain).getTransactionCount({ address: getAddress(address.toLowerCase()), blockTag: "latest" });
+  },
+
   getSafe(chain, address) {
     return getEvmSafe(chain, address);
   },
