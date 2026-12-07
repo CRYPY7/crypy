@@ -3728,7 +3728,13 @@
             "bridge": "Fonların nereye ulaştığı burada kontrol edilmez: aynı cüzdanı hedef ağda arayın.",
             "ambiguous": "Compound v3 yatırma ile borç geri ödemesi (ya da çekme ile yeni borç) için aynı olayı kaydeder; bu yüzden hangisi olduğunu söylemiyoruz.",
             "nftPrice": "Fiyat, alıcının ödediği toplam tutardır (ücretler dahil).",
-            "currencies": "{count, plural, one {Bir kısmı # başka para birimiyle ödendi.} other {Bir kısmı # başka para birimiyle ödendi.}}"
+            "currencies": "{count, plural, one {Bir kısmı # başka para birimiyle ödendi.} other {Bir kısmı # başka para birimiyle ödendi.}}",
+            "bridgeToEvent": "Hedef: {network} (köprünün kendi yatırma olayından).",
+            "bridgeToOnly": "Hedef: {network} (bu köprü yalnızca oraya gider).",
+            "bridgeChainId": "chain ID'si {id} olan ağ",
+            "bridgeSameWallet": "Oradaki alıcı: aynı cüzdan adresi.",
+            "bridgeOtherWallet": "Oradaki alıcı: farklı bir adres, {recipient}.",
+            "bridgeArrival": "Fonların ulaşıp ulaşmadığı burada kontrol edilmez: alıcıyı {network} üzerinde arayın."
           }
         },
         "batch": {

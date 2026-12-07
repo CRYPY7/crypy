@@ -133,6 +133,17 @@ test("an Aave supply is named after the app, from its own event", async ({ page 
   await expect(apps).toContainText("App's own event");
 });
 
+test("a bridge deposit says where the funds go, from the bridge's own event (Across)", async ({ page }) => {
+  await page.goto("/en/tx/0x219727036b9b7a2f012d712eb1d65ece71c8093130be76f97149c19be7199014?chain=ethereum");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Sent [\d.,]+ ETH to bridge with Across$/, {
+    timeout: 30_000,
+  });
+  const main = page.locator("#main");
+  await expect(main.getByText(/Destination: Arbitrum \(from the bridge's own deposit event\)/)).toBeVisible();
+  await expect(main.getByText(/Recipient there: the same wallet address/)).toBeVisible();
+  await expect(main.getByText(/Whether the funds arrived isn't checked here/)).toBeVisible();
+});
+
 test("a Safe multi-send lists each inner call and flags the approval", async ({ page }) => {
   await page.goto(`/en/tx/${ETH_SAFE_MULTISEND}?chain=ethereum`);
   const batch = page.getByRole("region", { name: /calls? inside this transaction/ }).first();

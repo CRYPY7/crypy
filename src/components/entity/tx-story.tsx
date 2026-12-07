@@ -148,7 +148,20 @@ export function namedTitle(ctx: StoryContext, action: NamedAction): string {
 /** Extra sentences for the headline's second line. */
 export function namedNotes(ctx: StoryContext, action: NamedAction): string[] {
   const notes = [named(ctx, `sub.${action.evidence}`, { protocol: action.protocol })];
-  if (action.kind === "bridge") notes.push(named(ctx, "sub.bridge"));
+  if (action.kind === "bridge") {
+    const b = action.bridge;
+    if (b) {
+      const network = b.chain ? ctx.t(`chains.${b.chain}`) : named(ctx, "sub.bridgeChainId", { id: b.chainId ?? 0 });
+      notes.push(named(ctx, b.source === "event" ? "sub.bridgeToEvent" : "sub.bridgeToOnly", { network }));
+      if (b.recipient)
+        notes.push(
+          b.recipient === ctx.tx.from.toLowerCase()
+            ? named(ctx, "sub.bridgeSameWallet")
+            : named(ctx, "sub.bridgeOtherWallet", { recipient: b.recipient }),
+        );
+      notes.push(named(ctx, "sub.bridgeArrival", { network }));
+    } else notes.push(named(ctx, "sub.bridge"));
+  }
   if (action.kind === "supply-or-repay" || action.kind === "withdraw-or-borrow")
     notes.push(named(ctx, "sub.ambiguous"));
   if (action.kind === "nft-buy" || action.kind === "nft-sell") {

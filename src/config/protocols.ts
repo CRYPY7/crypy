@@ -28,6 +28,10 @@ export interface ProtocolContract {
   seaport?: boolean;
   /** Safe MultiSend: delegate calls into it are the normal way a Safe runs a batch. */
   multisend?: boolean;
+  /** Bridges with one destination network (a rollup's own bridge on Ethereum). */
+  destination?: string;
+  /** Bridges whose own deposit event names the destination and recipient (read by `tx-logs.ts`). */
+  bridgeEvents?: "op-stack" | "across";
 }
 
 const MULTICALL3 = "0xca11bde05977b3631167028862be2a173976ca11";
@@ -41,7 +45,12 @@ const aavePool: ProtocolContract = {
   category: "lending",
   lending: "aave-v3",
 };
-const across: ProtocolContract = { protocol: "Across", name: "Across SpokePool", category: "bridge" };
+const across: ProtocolContract = {
+  protocol: "Across",
+  name: "Across SpokePool",
+  category: "bridge",
+  bridgeEvents: "across",
+};
 const seaport = (version: string): ProtocolContract => ({
   protocol: "OpenSea (Seaport)",
   name: `Seaport ${version}`,
@@ -109,31 +118,39 @@ const byChain: Record<string, Record<string, ProtocolContract>> = {
       protocol: "Arbitrum bridge",
       name: "Arbitrum L1 Gateway Router",
       category: "bridge",
+      destination: "arbitrum",
     },
     "0x4dbd4fc535ac27206064b68ffcf827b0a60bab3f": {
       protocol: "Arbitrum bridge",
       name: "Arbitrum Inbox",
       category: "bridge",
+      destination: "arbitrum",
     },
     "0x99c9fc46f92e8a1c0dec1b1747d010903e884be1": {
       protocol: "Optimism bridge",
       name: "Optimism L1 Standard Bridge",
       category: "bridge",
+      destination: "optimism",
+      bridgeEvents: "op-stack",
     },
     "0x3154cf16ccdb4c6d922629664174b904d80f2c35": {
       protocol: "Base bridge",
       name: "Base L1 Standard Bridge",
       category: "bridge",
+      destination: "base",
+      bridgeEvents: "op-stack",
     },
     "0xa0c68c638235ee32657e8f720a23cec1bfc77c77": {
       protocol: "Polygon bridge",
       name: "Polygon RootChainManager",
       category: "bridge",
+      destination: "polygon",
     },
     "0xd19d4b5d358258f05d7b411e21a1460d11b0876f": {
       protocol: "Linea bridge",
       name: "Linea Rollup",
       category: "bridge",
+      destination: "linea",
     },
     "0xdef171fe48cf0115b1d80b88dc8eab59176fee57": paraswap("v5"),
     "0x6a000f20005980200259b80c5102003040001068": paraswap("v6.2"),

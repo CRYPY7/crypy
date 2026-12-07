@@ -67,6 +67,20 @@ const PROTOCOL = {
   ),
   kyberExchange: toEventSelector(parseAbiItem("event Exchange(address pair, uint256 amountOut, address output)")),
   kyberClientData: toEventSelector(parseAbiItem("event ClientData(bytes clientData)")),
+  // Bridge deposits (checked on live Ethereum logs 2026-12-07: Base and OP Mainnet bridges, Across SpokePool).
+  opEthBridgeInitiated: toEventSelector(
+    parseAbiItem("event ETHBridgeInitiated(address indexed from, address indexed to, uint256 amount, bytes extraData)"),
+  ),
+  opErc20BridgeInitiated: toEventSelector(
+    parseAbiItem(
+      "event ERC20BridgeInitiated(address indexed localToken, address indexed remoteToken, address indexed from, address to, uint256 amount, bytes extraData)",
+    ),
+  ),
+  acrossFundsDeposited: toEventSelector(
+    parseAbiItem(
+      "event FundsDeposited(bytes32 inputToken, bytes32 outputToken, uint256 inputAmount, uint256 outputAmount, uint256 indexed destinationChainId, uint256 indexed depositId, uint32 quoteTimestamp, uint32 fillDeadline, uint32 exclusivityDeadline, bytes32 indexed depositor, bytes32 recipient, bytes32 exclusiveRelayer, bytes message)",
+    ),
+  ),
   // Safe (Gnosis Safe) results.
   safeSuccess: toEventSelector(parseAbiItem("event ExecutionSuccess(bytes32 txHash, uint256 payment)")),
   safeFailure: toEventSelector(parseAbiItem("event ExecutionFailure(bytes32 txHash, uint256 payment)")),
@@ -405,6 +419,41 @@ function protocolEvent(log: RawLog, logIndex: number, data: string): TxProtocolE
         actor: topicAddress(supply ? t1 : t2),
         amount: word(data, 0),
       });
+    }
+    case PROTOCOL.opEthBridgeInitiated:
+      if (log.topics.length !== 3) return null;
+      return {
+        type: "bridge-deposit",
+        logIndex,
+        emitter,
+        family: "op-stack",
+        destinationChainId: null,
+        sender: topicAddress(t1),
+        recipient: topicAddress(t2),
+      };
+    case PROTOCOL.opErc20BridgeInitiated:
+      if (log.topics.length !== 4) return null;
+      return {
+        type: "bridge-deposit",
+        logIndex,
+        emitter,
+        family: "op-stack",
+        destinationChainId: null,
+        sender: topicAddress(t3),
+        recipient: wordAddress(data, 0),
+      };
+    case PROTOCOL.acrossFundsDeposited: {
+      if (log.topics.length !== 4 || !t1) return null;
+      const chainId = BigInt(t1);
+      return {
+        type: "bridge-deposit",
+        logIndex,
+        emitter,
+        family: "across",
+        destinationChainId: chainId > 0n && chainId < 1n << 53n ? Number(chainId) : null,
+        sender: BigInt(t3!) >> 160n === 0n ? topicAddress(t3) : null,
+        recipient: wordAddress(data, 7),
+      };
     }
     case PROTOCOL.seaportFulfilled:
       return seaportOrder(log, logIndex, data);

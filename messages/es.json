@@ -3728,7 +3728,13 @@
             "bridge": "Aquí no se comprueba dónde llegan los fondos: busca la misma wallet en la red de destino.",
             "ambiguous": "Compound v3 registra el mismo evento para un depósito y para devolver un préstamo (o para un retiro y un préstamo nuevo), así que no decimos cuál fue.",
             "nftPrice": "El precio es el total que pagó el comprador, comisiones incluidas.",
-            "currencies": "{count, plural, one {Una parte se pagó en # moneda más.} other {Una parte se pagó en # monedas más.}}"
+            "currencies": "{count, plural, one {Una parte se pagó en # moneda más.} other {Una parte se pagó en # monedas más.}}",
+            "bridgeToEvent": "Destino: {network} (según el propio evento de depósito del puente).",
+            "bridgeToOnly": "Destino: {network} (este puente solo va allí).",
+            "bridgeChainId": "red con chain ID {id}",
+            "bridgeSameWallet": "Destinatario allí: la misma dirección de wallet.",
+            "bridgeOtherWallet": "Destinatario allí: otra dirección, {recipient}.",
+            "bridgeArrival": "Aquí no se comprueba si los fondos llegaron: busca al destinatario en {network}."
           }
         },
         "batch": {

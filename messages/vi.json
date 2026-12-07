@@ -3728,7 +3728,13 @@
             "bridge": "Ở đây không kiểm tra tiền đến đâu: hãy tra cùng ví đó trên mạng đích.",
             "ambiguous": "Compound v3 ghi cùng một sự kiện cho việc gửi tiền và trả nợ (hoặc rút tiền và vay mới), nên chúng tôi không nói là việc nào.",
             "nftPrice": "Giá là tổng số người mua đã trả, gồm cả phí.",
-            "currencies": "{count, plural, other {Một phần được trả bằng # loại tiền khác.}}"
+            "currencies": "{count, plural, other {Một phần được trả bằng # loại tiền khác.}}",
+            "bridgeToEvent": "Đích đến: {network} (theo sự kiện nạp tiền của chính cầu nối).",
+            "bridgeToOnly": "Đích đến: {network} (cầu nối này chỉ đi tới đó).",
+            "bridgeChainId": "mạng có chain ID {id}",
+            "bridgeSameWallet": "Người nhận ở đó: cùng địa chỉ ví.",
+            "bridgeOtherWallet": "Người nhận ở đó: một địa chỉ khác, {recipient}.",
+            "bridgeArrival": "Việc tiền đã tới hay chưa không được kiểm tra ở đây: hãy tra người nhận trên {network}."
           }
         },
         "batch": {

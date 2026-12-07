@@ -8,6 +8,7 @@
  *    or a swap through a pool its factory verified;
  *  - "contract": a listed contract was called and the wallet's token movements match the action.
  */
+import { getChainByEvmId } from "@/config/chains";
 import { type ProtocolCategory, protocolContract } from "@/config/protocols";
 import type { TxDetails, TxLendingAction, TxOrderItem } from "@/lib/chains/types";
 import { type AssetAmount, assetOf, lower, nativeAsset } from "./assets";
@@ -29,8 +30,20 @@ export interface NamedAction {
   nftCount?: number;
   price?: AssetAmount;
   priceCurrencies?: number;
+  /** Bridges: where the funds go, when the bridge's own event or its single destination says so. */
+  bridge?: BridgeDestination;
   /** Receipt log indexes this action explains. */
   logs: number[];
+}
+
+export interface BridgeDestination {
+  /** CRYPY chain key when it is a network CRYPY knows; null otherwise (then `chainId` says which). */
+  chain: string | null;
+  chainId: number | null;
+  /** Recipient there (lower case); null when unknown or not an EVM address. */
+  recipient: string | null;
+  /** "event": the bridge's own deposit event; "contract": the bridge has only this destination. */
+  source: "event" | "contract";
 }
 
 /** What the explainer already worked out, needed here (kept narrow so this module doesn't import interpret). */
@@ -45,6 +58,8 @@ export interface NamingInput {
 }
 
 const NFT = new Set(["erc721", "erc1155"]);
+
+const chainKeyOf = (id: number) => getChainByEvmId(id)?.key;
 
 /** Venus markets: the function called decides the action (Compound v2 style; standard selectors). */
 const VENUS_CALLS: Record<string, { action: TxLendingAction; sign: 1 | -1 }> = {
@@ -223,19 +238,40 @@ export function namedActions(tx: TxDetails, input: NamingInput, nativeSymbol: st
       });
   }
 
-  // Bridges: a listed bridge was called and the wallet's assets left. Where they arrive isn't checked here.
+  // Bridges: a listed bridge was called and the wallet's assets left. The destination comes from the bridge's own
+  // deposit event (sent by this wallet, emitted by the listed bridge) or from a bridge that has one destination.
+  // Whether the funds arrived isn't checked here.
   if (named.length === 0 && called?.category === "bridge") {
     const sent = input.changes.filter((c) => c.sign < 0);
     const main = sent.find((c) => c.asset.standard !== "native") ?? sent[0];
-    if (main)
+    if (main) {
+      const deposit = called.bridgeEvents
+        ? tx.protocolEvents.find(
+            (e): e is Extract<typeof e, { type: "bridge-deposit" }> =>
+              e.type === "bridge-deposit" &&
+              e.family === called.bridgeEvents &&
+              lower(e.emitter) === lower(tx.to) &&
+              lower(e.sender) === lower(tx.from),
+          )
+        : undefined;
+      const chainId = deposit?.destinationChainId ?? null;
+      const chain = chainId !== null ? (chainKeyOf(chainId) ?? null) : (called.destination ?? null);
+      const bridge: BridgeDestination | undefined =
+        deposit && (chain || chainId !== null)
+          ? { chain, chainId, recipient: deposit.recipient ? lower(deposit.recipient) : null, source: "event" }
+          : called.destination
+            ? { chain: called.destination, chainId: null, recipient: null, source: "contract" }
+            : undefined;
       named.push({
         kind: "bridge",
         protocol: called.protocol,
         category: "bridge",
-        evidence: "contract",
+        evidence: deposit ? "event" : "contract",
         amount: main.asset,
-        logs: [],
+        ...(bridge ? { bridge } : {}),
+        logs: deposit ? [deposit.logIndex] : [],
       });
+    }
   }
 
   // Swaps: an aggregator that was called names the trade; otherwise a factory-verified pool, then the listed router.

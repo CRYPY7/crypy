@@ -19,6 +19,8 @@ import seaportMany from "../fixtures/tx/seaport-buy-eth.json";
 import seaportOffer from "../fixtures/tx/seaport-accept-offer.json";
 import multicall3 from "../fixtures/tx/multicall3-aggregate3value.json";
 import safeMultiSend from "../fixtures/tx/safe-multisend.json";
+import acrossDeposit from "../fixtures/tx/across-deposit.json";
+import baseBridge from "../fixtures/tx/base-bridge-deposit.json";
 
 interface Fixture {
   chain: string;
@@ -43,6 +45,7 @@ const TOKENS: Record<string, TxToken> = Object.fromEntries([
   token("0xdac17f958d2ee523a2206206994597c13d831ec7", "USDT", 6),
   token("0x6b175474e89094c44da98b954eedeac495271d0f", "DAI", 18),
   token("0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", "WBTC", 8),
+  token("0xae78736cd615f374d3085123a210448e74fc6393", "rETH", 18),
 ]);
 
 function txFrom(f: Fixture, over: Partial<TxDetails> = {}): TxDetails {
@@ -178,6 +181,41 @@ describe("F-034 protocol action names", () => {
     const it = interpret(txFrom(aaveEth as unknown as Fixture), "ETH");
     expect(it.named[0]).toMatchObject({ kind: "supply", protocol: "Aave v3" });
     expect(it.named[0]!.amount).toMatchObject({ token: "native", raw: "1800000000000000000" });
+  });
+
+  it("bridge destinations: Across names the network and recipient in its own deposit event", () => {
+    const f = acrossDeposit as unknown as Fixture;
+    const it = interpret(txFrom(f), "ETH");
+    expect(it.named[0]).toMatchObject({
+      kind: "bridge",
+      protocol: "Across",
+      evidence: "event",
+      bridge: { chain: "arbitrum", chainId: 42161, recipient: f.from.toLowerCase(), source: "event" },
+    });
+  });
+
+  it("bridge destinations: Base's own bridge goes only to Base, recipient from ERC20BridgeInitiated", () => {
+    const f = baseBridge as unknown as Fixture;
+    const it = interpret(txFrom(f), "ETH");
+    expect(it.named[0]).toMatchObject({
+      kind: "bridge",
+      protocol: "Base bridge",
+      evidence: "event",
+      bridge: { chain: "base", chainId: null, source: "event" },
+    });
+    expect(it.named[0]!.amount!.symbol).toBe("rETH");
+    expect(it.named[0]!.bridge!.recipient).toMatch(/^0x[0-9a-f]{40}$/);
+  });
+
+  it("bridge destinations: a deposit event from an unlisted contract or another sender is not used", () => {
+    const f = acrossDeposit as unknown as Fixture;
+    const moved = {
+      ...f,
+      logs: f.logs.map((l) => (l.topics[0]!.startsWith("0x32ed1a40") ? { ...l, address: "0x" + "11".repeat(20) } : l)),
+    };
+    const it = interpret(txFrom(moved), "ETH");
+    expect(it.named[0]).toMatchObject({ kind: "bridge", protocol: "Across", evidence: "contract" });
+    expect(it.named[0]!.bridge).toBeUndefined();
   });
 
   it("a Supply event from an unlisted contract is not used", () => {

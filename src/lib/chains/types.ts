@@ -171,6 +171,22 @@ export type TxProtocolEvent =
       actor: string;
       amount: string;
     }
+  /**
+   * A bridge's own deposit event (destinations, 2026-12-07): OP Stack standard bridges (ETHBridgeInitiated /
+   * ERC20BridgeInitiated) and Across (FundsDeposited). The emitter is checked against the protocol registry before use.
+   */
+  | {
+      type: "bridge-deposit";
+      logIndex: number;
+      emitter: string;
+      family: "op-stack" | "across";
+      /** Across: the event's destination chain id; OP Stack: null (the bridge has one destination). */
+      destinationChainId: number | null;
+      /** Who deposited. */
+      sender: string | null;
+      /** Recipient on the destination network; null when it isn't an EVM address (e.g. Solana). */
+      recipient: string | null;
+    }
   /** Seaport's OrderFulfilled: one order filled (F-034). Items are what the event itself lists. */
   | {
       type: "nft-order";

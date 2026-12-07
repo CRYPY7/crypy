@@ -3855,7 +3855,13 @@
             "bridge": "Where the funds arrive isn't checked here: look up the same wallet on the destination network.",
             "ambiguous": "Compound v3 logs the same event for a deposit and a loan repayment (or a withdrawal and a new loan), so we don't say which.",
             "nftPrice": "The price is the total the buyer paid, fees included.",
-            "currencies": "{count, plural, one {Part was paid in # other currency.} other {Part was paid in # other currencies.}}"
+            "currencies": "{count, plural, one {Part was paid in # other currency.} other {Part was paid in # other currencies.}}",
+            "bridgeToEvent": "Destination: {network} (from the bridge's own deposit event).",
+            "bridgeToOnly": "Destination: {network} (this bridge only goes there).",
+            "bridgeChainId": "network with chain ID {id}",
+            "bridgeSameWallet": "Recipient there: the same wallet address.",
+            "bridgeOtherWallet": "Recipient there: a different address, {recipient}.",
+            "bridgeArrival": "Whether the funds arrived isn't checked here: look up the recipient on {network}."
           }
         },
         "batch": {

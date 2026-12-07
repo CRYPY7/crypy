@@ -90,6 +90,21 @@ Last updated: 2026-12-06
   cached: Free, limited. Tried live on vitalik.eth's Ethereum activity (none found among the contracts checked).
   Unit tests for picking and judging; the activity browser test checks the result line when it appears.
 
+- **Bridge destinations (F-034 part 2 "not yet").** The transaction page now says where bridged funds go, from free
+  and reliable sources only: the bridge's own deposit event, read from the receipt (Across `FundsDeposited`:
+  destination chain id and recipient; OP Stack `ETHBridgeInitiated` / `ERC20BridgeInitiated` on the Base and OP
+  Mainnet bridges: recipient), used only when the listed bridge emitted it for this sender; otherwise a rollup's own
+  bridge that has one destination (Arbitrum, Optimism, Base, Polygon, Linea bridges on Ethereum). It says whether the
+  recipient is the same wallet, and still that arrival isn't checked. Event signatures were checked against live
+  Ethereum logs. Not covered: Stargate (destination in LayerZero ids, not decoded), Arbitrum/Polygon/Linea recipients,
+  and Across deposits made through other apps. API-cost: none (the receipt is already read): Free. Unit tests on two
+  real saved transactions (Across → Arbitrum, Base bridge rETH); browser test on the Across one.
+- **Not done: Telegram alert messages in the user's site language.** Heavier than a gap: every alert text is built in
+  English when the alert is found and stored with it (about 60 texts in `lib/alerts/build.ts`, including the
+  security and liquidity change lines shared by all watchers), so it needs a stored language per account (new column,
+  set from the Watchlist page), building texts per watcher, and the bot's own replies. Plan: keys plus values stored
+  with each alert and rendered per language when sent and shown. Waiting for a go-ahead as its own item.
+
 ## Next features 2026-12-07 (branch `next-features` from `token-creator`, local only; nothing pushed or deployed)
 
 - **Portfolio: one more network for free accounts.** The approved Free/Pro plan (2026-12-05) lets a signed-in free

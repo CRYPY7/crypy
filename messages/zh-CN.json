@@ -3728,7 +3728,13 @@
             "bridge": "这里不检查资金到达哪里：请在目标网络上查看同一个钱包。",
             "ambiguous": "Compound v3 对存款和偿还借款（或取款和新借款）记录同一个事件，所以我们不判断是哪一种。",
             "nftPrice": "价格是买家支付的总额，包含费用。",
-            "currencies": "{count, plural, other {部分款项以另外 # 种货币支付。}}"
+            "currencies": "{count, plural, other {部分款项以另外 # 种货币支付。}}",
+            "bridgeToEvent": "目的地：{network}（来自跨链桥自身的存入事件）。",
+            "bridgeToOnly": "目的地：{network}（此跨链桥只通往该网络）。",
+            "bridgeChainId": "chain ID 为 {id} 的网络",
+            "bridgeSameWallet": "目的地的接收方：同一个钱包地址。",
+            "bridgeOtherWallet": "目的地的接收方：另一个地址 {recipient}。",
+            "bridgeArrival": "此处不检查资金是否到账：请在 {network} 上查询接收方。"
           }
         },
         "batch": {
