@@ -17,6 +17,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { PortfolioAccount, WatchForChanges } from "./account";
 import { PortfolioBackup } from "./backup";
+import { ManualEntries } from "./manual";
 import { ChainIcon } from "@/components/chain-icon";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { formatUsd } from "@/lib/format/money";
@@ -560,6 +561,9 @@ export default function PortfolioTracker({
           <div className="w-full max-w-xl text-start">
             <PortfolioAccount s={s} data={data} save={writeSaved} />
             <PortfolioBackup s={s} data={data} limit={maxWallets} save={writeSaved} />
+            <div className="mt-4">
+              <ManualEntries s={s} locale={locale} onChainTotal={null} />
+            </div>
           </div>
         </Panel>
         {addDialog}
@@ -681,6 +685,9 @@ export default function PortfolioTracker({
         )}
         <PortfolioAccount s={s} data={data} save={writeSaved} />
         <PortfolioBackup s={s} data={data} limit={maxWallets} save={writeSaved} />
+        <div className="mt-4">
+          <ManualEntries s={s} locale={locale} onChainTotal={loading ? null : summary.totalUsd} />
+        </div>
 
         {summary.byChain.length > 0 && summary.totalUsd > 0 && (
           <div className="mt-5">

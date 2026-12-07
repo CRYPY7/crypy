@@ -151,3 +151,25 @@ test("portfolio backup: restore wallets from a file into an empty portfolio (F-1
   const saved = await page.evaluate(() => localStorage.getItem("crypy.portfolio"));
   expect(saved).toContain(VITALIK);
 });
+
+test("manual entries are labelled as entered by you and never change the on-chain total (F-090)", async ({ page }) => {
+  await page.goto("/en/tools/portfolio");
+  const manual = page.getByTestId("manual-entries");
+  await expect(manual.getByRole("heading", { name: /Entered by you/ })).toBeVisible();
+  await manual.getByRole("button", { name: "Add an entry" }).click();
+  await manual.getByLabel("Where (e.g. an exchange)").fill("abandon ".repeat(11) + "about");
+  await manual.getByLabel("Asset (e.g. BTC)").fill("btc");
+  await manual.getByLabel("Amount").fill("0.5");
+  await manual.getByRole("button", { name: "Save entry" }).click();
+  await expect(manual.getByText(/looks like a private key or recovery phrase/)).toBeVisible();
+  await manual.getByLabel("Where (e.g. an exchange)").fill("My exchange");
+  await manual.getByLabel("Value in USD (optional)").fill("30000");
+  await manual.getByRole("button", { name: "Save entry" }).click();
+  await expect(manual.getByText("0.5 BTC")).toBeVisible();
+  await expect(manual.getByText("entered by you")).toBeVisible();
+  await expect(manual.getByTestId("manual-total")).toHaveText("Total of the values you entered: $30,000.00.");
+  // Kept under its own key; the wallets list stays empty.
+  expect(await page.evaluate(() => localStorage.getItem("crypy.portfolio"))).toBeNull();
+  await manual.getByRole("button", { name: "Remove My exchange BTC" }).click();
+  await expect(manual.getByText("0.5 BTC")).toHaveCount(0);
+});
