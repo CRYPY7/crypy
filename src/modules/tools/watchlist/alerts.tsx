@@ -1,6 +1,6 @@
 "use client";
 
-import { Clock, ExternalLink, Mail, Moon, Send } from "lucide-react";
+import { Bell, Clock, ExternalLink, Mail, Moon, Send } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { formatMinutes, parseMinutes } from "@/lib/alerts/quiet";
@@ -30,6 +30,8 @@ export interface AlertsData {
   };
   alerts: AlertView[];
   bot: { available: boolean; username: string | null };
+  /** Browser notifications (F-225); available only when the server has its keys. */
+  push?: { available: boolean; publicKey: string | null; browsers: number };
   checker: { running: boolean; chains: Record<string, { ok: boolean; at: number }> };
 }
 
@@ -244,6 +246,9 @@ export function WhereAlertsGo({
           {note.text}
         </p>
       )}
+      {data.push?.available && data.push.publicKey && (
+        <BrowserAlerts s={s} publicKey={data.push.publicKey} browsers={data.push.browsers} refresh={refresh} />
+      )}
       {editingQuiet && (
         <QuietDialog
           s={s}
@@ -431,5 +436,170 @@ export function RecentAlerts({ s, data, locale }: { s: Strings; data: AlertsData
         </button>
       )}
     </Panel>
+  );
+}
+
+type BrowserState = "checking" | "unsupported" | "denied" | "off" | "on";
+
+const pushSupported = () =>
+  typeof window !== "undefined" && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+
+const keyBytes = (base64url: string) => {
+  const text = atob(base64url.replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from(text, (c) => c.charCodeAt(0));
+};
+
+async function currentSubscription(): Promise<PushSubscription | null> {
+  const registration = await navigator.serviceWorker.getRegistration("/");
+  return (await registration?.pushManager.getSubscription()) ?? null;
+}
+
+/**
+ * Browser notifications (F-225), opt-in per browser: nothing is registered or asked until the person presses "Turn
+ * on". The browser asks for permission itself; CRYPY's small service worker (/push-sw.js) only shows the alerts.
+ */
+function BrowserAlerts({
+  s,
+  publicKey,
+  browsers,
+  refresh,
+}: {
+  s: Strings;
+  publicKey: string;
+  browsers: number;
+  refresh: () => void;
+}) {
+  const [state, setState] = useState<BrowserState>("checking");
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<{ text: string; error: boolean } | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const check = async (): Promise<BrowserState> => {
+      if (!pushSupported()) return "unsupported";
+      if (Notification.permission === "denied") return "denied";
+      return (await currentSubscription().catch(() => null)) ? "on" : "off";
+    };
+    void check().then((next) => {
+      if (active) setState(next);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const turnOn = async () => {
+    setBusy(true);
+    setNote(null);
+    let subscription: PushSubscription | null = null;
+    try {
+      const permission = await Notification.requestPermission();
+      if (permission !== "granted") {
+        setState(permission === "denied" ? "denied" : "off");
+        return;
+      }
+      const registration = await navigator.serviceWorker.register("/push-sw.js", { scope: "/" });
+      await navigator.serviceWorker.ready;
+      subscription =
+        (await registration.pushManager.getSubscription()) ??
+        (await registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: keyBytes(publicKey),
+        }));
+      const result = await api("/api/v1/alerts/push", {
+        method: "POST",
+        body: JSON.stringify(subscription.toJSON()),
+      });
+      if (!result.ok) {
+        await subscription.unsubscribe().catch(() => undefined);
+        setNote({ text: result.status === 409 ? s.pushFull! : s.pushError!, error: true });
+        return;
+      }
+      setState("on");
+      refresh();
+    } catch {
+      await subscription?.unsubscribe().catch(() => undefined);
+      setNote({ text: s.pushError!, error: true });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const turnOff = async () => {
+    setBusy(true);
+    setNote(null);
+    try {
+      const subscription = await currentSubscription();
+      if (subscription) {
+        const endpoint = subscription.endpoint;
+        await subscription.unsubscribe();
+        await api("/api/v1/alerts/push", { method: "DELETE", body: JSON.stringify({ endpoint }) });
+      }
+      setState("off");
+      refresh();
+    } catch {
+      setNote({ text: s.pushError!, error: true });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const sendTest = async () => {
+    setBusy(true);
+    const result = await api("/api/v1/alerts/push/test", { method: "POST" });
+    setBusy(false);
+    setNote(result.ok ? { text: s.pushTestSent!, error: false } : { text: s.pushError!, error: true });
+  };
+
+  return (
+    <div className="flex flex-col gap-2 border-t border-border pt-3" data-testid="browser-alerts">
+      <h3 className="flex items-center gap-2 text-sm font-semibold">
+        <Bell className="size-4 text-primary" aria-hidden="true" />
+        {s.pushTitle}
+      </h3>
+      {state === "unsupported" ? (
+        <p className="text-sm text-muted-foreground">{s.pushUnsupported}</p>
+      ) : state === "denied" ? (
+        <p className="text-sm text-muted-foreground" data-testid="browser-alerts-denied">
+          {s.pushDenied}
+        </p>
+      ) : state === "on" ? (
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="min-w-0 flex-1 text-sm" data-testid="browser-alerts-on">
+            {s.pushActive}
+          </p>
+          <button type="button" className={secondaryButton} disabled={busy} onClick={() => void sendTest()}>
+            {s.pushTest}
+          </button>
+          <button type="button" className={secondaryButton} disabled={busy} onClick={() => void turnOff()}>
+            {s.pushOff}
+          </button>
+        </div>
+      ) : (
+        <div className="flex flex-col gap-2">
+          <p className="text-sm text-muted-foreground">{s.pushText}</p>
+          <button
+            type="button"
+            className={cn(secondaryButton, "w-fit")}
+            disabled={busy || state === "checking"}
+            onClick={() => void turnOn()}
+          >
+            <Bell className="size-4" aria-hidden="true" />
+            {s.pushOn}
+          </button>
+        </div>
+      )}
+      {browsers > 0 && (
+        <p className="text-xs text-muted-foreground" data-testid="browser-alerts-count">
+          {fill(s.pushBrowsers!, { count: browsers })}
+        </p>
+      )}
+      <p className="text-xs text-muted-foreground">{s.pushPrivacy}</p>
+      {note && (
+        <p role={note.error ? "alert" : "status"} className={cn("text-sm", note.error ? "text-critical" : "text-low")}>
+          {note.text}
+        </p>
+      )}
+    </div>
   );
 }

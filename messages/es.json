@@ -482,7 +482,7 @@
         },
         {
           "q": "¿Qué guarda CRYPY?",
-          "a": "La dirección de tu billetera, tu lista de seguimiento con etiquetas y opciones de alerta, el id de tu chat de Telegram, tu historial de alertas (90 días), tus sesiones (solo una forma cifrada del código de sesión) y, si lo eliges, tu lista de portafolio. Ni correo ni dirección IP. Puedes descargarlo todo, o eliminar tu cuenta y todo lo que contiene, cuando quieras."
+          "a": "La dirección de tu billetera, tu lista de seguimiento con etiquetas y opciones de alerta, el id de tu chat de Telegram, tu historial de alertas (90 días), tus sesiones (solo una forma cifrada del código de sesión) y, si lo eliges, tu lista de portafolio. Ni correo ni dirección IP. Puedes descargarlo todo, o eliminar tu cuenta y todo lo que contiene, cuando quieras. Si activas las notificaciones del navegador: la dirección push y la clave de cifrado de cada uno de esos navegadores."
         }
       ],
       "seoTitle": "Seguimiento de billeteras y alertas en Telegram | CRYPY",
@@ -2969,7 +2969,7 @@
         "Cookies: CRYPY usa solo las cookies que necesita para funcionar: NEXT_LOCALE (tu idioma), crypy_chains (qué cadenas analizar) y crypy_session (solo después de iniciar sesión). No hay cookies de publicidad ni de analítica, ni scripts de seguimiento. Cloudflare, que protege el sitio, puede poner su propia cookie de seguridad (como __cf_bm) para distinguir a las personas de los bots.",
         "Conectar una billetera es opcional. CRYPY solo lee tu dirección pública, y conectarla nunca te pide firmar nada. Si te conectas mediante WalletConnect, la conexión pasa por el servicio WalletConnect de Reown.",
         "Iniciar sesión con tu billetera es opcional y solo hace falta para el seguimiento y las alertas, límites gratuitos más altos y CRYPY Pro. Es un mensaje firmado, nunca una transacción. Luego CRYPY guarda la dirección de tu billetera, tu lista de seguimiento con sus etiquetas y opciones de alerta, tus horas de silencio y tu zona horaria, y un código de sesión (solo su huella). Si eliges guardar tu portafolio en tu cuenta, también se guardan sus direcciones y etiquetas.",
-        "Si conectas Telegram para las alertas, CRYPY guarda el ID y el nombre de usuario de tu chat de Telegram para enviarte alertas ahí, y conserva tu historial de alertas durante 90 días. Telegram entrega los mensajes según su propia política de privacidad.",
+        "Si conectas Telegram para las alertas, CRYPY guarda el ID y el nombre de usuario de tu chat de Telegram para enviarte alertas ahí, y conserva tu historial de alertas durante 90 días. Telegram entrega los mensajes según su propia política de privacidad. Si activas las notificaciones del navegador, CRYPY guarda la dirección push y la clave de cifrado de cada navegador para enviarlas; el servicio push del fabricante del navegador (Google, Mozilla, Apple o Microsoft) transmite la notificación cifrada según su propia política de privacidad. Al desactivarlas se borra la dirección de ese navegador.",
         "Si compras CRYPY Pro o créditos de escaneo, CRYPY guarda el pago: qué producto, la red y la moneda, el monto, la billetera que paga y el hash de la transacción, que de todos modos es público en la blockchain. Los límites de los visitantes se cuentan por día con un código de un solo sentido creado a partir de la dirección de red y la fecha, que no se puede convertir de nuevo en la dirección y cambia cada día; estos conteos se borran después de 7 días.",
         "Con la sesión iniciada, puedes descargar todo lo que CRYPY tiene sobre tu cuenta o eliminar tu cuenta, lo que lo borra todo de una vez. Las copias de seguridad de la base de datos se conservan 14 días, así que los datos eliminados también desaparecen de ellas en ese plazo. Se guarda una copia cifrada de cada copia de seguridad en Cloudflare; solo CRYPY tiene la clave que la abre. Los registros de pagos se conservan después de borrar una cuenta, sin el vínculo con la cuenta, porque se necesitan para la contabilidad.",
         "Como la mayoría de los sitios web, el servidor de CRYPY y Cloudflare guardan registros técnicos (dirección IP, página solicitada, hora y tipo de navegador) para mantener el sitio seguro y funcionando, por ejemplo, para aplicar límites de solicitudes. Los registros del servidor de CRYPY se conservan unas dos semanas.",
@@ -6031,7 +6031,7 @@
       "whereTitle": "A dónde llegan las alertas",
       "accountTitle": "Tu cuenta",
       "signedInAs": "Sesión iniciada como",
-      "accountText": "con un mensaje firmado: sin contraseña ni correo. CRYPY guarda la dirección de tu billetera, tu lista de seguimiento, el id de tu chat de Telegram, tu historial de alertas y, si lo eliges, tu lista de portafolio.",
+      "accountText": "con un mensaje firmado: sin contraseña ni correo. CRYPY guarda la dirección de tu billetera, tu lista de seguimiento, el id de tu chat de Telegram, tu historial de alertas y, si lo eliges, tu lista de portafolio. Si activas las notificaciones del navegador, también la dirección push de cada uno de esos navegadores.",
       "signOut": "Cerrar sesión",
       "download": "Descargar mis datos",
       "deleteAccount": "Eliminar cuenta",
@@ -6116,7 +6116,20 @@
       "importNotNow": "Ahora no",
       "morePro": "Tu lista de seguimiento está llena para tu plan. CRYPY Pro sigue hasta 50 elementos.",
       "seePro": "Ver CRYPY Pro",
-      "checkedHourly": "En tu plan, las alertas se envían como máximo una vez por hora. Pro las envía en cuanto se detectan."
+      "checkedHourly": "En tu plan, las alertas se envían como máximo una vez por hora. Pro las envía en cuanto se detectan.",
+      "pushTitle": "Notificaciones del navegador",
+      "pushText": "Recibe tus alertas como notificaciones de este navegador, aunque CRYPY no esté abierto. Tu navegador pide permiso primero; puedes desactivarlas cuando quieras.",
+      "pushOn": "Activar en este navegador",
+      "pushOff": "Desactivar en este navegador",
+      "pushActive": "Activadas en este navegador: las alertas aparecen como notificaciones.",
+      "pushTest": "Enviar prueba",
+      "pushTestSent": "Notificación de prueba enviada. Puede tardar unos segundos en aparecer.",
+      "pushBrowsers": "Navegadores con notificaciones activadas en tu cuenta: {count}",
+      "pushDenied": "Las notificaciones de este sitio están bloqueadas en la configuración de tu navegador. Permítelas allí y vuelve a cargar esta página.",
+      "pushUnsupported": "Este navegador no puede mostrar notificaciones de sitios web. En iPhone y iPad, añade primero CRYPY a la pantalla de inicio.",
+      "pushError": "No se pudieron cambiar las notificaciones en este momento. Inténtalo de nuevo en un minuto.",
+      "pushFull": "Las notificaciones ya están activadas en 10 navegadores de tu cuenta. Desactívalas primero en uno de ellos.",
+      "pushPrivacy": "Cada notificación se cifra para este navegador; el servicio push del fabricante del navegador solo la transmite."
     },
     "tokenWatch": {
       "title": "Tokens seguidos",

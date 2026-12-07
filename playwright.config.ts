@@ -1,5 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 import { ADMIN_TEST_ADDRESS } from "./tests/e2e/admin-wallet";
+import { TEST_VAPID_PRIVATE_KEY, TEST_VAPID_PUBLIC_KEY } from "./tests/e2e/fake-push";
 import { FAKE_TELEGRAM_TOKEN, fakeTelegramUrl } from "./tests/e2e/fake-telegram";
 
 const port = 3200;
@@ -41,6 +42,9 @@ export default defineConfig({
       ADMIN_WALLETS: ADMIN_TEST_ADDRESS,
       // Outage drill for one address at a time (tests/e2e/saved-results.spec.ts); other tests aren't affected.
       CRYPY_FAULT_FILE: ".data/e2e-faults",
+      // Browser notifications are offered (test-only key pair; no real push service is contacted).
+      VAPID_PUBLIC_KEY: TEST_VAPID_PUBLIC_KEY,
+      VAPID_PRIVATE_KEY: TEST_VAPID_PRIVATE_KEY,
       ...(fakeTelegram ? { TELEGRAM_API_URL: fakeTelegramUrl, TELEGRAM_BOT_TOKEN: FAKE_TELEGRAM_TOKEN } : {}),
     },
   },

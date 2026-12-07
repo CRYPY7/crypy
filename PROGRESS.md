@@ -109,6 +109,21 @@ Last updated: 2026-12-06
   (v3/v4) are not covered here (the token page's Market tab lists them). API-cost: one multicall per lookup (4 + 3
   per exchange, at most 2 exchanges), cached a minute, behind the search rate limit: light, Free. Unit tests (reader
   with a stand-in multicall, prices); browser tests read USDT/WBNB on PancakeSwap v2 live, plus axe.
+- **F-225: browser notifications for watchlist alerts** (opt-in, alongside Telegram). Watchlist → "Where alerts go"
+  has a "Browser notifications" part: nothing is registered or asked until "Turn on in this browser"; the browser
+  asks for permission, a small service worker (`public/push-sw.js`: shows notifications, opens CRYPY's own page on
+  click, nothing else) is registered, and the subscription is saved (`push_subscriptions`, migration 0016; up to 10
+  browsers per account; "Turn off" deletes it; "Send test"). Delivery (`server/alerts/deliver.ts`) sends to browsers
+  and Telegram with the same quiet hours and free/Pro pacing; an alert counts as sent when one channel took it;
+  ended subscriptions (404/410) are forgotten. Web Push is built on Node's crypto, no new package: RFC 8291
+  encryption (checked against the RFC's own worked example) and RFC 8292 VAPID signing. The server posts only to the
+  known push services (Google, Mozilla, Apple, Microsoft), never to another address. Privacy texts (account box,
+  FAQ, privacy page) and "Download my data" now include the notification browsers. Needs `VAPID_PUBLIC_KEY` and
+  `VAPID_PRIVATE_KEY` (made once with `node scripts/vapid-keys.mjs`); without them the option isn't shown.
+  API-cost: none (push services are free). Level: Free, same pacing as Telegram. Tests: unit (RFC vector, VAPID,
+  endpoint allowlist, delivery with the real in-memory database), browser (turn on/off with a stood-in push
+  subscription, blocked permission, server refuses unknown push addresses). A real push service round trip can only
+  be tried on a real server with keys (morning step).
 - **Test fix:** the status page test looks inside the Tools region (a streamed copy can exist for a moment).
 
 ## Overnight queue 2026-12-06 (branch `token-creator`, local only; nothing pushed or deployed)

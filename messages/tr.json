@@ -482,7 +482,7 @@
         },
         {
           "q": "CRYPY neleri saklıyor?",
-          "a": "Cüzdan adresiniz, etiketleri ve uyarı seçenekleriyle izleme listeniz, Telegram sohbet kimliğiniz, uyarı geçmişiniz (90 gün), oturumlarınız (yalnızca oturum kodunun karıştırılmış hâli) ve isterseniz portföy listeniz. E-posta veya IP adresi yok. İstediğiniz zaman her şeyi indirebilir veya hesabınızı ve içindeki her şeyi silebilirsiniz."
+          "a": "Cüzdan adresiniz, etiketleri ve uyarı seçenekleriyle izleme listeniz, Telegram sohbet kimliğiniz, uyarı geçmişiniz (90 gün), oturumlarınız (yalnızca oturum kodunun karıştırılmış hâli) ve isterseniz portföy listeniz. E-posta veya IP adresi yok. İstediğiniz zaman her şeyi indirebilir veya hesabınızı ve içindeki her şeyi silebilirsiniz. Tarayıcı bildirimlerini açarsanız: bu tarayıcıların her birinin push adresi ve şifreleme anahtarı."
         }
       ],
       "seoTitle": "Cüzdan İzleme Listesi ve Telegram Uyarıları | CRYPY",
@@ -2969,7 +2969,7 @@
         "Çerezler: CRYPY yalnızca çalışmak için gereken çerezleri kullanır: NEXT_LOCALE (diliniz), crypy_chains (hangi ağların taranacağı) ve crypy_session (yalnızca giriş yaptıktan sonra). Reklam veya analiz çerezi ya da izleme betiği yoktur. Siteyi koruyan Cloudflare, insanları botlardan ayırmak için kendi güvenlik çerezini (__cf_bm gibi) ayarlayabilir.",
         "Cüzdan bağlamak isteğe bağlıdır. CRYPY yalnızca genel adresinizi okur ve bağlanmak asla bir şey imzalamanızı istemez. WalletConnect ile bağlanırsanız bağlantı Reown'un WalletConnect hizmeti üzerinden geçer.",
         "Cüzdanınızla giriş yapmak isteğe bağlıdır ve yalnızca izleme listesi ve uyarılar, daha yüksek ücretsiz limitler ve CRYPY Pro için gerekir. Bu imzalı bir mesajdır, asla bir işlem değil. Ardından CRYPY cüzdan adresinizi, etiketleri ve uyarı seçenekleriyle izleme listenizi, sessiz saatlerinizi ve saat diliminizi ve bir oturum kodunu (yalnızca parmak izi) saklar. Portföyünüzü hesabınızda tutmayı seçerseniz adresleri ve etiketleri de saklanır.",
-        "Uyarılar için Telegram'ı bağlarsanız CRYPY, uyarıları göndermek için Telegram sohbet kimliğinizi ve kullanıcı adınızı saklar ve uyarı geçmişinizi 90 gün tutar. Telegram mesajları kendi gizlilik politikasına göre iletir.",
+        "Uyarılar için Telegram'ı bağlarsanız CRYPY, uyarıları göndermek için Telegram sohbet kimliğinizi ve kullanıcı adınızı saklar ve uyarı geçmişinizi 90 gün tutar. Telegram mesajları kendi gizlilik politikasına göre iletir. Tarayıcı bildirimlerini açarsanız CRYPY, bildirimleri gönderebilmek için her tarayıcının push adresini ve şifreleme anahtarını saklar; tarayıcı üreticisinin push hizmeti (Google, Mozilla, Apple veya Microsoft) şifreli bildirimi kendi gizlilik politikasına göre iletir. Bildirimleri kapatmak o tarayıcının adresini siler.",
         "CRYPY Pro veya tarama kredisi satın alırsanız CRYPY ödemeyi saklar: hangi ürün, ağ ve coin, tutar, ödeyen cüzdan ve zaten blokzincirde herkese açık olan işlem hash'i. Ziyaretçi limitleri, ağ adresi ve tarihten oluşturulan tek yönlü bir kodla günlük olarak sayılır; bu kod adrese geri dönüştürülemez ve her gün değişir; bu sayımlar 7 gün sonra silinir.",
         "Giriş yapmışken CRYPY'nin hesabınız hakkında tuttuğu her şeyi indirebilir veya hesabınızı silerek her şeyi bir kerede kaldırabilirsiniz. Veritabanı yedekleri 14 gün tutulur, bu yüzden silinen veriler bu süre içinde yedeklerden de kaybolur. Her yedeğin şifrelenmiş bir kopyası Cloudflare'da saklanır; onu açan anahtar yalnızca CRYPY'dedir. Ödeme kayıtları, muhasebe için gerekli olduğundan, hesap silindikten sonra hesapla bağlantısı olmadan saklanır.",
         "Çoğu sitede olduğu gibi CRYPY sunucusu ve Cloudflare, siteyi güvende ve çalışır tutmak için, örneğin istek sınırlarını uygulamak amacıyla teknik kayıtlar (IP adresi, istenen sayfa, zaman ve tarayıcı türü) tutar. CRYPY sunucusunun kayıtları yaklaşık iki hafta saklanır.",
@@ -6031,7 +6031,7 @@
       "whereTitle": "Uyarıların gideceği yer",
       "accountTitle": "Hesabınız",
       "signedInAs": "Giriş yapılan hesap",
-      "accountText": "imzalı bir mesajla: şifre yok, e-posta yok. CRYPY cüzdan adresinizi, izleme listenizi, Telegram sohbet kimliğinizi, uyarı geçmişinizi ve isterseniz portföy listenizi saklar.",
+      "accountText": "imzalı bir mesajla: şifre yok, e-posta yok. CRYPY cüzdan adresinizi, izleme listenizi, Telegram sohbet kimliğinizi, uyarı geçmişinizi ve isterseniz portföy listenizi saklar. Tarayıcı bildirimlerini açarsanız, ayrıca bu tarayıcıların her birinin push adresi.",
       "signOut": "Çıkış yap",
       "download": "Verilerimi indir",
       "deleteAccount": "Hesabı sil",
@@ -6116,7 +6116,20 @@
       "importNotNow": "Şimdi değil",
       "morePro": "İzleme listeniz planınız için dolu. CRYPY Pro en fazla 50 öğe izler.",
       "seePro": "CRYPY Pro'yu görün",
-      "checkedHourly": "Planınızda uyarılar en fazla saatte bir gönderilir. Pro, uyarıları bulunur bulunmaz gönderir."
+      "checkedHourly": "Planınızda uyarılar en fazla saatte bir gönderilir. Pro, uyarıları bulunur bulunmaz gönderir.",
+      "pushTitle": "Tarayıcı bildirimleri",
+      "pushText": "Uyarılarınızı CRYPY açık olmasa bile bu tarayıcıdan bildirim olarak alın. Tarayıcınız önce izin ister; istediğiniz zaman kapatabilirsiniz.",
+      "pushOn": "Bu tarayıcıda aç",
+      "pushOff": "Bu tarayıcıda kapat",
+      "pushActive": "Bu tarayıcıda açık: uyarılar bildirim olarak görünür.",
+      "pushTest": "Test gönder",
+      "pushTestSent": "Test bildirimi gönderildi. Görünmesi birkaç saniye sürebilir.",
+      "pushBrowsers": "Hesabınızda bildirimleri açık tarayıcılar: {count}",
+      "pushDenied": "Bu sitenin bildirimleri tarayıcı ayarlarınızda engellenmiş. Oradan izin verin, sonra bu sayfayı yenileyin.",
+      "pushUnsupported": "Bu tarayıcı web sitelerinden bildirim gösteremiyor. iPhone ve iPad'de önce CRYPY'yi Ana Ekran'a ekleyin.",
+      "pushError": "Bildirimler şu an değiştirilemedi. Bir dakika sonra tekrar deneyin.",
+      "pushFull": "Hesabınızda bildirimler zaten 10 tarayıcıda açık. Önce birinde kapatın.",
+      "pushPrivacy": "Her bildirim bu tarayıcı için şifrelenir; tarayıcı üreticisinin push hizmeti yalnızca iletir."
     },
     "tokenWatch": {
       "title": "Takip edilen token'lar",

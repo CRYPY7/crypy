@@ -482,7 +482,7 @@
         },
         {
           "q": "What does CRYPY store?",
-          "a": "Your wallet address, your watchlist with labels and alert choices, your Telegram chat id, your alert history (90 days), your sign-in sessions (only a scrambled form of the session code) and, if you choose, your portfolio list. No email, no IP address. You can download all of it, or delete your account and everything with it, at any time."
+          "a": "Your wallet address, your watchlist with labels and alert choices, your Telegram chat id, your alert history (90 days), your sign-in sessions (only a scrambled form of the session code) and, if you choose, your portfolio list. No email, no IP address. You can download all of it, or delete your account and everything with it, at any time. If you turn on browser notifications: each of those browsers' push address and encryption key."
         }
       ],
       "seoTitle": "Wallet Watchlist & Telegram Alerts | CRYPY",
@@ -3096,7 +3096,7 @@
         "Cookies: CRYPY uses only cookies it needs to work: NEXT_LOCALE (your language), crypy_chains (which chains to scan) and crypy_session (only after you sign in). There are no advertising or analytics cookies and no tracking scripts. Cloudflare, which protects the site, may set its own security cookie (such as __cf_bm) to tell people apart from bots.",
         "Connecting a wallet is optional. CRYPY only reads your public address from it, and connecting never asks you to sign anything. If you connect through WalletConnect, the connection runs through Reown's WalletConnect service.",
         "Signing in with your wallet is optional and needed only for the Watchlist and alerts, higher free limits and CRYPY Pro. It is a signed message, never a transaction. CRYPY then stores your wallet address, your watchlist with its labels and alert choices, your quiet hours and time zone, and a session code (only its fingerprint). If you choose to keep your portfolio on your account, its addresses and labels are stored too.",
-        "If you connect Telegram for alerts, CRYPY stores your Telegram chat ID and username to send alerts there, and keeps your alert history for 90 days. Telegram delivers the messages under its own privacy policy.",
+        "If you connect Telegram for alerts, CRYPY stores your Telegram chat ID and username to send alerts there, and keeps your alert history for 90 days. Telegram delivers the messages under its own privacy policy. If you turn on browser notifications, CRYPY stores each browser's push address and encryption key to send them; the browser maker's push service (Google, Mozilla, Apple or Microsoft) passes on the encrypted notification under its own privacy policy. Turning them off deletes that browser's address.",
         "If you buy CRYPY Pro or scan credits, CRYPY stores the payment: which product, the network and coin, the amount, the paying wallet and the transaction hash, which is public on the blockchain anyway. Limits for visitors are counted per day under a one-way code made from the network address and the date, which can't be turned back into the address and changes every day; these counts are deleted after 7 days.",
         "While signed in, you can download everything CRYPY holds about your account, or delete your account, which removes all of it at once. Database backups are kept for 14 days, so deleted data also disappears from them within that time. An encrypted copy of each backup is stored with Cloudflare; only CRYPY holds the key that opens it. Payment records are kept after an account is deleted, without the link to the account, because they are needed for bookkeeping.",
         "Like most websites, CRYPY's server and Cloudflare keep technical logs (IP address, page requested, time and browser type) to keep the site secure and working, for example to enforce request limits. CRYPY's server logs are kept for about two weeks.",
@@ -6158,7 +6158,7 @@
       "whereTitle": "Where alerts go",
       "accountTitle": "Your account",
       "signedInAs": "Signed in as",
-      "accountText": "with a signed message: no password, no email. CRYPY stores your wallet address, your watchlist, your Telegram chat id, your alert history and, if you choose, your portfolio list.",
+      "accountText": "with a signed message: no password, no email. CRYPY stores your wallet address, your watchlist, your Telegram chat id, your alert history and, if you choose, your portfolio list. If you turn on browser notifications, also each of those browsers' push address.",
       "signOut": "Sign out",
       "download": "Download my data",
       "deleteAccount": "Delete account",
@@ -6243,7 +6243,20 @@
       "importNotNow": "Not now",
       "morePro": "Your watchlist is full for your plan. CRYPY Pro watches up to 50 items.",
       "seePro": "See CRYPY Pro",
-      "checkedHourly": "Alerts are sent at most once an hour on your plan. Pro sends them as soon as they are found."
+      "checkedHourly": "Alerts are sent at most once an hour on your plan. Pro sends them as soon as they are found.",
+      "pushTitle": "Browser notifications",
+      "pushText": "Get your alerts as notifications from this browser, even when CRYPY isn't open. Your browser asks for permission first; you can turn them off any time.",
+      "pushOn": "Turn on in this browser",
+      "pushOff": "Turn off in this browser",
+      "pushActive": "On in this browser: alerts appear as notifications.",
+      "pushTest": "Send test",
+      "pushTestSent": "Test notification sent. It can take a few seconds to appear.",
+      "pushBrowsers": "Browsers with notifications on for your account: {count}",
+      "pushDenied": "Notifications are blocked for this site in your browser's settings. Allow them there, then reload this page.",
+      "pushUnsupported": "This browser can't show notifications from websites. On iPhone and iPad, add CRYPY to your Home Screen first.",
+      "pushError": "Notifications couldn't be changed just now. Try again in a minute.",
+      "pushFull": "Notifications are already on in 10 browsers for your account. Turn them off in one of them first.",
+      "pushPrivacy": "Each notification is encrypted for this browser; the browser maker's push service only passes it on."
     },
     "tokenWatch": {
       "title": "Followed tokens",

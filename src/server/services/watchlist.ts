@@ -17,7 +17,16 @@ import {
   watchOnlyDefaults,
 } from "@/lib/watchlist/rules";
 import { type Db, getDb } from "@/server/db/client";
-import { accounts, alerts, portfolios, scanLists, sessions, users, watchItems } from "@/server/db/schema";
+import {
+  accounts,
+  alerts,
+  portfolios,
+  pushSubscriptions,
+  scanLists,
+  sessions,
+  users,
+  watchItems,
+} from "@/server/db/schema";
 
 /** A person's watchlist (M8). Every query is scoped to the signed-in user's id. */
 type Row = typeof watchItems.$inferSelect;
@@ -164,6 +173,14 @@ export async function exportAccount(userId: string, db?: Db) {
     telegram: user?.telegramChatId
       ? { chatId: user.telegramChatId, username: user.telegramUsername, linkedAt: user.telegramLinkedAt?.toISOString() }
       : null,
+    // Browser notifications (F-225): where each browser receives them. The browser's encryption secret isn't included.
+    browserNotifications: (
+      await database.select().from(pushSubscriptions).where(eq(pushSubscriptions.userId, userId))
+    ).map((p) => ({
+      pushAddress: p.endpoint,
+      addedAt: p.createdAt.toISOString(),
+      lastSentAt: p.lastSentAt?.toISOString() ?? null,
+    })),
     quietHours: user ? { on: user.quietOn, start: user.quietStart, end: user.quietEnd, timeZone: user.timeZone } : null,
     alerts: (await database.select().from(alerts).where(eq(alerts.userId, userId)).orderBy(desc(alerts.createdAt))).map(
       (a) => ({
@@ -180,7 +197,8 @@ export async function exportAccount(userId: string, db?: Db) {
   };
 }
 
-/** Deletes the person and everything linked to them (wallets, sessions, watchlist, Telegram link, alert history,
+/** Deletes the person and everything linked to them (wallets, sessions, watchlist, Telegram link, notification
+ * browsers, alert history,
  * synced portfolio: ON DELETE CASCADE). */
 export async function deleteAccount(userId: string, db?: Db): Promise<void> {
   const database = db ?? (await getDb());

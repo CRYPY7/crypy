@@ -150,6 +150,25 @@ const schema = z.object({
    * API or background job offers or reads them. Only these two tools ever see test networks, even when on.
    */
   TOKEN_CREATOR_TESTNETS: z.enum(["on", "off"]).default("off"),
+  /**
+   * Browser notifications for watchlist alerts (Web Push, F-225). A key pair made once with `node scripts/vapid-keys.mjs`
+   * (base64url: public = 65-byte P-256 point, private = 32 bytes). Both empty: the option isn't offered. Push services
+   * (Google, Mozilla, Apple, Microsoft) are free; payloads are end-to-end encrypted to the browser.
+   */
+  VAPID_PUBLIC_KEY: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{86,88}$/, "VAPID_PUBLIC_KEY looks malformed")
+    .optional(),
+  VAPID_PRIVATE_KEY: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{42,44}$/, "VAPID_PRIVATE_KEY looks malformed")
+    .optional(),
+  /** Contact for push services (mailto: or https:); defaults to the site's address. */
+  VAPID_SUBJECT: z
+    .string()
+    .regex(/^(mailto:[^\s@]+@[^\s@]+|https:\/\/\S+)$/, "VAPID_SUBJECT must be mailto: or https:")
+    .max(200)
+    .optional(),
 });
 
 const parsed = schema.safeParse({
@@ -183,6 +202,9 @@ const parsed = schema.safeParse({
   SAFE_API_KEY: process.env.SAFE_API_KEY || undefined,
   TOKEN_CREATOR_EXPLORER_VERIFY: process.env.TOKEN_CREATOR_EXPLORER_VERIFY || undefined,
   TOKEN_CREATOR_TESTNETS: process.env.TOKEN_CREATOR_TESTNETS || undefined,
+  VAPID_PUBLIC_KEY: process.env.VAPID_PUBLIC_KEY || undefined,
+  VAPID_PRIVATE_KEY: process.env.VAPID_PRIVATE_KEY || undefined,
+  VAPID_SUBJECT: process.env.VAPID_SUBJECT || undefined,
 });
 
 if (!parsed.success) {

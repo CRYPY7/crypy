@@ -104,3 +104,45 @@ export function telegramTest(site: URL): { html: string; buttons: TelegramButton
     site,
   );
 }
+
+/**
+ * Browser notifications (F-225): the same alert as a short title and body, and a link on CRYPY's own site (the service
+ * worker opens only same-site paths). English, like the Telegram messages.
+ */
+export interface PushMessage {
+  title: string;
+  body: string;
+  /** Path on CRYPY, with the language prefix. */
+  url: string;
+  /** Same tag: a newer notification replaces the older one in the browser's list. */
+  tag: string;
+}
+
+const clip = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
+
+export function pushAlert(alert: AlertRecord): PushMessage {
+  return {
+    title: clip(`${ICON[alert.kind]} ${alert.title}`, 120),
+    body: clip(alert.details.summary || alert.details.lines[0] || "", 240),
+    url: `/en${alert.details.path}`,
+    tag: `crypy-${alert.kind}-${alert.details.path}`.slice(0, 120),
+  };
+}
+
+export function pushDigest(alerts: AlertRecord[]): PushMessage {
+  const shown = alerts.slice(0, 3).map((a) => a.title);
+  const more = alerts.length - shown.length;
+  return {
+    title: `🔔 ${alerts.length} alerts while you were away`,
+    body: clip(more > 0 ? `${shown.join(" · ")} · …and ${more} more.` : shown.join(" · "), 240),
+    url: "/en/tools/watchlist",
+    tag: "crypy-digest",
+  };
+}
+
+export const pushTest: PushMessage = {
+  title: "Test alert from CRYPY",
+  body: "Alerts for your watchlist will appear like this. CRYPY never asks you to connect a wallet or sign here.",
+  url: "/en/tools/watchlist",
+  tag: "crypy-test",
+};

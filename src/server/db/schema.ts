@@ -111,6 +111,27 @@ export const telegramLinkCodes = pgTable(
 );
 
 /**
+ * Browser notification subscriptions (Web Push, F-225): one row per browser that turned alerts on. The endpoint is a
+ * push service address (checked against the known services before it is stored or used); p256dh and auth are the
+ * browser's public encryption key and secret, so only that browser can read a notification.
+ */
+export const pushSubscriptions = pgTable(
+  "push_subscriptions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    endpoint: text("endpoint").notNull().unique(),
+    p256dh: text("p256dh").notNull(),
+    auth: text("auth").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    lastSentAt: timestamp("last_sent_at", { withTimezone: true }),
+  },
+  (t) => [index("push_subscriptions_user_idx").on(t.userId)],
+);
+
+/**
  * Alert history (Recent alerts). `dedupeKey` makes each event alert once even when the checker sees it twice.
  * `status`: queued (quiet hours or not sent yet), sent, failed, or no-channel (Telegram not connected).
  * Kept 90 days.
@@ -557,6 +578,7 @@ export const schema = {
   signInNonces,
   watchItems,
   telegramLinkCodes,
+  pushSubscriptions,
   alerts,
   tokenChecks,
   healthChecks,

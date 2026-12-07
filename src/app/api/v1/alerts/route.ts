@@ -3,6 +3,7 @@ import { currentUser } from "@/server/auth/request";
 import { checkerStatus } from "@/server/alerts/checker";
 import { readWorkerStatus } from "@/server/worker-status";
 import { listAlerts } from "@/server/alerts/store";
+import { browserCount, pushKeys } from "@/server/push/store";
 import { serverEnv } from "@/server/env";
 import { fail, ok } from "@/server/http/response";
 import { accountLimiter, clientKey } from "@/server/rate-limit";
@@ -32,6 +33,10 @@ export async function GET(request: NextRequest) {
         settings,
         alerts,
         bot: { available: Boolean(bot?.username), username: bot?.username ?? null },
+        // Browser notifications (F-225): offered only when the server has its VAPID keys.
+        push: pushKeys()
+          ? { available: true, publicKey: pushKeys()!.publicKey, browsers: await browserCount(user.userId) }
+          : { available: false, publicKey: null, browsers: 0 },
         // Which chains the checker could search in its last round (the page names any it couldn't).
         // The worker service reports it (S4: another process); this process's own memory when they're one process.
         checker: {

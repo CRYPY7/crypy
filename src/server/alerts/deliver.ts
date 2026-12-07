@@ -1,11 +1,20 @@
 import "server-only";
 import { and, asc, eq, inArray, max } from "drizzle-orm";
 import { siteUrl } from "@/config/env";
-import { MAX_SINGLE, telegramAlert, telegramDigest, type AlertRecord } from "@/lib/alerts/format";
+import {
+  MAX_SINGLE,
+  pushAlert,
+  pushDigest,
+  telegramAlert,
+  telegramDigest,
+  type AlertRecord,
+} from "@/lib/alerts/format";
 import { isQuietNow } from "@/lib/alerts/quiet";
 import { LIMITS, tierOf } from "@/lib/plans/plans";
 import { getDb, type Db } from "@/server/db/client";
 import { alerts, users, watchItems } from "@/server/db/schema";
+import { type PushSend, defaultPushSend, pushToUser } from "@/server/push/deliver";
+import { browserCount } from "@/server/push/store";
 import { unlinkTelegramUser } from "@/server/services/telegram";
 import {
   TelegramBlockedError,
@@ -24,8 +33,9 @@ type Send = (chatId: string, html: string, buttons: InlineButton[][]) => Promise
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
- * Sends waiting alerts. Per person: nothing during quiet hours (they wait); muted items are skipped; more than
- * MAX_SINGLE waiting alerts go out as one summary; without Telegram connected they stay in the history only.
+ * Sends waiting alerts to Telegram and to the browsers the person turned on (F-225). Per person: nothing during quiet
+ * hours (they wait); muted items are skipped; more than MAX_SINGLE waiting alerts go out as one summary; with neither
+ * channel they stay in the history only. An alert counts as sent when at least one channel took it.
  * Free accounts (owner decision 2026-12-05): at most one round of messages per `watchEveryMinutes` (hourly); alerts
  * found in between wait and go out together. Pro: as soon as found.
  */
@@ -34,6 +44,7 @@ export async function deliverQueued(
   db?: Db,
   send: Send = sendTelegramMessage,
   gapMs = PER_CHAT_GAP_MS,
+  push: PushSend | null = defaultPushSend(),
 ): Promise<{ sent: number; held: number }> {
   const database = db ?? (await getDb());
   const queued = await database
@@ -63,7 +74,9 @@ export async function deliverQueued(
     await mark(mutedIds, "muted");
     const live = rows.filter((r) => !r.muted);
     if (live.length === 0) continue;
-    if (!user.telegramChatId || !telegramConfigured()) {
+    const hasTelegram = Boolean(user.telegramChatId) && telegramConfigured();
+    const hasBrowser = push !== null && (await browserCount(user.id, database)) > 0;
+    if (!hasTelegram && !hasBrowser) {
       await mark(
         live.map((r) => r.alert.id),
         "no-channel",
@@ -93,10 +106,46 @@ export async function deliverQueued(
       title: r.alert.title,
       details: r.alert.details as unknown as AlertRecord["details"],
     }));
+    // Browsers first: one notification per alert, or one summary.
+    const pushed = hasBrowser
+      ? await pushToUser(
+          user.id,
+          records.length > MAX_SINGLE
+            ? [{ message: pushDigest(records), urgency: "normal" as const }]
+            : records.map((r) => ({
+                message: pushAlert(r),
+                urgency: r.severity === "danger" ? ("high" as const) : ("normal" as const),
+              })),
+          database,
+          now,
+          push,
+        )
+      : "none";
+    if (!hasTelegram) {
+      if (pushed === "sent") {
+        await mark(
+          live.map((r) => r.alert.id),
+          "sent",
+        );
+        sent += live.length;
+      } else if (pushed === "none") {
+        await mark(
+          live.map((r) => r.alert.id),
+          "no-channel",
+        );
+      } else {
+        // Push services unreachable: try again next round, until the alert is a day old.
+        const stale = live
+          .filter((r) => now.getTime() - r.alert.createdAt.getTime() > GIVE_UP_MS)
+          .map((r) => r.alert.id);
+        await mark(stale, "failed");
+      }
+      continue;
+    }
     try {
       if (records.length > MAX_SINGLE) {
         const digest = telegramDigest(records, siteUrl);
-        await send(user.telegramChatId, digest.html, digest.buttons);
+        await send(user.telegramChatId!, digest.html, digest.buttons);
         await mark(
           live.map((r) => r.alert.id),
           "sent",
@@ -106,7 +155,7 @@ export async function deliverQueued(
       }
       for (const [i, record] of records.entries()) {
         const message = telegramAlert(record, siteUrl);
-        await send(user.telegramChatId, message.html, message.buttons);
+        await send(user.telegramChatId!, message.html, message.buttons);
         await mark([live[i]!.alert.id], "sent");
         sent += 1;
         if (i < records.length - 1) await sleep(gapMs);
@@ -117,7 +166,13 @@ export async function deliverQueued(
         await unlinkTelegramUser(user.id, database);
         await mark(
           live.map((r) => r.alert.id),
-          "no-channel",
+          pushed === "sent" ? "sent" : "no-channel",
+        );
+      } else if (pushed === "sent") {
+        // A browser has them: don't send them to the browsers again next round.
+        await mark(
+          live.filter((r) => r.alert.status === "queued").map((r) => r.alert.id),
+          "sent",
         );
       } else {
         // Telegram unreachable: try again next round, until the alert is a day old.
