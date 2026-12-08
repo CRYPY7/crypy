@@ -38,6 +38,8 @@ import { explorerLink, resolveAddressPage } from "@/server/services/lookups";
 import { type AddressOverview, cachedAddressOverview } from "@/server/services/overview";
 import { observe } from "@/server/outcomes/record";
 import { classifyOverview } from "@/lib/outcomes/classify";
+import { parseTronAddress } from "@/lib/chains/tron-address";
+import { TronAddressContent } from "@/components/entity/tron-address";
 
 type Props = PageProps<"/[locale]/address/[address]">;
 
@@ -102,6 +104,16 @@ async function AddressContent({
   const access = await pageAccess();
   if (access !== "ok")
     return <Notice tone="warning">{t(access === "crawler" ? "entity.crawler" : "entity.rateLimited")}</Notice>;
+
+  // A Tron address (step 1) has its own page: none of the EVM sections below apply to it.
+  const tronAddress = parseTronAddress(decodeURIComponent(address));
+  if (tronAddress) {
+    if (tronAddress.checksumValid === false) return <Notice tone="danger">{t("entity.tron.badChecksum")}</Notice>;
+    const { check } = await pageDeepCheck(`address:${tronAddress.normalized}`);
+    if (!check.ok)
+      return <DailyLimitNotice locale={locale} tier={check.tier} perDay={check.perDay} hours={check.hours} />;
+    return <TronAddressContent address={tronAddress.normalized} locale={locale} />;
+  }
 
   const result = await resolveAddressPage(address);
   if (result.status === "bad-checksum") {

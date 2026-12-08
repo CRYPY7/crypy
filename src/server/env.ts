@@ -32,6 +32,16 @@ const schema = z.object({
   OPTIMISM_RPC_URLS: urlList,
   AVALANCHE_RPC_URLS: urlList,
   LINEA_RPC_URLS: urlList,
+  /** Tron (step 1): extra free Tron JSON-RPC endpoints (https URLs ending in /jsonrpc), tried after Alchemy. */
+  TRON_RPC_URLS: urlList,
+  /**
+   * Tron (step 1): optional free TronGrid key (trongrid.io), sent only to api.trongrid.io in the TRON-PRO-API-KEY
+   * header. Without it TronGrid is strictly rate-limited and CRYPY falls back to reading common tokens one by one.
+   */
+  TRONGRID_API_KEY: z
+    .string()
+    .regex(/^[A-Za-z0-9-]{16,64}$/, "TRONGRID_API_KEY looks malformed")
+    .optional(),
   /**
    * Alchemy plan and budget (server/chains/evm/alchemy-plan.ts). Pay As You Go (owner, 2026-12-08): a monthly spend
    * budget in USD at Alchemy's price per million compute units gives the month's units. The free plan: 30M units a
@@ -191,6 +201,8 @@ const parsed = schema.safeParse({
   ALCHEMY_PLAN: process.env.ALCHEMY_PLAN || undefined,
   ALCHEMY_MONTHLY_BUDGET_USD: process.env.ALCHEMY_MONTHLY_BUDGET_USD || undefined,
   ALCHEMY_USD_PER_MILLION_CU: process.env.ALCHEMY_USD_PER_MILLION_CU || undefined,
+  TRON_RPC_URLS: process.env.TRON_RPC_URLS || undefined,
+  TRONGRID_API_KEY: process.env.TRONGRID_API_KEY || undefined,
   ALCHEMY_MONTHLY_CU: process.env.ALCHEMY_MONTHLY_CU || undefined,
   ALCHEMY_DAILY_CU: process.env.ALCHEMY_DAILY_CU || undefined,
   ALCHEMY_CU_PER_SECOND: process.env.ALCHEMY_CU_PER_SECOND || undefined,

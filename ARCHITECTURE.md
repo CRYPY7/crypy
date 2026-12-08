@@ -73,7 +73,7 @@ Scope: V1 = 8 tools delivered through a search-first, entity-centric product on 
 ### 3.1 Identifiers
 
 ```ts
-type ChainId = `${string}:${string}`; // CAIP-2: 'eip155:1', 'eip155:56', 'solana:5eykt4Us…', 'bip122:000000000019d6689c085ae165831e93', 'tron:0x2b6653dc'
+type ChainId = `${string}:${string}`; // CAIP-2: 'eip155:1', 'eip155:56', 'solana:5eykt4Us…', 'bip122:000000000019d6689c085ae165831e93', 'tron:728126428'
 type AccountId = `${ChainId}:${string}`; // CAIP-10: 'eip155:56:0xabc…'
 type AssetId = `${ChainId}/${string}:${string}`; // CAIP-19: 'eip155:1/erc20:0xa0b8…', 'eip155:1/slip44:60' (native)
 type ChainKey = "ethereum" | "bsc" | string; // human slug used in URLs
@@ -134,6 +134,14 @@ interface ChainConfig {
 ```
 
 Adding an EVM chain = one config file. Adding a non-EVM chain = adapter (once per family) + config.
+
+**First non-EVM family: Tron (step 1, 2026-12-08, read-only; `docs/TRON-STEP-1-PLAN.md`).** `ChainConfig`, `ChainKey`
+and `liveChains` stay EVM-only, so EVM tools and pickers never see Tron. `TronChainConfig` (config/tron.ts) and the
+union `Network` / `NetworkKey` (config/networks.ts) cover both families; `BaseFamilyAdapter` and the lookup types are
+generic over the chain key. The search resolver runs over `server/chains/families.ts` (every family, live networks only);
+EVM tools keep `server/chains/registry.ts`. Tron reads: contract calls over Tron's JSON-RPC with the 20-byte hex form of
+an address, accounts and transactions over Tron's HTTP API, lists over TronGrid's free index. Tron pages: address
+(Overview and Approvals tabs), transaction (`?chain=tron`), token (`/token/tron/T…`, no Market tab).
 
 ### 3.4 Universal search resolver (family-aware)
 
@@ -286,7 +294,7 @@ crypy/
 │  │  └─ format/amount.ts                          # BigInt amount formatting
 │  ├─ server/                                      # server-only
 │  │  ├─ env.ts · page-guard.ts · rate-limit.ts · http/response.ts
-│  │  ├─ chains/{registry.ts, evm/adapter.ts}      # later: tron/, solana/, bitcoin/, ton/ …
+│  │  ├─ chains/{registry.ts, families.ts, evm/, tron/}  # tron/: step 1 read-only (TRON-STEP-1-PLAN.md); later: solana/ …
 │  │  ├─ prices/defillama.ts
 │  │  └─ services/{resolve.ts, lookups.ts}         # resolver is pure (registry injected) → unit-testable
 │  ├─ components/{entity, seo, search, layout, tools, ui}   # tools/tool-page.tsx: shared tool page

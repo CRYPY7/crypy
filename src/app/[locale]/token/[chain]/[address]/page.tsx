@@ -5,6 +5,8 @@ import { EntitySkeleton } from "@/components/entity/entity-parts";
 import { TokenContent } from "@/components/entity/token-page";
 import { getChain } from "@/config/chains";
 import { cachedTokenLookup } from "@/server/services/lookups";
+import { isTronAddress } from "@/lib/chains/tron-address";
+import { cachedTronToken } from "@/server/services/tron";
 
 type Props = PageProps<"/[locale]/token/[chain]/[address]">;
 
@@ -13,10 +15,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const chain = getChain(chainKey);
   const t = await getTranslations();
   const lookup = chain ? await cachedTokenLookup(chain.key, address).catch(() => null) : null;
-  const symbol = lookup?.token?.symbol || t("entity.token.unnamed");
+  const tron = chainKey === "tron" && isTronAddress(address) ? await cachedTronToken(address).catch(() => null) : null;
+  const symbol = (lookup?.token ?? tron?.token)?.symbol || t("entity.token.unnamed");
   // Token pages become indexable for curated tokens in M5; until then none are indexed.
   return {
-    title: t("entity.token.metaTitle", { symbol, chain: chain ? t(`chains.${chain.key}`) : chainKey }),
+    title: t("entity.token.metaTitle", {
+      symbol,
+      chain: chain || tron ? t(`chains.${chain?.key ?? "tron"}`) : chainKey,
+    }),
     robots: { index: false, follow: false },
     // F-237: the security card is the link's preview image on X and Telegram.
     ...(chain && /^0x[0-9a-fA-F]{40}$/.test(address)

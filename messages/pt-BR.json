@@ -71,7 +71,7 @@
       "ens": "Nome ENS"
     },
     "result": {
-      "invalid": "Isso não parece um endereço, nome ENS ou hash de transação. Endereços começam com 0x e têm 40 caracteres depois; hashes de transação têm 64; nomes ENS terminam em .eth.",
+      "invalid": "Isso não parece um endereço, nome ENS ou hash de transação. Endereços começam com 0x e têm 40 caracteres depois; hashes de transação têm 64; nomes ENS terminam em .eth. Endereços da Tron começam com T e têm 34 caracteres.",
       "empty": "Cole primeiro um endereço, nome ENS ou hash de transação.",
       "bad-checksum": "Este endereço não confere com o checksum, então provavelmente um caractere foi alterado ou digitado errado. Copie de novo da fonte original e nunca envie fundos para ele.",
       "not-found-tx": "Não encontramos esta transação em nenhuma rede compatível. Ela pode estar em outra rede ou ainda não ter sido transmitida.",
@@ -3304,7 +3304,8 @@
     "polygon": "Polygon",
     "optimism": "Optimism",
     "avalanche": "Avalanche",
-    "linea": "Linea"
+    "linea": "Linea",
+    "tron": "Tron"
   },
   "entity": {
     "copy": "Copiar",
@@ -5640,6 +5641,87 @@
       "otherPair": "Não tem stablecoin nem moeda embrulhada, então a CRYPY não consegue testá-lo em dólares.",
       "note": "Lido diretamente da blockchain. Só são encontrados pools com negociações recentes; pools da Balancer v3 ainda não são lidos. Qualquer pessoa pode criar um pool na Balancer e escolher o nome.",
       "pro": "Mais {count} pools não mostrados. O Pro lista até {pro}."
+    },
+    "tron": {
+      "badChecksum": "Este endereço Tron tem um erro de digitação: os últimos caracteres não combinam com o resto (a soma de verificação falha). Confira e cole de novo.",
+      "unavailable": "Não foi possível ler a Tron agora. Tente de novo em um minuto.",
+      "notActivated": "A Tron ainda não ativou este endereço: ele nunca recebeu TRX nem nenhum token, então não tem nada.",
+      "note": "Lido diretamente da blockchain Tron. Na Tron, a CRYPY mostra saldos, transações e tokens; verificações de segurança de tokens, atividade e portfólio ainda não estão disponíveis na Tron.",
+      "resources": {
+        "title": "Staking e recursos",
+        "staked": "TRX em staking",
+        "unstaking": "Saindo do staking",
+        "energy": "Energia",
+        "bandwidth": "Largura de banda",
+        "usedOf": "{used} usados de {limit}",
+        "note": "Energia e largura de banda pagam as transações na Tron. TRX em staking dá mais de ambos; sem o suficiente, as taxas são pagas em TRX."
+      },
+      "tx": {
+        "details": "Detalhes",
+        "contract": "Contrato chamado",
+        "method": "Função",
+        "amount": "Quantidade de TRX",
+        "trc10": "{amount} unidades do token TRC-10 #{id}",
+        "failed": "A Tron interrompeu esta transação ({reason}). Nada do que ela tentou fazer aconteceu, mas a taxa foi paga mesmo assim.",
+        "pending": "Esta transação ainda não está em um bloco. Esta página se atualiza sozinha.",
+        "approvalNote": "Uma permissão de gasto deixa o autorizado mover estes tokens da carteira do dono sem pedir de novo, até ser removida.",
+        "note": "Lido diretamente da blockchain da Tron. TRX movidos dentro de contratos (transferências internas) e transferências de NFT ainda não são mostrados.",
+        "types": {
+          "TransferContract": "Transferência de TRX",
+          "TransferAssetContract": "Transferência de token TRC-10",
+          "TriggerSmartContract": "Chamada de contrato",
+          "CreateSmartContract": "Implantação de contrato",
+          "FreezeBalanceV2Contract": "Fazer staking de TRX",
+          "UnfreezeBalanceV2Contract": "Tirar TRX do staking",
+          "WithdrawExpireUnfreezeContract": "Sacar TRX tirados do staking",
+          "DelegateResourceContract": "Delegar energia ou largura de banda",
+          "UnDelegateResourceContract": "Recuperar energia ou largura de banda delegada",
+          "VoteWitnessContract": "Votar em Super Representantes",
+          "WithdrawBalanceContract": "Resgatar recompensas de votação",
+          "AccountCreateContract": "Ativar uma conta",
+          "other": "Transação da Tron ({type})"
+        },
+        "fee": {
+          "title": "Custo",
+          "burned": "TRX queimados (taxa)",
+          "energy": "Energia usada",
+          "energyStaked": "Energia do staking do remetente",
+          "energyByContract": "Energia paga pelo dono do contrato",
+          "energyBurned": "TRX queimados por energia",
+          "bandwidth": "Largura de banda usada",
+          "bandwidthBurned": "TRX queimados por largura de banda",
+          "note": "Na Tron, as transações são pagas com energia e largura de banda. Quando o remetente não tem o suficiente, TRX são queimados no lugar."
+        }
+      },
+      "token": {
+        "price": "Preço",
+        "stablecoin": "(stablecoin, contada como $1)",
+        "fromPool": "(da {dex}, pool com {depth} no lado de cotação)",
+        "noPrice": "Sem preço: nenhum pool da SunSwap v2 deste token tem pelo menos $5,000.",
+        "noChecksTitle": "As verificações de segurança de tokens ainda não estão disponíveis na Tron",
+        "noChecks": "A CRYPY ainda não verifica tokens da Tron quanto a honeypots, taxas, poderes do dono ou holders. Esta página mostra apenas o que o contrato diz sobre si mesmo, então não diz nada sobre se o token é confiável.",
+        "note": "Lido diretamente da blockchain da Tron. Nome, símbolo, casas decimais e fornecimento vêm do próprio contrato do token."
+      },
+      "approvals": {
+        "intro": "Permissões de gasto que esta carteira deu na Tron. Uma permissão deixa o autorizado mover esse token desta carteira sem pedir de novo, até ser removida.",
+        "coverageComplete": "Todas as transações enviadas por esta carteira foram verificadas",
+        "coveragePartial": "Só as transações mais recentes foram verificadas",
+        "searched": "Foram verificadas {count, plural, one {a # transação mais recente} other {as # transações mais recentes}} enviadas por esta carteira.",
+        "complete": "São todas, então cada permissão que ela deu foi conferida.",
+        "partial": "Transações mais antigas não foram verificadas, então permissões antigas podem faltar nesta lista.",
+        "proMore": "O Pro verifica até {count} transações.",
+        "unlimitedTitle": "{count, plural, one {# permissão ilimitada} other {# permissões ilimitadas}}",
+        "unlimitedText": "Uma permissão ilimitada deixa o autorizado mover todo esse token desta carteira, agora e depois. Remova as permissões de que você não precisa mais.",
+        "noneComplete": "Nenhuma permissão de gasto aberta foi encontrada.",
+        "nonePartial": "Nenhuma permissão de gasto aberta foi encontrada nestas transações.",
+        "lastChanged": "Última alteração: {date}",
+        "closed": "{count, plural, one {# permissão encontrada} other {# permissões encontradas}} nestas transações já {count, plural, one {está fechada} other {estão fechadas}} (usadas ou removidas).",
+        "unread": "{count, plural, one {# permissão não pôde} other {# permissões não puderam}} ser lidas agora e não são mostradas. Tente de novo em um minuto.",
+        "pairsCut": "Esta carteira alterou permissões para mais de {count} pares de token e autorizado; só os {count} mais recentes foram conferidos.",
+        "revokeTitle": "Como remover uma permissão",
+        "revoke": "A CRYPY ainda não remove permissões na Tron. Para remover uma, use sua carteira Tron (por exemplo a TronLink) ou a página de aprovações da Tronscan para esta carteira e defina a permissão como zero. Você assina isso na sua carteira.",
+        "note": "Encontrado a partir das transações enviadas por esta carteira; cada valor é lido ao vivo do contrato do token. Permissões de NFT (TRC-721) ainda não são mostradas."
+      }
     }
   },
   "wallet": {

@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
 import type { Locale } from "@/i18n/locales";
-import { classifySearch } from "@/lib/search/classify";
+import { classifySearch, isAddressKind } from "@/lib/search/classify";
 import { formatAmount } from "@/lib/format/amount";
 import { localePath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
@@ -116,7 +116,7 @@ export function UniversalSearch({
   const earlyLookup = useRef<{ q: string; response: Promise<ResolveResponse> } | null>(null);
   useEffect(() => {
     const local = classifySearch(value);
-    if (local.kind !== "evm-address" || earlyLookup.current?.q === local.value) return;
+    if (!isAddressKind(local.kind) || earlyLookup.current?.q === local.value) return;
     const timer = setTimeout(() => {
       const response = fetch(`/api/v1/search/resolve?q=${encodeURIComponent(local.value)}`).then(
         (r) => r.json() as Promise<ResolveResponse>,
@@ -152,7 +152,7 @@ export function UniversalSearch({
       return;
     }
     // A transaction hash opens its page at once; the page finds the chain (R2 instant search).
-    if (local.kind === "evm-tx") {
+    if (local.kind === "evm-tx" || local.kind === "tron-tx") {
       router.push(localePath(locale, `/tx/${local.value}`));
       setState({ kind: "idle" });
       return;
@@ -171,7 +171,7 @@ export function UniversalSearch({
             ).json()) as ResolveResponse);
       // No chain answered: an address still opens its page, which shows saved readings (stabilization S2).
       const offline = (!body.ok && body.error?.code === "UPSTREAM_UNAVAILABLE") || body.data?.status === "unavailable";
-      if (offline && local.kind === "evm-address") {
+      if (offline && isAddressKind(local.kind)) {
         router.push(localePath(locale, `/address/${local.value}`));
         setState({ kind: "idle" });
         return;
@@ -188,7 +188,13 @@ export function UniversalSearch({
       const data = body.data;
       if (data.status === "bad-checksum") {
         // Looking an address up is harmless; the lowercase form carries no checksum. Sending funds is not.
-        return setState({ kind: "message", key: "bad-checksum", tone: "danger", lowercase: local.value.toLowerCase() });
+        // A Tron address has no lowercase form: a failed checksum is a typo.
+        return setState({
+          kind: "message",
+          key: "bad-checksum",
+          tone: "danger",
+          lowercase: local.kind === "evm-address" ? local.value.toLowerCase() : undefined,
+        });
       }
       if (data.status === "invalid") return setState({ kind: "message", key: "invalid", tone: "warning" });
       if (data.status === "not-found") return setState({ kind: "message", key: "not-found-tx", tone: "warning" });

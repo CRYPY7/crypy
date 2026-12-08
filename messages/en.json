@@ -71,7 +71,7 @@
       "ens": "ENS name"
     },
     "result": {
-      "invalid": "This doesn't look like an address, ENS name or transaction hash. Addresses start with 0x and have 40 characters after it; transaction hashes have 64; ENS names end in .eth.",
+      "invalid": "This doesn't look like an address, ENS name or transaction hash. Addresses start with 0x and have 40 characters after it; transaction hashes have 64; ENS names end in .eth. Tron addresses start with T and have 34 characters.",
       "empty": "Paste an address, ENS name or transaction hash first.",
       "bad-checksum": "This address doesn't match its checksum, so a character was probably changed or mistyped. Copy it again from the original source, and never send funds to it.",
       "not-found-tx": "We couldn't find this transaction on any supported network. It may be on another network, or not broadcast yet.",
@@ -3431,7 +3431,8 @@
     "polygon": "Polygon",
     "optimism": "Optimism",
     "avalanche": "Avalanche",
-    "linea": "Linea"
+    "linea": "Linea",
+    "tron": "Tron"
   },
   "entity": {
     "copy": "Copy",
@@ -5767,6 +5768,87 @@
       "otherPair": "Holds no stablecoin or wrapped coin, so CRYPY can't test it in US dollars.",
       "note": "Read directly from the blockchain. Only pools with recent trades are found; Balancer v3 pools aren't read yet. Anyone can create a Balancer pool and choose its name.",
       "pro": "{count} more pools not shown. Pro lists up to {pro}."
+    },
+    "tron": {
+      "badChecksum": "This Tron address has a typo: its last characters don't match the rest (the checksum fails). Check it and paste it again.",
+      "unavailable": "Tron couldn't be read right now. Try again in a minute.",
+      "notActivated": "Tron hasn't activated this address yet: it has never received TRX or a token, so it holds nothing.",
+      "note": "Read directly from the Tron blockchain. On Tron, CRYPY shows balances, transactions and tokens; token security checks, activity and the portfolio aren't available on Tron yet.",
+      "resources": {
+        "title": "Staking and resources",
+        "staked": "Staked TRX",
+        "unstaking": "Being unstaked",
+        "energy": "Energy",
+        "bandwidth": "Bandwidth",
+        "usedOf": "{used} used of {limit}",
+        "note": "Energy and bandwidth pay for transactions on Tron. Staked TRX gives more of both; without enough, fees are paid in TRX."
+      },
+      "tx": {
+        "details": "Details",
+        "contract": "Contract called",
+        "method": "Function",
+        "amount": "TRX amount",
+        "trc10": "{amount} units of TRC-10 token #{id}",
+        "failed": "Tron stopped this transaction ({reason}). Nothing it tried to do happened, but the fee was still paid.",
+        "pending": "This transaction isn't in a block yet. This page refreshes on its own.",
+        "approvalNote": "A spending permission lets the spender move these tokens from the owner's wallet without asking again, until it is removed.",
+        "note": "Read directly from the Tron blockchain. TRX moved inside contracts (internal transfers) and NFT transfers aren't shown yet.",
+        "types": {
+          "TransferContract": "TRX transfer",
+          "TransferAssetContract": "TRC-10 token transfer",
+          "TriggerSmartContract": "Contract call",
+          "CreateSmartContract": "Contract deployment",
+          "FreezeBalanceV2Contract": "Stake TRX",
+          "UnfreezeBalanceV2Contract": "Unstake TRX",
+          "WithdrawExpireUnfreezeContract": "Withdraw unstaked TRX",
+          "DelegateResourceContract": "Delegate energy or bandwidth",
+          "UnDelegateResourceContract": "Take back delegated energy or bandwidth",
+          "VoteWitnessContract": "Vote for Super Representatives",
+          "WithdrawBalanceContract": "Claim voting rewards",
+          "AccountCreateContract": "Activate an account",
+          "other": "Tron transaction ({type})"
+        },
+        "fee": {
+          "title": "Cost",
+          "burned": "TRX burned (fee)",
+          "energy": "Energy used",
+          "energyStaked": "Energy from the sender's staking",
+          "energyByContract": "Energy paid by the contract's owner",
+          "energyBurned": "TRX burned for energy",
+          "bandwidth": "Bandwidth used",
+          "bandwidthBurned": "TRX burned for bandwidth",
+          "note": "On Tron, transactions are paid with energy and bandwidth. When the sender doesn't have enough, TRX is burned instead."
+        }
+      },
+      "token": {
+        "price": "Price",
+        "stablecoin": "(stablecoin, counted as $1)",
+        "fromPool": "(from {dex}, pool with {depth} on its quote side)",
+        "noPrice": "No price: no SunSwap v2 pool for this token holds at least $5,000.",
+        "noChecksTitle": "Token security checks aren't available on Tron yet",
+        "noChecks": "CRYPY doesn't check Tron tokens for honeypots, taxes, owner powers or holders yet. This page shows only what the contract says about itself, so it tells you nothing about whether the token can be trusted.",
+        "note": "Read directly from the Tron blockchain. Name, symbol, decimals and supply come from the token contract itself."
+      },
+      "approvals": {
+        "intro": "Spending permissions this wallet gave on Tron. A permission lets the spender move that token from this wallet without asking again, until it is removed.",
+        "coverageComplete": "Every transaction this wallet sent was searched",
+        "coveragePartial": "Only the newest transactions were searched",
+        "searched": "Searched the newest {count, plural, one {# transaction} other {# transactions}} this wallet sent.",
+        "complete": "That is all of them, so every permission it gave was checked.",
+        "partial": "Older transactions weren't searched, so older permissions may be missing from this list.",
+        "proMore": "Pro searches up to {count} transactions.",
+        "unlimitedTitle": "{count, plural, one {# unlimited permission} other {# unlimited permissions}}",
+        "unlimitedText": "An unlimited permission lets the spender move all of that token from this wallet, now and later. Remove permissions you no longer need.",
+        "noneComplete": "No open spending permissions were found.",
+        "nonePartial": "No open spending permissions were found in these transactions.",
+        "lastChanged": "Last changed {date}",
+        "closed": "{count, plural, one {# permission} other {# permissions}} found in these transactions {count, plural, one {is} other {are}} already closed (used up or removed).",
+        "unread": "{count, plural, one {# permission} other {# permissions}} couldn't be read right now and {count, plural, one {isn't} other {aren't}} shown. Try again in a minute.",
+        "pairsCut": "This wallet changed permissions for more than {count} token and spender pairs; only the newest {count} were checked.",
+        "revokeTitle": "Removing a permission",
+        "revoke": "CRYPY can't remove Tron permissions yet. To remove one, use your Tron wallet (for example TronLink) or Tronscan's approvals page for this wallet, and set the permission to zero. You sign that in your wallet.",
+        "note": "Found from the transactions this wallet sent; each amount is read live from the token contract. NFT permissions (TRC-721) aren't shown yet."
+      }
     }
   },
   "wallet": {

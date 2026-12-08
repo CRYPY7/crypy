@@ -71,7 +71,7 @@
       "ens": "Tên ENS"
     },
     "result": {
-      "invalid": "Đây không giống địa chỉ, tên ENS hay mã hash giao dịch. Địa chỉ bắt đầu bằng 0x và có 40 ký tự phía sau; mã hash giao dịch có 64 ký tự; tên ENS kết thúc bằng .eth.",
+      "invalid": "Đây không giống địa chỉ, tên ENS hay mã hash giao dịch. Địa chỉ bắt đầu bằng 0x và có 40 ký tự phía sau; mã hash giao dịch có 64 ký tự; tên ENS kết thúc bằng .eth. Địa chỉ Tron bắt đầu bằng T và có 34 ký tự.",
       "empty": "Hãy dán địa chỉ, tên ENS hoặc mã hash giao dịch trước.",
       "bad-checksum": "Địa chỉ này không khớp với mã kiểm tra (checksum), nên rất có thể một ký tự đã bị đổi hoặc gõ sai. Hãy sao chép lại từ nguồn gốc và tuyệt đối không gửi tiền vào địa chỉ này.",
       "not-found-tx": "Chúng tôi không tìm thấy giao dịch này trên mạng nào được hỗ trợ. Có thể nó nằm trên mạng khác hoặc chưa được phát đi.",
@@ -3304,7 +3304,8 @@
     "polygon": "Polygon",
     "optimism": "Optimism",
     "avalanche": "Avalanche",
-    "linea": "Linea"
+    "linea": "Linea",
+    "tron": "Tron"
   },
   "entity": {
     "copy": "Sao chép",
@@ -5640,6 +5641,87 @@
       "otherPair": "Không có stablecoin hoặc coin bọc, nên CRYPY không thể kiểm tra bằng đô la Mỹ.",
       "note": "Đọc trực tiếp từ blockchain. Chỉ tìm thấy các pool có giao dịch gần đây; pool Balancer v3 chưa được đọc. Ai cũng có thể tạo pool Balancer và đặt tên cho nó.",
       "pro": "Còn {count} pool chưa hiển thị. Pro liệt kê tới {pro} pool."
+    },
+    "tron": {
+      "badChecksum": "Địa chỉ Tron này bị gõ sai: các ký tự cuối không khớp với phần còn lại (sai mã kiểm tra). Hãy kiểm tra và dán lại.",
+      "unavailable": "Hiện chưa đọc được Tron. Hãy thử lại sau một phút.",
+      "notActivated": "Tron chưa kích hoạt địa chỉ này: nó chưa từng nhận TRX hay token nào, nên không nắm giữ gì.",
+      "note": "Đọc trực tiếp từ blockchain Tron. Trên Tron, CRYPY hiển thị số dư, giao dịch và token; kiểm tra bảo mật token, hoạt động và danh mục chưa có trên Tron.",
+      "resources": {
+        "title": "Staking và tài nguyên",
+        "staked": "TRX đang stake",
+        "unstaking": "Đang rút khỏi stake",
+        "energy": "Năng lượng",
+        "bandwidth": "Băng thông",
+        "usedOf": "đã dùng {used} trên {limit}",
+        "note": "Năng lượng và băng thông trả cho giao dịch trên Tron. TRX đang stake cho thêm cả hai; nếu không đủ, phí được trả bằng TRX."
+      },
+      "tx": {
+        "details": "Chi tiết",
+        "contract": "Hợp đồng được gọi",
+        "method": "Hàm",
+        "amount": "Số lượng TRX",
+        "trc10": "{amount} đơn vị token TRC-10 #{id}",
+        "failed": "Tron đã dừng giao dịch này ({reason}). Không có hành động nào được thực hiện, nhưng phí vẫn bị trừ.",
+        "pending": "Giao dịch này chưa nằm trong khối nào. Trang này tự làm mới.",
+        "approvalNote": "Quyền chi tiêu cho phép bên được cấp quyền chuyển các token này khỏi ví của chủ sở hữu mà không cần hỏi lại, cho đến khi quyền bị gỡ bỏ.",
+        "note": "Đọc trực tiếp từ blockchain Tron. TRX được chuyển bên trong hợp đồng (giao dịch nội bộ) và các giao dịch NFT chưa được hiển thị.",
+        "types": {
+          "TransferContract": "Chuyển TRX",
+          "TransferAssetContract": "Chuyển token TRC-10",
+          "TriggerSmartContract": "Gọi hợp đồng",
+          "CreateSmartContract": "Triển khai hợp đồng",
+          "FreezeBalanceV2Contract": "Stake TRX",
+          "UnfreezeBalanceV2Contract": "Hủy stake TRX",
+          "WithdrawExpireUnfreezeContract": "Rút TRX đã hủy stake",
+          "DelegateResourceContract": "Ủy quyền năng lượng hoặc băng thông",
+          "UnDelegateResourceContract": "Thu hồi năng lượng hoặc băng thông đã ủy quyền",
+          "VoteWitnessContract": "Bỏ phiếu cho Super Representatives",
+          "WithdrawBalanceContract": "Nhận thưởng bỏ phiếu",
+          "AccountCreateContract": "Kích hoạt tài khoản",
+          "other": "Giao dịch Tron ({type})"
+        },
+        "fee": {
+          "title": "Chi phí",
+          "burned": "TRX bị đốt (phí)",
+          "energy": "Năng lượng đã dùng",
+          "energyStaked": "Năng lượng từ stake của người gửi",
+          "energyByContract": "Năng lượng do chủ hợp đồng trả",
+          "energyBurned": "TRX bị đốt để trả năng lượng",
+          "bandwidth": "Băng thông đã dùng",
+          "bandwidthBurned": "TRX bị đốt để trả băng thông",
+          "note": "Trên Tron, giao dịch được trả bằng năng lượng và băng thông. Khi người gửi không đủ, TRX sẽ bị đốt thay thế."
+        }
+      },
+      "token": {
+        "price": "Giá",
+        "stablecoin": "(stablecoin, tính là $1)",
+        "fromPool": "(từ {dex}, pool có {depth} ở phía định giá)",
+        "noPrice": "Không có giá: không có pool SunSwap v2 nào của token này chứa ít nhất $5,000.",
+        "noChecksTitle": "Kiểm tra bảo mật token chưa có trên Tron",
+        "noChecks": "CRYPY chưa kiểm tra token Tron về honeypot, thuế, quyền của chủ sở hữu hay người nắm giữ. Trang này chỉ hiển thị những gì hợp đồng tự khai báo, nên không cho biết token có đáng tin hay không.",
+        "note": "Đọc trực tiếp từ blockchain Tron. Tên, ký hiệu, số thập phân và tổng cung lấy từ chính hợp đồng token."
+      },
+      "approvals": {
+        "intro": "Các quyền chi tiêu mà ví này đã cấp trên Tron. Một quyền cho phép bên được cấp chuyển token đó khỏi ví này mà không cần hỏi lại, cho đến khi bị gỡ bỏ.",
+        "coverageComplete": "Đã tìm trong mọi giao dịch ví này đã gửi",
+        "coveragePartial": "Chỉ tìm trong các giao dịch mới nhất",
+        "searched": "Đã tìm trong {count, plural, other {#}} giao dịch mới nhất mà ví này đã gửi.",
+        "complete": "Đó là tất cả, nên mọi quyền ví này đã cấp đều được kiểm tra.",
+        "partial": "Các giao dịch cũ hơn chưa được tìm, nên danh sách này có thể thiếu các quyền cũ.",
+        "proMore": "Pro tìm trong tối đa {count} giao dịch.",
+        "unlimitedTitle": "{count, plural, other {#}} quyền không giới hạn",
+        "unlimitedText": "Quyền không giới hạn cho phép bên được cấp chuyển toàn bộ token đó khỏi ví này, cả bây giờ và sau này. Hãy gỡ những quyền bạn không còn cần.",
+        "noneComplete": "Không tìm thấy quyền chi tiêu nào đang mở.",
+        "nonePartial": "Không tìm thấy quyền chi tiêu nào đang mở trong các giao dịch này.",
+        "lastChanged": "Thay đổi lần cuối {date}",
+        "closed": "{count, plural, other {#}} quyền tìm thấy trong các giao dịch này đã đóng (đã dùng hết hoặc đã gỡ).",
+        "unread": "{count, plural, other {#}} quyền hiện không đọc được và không được hiển thị. Hãy thử lại sau một phút.",
+        "pairsCut": "Ví này đã thay đổi quyền cho hơn {count} cặp token và bên được cấp; chỉ {count} cặp mới nhất được kiểm tra.",
+        "revokeTitle": "Cách gỡ một quyền",
+        "revoke": "CRYPY chưa thể gỡ quyền trên Tron. Để gỡ, hãy dùng ví Tron của bạn (ví dụ TronLink) hoặc trang phê duyệt của Tronscan cho ví này, rồi đặt quyền về 0. Bạn ký việc đó trong ví của mình.",
+        "note": "Tìm từ các giao dịch ví này đã gửi; mỗi số lượng được đọc trực tiếp từ hợp đồng token. Quyền NFT (TRC-721) chưa được hiển thị."
+      }
     }
   },
   "wallet": {

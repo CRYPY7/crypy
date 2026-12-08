@@ -41,7 +41,9 @@ import { DailyLimitNotice, ProLockedSection } from "@/components/plans/plan-gate
 import { ProLockedLink } from "@/components/plans/pro-locked";
 import { pageDeepCheck } from "@/server/plans/page";
 import { SavedNotice } from "@/components/entity/freshness";
-import { cachedResolve, cachedTxDetails, cachedVanishedTx, explorerLink } from "@/server/services/lookups";
+import { cachedTxDetails, cachedVanishedTx, explorerLink, resolveInput } from "@/server/services/lookups";
+import { TronTxContent } from "@/components/entity/tron-tx";
+import { tronAdapter } from "@/server/chains/tron/adapter";
 import { observe } from "@/server/outcomes/record";
 import { classifyTransaction } from "@/lib/outcomes/classify";
 
@@ -73,11 +75,23 @@ async function TxContent({ params, searchParams }: Props) {
     return <Notice tone="warning">{t(access === "crawler" ? "entity.crawler" : "entity.rateLimited")}</Notice>;
 
   const chainKey = typeof query.chain === "string" ? query.chain : undefined;
+
+  // Tron (step 1 part C): its own page, still a deep check like every transaction page.
+  if (chainKey === "tron") {
+    const id = tronAdapter.parseTxId(decodeURIComponent(hash));
+    if (!id) notFound();
+    const { check } = await pageDeepCheck(`tx:tron:${id}`);
+    if (!check.ok)
+      return <DailyLimitNotice locale={locale} tier={check.tier} perDay={check.perDay} hours={check.hours} />;
+    return <TronTxContent hash={id} locale={locale} />;
+  }
+
   const chain = chainKey ? getChain(chainKey) : undefined;
 
   // No (valid) chain in the URL: find it, then redirect to the canonical URL.
   if (!chain) {
-    const result = await cachedResolve(hash).catch(() => null);
+    // Every chain family (a Tron transaction is found once Tron is on).
+    const result = await resolveInput(hash).catch(() => null);
     if (result?.status === "tx" && result.target) redirect(localePath(locale, result.target));
     if (result?.status === "unavailable" || result === null) {
       return <Notice tone="warning">{t("search.result.unavailable")}</Notice>;

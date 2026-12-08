@@ -71,7 +71,7 @@
       "ens": "ENS 名称"
     },
     "result": {
-      "invalid": "这看起来不像地址、ENS 名称或交易哈希。地址以 0x 开头，后面有 40 个字符；交易哈希有 64 个；ENS 名称以 .eth 结尾。",
+      "invalid": "这看起来不像地址、ENS 名称或交易哈希。地址以 0x 开头，后面有 40 个字符；交易哈希有 64 个；ENS 名称以 .eth 结尾。Tron 地址以 T 开头，共 34 个字符。",
       "empty": "请先粘贴地址、ENS 名称或交易哈希。",
       "bad-checksum": "此地址与其校验和不符，很可能有字符被改动或输错。请从原始来源重新复制，切勿向其转账。",
       "not-found-tx": "在所有支持的网络上都找不到这笔交易。它可能在其他网络上，或尚未广播。",
@@ -3304,7 +3304,8 @@
     "polygon": "Polygon",
     "optimism": "Optimism",
     "avalanche": "Avalanche",
-    "linea": "Linea"
+    "linea": "Linea",
+    "tron": "Tron"
   },
   "entity": {
     "copy": "复制",
@@ -5640,6 +5641,87 @@
       "otherPair": "池中没有稳定币或包装币,因此 CRYPY 无法用美元检验。",
       "note": "直接从区块链读取。只能找到最近有交易的池;暂不读取 Balancer v3 池。任何人都可以创建 Balancer 池并为其命名。",
       "pro": "还有 {count} 个池未显示。Pro 最多列出 {pro} 个。"
+    },
+    "tron": {
+      "badChecksum": "这个 Tron 地址有输入错误:最后几个字符与其余部分不匹配(校验和不通过)。请检查后重新粘贴。",
+      "unavailable": "暂时无法读取 Tron。请一分钟后再试。",
+      "notActivated": "Tron 尚未激活此地址:它从未收到过 TRX 或任何代币,因此没有任何持仓。",
+      "note": "直接从 Tron 区块链读取。在 Tron 上,CRYPY 显示余额、交易和代币;代币安全检查、活动记录和投资组合暂不支持 Tron。",
+      "resources": {
+        "title": "质押与资源",
+        "staked": "已质押的 TRX",
+        "unstaking": "正在解除质押",
+        "energy": "能量",
+        "bandwidth": "带宽",
+        "usedOf": "已用 {used} / {limit}",
+        "note": "在 Tron 上,能量和带宽用于支付交易。质押 TRX 可获得更多能量和带宽;不够时,手续费以 TRX 支付。"
+      },
+      "tx": {
+        "details": "详情",
+        "contract": "调用的合约",
+        "method": "函数",
+        "amount": "TRX 数量",
+        "trc10": "TRC-10 代币 #{id},{amount} 个单位",
+        "failed": "Tron 中止了这笔交易({reason})。它要做的操作都没有发生,但手续费仍已扣除。",
+        "pending": "这笔交易尚未进入区块。本页面会自动刷新。",
+        "approvalNote": "授权允许被授权方无需再次询问即可从所有者的钱包转走这些代币,直到授权被撤销。",
+        "note": "直接从 Tron 区块链读取。合约内部转移的 TRX(内部转账)和 NFT 转账暂不显示。",
+        "types": {
+          "TransferContract": "TRX 转账",
+          "TransferAssetContract": "TRC-10 代币转账",
+          "TriggerSmartContract": "合约调用",
+          "CreateSmartContract": "部署合约",
+          "FreezeBalanceV2Contract": "质押 TRX",
+          "UnfreezeBalanceV2Contract": "解除质押 TRX",
+          "WithdrawExpireUnfreezeContract": "提取已解除质押的 TRX",
+          "DelegateResourceContract": "代理能量或带宽",
+          "UnDelegateResourceContract": "收回代理的能量或带宽",
+          "VoteWitnessContract": "为超级代表投票",
+          "WithdrawBalanceContract": "领取投票奖励",
+          "AccountCreateContract": "激活账户",
+          "other": "Tron 交易({type})"
+        },
+        "fee": {
+          "title": "费用",
+          "burned": "燃烧的 TRX(手续费)",
+          "energy": "消耗的能量",
+          "energyStaked": "来自发送方质押的能量",
+          "energyByContract": "合约所有者支付的能量",
+          "energyBurned": "为能量燃烧的 TRX",
+          "bandwidth": "消耗的带宽",
+          "bandwidthBurned": "为带宽燃烧的 TRX",
+          "note": "在 Tron 上,交易用能量和带宽支付。发送方不够时,会改为燃烧 TRX。"
+        }
+      },
+      "token": {
+        "price": "价格",
+        "stablecoin": "(稳定币,按 $1 计)",
+        "fromPool": "(来自 {dex},报价侧有 {depth} 的流动性池)",
+        "noPrice": "无价格:该代币没有任何 SunSwap v2 流动性池至少有 $5,000。",
+        "noChecksTitle": "Tron 上暂不支持代币安全检查",
+        "noChecks": "CRYPY 暂不检查 Tron 代币的貔貅盘、税费、所有者权限或持有人。本页只显示合约对自身的描述,无法说明该代币是否可信。",
+        "note": "直接从 Tron 区块链读取。名称、符号、小数位和总量来自代币合约本身。"
+      },
+      "approvals": {
+        "intro": "此钱包在 Tron 上授予的代币授权。授权让被授权方无需再次询问即可从此钱包转走该代币,直到授权被撤销。",
+        "coverageComplete": "已检查此钱包发出的全部交易",
+        "coveragePartial": "只检查了最新的交易",
+        "searched": "已检查此钱包发出的最新 {count, plural, other {#}} 笔交易。",
+        "complete": "这就是全部交易,因此它授予的每项授权都已检查。",
+        "partial": "更早的交易未检查,因此列表中可能缺少较早的授权。",
+        "proMore": "Pro 最多检查 {count} 笔交易。",
+        "unlimitedTitle": "{count, plural, other {#}} 项无限授权",
+        "unlimitedText": "无限授权让被授权方现在和以后都能从此钱包转走该代币的全部余额。请撤销不再需要的授权。",
+        "noneComplete": "未发现仍有效的代币授权。",
+        "nonePartial": "在这些交易中未发现仍有效的代币授权。",
+        "lastChanged": "最后更改于 {date}",
+        "closed": "这些交易中找到的 {count, plural, other {#}} 项授权已关闭(已用完或已撤销)。",
+        "unread": "{count, plural, other {#}} 项授权暂时无法读取,未显示。请一分钟后再试。",
+        "pairsCut": "此钱包为超过 {count} 组代币与被授权方更改过授权;只检查了最新的 {count} 组。",
+        "revokeTitle": "如何撤销授权",
+        "revoke": "CRYPY 暂时无法撤销 Tron 上的授权。如需撤销,请使用你的 Tron 钱包(例如 TronLink)或 Tronscan 上此钱包的授权页面,把授权设为零。你需要在自己的钱包中签名。",
+        "note": "根据此钱包发出的交易查找;每个数额都实时读取自代币合约。NFT 授权(TRC-721)暂不显示。"
+      }
     }
   },
   "wallet": {

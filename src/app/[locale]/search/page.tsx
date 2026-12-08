@@ -12,7 +12,7 @@ import { pageAccess } from "@/server/page-guard";
 import { resolveInput } from "@/server/services/lookups";
 import { observe } from "@/server/outcomes/record";
 import { classifySearch } from "@/lib/outcomes/classify";
-import { classifySearch as classifyInput } from "@/lib/search/classify";
+import { classifySearch as classifyInput, isAddressKind } from "@/lib/search/classify";
 
 /**
  * /en/search?q=… — works without JavaScript and is the target of the search-engine
@@ -44,10 +44,12 @@ async function SearchResult({ searchParams }: PageProps<"/[locale]/search">) {
   const result = await observe("search", () => resolveInput(q), classifySearch).catch(() => null);
   if (!result || result.status === "unavailable") {
     // No chain answered: an address still opens its page, which shows saved readings (stabilization S2).
-    if (classifyInput(q).kind === "evm-address") redirect(localePath(locale, `/address/${q}`));
+    if (isAddressKind(classifyInput(q).kind)) redirect(localePath(locale, `/address/${q}`));
     return <Notice tone="warning">{t("search.result.unavailable")}</Notice>;
   }
   if (result.status === "invalid") return <Notice tone="warning">{t("search.result.invalid")}</Notice>;
+  if (result.status === "bad-checksum" && classifyInput(q).kind === "tron-address")
+    return <Notice tone="danger">{t("entity.tron.badChecksum")}</Notice>;
   if (result.status === "bad-checksum") {
     return (
       <Notice tone="danger">

@@ -71,7 +71,7 @@
       "ens": "ENS adı"
     },
     "result": {
-      "invalid": "Bu bir adrese, ENS adına veya işlem hash'ine benzemiyor. Adresler 0x ile başlar ve ardından 40 karakter gelir; işlem hash'lerinde 64 karakter vardır; ENS adları .eth ile biter.",
+      "invalid": "Bu bir adrese, ENS adına veya işlem hash'ine benzemiyor. Adresler 0x ile başlar ve ardından 40 karakter gelir; işlem hash'lerinde 64 karakter vardır; ENS adları .eth ile biter. Tron adresleri T ile başlar ve 34 karakterden oluşur.",
       "empty": "Önce bir adres, ENS adı veya işlem hash'i yapıştırın.",
       "bad-checksum": "Bu adres sağlama toplamıyla eşleşmiyor, yani büyük ihtimalle bir karakter değiştirilmiş veya yanlış yazılmış. Adresi asıl kaynaktan yeniden kopyalayın ve kesinlikle bu adrese fon göndermeyin.",
       "not-found-tx": "Bu işlemi desteklenen hiçbir ağda bulamadık. Başka bir ağda olabilir veya henüz yayınlanmamış olabilir.",
@@ -3304,7 +3304,8 @@
     "polygon": "Polygon",
     "optimism": "Optimism",
     "avalanche": "Avalanche",
-    "linea": "Linea"
+    "linea": "Linea",
+    "tron": "Tron"
   },
   "entity": {
     "copy": "Kopyala",
@@ -5640,6 +5641,87 @@
       "otherPair": "Stablecoin veya sarılı coin içermiyor, bu yüzden CRYPY onu ABD doları ile test edemiyor.",
       "note": "Doğrudan blokzincirden okundu. Yalnızca son işlemleri olan havuzlar bulunur; Balancer v3 havuzları henüz okunmuyor. Balancer havuzunu herkes oluşturabilir ve adını seçebilir.",
       "pro": "{count} havuz daha gösterilmiyor. Pro en fazla {pro} havuz listeler."
+    },
+    "tron": {
+      "badChecksum": "Bu Tron adresinde yazım hatası var: son karakterleri geri kalanıyla uyuşmuyor (sağlama toplamı tutmuyor). Kontrol edip yeniden yapıştırın.",
+      "unavailable": "Tron şu anda okunamadı. Bir dakika sonra tekrar deneyin.",
+      "notActivated": "Tron bu adresi henüz etkinleştirmedi: bu adrese hiç TRX ya da token gelmedi, bu yüzden hiçbir şey tutmuyor.",
+      "note": "Doğrudan Tron blokzincirinden okundu. CRYPY, Tron'da bakiyeleri, işlemleri ve tokenları gösterir; token güvenlik kontrolleri, etkinlik ve portföy Tron'da henüz kullanılamıyor.",
+      "resources": {
+        "title": "Stake ve kaynaklar",
+        "staked": "Stake edilen TRX",
+        "unstaking": "Stake'ten çıkarılan",
+        "energy": "Enerji",
+        "bandwidth": "Bant genişliği",
+        "usedOf": "{limit} içinden {used} kullanıldı",
+        "note": "Tron'da işlemlerin bedelini enerji ve bant genişliği öder. Stake edilen TRX ikisinden de daha fazla sağlar; yetmezse ücretler TRX ile ödenir."
+      },
+      "tx": {
+        "details": "Ayrıntılar",
+        "contract": "Çağrılan sözleşme",
+        "method": "Fonksiyon",
+        "amount": "TRX miktarı",
+        "trc10": "TRC-10 token #{id} için {amount} birim",
+        "failed": "Tron bu işlemi durdurdu ({reason}). Yapmaya çalıştığı hiçbir şey gerçekleşmedi, ancak ücret yine de ödendi.",
+        "pending": "Bu işlem henüz bir bloğa girmedi. Bu sayfa kendiliğinden yenilenir.",
+        "approvalNote": "Harcama izni, izin verilen adresin bu tokenleri sahibin cüzdanından tekrar sormadan, izin kaldırılana kadar taşımasına olanak tanır.",
+        "note": "Doğrudan Tron blok zincirinden okunur. Sözleşmelerin içinde taşınan TRX (iç transferler) ve NFT transferleri henüz gösterilmiyor.",
+        "types": {
+          "TransferContract": "TRX transferi",
+          "TransferAssetContract": "TRC-10 token transferi",
+          "TriggerSmartContract": "Sözleşme çağrısı",
+          "CreateSmartContract": "Sözleşme dağıtımı",
+          "FreezeBalanceV2Contract": "TRX stake etme",
+          "UnfreezeBalanceV2Contract": "TRX stake'ten çıkarma",
+          "WithdrawExpireUnfreezeContract": "Stake'ten çıkan TRX'i çekme",
+          "DelegateResourceContract": "Enerji veya bant genişliği devretme",
+          "UnDelegateResourceContract": "Devredilen enerji veya bant genişliğini geri alma",
+          "VoteWitnessContract": "Super Representative'lere oy verme",
+          "WithdrawBalanceContract": "Oylama ödüllerini alma",
+          "AccountCreateContract": "Hesap etkinleştirme",
+          "other": "Tron işlemi ({type})"
+        },
+        "fee": {
+          "title": "Maliyet",
+          "burned": "Yakılan TRX (ücret)",
+          "energy": "Kullanılan enerji",
+          "energyStaked": "Göndericinin stake'inden gelen enerji",
+          "energyByContract": "Sözleşme sahibinin ödediği enerji",
+          "energyBurned": "Enerji için yakılan TRX",
+          "bandwidth": "Kullanılan bant genişliği",
+          "bandwidthBurned": "Bant genişliği için yakılan TRX",
+          "note": "Tron'da işlemler enerji ve bant genişliği ile ödenir. Göndericinin yeterli kaynağı yoksa bunun yerine TRX yakılır."
+        }
+      },
+      "token": {
+        "price": "Fiyat",
+        "stablecoin": "(stablecoin, $1 sayılır)",
+        "fromPool": "({dex} üzerinden, fiyat tarafında {depth} bulunan havuz)",
+        "noPrice": "Fiyat yok: bu tokenin hiçbir SunSwap v2 havuzunda en az $5,000 yok.",
+        "noChecksTitle": "Token güvenlik kontrolleri henüz Tron'da kullanılamıyor",
+        "noChecks": "CRYPY henüz Tron tokenlerini honeypot, vergi, sahip yetkileri veya sahipler açısından kontrol etmiyor. Bu sayfa yalnızca sözleşmenin kendisi hakkında söylediklerini gösterir; tokene güvenilip güvenilemeyeceği hakkında bir şey söylemez.",
+        "note": "Doğrudan Tron blok zincirinden okunur. Ad, sembol, ondalık basamak ve arz, tokenin kendi sözleşmesinden gelir."
+      },
+      "approvals": {
+        "intro": "Bu cüzdanın Tron'da verdiği harcama izinleri. İzin, izin verilen adresin o tokeni bu cüzdandan tekrar sormadan, izin kaldırılana kadar taşımasına olanak tanır.",
+        "coverageComplete": "Bu cüzdanın gönderdiği tüm işlemler tarandı",
+        "coveragePartial": "Yalnızca en yeni işlemler tarandı",
+        "searched": "Bu cüzdanın gönderdiği en yeni {count, plural, other {#}} işlem tarandı.",
+        "complete": "Hepsi bu kadar; verdiği her izin kontrol edildi.",
+        "partial": "Daha eski işlemler taranmadı, bu yüzden eski izinler bu listede olmayabilir.",
+        "proMore": "Pro en fazla {count} işlemi tarar.",
+        "unlimitedTitle": "{count, plural, other {#}} sınırsız izin",
+        "unlimitedText": "Sınırsız izin, izin verilen adresin o tokenin tamamını bu cüzdandan şimdi ve sonra taşımasına olanak tanır. Artık gerekmeyen izinleri kaldırın.",
+        "noneComplete": "Açık harcama izni bulunamadı.",
+        "nonePartial": "Bu işlemlerde açık harcama izni bulunamadı.",
+        "lastChanged": "Son değişiklik: {date}",
+        "closed": "Bu işlemlerde bulunan {count, plural, other {#}} izin zaten kapalı (kullanılmış veya kaldırılmış).",
+        "unread": "{count, plural, other {#}} izin şu anda okunamadı ve gösterilmiyor. Bir dakika sonra tekrar deneyin.",
+        "pairsCut": "Bu cüzdan {count} taneden fazla token ve izinli adres çifti için izin değiştirdi; yalnızca en yeni {count} tanesi kontrol edildi.",
+        "revokeTitle": "İzin nasıl kaldırılır",
+        "revoke": "CRYPY henüz Tron izinlerini kaldıramıyor. Kaldırmak için Tron cüzdanınızı (örneğin TronLink) veya bu cüzdan için Tronscan'in onaylar sayfasını kullanın ve izni sıfıra ayarlayın. Bunu kendi cüzdanınızda imzalarsınız.",
+        "note": "Bu cüzdanın gönderdiği işlemlerden bulunur; her miktar token sözleşmesinden canlı okunur. NFT izinleri (TRC-721) henüz gösterilmiyor."
+      }
     }
   },
   "wallet": {
