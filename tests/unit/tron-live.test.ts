@@ -137,3 +137,18 @@ describe.skipIf(process.env.LIVE !== "1")("Tron transactions (live)", () => {
     expect(await getTronTx(tron, "ab".repeat(32))).toBeNull();
   }, 60_000);
 });
+
+describe.skipIf(process.env.LIVE !== "1")("Tron tokens (live)", () => {
+  it("USDT counts as $1, JST is priced from a pool, and a wallet is not a token", async () => {
+    const { tron } = await import("@/config/tron");
+    const { getTronToken } = await import("@/server/chains/tron/token");
+    const usdt = (await getTronToken(tron, USDT))!;
+    expect(usdt.token).toMatchObject({ symbol: "USDT", decimals: 6 });
+    expect(usdt.price).toMatchObject({ usd: 1, source: "stablecoin", depthUsd: null });
+    const jst = (await getTronToken(tron, "TCFLL5dx5ZJdKnWuesXxi1VPwjLVmWZZy9"))!;
+    expect(jst.token?.symbol).toBe("JST");
+    expect(jst.price?.source).toBe("pool");
+    expect(jst.price!.depthUsd).toBeGreaterThanOrEqual(5_000);
+    expect(await getTronToken(tron, "TV6MuMXfmLbBqPZvBHdwFsDnQeVfnmiuSi")).toBeNull();
+  }, 60_000);
+});

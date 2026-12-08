@@ -5815,6 +5815,15 @@
           "bandwidthBurned": "TRX burned for bandwidth",
           "note": "On Tron, transactions are paid with energy and bandwidth. When the sender doesn't have enough, TRX is burned instead."
         }
+      },
+      "token": {
+        "price": "Price",
+        "stablecoin": "(stablecoin, counted as $1)",
+        "fromPool": "(from {dex}, pool with {depth} on its quote side)",
+        "noPrice": "No price: no SunSwap v2 pool for this token holds at least $5,000.",
+        "noChecksTitle": "Token security checks aren't available on Tron yet",
+        "noChecks": "CRYPY doesn't check Tron tokens for honeypots, taxes, owner powers or holders yet. This page shows only what the contract says about itself, so it tells you nothing about whether the token can be trusted.",
+        "note": "Read directly from the Tron blockchain. Name, symbol, decimals and supply come from the token contract itself."
       }
     }
   },

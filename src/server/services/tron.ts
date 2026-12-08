@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 import { tron } from "@/config/tron";
 import { isTronAddress } from "@/lib/chains/tron-address";
 import { type TronAccount, getTronAccount } from "@/server/chains/tron/account";
+import { type TronToken, getTronToken } from "@/server/chains/tron/token";
 import { type TronTxDetails, getTronTx } from "@/server/chains/tron/tx";
 import { runHeavy } from "@/server/heavy/queue";
 
@@ -28,6 +29,14 @@ export async function cachedTronTx(hash: string): Promise<TronTxDetails | null> 
   if (tx && tx.status !== "pending") cacheLife({ stale: 60, revalidate: 300, expire: 3_600 });
   else cacheLife({ stale: 10, revalidate: 15, expire: 120 });
   return tx;
+}
+
+/** A TRC-20 token for the token page (part D). Names and supply change rarely, prices slowly: 5 minutes. */
+export async function cachedTronToken(address: string): Promise<TronToken | null> {
+  "use cache";
+  cacheLife({ stale: 60, revalidate: 300, expire: 1_800 });
+  if (!isTronAddress(address)) return null;
+  return runHeavy(() => getTronToken(tron, address), "page");
 }
 
 export function tronExplorerLink(kind: "address" | "tx" | "token", id: string): string {

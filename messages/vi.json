@@ -5688,6 +5688,15 @@
           "bandwidthBurned": "TRX bị đốt để trả băng thông",
           "note": "Trên Tron, giao dịch được trả bằng năng lượng và băng thông. Khi người gửi không đủ, TRX sẽ bị đốt thay thế."
         }
+      },
+      "token": {
+        "price": "Giá",
+        "stablecoin": "(stablecoin, tính là $1)",
+        "fromPool": "(từ {dex}, pool có {depth} ở phía định giá)",
+        "noPrice": "Không có giá: không có pool SunSwap v2 nào của token này chứa ít nhất $5,000.",
+        "noChecksTitle": "Kiểm tra bảo mật token chưa có trên Tron",
+        "noChecks": "CRYPY chưa kiểm tra token Tron về honeypot, thuế, quyền của chủ sở hữu hay người nắm giữ. Trang này chỉ hiển thị những gì hợp đồng tự khai báo, nên không cho biết token có đáng tin hay không.",
+        "note": "Đọc trực tiếp từ blockchain Tron. Tên, ký hiệu, số thập phân và tổng cung lấy từ chính hợp đồng token."
       }
     }
   },

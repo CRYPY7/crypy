@@ -5688,6 +5688,15 @@
           "bandwidthBurned": "Bant genişliği için yakılan TRX",
           "note": "Tron'da işlemler enerji ve bant genişliği ile ödenir. Göndericinin yeterli kaynağı yoksa bunun yerine TRX yakılır."
         }
+      },
+      "token": {
+        "price": "Fiyat",
+        "stablecoin": "(stablecoin, $1 sayılır)",
+        "fromPool": "({dex} üzerinden, fiyat tarafında {depth} bulunan havuz)",
+        "noPrice": "Fiyat yok: bu tokenin hiçbir SunSwap v2 havuzunda en az $5,000 yok.",
+        "noChecksTitle": "Token güvenlik kontrolleri henüz Tron'da kullanılamıyor",
+        "noChecks": "CRYPY henüz Tron tokenlerini honeypot, vergi, sahip yetkileri veya sahipler açısından kontrol etmiyor. Bu sayfa yalnızca sözleşmenin kendisi hakkında söylediklerini gösterir; tokene güvenilip güvenilemeyeceği hakkında bir şey söylemez.",
+        "note": "Doğrudan Tron blok zincirinden okunur. Ad, sembol, ondalık basamak ve arz, tokenin kendi sözleşmesinden gelir."
       }
     }
   },

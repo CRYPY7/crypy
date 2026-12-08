@@ -5688,6 +5688,15 @@
           "bandwidthBurned": "TRX quemados por ancho de banda",
           "note": "En Tron, las transacciones se pagan con energía y ancho de banda. Si el remitente no tiene suficiente, se queman TRX en su lugar."
         }
+      },
+      "token": {
+        "price": "Precio",
+        "stablecoin": "(stablecoin, contada a $1)",
+        "fromPool": "(de {dex}, pool con {depth} en su lado de cotización)",
+        "noPrice": "Sin precio: ningún pool de SunSwap v2 de este token tiene al menos $5,000.",
+        "noChecksTitle": "Las comprobaciones de seguridad de tokens aún no están disponibles en Tron",
+        "noChecks": "CRYPY aún no revisa los tokens de Tron en busca de honeypots, impuestos, poderes del propietario o holders. Esta página muestra solo lo que el contrato dice de sí mismo, así que no indica si se puede confiar en el token.",
+        "note": "Leído directamente de la blockchain de Tron. El nombre, el símbolo, los decimales y el suministro vienen del propio contrato del token."
       }
     }
   },

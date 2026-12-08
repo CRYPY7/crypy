@@ -89,3 +89,28 @@ test("a Tron transaction page: kind, result, cost and USDT transfers", async ({ 
     timeout: 60_000,
   });
 });
+
+test("a basic Tron token page: facts, price, and no security verdict", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto(`/en/token/tron/${USDT}`);
+  const main = page.locator("#main");
+  await expect(main.getByTestId("tron-token")).toBeVisible({ timeout: 60_000 });
+  await expect(main.getByRole("heading", { level: 1 })).toContainText("USDT");
+  await expect(main.getByTestId("tron-token-price")).toContainText("$1.00");
+  await expect(main.getByTestId("tron-token-no-checks")).toBeVisible();
+  await expect(main).toContainText("Total supply");
+  await expect(main.getByRole("link", { name: "View on Tronscan" })).toHaveAttribute(
+    "href",
+    `https://tronscan.org/#/token20/${USDT}`,
+  );
+  await expect(main).not.toContainText(/\bsafe\b/i);
+
+  // A wallet isn't a token; Tron has no market tab yet; the same page in Chinese.
+  await page.goto(`/en/token/tron/${EXCHANGE}`);
+  await expect(main).toContainText("This address isn't a token contract on Tron", { timeout: 60_000 });
+  // The page streams, so a missing page answers 200 with the not-found page.
+  await page.goto(`/en/token/tron/${USDT}/market`);
+  await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible({ timeout: 60_000 });
+  await page.goto(`/zh-CN/token/tron/${USDT}`);
+  await expect(page.locator("#main")).toContainText("Tron 上暂不支持代币安全检查", { timeout: 60_000 });
+});

@@ -5688,6 +5688,15 @@
           "bandwidthBurned": "为带宽燃烧的 TRX",
           "note": "在 Tron 上,交易用能量和带宽支付。发送方不够时,会改为燃烧 TRX。"
         }
+      },
+      "token": {
+        "price": "价格",
+        "stablecoin": "(稳定币,按 $1 计)",
+        "fromPool": "(来自 {dex},报价侧有 {depth} 的流动性池)",
+        "noPrice": "无价格:该代币没有任何 SunSwap v2 流动性池至少有 $5,000。",
+        "noChecksTitle": "Tron 上暂不支持代币安全检查",
+        "noChecks": "CRYPY 暂不检查 Tron 代币的貔貅盘、税费、所有者权限或持有人。本页只显示合约对自身的描述,无法说明该代币是否可信。",
+        "note": "直接从 Tron 区块链读取。名称、符号、小数位和总量来自代币合约本身。"
       }
     }
   },

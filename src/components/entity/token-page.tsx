@@ -14,6 +14,8 @@ import { EntityHeader, Notice } from "@/components/entity/entity-parts";
 import { getChain } from "@/config/chains";
 import { isLocale } from "@/i18n/locales";
 import { looksLikeLink } from "@/lib/chains/sanitize";
+import { parseTronAddress } from "@/lib/chains/tron-address";
+import { TronTokenContent } from "./tron-token";
 import { localePath, toolPath } from "@/lib/routes";
 import { OtherChains } from "@/components/entity/other-chains";
 import { TokenSecuritySection } from "@/components/entity/token-security";
@@ -41,12 +43,20 @@ export async function TokenContent({
 }) {
   const [{ chain: chainKey, address }, locale] = await Promise.all([params, localeParam()]);
   const chain = getChain(chainKey);
-  if (!isLocale(locale) || !chain) notFound();
+  const tron = chainKey === "tron" ? parseTronAddress(decodeURIComponent(address)) : null;
+  // Tron (step 1 part D): a basic token page, no market tab yet.
+  if (!isLocale(locale) || !(chain || (tron?.checksumValid && tab === "security"))) notFound();
   const t = await getTranslations();
 
   const access = await pageAccess();
   if (access !== "ok")
     return <Notice tone="warning">{t(access === "crawler" ? "entity.crawler" : "entity.rateLimited")}</Notice>;
+  if (!chain) {
+    const { check } = await pageDeepCheck(`token:tron:${tron!.normalized}`);
+    if (!check.ok)
+      return <DailyLimitNotice locale={locale} tier={check.tier} perDay={check.perDay} hours={check.hours} />;
+    return <TronTokenContent address={tron!.normalized} locale={locale} />;
+  }
 
   let lookup;
   try {
