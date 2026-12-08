@@ -2119,7 +2119,9 @@
             "unknown": "Mạng đã từ chối mà không nêu lý do. Hãy kiểm tra cài đặt và thử lại."
           },
           "lowBalance": "Ví của bạn cần ít nhất {need} {symbol} cộng với phí mạng. Ví hiện có {have} {symbol}.",
-          "passOff": "Ưu đãi Pro chưa có trên {network}, nên áp dụng phí thông thường."
+          "passOff": "Ưu đãi Pro chưa có trên {network}, nên áp dụng phí thông thường.",
+          "noAnswer": "Chưa có phản hồi từ ví hoặc từ mạng. Nếu bạn đã xác nhận, giao dịch có thể vẫn đang được xử lý: hãy tải lại trang sau một phút trước khi thử lại.",
+          "unseen": "Một giao dịch từ ví của bạn đã hoàn tất, nhưng phản hồi không đến được trang này. Token của bạn sẽ hiện trong Token của tôi sau một phút."
         },
         "introAudited": "Hợp đồng mã nguồn mở, đã được kiểm toán. Ba bước ngắn. Không có gì được gửi đi cho đến khi bạn xác nhận trong chính ví của mình.",
         "example": {
@@ -2641,7 +2643,8 @@
             "unknown": "Mạng đã từ chối mà không nêu lý do. Hãy kiểm tra cài đặt và thử lại."
           },
           "lowBalance": "Ví của bạn cần ít nhất {need} {symbol} cộng với phí mạng. Ví hiện có {have} {symbol}.",
-          "passOff": "Ưu đãi Pro chưa có trên {network}, nên áp dụng phí thông thường."
+          "passOff": "Ưu đãi Pro chưa có trên {network}, nên áp dụng phí thông thường.",
+          "noAnswer": "Chưa có phản hồi từ ví hoặc từ mạng. Nếu bạn đã xác nhận, giao dịch có thể vẫn đang được xử lý: hãy tải lại trang sau một phút trước khi thử lại."
         },
         "help": {
           "token": "Dán địa chỉ của thứ bạn muốn khóa: một token, hoặc token LP bạn nhận được khi thêm thanh khoản. Khóa token LP cho người mua thấy thanh khoản không thể bị rút ra sớm.",
@@ -5117,7 +5120,9 @@
         "batchRejected": "Bạn đã từ chối yêu cầu trong ví. Không có gì được gửi, không thu phí và các phê duyệt không thay đổi.",
         "permit2Note": "Được cấp qua Permit2, thường bằng một chữ ký: bên chi tiêu này có thể lấy tối đa chừng này {symbol} từ ví của bạn mà không cần hỏi lại.",
         "permit2HubNote": "Đây là phê duyệt cho chính Permit2. Các ứng dụng mà bạn ký tin nhắn Permit2 có thể chi tiêu {symbol} của bạn. Thu hồi nó sẽ chặn tất cả chúng đối với token này.",
-        "nftAllNote": "Phê duyệt tất cả: bên vận hành này có thể chuyển mọi NFT {symbol} bạn đang giữ, và cả những NFT bạn nhận sau này, mà không cần hỏi lại. Hãy thu hồi nếu bạn không còn dùng ứng dụng này."
+        "nftAllNote": "Phê duyệt tất cả: bên vận hành này có thể chuyển mọi NFT {symbol} bạn đang giữ, và cả những NFT bạn nhận sau này, mà không cần hỏi lại. Hãy thu hồi nếu bạn không còn dùng ứng dụng này.",
+        "noAnswer": "Chưa có phản hồi từ ví hoặc từ mạng. Nếu bạn đã xác nhận, giao dịch có thể vẫn đang được xử lý: hãy đóng cửa sổ này và kiểm tra lại danh sách sau một phút.",
+        "doneNoHash": "Đã hoàn tất trên chuỗi, nhưng phản hồi của ví không đến được trang này nên không có giao dịch để hiển thị."
       }
     },
     "activity": {
@@ -8852,7 +8857,13 @@
       "stepSent": "Đã có số tiền",
       "stepConfirming": "Đã gửi, đang xác nhận",
       "stepCredited": "Đã cộng vào tài khoản",
-      "seeUsage": "Gói và mức dùng"
+      "seeUsage": "Gói và mức dùng",
+      "lostHash": {
+        "text": "Ví của bạn không gửi phản hồi về trang này. Nếu bạn đã thanh toán trong ví, hãy dán mã hash giao dịch vào đây (có trong lịch sử ví) và khoản thanh toán sẽ được kiểm tra trên chuỗi.",
+        "label": "Mã hash giao dịch",
+        "submit": "Kiểm tra khoản thanh toán này",
+        "invalid": "Nhập mã hash giao dịch: 0x và 64 ký tự."
+      }
     },
     "faqTitle": "Câu hỏi về Pro",
     "faq": [

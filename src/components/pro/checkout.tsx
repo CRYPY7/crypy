@@ -9,6 +9,7 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { QUOTE_MINUTES } from "@/config/payments";
 import { formatAmount } from "@/lib/format/amount";
 import { refreshPlan } from "@/lib/plans/use-plan";
+import { inputClass } from "@/modules/tools/shared/ui";
 import { cn } from "@/lib/utils";
 import { useWallet } from "@/wallets/wallet-root";
 import { SignInWait } from "@/components/wallet/sign-in-wait";
@@ -72,6 +73,8 @@ export interface CheckoutStrings {
   statuses: Record<"submitted" | "paid" | "failed", string>;
   /** Payment notes from the server, by code. */
   notes: Record<"not-found" | "reverted" | "wrong-sender" | "no-payment" | "short" | "late", string>;
+  /** The wallet paid but its answer (the hash) never reached the page: the person pastes the hash. */
+  lostHash: { text: string; label: string; submit: string; invalid: string };
   errors: Record<
     | "signIn"
     | "rejected"
@@ -174,6 +177,8 @@ export function ProCheckout({
   const pendingSignIn = useRef(false);
   const pendingPay = useRef(false);
   const [info, setInfo] = useState<string | null>(null);
+  const [askHash, setAskHash] = useState(false);
+  const [hashText, setHashText] = useState("");
   const connected = state.status === "connected" && !!state.address;
   const usd = (cents: number) =>
     new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(cents / 100);
@@ -315,7 +320,13 @@ export function ProCheckout({
     }
     setBusy("pay");
     setError(null);
+    setAskHash(false);
     const outcome = await actions.pay(quote);
+    if (outcome.status === "no-answer") {
+      setBusy("");
+      setAskHash(true);
+      return;
+    }
     if (outcome.status !== "sent") {
       setBusy("");
       if (outcome.status === "wrong-account" && !outcome.connected) {
@@ -332,19 +343,27 @@ export function ProCheckout({
               : s.errors.sendFailed,
       );
     }
+    await report(outcome.hash);
+  };
+
+  /** Hands the payment's transaction hash to the server, which checks it on the chain. */
+  const report = async (hash: string) => {
+    if (!quote) return;
+    setBusy("pay");
     const answer = await call<Payment>(`/api/v1/payments/${quote.id}`, {
       method: "POST",
-      body: JSON.stringify({ txHash: outcome.hash }),
+      body: JSON.stringify({ txHash: hash }),
     });
     setBusy("");
     if (answer.ok && answer.data) setQuote(answer.data);
     else {
       // The transaction is sent; it is still checked by the server's own round every minute.
-      setQuote({ ...quote, status: "submitted", txHash: outcome.hash });
+      setQuote({ ...quote, status: "submitted", txHash: hash });
       if (answer.error?.code === "CONFLICT") setError(s.errors.used);
     }
   };
 
+  const hashValid = /^0x[0-9a-fA-F]{64}$/.test(hashText.trim());
   const optionOf = (p: Payment) => options.find((o) => o.chain === p.chain && o.coin === p.coin);
   const amountText = (p: Payment) => `${formatAmount(p.amountRaw, p.decimals, locale, 8)} ${optionOf(p)?.symbol ?? ""}`;
   const txLink = (p: Payment) => (p.txHash && optionOf(p)?.explorer ? `${optionOf(p)!.explorer}/tx/${p.txHash}` : null);
@@ -619,6 +638,41 @@ export function ProCheckout({
               <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               {fill(s.failed, { note: noteText(quote.note) })}
             </p>
+          )}
+          {askHash && quote.status !== "submitted" && quote.status !== "paid" && (
+            <form
+              data-testid="pay-lost-hash"
+              className="flex flex-col gap-2 rounded-xl bg-muted p-3 text-sm"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!hashValid) return;
+                setAskHash(false);
+                void report(hashText.trim());
+              }}
+            >
+              <p>{s.lostHash.text}</p>
+              <label className="flex flex-col gap-1.5">
+                <span className="font-medium">{s.lostHash.label}</span>
+                <input
+                  value={hashText}
+                  onChange={(e) => setHashText(e.target.value)}
+                  spellCheck={false}
+                  autoComplete="off"
+                  dir="ltr"
+                  className={cn(inputClass, "technical text-sm")}
+                  placeholder="0x…"
+                  aria-invalid={hashText.trim() !== "" && !hashValid}
+                />
+              </label>
+              {hashText.trim() !== "" && !hashValid && <p className="text-critical">{s.lostHash.invalid}</p>}
+              <button
+                type="submit"
+                disabled={!hashValid || busy !== ""}
+                className={cn(buttonVariants({ variant: "outline" }), "self-start")}
+              >
+                {s.lostHash.submit}
+              </button>
+            </form>
           )}
           {info && !error && (
             <p role="status" className="text-sm" data-testid="pay-info">

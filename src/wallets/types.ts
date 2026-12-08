@@ -66,12 +66,13 @@ export interface RevokeRequest {
 export type RevokeStep = "checking" | "switching" | "testing" | "confirm" | "pending" | "verifying";
 
 export type RevokeOutcome =
-  | { status: "revoked"; hash: string; block: string; feePaid: string | null; cleared: boolean }
+  /** hash: null when the chain showed the result but the wallet's answer never arrived. */
+  | { status: "revoked"; hash: string | null; block: string; feePaid: string | null; cleared: boolean }
   | { status: "wrong-account"; connected: string | null }
   | { status: "wrong-network" }
   | { status: "rejected" }
   | { status: "test-failed" }
-  | { status: "failed"; hash?: string };
+  | { status: "failed"; hash?: string; reason?: "slow" };
 
 /** A preview of the exact transaction, shown before the wallet opens. */
 export interface RevokePreview {
@@ -347,19 +348,23 @@ export interface TokenOwnerAction {
 }
 
 export type OwnerActionOutcome =
-  { status: "done"; hash: string } | { status: CreateFailure | "not-owner"; hash?: string; reason?: string };
+  /** hash: null when the chain showed the result but the wallet's answer never arrived. */
+  { status: "done"; hash: string | null } | { status: CreateFailure | "not-owner"; hash?: string; reason?: string };
 
 export type BatchRevokeOutcome =
-  | { status: "revoked"; hash: string; block: string; cleared: boolean[] }
+  /** hash: null when the chain showed the result but the wallet's answer never arrived. */
+  | { status: "revoked"; hash: string | null; block: string; cleared: boolean[] }
   | { status: "wrong-account"; connected: string | null }
   | { status: "wrong-network" }
   | { status: "unsupported" }
   | { status: "rejected" }
   | { status: "test-failed"; index: number }
-  | { status: "failed"; hash?: string };
+  | { status: "failed"; hash?: string; reason?: "slow" };
 
 export type PayOutcome =
   | { status: "sent"; hash: string }
+  /** The wallet's answer didn't arrive: the person may have paid; the page asks for the transaction hash. */
+  | { status: "no-answer" }
   | { status: "wrong-account"; connected: string | null }
   | { status: "wrong-network" }
   | { status: "rejected" }

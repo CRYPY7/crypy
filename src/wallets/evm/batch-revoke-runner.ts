@@ -10,12 +10,22 @@
  *   7. after the receipt, every permission is read again from the chain.
  */
 import type { Config } from "wagmi";
-import { call, getCapabilities, getConnection, sendCalls, switchChain, waitForCallsStatus } from "wagmi/actions";
+import {
+  call,
+  getBlockNumber,
+  getCapabilities,
+  getConnection,
+  sendCalls,
+  switchChain,
+  waitForCallsStatus,
+} from "wagmi/actions";
 import { getAddress } from "viem";
 import type { BatchRevokeOutcome, RevokeRequest, RevokeStep } from "../types";
 import type { PayQuote } from "./payment";
 import { buildBatchRevoke } from "./batch-revoke";
 import { allowanceCleared } from "./revoke-runner";
+import { withAnswerTimeout } from "./wallet-add";
+import { answerOrGiveUp } from "./wallet-wait";
 
 type ChainId = Config["chains"][number]["id"];
 
@@ -66,7 +76,7 @@ export async function runBatchRevoke(
   if (connection.chainId !== batch.chainId) {
     onStep("switching");
     try {
-      await switchChain(config, { chainId });
+      await withAnswerTimeout(switchChain(config, { chainId }));
     } catch {
       return { status: "wrong-network" };
     }
@@ -85,18 +95,26 @@ export async function runBatchRevoke(
   }
 
   onStep("confirm");
-  let id: string;
-  try {
-    const sent = await sendCalls(config, {
+  // The wallet's answer may never arrive: after a while (or soon after coming back to the page) the chain is read
+  // instead; if every permission is already zero, the batch went through.
+  const answer = await answerOrGiveUp(
+    sendCalls(config, {
       chainId,
       account,
       calls: batch.calls.map((c) => ({ to: c.to, data: c.data, value: c.value })),
       forceAtomic: true,
-    });
-    id = sent.id;
-  } catch (error) {
-    return isRejection(error) ? { status: "rejected" } : { status: "failed" };
+    }),
+    { ms: 180_000, graceMs: 20_000 },
+  );
+  if (answer.status === "error") return isRejection(answer.error) ? { status: "rejected" } : { status: "failed" };
+  if (answer.status !== "answer") {
+    const block = await getBlockNumber(config, { chainId }).catch(() => null);
+    const cleared = block === null ? [] : await Promise.all(requests.map((r) => allowanceCleared(config, r, block)));
+    if (block !== null && cleared.every(Boolean))
+      return { status: "revoked", hash: null, block: String(block), cleared };
+    return { status: "failed", reason: "slow" };
   }
+  const id = answer.value.id;
 
   onStep("pending");
   let result;

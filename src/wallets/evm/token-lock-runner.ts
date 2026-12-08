@@ -7,15 +7,8 @@
  * The lock's id is read from the LockCreated event in the lock contract's own log in the receipt.
  */
 import type { Config } from "wagmi";
-import {
-  call,
-  estimateGas,
-  getConnection,
-  getGasPrice,
-  readContract,
-  sendTransaction,
-} from "wagmi/actions";
-import { type Hex, decodeEventLog, erc20Abi, getAddress } from "viem";
+import { call, estimateGas, getConnection, getGasPrice, readContract, sendTransaction } from "wagmi/actions";
+import { decodeEventLog, erc20Abi, getAddress } from "viem";
 import { lockAbi } from "@/lib/token-creator/abi.generated";
 import type {
   CreateStep,
@@ -26,7 +19,15 @@ import type {
   LockStep,
   OwnerActionOutcome,
 } from "../types";
-import { coinBalance, failure, failureReason, onRightNetwork, receiptOf, receiptOk } from "./create-token-runner";
+import {
+  coinBalance,
+  failure,
+  failureReason,
+  onRightNetwork,
+  receiptOf,
+  receiptOk,
+  sendOwnerTransaction,
+} from "./create-token-runner";
 import { waitFailure, waitForWallet } from "./wallet-wait";
 import { buildApprove, buildCreateLock, buildLockAction, lockOf } from "./token-lock";
 
@@ -274,20 +275,5 @@ export async function runLockAction(
   } catch (error) {
     return failure(error);
   }
-  onStep("confirm");
-  let hash: Hex;
-  try {
-    hash = await sendTransaction(config, { chainId, account, to: tx.to, data: tx.data, value: 0n });
-  } catch (error) {
-    const f = failure(error);
-    return f.status === "test-failed" ? { status: "failed" } : f;
-  }
-  onStep("pending");
-  try {
-    const result = await receiptOf(config, action.chainId, hash);
-    if (result.cancelled || result.receipt.status !== "success") return { status: "reverted", hash: result.hash };
-    return { status: "done", hash: result.hash };
-  } catch {
-    return { status: "failed", hash };
-  }
+  return sendOwnerTransaction(config, action.chainId, account, tx, onStep);
 }

@@ -250,10 +250,15 @@ describe("revoke transactions (the only transactions CRYPY builds)", () => {
     expect(create.match(/\bsendTransaction\(/g)).toHaveLength(2);
     expect(create).toMatch(/tx = buildCreate\(order\)/);
     expect(create).toMatch(/tx = buildOwnerAction\(action\)/);
-    // The Token Lock runner sends three kinds of transaction (exact approve, createLock, owner steps), all from token-lock.ts.
+    // The Token Lock runner sends three kinds of transaction (exact approve, createLock, owner steps), all from
+    // token-lock.ts; the owner steps go through the Token Creator runner's sendOwnerTransaction (one checked tx, value 0).
     const lock = readFileSync("src/wallets/evm/token-lock-runner.ts", "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
     expect(lock).not.toMatch(/\b(writeContract|signMessage|signTypedData|sendCalls|eth_sign\b|personal_sign)/);
-    expect(lock.match(/\bsendTransaction\(/g)).toHaveLength(3);
+    expect(lock.match(/\bsendTransaction\(/g)).toHaveLength(2);
+    expect(lock).toMatch(/return sendOwnerTransaction\(config, action\.chainId, account, tx, onStep\)/);
+    expect(create).toMatch(
+      /sendTransaction\(config, \{ chainId: chainId as ChainId, account, to: tx\.to, data: tx\.data, value: 0n \}\)/,
+    );
     expect(lock).toMatch(/const tx = buildApprove\(order, reset\)/);
     expect(lock).toMatch(/tx = buildCreateLock\(order\)/);
     expect(lock).toMatch(/tx = buildLockAction\(action\)/);

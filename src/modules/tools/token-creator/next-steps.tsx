@@ -135,9 +135,11 @@ export function NextSteps({
               ? fill(errors.insufficientFunds, { symbol: nativeSymbol })
               : outcome.status === "reverted"
                 ? errors.reverted
-                : outcome.status === "test-failed" && outcome.reason && outcome.reason in errors.reasons
-                  ? errors.reasons[outcome.reason as keyof typeof errors.reasons]
-                  : errors.failed;
+                : outcome.reason === "slow"
+                  ? errors.noAnswer
+                  : outcome.status === "test-failed" && outcome.reason && outcome.reason in errors.reasons
+                    ? errors.reasons[outcome.reason as keyof typeof errors.reasons]
+                    : errors.failed;
     setMessage({ text, tone: "error" });
   }
 

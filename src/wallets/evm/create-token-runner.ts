@@ -17,6 +17,7 @@ import {
   getBalance,
   getConnection,
   getGasPrice,
+  getTransactionCount,
   readContract,
   sendTransaction,
   switchChain,
@@ -35,6 +36,8 @@ import type {
   TokenOwnerAction,
 } from "../types";
 import { buildCreate, buildOwnerAction } from "./create-token";
+import { withAnswerTimeout } from "./wallet-add";
+import { waitFailure, waitForWallet } from "./wallet-wait";
 
 type ChainId = Config["chains"][number]["id"];
 
@@ -149,11 +152,17 @@ export async function coinBalance(config: Config, chainId: ChainId, account: `0x
 export async function onRightNetwork(config: Config, chainId: number): Promise<boolean> {
   if (getConnection(config).chainId === chainId) return true;
   try {
-    await switchChain(config, { chainId: chainId as ChainId });
+    // A phone wallet may never answer a network switch: give up after a while instead of waiting forever.
+    await withAnswerTimeout(switchChain(config, { chainId: chainId as ChainId }));
     return true;
   } catch {
     return false;
   }
+}
+
+/** The account's mined transaction count: once it moves on, a transaction the wallet sent has been mined. */
+export async function minedNonce(config: Config, chainId: number, account: `0x${string}`): Promise<number> {
+  return getTransactionCount(config, { chainId: chainId as ChainId, address: account, blockTag: "latest" });
 }
 
 /** Waits for the receipt, following a transaction the wallet sped up or replaced. */
@@ -213,16 +222,27 @@ export async function runCreateToken(
     return failure(error);
   }
 
-  onStep("confirm");
-  let hash: Hex;
+  // The wallet's answer may never arrive (phone wallets): the account's transaction count moving on also ends the
+  // wait. Without a hash there is no result page to open; the token then shows in "My tokens".
+  let before: number;
   try {
-    hash = await sendTransaction(config, { chainId, account, to: tx.to, data: tx.data, value: tx.value });
-  } catch (error) {
-    const f = failure(error);
-    return f.status === "test-failed" ? { status: "failed" } : f;
+    before = await minedNonce(config, order.chainId, account);
+  } catch {
+    return { status: "failed", reason: "unreachable" };
   }
-
-  onStep("pending");
+  onStep("confirm");
+  const waited = await waitForWallet({
+    sent: sendTransaction(config, { chainId, account, to: tx.to, data: tx.data, value: tx.value }),
+    receipt: receiptOk(config, order.chainId),
+    settled: async () => (await minedNonce(config, order.chainId, account)) > before,
+    onHash: () => onStep("pending"),
+  });
+  // Sent but slow: the result page keeps checking this transaction.
+  if (waited.status === "slow" && waited.hash) return { status: "sent", hash: waited.hash };
+  const stop = waitFailure(waited, failure);
+  if (stop) return stop;
+  if (waited.status !== "done" || !waited.hash) return { status: "failed", reason: "unseen" };
+  const hash = waited.hash;
   let result;
   try {
     result = await receiptOf(config, order.chainId, hash);
@@ -274,21 +294,32 @@ export async function runTokenOwnerAction(
     return failure(error);
   }
 
-  onStep("confirm");
-  let hash: Hex;
-  try {
-    hash = await sendTransaction(config, { chainId, account, to: tx.to, data: tx.data, value: 0n });
-  } catch (error) {
-    const f = failure(error);
-    return f.status === "test-failed" ? { status: "failed" } : f;
-  }
+  return sendOwnerTransaction(config, action.chainId, account, tx, onStep);
+}
 
-  onStep("pending");
+/**
+ * Sends one owner transaction (token owner or lock owner) and waits for it without trusting the wallet's answer to
+ * arrive: the account's transaction count moving on also ends the wait. Never an endless spinner (reason "slow").
+ */
+export async function sendOwnerTransaction(
+  config: Config,
+  chainId: number,
+  account: `0x${string}`,
+  tx: { to: `0x${string}`; data: Hex },
+  onStep: (step: CreateStep) => void,
+): Promise<OwnerActionOutcome> {
+  let before: number;
   try {
-    const result = await receiptOf(config, action.chainId, hash);
-    if (result.cancelled || result.receipt.status !== "success") return { status: "reverted", hash: result.hash };
-    return { status: "done", hash: result.hash };
+    before = await minedNonce(config, chainId, account);
   } catch {
-    return { status: "failed", hash };
+    return { status: "failed", reason: "unreachable" };
   }
+  onStep("confirm");
+  const waited = await waitForWallet({
+    sent: sendTransaction(config, { chainId: chainId as ChainId, account, to: tx.to, data: tx.data, value: 0n }),
+    receipt: receiptOk(config, chainId),
+    settled: async () => (await minedNonce(config, chainId, account)) > before,
+    onHash: () => onStep("pending"),
+  });
+  return waitFailure(waited, failure) ?? { status: "done", hash: waited.status === "done" ? waited.hash : null };
 }

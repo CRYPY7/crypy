@@ -2119,7 +2119,9 @@
             "unknown": "La red lo rechazó sin decir por qué. Revisa tus ajustes e inténtalo de nuevo."
           },
           "lowBalance": "Tu billetera necesita al menos {need} {symbol} más la comisión de red. Tiene {have} {symbol}.",
-          "passOff": "El descuento Pro aún no está disponible en {network}, así que se aplica la comisión normal."
+          "passOff": "El descuento Pro aún no está disponible en {network}, así que se aplica la comisión normal.",
+          "noAnswer": "Todavía no hay respuesta de tu billetera ni de la red. Si lo confirmaste, puede que aún esté en camino: recarga esta página en un minuto antes de volver a intentarlo.",
+          "unseen": "Una transacción de tu billetera se completó, pero su respuesta no llegó a esta página. Tu token aparecerá en Mis tokens en un minuto."
         },
         "introAudited": "Contratos auditados y de código abierto. Tres pasos cortos. No se envía nada hasta que confirmes en tu propia billetera.",
         "example": {
@@ -2641,7 +2643,8 @@
             "unknown": "La red lo rechazó sin decir por qué. Revisa tus ajustes e inténtalo de nuevo."
           },
           "lowBalance": "Tu billetera necesita al menos {need} {symbol} más la comisión de red. Tiene {have} {symbol}.",
-          "passOff": "El descuento Pro aún no está disponible en {network}, así que se aplica la comisión normal."
+          "passOff": "El descuento Pro aún no está disponible en {network}, así que se aplica la comisión normal.",
+          "noAnswer": "Todavía no hay respuesta de tu billetera ni de la red. Si lo confirmaste, puede que aún esté en camino: recarga esta página en un minuto antes de volver a intentarlo."
         },
         "help": {
           "token": "Pega la dirección de lo que quieres bloquear: un token, o el token LP que recibiste al añadir liquidez. Bloquear tokens LP muestra a los compradores que la liquidez no se puede retirar antes de tiempo.",
@@ -5117,7 +5120,9 @@
         "batchRejected": "Rechazaste la solicitud en tu billetera. No se envió nada, no se cobró comisión y las aprobaciones no cambiaron.",
         "permit2Note": "Dado a través de Permit2, a menudo con una firma: este gastador puede tomar hasta esta cantidad de {symbol} de tu wallet sin volver a pedirlo.",
         "permit2HubNote": "Esta es la aprobación al propio Permit2. Las apps a las que firmes un mensaje de Permit2 pueden gastar tu {symbol}. Revocarla las detiene a todas para este token.",
-        "nftAllNote": "Aprobar todo: este operador puede mover cada NFT de {symbol} que tengas, y los que recibas después, sin volver a pedirlo. Revócalo si ya no usas esta app."
+        "nftAllNote": "Aprobar todo: este operador puede mover cada NFT de {symbol} que tengas, y los que recibas después, sin volver a pedirlo. Revócalo si ya no usas esta app.",
+        "noAnswer": "Todavía no hay respuesta de tu billetera ni de la red. Si lo confirmaste, puede que aún esté en camino: cierra esto y vuelve a revisar la lista en un minuto.",
+        "doneNoHash": "Hecho en la cadena, pero la respuesta de tu billetera no llegó a esta página, así que no hay transacción que mostrar."
       }
     },
     "activity": {
@@ -8852,7 +8857,13 @@
       "stepSent": "Monto listo",
       "stepConfirming": "Enviado, confirmando",
       "stepCredited": "Añadido a tu cuenta",
-      "seeUsage": "Plan y uso"
+      "seeUsage": "Plan y uso",
+      "lostHash": {
+        "text": "Tu billetera no devolvió la respuesta a esta página. Si pagaste en tu billetera, pega aquí el hash de la transacción (lo encontrarás en el historial de tu billetera) y el pago se comprobará en la cadena.",
+        "label": "Hash de la transacción",
+        "submit": "Comprobar este pago",
+        "invalid": "Introduce un hash de transacción: 0x seguido de 64 caracteres."
+      }
     },
     "faqTitle": "Preguntas sobre Pro",
     "faq": [

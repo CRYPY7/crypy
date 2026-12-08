@@ -2119,7 +2119,9 @@
             "unknown": "The network refused it without saying why. Check your settings and try again."
           },
           "lowBalance": "Your wallet needs at least {need} {symbol} plus the network fee. It has {have} {symbol}.",
-          "passOff": "The Pro discount isn't available on {network} yet, so the normal fee applies."
+          "passOff": "The Pro discount isn't available on {network} yet, so the normal fee applies.",
+          "noAnswer": "No answer yet from your wallet or the network. If you confirmed it, it may still be on its way: refresh this page in a minute before trying again.",
+          "unseen": "A transaction from your wallet went through, but its answer didn't reach this page. Your token will show in My tokens in a minute."
         },
         "introAudited": "Audited, open-source contracts. Three short steps. Nothing is sent until you confirm in your own wallet.",
         "example": {
@@ -2768,7 +2770,8 @@
             "unknown": "The network refused it without saying why. Check your settings and try again."
           },
           "lowBalance": "Your wallet needs at least {need} {symbol} plus the network fee. It has {have} {symbol}.",
-          "passOff": "The Pro discount isn't available on {network} yet, so the normal fee applies."
+          "passOff": "The Pro discount isn't available on {network} yet, so the normal fee applies.",
+          "noAnswer": "No answer yet from your wallet or the network. If you confirmed it, it may still be on its way: refresh this page in a minute before trying again."
         },
         "help": {
           "token": "Paste the address of what you want to lock: a token, or the LP token you received when you added liquidity. Locking LP tokens shows buyers the liquidity can't be pulled out early.",
@@ -5244,7 +5247,9 @@
         "batchRejected": "You rejected the request in your wallet. Nothing was sent, no fee was taken and the approvals are unchanged.",
         "permit2Note": "Given through Permit2, often by a signature: this spender can take up to this much {symbol} from your wallet without asking again.",
         "permit2HubNote": "This is the approval to Permit2 itself. Apps you sign a Permit2 message for can then spend your {symbol}. Revoking it stops all of them for this token.",
-        "nftAllNote": "Approve-all: this operator can move every {symbol} NFT you hold, and any you get later, without asking again. Revoke it if you no longer use this app."
+        "nftAllNote": "Approve-all: this operator can move every {symbol} NFT you hold, and any you get later, without asking again. Revoke it if you no longer use this app.",
+        "noAnswer": "No answer yet from your wallet or the network. If you confirmed it, it may still be on its way: close this and check the list again in a minute.",
+        "doneNoHash": "Done on the chain, but your wallet's answer didn't reach this page, so there's no transaction to show."
       }
     },
     "activity": {
@@ -9251,7 +9256,13 @@
       "stepConfirming": "Sent, confirming",
       "stepCredited": "Added to your account",
       "summaryItem": "Product",
-      "seeUsage": "Plan and usage"
+      "seeUsage": "Plan and usage",
+      "lostHash": {
+        "text": "Your wallet didn't send the answer back to this page. If you paid in your wallet, paste the transaction hash here (you'll find it in your wallet's history) and the payment is checked on the chain.",
+        "label": "Transaction hash",
+        "submit": "Check this payment",
+        "invalid": "Enter a transaction hash: 0x followed by 64 characters."
+      }
     },
     "faqTitle": "Questions about Pro",
     "faq": [

@@ -1336,6 +1336,11 @@ function ReviewStep({
     else if (outcome.status === "wrong-network") setError(fill(s.errors.wrongNetwork, { network: chain.name }));
     else if (outcome.status === "test-failed") setError(fill(r.testFailed, { reason: reasonText(outcome.reason) }));
     else if (outcome.status === "reverted") setError(s.errors.reverted);
+    else if (outcome.reason === "unseen") {
+      // A transaction from this wallet went through but its answer never came: no second token.
+      setSubmitted(true);
+      setError(s.errors.unseen);
+    } else if (outcome.reason === "slow") setError(s.errors.noAnswer);
     else setError(s.errors.failed);
     if (outcome.hash) setSentHash(outcome.hash);
     lastKey.current = "";

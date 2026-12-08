@@ -12,6 +12,7 @@ import type { Config } from "wagmi";
 import {
   call,
   estimateGas,
+  getBlockNumber,
   getConnection,
   getGasPrice,
   readContract,
@@ -22,6 +23,8 @@ import {
 import { formatEther, getAddress, parseAbi } from "viem";
 import type { RevokeOutcome, RevokePreview, RevokeRequest, RevokeStep } from "../types";
 import { assertRevoke, buildRevoke, describeRevoke } from "./revoke";
+import { withAnswerTimeout } from "./wallet-add";
+import { waitForWallet } from "./wallet-wait";
 
 const readAbi = parseAbi([
   "function allowance(address owner, address spender) view returns (uint256)",
@@ -75,7 +78,7 @@ export async function runRevoke(
   if (connection.chainId !== r.chainId) {
     onStep("switching");
     try {
-      await switchChain(config, { chainId });
+      await withAnswerTimeout(switchChain(config, { chainId }));
     } catch {
       return { status: "wrong-network" };
     }
@@ -92,15 +95,24 @@ export async function runRevoke(
     return { status: "test-failed" };
   }
 
+  // The wallet's answer may never arrive (phone wallets): the permission read as zero on the chain also ends the wait.
   onStep("confirm");
-  let hash: `0x${string}`;
-  try {
-    hash = await sendTransaction(config, { chainId, account, to: tx.to, data: tx.data, value: 0n });
-  } catch (error) {
-    return isRejection(error) ? { status: "rejected" } : { status: "failed" };
+  const waited = await waitForWallet({
+    sent: sendTransaction(config, { chainId, account, to: tx.to, data: tx.data, value: 0n }),
+    receipt: async (h) => (await waitForTransactionReceipt(config, { chainId, hash: h })).status === "success",
+    settled: async () => allowanceCleared(config, r, await getBlockNumber(config, { chainId })),
+    onHash: () => onStep("pending"),
+  });
+  if (waited.status === "rejected") return isRejection(waited.error) ? { status: "rejected" } : { status: "failed" };
+  if (waited.status === "reverted") return { status: "failed", hash: waited.hash };
+  if (waited.status === "slow")
+    return { status: "failed", reason: "slow", ...(waited.hash ? { hash: waited.hash } : {}) };
+  const hash = waited.hash;
+  if (!hash) {
+    // Cleared on the chain, but the wallet's answer never came: no receipt to show.
+    const block = await getBlockNumber(config, { chainId }).catch(() => null);
+    return { status: "revoked", hash: null, block: String(block ?? 0n), feePaid: null, cleared: true };
   }
-
-  onStep("pending");
   let receipt;
   try {
     receipt = await waitForTransactionReceipt(config, { chainId, hash });

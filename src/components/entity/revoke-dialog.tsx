@@ -284,9 +284,14 @@ function Outcome({
         <p className="text-muted-foreground">
           {fill(s.doneReadAgain!, { block: Number(outcome.block).toLocaleString(locale) })}
         </p>
+        {!outcome.hash && <p className="text-xs text-muted-foreground">{s.doneNoHash}</p>}
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-          <dt className="text-muted-foreground">{s.doneTx}</dt>
-          <dd className="technical text-xs">{shortenId(outcome.hash)}</dd>
+          {outcome.hash && (
+            <>
+              <dt className="text-muted-foreground">{s.doneTx}</dt>
+              <dd className="technical text-xs">{shortenId(outcome.hash)}</dd>
+            </>
+          )}
           {outcome.feePaid && (
             <>
               <dt className="text-muted-foreground">{s.doneFee}</dt>
@@ -310,6 +315,8 @@ function Outcome({
           ? s.rejected
           : outcome.status === "test-failed"
             ? s.testFailed
-            : s.failed;
+            : outcome.reason === "slow"
+              ? s.noAnswer
+              : s.failed;
   return <p className="text-sm">{text}</p>;
 }

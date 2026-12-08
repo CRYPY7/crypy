@@ -103,7 +103,9 @@ export function LockManage({
                   ? fill(e.testFailed, { reason: reasonText(outcome.reason) })
                   : outcome.status === "reverted"
                     ? e.reverted
-                    : e.failed;
+                    : outcome.reason === "slow"
+                      ? e.noAnswer
+                      : e.failed;
     setMessage({ tone: "error", text });
   }
 

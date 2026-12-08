@@ -2119,7 +2119,9 @@
             "unknown": "A rede recusou sem dizer por quê. Confira suas configurações e tente de novo."
           },
           "lowBalance": "Sua carteira precisa de pelo menos {need} {symbol} mais a taxa da rede. Ela tem {have} {symbol}.",
-          "passOff": "O desconto Pro ainda não está disponível em {network}, então vale a taxa normal."
+          "passOff": "O desconto Pro ainda não está disponível em {network}, então vale a taxa normal.",
+          "noAnswer": "Ainda não houve resposta da sua carteira nem da rede. Se você confirmou, ainda pode estar a caminho: recarregue esta página daqui a um minuto antes de tentar de novo.",
+          "unseen": "Uma transação da sua carteira foi concluída, mas a resposta dela não chegou a esta página. Seu token vai aparecer em Meus tokens em um minuto."
         },
         "introAudited": "Contratos auditados e de código aberto. Três passos curtos. Nada é enviado até você confirmar na sua própria carteira.",
         "example": {
@@ -2641,7 +2643,8 @@
             "unknown": "A rede recusou sem dizer por quê. Confira suas configurações e tente de novo."
           },
           "lowBalance": "Sua carteira precisa de pelo menos {need} {symbol} mais a taxa da rede. Ela tem {have} {symbol}.",
-          "passOff": "O desconto Pro ainda não está disponível em {network}, então vale a taxa normal."
+          "passOff": "O desconto Pro ainda não está disponível em {network}, então vale a taxa normal.",
+          "noAnswer": "Ainda não houve resposta da sua carteira nem da rede. Se você confirmou, ainda pode estar a caminho: recarregue esta página daqui a um minuto antes de tentar de novo."
         },
         "help": {
           "token": "Cole o endereço do que você quer bloquear: um token, ou o token LP que você recebeu ao adicionar liquidez. Bloquear tokens LP mostra aos compradores que a liquidez não pode ser retirada antes da hora.",
@@ -5117,7 +5120,9 @@
         "batchRejected": "Você rejeitou a solicitação na sua carteira. Nada foi enviado, nenhuma taxa foi cobrada e as aprovações não mudaram.",
         "permit2Note": "Dado pelo Permit2, muitas vezes com uma assinatura: este gastador pode tirar até esta quantia de {symbol} da sua carteira sem pedir de novo.",
         "permit2HubNote": "Esta é a aprovação ao próprio Permit2. Apps para os quais você assina uma mensagem do Permit2 podem então gastar seu {symbol}. Revogá-la interrompe todos eles para este token.",
-        "nftAllNote": "Aprovar tudo: este operador pode mover cada NFT de {symbol} que você tem, e os que receber depois, sem pedir de novo. Revogue se não usa mais este app."
+        "nftAllNote": "Aprovar tudo: este operador pode mover cada NFT de {symbol} que você tem, e os que receber depois, sem pedir de novo. Revogue se não usa mais este app.",
+        "noAnswer": "Ainda não houve resposta da sua carteira nem da rede. Se você confirmou, ainda pode estar a caminho: feche isto e confira a lista de novo daqui a um minuto.",
+        "doneNoHash": "Feito na blockchain, mas a resposta da sua carteira não chegou a esta página, então não há transação para mostrar."
       }
     },
     "activity": {
@@ -8852,7 +8857,13 @@
       "stepSent": "Valor pronto",
       "stepConfirming": "Enviado, confirmando",
       "stepCredited": "Adicionado à sua conta",
-      "seeUsage": "Plano e uso"
+      "seeUsage": "Plano e uso",
+      "lostHash": {
+        "text": "Sua carteira não enviou a resposta de volta para esta página. Se você pagou na carteira, cole aqui o hash da transação (você o encontra no histórico da carteira) e o pagamento será verificado na blockchain.",
+        "label": "Hash da transação",
+        "submit": "Verificar este pagamento",
+        "invalid": "Digite um hash de transação: 0x seguido de 64 caracteres."
+      }
     },
     "faqTitle": "Perguntas sobre o Pro",
     "faq": [

@@ -135,7 +135,10 @@ export function BatchRevokeDialog({
     if (outcome.status === "revoked") {
       targets.forEach((t, i) => outcome.cleared[i] && onRevoked(t.id));
       if (fee) {
-        const report = await call(`/api/v1/batch-fee/${fee.id}`, { txHash: outcome.hash, revokes: targets.length });
+        // Without the hash (the wallet's answer never arrived) the fee can't be recorded; nothing more is needed.
+        const report = outcome.hash
+          ? await call(`/api/v1/batch-fee/${fee.id}`, { txHash: outcome.hash, revokes: targets.length })
+          : { ok: false };
         setFeeNote(report.ok ? "reported" : "not-reported");
       } else if (plan.signedIn) {
         await call("/api/v1/usage", { kind: "batch-revoke", revokes: targets.length });
@@ -308,10 +311,14 @@ export function BatchRevokeDialog({
                   )}
                   {fill(s.doneReadAgain!, { block: Number(outcome.block).toLocaleString(locale) })}
                 </p>
-                <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-                  <dt className="text-muted-foreground">{s.doneTx}</dt>
-                  <dd className="technical text-xs">{shortenId(outcome.hash)}</dd>
-                </dl>
+                {outcome.hash ? (
+                  <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+                    <dt className="text-muted-foreground">{s.doneTx}</dt>
+                    <dd className="technical text-xs">{shortenId(outcome.hash)}</dd>
+                  </dl>
+                ) : (
+                  <p className="text-xs text-muted-foreground">{s.doneNoHash}</p>
+                )}
                 {feeNote === "reported" && <p className="text-xs text-muted-foreground">{s.batchFeeReported}</p>}
                 {feeNote === "not-reported" && <p className="text-xs text-high">{s.batchFeeNotReported}</p>}
               </>
@@ -330,7 +337,9 @@ export function BatchRevokeDialog({
                         ? s.batchRejected
                         : outcome.status === "test-failed"
                           ? fill(s.batchTestFailed!, { n: outcome.index + 1 })
-                          : s.batchFailed}
+                          : outcome.status === "failed" && outcome.reason === "slow"
+                            ? s.noAnswer
+                            : s.batchFailed}
               </p>
             )}
             <div className="flex flex-wrap justify-end gap-2">

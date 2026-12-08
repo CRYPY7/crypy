@@ -102,13 +102,19 @@ export async function addTokenVia(
   const network = await addNetworkVia(request, chain);
   if (network.status !== "added" && network.status !== "already") return network;
   try {
-    const added = await request({
-      method: "wallet_watchAsset",
-      params: {
-        type: "ERC20",
-        options: { address: token.address, symbol: token.symbol.slice(0, MAX_WATCH_SYMBOL), decimals: token.decimals },
-      },
-    });
+    const added = await withAnswerTimeout(
+      request({
+        method: "wallet_watchAsset",
+        params: {
+          type: "ERC20",
+          options: {
+            address: token.address,
+            symbol: token.symbol.slice(0, MAX_WATCH_SYMBOL),
+            decimals: token.decimals,
+          },
+        },
+      }),
+    );
     return added === false ? { status: "rejected" } : { status: "added" };
   } catch (error) {
     return failure(error);

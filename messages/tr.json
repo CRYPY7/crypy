@@ -2119,7 +2119,9 @@
             "unknown": "Ağ, nedenini belirtmeden reddetti. Ayarlarınızı kontrol edin ve tekrar deneyin."
           },
           "lowBalance": "Cüzdanınızda en az {need} {symbol} ve ağ ücreti olmalı. Şu an {have} {symbol} var.",
-          "passOff": "Pro indirimi {network} ağında henüz yok, bu yüzden normal ücret geçerli."
+          "passOff": "Pro indirimi {network} ağında henüz yok, bu yüzden normal ücret geçerli.",
+          "noAnswer": "Cüzdanınızdan veya ağdan henüz yanıt yok. Onayladıysanız hâlâ yolda olabilir: tekrar denemeden önce bir dakika sonra bu sayfayı yenileyin.",
+          "unseen": "Cüzdanınızdan bir işlem gerçekleşti, ancak yanıtı bu sayfaya ulaşmadı. Tokeniniz bir dakika içinde Tokenlerim'de görünecek."
         },
         "introAudited": "Denetlenmiş, açık kaynak sözleşmeler. Üç kısa adım. Kendi cüzdanınızda onaylayana kadar hiçbir şey gönderilmez.",
         "example": {
@@ -2641,7 +2643,8 @@
             "unknown": "Ağ, nedenini belirtmeden reddetti. Ayarlarınızı kontrol edin ve tekrar deneyin."
           },
           "lowBalance": "Cüzdanınızda en az {need} {symbol} ve ağ ücreti olmalı. Şu an {have} {symbol} var.",
-          "passOff": "Pro indirimi {network} ağında henüz yok, bu yüzden normal ücret geçerli."
+          "passOff": "Pro indirimi {network} ağında henüz yok, bu yüzden normal ücret geçerli.",
+          "noAnswer": "Cüzdanınızdan veya ağdan henüz yanıt yok. Onayladıysanız hâlâ yolda olabilir: tekrar denemeden önce bir dakika sonra bu sayfayı yenileyin."
         },
         "help": {
           "token": "Kilitlemek istediğiniz şeyin adresini yapıştırın: bir token veya likidite eklediğinizde aldığınız LP tokenı. LP tokenlarını kilitlemek, alıcılara likiditenin erkenden çekilemeyeceğini gösterir.",
@@ -5117,7 +5120,9 @@
         "batchRejected": "İsteği cüzdanınızda reddettiniz. Hiçbir şey gönderilmedi, ücret alınmadı ve onaylar değişmedi.",
         "permit2Note": "Permit2 üzerinden, çoğu zaman bir imzayla verildi: bu harcayıcı cüzdanınızdan bu miktara kadar {symbol} alabilir, tekrar sormadan.",
         "permit2HubNote": "Bu, Permit2'nin kendisine verilen onaydır. Permit2 mesajı imzaladığınız uygulamalar {symbol} tokeninizi harcayabilir. İptal etmek bu token için hepsini durdurur.",
-        "nftAllNote": "Tümünü onayla: bu operatör sahip olduğunuz her {symbol} NFT'sini ve sonradan alacaklarınızı tekrar sormadan taşıyabilir. Bu uygulamayı artık kullanmıyorsanız iptal edin."
+        "nftAllNote": "Tümünü onayla: bu operatör sahip olduğunuz her {symbol} NFT'sini ve sonradan alacaklarınızı tekrar sormadan taşıyabilir. Bu uygulamayı artık kullanmıyorsanız iptal edin.",
+        "noAnswer": "Cüzdanınızdan veya ağdan henüz yanıt yok. Onayladıysanız hâlâ yolda olabilir: bunu kapatın ve bir dakika sonra listeyi tekrar kontrol edin.",
+        "doneNoHash": "Zincirde tamamlandı, ancak cüzdanınızın yanıtı bu sayfaya ulaşmadı; bu yüzden gösterilecek bir işlem yok."
       }
     },
     "activity": {
@@ -8852,7 +8857,13 @@
       "stepSent": "Tutar hazır",
       "stepConfirming": "Gönderildi, onaylanıyor",
       "stepCredited": "Hesabınıza eklendi",
-      "seeUsage": "Plan ve kullanım"
+      "seeUsage": "Plan ve kullanım",
+      "lostHash": {
+        "text": "Cüzdanınız yanıtı bu sayfaya geri göndermedi. Cüzdanınızda ödeme yaptıysanız işlem hash'ini buraya yapıştırın (cüzdanınızın geçmişinde bulabilirsiniz); ödeme zincirde kontrol edilir.",
+        "label": "İşlem hash'i",
+        "submit": "Bu ödemeyi kontrol et",
+        "invalid": "Bir işlem hash'i girin: 0x ve ardından 64 karakter."
+      }
     },
     "faqTitle": "Pro hakkında sorular",
     "faq": [
