@@ -15,6 +15,7 @@ import { getConnection, signMessage } from "wagmi/actions";
 import { getAddress } from "viem";
 import { buildSignInMessage, checkSignInMessage } from "@/lib/auth/sign-in-message";
 import type { SignInOutcome } from "../types";
+import { answerOrGiveUp } from "./wallet-wait";
 
 function isRejection(error: unknown): boolean {
   const e = error as { code?: number; name?: string; cause?: { code?: number } } | null;
@@ -35,7 +36,7 @@ async function post(path: string, body?: unknown): Promise<Response> {
   });
 }
 
-export async function runSignIn(config: Config): Promise<SignInOutcome> {
+export async function runSignIn(config: Config, signal?: AbortSignal): Promise<SignInOutcome> {
   const connection = getConnection(config);
   if (connection.status !== "connected" || !connection.address || !connection.chainId) return { status: "no-wallet" };
   const address = getAddress(connection.address);
@@ -51,12 +52,13 @@ export async function runSignIn(config: Config): Promise<SignInOutcome> {
   const check = checkSignInMessage(message, { ...site, now });
   if (!check.ok) return { status: check.reason === "chain" ? "unsupported-chain" : "failed" };
 
-  let signature: `0x${string}`;
-  try {
-    signature = await signMessage(config, { account: address, message });
-  } catch (error) {
-    return { status: isRejection(error) ? "rejected" : "failed" };
-  }
+  // A phone wallet (WalletConnect) may never send its answer back: the wait is bounded and can be cancelled, and a
+  // late answer is dropped (its one-time code is then simply never used).
+  if (signal?.aborted) return { status: "cancelled" };
+  const answer = await answerOrGiveUp(signMessage(config, { account: address, message }), { signal });
+  if (answer.status === "cancelled" || answer.status === "no-answer") return { status: answer.status };
+  if (answer.status === "error") return { status: isRejection(answer.error) ? "rejected" : "failed" };
+  const signature = answer.value;
 
   const response = await post("/api/v1/auth/sign-in", { message, signature });
   if (!response.ok) return { status: response.status === 429 ? "rate-limited" : "failed" };

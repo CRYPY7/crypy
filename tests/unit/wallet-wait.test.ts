@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Hex } from "viem";
-import { type WaitOptions, waitFailure, waitForWallet } from "@/wallets/evm/wallet-wait";
+import { type WaitOptions, answerOrGiveUp, waitFailure, waitForWallet } from "@/wallets/evm/wallet-wait";
 
 /**
  * The owner's case (live, BNB Chain, Remove tab, Trust Wallet): the LP allowance was confirmed in the wallet, but the
@@ -139,5 +139,84 @@ describe("waitFailure", () => {
     expect(waitFailure({ status: "rejected", error: new Error("rejected") }, fail)).toEqual({ status: "rejected" });
     // A send that fails for another reason isn't a test failure: the wallet was already open.
     expect(waitFailure({ status: "rejected", error: new Error("boom") }, fail)).toEqual({ status: "failed" });
+  });
+});
+
+/**
+ * The owner's second case (live, Plan and usage, Trust Wallet on a phone): "Sign in with your wallet" stayed on "Check
+ * your wallet…" forever. A signature can't be read from the chain, so the wait is bounded and can be cancelled.
+ */
+describe("answerOrGiveUp", () => {
+  function ask(answer: Promise<string>, signal?: AbortSignal) {
+    let back: () => void = () => {};
+    let result: Awaited<ReturnType<typeof answerOrGiveUp<string>>> | undefined;
+    void answerOrGiveUp(answer, {
+      signal,
+      visible: (onVisible) => {
+        back = onVisible;
+        return () => {
+          back = () => {};
+        };
+      },
+    }).then((r) => (result = r));
+    return {
+      get result() {
+        return result;
+      },
+      back: () => back(),
+    };
+  }
+
+  it("passes the wallet's answer on", async () => {
+    const a = ask(Promise.resolve("0xsig"));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(a.result).toEqual({ status: "answer", value: "0xsig" });
+  });
+
+  it("passes a rejection on, so the button goes back to normal", async () => {
+    const error = new Error("User rejected the request.");
+    const a = ask(Promise.reject(error));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(a.result).toEqual({ status: "error", error });
+  });
+
+  it("gives up after a minute without an answer", async () => {
+    const a = ask(never<string>());
+    await vi.advanceTimersByTimeAsync(59_000);
+    expect(a.result).toBeUndefined();
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(a.result).toEqual({ status: "no-answer" });
+  });
+
+  it("gives up 10 s after coming back from the wallet app with still no answer", async () => {
+    const a = ask(never<string>());
+    await vi.advanceTimersByTimeAsync(5_000);
+    a.back();
+    await vi.advanceTimersByTimeAsync(9_000);
+    expect(a.result).toBeUndefined();
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(a.result).toEqual({ status: "no-answer" });
+  });
+
+  it("still takes an answer that arrives just after coming back", async () => {
+    let answer: (v: string) => void = () => {};
+    const a = ask(new Promise<string>((r) => (answer = r)));
+    a.back();
+    await vi.advanceTimersByTimeAsync(2_000);
+    answer("0xsig");
+    await vi.advanceTimersByTimeAsync(0);
+    expect(a.result).toEqual({ status: "answer", value: "0xsig" });
+  });
+
+  it("stops at once on Cancel, and ignores a late answer", async () => {
+    let answer: (v: string) => void = () => {};
+    const controller = new AbortController();
+    const a = ask(new Promise<string>((r) => (answer = r)), controller.signal);
+    controller.abort();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(a.result).toEqual({ status: "cancelled" });
+    answer("0xlate");
+    await vi.advanceTimersByTimeAsync(0);
+    expect(a.result).toEqual({ status: "cancelled" });
   });
 });

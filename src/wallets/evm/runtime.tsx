@@ -35,7 +35,7 @@ interface RuntimeProps {
 const actions: WalletActions = {
   previewRevoke: (request) => previewRevoke(config, request),
   revoke: (request, onStep) => runRevoke(config, request, onStep),
-  signIn: () => runSignIn(config),
+  signIn: (signal) => runSignIn(config, signal),
   addNetwork: (chainId) => runAddNetwork(config, chainId),
   addToken: (chainId, token) => runAddToken(config, chainId, token),
   pay: (quote) => runPayment(config, quote),

@@ -5805,7 +5805,12 @@
     },
     "credits": "{credits} 个额度",
     "disconnectSignOut": "断开连接并退出登录",
-    "signOutNote": "你也会退出 CRYPY 账户（关注列表、提醒、Pro）。随时可以用这个钱包重新登录。"
+    "signOutNote": "你也会退出 CRYPY 账户（关注列表、提醒、Pro）。随时可以用这个钱包重新登录。",
+    "signWait": {
+      "hint": "请打开钱包应用并批准登录消息。这是免费的，不是一笔交易。",
+      "cancel": "取消",
+      "noAnswer": "没有收到钱包的回应。请打开钱包应用，然后再次点击按钮。"
+    }
   },
   "utilities": {
     "common": {

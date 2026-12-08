@@ -23,6 +23,8 @@ interface WalletContextValue {
   closeWallet: () => void;
   /** Loaded with the wallet runtime; null until then. */
   actions: WalletActions | null;
+  /** The wallet's words (null outside a WalletRoot). */
+  strings: WalletStrings | null;
 }
 
 const WalletContext = createContext<WalletContextValue>({
@@ -30,6 +32,7 @@ const WalletContext = createContext<WalletContextValue>({
   openWallet: () => {},
   closeWallet: () => {},
   actions: null,
+  strings: null,
 });
 
 export function useWallet() {
@@ -94,8 +97,9 @@ export function WalletRoot({
       openWallet,
       closeWallet,
       actions,
+      strings,
     }),
-    [restoring, state, openWallet, closeWallet, actions],
+    [restoring, state, openWallet, closeWallet, actions, strings],
   );
 
   return (

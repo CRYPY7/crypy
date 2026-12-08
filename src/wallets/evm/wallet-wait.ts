@@ -136,3 +136,75 @@ export function waitFailure(result: WaitResult, fail: (error: unknown) => WaitFa
   const f = fail(result.error);
   return f.status === "test-failed" ? { status: "failed" } : f;
 }
+
+/** How long a signature request may stay unanswered before the page stops waiting. */
+export const SIGN_ANSWER_MS = 60_000;
+/** Back on the page (from the wallet app) with no answer after this long: the answer was lost. */
+export const SIGN_RETURN_GRACE_MS = 10_000;
+
+export type AnswerResult<T> =
+  | { status: "answer"; value: T }
+  | { status: "error"; error: unknown }
+  | { status: "no-answer" }
+  | { status: "cancelled" };
+
+/**
+ * For wallet requests with nothing to read on the chain (a signature): the wallet's answer, or give up after `ms`, when
+ * the person cancels (`signal`), or `graceMs` after the page becomes visible again with still no answer (on a phone
+ * the person signs in the wallet app and comes back; a lost answer never arrives). A late answer is ignored: the
+ * caller must not use it (a sign-in code is single-use on the server anyway).
+ */
+export function answerOrGiveUp<T>(
+  answer: Promise<T>,
+  {
+    ms = SIGN_ANSWER_MS,
+    graceMs = SIGN_RETURN_GRACE_MS,
+    signal,
+    visible = pageVisible,
+  }: {
+    ms?: number;
+    graceMs?: number;
+    signal?: AbortSignal;
+    /** Subscribes to "the page became visible again"; returns the unsubscribe. */
+    visible?: (onVisible: () => void) => () => void;
+  } = {},
+): Promise<AnswerResult<T>> {
+  return new Promise((resolve) => {
+    let over = false;
+    let grace: ReturnType<typeof setTimeout> | undefined;
+    const cleanups: (() => void)[] = [];
+    const finish = (result: AnswerResult<T>) => {
+      if (over) return;
+      over = true;
+      clearTimeout(grace);
+      for (const c of cleanups) c();
+      resolve(result);
+    };
+    if (signal?.aborted) return finish({ status: "cancelled" });
+    const timer = setTimeout(() => finish({ status: "no-answer" }), ms);
+    cleanups.push(() => clearTimeout(timer));
+    const onAbort = () => finish({ status: "cancelled" });
+    signal?.addEventListener("abort", onAbort);
+    cleanups.push(() => signal?.removeEventListener("abort", onAbort));
+    cleanups.push(
+      visible(() => {
+        clearTimeout(grace);
+        grace = setTimeout(() => finish({ status: "no-answer" }), graceMs);
+      }),
+    );
+    answer.then(
+      (value) => finish({ status: "answer", value }),
+      (error: unknown) => finish({ status: "error", error }),
+    );
+  });
+}
+
+/** Calls `onVisible` when the page becomes visible again (not on focus: a desktop wallet's popup doesn't hide it). */
+export function pageVisible(onVisible: () => void): () => void {
+  if (typeof document === "undefined") return () => {};
+  const handler = () => {
+    if (document.visibilityState === "visible") onVisible();
+  };
+  document.addEventListener("visibilitychange", handler);
+  return () => document.removeEventListener("visibilitychange", handler);
+}

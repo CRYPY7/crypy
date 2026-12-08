@@ -5805,7 +5805,12 @@
     },
     "credits": "{credits} créditos",
     "disconnectSignOut": "Desconectar y cerrar sesión",
-    "signOutNote": "También se cerrará tu sesión de CRYPY (Watchlist, alertas, Pro). Puedes volver a iniciarla cuando quieras con esta billetera."
+    "signOutNote": "También se cerrará tu sesión de CRYPY (Watchlist, alertas, Pro). Puedes volver a iniciarla cuando quieras con esta billetera.",
+    "signWait": {
+      "hint": "Abre la app de tu billetera y aprueba el mensaje de inicio de sesión. Es gratis y no es una transacción.",
+      "cancel": "Cancelar",
+      "noAnswer": "No llegó respuesta de tu billetera. Abre la app de tu billetera y vuelve a pulsar el botón."
+    }
   },
   "utilities": {
     "common": {

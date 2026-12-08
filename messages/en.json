@@ -5932,7 +5932,12 @@
     },
     "credits": "{credits} credits",
     "disconnectSignOut": "Disconnect and sign out",
-    "signOutNote": "You'll also be signed out of your CRYPY account (Watchlist, alerts, Pro). Sign in again any time with this wallet."
+    "signOutNote": "You'll also be signed out of your CRYPY account (Watchlist, alerts, Pro). Sign in again any time with this wallet.",
+    "signWait": {
+      "hint": "Open your wallet app and approve the sign-in message. It's free and isn't a transaction.",
+      "cancel": "Cancel",
+      "noAnswer": "Didn't get an answer from your wallet. Open your wallet app, then press the button again."
+    }
   },
   "utilities": {
     "common": {

@@ -9,6 +9,8 @@ import { refreshPlan, usePlan } from "@/lib/plans/use-plan";
 import { useTimeLeft } from "@/lib/plans/use-time-left";
 import { cn } from "@/lib/utils";
 import { useWallet } from "@/wallets/wallet-root";
+import { SignInWait } from "@/components/wallet/sign-in-wait";
+import { useSignIn } from "@/wallets/use-sign-in";
 
 export interface PlanUsageStrings {
   loading: string;
@@ -153,6 +155,7 @@ const LIMIT_ROWS: (keyof PlanUsageStrings["limits"] & keyof Limits)[] = [
 export function PlanUsage({ s, locale, options }: { s: PlanUsageStrings; locale: string; options: Option[] }) {
   const plan = usePlan();
   const { state, openWallet, closeWallet, actions } = useWallet();
+  const { run: runSignIn, cancel: cancelSignIn, strings: signWait } = useSignIn();
   const connected = state.status === "connected" && !!state.address;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -187,11 +190,12 @@ export function PlanUsage({ s, locale, options }: { s: PlanUsageStrings; locale:
     if (!actions) return;
     setBusy(true);
     setError(null);
-    const outcome = await actions.signIn();
+    const outcome = await runSignIn();
     setBusy(false);
     if (outcome.status === "signed-in") await refreshPlan();
-    else setError(s.signInFailed);
-  }, [actions, s]);
+    else if (outcome.status === "no-answer") setError(signWait?.noAnswer ?? s.signInFailed);
+    else if (outcome.status !== "cancelled") setError(s.signInFailed);
+  }, [actions, s, runSignIn, signWait]);
 
   useEffect(() => {
     if (pendingSignIn.current && connected && actions) {
@@ -234,6 +238,7 @@ export function PlanUsage({ s, locale, options }: { s: PlanUsageStrings; locale:
           {busy && <Loader2 className="animate-spin" aria-hidden="true" />}
           {busy ? s.signingIn : connected ? s.signIn : s.connectAndSignIn}
         </button>
+        {busy && <SignInWait strings={signWait} onCancel={cancelSignIn} className="justify-center" />}
         {error && (
           <p role="alert" className="text-sm text-critical">
             {error}

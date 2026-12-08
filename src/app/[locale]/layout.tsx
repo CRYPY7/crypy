@@ -111,6 +111,11 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
                 pro: t("wallet.tiers.pro"),
               },
               credits: t.raw("wallet.credits") as string,
+              signWait: {
+                hint: t("wallet.signWait.hint"),
+                cancel: t("wallet.signWait.cancel"),
+                noAnswer: t("wallet.signWait.noAnswer"),
+              },
             }}
           >
             <a

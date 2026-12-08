@@ -34,6 +34,8 @@ import { LIMITS } from "@/lib/plans/plans";
 import { usePlan } from "@/lib/plans/use-plan";
 import { Panel, fill, inputClass } from "@/modules/tools/shared/ui";
 import { useWallet } from "@/wallets/wallet-root";
+import { SignInWait } from "@/components/wallet/sign-in-wait";
+import { useSignIn } from "@/wallets/use-sign-in";
 import type { WatchlistProps } from "./widget";
 
 import { RecentAlerts, WhereAlertsGo, useAlerts } from "./alerts";
@@ -109,6 +111,7 @@ export default function WatchlistPanel({
 /** Board 40, steps 1–2: sign in with a signed message. Nothing happens until the person clicks. */
 function SignIn({ s, problem, onSignedIn }: { s: Strings; problem: string | null; onSignedIn: () => void }) {
   const { state, openWallet, closeWallet, actions } = useWallet();
+  const { run: runSignIn, cancel: cancelSignIn, strings: signWait } = useSignIn();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(problem);
   const pending = useRef(false);
@@ -118,9 +121,11 @@ function SignIn({ s, problem, onSignedIn }: { s: Strings; problem: string | null
     if (!actions) return;
     setBusy(true);
     setError(null);
-    const outcome = await actions.signIn();
+    const outcome = await runSignIn();
     setBusy(false);
     if (outcome.status === "signed-in") onSignedIn();
+    else if (outcome.status === "cancelled") return;
+    else if (outcome.status === "no-answer") setError(signWait?.noAnswer ?? s.errSignInFailed!);
     else
       setError(
         {
@@ -131,7 +136,7 @@ function SignIn({ s, problem, onSignedIn }: { s: Strings; problem: string | null
           failed: s.errSignInFailed!,
         }[outcome.status],
       );
-  }, [actions, onSignedIn, s]);
+  }, [actions, onSignedIn, s, runSignIn, signWait]);
 
   // "Sign in" pressed before a wallet was connected: continue once the person has connected one.
   useEffect(() => {
@@ -182,6 +187,7 @@ function SignIn({ s, problem, onSignedIn }: { s: Strings; problem: string | null
           <KeyRound className="size-4" aria-hidden="true" />
           {busy ? s.signingIn : connected ? s.signIn : s.connectAndSignIn}
         </button>
+        {busy && <SignInWait strings={signWait} onCancel={cancelSignIn} />}
         {connected && state.address && (
           <span className="technical text-sm text-muted-foreground" dir="ltr">
             {short(state.address)}

@@ -6,6 +6,8 @@ import { type PortfolioData, mergePortfolios, sameWallets, serializePortfolio } 
 import { cn } from "@/lib/utils";
 import { Panel, fill } from "@/modules/tools/shared/ui";
 import { useWallet } from "@/wallets/wallet-root";
+import { SignInWait } from "@/components/wallet/sign-in-wait";
+import { useSignIn } from "@/wallets/use-sign-in";
 
 /**
  * Board 36, Portfolio: "Saved on this device only (no account). Sign in with your wallet to keep it on all your
@@ -49,6 +51,7 @@ export function PortfolioAccount({
   save: (data: PortfolioData) => void;
 }) {
   const { state: wallet, openWallet, actions } = useWallet();
+  const { run: runSignIn, cancel: cancelSignIn, strings: signWait } = useSignIn();
   /** undefined: checking; null: not signed in; otherwise whether sync is on. */
   const [synced, setSynced] = useState<boolean | null | undefined>(undefined);
   const [busy, setBusy] = useState(false);
@@ -100,12 +103,14 @@ export function PortfolioAccount({
       return;
     }
     setBusy(true);
-    const outcome = await actions.signIn();
+    const outcome = await runSignIn();
     setBusy(false);
     if (outcome.status === "signed-in") {
       setNote(null);
       setVersion((v) => v + 1);
-    } else setNote(outcome.status === "rejected" ? s.syncRejected! : s.syncError!);
+    } else if (outcome.status === "cancelled") setNote(null);
+    else if (outcome.status === "no-answer") setNote(signWait?.noAnswer ?? s.syncError!);
+    else setNote(outcome.status === "rejected" ? s.syncRejected! : s.syncError!);
   };
   const toggle = async (on: boolean) => {
     setBusy(true);
@@ -120,6 +125,7 @@ export function PortfolioAccount({
 
   return (
     <div className="mt-4 flex flex-col gap-1 border-t border-border pt-3 text-sm" data-testid="portfolio-account">
+      {busy && synced === null && <SignInWait strings={signWait} onCancel={cancelSignIn} />}
       {synced === undefined ? null : synced === null ? (
         <p className="flex flex-wrap items-center gap-2 text-muted-foreground">
           <MonitorSmartphone className="size-4" aria-hidden="true" />

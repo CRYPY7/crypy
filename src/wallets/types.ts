@@ -42,6 +42,8 @@ export interface WalletStrings {
   tiers: Record<"visitor" | "free" | "pro", string>;
   /** {credits} */
   credits: string;
+  /** While a sign-in message waits in the wallet. */
+  signWait: { hint: string; cancel: string; noAnswer: string };
 }
 
 /** Remembered only so a returning user is reconnected silently; holds no keys or addresses. */
@@ -87,7 +89,7 @@ export interface WalletActions {
   previewRevoke(request: RevokeRequest): Promise<RevokePreview>;
   revoke(request: RevokeRequest, onStep: (step: RevokeStep) => void): Promise<RevokeOutcome>;
   /** M8: sign in with a signed message (sign-in-runner.ts). Runs only when the person clicks "Sign in". */
-  signIn(): Promise<SignInOutcome>;
+  signIn(signal?: AbortSignal): Promise<SignInOutcome>;
   /** X-03: select or add a network in the connected wallet; null when no wallet is connected. Nothing is signed. */
   addNetwork(chainId: number): Promise<WalletAddOutcome | null>;
   /** X-03: show a token in the connected wallet; null when no wallet is connected. Nothing is signed. */
@@ -365,4 +367,6 @@ export type PayOutcome =
 
 export type SignInOutcome =
   | { status: "signed-in"; address: string }
-  | { status: "no-wallet" | "unsupported-chain" | "rejected" | "rate-limited" | "failed" };
+  | { status: "no-wallet" | "unsupported-chain" | "rejected" | "rate-limited" | "failed" }
+  /** The wallet's answer didn't arrive in time (phone wallets can lose it), or the person pressed Cancel. */
+  | { status: "no-answer" | "cancelled" };

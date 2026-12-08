@@ -5805,7 +5805,12 @@
     },
     "credits": "{credits} kredi",
     "disconnectSignOut": "Bağlantıyı kes ve çıkış yap",
-    "signOutNote": "CRYPY hesabınızdan da çıkış yapılır (Watchlist, uyarılar, Pro). Bu cüzdanla istediğiniz zaman yeniden giriş yapabilirsiniz."
+    "signOutNote": "CRYPY hesabınızdan da çıkış yapılır (Watchlist, uyarılar, Pro). Bu cüzdanla istediğiniz zaman yeniden giriş yapabilirsiniz.",
+    "signWait": {
+      "hint": "Cüzdan uygulamanızı açın ve giriş mesajını onaylayın. Ücretsizdir ve bir işlem değildir.",
+      "cancel": "İptal",
+      "noAnswer": "Cüzdanınızdan yanıt gelmedi. Cüzdan uygulamanızı açın, ardından düğmeye tekrar basın."
+    }
   },
   "utilities": {
     "common": {

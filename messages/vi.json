@@ -5805,7 +5805,12 @@
     },
     "credits": "{credits} tín dụng",
     "disconnectSignOut": "Ngắt kết nối và đăng xuất",
-    "signOutNote": "Bạn cũng sẽ đăng xuất khỏi tài khoản CRYPY (Watchlist, cảnh báo, Pro). Có thể đăng nhập lại bất cứ lúc nào bằng ví này."
+    "signOutNote": "Bạn cũng sẽ đăng xuất khỏi tài khoản CRYPY (Watchlist, cảnh báo, Pro). Có thể đăng nhập lại bất cứ lúc nào bằng ví này.",
+    "signWait": {
+      "hint": "Mở ứng dụng ví và chấp thuận tin nhắn đăng nhập. Việc này miễn phí và không phải là giao dịch.",
+      "cancel": "Hủy",
+      "noAnswer": "Không nhận được phản hồi từ ví. Hãy mở ứng dụng ví rồi bấm lại nút."
+    }
   },
   "utilities": {
     "common": {

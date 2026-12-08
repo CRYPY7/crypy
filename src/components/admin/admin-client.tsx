@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BODY_MAX, TITLE_MAX, type UpdateState } from "@/lib/health/updates";
 import { useWallet } from "@/wallets/wallet-root";
+import { SignInWait } from "@/components/wallet/sign-in-wait";
+import { useSignIn } from "@/wallets/use-sign-in";
 
 /**
  * Browser parts of the admin dashboard (M9 Part 5, boards 53–54). Signing in uses the existing wallet sign-in (one
@@ -34,6 +36,7 @@ async function send(path: string, method: string, body: unknown): Promise<number
 export function AdminSignIn({ strings: s }: { strings: Record<string, string> }) {
   const router = useRouter();
   const { state, openWallet, closeWallet, actions } = useWallet();
+  const { run: runSignIn, cancel: cancelSignIn, strings: signWait } = useSignIn();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const pending = useRef(false);
@@ -43,9 +46,11 @@ export function AdminSignIn({ strings: s }: { strings: Record<string, string> })
     if (!actions) return;
     setBusy(true);
     setError(null);
-    const outcome = await actions.signIn();
+    const outcome = await runSignIn();
     setBusy(false);
     if (outcome.status === "signed-in") router.refresh();
+    else if (outcome.status === "cancelled") return;
+    else if (outcome.status === "no-answer") setError(signWait?.noAnswer ?? s.errFailed!);
     else
       setError(
         {
@@ -56,7 +61,7 @@ export function AdminSignIn({ strings: s }: { strings: Record<string, string> })
           failed: s.errFailed!,
         }[outcome.status],
       );
-  }, [actions, router, s]);
+  }, [actions, router, s, runSignIn, signWait]);
 
   useEffect(() => {
     if (pending.current && connected && actions) {
@@ -80,6 +85,7 @@ export function AdminSignIn({ strings: s }: { strings: Record<string, string> })
         <KeyRound className="size-4" aria-hidden="true" />
         {busy ? s.busy : connected ? s.buttonConnected : s.button}
       </button>
+      {busy && <SignInWait strings={signWait} onCancel={cancelSignIn} />}
       {error && (
         <p role="alert" className="text-sm text-critical">
           {error}

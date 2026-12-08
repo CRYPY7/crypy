@@ -5805,7 +5805,12 @@
     },
     "credits": "{credits} créditos",
     "disconnectSignOut": "Desconectar e sair",
-    "signOutNote": "Você também sairá da sua conta CRYPY (Watchlist, alertas, Pro). Entre de novo quando quiser com esta carteira."
+    "signOutNote": "Você também sairá da sua conta CRYPY (Watchlist, alertas, Pro). Entre de novo quando quiser com esta carteira.",
+    "signWait": {
+      "hint": "Abra o app da sua carteira e aprove a mensagem de login. É grátis e não é uma transação.",
+      "cancel": "Cancelar",
+      "noAnswer": "Não recebemos resposta da sua carteira. Abra o app da carteira e toque no botão de novo."
+    }
   },
   "utilities": {
     "common": {

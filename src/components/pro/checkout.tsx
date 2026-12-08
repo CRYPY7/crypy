@@ -11,6 +11,8 @@ import { formatAmount } from "@/lib/format/amount";
 import { refreshPlan } from "@/lib/plans/use-plan";
 import { cn } from "@/lib/utils";
 import { useWallet } from "@/wallets/wallet-root";
+import { SignInWait } from "@/components/wallet/sign-in-wait";
+import { useSignIn } from "@/wallets/use-sign-in";
 
 export interface CheckoutStrings {
   loading: string;
@@ -159,6 +161,7 @@ export function ProCheckout({
   prices: Record<"pro-month" | "pro-year" | "scan-credits", number>;
 }) {
   const { state, openWallet, closeWallet, actions } = useWallet();
+  const { run: runSignIn, cancel: cancelSignIn, strings: signWait } = useSignIn();
   const [plan, setPlan] = useState<Plan | null>(null);
   const [history, setHistory] = useState<Payment[]>([]);
   const [product, setProduct] = useState<keyof typeof prices>("pro-year");
@@ -224,11 +227,12 @@ export function ProCheckout({
     if (!actions) return;
     setBusy("sign");
     setError(null);
-    const outcome = await actions.signIn();
+    const outcome = await runSignIn();
     setBusy("");
     if (outcome.status === "signed-in") await loadPlan();
-    else setError(s.errors.signIn);
-  }, [actions, loadPlan, s]);
+    else if (outcome.status === "no-answer") setError(signWait?.noAnswer ?? s.errors.signIn);
+    else if (outcome.status !== "cancelled") setError(s.errors.signIn);
+  }, [actions, loadPlan, s, runSignIn, signWait]);
 
   useEffect(() => {
     if (pendingSignIn.current && connected && actions) {
@@ -397,6 +401,7 @@ export function ProCheckout({
         {busy === "sign" ? <Loader2 className="animate-spin" aria-hidden="true" /> : <KeyRound aria-hidden="true" />}
         {busy === "sign" ? s.signingIn : connected ? s.signIn : s.connectAndSignIn}
       </button>
+      {busy === "sign" && <SignInWait strings={signWait} onCancel={cancelSignIn} className="justify-center" />}
     </div>
   );
 
