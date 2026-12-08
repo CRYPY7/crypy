@@ -66,6 +66,27 @@ describe("summarizeLiquidity", () => {
   });
 });
 
+describe("summarizeLiquidity, locked LP", () => {
+  const pools = v2PairPools("bsc", SUN);
+
+  it("marks the exchange locked when the pool with liquidity has LP tokens in CRYPY's lock", () => {
+    expect(summarizeLiquidity(pools, [false, true, false], [false, true, false])["pancakeswap-v2"]).toEqual({
+      has: true,
+      pairedWith: "USDT",
+      locked: true,
+    });
+    expect(summarizeLiquidity(pools, [true, false, false], [false, false, false])["pancakeswap-v2"]?.locked).toBe(
+      false,
+    );
+  });
+
+  it("never marks a pool without liquidity as locked", () => {
+    expect(
+      summarizeLiquidity(pools, [false, false, false], [true, true, true])["pancakeswap-v2"]?.locked,
+    ).toBeUndefined();
+  });
+});
+
 describe("chosenPairPool", () => {
   const pools = v2PairPools("bsc", SUN);
 

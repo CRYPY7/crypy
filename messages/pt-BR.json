@@ -2237,6 +2237,7 @@
           "lockInfo": "Os tokens LP bloqueados ficam no contrato de bloqueio do CRYPY até a data de desbloqueio. Ninguém pode retirá-los antes disso, nem mesmo o CRYPY. Qualquer pessoa pode conferir o bloqueio na página pública dele.",
           "lockButton": "Bloquear liquidez",
           "lockAfter": "Adicione liquidez primeiro: os tokens LP a bloquear vêm desse passo.",
+          "lockDone": "Parte dos tokens LP deste pool está bloqueada no bloqueio da CRYPY.",
           "renounceInfo": "Sem um dono, ninguém pode mudar as configurações do token de novo: nada de mudanças de taxa, novas isenções ou passos exclusivos do dono. Faça isso por último, quando tudo acima estiver configurado.",
           "examples": {
             "pool": "Seu pool é o endereço mostrado abaixo. Marque-o uma vez; ele continua marcado.",

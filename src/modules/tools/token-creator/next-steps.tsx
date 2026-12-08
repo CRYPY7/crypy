@@ -249,8 +249,9 @@ export function NextSteps({
       example: s.examples.lock,
       learn: "lock",
       optional: true,
-      done: false,
-      doneText: "",
+      // Read from the lock contract: some LP tokens of the pool with liquidity are locked in CRYPY's lock.
+      done: liquid(dex.id) && liquidity[dex.id]?.locked === true,
+      doneText: s.lockDone,
       body: (
         <>
           <p>{s.lockText}</p>

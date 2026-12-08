@@ -2237,6 +2237,7 @@
           "lockInfo": "Kilitli LP tokenları, kilit açılma tarihine kadar CRYPY'nin kilit sözleşmesinde kalır. O zamana kadar kimse onları çıkaramaz, CRYPY bile. Herkes kilidi herkese açık sayfasında kontrol edebilir.",
           "lockButton": "Likiditeyi kilitle",
           "lockAfter": "Önce likidite ekleyin: kilitlenecek LP tokenları o adımdan gelir.",
+          "lockDone": "Bu havuzun LP tokenlarının bir kısmı CRYPY kilidinde kilitli.",
           "renounceInfo": "Sahip olmadan kimse tokenın ayarlarını bir daha değiştiremez: vergi değişikliği, yeni muafiyet ve yalnızca sahibe özel adım olmaz. Bunu en son, yukarıdaki her şey ayarlandığında yapın.",
           "examples": {
             "pool": "Havuzunuz aşağıda gösterilen adrestir. Bir kez işaretleyin; işaretli kalır.",

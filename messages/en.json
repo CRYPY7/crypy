@@ -2237,6 +2237,7 @@
           "lockInfo": "Locked LP tokens stay in CRYPY's lock contract until the unlock date. Nobody can take them out before then, not even CRYPY. Anyone can check the lock on its public page.",
           "lockButton": "Lock liquidity",
           "lockAfter": "Add liquidity first: the LP tokens to lock come from that step.",
+          "lockDone": "Some of this pool's LP tokens are locked in CRYPY's lock.",
           "renounceInfo": "Without an owner, nobody can change the token's settings again: no tax changes, no new exemptions and no owner-only steps. Do this last, once everything above is set.",
           "examples": {
             "pool": "Your pool is the address shown below. Mark it once; it stays marked.",

@@ -463,6 +463,8 @@ export interface PoolLiquidity {
   has: boolean | null;
   /** The pool with liquidity: the coin it pairs with (e.g. "WBNB", "USDT"), wrapped coin first; null when none. */
   pairedWith: string | null;
+  /** CRYPY's lock holds LP tokens of that pool (read from the lock contract); absent where it wasn't read. */
+  locked?: boolean;
 }
 
 /**

@@ -2237,6 +2237,7 @@
           "lockInfo": "Token LP đã khóa nằm trong hợp đồng khóa của CRYPY cho đến ngày mở khóa. Không ai có thể lấy chúng ra trước thời điểm đó, kể cả CRYPY. Bất kỳ ai cũng có thể kiểm tra khoản khóa trên trang công khai của nó.",
           "lockButton": "Khóa thanh khoản",
           "lockAfter": "Hãy thêm thanh khoản trước: token LP để khóa đến từ bước đó.",
+          "lockDone": "Một phần token LP của pool này đang được khóa trong khóa của CRYPY.",
           "renounceInfo": "Không có chủ sở hữu thì không ai có thể thay đổi cài đặt của token nữa: không đổi thuế, không thêm miễn trừ mới và không còn bước nào chỉ dành cho chủ sở hữu. Hãy làm việc này cuối cùng, khi mọi thứ ở trên đã thiết lập xong.",
           "examples": {
             "pool": "Pool của bạn là địa chỉ hiển thị bên dưới. Đánh dấu một lần; nó sẽ luôn được đánh dấu.",

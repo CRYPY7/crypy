@@ -1,7 +1,8 @@
 import "server-only";
 import { getAddress, zeroAddress } from "viem";
 import { sanitizeTokenText } from "@/lib/chains/sanitize";
-import { taxTokenAbi } from "@/lib/token-creator/abi.generated";
+import { lockFor } from "@/config/token-creator";
+import { lockAbi, taxTokenAbi } from "@/lib/token-creator/abi.generated";
 import { type DexPool, type PoolLiquidity, v2PairPools, v2Pools } from "@/lib/token-creator/onchain";
 import { tcChain, tcClient } from "./networks";
 
@@ -130,20 +131,40 @@ export async function poolsWithLiquidity(
       }
     }),
   );
-  return summarizeLiquidity(pools, read);
+  // "Lock the liquidity" is ticked from the lock contract itself: some LP tokens of the pool are locked in it.
+  const lock = lockFor(chain.key);
+  const locked = await Promise.all(
+    pools.map(async (pool, n) => {
+      if (!lock || read[n] !== true) return false;
+      try {
+        const amount = await client.readContract({
+          address: lock,
+          abi: lockAbi,
+          functionName: "totalLocked",
+          args: [pool.address],
+        });
+        return amount > 0n;
+      } catch {
+        return false;
+      }
+    }),
+  );
+  return summarizeLiquidity(pools, read, locked);
 }
 
 /** Folds each pool's reading into one answer per exchange (pure; exported for tests). */
 export function summarizeLiquidity(
   pools: readonly Pick<DexPool, "dexId" | "pairedWith">[],
   read: readonly (boolean | null)[],
+  locked?: readonly boolean[],
 ): Record<string, PoolLiquidity> {
   const out: Record<string, PoolLiquidity> = {};
   pools.forEach((pool, n) => {
     const r = read[n] ?? null;
     const cur = out[pool.dexId];
-    if (!cur) out[pool.dexId] = { has: r, pairedWith: r === true ? pool.pairedWith : null };
-    else if (cur.has !== true && r === true) out[pool.dexId] = { has: true, pairedWith: pool.pairedWith };
+    const withLiquidity = { has: true, pairedWith: pool.pairedWith, locked: locked?.[n] };
+    if (!cur) out[pool.dexId] = r === true ? withLiquidity : { has: r, pairedWith: null };
+    else if (cur.has !== true && r === true) out[pool.dexId] = withLiquidity;
     else if (cur.has === false && r === null) cur.has = null;
   });
   return out;
