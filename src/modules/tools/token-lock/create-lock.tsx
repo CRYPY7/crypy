@@ -3,8 +3,9 @@
 import { Check, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { type ReactNode, useEffect, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
+import { getChain } from "@/config/chains";
 import type { TcChainKey } from "@/config/token-creator";
 import { shortenId } from "@/lib/format/amount";
 import { usePlan } from "@/lib/plans/use-plan";
@@ -28,6 +29,7 @@ import { NetworkCards } from "../token-creator/network-cards";
 import { type NetworkHelpStrings, NetworkHelper } from "../token-creator/network-helper";
 import { coinToRaw } from "@/lib/token-creator/network-help";
 import { focusField } from "@/lib/focus-field";
+import { type WaitIssue, WaitNotice, waitIssueOf } from "../shared/wait-notice";
 
 export interface LockChainOption {
   key: TcChainKey;
@@ -137,6 +139,9 @@ export function CreateLock({
   const [notice, setNotice] = useState<string | null>(null);
   const [passNote, setPassNote] = useState<"applied" | "other-wallet" | "failed" | "off" | null>(null);
   const [retry, setRetry] = useState(0);
+  const [waitIssue, setWaitIssue] = useState<WaitIssue | null>(null);
+  // The last wallet step reached (a slow answer after the lock was sent must not allow a second lock).
+  const busyStep = useRef<LockStep | null>(null);
   // Set once a lock was sent: the button stays off while the next page loads or the sent lock confirms, so a second
   // click can't send a second lock.
   const [submitted, setSubmitted] = useState(false);
@@ -280,6 +285,7 @@ export function CreateLock({
     if (submitted) return;
     setError(null);
     setNotice(null);
+    setWaitIssue(null);
     if (!order || !actions || !address) {
       setShown(true);
       const first: Field | undefined = tokenIssue ? "token" : issues[0]?.field;
@@ -313,7 +319,11 @@ export function CreateLock({
         }
       } else setPassNote("other-wallet");
     }
-    const outcome = await actions.createLock({ ...order, pass }, setBusy);
+    busyStep.current = null;
+    const outcome = await actions.createLock({ ...order, pass }, (step) => {
+      busyStep.current = step;
+      setBusy(step);
+    });
     if (outcome.status === "locked" || outcome.status === "sent") setSubmitted(true);
     setBusy(null);
     if (outcome.status === "locked") {
@@ -322,6 +332,14 @@ export function CreateLock({
     }
     if (outcome.status === "sent") {
       setNotice(s.summary.sent);
+      return;
+    }
+    const issue = waitIssueOf(outcome);
+    if (issue) {
+      // The lock may already be on the chain (its tokens left the wallet, or its transaction was sent): no second lock.
+      if (issue.reason === "unseen" || (issue.hash && busyStep.current === "pending")) setSubmitted(true);
+      setWaitIssue(issue);
+      setRetry((n) => n + 1);
       return;
     }
     if (outcome.status === "rejected") setError(s.errors.rejected);
@@ -843,6 +861,17 @@ export function CreateLock({
               <p role="alert" className="text-critical">
                 {error}
               </p>
+            )}
+            {waitIssue && !busy && (
+              <WaitNotice
+                issue={waitIssue}
+                strings={s.wait}
+                explorer={chain.testnetExplorer ?? getChain(chain.key)?.explorer.url ?? null}
+                onCheck={() => {
+                  setWaitIssue(null);
+                  setRetry((n) => n + 1);
+                }}
+              />
             )}
             {notice && (
               <p role="status">

@@ -14,7 +14,6 @@ import {
   getGasPrice,
   readContract,
   sendTransaction,
-  waitForTransactionReceipt,
 } from "wagmi/actions";
 import { type Hex, decodeEventLog, erc20Abi, getAddress } from "viem";
 import { lockAbi } from "@/lib/token-creator/abi.generated";
@@ -27,7 +26,8 @@ import type {
   LockStep,
   OwnerActionOutcome,
 } from "../types";
-import { coinBalance, failure, failureReason, onRightNetwork, receiptOf } from "./create-token-runner";
+import { coinBalance, failure, failureReason, onRightNetwork, receiptOf, receiptOk } from "./create-token-runner";
+import { waitFailure, waitForWallet } from "./wallet-wait";
 import { buildApprove, buildCreateLock, buildLockAction, lockOf } from "./token-lock";
 
 type ChainId = Config["chains"][number]["id"];
@@ -39,6 +39,16 @@ async function allowanceOf(config: Config, order: LockOrder): Promise<bigint> {
     abi: erc20Abi,
     functionName: "allowance",
     args: [getAddress(order.creator), lockOf(order.chainId)],
+  });
+}
+
+async function tokenBalanceOf(config: Config, order: LockOrder): Promise<bigint> {
+  return readContract(config, {
+    chainId: order.chainId as ChainId,
+    address: getAddress(order.token),
+    abi: erc20Abi,
+    functionName: "balanceOf",
+    args: [getAddress(order.creator)],
   });
 }
 
@@ -106,7 +116,12 @@ export async function previewLock(config: Config, order: LockOrder): Promise<Loc
   return { tested: true, needsApproval: false, fee, gasCost, reason: null };
 }
 
-async function sendApprove(config: Config, order: LockOrder, reset: boolean): Promise<"ok" | LockOutcome> {
+async function sendApprove(
+  config: Config,
+  order: LockOrder,
+  reset: boolean,
+  onStep: (step: LockStep) => void,
+): Promise<"ok" | LockOutcome> {
   const tx = buildApprove(order, reset);
   const chainId = order.chainId as ChainId;
   const account = getAddress(order.creator);
@@ -115,19 +130,18 @@ async function sendApprove(config: Config, order: LockOrder, reset: boolean): Pr
   } catch (error) {
     return failure(error);
   }
-  let hash: Hex;
-  try {
-    hash = await sendTransaction(config, { chainId, account, to: tx.to, data: tx.data, value: 0n });
-  } catch (error) {
-    const f = failure(error);
-    return f.status === "test-failed" ? { status: "failed" } : f;
-  }
-  try {
-    const receipt = await waitForTransactionReceipt(config, { chainId, hash, timeout: 180_000 });
-    return receipt.status === "success" ? "ok" : { status: "reverted", hash };
-  } catch {
-    return { status: "failed", hash };
-  }
+  // The wallet's answer may never arrive (phone wallets): the allowance read from the chain also ends the wait.
+  const need = reset ? 0n : BigInt(order.amount);
+  const waited = await waitForWallet({
+    sent: sendTransaction(config, { chainId, account, to: tx.to, data: tx.data, value: 0n }),
+    receipt: receiptOk(config, order.chainId),
+    settled: async () => {
+      const now = await allowanceOf(config, order);
+      return reset ? now === 0n : now >= need;
+    },
+    onHash: () => onStep("approveWait"),
+  });
+  return waitFailure(waited, failure) ?? "ok";
 }
 
 export async function runCreateLock(
@@ -162,11 +176,11 @@ export async function runCreateLock(
   if (allowance < BigInt(order.amount)) {
     if (allowance > 0n) {
       onStep("approving");
-      const reset = await sendApprove(config, order, true);
+      const reset = await sendApprove(config, order, true, onStep);
       if (reset !== "ok") return reset;
     }
     onStep("approve");
-    const approved = await sendApprove(config, order, false);
+    const approved = await sendApprove(config, order, false, onStep);
     if (approved !== "ok") return approved;
   }
 
@@ -182,15 +196,25 @@ export async function runCreateLock(
       await new Promise((resolve) => setTimeout(resolve, 2_000));
     }
   }
-  onStep("confirm");
-  let hash: Hex;
+  // The lock: the tokens leaving the wallet, read from the chain, also end the wait.
+  let before: bigint;
   try {
-    hash = await sendTransaction(config, { chainId, account, to: tx.to, data: tx.data, value: tx.value });
-  } catch (error) {
-    const f = failure(error);
-    return f.status === "test-failed" ? { status: "failed" } : f;
+    before = await tokenBalanceOf(config, order);
+  } catch {
+    return { status: "failed", reason: "unreachable" };
   }
-  onStep("pending");
+  onStep("confirm");
+  const waited = await waitForWallet({
+    sent: sendTransaction(config, { chainId, account, to: tx.to, data: tx.data, value: tx.value }),
+    receipt: receiptOk(config, order.chainId),
+    settled: async () => (await tokenBalanceOf(config, order)) + BigInt(order.amount) <= before,
+    onHash: () => onStep("pending"),
+  });
+  const stop = waitFailure(waited, failure);
+  if (stop) return stop;
+  // Done on the chain, but the wallet's answer never came: the lock is in "My locks".
+  if (waited.status !== "done" || !waited.hash) return { status: "failed", reason: "unseen" };
+  const hash = waited.hash;
   let result;
   try {
     result = await receiptOf(config, order.chainId, hash);

@@ -179,7 +179,7 @@ export interface LiquidityOrder {
   deadline: number;
 }
 
-export type LiquidityStep = CreateStep | "approve" | "approvePair" | "approving";
+export type LiquidityStep = CreateStep | "approve" | "approvePair" | "approving" | "approveWait";
 
 export interface LiquidityPreview {
   /** The deposit itself was tested (only possible once both allowances cover it). */
@@ -227,7 +227,7 @@ export interface RemovalOrder {
   feeOnTransfer: boolean;
 }
 
-export type RemovalStep = CreateStep | "approve";
+export type RemovalStep = CreateStep | "approve" | "approveWait";
 
 export interface RemovalPreview {
   tested: boolean;
@@ -260,7 +260,7 @@ export interface LockOrder {
   pass: { fee: string; nonce: string; expiry: string; signature: string } | null;
 }
 
-export type LockStep = CreateStep | "approve" | "approving";
+export type LockStep = CreateStep | "approve" | "approving" | "approveWait";
 
 export interface LockPreview {
   /** The lock call itself was tested (only possible once the allowance covers the amount). */

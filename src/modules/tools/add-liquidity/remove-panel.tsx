@@ -26,6 +26,7 @@ import { InfoTip } from "../token-creator/info-tip";
 import type { LiquidityChain } from "./panel";
 import { PoolPicker, Warning } from "./pool-picker";
 import type { AddLiquidityStrings, RemoveLiquidityStrings } from "./strings";
+import { type WaitIssue, WaitNotice, waitIssueOf } from "../shared/wait-notice";
 
 const ADDRESS = /^0x[0-9a-fA-F]{40}$/;
 const SHARES = [25, 50, 75] as const;
@@ -87,6 +88,7 @@ export function RemoveLiquidityPanel({
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Extract<RemovalOutcome, { status: "removed" }> | null>(null);
   const [retry, setRetry] = useState(0);
+  const [waitIssue, setWaitIssue] = useState<WaitIssue | null>(null);
   // Switched on when the plain removal fails on the token's transfer: the router's fee-on-transfer form is then used.
   const [feeForm, setFeeForm] = useState<string>("");
 
@@ -190,6 +192,7 @@ export function RemoveLiquidityPanel({
   async function remove() {
     if (!actions || !orderBase) return;
     setError(null);
+    setWaitIssue(null);
     setBusy("checking");
     const outcome = await actions.removeLiquidity({ ...orderBase, deadline: deadlineFromNow() }, setBusy);
     setBusy(null);
@@ -199,6 +202,12 @@ export function RemoveLiquidityPanel({
     }
     if (outcome.status === "sent") {
       setError(a.errors.sent);
+      return;
+    }
+    const issue = waitIssueOf(outcome);
+    if (issue) {
+      setWaitIssue(issue);
+      setRetry((n) => n + 1);
       return;
     }
     setError(
@@ -526,6 +535,17 @@ export function RemoveLiquidityPanel({
             <p role="alert" className="text-critical">
               {error}
             </p>
+          )}
+          {waitIssue && !busy && (
+            <WaitNotice
+              issue={waitIssue}
+              strings={a.wait}
+              explorer={chain?.explorer ?? null}
+              onCheck={() => {
+                setWaitIssue(null);
+                setRetry((n) => n + 1);
+              }}
+            />
           )}
         </>
       )}

@@ -15,11 +15,11 @@ import {
   getBalance,
   getConnection,
   getGasPrice,
+  readContract,
   readContracts,
   sendTransaction,
-  waitForTransactionReceipt,
 } from "wagmi/actions";
-import { type Hex, decodeEventLog, erc20Abi, getAddress, parseAbi, zeroAddress } from "viem";
+import { decodeEventLog, erc20Abi, getAddress, parseAbi, zeroAddress } from "viem";
 import { sanitizeTokenText } from "@/lib/chains/sanitize";
 import type {
   CreateFailure,
@@ -31,7 +31,8 @@ import type {
   LiquidityStep,
 } from "../types";
 import { buildAddLiquidity, buildApproveForRouter, routeOf } from "./add-liquidity";
-import { failure, onRightNetwork, receiptOf } from "./create-token-runner";
+import { failure, onRightNetwork, receiptOf, receiptOk } from "./create-token-runner";
+import { waitFailure, waitForWallet } from "./wallet-wait";
 
 type ChainId = Config["chains"][number]["id"];
 
@@ -190,6 +191,16 @@ async function allowances(config: Config, order: LiquidityOrder) {
   return { token: r[0], pair: route.native ? null : r[1], route };
 }
 
+async function lpBalanceOf(config: Config, order: LiquidityOrder): Promise<bigint> {
+  return readContract(config, {
+    chainId: order.chainId as ChainId,
+    address: routeOf(order).pool,
+    abi: erc20Abi,
+    functionName: "balanceOf",
+    args: [getAddress(order.account)],
+  });
+}
+
 export async function previewAddLiquidity(config: Config, order: LiquidityOrder): Promise<LiquidityPreview> {
   const empty: LiquidityPreview = { tested: false, approvals: [], gasCost: null, reason: null };
   let tx;
@@ -245,6 +256,7 @@ async function sendApprove(
   order: LiquidityOrder,
   side: "token" | "pair",
   reset: boolean,
+  onStep: (step: LiquidityStep) => void,
 ): Promise<"ok" | LiquidityOutcome> {
   const tx = buildApproveForRouter(order, side, reset);
   const chainId = order.chainId as ChainId;
@@ -254,19 +266,18 @@ async function sendApprove(
   } catch (error) {
     return liquidityFailure(error);
   }
-  let hash: Hex;
-  try {
-    hash = await sendTransaction(config, { chainId, account, to: tx.to, data: tx.data, value: 0n });
-  } catch (error) {
-    const f = liquidityFailure(error);
-    return f.status === "test-failed" ? { status: "failed" } : f;
-  }
-  try {
-    const receipt = await waitForTransactionReceipt(config, { chainId, hash, timeout: 180_000 });
-    return receipt.status === "success" ? "ok" : { status: "reverted", hash };
-  } catch {
-    return { status: "failed", hash };
-  }
+  // The wallet's answer may never arrive (phone wallets): the allowance read from the chain also ends the wait.
+  const need = reset ? 0n : BigInt(side === "token" ? order.tokenAmount : order.pairAmount);
+  const waited = await waitForWallet({
+    sent: sendTransaction(config, { chainId, account, to: tx.to, data: tx.data, value: 0n }),
+    receipt: receiptOk(config, order.chainId),
+    settled: async () => {
+      const now = (await allowances(config, order))[side] ?? 0n;
+      return reset ? now === 0n : now >= need;
+    },
+    onHash: () => onStep("approveWait"),
+  });
+  return waitFailure(waited, liquidityFailure) ?? "ok";
 }
 
 export async function runAddLiquidity(
@@ -307,11 +318,11 @@ export async function runAddLiquidity(
     if (current >= need) continue;
     if (current > 0n) {
       onStep("approving");
-      const reset = await sendApprove(config, order, side, true);
+      const reset = await sendApprove(config, order, side, true, onStep);
       if (reset !== "ok") return reset;
     }
     onStep(side === "token" ? "approve" : "approvePair");
-    const done = await sendApprove(config, order, side, false);
+    const done = await sendApprove(config, order, side, false, onStep);
     if (done !== "ok") return done;
     approved = true;
   }
@@ -328,15 +339,25 @@ export async function runAddLiquidity(
       await new Promise((resolve) => setTimeout(resolve, 2_000));
     }
   }
-  onStep("confirm");
-  let hash: Hex;
+  // The deposit: new LP tokens in the wallet, read from the chain, also end the wait.
+  let lpBefore: bigint;
   try {
-    hash = await sendTransaction(config, { chainId, account, to: tx.to, data: tx.data, value: tx.value });
-  } catch (error) {
-    const f = liquidityFailure(error);
-    return f.status === "test-failed" ? { status: "failed" } : f;
+    lpBefore = await lpBalanceOf(config, order);
+  } catch {
+    return { status: "failed", reason: "unreachable" };
   }
-  onStep("pending");
+  onStep("confirm");
+  const waited = await waitForWallet({
+    sent: sendTransaction(config, { chainId, account, to: tx.to, data: tx.data, value: tx.value }),
+    receipt: receiptOk(config, order.chainId),
+    settled: async () => (await lpBalanceOf(config, order)) > lpBefore,
+    onHash: () => onStep("pending"),
+  });
+  const stop = waitFailure(waited, liquidityFailure);
+  if (stop) return stop;
+  // Done on the chain, but the wallet's answer never came: nothing to read the amounts from.
+  if (waited.status !== "done" || !waited.hash) return { status: "failed", reason: "unseen" };
+  const hash = waited.hash;
   let result;
   try {
     result = await receiptOf(config, order.chainId, hash);

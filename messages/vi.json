@@ -2586,6 +2586,7 @@
           "switching": "Đang chuyển mạng…",
           "approving": "Đang đặt lại hạn mức cũ…",
           "approve": "Hãy cho phép trong ví…",
+          "approveWait": "Đã gửi quyền chi tiêu. Đang chờ mạng…",
           "testing": "Đang chạy thử khoản khóa…",
           "confirm": "Hãy xác nhận khoản khóa trong ví…",
           "pending": "Đang chờ mạng…"
@@ -2686,6 +2687,12 @@
           "lpName": "{pair} · LP {exchange}",
           "lpNameNoExchange": "LP {pair}",
           "unnamed": "Token chưa đặt tên"
+        },
+        "wait": {
+          "slow": "Chưa có phản hồi từ ví hoặc từ mạng. Nếu bạn đã xác nhận trong ví, giao dịch có thể vẫn đang được xử lý: hãy bấm Kiểm tra lại sau giây lát rồi tiếp tục.",
+          "unseen": "Token đã rời khỏi ví của bạn, nhưng phản hồi của ví không đến được trang này. Khoản khóa mới sẽ hiện trong Khoản khóa của tôi.",
+          "check": "Kiểm tra lại",
+          "explorer": "Xem giao dịch"
         }
       },
       "view": {
@@ -2967,6 +2974,7 @@
           "approving": "Đang đặt lại quyền cũ…",
           "approve": "Xác nhận quyền dùng {symbol} trong ví…",
           "approvePair": "Xác nhận quyền dùng {symbol} trong ví…",
+          "approveWait": "Đã gửi quyền chi tiêu. Đang chờ mạng…",
           "testing": "Đang thử giao dịch…",
           "confirm": "Xác nhận trong ví…",
           "pending": "Đang chờ mạng…"
@@ -3002,7 +3010,13 @@
             "TradingNotOpen": "Token này chưa mở giao dịch."
           }
         },
-        "external": "Hoặc dùng trang của chính sàn:"
+        "external": "Hoặc dùng trang của chính sàn:",
+        "wait": {
+          "slow": "Chưa có phản hồi từ ví hoặc từ mạng. Nếu bạn đã xác nhận trong ví, giao dịch có thể vẫn đang được xử lý: hãy bấm Kiểm tra lại sau giây lát rồi tiếp tục.",
+          "unseen": "Giao dịch đã hoàn tất trên chuỗi, nhưng phản hồi của ví không đến được trang này. Số liệu bên dưới đã được cập nhật.",
+          "check": "Kiểm tra lại",
+          "explorer": "Xem giao dịch"
+        }
       },
       "tabs": {
         "label": "Thanh khoản",
@@ -3052,6 +3066,7 @@
           "checking": "Đang kiểm tra…",
           "switching": "Đang chuyển mạng trong ví…",
           "approve": "Xác nhận quyền dùng LP trong ví…",
+          "approveWait": "Đã gửi quyền chi tiêu. Đang chờ mạng…",
           "testing": "Đang thử giao dịch…",
           "confirm": "Xác nhận trong ví…",
           "pending": "Đang chờ mạng…"

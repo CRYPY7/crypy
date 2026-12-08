@@ -2586,6 +2586,7 @@
           "switching": "Ağ değiştiriliyor…",
           "approving": "Eski izin sıfırlanıyor…",
           "approve": "Cüzdanınızda izin verin…",
+          "approveWait": "İzin gönderildi. Ağ bekleniyor…",
           "testing": "Kilit test ediliyor…",
           "confirm": "Kilidi cüzdanınızda onaylayın…",
           "pending": "Ağ bekleniyor…"
@@ -2686,6 +2687,12 @@
           "lpName": "{pair} · {exchange} LP",
           "lpNameNoExchange": "{pair} LP",
           "unnamed": "Adsız token"
+        },
+        "wait": {
+          "slow": "Cüzdanınızdan veya ağdan henüz yanıt yok. Cüzdanınızda onayladıysanız hâlâ yolda olabilir: biraz sonra Tekrar kontrol et'e basın, ardından devam edin.",
+          "unseen": "Tokenleriniz cüzdanınızdan çıktı, ancak cüzdanın yanıtı bu sayfaya ulaşmadı. Yeni kilit Kilitlerim'de görünecek.",
+          "check": "Tekrar kontrol et",
+          "explorer": "İşlemi görüntüle"
         }
       },
       "view": {
@@ -2967,6 +2974,7 @@
           "approving": "Eski izin sıfırlanıyor…",
           "approve": "{symbol} iznini cüzdanınızda onaylayın…",
           "approvePair": "{symbol} iznini cüzdanınızda onaylayın…",
+          "approveWait": "İzin gönderildi. Ağ bekleniyor…",
           "testing": "İşlem test ediliyor…",
           "confirm": "Cüzdanınızda onaylayın…",
           "pending": "Ağ bekleniyor…"
@@ -3002,7 +3010,13 @@
             "TradingNotOpen": "Bu token için işlemler henüz açık değil."
           }
         },
-        "external": "Ya da borsanın kendi sayfasını kullanın:"
+        "external": "Ya da borsanın kendi sayfasını kullanın:",
+        "wait": {
+          "slow": "Cüzdanınızdan veya ağdan henüz yanıt yok. Cüzdanınızda onayladıysanız hâlâ yolda olabilir: biraz sonra Tekrar kontrol et'e basın, ardından devam edin.",
+          "unseen": "Zincirde tamamlandı, ancak cüzdanınızın yanıtı bu sayfaya ulaşmadı. Aşağıdaki tutarlar güncel.",
+          "check": "Tekrar kontrol et",
+          "explorer": "İşlemi görüntüle"
+        }
       },
       "tabs": {
         "label": "Likidite",
@@ -3052,6 +3066,7 @@
           "checking": "Kontrol ediliyor…",
           "switching": "Cüzdanınızda ağ değiştiriliyor…",
           "approve": "LP iznini cüzdanınızda onaylayın…",
+          "approveWait": "İzin gönderildi. Ağ bekleniyor…",
           "testing": "İşlem test ediliyor…",
           "confirm": "Cüzdanınızda onaylayın…",
           "pending": "Ağ bekleniyor…"

@@ -16,9 +16,8 @@ import {
   readContract,
   readContracts,
   sendTransaction,
-  waitForTransactionReceipt,
 } from "wagmi/actions";
-import { type Hex, decodeEventLog, erc20Abi, getAddress, parseAbi } from "viem";
+import { decodeEventLog, erc20Abi, getAddress, parseAbi } from "viem";
 import { lockFor, tcKeyByEvmId } from "@/config/token-creator";
 import { lockAbi } from "@/lib/token-creator/abi.generated";
 import type {
@@ -32,7 +31,8 @@ import type {
 } from "../types";
 import { routeOf } from "./add-liquidity";
 import { liquidityState, routerReason } from "./add-liquidity-runner";
-import { failure, onRightNetwork, receiptOf } from "./create-token-runner";
+import { failure, onRightNetwork, receiptOf, receiptOk } from "./create-token-runner";
+import { waitFailure, waitForWallet } from "./wallet-wait";
 import { buildApproveLp, buildRemoveLiquidity } from "./remove-liquidity";
 
 type ChainId = Config["chains"][number]["id"];
@@ -137,6 +137,16 @@ async function lpAllowance(config: Config, order: RemovalOrder): Promise<bigint>
   });
 }
 
+async function lpBalance(config: Config, order: RemovalOrder): Promise<bigint> {
+  return readContract(config, {
+    chainId: order.chainId as ChainId,
+    address: routeOf(order).pool,
+    abi: erc20Abi,
+    functionName: "balanceOf",
+    args: [getAddress(order.account)],
+  });
+}
+
 export async function previewRemoveLiquidity(config: Config, order: RemovalOrder): Promise<RemovalPreview> {
   const empty: RemovalPreview = { tested: false, approve: false, gasCost: null, reason: null };
   let tx;
@@ -221,25 +231,16 @@ export async function runRemoveLiquidity(
     } catch (error) {
       return removalFailure(error);
     }
-    let approveHash: Hex;
-    try {
-      approveHash = await sendTransaction(config, {
-        chainId,
-        account,
-        to: approve.to,
-        data: approve.data,
-        value: 0n,
-      });
-    } catch (error) {
-      const f = removalFailure(error);
-      return f.status === "test-failed" ? { status: "failed" } : f;
-    }
-    try {
-      const receipt = await waitForTransactionReceipt(config, { chainId, hash: approveHash, timeout: 180_000 });
-      if (receipt.status !== "success") return { status: "reverted", hash: approveHash };
-    } catch {
-      return { status: "failed", hash: approveHash };
-    }
+    // The wallet's answer may never arrive (phone wallets): the allowance read from the chain also ends the wait.
+    const need = BigInt(order.liquidity);
+    const waited = await waitForWallet({
+      sent: sendTransaction(config, { chainId, account, to: approve.to, data: approve.data, value: 0n }),
+      receipt: receiptOk(config, order.chainId),
+      settled: async () => (await lpAllowance(config, order)) >= need,
+      onHash: () => onStep("approveWait"),
+    });
+    const stop = waitFailure(waited, removalFailure);
+    if (stop) return stop;
   }
 
   // Step 2: the removal, tested first (a few tries right after an approval, while nodes catch up).
@@ -253,15 +254,25 @@ export async function runRemoveLiquidity(
       await new Promise((resolve) => setTimeout(resolve, 2_000));
     }
   }
-  onStep("confirm");
-  let hash: Hex;
+  // The removal: the LP tokens leaving the wallet, read from the chain, also end the wait.
+  let lpBefore: bigint;
   try {
-    hash = await sendTransaction(config, { chainId, account, to: tx.to, data: tx.data, value: 0n });
-  } catch (error) {
-    const f = removalFailure(error);
-    return f.status === "test-failed" ? { status: "failed" } : f;
+    lpBefore = await lpBalance(config, order);
+  } catch {
+    return { status: "failed", reason: "unreachable" };
   }
-  onStep("pending");
+  onStep("confirm");
+  const waited = await waitForWallet({
+    sent: sendTransaction(config, { chainId, account, to: tx.to, data: tx.data, value: 0n }),
+    receipt: receiptOk(config, order.chainId),
+    settled: async () => (await lpBalance(config, order)) + BigInt(order.liquidity) <= lpBefore,
+    onHash: () => onStep("pending"),
+  });
+  const stop = waitFailure(waited, removalFailure);
+  if (stop) return stop;
+  // Done on the chain, but the wallet's answer never came: nothing to read the amounts from.
+  if (waited.status !== "done" || !waited.hash) return { status: "failed", reason: "unseen" };
+  const hash = waited.hash;
   let result;
   try {
     result = await receiptOf(config, order.chainId, hash);

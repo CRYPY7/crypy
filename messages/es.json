@@ -2586,6 +2586,7 @@
           "switching": "Cambiando de red…",
           "approving": "Restableciendo el permiso anterior…",
           "approve": "Permítelo en tu billetera…",
+          "approveWait": "Permiso enviado. Esperando a la red…",
           "testing": "Probando el bloqueo…",
           "confirm": "Confirma el bloqueo en tu billetera…",
           "pending": "Esperando a la red…"
@@ -2686,6 +2687,12 @@
           "lpName": "{pair} · LP de {exchange}",
           "lpNameNoExchange": "{pair} LP",
           "unnamed": "Token sin nombre"
+        },
+        "wait": {
+          "slow": "Todavía no hay respuesta de tu billetera ni de la red. Si lo confirmaste en tu billetera, puede que aún esté en camino: pulsa Comprobar de nuevo en un momento y luego continúa.",
+          "unseen": "Tus tokens salieron de tu billetera, pero su respuesta no llegó a esta página. El nuevo bloqueo aparecerá en Mis bloqueos.",
+          "check": "Comprobar de nuevo",
+          "explorer": "Ver la transacción"
         }
       },
       "view": {
@@ -2967,6 +2974,7 @@
           "approving": "Restableciendo el permiso anterior…",
           "approve": "Confirma el permiso de {symbol} en tu billetera…",
           "approvePair": "Confirma el permiso de {symbol} en tu billetera…",
+          "approveWait": "Permiso enviado. Esperando a la red…",
           "testing": "Probando la transacción…",
           "confirm": "Confirma en tu billetera…",
           "pending": "Esperando a la red…"
@@ -3002,7 +3010,13 @@
             "TradingNotOpen": "El trading de este token aún no está abierto."
           }
         },
-        "external": "O usa la página del propio exchange:"
+        "external": "O usa la página del propio exchange:",
+        "wait": {
+          "slow": "Todavía no hay respuesta de tu billetera ni de la red. Si lo confirmaste en tu billetera, puede que aún esté en camino: pulsa Comprobar de nuevo en un momento y luego continúa.",
+          "unseen": "Ya está hecho en la cadena, pero la respuesta de tu billetera no llegó a esta página. Los importes de abajo están actualizados.",
+          "check": "Comprobar de nuevo",
+          "explorer": "Ver la transacción"
+        }
       },
       "tabs": {
         "label": "Liquidez",
@@ -3052,6 +3066,7 @@
           "checking": "Comprobando…",
           "switching": "Cambiando de red en tu wallet…",
           "approve": "Confirma el permiso de LP en tu wallet…",
+          "approveWait": "Permiso enviado. Esperando a la red…",
           "testing": "Probando la transacción…",
           "confirm": "Confirma en tu wallet…",
           "pending": "Esperando a la red…"

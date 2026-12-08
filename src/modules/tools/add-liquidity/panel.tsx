@@ -36,6 +36,7 @@ import { fill, inputClass } from "../shared/ui";
 import { InfoTip } from "../token-creator/info-tip";
 import { PoolPicker, Warning } from "./pool-picker";
 import type { AddLiquidityStrings } from "./strings";
+import { type WaitIssue, WaitNotice, waitIssueOf } from "../shared/wait-notice";
 
 export interface LiquidityChain {
   key: TcChainKey;
@@ -123,6 +124,7 @@ export function AddLiquidityPanel({
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Extract<LiquidityOutcome, { status: "added" }> | null>(null);
   const [retry, setRetry] = useState(0);
+  const [waitIssue, setWaitIssue] = useState<WaitIssue | null>(null);
 
   // ---- the pool, balances and token rules (read in the browser through the wallet's network; nothing signed) ----
   const stateKey =
@@ -275,6 +277,7 @@ export function AddLiquidityPanel({
   async function add() {
     if (!actions || !orderBase) return;
     setError(null);
+    setWaitIssue(null);
     setBusy("checking");
     const order: LiquidityOrder = { ...orderBase, deadline: deadlineFromNow() };
     const outcome = await actions.addLiquidity(order, setBusy);
@@ -286,6 +289,12 @@ export function AddLiquidityPanel({
     }
     if (outcome.status === "sent") {
       setError(s.errors.sent);
+      return;
+    }
+    const issue = waitIssueOf(outcome);
+    if (issue) {
+      setWaitIssue(issue);
+      setRetry((n) => n + 1);
       return;
     }
     setError(
@@ -648,6 +657,17 @@ export function AddLiquidityPanel({
             <p role="alert" className="text-critical">
               {error}
             </p>
+          )}
+          {waitIssue && !busy && (
+            <WaitNotice
+              issue={waitIssue}
+              strings={s.wait}
+              explorer={chain?.explorer ?? null}
+              onCheck={() => {
+                setWaitIssue(null);
+                setRetry((n) => n + 1);
+              }}
+            />
           )}
         </>
       )}

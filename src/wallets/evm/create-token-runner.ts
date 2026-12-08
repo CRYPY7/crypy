@@ -175,6 +175,14 @@ export async function receiptOf(config: Config, chainId: number, hash: Hex) {
   return { receipt, hash: final, cancelled };
 }
 
+/** For waitForWallet: true when the hash's receipt is a success (and wasn't replaced by another transaction). */
+export function receiptOk(config: Config, chainId: number) {
+  return async (hash: Hex): Promise<boolean> => {
+    const r = await receiptOf(config, chainId, hash);
+    return !r.cancelled && r.receipt.status === "success";
+  };
+}
+
 export async function runCreateToken(
   config: Config,
   order: CreateOrder,

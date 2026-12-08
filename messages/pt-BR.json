@@ -2586,6 +2586,7 @@
           "switching": "Mudando de rede…",
           "approving": "Zerando a permissão antiga…",
           "approve": "Permita na sua carteira…",
+          "approveWait": "Permissão enviada. Aguardando a rede…",
           "testing": "Testando o bloqueio…",
           "confirm": "Confirme o bloqueio na sua carteira…",
           "pending": "Aguardando a rede…"
@@ -2686,6 +2687,12 @@
           "lpName": "{pair} · LP da {exchange}",
           "lpNameNoExchange": "LP {pair}",
           "unnamed": "Token sem nome"
+        },
+        "wait": {
+          "slow": "Ainda não houve resposta da sua carteira nem da rede. Se você confirmou na carteira, ela ainda pode estar a caminho: toque em Verificar de novo daqui a pouco e depois continue.",
+          "unseen": "Seus tokens saíram da sua carteira, mas a resposta dela não chegou a esta página. O novo bloqueio vai aparecer em Meus bloqueios.",
+          "check": "Verificar de novo",
+          "explorer": "Ver a transação"
         }
       },
       "view": {
@@ -2967,6 +2974,7 @@
           "approving": "Zerando a permissão anterior…",
           "approve": "Confirme a permissão de {symbol} na sua carteira…",
           "approvePair": "Confirme a permissão de {symbol} na sua carteira…",
+          "approveWait": "Permissão enviada. Aguardando a rede…",
           "testing": "Testando a transação…",
           "confirm": "Confirme na sua carteira…",
           "pending": "Aguardando a rede…"
@@ -3002,7 +3010,13 @@
             "TradingNotOpen": "As negociações deste token ainda não estão abertas."
           }
         },
-        "external": "Ou use a página da própria exchange:"
+        "external": "Ou use a página da própria exchange:",
+        "wait": {
+          "slow": "Ainda não houve resposta da sua carteira nem da rede. Se você confirmou na carteira, ela ainda pode estar a caminho: toque em Verificar de novo daqui a pouco e depois continue.",
+          "unseen": "Já foi feito na blockchain, mas a resposta da sua carteira não chegou a esta página. Os valores abaixo estão atualizados.",
+          "check": "Verificar de novo",
+          "explorer": "Ver a transação"
+        }
       },
       "tabs": {
         "label": "Liquidez",
@@ -3052,6 +3066,7 @@
           "checking": "Verificando…",
           "switching": "Trocando de rede na sua carteira…",
           "approve": "Confirme a permissão de LP na sua carteira…",
+          "approveWait": "Permissão enviada. Aguardando a rede…",
           "testing": "Testando a transação…",
           "confirm": "Confirme na sua carteira…",
           "pending": "Aguardando a rede…"

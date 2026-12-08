@@ -1,3 +1,5 @@
+import type { WaitStrings } from "../shared/wait-notice";
+
 /** Texts of the add-liquidity panel (messages: tools.add-liquidity.panel), passed from the server as one bag. */
 export interface AddLiquidityStrings {
   title: string;
@@ -68,6 +70,7 @@ export interface AddLiquidityStrings {
     approving: string;
     approve: string;
     approvePair: string;
+    approveWait: string;
     testing: string;
     confirm: string;
     pending: string;
@@ -93,6 +96,8 @@ export interface AddLiquidityStrings {
     reasons: Record<string, string>;
   };
   external: string;
+  /** A wallet answer that never reached the page (see wallet-wait.ts). */
+  wait: WaitStrings;
 }
 
 /** Texts of the remove-liquidity panel (messages: tools.add-liquidity.remove); shared words come from the add panel. */
@@ -124,7 +129,15 @@ export interface RemoveLiquidityStrings {
   warnings: { tax: string; notOpen: string; feeForm: string };
   steps: { title: string; approve: string; remove: string; exact: string; alreadyApproved: string };
   button: string;
-  status: { checking: string; switching: string; approve: string; testing: string; confirm: string; pending: string };
+  status: {
+    checking: string;
+    switching: string;
+    approve: string;
+    approveWait: string;
+    testing: string;
+    confirm: string;
+    pending: string;
+  };
   done: { title: string; text: string; received: string; taxNote: string; tx: string; again: string };
   reasons: Record<string, string>;
 }
