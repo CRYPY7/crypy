@@ -70,6 +70,34 @@ Last updated: 2026-12-07
 | Token Creator and Token Lock (TC-1, BNB Chain, Ethereum) | 🟡 Built 2026-12-05/06 on branch `token-creator` (local): contracts tested, site ready; mainnet deploy by the owner |
 | Token Creator and Token Lock TC-2 (Base, Arbitrum)       | 🟡 Prepared 2026-12-06 (local): hidden until deployed; fees await the owner; Polygon blocked by the fee cap         |
 
+## Alchemy Pay As You Go 2026-12-08 (branch `alchemy-payg`, local, not pushed)
+
+The owner moved Alchemy to Pay As You Go (the free plan's month ran out and pages stalled). Budget $50 a month.
+
+- **Budget (f8a292d):** `ALCHEMY_PLAN` (`payg` default, or `free`), `ALCHEMY_MONTHLY_BUDGET_USD` (50) and
+  `ALCHEMY_USD_PER_MILLION_CU` (0.525) give about 95M units a month; `ALCHEMY_MONTHLY_CU` still overrides. The month
+  is still spread over the days left (90% margin, at most twice a normal day; ordinary/background shares unchanged);
+  past the day's share reads go to the free nodes, never an outage. Pace 250 → 8,000 CU/s (`ALCHEMY_CU_PER_SECOND`).
+  Alchemy's "monthly capacity" and "usage limit" answers count as quota used up. Wide eth_getLogs: Alchemy is the last
+  provider for log searches and the timelock check on PAYG (the free plan allows 10 blocks; the free nodes stay first).
+  Admin page: plan line and the month's spend in units and dollars; Telegram alerts to admins at 50%, 80% and 100%.
+- **Full-history approvals, Pro only (4c60ce0):** owner decision 2026-12-08. Pro lists also search every Approval and
+  ApprovalForAll event the wallet ever emitted (Alchemy eth_getLogs, block 0 to now), newest range first, splitting
+  on "too many results" or Alchemy's 10 s query timeout, at most 12 searches and 13 s. Plan limit
+  `fullApprovalHistory` (Pro) is read on the server by the approvals page and API; Pro lists are cached and saved apart
+  (`approvals-full`). Free lists keep GoPlus, popular apps and recent events, with a note that Pro searches the full
+  history; Pro lists say "complete", "reached back to block N" or "couldn't run now". Serious warnings and single
+  revokes unchanged (free). **API-cost:** 60 units a search, usually one (about $0.00003); worst case 720 units.
+  Checked live: Ethereum busy wallet 1 search 4.4 s complete (4,616 events); BNB Chain exchange wallet partial from
+  block 69,090,774 after 2 searches; an empty BNB wallet 2.2 s complete.
+- **Saved-results R3 (b72fde0):** not provider limits. The "still reading" notice reloaded the page only once; when the
+  chain was still reading at that moment, no further reload came. Each reload now schedules the next (U7 limits kept).
+  R3 passes; the same reads finish in 4–15 s.
+- **Checks:** typecheck, lint, 1,278 unit tests, build (`.next-a`, CSS 84,478 bytes), e2e: status-admin, timelock,
+  approvals, approval-history, address, Pro/plan, activity/portfolio and saved-results specs passed.
+- **Owner:** set `ALCHEMY_PLAN=payg` (default) and `ALCHEMY_MONTHLY_BUDGET_USD=50` on the server (or keep
+  `ALCHEMY_MONTHLY_CU=95000000`, which overrides), and a $50 Usage Limit in Alchemy's dashboard as the hard cap.
+
 ## Add Liquidity inside CRYPY (TC-3 part 1) 2026-12-07 (branch `next-features`, local, not pushed)
 
 - **What:** "Add liquidity here" on the Token Creator result page (step 2; the exchange's own page stays as the second
