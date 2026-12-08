@@ -102,9 +102,6 @@ async function CreateContent() {
         intro={t(audited ? "tools.token-creator.create.introAudited" : "tools.token-creator.create.intro")}
       />
       <TrustStrip facts={facts} s={trust} variant="create" />
-      {testnetsOn() && (
-        <TestnetBar tag={t("tools.token-creator.testnets.tag")} text={t("tools.token-creator.testnets.notice")} />
-      )}
       <CreateFlow
         chains={chains}
         strings={t.raw("tools.token-creator.create") as CreateStrings}
@@ -120,6 +117,12 @@ async function CreateContent() {
         trustLine={trust.compact}
         sourceVerified={facts.sourcifyLink !== null}
         networkHelp={t.raw("tools.token-creator.networkHelp") as NetworkHelpStrings}
+        // Shown by the form only while a test network is picked.
+        testnetBar={
+          testnetsOn() ? (
+            <TestnetBar tag={t("tools.token-creator.testnets.tag")} text={t("tools.token-creator.testnets.notice")} />
+          ) : null
+        }
       />
       <SecuritySection
         facts={facts}

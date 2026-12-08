@@ -95,7 +95,22 @@ the Token Creator guide indexable. Unit and e2e tests updated to the live state.
 
 **Follow-up (same day):** the Token Creator and Token Lock fee tables tag a network without its contract (Ethereum today) "Coming soon", and the structured-data offers list only networks where the contract is deployed (`tcContractDeployed` in `src/config/token-creator.ts`).
 
-**Still for the owner:** send the deployer's leftover BNB back, the pause rehearsal, and the first real use. The
+**Fixes from the owner's first mainnet tries (same day):**
+
+- Not enough coins: Token Creator and Token Lock read the wallet's balance on the selected network (our public nodes)
+  before testing, and say "needs at least X plus the network fee; it has Y". Nodes that answer "OutOfFunds"
+  (publicnode on BNB Chain) are now understood as "not enough coins" instead of "refused without saying why".
+- Pro discount: on a network where Pro passes are off (no pass signer on the contract yet, as on BNB Chain now), Pro
+  users see a neutral "not available yet" line instead of the orange warning.
+- The "test coins have no value" note shows only while a test network is picked.
+- "Tested and reviewed" shows 196 contract tests (`CONTRACT_TESTS`, the one place the number lives).
+- Phone wallets (WalletConnect): a network the wallet app didn't approve (Trust Wallet doesn't approve BNB Chain
+  Testnet or Sepolia) gets "your wallet can't switch from here; switch in your wallet or use a wallet that supports
+  test networks, such as MetaMask" at once; a wallet that never answers ends after 90 seconds.
+- Step 3 of the Token Creator shows the wallet's network again, with a switch button when it is on another one.
+- Checked: test calls, estimates and balances go through CRYPY's public nodes, never through the wallet.
+
+**Still for the owner:** the pause rehearsal and the first real use. (The deployer's leftover 0.0092903 BNB went back to the owner's wallet: `0x8c9f4f950e5bf3ada6a821f803333357386e8b8fbda4ea3aff41f1b8733ca5e0`, block 138206696; the deployer holds 0.) The
 "Mainnet deployments" section of `contracts/token-creator/README.md` (launch plan section 6) is not written here:
 `contracts/` is outside this work.
 

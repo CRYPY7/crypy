@@ -2117,7 +2117,9 @@
             "OwnableUnauthorizedAccount": "Only the token's owner can do this.",
             "TradingAlreadyOpen": "Trading is already open.",
             "unknown": "The network refused it without saying why. Check your settings and try again."
-          }
+          },
+          "lowBalance": "Your wallet needs at least {need} {symbol} plus the network fee. It has {have} {symbol}.",
+          "passOff": "The Pro discount isn't available on {network} yet, so the normal fee applies."
         },
         "introAudited": "Audited, open-source contracts. Three short steps. Nothing is sent until you confirm in your own wallet.",
         "example": {
@@ -2323,8 +2325,8 @@
         "added": "{chain} was added to your wallet and selected.",
         "switched": "Your wallet is now on {chain}.",
         "rejected": "You cancelled in your wallet. Nothing changed.",
-        "unsupported": "Your wallet can't switch from here. Add {chain} in its network settings (chain ID {id}).",
-        "failed": "Your wallet didn't answer. Try again, or pick the network in your wallet.",
+        "unsupported": "Your wallet can't switch to {chain} from here. Switch the network in your wallet (chain ID {id}), or use a wallet that supports test networks, such as MetaMask.",
+        "failed": "Your wallet didn't answer. Switch the network in your wallet, or use a wallet that supports test networks, such as MetaMask.",
         "connect": "Connect your wallet to check its network and its test coins.",
         "connectButton": "Connect wallet",
         "checking": "Checking your test coins…",
@@ -2761,7 +2763,9 @@
             "approve-failed": "The token refused the allowance.",
             "test-failed": "The network refused it without saying why.",
             "unknown": "The network refused it without saying why. Check your settings and try again."
-          }
+          },
+          "lowBalance": "Your wallet needs at least {need} {symbol} plus the network fee. It has {have} {symbol}.",
+          "passOff": "The Pro discount isn't available on {network} yet, so the normal fee applies."
         },
         "help": {
           "token": "Paste the address of what you want to lock: a token, or the LP token you received when you added liquidity. Locking LP tokens shows buyers the liquidity can't be pulled out early.",

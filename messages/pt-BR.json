@@ -2117,7 +2117,9 @@
             "OwnableUnauthorizedAccount": "Só o dono do token pode fazer isso.",
             "TradingAlreadyOpen": "A negociação já está aberta.",
             "unknown": "A rede recusou sem dizer por quê. Confira suas configurações e tente de novo."
-          }
+          },
+          "lowBalance": "Sua carteira precisa de pelo menos {need} {symbol} mais a taxa da rede. Ela tem {have} {symbol}.",
+          "passOff": "O desconto Pro ainda não está disponível em {network}, então vale a taxa normal."
         },
         "introAudited": "Contratos auditados e de código aberto. Três passos curtos. Nada é enviado até você confirmar na sua própria carteira.",
         "example": {
@@ -2323,8 +2325,8 @@
         "added": "A {chain} foi adicionada à sua carteira e selecionada.",
         "switched": "Sua carteira agora está na {chain}.",
         "rejected": "Você cancelou na sua carteira. Nada mudou.",
-        "unsupported": "Sua carteira não consegue mudar de rede por aqui. Adicione a {chain} nas configurações de rede dela (chain ID {id}).",
-        "failed": "Sua carteira não respondeu. Tente de novo, ou escolha a rede na sua carteira.",
+        "unsupported": "Sua carteira não consegue mudar para {chain} daqui. Mude a rede na sua carteira (ID da rede {id}) ou use uma carteira que aceite redes de teste, como a MetaMask.",
+        "failed": "Sua carteira não respondeu. Mude a rede na sua carteira ou use uma carteira que aceite redes de teste, como a MetaMask.",
         "connect": "Conecte sua carteira para verificar a rede dela e as moedas de teste.",
         "connectButton": "Conectar carteira",
         "checking": "Verificando suas moedas de teste…",
@@ -2634,7 +2636,9 @@
             "approve-failed": "O token recusou a permissão.",
             "test-failed": "A rede recusou sem dizer por quê.",
             "unknown": "A rede recusou sem dizer por quê. Confira suas configurações e tente de novo."
-          }
+          },
+          "lowBalance": "Sua carteira precisa de pelo menos {need} {symbol} mais a taxa da rede. Ela tem {have} {symbol}.",
+          "passOff": "O desconto Pro ainda não está disponível em {network}, então vale a taxa normal."
         },
         "help": {
           "token": "Cole o endereço do que você quer bloquear: um token, ou o token LP que você recebeu ao adicionar liquidez. Bloquear tokens LP mostra aos compradores que a liquidez não pode ser retirada antes da hora.",

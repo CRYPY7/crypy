@@ -2117,7 +2117,9 @@
             "OwnableUnauthorizedAccount": "Bunu yalnızca tokenın sahibi yapabilir.",
             "TradingAlreadyOpen": "Alım satım zaten açık.",
             "unknown": "Ağ, nedenini belirtmeden reddetti. Ayarlarınızı kontrol edin ve tekrar deneyin."
-          }
+          },
+          "lowBalance": "Cüzdanınızda en az {need} {symbol} ve ağ ücreti olmalı. Şu an {have} {symbol} var.",
+          "passOff": "Pro indirimi {network} ağında henüz yok, bu yüzden normal ücret geçerli."
         },
         "introAudited": "Denetlenmiş, açık kaynak sözleşmeler. Üç kısa adım. Kendi cüzdanınızda onaylayana kadar hiçbir şey gönderilmez.",
         "example": {
@@ -2323,8 +2325,8 @@
         "added": "{chain} cüzdanınıza eklendi ve seçildi.",
         "switched": "Cüzdanınız artık {chain} ağında.",
         "rejected": "Cüzdanınızda iptal ettiniz. Hiçbir şey değişmedi.",
-        "unsupported": "Cüzdanınız buradan ağ değiştiremiyor. {chain} ağını cüzdanın ağ ayarlarından ekleyin (zincir kimliği {id}).",
-        "failed": "Cüzdanınız yanıt vermedi. Tekrar deneyin veya ağı cüzdanınızda seçin.",
+        "unsupported": "Cüzdanınız buradan {chain} ağına geçemiyor. Ağı cüzdanınızda değiştirin (zincir kimliği {id}) veya MetaMask gibi test ağlarını destekleyen bir cüzdan kullanın.",
+        "failed": "Cüzdanınız yanıt vermedi. Ağı cüzdanınızda değiştirin veya MetaMask gibi test ağlarını destekleyen bir cüzdan kullanın.",
         "connect": "Ağını ve test coin'lerini kontrol etmek için cüzdanınızı bağlayın.",
         "connectButton": "Cüzdanı bağla",
         "checking": "Test coin'leriniz kontrol ediliyor…",
@@ -2634,7 +2636,9 @@
             "approve-failed": "Token izni reddetti.",
             "test-failed": "Ağ, nedenini belirtmeden reddetti.",
             "unknown": "Ağ, nedenini belirtmeden reddetti. Ayarlarınızı kontrol edin ve tekrar deneyin."
-          }
+          },
+          "lowBalance": "Cüzdanınızda en az {need} {symbol} ve ağ ücreti olmalı. Şu an {have} {symbol} var.",
+          "passOff": "Pro indirimi {network} ağında henüz yok, bu yüzden normal ücret geçerli."
         },
         "help": {
           "token": "Kilitlemek istediğiniz şeyin adresini yapıştırın: bir token veya likidite eklediğinizde aldığınız LP tokenı. LP tokenlarını kilitlemek, alıcılara likiditenin erkenden çekilemeyeceğini gösterir.",

@@ -2117,7 +2117,9 @@
             "OwnableUnauthorizedAccount": "Solo el dueño del token puede hacer esto.",
             "TradingAlreadyOpen": "El trading ya está abierto.",
             "unknown": "La red lo rechazó sin decir por qué. Revisa tus ajustes e inténtalo de nuevo."
-          }
+          },
+          "lowBalance": "Tu billetera necesita al menos {need} {symbol} más la comisión de red. Tiene {have} {symbol}.",
+          "passOff": "El descuento Pro aún no está disponible en {network}, así que se aplica la comisión normal."
         },
         "introAudited": "Contratos auditados y de código abierto. Tres pasos cortos. No se envía nada hasta que confirmes en tu propia billetera.",
         "example": {
@@ -2323,8 +2325,8 @@
         "added": "{chain} se añadió a tu billetera y quedó seleccionada.",
         "switched": "Tu billetera ahora está en {chain}.",
         "rejected": "Cancelaste en tu billetera. No cambió nada.",
-        "unsupported": "Tu billetera no puede cambiar de red desde aquí. Añade {chain} en sus ajustes de red (chain ID {id}).",
-        "failed": "Tu billetera no respondió. Inténtalo de nuevo o elige la red en tu billetera.",
+        "unsupported": "Tu billetera no puede cambiar a {chain} desde aquí. Cambia la red en tu billetera (ID de cadena {id}) o usa una billetera que admita redes de prueba, como MetaMask.",
+        "failed": "Tu billetera no respondió. Cambia la red en tu billetera o usa una billetera que admita redes de prueba, como MetaMask.",
         "connect": "Conecta tu billetera para comprobar su red y sus monedas de prueba.",
         "connectButton": "Conectar billetera",
         "checking": "Comprobando tus monedas de prueba…",
@@ -2634,7 +2636,9 @@
             "approve-failed": "El token rechazó el permiso.",
             "test-failed": "La red lo rechazó sin decir por qué.",
             "unknown": "La red lo rechazó sin decir por qué. Revisa tus ajustes e inténtalo de nuevo."
-          }
+          },
+          "lowBalance": "Tu billetera necesita al menos {need} {symbol} más la comisión de red. Tiene {have} {symbol}.",
+          "passOff": "El descuento Pro aún no está disponible en {network}, así que se aplica la comisión normal."
         },
         "help": {
           "token": "Pega la dirección de lo que quieres bloquear: un token, o el token LP que recibiste al añadir liquidez. Bloquear tokens LP muestra a los compradores que la liquidez no se puede retirar antes de tiempo.",

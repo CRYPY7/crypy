@@ -31,13 +31,20 @@ test("the create page starts on BNB Chain, shows Ethereum as coming, and checks 
   await page.goto("/en/token-creator/new");
   const main = page.locator("#main");
   await expect(main.getByRole("heading", { name: "Create your token", level: 1 })).toBeVisible();
-  // BNB Chain is live and picked first; Ethereum is "Coming soon" and not pickable; the test networks stay open with
-  // their note.
-  await expect(main.getByText("Coins and tokens on a test network have no value.").first()).toBeVisible();
+  // BNB Chain is live and picked first; Ethereum is "Coming soon" and not pickable; the test networks stay open.
   const networks = main.getByRole("group", { name: /Network/ });
   await expect(networks.getByRole("radio", { name: /^BNB Chain$/ })).toBeChecked();
   await expect(networks.getByRole("radio", { name: /^Ethereum Coming soon$/ })).toBeDisabled();
   await expect(networks.getByRole("radio", { name: /^BNB Chain Testnet$/ })).toBeEnabled();
+  // The "test coins have no value" note shows only while a test network is picked.
+  const testnetNote = main.getByRole("note").filter({ hasText: "Coins and tokens on a test network have no value." });
+  await expect(testnetNote).toHaveCount(0);
+  await networks.getByRole("radio", { name: /^BNB Chain Testnet$/ }).check();
+  await expect(testnetNote).toBeVisible();
+  await networks.getByRole("radio", { name: /^BNB Chain$/ }).check();
+  await expect(testnetNote).toHaveCount(0);
+  // "Tested and reviewed" gives the current contract test count.
+  await expect(main.getByText("196 contract tests, all passing")).toBeVisible();
   // The trust strip and the transparency section state only checkable facts: no audit claim without a report.
   await expect(main.getByRole("list", { name: "Why you can trust this tool" })).toContainText("Built on OpenZeppelin");
   await expect(main.getByText("Independently audited")).toHaveCount(0);

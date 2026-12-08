@@ -270,6 +270,10 @@ export interface LockPreview {
   fee: string | null;
   gasCost: string | null;
   reason: string | null;
+  /** The wallet's coin balance (wei), read first; set when it is below the fee ("insufficient-funds"). */
+  balance?: string | null;
+  /** What the transaction sends (wei): the fee, or the Pro fee with a pass; set with \`balance\`. */
+  need?: string | null;
 }
 
 export type LockOutcome =
@@ -319,6 +323,10 @@ export interface CreatePreview {
   gasCost: string | null;
   /** The contract's error name when the test failed (e.g. "WrongFee", "CreationIsPaused"), or a CRYPY code. */
   reason: string | null;
+  /** The wallet's coin balance (wei), read first; set when it is below the fee ("insufficient-funds"). */
+  balance?: string | null;
+  /** What the transaction sends (wei): the fee, or the Pro fee with a pass; set with \`balance\`. */
+  need?: string | null;
 }
 
 export type CreateOutcome =

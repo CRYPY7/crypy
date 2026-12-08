@@ -14,6 +14,7 @@ import type { Config } from "wagmi";
 import {
   call,
   estimateGas,
+  getBalance,
   getConnection,
   getGasPrice,
   readContract,
@@ -53,12 +54,18 @@ const errorAbi = [...standardFactoryAbi, ...taxFactoryAbi, ...taxTokenAbi, ...lo
   (item) => item.type === "error",
 );
 
+/**
+ * A node's "not enough coins" answer. Nodes word it differently: geth-style "insufficient funds for gas * price +
+ * value", reth/revm-style "EVM error: OutOfFunds" (publicnode on BNB Chain), "out of funds".
+ */
+export const NO_FUNDS = /insufficient funds|out ?of ?funds/i;
+
 /** The contract's error name, "insufficient-funds", or null when unknown. */
 export function failureReason(error: unknown): string | null {
   let e = error as { data?: unknown; message?: unknown; cause?: unknown; details?: unknown } | undefined;
   for (let i = 0; e && i < 8; i++) {
     const text = `${String(e.message ?? "")} ${String(e.details ?? "")}`;
-    if (/insufficient funds/i.test(text)) return "insufficient-funds";
+    if (NO_FUNDS.test(text)) return "insufficient-funds";
     const data = typeof e.data === "string" ? e.data : (e.data as { data?: unknown } | undefined)?.data;
     if (typeof data === "string" && /^0x[0-9a-fA-F]{8,}$/.test(data)) {
       try {
@@ -105,6 +112,10 @@ export async function previewCreateToken(config: Config, order: CreateOrder): Pr
   }
   // The fee changed since the page read it (the owner's timelock): the order must be made again.
   if (!order.pass && fee !== order.fee) return { ...empty, fee, reason: "fee-changed" };
+  // The wallet's coins first: a test without enough of them only fails, and some nodes don't say why.
+  const balance = await coinBalance(config, chainId, account);
+  if (balance !== null && balance < tx.value)
+    return { ...empty, fee, reason: "insufficient-funds", balance: String(balance), need: String(tx.value) };
   try {
     const result = await call(config, { chainId, account, to: tx.to, data: tx.data, value: tx.value });
     const token = createdAddress(result.data);
@@ -123,6 +134,15 @@ export async function previewCreateToken(config: Config, order: CreateOrder): Pr
     return { tested: true, token, fee, gasCost, reason: null };
   } catch (error) {
     return { ...empty, fee, reason: failureReason(error) ?? "test-failed" };
+  }
+}
+
+/** The wallet's coin balance on a chain (our public nodes, never the wallet), or null when it can't be read. */
+export async function coinBalance(config: Config, chainId: ChainId, account: `0x${string}`): Promise<bigint | null> {
+  try {
+    return (await getBalance(config, { chainId, address: account })).value;
+  } catch {
+    return null;
   }
 }
 

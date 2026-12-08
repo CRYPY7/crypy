@@ -88,7 +88,13 @@ test("the lock form starts on BNB Chain, checks its fields and draws the schedul
   await expect(networks.getByRole("radio", { name: /^BNB Chain$/ })).toBeChecked();
   await expect(networks.getByRole("radio", { name: /^Ethereum Coming soon$/ })).toBeDisabled();
   await expect(networks.getByRole("radio", { name: /^BNB Chain Testnet$/ })).toBeEnabled();
-  await expect(main.getByText("Coins and tokens on a test network have no value.").first()).toBeVisible();
+  // The "test coins have no value" note shows only while a test network is picked.
+  const testnetNote = main.getByRole("note").filter({ hasText: "Coins and tokens on a test network have no value." });
+  await expect(testnetNote).toHaveCount(0);
+  await networks.getByRole("radio", { name: /^BNB Chain Testnet$/ }).check();
+  await expect(testnetNote).toBeVisible();
+  await networks.getByRole("radio", { name: /^BNB Chain$/ }).check();
+  await expect(testnetNote).toHaveCount(0);
   // The summary shows the two wallet steps; nothing is sent without a wallet and a valid form.
   const summary = main.getByRole("complementary", { name: "Lock summary" });
   await expect(summary.getByText("Confirm the lock and pay the fee")).toBeVisible();

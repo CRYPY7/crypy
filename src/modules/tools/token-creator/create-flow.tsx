@@ -95,9 +95,12 @@ export function CreateFlow({
   help,
   scanner,
   networkHelp,
+  testnetBar = null,
 }: {
   chains: ChainOption[];
   strings: CreateStrings;
+  /** The "test networks have no value" note: shown only while a test network is picked. */
+  testnetBar?: ReactNode;
   /** The helper under the network cards (wallet network, test coins, faucets). */
   networkHelp: NetworkHelpStrings;
   locale: string;
@@ -157,11 +160,28 @@ export function CreateFlow({
     setExampleNote(kind === "tax" ? s.example.taxLoaded : s.example.loaded);
   };
 
+  const networkHelper = (
+    <NetworkHelper
+      chain={{
+        key: chain.key,
+        name: chain.name,
+        evmChainId: chain.evmChainId,
+        symbol: chain.symbol,
+        testnet: chain.testnet,
+      }}
+      need={feeWei ? BigInt(feeWei) : coinToRaw(chain.approved[form.kind], 18)}
+      action="create"
+      strings={networkHelp}
+      locale={locale}
+    />
+  );
+
   return (
     <HelpProvider
       strings={{ moreInfo: s.details.moreInfo, example: help.example, learnMore: help.learnMore, guide: links.guide }}
     >
       <div className="flex flex-col gap-6">
+        {chain.testnet && testnetBar}
         <div className="grid items-start gap-6 lg:grid-cols-[1.6fr_1fr]">
           <div className="flex min-w-0 flex-1 flex-col gap-5">
             <ol aria-label={s.steps.label} className="flex items-center gap-2">
@@ -250,21 +270,7 @@ export function CreateFlow({
                 set={set}
                 locale={locale}
                 issueFor={(f) => errorText(issueFor(f, 1))}
-                helper={
-                  <NetworkHelper
-                    chain={{
-                      key: chain.key,
-                      name: chain.name,
-                      evmChainId: chain.evmChainId,
-                      symbol: chain.symbol,
-                      testnet: chain.testnet,
-                    }}
-                    need={feeWei ? BigInt(feeWei) : coinToRaw(chain.approved[form.kind], 18)}
-                    action="create"
-                    strings={networkHelp}
-                    locale={locale}
-                  />
-                }
+                helper={networkHelper}
               />
             )}
             {step === 2 && (
@@ -277,6 +283,8 @@ export function CreateFlow({
                 issueFor={(f) => errorText(issueFor(f, 2))}
               />
             )}
+            {/* Step 3: the wallet's network again (a wallet on another network gets a switch button). */}
+            {step === 3 && networkHelper}
             {step === 3 && (
               <ReviewStep
                 s={s}
@@ -1229,7 +1237,7 @@ function ReviewStep({
   const onChain = state.status === "connected" && state.chainId === chain.evmChainId;
   const [preview, setPreview] = useState<PreviewState>({ status: "idle" });
   const [order, setOrder] = useState<CreateOrder | null>(null);
-  const [passNote, setPassNote] = useState<"applied" | "failed" | "other-wallet" | null>(null);
+  const [passNote, setPassNote] = useState<"applied" | "failed" | "off" | "other-wallet" | null>(null);
   const [ticked, setTicked] = useState(false);
   const [busy, setBusy] = useState<CreateStep | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -1263,11 +1271,14 @@ function ReviewStep({
           const body = (await response.json()) as {
             ok: boolean;
             data?: { fee: string; nonce: string; expiry: string; signature: string };
+            error?: { code?: string };
           };
           if (body.ok && body.data) {
             pass = body.data;
             setPassNote("applied");
-          } else setPassNote("failed");
+          }
+          // CONFLICT: Pro passes are off on this network (no pass signer set on its contract yet), by design.
+          else setPassNote(body.error?.code === "CONFLICT" ? "off" : "failed");
         } catch {
           setPassNote("failed");
         }
@@ -1460,6 +1471,9 @@ function ReviewStep({
         </dl>
         {passNote === "applied" && <p className="text-low">{s.cost.proApplied}</p>}
         {passNote === "failed" && <p className="text-high">{s.errors.passFailed}</p>}
+        {passNote === "off" && (
+          <p className="text-muted-foreground">{fill(s.errors.passOff, { network: chain.name })}</p>
+        )}
         {passNote === "other-wallet" && <p className="text-muted-foreground">{s.cost.proOtherWallet}</p>}
         <p className="mt-1 text-xs text-muted-foreground">{s.cost.treasuryNote}</p>
       </section>
@@ -1520,13 +1534,19 @@ function ReviewStep({
         ) : result ? (
           <div role="alert" className="flex flex-col gap-2 rounded-lg bg-critical/8 p-3">
             <span>
-              {result.reason === "insufficient-funds"
-                ? fill(s.errors.insufficientFunds, { symbol: chain.symbol })
-                : result.reason === "fee-changed"
-                  ? s.errors.feeChanged
-                  : result.reason === "unreachable"
-                    ? s.errors.unreachable
-                    : fill(r.testFailed, { reason: reasonText(result.reason) })}
+              {result.reason === "insufficient-funds" && result.balance && result.need
+                ? fill(s.errors.lowBalance, {
+                    need: coin(result.need),
+                    have: coin(result.balance),
+                    symbol: chain.symbol,
+                  })
+                : result.reason === "insufficient-funds"
+                  ? fill(s.errors.insufficientFunds, { symbol: chain.symbol })
+                  : result.reason === "fee-changed"
+                    ? s.errors.feeChanged
+                    : result.reason === "unreachable"
+                      ? s.errors.unreachable
+                      : fill(r.testFailed, { reason: reasonText(result.reason) })}
             </span>
             <button
               type="button"

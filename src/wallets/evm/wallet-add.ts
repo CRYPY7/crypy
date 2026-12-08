@@ -56,11 +56,27 @@ export function addChainParams(chain: AddableChain) {
   };
 }
 
+/** How long to wait for the wallet's answer (a phone wallet may never answer a network it can't switch to). */
+export const WALLET_ANSWER_MS = 90_000;
+
+/** The wallet's answer, or a "no answer" error after \`ms\`. */
+export function withAnswerTimeout<T>(answer: Promise<T>, ms = WALLET_ANSWER_MS): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error("wallet: no answer")), ms);
+  });
+  return Promise.race([answer, timeout]).finally(() => clearTimeout(timer));
+}
+
 /** Selects the network in the wallet, adding it first when the wallet doesn't know it (error 4902). */
-export async function addNetworkVia(request: Eip1193Request, chain: AddableChain): Promise<WalletAddOutcome> {
+export async function addNetworkVia(
+  request: Eip1193Request,
+  chain: AddableChain,
+  ms = WALLET_ANSWER_MS,
+): Promise<WalletAddOutcome> {
   const chainId = `0x${chain.evmChainId.toString(16)}`;
   try {
-    await request({ method: "wallet_switchEthereumChain", params: [{ chainId }] });
+    await withAnswerTimeout(request({ method: "wallet_switchEthereumChain", params: [{ chainId }] }), ms);
     return { status: "already" };
   } catch (error) {
     // 4902: unknown network. Some wallets report it inside the error, or as -32603 with the same meaning.
@@ -70,7 +86,7 @@ export async function addNetworkVia(request: Eip1193Request, chain: AddableChain
     if (!unknownChain) return failure(error);
   }
   try {
-    await request({ method: "wallet_addEthereumChain", params: [addChainParams(chain)] });
+    await withAnswerTimeout(request({ method: "wallet_addEthereumChain", params: [addChainParams(chain)] }), ms);
     return { status: "added" };
   } catch (error) {
     return failure(error);

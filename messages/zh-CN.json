@@ -2117,7 +2117,9 @@
             "OwnableUnauthorizedAccount": "只有代币的所有者才能执行此操作。",
             "TradingAlreadyOpen": "交易已经开启。",
             "unknown": "网络拒绝了请求，但没有说明原因。请检查您的设置，然后重试。"
-          }
+          },
+          "lowBalance": "你的钱包至少需要 {need} {symbol}，外加网络费。目前有 {have} {symbol}。",
+          "passOff": "{network} 上暂不支持 Pro 折扣，因此按正常费用收取。"
         },
         "introAudited": "经过审计的开源合约。三个简单步骤。在您于自己的钱包中确认之前，不会发送任何内容。",
         "example": {
@@ -2323,8 +2325,8 @@
         "added": "已将 {chain} 添加到您的钱包并选中。",
         "switched": "您的钱包现在在 {chain} 上。",
         "rejected": "您在钱包中取消了。没有任何更改。",
-        "unsupported": "您的钱包无法从这里切换。请在钱包的网络设置中添加 {chain}（链 ID {id}）。",
-        "failed": "您的钱包没有响应。请重试，或在钱包中选择该网络。",
+        "unsupported": "你的钱包无法从这里切换到 {chain}。请在钱包中切换网络（链 ID {id}），或使用支持测试网的钱包，例如 MetaMask。",
+        "failed": "你的钱包没有响应。请在钱包中切换网络，或使用支持测试网的钱包，例如 MetaMask。",
         "connect": "连接您的钱包，检查其网络和测试币。",
         "connectButton": "连接钱包",
         "checking": "正在检查您的测试币…",
@@ -2634,7 +2636,9 @@
             "approve-failed": "代币拒绝了授权。",
             "test-failed": "网络拒绝了请求，但没有说明原因。",
             "unknown": "网络拒绝了请求，但没有说明原因。请检查您的设置，然后重试。"
-          }
+          },
+          "lowBalance": "你的钱包至少需要 {need} {symbol}，外加网络费。目前有 {have} {symbol}。",
+          "passOff": "{network} 上暂不支持 Pro 折扣，因此按正常费用收取。"
         },
         "help": {
           "token": "粘贴您要锁定的资产地址：代币，或您添加流动性时收到的 LP 代币。锁定 LP 代币可以向买家表明流动性无法被提前撤出。",

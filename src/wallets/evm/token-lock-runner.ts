@@ -27,7 +27,7 @@ import type {
   LockStep,
   OwnerActionOutcome,
 } from "../types";
-import { failure, failureReason, onRightNetwork, receiptOf } from "./create-token-runner";
+import { coinBalance, failure, failureReason, onRightNetwork, receiptOf } from "./create-token-runner";
 import { buildApprove, buildCreateLock, buildLockAction, lockOf } from "./token-lock";
 
 type ChainId = Config["chains"][number]["id"];
@@ -72,6 +72,10 @@ export async function previewLock(config: Config, order: LockOrder): Promise<Loc
   }
   if (!order.pass && fee !== order.fee) return { ...empty, fee, reason: "fee-changed" };
   if (balance < BigInt(order.amount)) return { ...empty, fee, reason: "not-enough-tokens" };
+  // The wallet's coins for the fee: a test without enough of them only fails, and some nodes don't say why.
+  const coins = await coinBalance(config, chainId, account);
+  if (coins !== null && coins < tx.value)
+    return { ...empty, fee, reason: "insufficient-funds", balance: String(coins), need: String(tx.value) };
   if (allowance < BigInt(order.amount)) {
     // The lock call can't be tested before the approval; test the approval itself instead.
     try {

@@ -57,7 +57,7 @@ export function routerReason(error: unknown): string | null {
   let e = error as { message?: unknown; details?: unknown; shortMessage?: unknown; cause?: unknown } | undefined;
   for (let i = 0; e && i < 8; i++) {
     const text = `${String(e.shortMessage ?? "")} ${String(e.message ?? "")} ${String(e.details ?? "")}`;
-    if (/insufficient funds/i.test(text)) return "insufficient-funds";
+    if (/insufficient funds|out ?of ?funds/i.test(text)) return "insufficient-funds";
     if (/EXPIRED/.test(text)) return "expired";
     if (/INSUFFICIENT_[AB]_AMOUNT/.test(text)) return "price-moved";
     if (/TRANSFER_FROM_FAILED|transfer amount exceeds|TransferHelper/i.test(text)) return "transfer-failed";

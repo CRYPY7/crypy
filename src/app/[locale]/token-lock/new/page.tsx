@@ -119,9 +119,6 @@ async function CreateContent({ searchParams }: Pick<Props, "searchParams">) {
         <LockChips strings={t.raw("tools.token-lock.chips") as LockChipStrings} />
       </div>
       <TrustStrip facts={facts} s={trust} variant="lock" />
-      {testnetsOn() && (
-        <TestnetBar tag={t("tools.token-creator.testnets.tag")} text={t("tools.token-creator.testnets.notice")} />
-      )}
       <CreateLock
         chains={chains}
         strings={t.raw("tools.token-lock.create") as LockCreateStrings}
@@ -129,6 +126,12 @@ async function CreateContent({ searchParams }: Pick<Props, "searchParams">) {
         today={todayUtc()}
         prefill={prefill}
         networkHelp={t.raw("tools.token-creator.networkHelp") as NetworkHelpStrings}
+        // Shown by the form only while a test network is picked.
+        testnetBar={
+          testnetsOn() ? (
+            <TestnetBar tag={t("tools.token-creator.testnets.tag")} text={t("tools.token-creator.testnets.notice")} />
+          ) : null
+        }
         networkTitles={{
           mainnets: t("tools.token-creator.create.details.mainnets"),
           testnets: t("tools.token-creator.create.details.testnets"),

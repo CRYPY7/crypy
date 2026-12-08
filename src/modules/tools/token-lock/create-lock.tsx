@@ -87,7 +87,10 @@ export function CreateLock({
   help,
   networkTitles,
   networkHelp,
+  testnetBar = null,
 }: {
+  /** The "test networks have no value" note: shown only while a test network is picked. */
+  testnetBar?: ReactNode;
   chains: LockChainOption[];
   /** The helper under the network cards (wallet network, test coins, faucets). */
   networkHelp: NetworkHelpStrings;
@@ -132,7 +135,7 @@ export function CreateLock({
   const [busy, setBusy] = useState<LockStep | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [passNote, setPassNote] = useState<"applied" | "other-wallet" | "failed" | null>(null);
+  const [passNote, setPassNote] = useState<"applied" | "other-wallet" | "failed" | "off" | null>(null);
   const [retry, setRetry] = useState(0);
   // Set once a lock was sent: the button stays off while the next page loads or the sent lock confirms, so a second
   // click can't send a second lock.
@@ -261,6 +264,14 @@ export function CreateLock({
     if (r.reason === "fee-changed") return s.errors.feeChanged;
     if (r.reason === "unreachable") return s.errors.unreachable;
     if (r.reason === "not-enough-tokens") return s.errors.notEnoughTokens;
+    if (r.reason === "insufficient-funds")
+      return r.balance && r.need
+        ? fill(s.errors.lowBalance, {
+            need: coinAmount(r.need, locale),
+            have: coinAmount(r.balance, locale),
+            symbol: chain.symbol,
+          })
+        : fill(s.errors.insufficientFunds, { symbol: chain.symbol });
     return fill(s.errors.testFailed, { reason: reasonText(r.reason) });
   };
   const problem = result ? previewProblem(result) : null;
@@ -289,11 +300,14 @@ export function CreateLock({
           const body = (await response.json()) as {
             ok: boolean;
             data?: { fee: string; nonce: string; expiry: string; signature: string };
+            error?: { code?: string };
           };
           if (body.ok && body.data) {
             pass = body.data;
             setPassNote("applied");
-          } else setPassNote("failed");
+          }
+          // CONFLICT: Pro passes are off on this network (no pass signer set on its contract yet), by design.
+          else setPassNote(body.error?.code === "CONFLICT" ? "off" : "failed");
         } catch {
           setPassNote("failed");
         }
@@ -357,6 +371,7 @@ export function CreateLock({
 
   return (
     <HelpProvider strings={help}>
+      {chain.testnet && testnetBar}
       <div className="grid items-start gap-6 lg:grid-cols-[1.4fr_1fr]">
         <div className="flex min-w-0 flex-col gap-5">
           {/* 1. Token */}
@@ -839,6 +854,9 @@ export function CreateLock({
             )}
             {passNote === "applied" && <p className="text-low">{s.summary.proApplied}</p>}
             {passNote === "failed" && <p className="text-high">{s.errors.passFailed}</p>}
+            {passNote === "off" && (
+              <p className="text-muted-foreground">{fill(s.errors.passOff, { network: chain.name })}</p>
+            )}
             {passNote === "other-wallet" && <p className="text-muted-foreground">{s.summary.proOtherWallet}</p>}
             {proWei && !isPro && (
               <p className="text-muted-foreground">

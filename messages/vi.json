@@ -2117,7 +2117,9 @@
             "OwnableUnauthorizedAccount": "Chỉ chủ sở hữu token mới làm được việc này.",
             "TradingAlreadyOpen": "Giao dịch đã được mở.",
             "unknown": "Mạng đã từ chối mà không nêu lý do. Hãy kiểm tra cài đặt và thử lại."
-          }
+          },
+          "lowBalance": "Ví của bạn cần ít nhất {need} {symbol} cộng với phí mạng. Ví hiện có {have} {symbol}.",
+          "passOff": "Ưu đãi Pro chưa có trên {network}, nên áp dụng phí thông thường."
         },
         "introAudited": "Hợp đồng mã nguồn mở, đã được kiểm toán. Ba bước ngắn. Không có gì được gửi đi cho đến khi bạn xác nhận trong chính ví của mình.",
         "example": {
@@ -2323,8 +2325,8 @@
         "added": "{chain} đã được thêm vào ví và được chọn.",
         "switched": "Ví của bạn hiện đang ở {chain}.",
         "rejected": "Bạn đã hủy trong ví. Không có gì thay đổi.",
-        "unsupported": "Ví của bạn không thể chuyển mạng từ đây. Hãy thêm {chain} trong phần cài đặt mạng của ví (chain ID {id}).",
-        "failed": "Ví của bạn không phản hồi. Hãy thử lại, hoặc chọn mạng trong ví.",
+        "unsupported": "Ví của bạn không thể chuyển sang {chain} từ đây. Hãy đổi mạng trong ví (chain ID {id}), hoặc dùng ví hỗ trợ mạng thử nghiệm như MetaMask.",
+        "failed": "Ví của bạn không phản hồi. Hãy đổi mạng trong ví, hoặc dùng ví hỗ trợ mạng thử nghiệm như MetaMask.",
         "connect": "Kết nối ví để kiểm tra mạng và coin thử nghiệm của ví.",
         "connectButton": "Kết nối ví",
         "checking": "Đang kiểm tra coin thử nghiệm của bạn…",
@@ -2634,7 +2636,9 @@
             "approve-failed": "Token đã từ chối hạn mức.",
             "test-failed": "Mạng đã từ chối mà không nêu lý do.",
             "unknown": "Mạng đã từ chối mà không nêu lý do. Hãy kiểm tra cài đặt và thử lại."
-          }
+          },
+          "lowBalance": "Ví của bạn cần ít nhất {need} {symbol} cộng với phí mạng. Ví hiện có {have} {symbol}.",
+          "passOff": "Ưu đãi Pro chưa có trên {network}, nên áp dụng phí thông thường."
         },
         "help": {
           "token": "Dán địa chỉ của thứ bạn muốn khóa: một token, hoặc token LP bạn nhận được khi thêm thanh khoản. Khóa token LP cho người mua thấy thanh khoản không thể bị rút ra sớm.",

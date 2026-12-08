@@ -325,7 +325,7 @@ export interface AuditReport {
 export const TOKEN_CREATOR_AUDITS: readonly AuditReport[] = [];
 
 /**
- * Facts shown in "Tested and reviewed" (contracts/token-creator/README.md, test results of 2026-12-06: 193 tests,
- * coverage unchanged at 100%). The fork tests against the real exchanges (test/fork) are a separate line on the page.
+ * Facts shown in "Tested and reviewed" (`forge test` before the BNB Chain deploy, 2026-12-08: 196 tests, the single place this number lives;
+ * coverage 100% at the last coverage run, 2026-12-06). The fork tests against the real exchanges (test/fork) are a separate line on the page.
  */
-export const CONTRACT_TESTS = { tests: 193, coveragePercent: 100 } as const;
+export const CONTRACT_TESTS = { tests: 196, coveragePercent: 100 } as const;
