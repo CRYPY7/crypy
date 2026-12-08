@@ -110,6 +110,8 @@ the Token Creator guide indexable. Unit and e2e tests updated to the live state.
 - Step 3 of the Token Creator shows the wallet's network again, with a switch button when it is on another one.
 - Checked: test calls, estimates and balances go through CRYPY's public nodes, never through the wallet.
 
+**Scanner, template without an owner (same day):** a confirmed CRYPY template whose owner was never set or was given up now passes its owner-only settings ("Nobody can mint new tokens", taxes, limits, cooldown, trading) instead of the general "low": the code is the template byte for byte, so nobody can use them. The Token Creator preview follows the same rule; a unit test checks preview and scanner agree for every template and option combination.
+
 **Still for the owner:** the pause rehearsal and the first real use. (The deployer's leftover 0.0092903 BNB went back to the owner's wallet: `0x8c9f4f950e5bf3ada6a821f803333357386e8b8fbda4ea3aff41f1b8733ca5e0`, block 138206696; the deployer holds 0.) The
 "Mainnet deployments" section of `contracts/token-creator/README.md` (launch plan section 6) is not written here:
 `contracts/` is outside this work.

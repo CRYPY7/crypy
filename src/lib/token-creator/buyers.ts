@@ -1,4 +1,4 @@
-import { POWER_SEVERITY, TAX_HIGH, TAX_NOISE, taxSeverity } from "@/lib/security/evaluate";
+import { POWER_SEVERITY, TAX_HIGH, TAX_NOISE, TEMPLATE_OWNER_POWERS, taxSeverity } from "@/lib/security/evaluate";
 import { templateFinding } from "@/lib/security/template";
 import type { OwnerPower, Severity, TemplateFacts } from "@/lib/security/types";
 import type { TokenForm } from "./form";
@@ -23,6 +23,8 @@ export interface BuyerCheck {
   untilOpen?: boolean;
   /** The scanner's wording for confirmed CRYPY templates: checks.template.<power> or checks.buy.templateClosed. */
   template?: boolean;
+  /** No owner: nobody can ever use this owner-only setting (checks.templateOwnerless.<power>). */
+  ownerless?: boolean;
 }
 
 const pct = (bps: number) => `${(Math.round(bps) / 100).toString()}%`;
@@ -88,7 +90,7 @@ export function buyerChecks(form: TokenForm, templatePowers: readonly OwnerPower
   }
 
   // Owner, and the owner-only functions the scanner finds in the template: with an owner, the template rule says
-  // what each power is limited to; without one they can't be used (the scanner's general rule: low).
+  // what each power is limited to; without one nobody can ever use them (the scanner's template rule: passed).
   checks.push({ id: "owner", severity: ownerActive ? "low" : null });
   for (const power of templatePowers) {
     const found = ownerActive ? templateFinding(power, tpl, form.decimals) : null;
@@ -99,6 +101,8 @@ export function buyerChecks(form: TokenForm, templatePowers: readonly OwnerPower
         values: Object.fromEntries(Object.entries(found.values).map(([k, v]) => [k, String(v)])),
         template: true,
       });
+    else if (!ownerActive && TEMPLATE_OWNER_POWERS.has(power))
+      checks.push({ id: `power.${power}`, severity: null, template: true, ownerless: true });
     else checks.push({ id: `power.${power}`, severity: ownerActive ? POWER_SEVERITY[power] : "low" });
   }
 

@@ -49,12 +49,19 @@ describe("What buyers will see", () => {
     expect(buyerChecks(form, powers.tax).find((c) => c.id === "buyTax")?.values).toEqual({ tax: "12%" });
   });
 
-  it("without an owner every power drops to low, the owner check passes and no buy failure is shown", () => {
+  it("without an owner nobody can use any owner setting: every power passes, and no buy failure is shown", () => {
     const form = { ...exampleForm("bsc", "tax"), owner: "none" as const };
     const checks = buyerChecks(form, powers.tax);
     expect(checks.some((c) => c.id === "buy")).toBe(false);
     expect(levels(checks).owner).toBeNull();
-    for (const c of checks.filter((c) => c.id.startsWith("power."))) expect(c.severity).toBe("low");
+    for (const c of checks.filter((c) => c.id.startsWith("power.")))
+      expect(c).toMatchObject({ severity: null, template: true, ownerless: true });
+  });
+
+  it("a fixed-supply standard token without an owner never says the owner can mint (owner's screenshot)", () => {
+    const checks = buyerChecks({ ...exampleForm("bsc", "standard"), owner: "none" }, powers.standard);
+    expect(checks.find((c) => c.id === "power.mint")).toMatchObject({ severity: null, ownerless: true });
+    expect(checks.every((c) => c.severity === null)).toBe(true);
   });
 
   it("a standard token lists no taxes above zero and never a verdict", () => {

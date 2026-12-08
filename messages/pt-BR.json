@@ -4639,6 +4639,24 @@
               "detail": "O contrato não tem como pausar ou fechar a negociação."
             }
           }
+        },
+        "templateOwnerless": {
+          "detail": "Este é o modelo verificado da CRYPY e o token não tem dono, então esta opção exclusiva do dono nunca poderá ser usada.",
+          "mint": {
+            "title": "Ninguém pode criar novos tokens"
+          },
+          "fees": {
+            "title": "Ninguém pode mudar as taxas"
+          },
+          "limits": {
+            "title": "Ninguém pode mudar os limites"
+          },
+          "cooldown": {
+            "title": "Ninguém pode mudar o intervalo entre operações"
+          },
+          "pause": {
+            "title": "Ninguém pode parar as negociações"
+          }
         }
       },
       "lpStates": {

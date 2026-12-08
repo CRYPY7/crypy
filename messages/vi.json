@@ -4639,6 +4639,24 @@
               "detail": "Hợp đồng không có cách nào để tạm dừng hay đóng giao dịch."
             }
           }
+        },
+        "templateOwnerless": {
+          "detail": "Đây là mẫu đã xác minh của CRYPY và token không có chủ sở hữu, nên thiết lập chỉ dành cho chủ sở hữu này sẽ không bao giờ dùng được.",
+          "mint": {
+            "title": "Không ai có thể đúc thêm token"
+          },
+          "fees": {
+            "title": "Không ai có thể thay đổi thuế"
+          },
+          "limits": {
+            "title": "Không ai có thể thay đổi giới hạn"
+          },
+          "cooldown": {
+            "title": "Không ai có thể thay đổi thời gian chờ"
+          },
+          "pause": {
+            "title": "Không ai có thể dừng giao dịch"
+          }
         }
       },
       "lpStates": {

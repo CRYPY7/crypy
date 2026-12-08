@@ -72,6 +72,9 @@ const BURN = new Set(["0x0000000000000000000000000000000000000000", "0x000000000
  * A function found in the code is a capability, not an act: it is never "critical". Critical is kept for what the
  * trade test observed (selling blocked, a sell tax of 50% or more).
  */
+/** The owner-only settings of CRYPY's token templates (lib/security/template.ts). */
+export const TEMPLATE_OWNER_POWERS: ReadonlySet<OwnerPower> = new Set(["mint", "fees", "limits", "cooldown", "pause"]);
+
 export const POWER_SEVERITY: Record<OwnerPower, Severity> = {
   mint: "high",
   fees: "high",
@@ -192,6 +195,17 @@ export function evaluate(facts: TokenSecurityFacts): SecurityReport {
       ...(access ? { access } : {}),
       ...(power.basis === "source" ? { basis: "source" } : {}),
     };
+    // Confirmed CRYPY template without an active owner: the code is byte-for-byte CRYPY's template, whose owner-only
+    // functions check the owner, so with no owner (never set, or given up) nobody can ever use them again. A pass, not
+    // the general "low" for renounced owners (which can't rule out other ways in).
+    if (facts.template && !ownerActive && !owner.roleBased && !free && TEMPLATE_OWNER_POWERS.has(power.power)) {
+      add(`power.${power.power}`, "owner", "pass", null, "heuristic", {
+        ...common,
+        template: facts.template.kind,
+        state: "ownerless",
+      });
+      continue;
+    }
     // Confirmed CRYPY template with an active owner: the code's hard limits and the token's current settings replace
     // the general wording. Still an owner-power finding while the owner exists; other powers keep the general rule.
     const tpl =

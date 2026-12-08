@@ -4639,6 +4639,24 @@
               "detail": "El contrato no tiene forma de pausar ni cerrar el trading."
             }
           }
+        },
+        "templateOwnerless": {
+          "detail": "Es la plantilla verificada de CRYPY y el token no tiene dueño, así que esta opción reservada al dueño nunca se podrá usar.",
+          "mint": {
+            "title": "Nadie puede crear tokens nuevos"
+          },
+          "fees": {
+            "title": "Nadie puede cambiar los impuestos"
+          },
+          "limits": {
+            "title": "Nadie puede cambiar los límites"
+          },
+          "cooldown": {
+            "title": "Nadie puede cambiar la espera entre operaciones"
+          },
+          "pause": {
+            "title": "Nadie puede detener el trading"
+          }
         }
       },
       "lpStates": {

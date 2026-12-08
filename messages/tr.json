@@ -4639,6 +4639,24 @@
               "detail": "Sözleşmenin alım satımı duraklatmanın veya kapatmanın hiçbir yolu yoktur."
             }
           }
+        },
+        "templateOwnerless": {
+          "detail": "Bu, CRYPY'nin doğrulanmış şablonu ve tokenin sahibi yok; bu yüzden sahibe özel bu ayar hiçbir zaman kullanılamaz.",
+          "mint": {
+            "title": "Kimse yeni token basamaz"
+          },
+          "fees": {
+            "title": "Kimse vergileri değiştiremez"
+          },
+          "limits": {
+            "title": "Kimse limitleri değiştiremez"
+          },
+          "cooldown": {
+            "title": "Kimse işlemler arası bekleme süresini değiştiremez"
+          },
+          "pause": {
+            "title": "Kimse alım satımı durduramaz"
+          }
         }
       },
       "lpStates": {

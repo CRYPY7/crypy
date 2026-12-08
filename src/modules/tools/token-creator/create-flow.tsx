@@ -1631,12 +1631,17 @@ function BuyersBox({ s, form, scanner }: { s: CreateStrings; form: TokenForm; sc
   const b = s.buyers;
   const checks = buyerChecks(form, scanner.powers[form.kind]);
   type Texts = { risk?: { title: string }; pass?: { title: string }; templateClosed?: { title: string } };
+  type Ownerless = Record<string, { title?: string } | string>;
   const titleOf = (c: BuyerCheck): string => {
     const passed = c.severity === null;
     const [group, power] = c.id.split(".");
     const all = scanner.checks as unknown as Record<string, Record<string, Texts> & Texts>;
     // The scanner's wording for confirmed CRYPY templates (lib/security/template.ts).
     if (c.template && c.id === "buy") return all.buy?.templateClosed?.title ?? c.id;
+    if (c.ownerless) {
+      const entry = (all.templateOwnerless as unknown as Ownerless | undefined)?.[power!];
+      return (typeof entry === "object" ? entry.title : undefined) ?? c.id;
+    }
     const entry: Texts | undefined = c.template
       ? all.template?.[power!]
       : group === "power"

@@ -5,7 +5,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { evaluate } from "@/lib/security/evaluate";
 import type { PowerFact, TemplateFacts, TokenSecurityFacts } from "@/lib/security/types";
-import { buyerChecks } from "@/lib/token-creator/buyers";
+import { buyerChecks, templateFactsOf } from "@/lib/token-creator/buyers";
 import { exampleForm } from "@/lib/token-creator/form";
 import templates from "@/server/token-creator/templates.generated.json";
 
@@ -185,7 +185,7 @@ describe("scanner findings for a confirmed template", () => {
     expect(level(report, "power.mint")).toBe("low");
   });
 
-  it("leaves every other token, and a template without an active owner, to the general rule", () => {
+  it("leaves every other token to the general rule; a template without an active owner passes its owner powers", () => {
     const plain = evaluate(facts());
     expect(level(plain, "power.mint")).toBe("high");
     expect(level(plain, "power.fees")).toBe("high");
@@ -194,8 +194,25 @@ describe("scanner findings for a confirmed template", () => {
     const renounced = evaluate(
       facts({ template: tpl(), owner: { owner: OWNER, renounced: true, ownerIsContract: false, roleBased: false } }),
     );
-    expect(renounced.checks.some((c) => c.values?.template)).toBe(false);
-    expect(level(renounced, "power.mint")).toBe("low");
+    // The code is CRYPY's template, whose owner-only functions check the owner: with none, nobody can use them.
+    for (const p of ["mint", "fees", "limits", "cooldown", "pause"]) {
+      expect(level(renounced, `power.${p}`)).toBe("pass");
+      expect(renounced.checks.find((c) => c.id === `power.${p}`)?.values).toMatchObject({ state: "ownerless" });
+    }
+    const neverOwned = evaluate(
+      facts({ template: tpl(), owner: { owner: null, renounced: false, ownerIsContract: false, roleBased: false } }),
+    );
+    expect(level(neverOwned, "power.mint")).toBe("pass");
+    // Without the template confirmation a renounced owner stays "low" (other ways in can't be ruled out).
+    const plainRenounced = evaluate(
+      facts({ owner: { owner: OWNER, renounced: true, ownerIsContract: false, roleBased: false } }),
+    );
+    expect(level(plainRenounced, "power.mint")).toBe("low");
+    // Role-based access isn't affected by the owner: the general rule.
+    const roles = evaluate(
+      facts({ template: tpl(), owner: { owner: OWNER, renounced: true, ownerIsContract: false, roleBased: true } }),
+    );
+    expect(level(roles, "power.mint")).not.toBe("pass");
   });
 
   it("doesn't touch the outside provider's answers or the comparison", () => {
@@ -221,6 +238,54 @@ describe("scanner findings for a confirmed template", () => {
 });
 
 describe("step 3 preview uses the same rule", () => {
+  // Every template and option the form offers: the preview's power and owner rows equal the real scanner's.
+  const combos = [
+    ...(["none", "me"] as const).flatMap((owner) =>
+      (["fixed", "capped"] as const).map((supplyType) => ({
+        kind: "standard" as const,
+        owner,
+        supplyType,
+        taxes: "0",
+      })),
+    ),
+    ...(["none", "me"] as const).flatMap((owner) =>
+      (["fixed", "capped"] as const).flatMap((supplyType) =>
+        ["0", "3"].map((taxes) => ({ kind: "tax" as const, owner, supplyType, taxes })),
+      ),
+    ),
+  ];
+  it.each(combos)("matches the scanner: %o", ({ kind, owner, supplyType, taxes }) => {
+    const form = {
+      ...exampleForm("bsc", kind),
+      owner,
+      supplyType,
+      cap: supplyType === "capped" ? "1500000" : "",
+      buyTax: taxes,
+      sellTax: taxes,
+      transferTax: "0",
+      maxTx: "",
+      maxWallet: kind === "tax" && taxes !== "0" ? "2" : "",
+      cooldown: "0",
+    };
+    const powerList: ("mint" | "fees" | "limits" | "cooldown" | "pause")[] =
+      kind === "standard" ? ["mint"] : ["mint", "fees", "limits", "cooldown", "pause"];
+    const preview = buyerChecks(form, powerList);
+    const report = evaluate(
+      facts({
+        template: templateFactsOf(form),
+        owner: { owner: owner === "me" ? OWNER : null, renounced: false, ownerIsContract: false, roleBased: false },
+        powers: powerList.map((power): PowerFact => ({ power, functions: [`${power}()`], basis: "source" })),
+      }),
+    );
+    for (const id of ["owner", ...powerList.map((p) => `power.${p}`)]) {
+      const ours = preview.find((c) => c.id === id);
+      const scanner = report.checks.find((c) => c.id === id);
+      expect(ours, id).toBeDefined();
+      expect(scanner, id).toBeDefined();
+      expect(ours!.severity, id).toBe(scanner!.status === "pass" ? null : scanner!.severity);
+    }
+  });
+
   it("a tax token with an owner shows the template wording at the same levels", () => {
     const form = { ...exampleForm("bsc", "tax"), owner: "me" as const, buyTax: "2", sellTax: "2", transferTax: "0" };
     const checks = buyerChecks(form, ["mint", "pause", "cooldown", "limits", "fees"]);

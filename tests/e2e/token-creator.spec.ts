@@ -123,3 +123,19 @@ test("My tokens asks for a wallet, and a result link for an unknown transaction 
   const robots = await page.locator('meta[name="robots"]').getAttribute("content");
   expect(robots).toContain("noindex");
 });
+
+test("a fixed-supply token with no owner: buyers see that nobody can mint, never 'Owner can mint'", async ({
+  page,
+}) => {
+  await page.goto("/en/token-creator/new");
+  const main = page.locator("#main");
+  // The example is the owner's screenshot case: standard, fixed supply, no owner.
+  await main.getByRole("button", { name: "Load example" }).click();
+  await main.getByRole("button", { name: "Next" }).click();
+  await expect(main.getByRole("heading", { name: /Step 2/ })).toBeVisible();
+  await main.getByRole("button", { name: "Next: Review" }).click();
+  const buyers = main.getByRole("region", { name: "What buyers will see" });
+  await expect(buyers).toContainText("Nobody can mint new tokens");
+  await expect(buyers).not.toContainText("Owner can mint");
+  await expect(buyers).not.toContainText(/\bsafe\b/i);
+});

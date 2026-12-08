@@ -4766,6 +4766,24 @@
               "detail": "The contract has no way to pause or close trading."
             }
           }
+        },
+        "templateOwnerless": {
+          "detail": "This is CRYPY's verified template and the token has no owner, so this owner-only setting can never be used.",
+          "mint": {
+            "title": "Nobody can mint new tokens"
+          },
+          "fees": {
+            "title": "Nobody can change the taxes"
+          },
+          "limits": {
+            "title": "Nobody can change the limits"
+          },
+          "cooldown": {
+            "title": "Nobody can change the cooldown"
+          },
+          "pause": {
+            "title": "Nobody can stop trading"
+          }
         }
       },
       "lpStates": {

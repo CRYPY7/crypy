@@ -127,6 +127,11 @@ export function checkText(check: SecurityCheck, t: T): { title: string; detail: 
       title: t(`${K}.checks.buy.templateClosed.title`),
       detail: t(`${K}.checks.buy.templateClosed.detail`, values),
     };
+  if (check.id.startsWith("power.") && values.template && values.state === "ownerless")
+    return {
+      title: t(`${K}.checks.templateOwnerless.${check.id.slice(6)}.title`),
+      detail: t(`${K}.checks.templateOwnerless.detail`),
+    };
   if (check.id.startsWith("power.") && values.template) {
     const key = `${K}.checks.template.${check.id.slice(6)}.${check.status}`;
     return { title: t(`${key}.title`, values), detail: t(`${key}.detail`, values) };
