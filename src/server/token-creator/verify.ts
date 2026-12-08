@@ -207,8 +207,12 @@ function reasonOf(error: unknown): string {
     .slice(0, 120);
 }
 
+/** Browser tests on a local fork: its tokens don't exist on the real chain, so nothing is sent to Sourcify or Etherscan. */
+const onLocalFork = () => Boolean(process.env.CRYPY_TEST_FORK_RPC_BSC);
+
 /** Works through the tokens whose verification is due. Returns how many tokens were looked at. */
 export async function verificationRound(limit = 5, now = new Date()): Promise<number> {
+  if (onLocalFork()) return 0;
   // Only networks in use: with test networks off, their rows wait untouched (and never hold up the mainnets').
   const due = await dueForVerification(limit, { now, chains: tcChainKeys() });
   for (const row of due) await verifyOne(row, now);
@@ -285,6 +289,7 @@ const nudging = new Set<string>();
  * reloading the page doesn't send more requests to Sourcify.
  */
 export async function verifyIfDue(row: CreatedToken, now = new Date()): Promise<void> {
+  if (onLocalFork()) return;
   if (!row.nextTryAt || row.nextTryAt.getTime() > now.getTime()) return;
   const key = `${row.chain}|${row.token}`;
   if (nudging.has(key)) return;

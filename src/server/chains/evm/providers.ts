@@ -102,7 +102,19 @@ const extraUrls: Record<ChainKey, string[]> = {
   linea: serverEnv.LINEA_RPC_URLS,
 };
 
+/**
+ * Browser tests on a local fork only (playwright.fork.config.ts): CRYPY_TEST_FORK_RPC_BSC=http://127.0.0.1:<port>
+ * makes a local anvil copy of BNB Chain the only BNB Chain provider, so the server and the test wallet see the same
+ * chain. Accepted only for a local address, so it can never point a real server at another host.
+ */
+export function forkRpc(chain: ChainKey): string | null {
+  const url = chain === "bsc" ? process.env.CRYPY_TEST_FORK_RPC_BSC : undefined;
+  return url && /^http:\/\/(127\.0\.0\.1|localhost):\d{2,5}$/.test(url) ? url : null;
+}
+
 export function providersFor(chain: ChainConfig): Provider[] {
+  const fork = forkRpc(chain.key);
+  if (fork) return [{ name: "public:fork", kind: "public", url: fork }];
   const list: Provider[] = [];
   if (serverEnv.ALCHEMY_API_KEY && chain.alchemyNetwork) {
     list.push({
