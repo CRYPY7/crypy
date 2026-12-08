@@ -71,7 +71,7 @@
       "ens": "ENS adı"
     },
     "result": {
-      "invalid": "Bu bir adrese, ENS adına veya işlem hash'ine benzemiyor. Adresler 0x ile başlar ve ardından 40 karakter gelir; işlem hash'lerinde 64 karakter vardır; ENS adları .eth ile biter.",
+      "invalid": "Bu bir adrese, ENS adına veya işlem hash'ine benzemiyor. Adresler 0x ile başlar ve ardından 40 karakter gelir; işlem hash'lerinde 64 karakter vardır; ENS adları .eth ile biter. Tron adresleri T ile başlar ve 34 karakterden oluşur.",
       "empty": "Önce bir adres, ENS adı veya işlem hash'i yapıştırın.",
       "bad-checksum": "Bu adres sağlama toplamıyla eşleşmiyor, yani büyük ihtimalle bir karakter değiştirilmiş veya yanlış yazılmış. Adresi asıl kaynaktan yeniden kopyalayın ve kesinlikle bu adrese fon göndermeyin.",
       "not-found-tx": "Bu işlemi desteklenen hiçbir ağda bulamadık. Başka bir ağda olabilir veya henüz yayınlanmamış olabilir.",

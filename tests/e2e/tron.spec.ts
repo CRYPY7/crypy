@@ -141,3 +141,32 @@ test("Tron approvals: read-only list with its coverage, reached from the address
   }
   await expect(main).not.toContainText(/\bsafe\b/i);
 });
+
+test("the search box finds Tron addresses, tokens and transactions", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto("/en", { waitUntil: "networkidle" });
+  const search = page.locator("main form[role=search]");
+  const scan = async (value: string) => {
+    await search.locator("input").fill(value);
+    await search.getByRole("button", { name: "Scan", exact: true }).click();
+  };
+
+  await scan(EXCHANGE);
+  await expect(page).toHaveURL(new RegExp(`/en/address/${EXCHANGE}$`), { timeout: 60_000 });
+  await expect(page.getByTestId("tron-address")).toBeVisible({ timeout: 60_000 });
+
+  // A Tron transaction id (64 hex, no 0x) opens its page, which finds the chain and redirects.
+  await page.goto("/en", { waitUntil: "networkidle" });
+  await scan(TX);
+  await expect(page).toHaveURL(new RegExp(`/en/tx/${TX}[?]chain=tron$`), { timeout: 60_000 });
+  await expect(page.getByTestId("tron-tx")).toBeVisible({ timeout: 60_000 });
+
+  // A token contract opens the token page; the no-JavaScript search page does the same.
+  await page.goto(`/en/search?q=${USDT}`);
+  await expect(page).toHaveURL(new RegExp(`/en/token/tron/${USDT}$`), { timeout: 60_000 });
+
+  // A typo in a Tron address: the checksum note, and no "look it up anyway" link.
+  await page.goto("/en", { waitUntil: "networkidle" });
+  await scan(`${EXCHANGE.slice(0, -1)}j`);
+  await expect(page.locator("main")).toContainText("doesn't match its checksum", { timeout: 60_000 });
+});

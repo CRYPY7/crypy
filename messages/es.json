@@ -71,7 +71,7 @@
       "ens": "Nombre ENS"
     },
     "result": {
-      "invalid": "Esto no parece una dirección, un nombre ENS ni un hash de transacción. Las direcciones empiezan por 0x y tienen 40 caracteres después; los hashes de transacción, 64; los nombres ENS terminan en .eth.",
+      "invalid": "Esto no parece una dirección, un nombre ENS ni un hash de transacción. Las direcciones empiezan por 0x y tienen 40 caracteres después; los hashes de transacción, 64; los nombres ENS terminan en .eth. Las direcciones de Tron empiezan por T y tienen 34 caracteres.",
       "empty": "Primero pega una dirección, un nombre ENS o un hash de transacción.",
       "bad-checksum": "Esta dirección no coincide con su checksum, así que probablemente se cambió o se escribió mal un carácter. Cópiala otra vez desde la fuente original y nunca le envíes fondos.",
       "not-found-tx": "No encontramos esta transacción en ninguna red compatible. Puede estar en otra red o no haberse enviado todavía.",

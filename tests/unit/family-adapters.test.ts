@@ -197,3 +197,15 @@ describe("Tron adapter lookups (fixed answers)", () => {
     expect(await tronAdapter.lookupTransaction(tron, TX)).toBeNull();
   });
 });
+
+describe("search across families (Tron live)", () => {
+  it("Tron is offered in search and asked only about its own transaction-id form", async () => {
+    const { familyAdapters, familyChains } = await import("@/server/chains/families");
+    const tron = familyAdapters.find((a) => a.family === "tron")!;
+    expect(familyChains(tron).map((c) => c.key)).toEqual(["tron"]);
+    expect(tron.parseTxId(TX)).toBe(TX);
+    expect(tron.parseTxId(`0x${TX}`)).toBeNull();
+    const evm = familyAdapters.find((a) => a.family === "evm")!;
+    expect(familyChains(evm).some((c) => c.key === ("tron" as string))).toBe(false);
+  });
+});

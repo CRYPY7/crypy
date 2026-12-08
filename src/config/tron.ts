@@ -84,7 +84,7 @@ export const tron: TronChainConfig = {
     revoke: false,
   },
   // Not shown anywhere until its pages are built and checked (step 1 parts B–E).
-  status: "planned",
+  status: "live",
 };
 
 /** A network of any family. */

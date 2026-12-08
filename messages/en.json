@@ -71,7 +71,7 @@
       "ens": "ENS name"
     },
     "result": {
-      "invalid": "This doesn't look like an address, ENS name or transaction hash. Addresses start with 0x and have 40 characters after it; transaction hashes have 64; ENS names end in .eth.",
+      "invalid": "This doesn't look like an address, ENS name or transaction hash. Addresses start with 0x and have 40 characters after it; transaction hashes have 64; ENS names end in .eth. Tron addresses start with T and have 34 characters.",
       "empty": "Paste an address, ENS name or transaction hash first.",
       "bad-checksum": "This address doesn't match its checksum, so a character was probably changed or mistyped. Copy it again from the original source, and never send funds to it.",
       "not-found-tx": "We couldn't find this transaction on any supported network. It may be on another network, or not broadcast yet.",

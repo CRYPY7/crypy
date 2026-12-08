@@ -71,7 +71,7 @@
       "ens": "Nome ENS"
     },
     "result": {
-      "invalid": "Isso não parece um endereço, nome ENS ou hash de transação. Endereços começam com 0x e têm 40 caracteres depois; hashes de transação têm 64; nomes ENS terminam em .eth.",
+      "invalid": "Isso não parece um endereço, nome ENS ou hash de transação. Endereços começam com 0x e têm 40 caracteres depois; hashes de transação têm 64; nomes ENS terminam em .eth. Endereços da Tron começam com T e têm 34 caracteres.",
       "empty": "Cole primeiro um endereço, nome ENS ou hash de transação.",
       "bad-checksum": "Este endereço não confere com o checksum, então provavelmente um caractere foi alterado ou digitado errado. Copie de novo da fonte original e nunca envie fundos para ele.",
       "not-found-tx": "Não encontramos esta transação em nenhuma rede compatível. Ela pode estar em outra rede ou ainda não ter sido transmitida.",

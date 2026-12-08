@@ -47,3 +47,17 @@ describe("Tron addresses", () => {
     expect(tronToEvmHex(zero)).toBe(`0x${"0".repeat(40)}`);
   });
 });
+
+describe("search box format check (Tron on)", () => {
+  it("knows Tron addresses and bare 64-hex transaction ids; EVM forms are unchanged", async () => {
+    const { classifySearch, isAddressKind } = await import("@/lib/search/classify");
+    expect(classifySearch(" TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t ").kind).toBe("tron-address");
+    expect(classifySearch("1b831cd9ae122bd3ec3d86d3f208510cd67504b129e725bd07a6918f1570b009").kind).toBe("tron-tx");
+    expect(classifySearch(`0x${"ab".repeat(32)}`).kind).toBe("evm-tx");
+    expect(classifySearch(`0x${"ab".repeat(20)}`).kind).toBe("evm-address");
+    // Base58 has no 0, O, I or l; wrong length is not an address.
+    expect(classifySearch("T0R7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6").kind).toBe("invalid");
+    expect(classifySearch("TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6").kind).toBe("invalid");
+    expect(isAddressKind("tron-address") && isAddressKind("evm-address") && !isAddressKind("tron-tx")).toBe(true);
+  });
+});

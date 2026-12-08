@@ -71,7 +71,7 @@
       "ens": "Tên ENS"
     },
     "result": {
-      "invalid": "Đây không giống địa chỉ, tên ENS hay mã hash giao dịch. Địa chỉ bắt đầu bằng 0x và có 40 ký tự phía sau; mã hash giao dịch có 64 ký tự; tên ENS kết thúc bằng .eth.",
+      "invalid": "Đây không giống địa chỉ, tên ENS hay mã hash giao dịch. Địa chỉ bắt đầu bằng 0x và có 40 ký tự phía sau; mã hash giao dịch có 64 ký tự; tên ENS kết thúc bằng .eth. Địa chỉ Tron bắt đầu bằng T và có 34 ký tự.",
       "empty": "Hãy dán địa chỉ, tên ENS hoặc mã hash giao dịch trước.",
       "bad-checksum": "Địa chỉ này không khớp với mã kiểm tra (checksum), nên rất có thể một ký tự đã bị đổi hoặc gõ sai. Hãy sao chép lại từ nguồn gốc và tuyệt đối không gửi tiền vào địa chỉ này.",
       "not-found-tx": "Chúng tôi không tìm thấy giao dịch này trên mạng nào được hỗ trợ. Có thể nó nằm trên mạng khác hoặc chưa được phát đi.",
