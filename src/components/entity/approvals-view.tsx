@@ -252,69 +252,71 @@ export function ApprovalsView({
         </p>
       )}
 
-      {/* Summary */}
-      <section
-        aria-labelledby="approvals-summary"
-        className={cn(
-          "flex flex-wrap items-center justify-between gap-4 rounded-xl border p-5",
-          attentionLive.length > 0 ? "border-critical/50 bg-critical/8" : "bg-card",
-        )}
-      >
-        <div className="flex flex-col gap-1">
-          <h2 id="approvals-summary" className="text-lg font-semibold">
-            {live.length === 0
-              ? s.noneFoundTitle
-              : attentionLive.length === 0
-                ? checkLive.length > 0
-                  ? fill(checkLive.length === 1 ? s.checkOne! : s.checkOther!, { count: checkLive.length })
-                  : s.noneAttention
-                : attentionLive.length === 1
-                  ? s.attentionOne
-                  : fill(s.attentionOther!, { count: attentionLive.length })}
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            {live.length === 0
-              ? fill(s.noneFoundBody!, { chains: chainNames(report.chains.map((c) => c.chain)) })
-              : attentionLive.length === 0
-                ? checkLive.length > 0
-                  ? s.checkBody
-                  : s.noneAttentionBody
-                : attentionUsd > 0
-                  ? fill(s.attentionBody!, { usd: formatUsd(attentionUsd, locale) })
-                  : s.attentionBodyNoPrice}
-          </p>
-          <p className="text-xs text-muted-foreground">{fill(s.readAt!, { time: timeText, blocks })}</p>
-        </div>
-        <div className="flex flex-col items-start gap-2">
-          {attentionLive.length > 0 && (
-            <>
-              <button
-                type="button"
-                onClick={() => startRevoke(attentionLive)}
-                className={cn(buttonVariants({ size: "lg" }), "bg-critical")}
-              >
-                {isOwner
-                  ? attentionLive.length === 1
-                    ? s.revokeFlaggedOne
-                    : fill(s.revokeFlaggedOther!, { count: attentionLive.length })
-                  : s.connectToRevoke}
-              </button>
-              <span className="text-xs text-muted-foreground">{s.revokeFlaggedNote}</span>
-              {flaggedBatch && isOwner && (
-                <BatchButton s={s} targets={flaggedBatch} onClick={() => startBatch(flaggedBatch)} />
-              )}
-            </>
+      {/* Summary: only when at least one network was read (otherwise "not checked" above says why; never "none found"). */}
+      {(report.chains.length > 0 || live.length > 0) && (
+        <section
+          aria-labelledby="approvals-summary"
+          className={cn(
+            "flex flex-wrap items-center justify-between gap-4 rounded-xl border p-5",
+            attentionLive.length > 0 ? "border-critical/50 bg-critical/8" : "bg-card",
           )}
-          <button
-            type="button"
-            onClick={() => startRefresh(() => router.refresh())}
-            className={buttonVariants({ variant: "outline", size: "sm" })}
-          >
-            <RefreshCw aria-hidden="true" className={cn(refreshing && "animate-spin")} />
-            {s.checkAgain}
-          </button>
-        </div>
-      </section>
+        >
+          <div className="flex flex-col gap-1">
+            <h2 id="approvals-summary" className="text-lg font-semibold">
+              {live.length === 0
+                ? s.noneFoundTitle
+                : attentionLive.length === 0
+                  ? checkLive.length > 0
+                    ? fill(checkLive.length === 1 ? s.checkOne! : s.checkOther!, { count: checkLive.length })
+                    : s.noneAttention
+                  : attentionLive.length === 1
+                    ? s.attentionOne
+                    : fill(s.attentionOther!, { count: attentionLive.length })}
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              {live.length === 0
+                ? fill(s.noneFoundBody!, { chains: chainNames(report.chains.map((c) => c.chain)) })
+                : attentionLive.length === 0
+                  ? checkLive.length > 0
+                    ? s.checkBody
+                    : s.noneAttentionBody
+                  : attentionUsd > 0
+                    ? fill(s.attentionBody!, { usd: formatUsd(attentionUsd, locale) })
+                    : s.attentionBodyNoPrice}
+            </p>
+            <p className="text-xs text-muted-foreground">{fill(s.readAt!, { time: timeText, blocks })}</p>
+          </div>
+          <div className="flex flex-col items-start gap-2">
+            {attentionLive.length > 0 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => startRevoke(attentionLive)}
+                  className={cn(buttonVariants({ size: "lg" }), "bg-critical")}
+                >
+                  {isOwner
+                    ? attentionLive.length === 1
+                      ? s.revokeFlaggedOne
+                      : fill(s.revokeFlaggedOther!, { count: attentionLive.length })
+                    : s.connectToRevoke}
+                </button>
+                <span className="text-xs text-muted-foreground">{s.revokeFlaggedNote}</span>
+                {flaggedBatch && isOwner && (
+                  <BatchButton s={s} targets={flaggedBatch} onClick={() => startBatch(flaggedBatch)} />
+                )}
+              </>
+            )}
+            <button
+              type="button"
+              onClick={() => startRefresh(() => router.refresh())}
+              className={buttonVariants({ variant: "outline", size: "sm" })}
+            >
+              <RefreshCw aria-hidden="true" className={cn(refreshing && "animate-spin")} />
+              {s.checkAgain}
+            </button>
+          </div>
+        </section>
+      )}
 
       {live.length > 0 && (
         <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">

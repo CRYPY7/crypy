@@ -161,3 +161,16 @@ test.describe("crawlers on result pages (S3, B-021 follow-up)", () => {
     expect(html).toContain("Automated clients and crawlers get no live data here.");
   });
 });
+
+test("approvals on a chain that didn't answer: 'not checked', never 'No approvals found'", async ({ page }) => {
+  test.setTimeout(120_000);
+  // A wallet this file never reads elsewhere, so nothing saved can stand in for the failed chain.
+  const wallet = "0x28C6c06298d514Db089934071355E5743bf21d60";
+  setFaults([`bsc:${wallet.toLowerCase()}`]);
+  await page.waitForTimeout(700);
+  await page.goto(`/en/address/${wallet}/approvals?chains=bsc`);
+  const notChecked = page.locator('[data-freshness="not-checked"]').filter({ visible: true });
+  await expect(notChecked).toContainText("BNB Chain: not checked", { timeout: 60_000 });
+  await expect(page.getByRole("region", { name: "No approvals found" })).toHaveCount(0);
+  await expect(page.getByText(/No active approvals were found/)).toHaveCount(0);
+});
