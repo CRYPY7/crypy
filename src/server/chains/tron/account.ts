@@ -6,6 +6,7 @@ import { isTronAddress, tronToEvmHex } from "@/lib/chains/tron-address";
 import type { ChainBalances, RawTokenBalance } from "@/lib/chains/types";
 import { type TokenDetails, tokenDetails } from "@/server/tokens/registry";
 import { erc20Abi } from "viem";
+import { getTronPrices } from "./prices";
 import { getTronClient, tronGridIndex, tronWallet } from "./providers";
 
 /**
@@ -37,6 +38,11 @@ export interface TronResources {
 export interface TronAccount {
   balances: ChainBalances<"tron">;
   resources: TronResources;
+  /**
+   * USD prices from SunSwap v2 (part B2), keyed "native" and by the token's lower-case 20-byte hex form; null when
+   * they couldn't be read. Tokens without a deep enough pool have no entry.
+   */
+  prices: Record<string, number> | null;
 }
 
 const int = z.number().int().nonnegative();
@@ -168,7 +174,15 @@ export async function getTronAccount(chain: TronChainConfig, address: string): P
     };
   });
 
+  const priced = tokens.flatMap((t) => (t.info ? [{ address: t.address, decimals: t.info.decimals }] : []));
+  const read = activated ? await getTronPrices(chain, priced).catch(() => null) : null;
+  const prices: Record<string, number> | null = read && {
+    ...(read.native ? { native: read.native.usd } : {}),
+    ...Object.fromEntries([...read.tokens].map(([address, q]) => [tronToEvmHex(address).toLowerCase(), q.usd])),
+  };
+
   return {
+    prices,
     balances: {
       chain: chain.key,
       native: { raw: String(account.balance ?? 0), decimals: chain.nativeDecimals },

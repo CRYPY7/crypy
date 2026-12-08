@@ -89,3 +89,32 @@ describe.skipIf(process.env.LIVE !== "1")("Tron accounts (live)", () => {
     expect(account.balances.tokens).toEqual([]);
   }, 60_000);
 });
+
+describe.skipIf(process.env.LIVE !== "1")("Tron prices (live)", () => {
+  it("SunSwap v2's router wraps TRX as WTRX, and TRX, USDT and JST get prices", async () => {
+    const { parseAbi } = await import("viem");
+    const { tron } = await import("@/config/tron");
+    const { tronFromHex, tronToEvmHex } = await import("@/lib/chains/tron-address");
+    const { getTronClient } = await import("@/server/chains/tron/providers");
+    const { getTronPrices } = await import("@/server/chains/tron/prices");
+    const weth = await getTronClient(tron).readContract({
+      address: tronToEvmHex(tron.sunswapV2.router),
+      abi: parseAbi(["function WETH() view returns (address)"]),
+      functionName: "WETH",
+    });
+    const wtrx = tron.quotes.find((q) => q.role === "wrapped-native")!.address;
+    expect(tronFromHex(weth)).toBe(wtrx);
+
+    const JST = "TCFLL5dx5ZJdKnWuesXxi1VPwjLVmWZZy9";
+    const prices = await getTronPrices(tron, [
+      { address: "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t", decimals: 6 },
+      { address: JST, decimals: 18 },
+    ]);
+    console.log(prices.native, [...prices.tokens]);
+    expect(prices.native!.usd).toBeGreaterThan(0.01);
+    expect(prices.native!.usd).toBeLessThan(10);
+    expect(prices.native!.depthUsd).toBeGreaterThan(100_000);
+    expect(prices.tokens.get("TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t")!.usd).toBe(1);
+    expect(prices.tokens.get(JST)!.usd).toBeGreaterThan(0);
+  }, 120_000);
+});

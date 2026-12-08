@@ -9,6 +9,7 @@ import type { Locale } from "@/i18n/locales";
 import { formatAmount, shortenId } from "@/lib/format/amount";
 import { buildChainHoldings } from "@/lib/portfolio/holdings";
 import { localePath } from "@/lib/routes";
+import { tronToEvmHex } from "@/lib/chains/tron-address";
 import { cachedTronAccount, tronExplorerLink } from "@/server/services/tron";
 
 const K = "entity.tron";
@@ -61,8 +62,8 @@ export async function TronAddressContent({ address, locale }: { address: string;
   const holdings = buildChainHoldings(
     account.balances,
     { symbol: "TRX", name: t("entity.address.balances.nativeCoin"), priceKey: "native" },
-    null,
-    (a) => a,
+    account.prices && new Map(Object.entries(account.prices).map(([key, usd]) => [key, { usd }])),
+    (a) => tronToEvmHex(a),
   );
   const trx = (sun: string) => `${formatAmount(sun, 6, locale, 6)} TRX`;
   const number = (n: number) => new Intl.NumberFormat(locale).format(n);
@@ -89,7 +90,7 @@ export async function TronAddressContent({ address, locale }: { address: string;
       {header}
       {!resources.activated && <Notice>{k("notActivated")}</Notice>}
 
-      <ChainHoldingsSection holdings={holdings} pricesAvailable={false} locale={locale} />
+      <ChainHoldingsSection holdings={holdings} pricesAvailable={account.prices !== null} locale={locale} />
 
       {resources.activated && (
         <section

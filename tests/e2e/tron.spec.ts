@@ -20,8 +20,10 @@ test("a Tron address page: TRX, USDT and resources", async ({ page }) => {
     "href",
     `https://tronscan.org/#/address/${EXCHANGE}`,
   );
-  // TRX first, then USDT (a link to its token page).
+  // TRX first, then USDT (a link to its token page). Prices come from SunSwap v2: TRX has a dollar value.
   await expect(main.locator("tbody tr").first()).toContainText("TRX");
+  await expect(main.locator("tbody tr").first()).toContainText("$");
+  await expect(main).toContainText("Value on Tron");
   await expect(main.getByRole("link", { name: "USDT", exact: true }).first()).toHaveAttribute(
     "href",
     `/en/token/tron/${USDT}`,

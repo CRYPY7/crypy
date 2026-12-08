@@ -28,6 +28,13 @@ export interface TronChainConfig {
   /** TronGrid: the HTTP API plus its free account index (/v1/accounts/…). */
   tronGridUrl: string;
   alchemyNetwork: string;
+  /**
+   * SunSwap v2 (a Uniswap v2 design), for prices. Addresses from SUN.io's docs (docs.sun.io, SunSwap V2 → Contract
+   * Addresses, checked 2026-12-08); the router's WETH() is checked to be WTRX by the live tests.
+   */
+  sunswapV2: { factory: string; router: string };
+  /** Coins prices are read against: stablecoins ($1) and the wrapped coin (priced from its stablecoin pool). */
+  quotes: readonly { address: string; decimals: number; role: "stable" | "wrapped-native" }[];
   /** Well-known TRC-20 tokens (base58), read one by one when TronGrid's index isn't available. */
   commonTokens: readonly string[];
   capabilities: TronCapabilities;
@@ -48,6 +55,11 @@ export const tron: TronChainConfig = {
   publicHttpUrls: ["https://tron-rpc.publicnode.com"],
   tronGridUrl: "https://api.trongrid.io",
   alchemyNetwork: "tron-mainnet",
+  sunswapV2: { factory: "TKWJdrQkqHisa1X8HUdHEfREvTzw4pMAaY", router: "TNJVzGqKBWkJxJB5XYSqGAwUTV15U24pPq" },
+  quotes: [
+    { address: "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t", decimals: 6, role: "stable" }, // USDT
+    { address: "TNUC9Qb1rRpS5CbWLmNMxXBjyFoydXjWFR", decimals: 6, role: "wrapped-native" }, // WTRX
+  ],
   commonTokens: [
     "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t", // USDT
     "TEkxiTehnzSmSe2XqrBj4w32RUN966rdz8", // USDC
