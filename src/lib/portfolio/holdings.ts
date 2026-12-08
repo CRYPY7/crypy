@@ -9,8 +9,8 @@ import type { Amount, BalanceCoverage, ChainBalances } from "@/lib/chains/types"
 /** Why a token is treated as likely spam. Heuristic: shown to the user as such. */
 export type SpamReason = "link-in-name" | "bait-words" | "unreadable";
 
-export interface Holding {
-  chain: ChainKey;
+export interface Holding<K extends string = ChainKey> {
+  chain: K;
   kind: "native" | "token";
   /** Contract address (tokens only). */
   address?: string;
@@ -22,8 +22,8 @@ export interface Holding {
   spam?: SpamReason;
 }
 
-export interface ChainHoldings {
-  chain: ChainKey;
+export interface ChainHoldings<K extends string = ChainKey> {
+  chain: K;
   coverage: BalanceCoverage;
   /** Token-list entries read, when the list was cut off (for the "some may be missing" note). */
   checkedEntries?: number;
@@ -32,9 +32,9 @@ export interface ChainHoldings {
   /** How long the fresh read took, in ms (R1 part 2: read by the speed script). */
   readMs?: { balances: number; prices: number };
   /** Native coin first, then tokens by value (highest first), then unpriced tokens by name. */
-  visible: Holding[];
+  visible: Holding<K>[];
   /** Likely spam, hidden by default. */
-  hidden: Holding[];
+  hidden: Holding<K>[];
   /** Visible holdings without a reliable price (not counted in totals). */
   unpricedCount: number;
   totalUsd: number;
@@ -58,17 +58,17 @@ export function spamReason(name: string, symbol: string): SpamReason | undefined
   return undefined;
 }
 
-export function buildChainHoldings(
-  balances: ChainBalances,
+export function buildChainHoldings<K extends string = ChainKey>(
+  balances: ChainBalances<K>,
   native: { symbol: string; name: string; priceKey: string },
   prices: Map<string, { usd: number }> | null,
   tokenPriceKey: (address: string) => string,
-): ChainHoldings {
+): ChainHoldings<K> {
   const priceOf = (key: string) => prices?.get(key.toLowerCase())?.usd;
   const valued = (amount: Amount, price: number | undefined) =>
     price === undefined ? {} : { priceUsd: price, valueUsd: amountToNumber(amount) * price };
 
-  const nativeHolding: Holding = {
+  const nativeHolding: Holding<K> = {
     chain: balances.chain,
     kind: "native",
     symbol: native.symbol,
@@ -77,8 +77,8 @@ export function buildChainHoldings(
     ...valued(balances.native, priceOf(native.priceKey)),
   };
 
-  const visible: Holding[] = [];
-  const hidden: Holding[] = [];
+  const visible: Holding<K>[] = [];
+  const hidden: Holding<K>[] = [];
   for (const token of balances.tokens) {
     const base = {
       chain: balances.chain,

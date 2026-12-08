@@ -4,7 +4,8 @@ import { chainDrill } from "@/server/fault";
 import { freshOrSaved } from "@/server/saved/fresh-or-saved";
 import { MAX_AGE_MS, type Saved, readSavedOne, saveResults } from "@/server/saved/store";
 import { cacheLife } from "next/cache";
-import { getChain } from "@/config/chains";
+import { type ChainKey, getChain } from "@/config/chains";
+import { familyAdapters, familyChains } from "@/server/chains/families";
 import type { AddressLookup, TxDetails } from "@/lib/chains/types";
 import { registry } from "@/server/chains/registry";
 import { evaluate } from "@/lib/security/evaluate";
@@ -30,11 +31,18 @@ import { type ResolveResult, resolveSearch } from "./resolve";
  * Cached entry points used by pages and API routes. Short cache times keep data fresh
  * while repeated searches (and crawlers) don't spend RPC quota.
  */
-export async function cachedResolve(input: string): Promise<ResolveResult> {
+export async function cachedResolve(input: string): Promise<ResolveResult<ChainKey>> {
   "use cache";
   // U10 (2026-12-05): re-read at most every 5 minutes (was every minute); each read asks every chain.
   cacheLife({ stale: 30, revalidate: 300, expire: 1800 });
   return resolveSearch(input, registry);
+}
+
+/** The search box (Tron step 1): every chain family, so a Tron address or transaction is found too. */
+async function cachedSearch(input: string): Promise<ResolveResult> {
+  "use cache";
+  cacheLife({ stale: 30, revalidate: 300, expire: 1800 });
+  return resolveSearch(input, { adapters: familyAdapters, chainsFor: familyChains });
 }
 
 /**
@@ -43,12 +51,12 @@ export async function cachedResolve(input: string): Promise<ResolveResult> {
  */
 export async function resolveInput(input: string): Promise<ResolveResult> {
   const value = input.trim().slice(0, 200);
-  if (!isEnsName(value)) return cachedResolve(value);
+  if (!isEnsName(value)) return cachedSearch(value);
   const ens = await ensAddressOf(value).catch(() => null);
   if (!ens) return { status: "unavailable", unavailable: ["ethereum"] };
   if (ens.status === "invalid") return { status: "invalid" };
   if (ens.status === "not-found") return { status: "ens-not-found", name: ens.name };
-  const result = await cachedResolve(ens.address);
+  const result = await cachedSearch(ens.address);
   if (result.status !== "address") return result;
   // A name is about a wallet: open its page (all chains), not a token page.
   return { ...result, ens: ens.name, target: result.target ?? result.overview };
@@ -58,7 +66,7 @@ export async function resolveInput(input: string): Promise<ResolveResult> {
  * For the address pages (stabilization S2): when no chain answered the lookup, a valid address still opens its page,
  * so its saved readings can be shown; every chain counts as not answered.
  */
-export async function resolveAddressPage(input: string): Promise<ResolveResult> {
+export async function resolveAddressPage(input: string): Promise<ResolveResult<ChainKey>> {
   const result = await cachedResolve(input);
   if (result.status !== "unavailable") return result;
   for (const adapter of registry.adapters) {

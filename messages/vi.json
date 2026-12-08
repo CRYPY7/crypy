@@ -3304,7 +3304,8 @@
     "polygon": "Polygon",
     "optimism": "Optimism",
     "avalanche": "Avalanche",
-    "linea": "Linea"
+    "linea": "Linea",
+    "tron": "Tron"
   },
   "entity": {
     "copy": "Sao chép",
@@ -5636,6 +5637,21 @@
       "otherPair": "Không có stablecoin hoặc coin bọc, nên CRYPY không thể kiểm tra bằng đô la Mỹ.",
       "note": "Đọc trực tiếp từ blockchain. Chỉ tìm thấy các pool có giao dịch gần đây; pool Balancer v3 chưa được đọc. Ai cũng có thể tạo pool Balancer và đặt tên cho nó.",
       "pro": "Còn {count} pool chưa hiển thị. Pro liệt kê tới {pro} pool."
+    },
+    "tron": {
+      "badChecksum": "Địa chỉ Tron này bị gõ sai: các ký tự cuối không khớp với phần còn lại (sai mã kiểm tra). Hãy kiểm tra và dán lại.",
+      "unavailable": "Hiện chưa đọc được Tron. Hãy thử lại sau một phút.",
+      "notActivated": "Tron chưa kích hoạt địa chỉ này: nó chưa từng nhận TRX hay token nào, nên không nắm giữ gì.",
+      "note": "Đọc trực tiếp từ blockchain Tron. Trên Tron, CRYPY hiển thị số dư, giao dịch và token; kiểm tra bảo mật token, hoạt động và danh mục chưa có trên Tron.",
+      "resources": {
+        "title": "Staking và tài nguyên",
+        "staked": "TRX đang stake",
+        "unstaking": "Đang rút khỏi stake",
+        "energy": "Năng lượng",
+        "bandwidth": "Băng thông",
+        "usedOf": "đã dùng {used} trên {limit}",
+        "note": "Năng lượng và băng thông trả cho giao dịch trên Tron. TRX đang stake cho thêm cả hai; nếu không đủ, phí được trả bằng TRX."
+      }
     }
   },
   "wallet": {

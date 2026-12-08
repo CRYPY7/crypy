@@ -59,3 +59,33 @@ describe.skipIf(process.env.LIVE !== "1")("Tron (live)", () => {
     expect(tx!.from).toMatch(/^T/);
   }, 60_000);
 });
+
+describe.skipIf(process.env.LIVE !== "1")("Tron accounts (live)", () => {
+  it("an exchange wallet: TRX, resources and USDT among its TRC-20 tokens", async () => {
+    const { tron } = await import("@/config/tron");
+    const { getTronAccount } = await import("@/server/chains/tron/account");
+    const account = await getTronAccount(tron, "TV6MuMXfmLbBqPZvBHdwFsDnQeVfnmiuSi");
+    console.log(
+      account.balances.native,
+      account.balances.coverage,
+      account.balances.tokens.slice(0, 5).map((t) => [t.info?.symbol, t.balance.raw]),
+      account.resources,
+    );
+    expect(account.resources.activated).toBe(true);
+    expect(BigInt(account.balances.native.raw)).toBeGreaterThan(0n);
+    const usdt = account.balances.tokens.find((t) => t.address === "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t");
+    expect(usdt?.info).toMatchObject({ symbol: "USDT", decimals: 6 });
+    // USDT is listed first (common tokens lead).
+    expect(account.balances.tokens[0]!.address).toBe(usdt!.address);
+  }, 120_000);
+
+  it("an address Tron never activated holds nothing", async () => {
+    const { tron } = await import("@/config/tron");
+    const { tronFromHex } = await import("@/lib/chains/tron-address");
+    const { getTronAccount } = await import("@/server/chains/tron/account");
+    const account = await getTronAccount(tron, tronFromHex("13".repeat(20)));
+    expect(account.resources.activated).toBe(false);
+    expect(account.balances.native.raw).toBe("0");
+    expect(account.balances.tokens).toEqual([]);
+  }, 60_000);
+});

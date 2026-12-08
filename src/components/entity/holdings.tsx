@@ -86,7 +86,7 @@ export async function ChainHoldingsSection({
   pricesAvailable,
   locale,
 }: {
-  holdings: ChainHoldings;
+  holdings: ChainHoldings<string>;
   kindLabel?: React.ReactNode;
   pricesAvailable: boolean;
   locale: Locale;
@@ -230,7 +230,7 @@ function HoldingRow({
   locale,
   t,
 }: {
-  holding: Holding;
+  holding: Holding<string>;
   locale: Locale;
   t: Awaited<ReturnType<typeof getTranslations>>;
 }) {

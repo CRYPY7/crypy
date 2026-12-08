@@ -3304,7 +3304,8 @@
     "polygon": "Polygon",
     "optimism": "Optimism",
     "avalanche": "Avalanche",
-    "linea": "Linea"
+    "linea": "Linea",
+    "tron": "Tron"
   },
   "entity": {
     "copy": "Copiar",
@@ -5636,6 +5637,21 @@
       "otherPair": "Não tem stablecoin nem moeda embrulhada, então a CRYPY não consegue testá-lo em dólares.",
       "note": "Lido diretamente da blockchain. Só são encontrados pools com negociações recentes; pools da Balancer v3 ainda não são lidos. Qualquer pessoa pode criar um pool na Balancer e escolher o nome.",
       "pro": "Mais {count} pools não mostrados. O Pro lista até {pro}."
+    },
+    "tron": {
+      "badChecksum": "Este endereço Tron tem um erro de digitação: os últimos caracteres não combinam com o resto (a soma de verificação falha). Confira e cole de novo.",
+      "unavailable": "Não foi possível ler a Tron agora. Tente de novo em um minuto.",
+      "notActivated": "A Tron ainda não ativou este endereço: ele nunca recebeu TRX nem nenhum token, então não tem nada.",
+      "note": "Lido diretamente da blockchain Tron. Na Tron, a CRYPY mostra saldos, transações e tokens; verificações de segurança de tokens, atividade e portfólio ainda não estão disponíveis na Tron.",
+      "resources": {
+        "title": "Staking e recursos",
+        "staked": "TRX em staking",
+        "unstaking": "Saindo do staking",
+        "energy": "Energia",
+        "bandwidth": "Largura de banda",
+        "usedOf": "{used} usados de {limit}",
+        "note": "Energia e largura de banda pagam as transações na Tron. TRX em staking dá mais de ambos; sem o suficiente, as taxas são pagas em TRX."
+      }
     }
   },
   "wallet": {

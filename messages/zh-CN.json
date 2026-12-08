@@ -3304,7 +3304,8 @@
     "polygon": "Polygon",
     "optimism": "Optimism",
     "avalanche": "Avalanche",
-    "linea": "Linea"
+    "linea": "Linea",
+    "tron": "Tron"
   },
   "entity": {
     "copy": "复制",
@@ -5636,6 +5637,21 @@
       "otherPair": "池中没有稳定币或包装币,因此 CRYPY 无法用美元检验。",
       "note": "直接从区块链读取。只能找到最近有交易的池;暂不读取 Balancer v3 池。任何人都可以创建 Balancer 池并为其命名。",
       "pro": "还有 {count} 个池未显示。Pro 最多列出 {pro} 个。"
+    },
+    "tron": {
+      "badChecksum": "这个 Tron 地址有输入错误:最后几个字符与其余部分不匹配(校验和不通过)。请检查后重新粘贴。",
+      "unavailable": "暂时无法读取 Tron。请一分钟后再试。",
+      "notActivated": "Tron 尚未激活此地址:它从未收到过 TRX 或任何代币,因此没有任何持仓。",
+      "note": "直接从 Tron 区块链读取。在 Tron 上,CRYPY 显示余额、交易和代币;代币安全检查、活动记录和投资组合暂不支持 Tron。",
+      "resources": {
+        "title": "质押与资源",
+        "staked": "已质押的 TRX",
+        "unstaking": "正在解除质押",
+        "energy": "能量",
+        "bandwidth": "带宽",
+        "usedOf": "已用 {used} / {limit}",
+        "note": "在 Tron 上,能量和带宽用于支付交易。质押 TRX 可获得更多能量和带宽;不够时,手续费以 TRX 支付。"
+      }
     }
   },
   "wallet": {

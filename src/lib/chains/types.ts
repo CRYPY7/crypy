@@ -419,8 +419,8 @@ export interface RawTokenBalance {
  */
 export type BalanceCoverage = "full" | "truncated" | "common-only";
 
-export interface ChainBalances {
-  chain: ChainKey;
+export interface ChainBalances<K extends string = ChainKey> {
+  chain: K;
   native: Amount;
   tokens: RawTokenBalance[];
   coverage: BalanceCoverage;

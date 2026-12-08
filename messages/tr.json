@@ -3304,7 +3304,8 @@
     "polygon": "Polygon",
     "optimism": "Optimism",
     "avalanche": "Avalanche",
-    "linea": "Linea"
+    "linea": "Linea",
+    "tron": "Tron"
   },
   "entity": {
     "copy": "Kopyala",
@@ -5636,6 +5637,21 @@
       "otherPair": "Stablecoin veya sarılı coin içermiyor, bu yüzden CRYPY onu ABD doları ile test edemiyor.",
       "note": "Doğrudan blokzincirden okundu. Yalnızca son işlemleri olan havuzlar bulunur; Balancer v3 havuzları henüz okunmuyor. Balancer havuzunu herkes oluşturabilir ve adını seçebilir.",
       "pro": "{count} havuz daha gösterilmiyor. Pro en fazla {pro} havuz listeler."
+    },
+    "tron": {
+      "badChecksum": "Bu Tron adresinde yazım hatası var: son karakterleri geri kalanıyla uyuşmuyor (sağlama toplamı tutmuyor). Kontrol edip yeniden yapıştırın.",
+      "unavailable": "Tron şu anda okunamadı. Bir dakika sonra tekrar deneyin.",
+      "notActivated": "Tron bu adresi henüz etkinleştirmedi: bu adrese hiç TRX ya da token gelmedi, bu yüzden hiçbir şey tutmuyor.",
+      "note": "Doğrudan Tron blokzincirinden okundu. CRYPY, Tron'da bakiyeleri, işlemleri ve tokenları gösterir; token güvenlik kontrolleri, etkinlik ve portföy Tron'da henüz kullanılamıyor.",
+      "resources": {
+        "title": "Stake ve kaynaklar",
+        "staked": "Stake edilen TRX",
+        "unstaking": "Stake'ten çıkarılan",
+        "energy": "Enerji",
+        "bandwidth": "Bant genişliği",
+        "usedOf": "{limit} içinden {used} kullanıldı",
+        "note": "Tron'da işlemlerin bedelini enerji ve bant genişliği öder. Stake edilen TRX ikisinden de daha fazla sağlar; yetmezse ücretler TRX ile ödenir."
+      }
     }
   },
   "wallet": {
