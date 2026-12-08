@@ -1792,7 +1792,7 @@
       "create": {
         "metaTitle": "Criar um token",
         "title": "Crie seu token",
-        "intro": "Contratos verificados e de código aberto. Três passos curtos. Nada é enviado até você confirmar na sua própria carteira.",
+        "intro": "Contratos de código aberto, verificados no Sourcify. Três passos curtos. Nada é enviado até você confirmar na sua própria carteira.",
         "steps": {
           "label": "Passos",
           "details": "Detalhes",
@@ -2135,9 +2135,9 @@
         "how": {
           "title": "Como funciona",
           "s1": "Você preenche os detalhes e escolhe os recursos.",
-          "s2": "Sua carteira cria o token a partir do nosso modelo verificado.",
+          "s2": "Sua carteira cria o token a partir do nosso modelo, cujo código-fonte está no Sourcify.",
           "s2Audited": "Sua carteira cria o token a partir do nosso modelo auditado.",
-          "s3": "O código-fonte dele é verificado publicamente em poucos minutos."
+          "s3": "O código-fonte dele é verificado no Sourcify em poucos minutos."
         },
         "buyers": {
           "title": "O que os compradores vão ver",
@@ -2193,7 +2193,8 @@
           "verified": "Verificado",
           "failed": "Não terminou; a equipe do CRYPY vai analisar",
           "view": "Ver",
-          "failedChip": "Não terminou"
+          "failedChip": "Não terminou",
+          "notChecked": "Não verificado pelo CRYPY"
         },
         "next": {
           "title": "Próximos passos",
@@ -2288,9 +2289,14 @@
         },
         "standard": "Padrão",
         "tax": "Com taxas",
-        "verified": "Verificado",
-        "pending": "Em andamento",
-        "failed": "Não verificado",
+        "verified": "Verificado no Sourcify",
+        "pending": "Sourcify: em andamento",
+        "failed": "Sourcify: não verificado",
+        "explorer": {
+          "verified": "Verificado no {explorer}",
+          "pending": "{explorer}: em andamento",
+          "failed": "{explorer}: não verificado"
+        },
         "open": "Detalhes",
         "unnamed": "Token sem nome"
       },
@@ -2356,7 +2362,7 @@
           "link": "Ler os relatórios"
         },
         "verified": {
-          "title": "Código-fonte verificado",
+          "title": "Código-fonte verificado no Sourcify",
           "text": "Público no Sourcify",
           "link": "Ver"
         },
@@ -2374,7 +2380,7 @@
         },
         "compact": {
           "label": "O que você mesmo pode conferir",
-          "verified": "Código-fonte verificado",
+          "verified": "Verificado no Sourcify",
           "oz": "OpenZeppelin v5",
           "custody": "Sem custódia",
           "timelock": "Mudanças de taxa esperam 48 horas"

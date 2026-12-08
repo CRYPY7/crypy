@@ -3,11 +3,13 @@
 For the owner. These are exact steps for **BNB Chain (56)**, in order. Ethereum uses the same steps later (see section 8 on its gas).
 
 **Who does what:**
+
 - You sign and send every transaction yourself, from your own wallet.
 - CRYPY's server and Claude never deploy, never sign and never see a key.
 - Never type a private key, seed phrase or keystore password into a file, a variable, a command line or a chat.
 
 **Your choices (2026-12-07):**
+
 - One plain wallet controls everything on mainnet: **`0xEa59C9588E41ab0A654AA26d6849388fB597e7bb`**. This is the wallet that already receives Pro payments (`TREASURY_ADDRESS` in `src/config/payments.ts`).
 - That wallet has four roles:
   - It receives every fee (treasury).
@@ -22,10 +24,12 @@ For the owner. These are exact steps for **BNB Chain (56)**, in order. Ethereum 
 - The audit report comes later. Until its link is in `TOKEN_CREATOR_AUDITS`, the site shows no "Audited" badge, and nothing may call the contracts audited.
 
 **What one plain wallet means:** if its key is lost or stolen, whoever holds it controls:
+
 - pauses and the daily limit, at once;
 - fee and treasury changes, after 48 hours.
 
 Even then:
+
 - No fee can ever go above its fixed maximum.
 - Tokens already created keep working.
 - Locked tokens always stay withdrawable by their owners on time.
@@ -37,42 +41,42 @@ Keep this wallet on a hardware device if you can.
 ## 0. Before you start (5 minutes)
 
 - [ ] Open PowerShell in the project folder. Write down the exact commit you deploy:
-      ```powershell
-      git status
-      git log -1 --format=%H
-      ```
+      `powershell
+    git status
+    git log -1 --format=%H
+    `
       `git status` must show no changes under `contracts/token-creator/`.
 - [ ] Run the contract tests. They must show **196 passed, 0 failed**:
-      ```powershell
-      cd contracts/token-creator
-      forge build
-      forge test
-      ```
+      `powershell
+    cd contracts/token-creator
+    forge build
+    forge test
+    `
 - [ ] **Create a fresh, single-use deployer wallet.**
   - The deployer only pays the gas. Afterwards it owns nothing and controls nothing: every role goes to the timelock and to `0xEa59…7bb`.
   - You have no hardware wallet, so Foundry creates this wallet directly inside an encrypted file (a keystore) on your PC.
   - Its key is never shown, typed, pasted or exported, and it never comes from MetaMask.
   - Use a name different from `crypy-testnet`:
-      ```powershell
-      cast wallet new crypy-bsc-deployer --eoa
-      ```
+    ```powershell
+    cast wallet new crypy-bsc-deployer --eoa
+    ```
   - Foundry asks for a password twice, in a hidden prompt.
     - Choose a **strong** password you have not used anywhere else.
     - Type it only into that prompt, never into a file, a variable or a chat.
   - It prints only the new **address** and the keystore file path (in `~\.foundry\keystores\`).
     If a private key is ever printed, stop: don't use that wallet, and ask.
   - Check the name and the address (the second line asks for the password):
-      ```powershell
-      cast wallet list
-      cast wallet address --account crypy-bsc-deployer
-      ```
+    ```powershell
+    cast wallet list
+    cast wallet address --account crypy-bsc-deployer
+    ```
 - [ ] **Fund it from `0xEa59…7bb` with 0.01 BNB** on BNB Chain (not BNB Beacon Chain or opBNB), from MetaMask or Trust Wallet as a normal send.
   - The deploy needs about 0.001 BNB at today's price (section 3). The rest comes back in section 5.
   - `0xEa59…7bb` held about 0.0132 BNB on 2026-12-07.
   - Check that it arrived:
-      ```powershell
-      cast balance <deployer address> --ether --rpc-url https://bsc-dataseed.bnbchain.org
-      ```
+    ```powershell
+    cast balance <deployer address> --ether --rpc-url https://bsc-dataseed.bnbchain.org
+    ```
 - [ ] Alternative, only if you later have a Ledger or Trezor: use `--ledger` (or `--trezor`) in place of `--account crypy-bsc-deployer` in sections 2 and 4.
 
 ## 1. Set the values (same PowerShell window)
@@ -90,19 +94,19 @@ Only the exact value `1` turns the plain-wallet mode on. Without it, the script 
 
 What the script sets (4 transactions: timelock, standard factory, tax factory, lock):
 
-| Setting | Value |
-|---|---|
-| Timelock delay | 48 hours, fixed |
-| Timelock proposer and executor | `0xEa59…7bb` only. There is no admin, so the timelock's own rules change only through itself. |
-| Owner of both factories and the lock | the timelock. Fee, treasury and guardian changes therefore always wait 48 hours. |
-| Guardian | `0xEa59…7bb`. It can pause new creations, set the pass signer and set the daily limit at once. |
-| Treasury | `0xEa59…7bb` |
-| Daily limit | 20 per factory per UTC day. Keep it for the first 2 weeks. The lock has no limit. |
+| Setting                              | Value                                                                                          |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| Timelock delay                       | 48 hours, fixed                                                                                |
+| Timelock proposer and executor       | `0xEa59…7bb` only. There is no admin, so the timelock's own rules change only through itself.  |
+| Owner of both factories and the lock | the timelock. Fee, treasury and guardian changes therefore always wait 48 hours.               |
+| Guardian                             | `0xEa59…7bb`. It can pause new creations, set the pass signer and set the daily limit at once. |
+| Treasury                             | `0xEa59…7bb`                                                                                   |
+| Daily limit                          | 20 per factory per UTC day. Keep it for the first 2 weeks. The lock has no limit.              |
 
-| BNB Chain fee | Standard token | Tax token | Lock |
-|---|---|---|---|
-| Fee | 0.1 BNB | 0.15 BNB | 0.05 BNB |
-| Fixed maximum (can never be raised) | 0.2 BNB | 0.3 BNB | 0.1 BNB |
+| BNB Chain fee                       | Standard token | Tax token | Lock     |
+| ----------------------------------- | -------------- | --------- | -------- |
+| Fee                                 | 0.1 BNB        | 0.15 BNB  | 0.05 BNB |
+| Fixed maximum (can never be raised) | 0.2 BNB        | 0.3 BNB   | 0.1 BNB  |
 
 Pro users pay half, through a pass. Passes are off at launch.
 
@@ -124,22 +128,22 @@ It asks for the keystore password (hidden prompt). Nothing is sent without `--br
 
 Claude ran the dry run above against BNB Chain with `0xEa59…7bb` as the sender. Nothing was sent.
 
-| | |
-|---|---|
-| Gas, forge estimate (includes its +30% margin) | 18,397,013 |
-| Gas price that evening | 0.05 gwei |
-| Cost at 0.05 gwei | **about 0.00092 BNB** |
-| Cost at 1 gwei (if the network gets busy) | about 0.0184 BNB |
-| Real use on BNB Chain testnet for the same 4 transactions | 14.1 million gas |
+|                                                           |                       |
+| --------------------------------------------------------- | --------------------- |
+| Gas, forge estimate (includes its +30% margin)            | 18,397,013            |
+| Gas price that evening                                    | 0.05 gwei             |
+| Cost at 0.05 gwei                                         | **about 0.00092 BNB** |
+| Cost at 1 gwei (if the network gets busy)                 | about 0.0184 BNB      |
+| Real use on BNB Chain testnet for the same 4 transactions | 14.1 million gas      |
 
 Per transaction (estimate, with margin):
 
-| Transaction | Gas |
-|---|---|
-| Timelock | 2.09 million |
+| Transaction                         | Gas          |
+| ----------------------------------- | ------------ |
+| Timelock                            | 2.09 million |
 | Standard factory (+ its code store) | 4.79 million |
-| Tax factory (+ its code store) | 8.35 million |
-| Lock | 3.16 million |
+| Tax factory (+ its code store)      | 8.35 million |
+| Lock                                | 3.16 million |
 
 0.01 BNB in the deployer covers the deploy up to about 0.5 gwei.
 
@@ -156,9 +160,9 @@ forge script script/DeployCrypyFactories.s.sol --rpc-url https://bsc-dataseed.bn
       `broadcast/DeployCrypyFactories.s.sol/56/run-latest.json`.
       Keep the `broadcast/` folder on your PC. It is the run log, and git ignores it.
 - [ ] Get the deploy block (the first transaction's block):
-      ```powershell
-      cast receipt <timelock deploy tx hash> blockNumber --rpc-url https://bsc-dataseed.bnbchain.org
-      ```
+      `powershell
+    cast receipt <timelock deploy tx hash> blockNumber --rpc-url https://bsc-dataseed.bnbchain.org
+    `
 
 ## 5. Checks after the deploy (read-only, free)
 
@@ -238,12 +242,12 @@ Send the 4 addresses, the 4 transaction hashes and the deploy block to Claude, o
 
 Server environment, in **`/opt/crypy/app/.env.local`** (not `.env`):
 
-| Variable | Value at launch |
-|---|---|
-| `TOKEN_CREATOR_TESTNETS` | `on` keeps BNB Chain Testnet and Sepolia selectable next to mainnet, with their "test network" notes. Set `off` to hide them. |
-| `TOKEN_CREATOR_PASS_SIGNER_KEY` | leave it unset (passes are off) |
-| `TOKEN_CREATOR_EXPLORER_VERIFY` | leave it off. Sourcify always runs. |
-| `ETHERSCAN_API_KEY` | not needed |
+| Variable                        | Value at launch                                                                                                               |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `TOKEN_CREATOR_TESTNETS`        | `on` keeps BNB Chain Testnet and Sepolia selectable next to mainnet, with their "test network" notes. Set `off` to hide them. |
+| `TOKEN_CREATOR_PASS_SIGNER_KEY` | leave it unset (passes are off)                                                                                               |
+| `TOKEN_CREATOR_EXPLORER_VERIFY` | leave it off. Sourcify always runs.                                                                                           |
+| `ETHERSCAN_API_KEY`             | not needed                                                                                                                    |
 
 The audit badge: when the report link is ready, add it to `TOKEN_CREATOR_AUDITS` in `src/config/token-creator.ts`. Never add it before.
 
@@ -255,6 +259,42 @@ The audit badge: when the report link is ready, add it to `TOKEN_CREATOR_AUDITS`
 - [ ] Check the result pages, the token scan and Sourcify for each.
 - [ ] Check that the fees arrived at `0xEa59…7bb`.
 - [ ] Watch the first day. If anything looks wrong, use the pause in section 9.
+
+## 7a. BscScan verification (optional; after you confirm Etherscan's terms)
+
+Sourcify already shows all four contracts as an exact match, and the site says "Verified on Sourcify" only. BscScan
+is shown separately, and CRYPY claims "Verified on BscScan" only after Etherscan's API (getsourcecode) shows the source.
+
+You need a free Etherscan API key (etherscan.io → API Keys). One key covers every network through API V2. First check
+that the key works for BNB Chain: Etherscan's free plan no longer covers BNB Chain for most endpoints, while its
+verification and source-code endpoints are documented as free on all chains. The dry run below shows the answer.
+
+**Your four contracts (the factories, the lock and the timelock), in one command.** Run it from the repository root,
+on the machine where you deployed (Foundry and `contracts/token-creator/lib` are needed). It sends no transaction and
+needs no private key:
+
+```powershell
+$env:ETHERSCAN_API_KEY = "<your key>"     # this window only; never commit it
+node scripts/verify-explorer-contracts.mjs --dry-run   # looks everything up, runs nothing
+node scripts/verify-explorer-contracts.mjs             # runs forge verify-contract for each contract not yet verified
+Remove-Item Env:ETHERSCAN_API_KEY
+```
+
+The script reads the addresses from `src/config/token-creator.ts`. It reads each contract's compiler, contract name
+and constructor arguments from Sourcify, so nothing is typed by hand. It skips contracts that BscScan already shows.
+Use `--chain ethereum` (or another network) after a deploy there.
+
+**Tokens your users create.** On the server, in `/opt/crypy/app/.env.local`:
+
+| Variable                        | Value    |
+| ------------------------------- | -------- |
+| `ETHERSCAN_API_KEY`             | your key |
+| `TOKEN_CREATOR_EXPLORER_VERIFY` | `on`     |
+
+Then restart the app (`sudo bash /opt/crypy/app/scripts/server/update.sh`). The background worker submits every new
+token. Within a minute it also queues the tokens created before the setting was on. Each token is retried with
+growing waits, and the admin page lists a token only after at least 24 hours and 12 failed attempts. Without the key,
+or with the setting off, the result page says "Not checked by CRYPY" for BscScan and links its Code tab.
 
 ## 8. Ethereum and Glamsterdam (gas)
 
@@ -322,9 +362,9 @@ so nothing changes for visitors until you deploy there. The contracts are the sa
 **Fees: yours to confirm first.** The deploy script refuses Base (8453) and Arbitrum (42161) until you approve their
 fees. Proposed: the same as Ethereum, paid in ETH:
 
-| Network | Standard token | Tax token | Lock |
-|---|---|---|---|
-| Base / Base Sepolia | 0.03 ETH (max 0.06) | 0.05 ETH (max 0.1) | 0.015 ETH (max 0.03) |
+| Network                     | Standard token      | Tax token          | Lock                 |
+| --------------------------- | ------------------- | ------------------ | -------------------- |
+| Base / Base Sepolia         | 0.03 ETH (max 0.06) | 0.05 ETH (max 0.1) | 0.015 ETH (max 0.03) |
 | Arbitrum / Arbitrum Sepolia | 0.03 ETH (max 0.06) | 0.05 ETH (max 0.1) | 0.015 ETH (max 0.03) |
 
 To approve them, change `tc2FeesApproved` to `true` in `script/DeployCrypyFactories.s.sol`. If you want other fees,
@@ -354,6 +394,7 @@ Uniswap v2), in case you decide to change the contracts later.
    the Token Lock.
 
 **Cost (measured 2026-12-06 with each network's own gas estimate; nothing sent):**
+
 - Deploying the 4 contracts takes 14.27 million gas on Base and Arbitrum, the same as BNB Chain.
 - At that day's prices:
   - Base: about 0.00009 ETH (0.006 gwei, plus a tiny L1 data fee).
@@ -365,14 +406,14 @@ Uniswap v2), in case you decide to change the contracts later.
 
 **Exchanges the result page offers** (addresses from each exchange's own docs, each checked on-chain):
 
-| Network | Exchange | Lockable LP | Tax tokens |
-|---|---|---|---|
-| Base | Uniswap v2 (recommended) | yes | yes |
-| Base | Aerodrome (volatile pools) | yes; locked LP can't claim Aerodrome's trading fees until withdrawn | no: the pool's fee transfer gets taxed (proven in the fork test) |
-| Base | Uniswap v3/v4 | no (NFT positions) | no |
-| Arbitrum | Uniswap v2 (recommended) | yes | yes |
-| Arbitrum | Camelot v2 | yes | yes |
-| Arbitrum | Uniswap v3/v4 | no | no |
+| Network  | Exchange                   | Lockable LP                                                         | Tax tokens                                                       |
+| -------- | -------------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Base     | Uniswap v2 (recommended)   | yes                                                                 | yes                                                              |
+| Base     | Aerodrome (volatile pools) | yes; locked LP can't claim Aerodrome's trading fees until withdrawn | no: the pool's fee transfer gets taxed (proven in the fork test) |
+| Base     | Uniswap v3/v4              | no (NFT positions)                                                  | no                                                               |
+| Arbitrum | Uniswap v2 (recommended)   | yes                                                                 | yes                                                              |
+| Arbitrum | Camelot v2                 | yes                                                                 | yes                                                              |
+| Arbitrum | Uniswap v3/v4              | no                                                                  | no                                                               |
 
 Fork tests (`FOUNDRY_PROFILE=fork forge test`) now also run on copies of Base (Uniswap v2, Aerodrome) and Arbitrum
 (Uniswap v2, Camelot v2).

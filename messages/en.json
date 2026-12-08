@@ -1792,7 +1792,7 @@
       "create": {
         "metaTitle": "Create a token",
         "title": "Create your token",
-        "intro": "Open-source, verified contracts. Three short steps. Nothing is sent until you confirm in your own wallet.",
+        "intro": "Open-source contracts, verified on Sourcify. Three short steps. Nothing is sent until you confirm in your own wallet.",
         "steps": {
           "label": "Steps",
           "details": "Details",
@@ -2135,9 +2135,9 @@
         "how": {
           "title": "How it works",
           "s1": "You fill in the details and pick features.",
-          "s2": "Your wallet creates the token from our verified template.",
+          "s2": "Your wallet creates the token from our template, whose source code is on Sourcify.",
           "s2Audited": "Your wallet creates the token from our audited template.",
-          "s3": "Its source code is verified publicly within minutes."
+          "s3": "Its source code is verified on Sourcify within minutes."
         },
         "buyers": {
           "title": "What buyers will see",
@@ -2193,7 +2193,8 @@
           "verified": "Verified",
           "failed": "Didn't finish; CRYPY's team will look at it",
           "view": "View",
-          "failedChip": "Didn't finish"
+          "failedChip": "Didn't finish",
+          "notChecked": "Not checked by CRYPY"
         },
         "next": {
           "title": "Next steps",
@@ -2288,9 +2289,14 @@
         },
         "standard": "Standard",
         "tax": "With taxes",
-        "verified": "Verified",
-        "pending": "In progress",
-        "failed": "Not verified",
+        "verified": "Verified on Sourcify",
+        "pending": "Sourcify: in progress",
+        "failed": "Sourcify: not verified",
+        "explorer": {
+          "verified": "Verified on {explorer}",
+          "pending": "{explorer}: in progress",
+          "failed": "{explorer}: not verified"
+        },
         "open": "Details",
         "unnamed": "Unnamed token"
       },
@@ -2356,7 +2362,7 @@
           "link": "Read the reports"
         },
         "verified": {
-          "title": "Source code verified",
+          "title": "Source code verified on Sourcify",
           "text": "Public on Sourcify",
           "link": "View"
         },
@@ -2374,7 +2380,7 @@
         },
         "compact": {
           "label": "What you can check yourself",
-          "verified": "Verified source code",
+          "verified": "Verified on Sourcify",
           "oz": "OpenZeppelin v5",
           "custody": "Non-custodial",
           "timelock": "Fee changes wait 48 hours"
@@ -2507,7 +2513,7 @@
           },
           {
             "id": "verification",
-            "title": "Verified source code",
+            "title": "Source code verified on Sourcify",
             "text": [
               "CRYPY publishes every token's source code on Sourcify within minutes, so anyone can read exactly what it does. The token page shows \"Made with CRYPY Token Creator\" once the code is matched to the published template.",
               "Verified code shows what a token can do. It's not a promise about the project behind it."

@@ -1792,7 +1792,7 @@
       "create": {
         "metaTitle": "Token oluştur",
         "title": "Tokenınızı oluşturun",
-        "intro": "Açık kaynak, doğrulanmış sözleşmeler. Üç kısa adım. Kendi cüzdanınızda onaylayana kadar hiçbir şey gönderilmez.",
+        "intro": "Açık kaynak, Sourcify'da doğrulanmış sözleşmeler. Üç kısa adım. Kendi cüzdanınızda onaylayana kadar hiçbir şey gönderilmez.",
         "steps": {
           "label": "Adımlar",
           "details": "Ayrıntılar",
@@ -2135,9 +2135,9 @@
         "how": {
           "title": "Nasıl çalışır",
           "s1": "Ayrıntıları doldurur ve özellikleri seçersiniz.",
-          "s2": "Cüzdanınız tokenı doğrulanmış şablonumuzdan oluşturur.",
+          "s2": "Cüzdanınız tokenı, kaynak kodu Sourcify'da bulunan şablonumuzdan oluşturur.",
           "s2Audited": "Cüzdanınız tokenı denetlenmiş şablonumuzdan oluşturur.",
-          "s3": "Kaynak kodu dakikalar içinde herkese açık olarak doğrulanır."
+          "s3": "Kaynak kodu dakikalar içinde Sourcify'da doğrulanır."
         },
         "buyers": {
           "title": "Alıcıların görecekleri",
@@ -2193,7 +2193,8 @@
           "verified": "Doğrulandı",
           "failed": "Tamamlanmadı; CRYPY ekibi inceleyecek",
           "view": "Görüntüle",
-          "failedChip": "Tamamlanmadı"
+          "failedChip": "Tamamlanmadı",
+          "notChecked": "CRYPY tarafından kontrol edilmiyor"
         },
         "next": {
           "title": "Sonraki adımlar",
@@ -2288,9 +2289,14 @@
         },
         "standard": "Standart",
         "tax": "Vergili",
-        "verified": "Doğrulandı",
-        "pending": "Devam ediyor",
-        "failed": "Doğrulanmadı",
+        "verified": "Sourcify'da doğrulandı",
+        "pending": "Sourcify: devam ediyor",
+        "failed": "Sourcify: doğrulanmadı",
+        "explorer": {
+          "verified": "{explorer} üzerinde doğrulandı",
+          "pending": "{explorer}: devam ediyor",
+          "failed": "{explorer}: doğrulanmadı"
+        },
         "open": "Ayrıntılar",
         "unnamed": "Adsız token"
       },
@@ -2356,7 +2362,7 @@
           "link": "Raporları okuyun"
         },
         "verified": {
-          "title": "Kaynak kodu doğrulandı",
+          "title": "Kaynak kodu Sourcify'da doğrulandı",
           "text": "Sourcify'da herkese açık",
           "link": "Görüntüle"
         },
@@ -2374,7 +2380,7 @@
         },
         "compact": {
           "label": "Kendiniz kontrol edebilecekleriniz",
-          "verified": "Doğrulanmış kaynak kodu",
+          "verified": "Sourcify'da doğrulandı",
           "oz": "OpenZeppelin v5",
           "custody": "Emanetsiz",
           "timelock": "Ücret değişiklikleri 48 saat bekler"

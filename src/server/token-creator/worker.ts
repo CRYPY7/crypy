@@ -3,7 +3,9 @@ import { configuredFactories, configuredLocks } from "@/config/token-creator";
 import { indexLocks } from "@/server/token-lock/reader";
 import { tcChain } from "./networks";
 import { indexChain } from "./reader";
+import { requeueExplorer } from "./store";
 import { verificationRound } from "./verify";
+import { explorerVerifyOn } from "./view";
 
 /** A network the server works on now (test networks only with TOKEN_CREATOR_TESTNETS=on). */
 const inUse = (chain: string) => tcChain(chain) !== null;
@@ -39,6 +41,8 @@ export async function tokenCreatorRound(): Promise<{ found: number; verified: nu
   let verified = 0;
   if (chains.length === 0) return { found, verified, errors };
   try {
+    // Tokens created before explorer verification was turned on get it too (one cheap update; none left after that).
+    if (explorerVerifyOn()) await requeueExplorer();
     verified = await verificationRound();
   } catch {
     errors.push("verification round failed");

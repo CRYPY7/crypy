@@ -9,6 +9,7 @@ import { tcChain, tcChainKeys, tcClient } from "./networks";
 import templates from "./templates.generated.json";
 import sourceBundle from "./sources.generated.json";
 import { type CreatedToken, dueForVerification, updateVerification } from "./store";
+import { explorerVerifyOn } from "./view";
 
 /**
  * Automatic source verification of created tokens. Each template is fixed, so CRYPY already has the exact sources and
@@ -17,8 +18,12 @@ import { type CreatedToken, dueForVerification, updateVerification } from "./sto
  *  - Etherscan API V2 (Etherscan and BscScan): only with TOKEN_CREATOR_EXPLORER_VERIFY=on and an ETHERSCAN_API_KEY,
  *    which stay off until the owner confirms Etherscan's terms allow it.
  * Every attempt first asks whether the token is already verified (explorers often match identical code by themselves).
- * Failed attempts are retried with growing waits (explorers need the block indexed first); after 24 hours of failures
- * a token is marked "failed" and listed for the owner. Status is only "verified" once the service itself says so.
+ * Failed attempts are retried with growing waits (explorers need the block indexed first); after 24 hours and at least
+ * MIN_ATTEMPTS attempts a token is marked "failed" and listed for the owner. Status is only "verified" once the service
+ * itself shows the source: Sourcify's contract lookup, or Etherscan's getsourcecode (a submission's "Pass" or
+ * "Already Verified" alone is never enough).
+ * Tokens created while explorer verification was off are queued again once it is turned on (store.requeueExplorer,
+ * called by the worker), so earlier tokens get the same check.
  */
 
 const TEMPLATE_BY_KIND: Record<TokenKind, keyof typeof templates.templates> = {
@@ -26,6 +31,8 @@ const TEMPLATE_BY_KIND: Record<TokenKind, keyof typeof templates.templates> = {
   tax: "CRYPY_TAX_V1",
 };
 const GIVE_UP_MS = 24 * 3_600_000;
+/** Attempts before giving up, so a token queued again long after it was created still gets a fair number of tries. */
+export const MIN_ATTEMPTS = 12;
 const TIMEOUT_MS = 20_000;
 const SOURCIFY = "https://sourcify.dev/server";
 const ETHERSCAN = "https://api.etherscan.io/v2/api";
@@ -141,19 +148,33 @@ async function etherscan(chainId: number, params: Record<string, string>, post: 
   return (await response.json()) as EtherscanAnswer;
 }
 
-/** "verified", "pending" (job still running), or "missing" (submit again). */
-async function etherscanCheck(chainId: number, guid: string): Promise<"verified" | "pending" | "missing"> {
+/**
+ * Whether the explorer shows the token's source code now (getsourcecode): the only answer that makes it "verified".
+ * An empty SourceCode means not verified. An error answer (bad key, network not on the key's plan) throws.
+ */
+export async function etherscanSourceStatus(chainId: number, token: string): Promise<"verified" | "missing"> {
+  const answer = await etherscan(
+    chainId,
+    { module: "contract", action: "getsourcecode", address: getAddress(token) },
+    false,
+  );
+  if (String(answer.status) !== "1" || !Array.isArray(answer.result))
+    throw new Error("etherscan getsourcecode refused");
+  const first = answer.result[0] as { SourceCode?: unknown } | undefined;
+  return typeof first?.SourceCode === "string" && first.SourceCode.trim().length > 0 ? "verified" : "missing";
+}
+
+/** "pending" (job still running), "done" (passed or already verified: confirm with getsourcecode), or "missing". */
+async function etherscanCheck(chainId: number, guid: string): Promise<"done" | "pending" | "missing"> {
   const answer = await etherscan(chainId, { module: "contract", action: "checkverifystatus", guid }, false);
   const result = String(answer.result ?? "");
-  if (/^Pass|Already Verified/i.test(result)) return "verified";
+  if (/^Pass|Already Verified/i.test(result)) return "done";
   if (/Pending|queue/i.test(result)) return "pending";
   return "missing";
 }
 
-async function etherscanSubmit(
-  chainId: number,
-  row: CreatedToken,
-): Promise<{ guid: string | null; verified: boolean }> {
+/** Sends the source; returns the job id, or null when the explorer says it is already verified (checked next round). */
+async function etherscanSubmit(chainId: number, row: CreatedToken): Promise<string | null> {
   const kind = row.kind as TokenKind;
   const args = await constructorArgs(row);
   if (args === null) throw new Error("constructor arguments unreadable");
@@ -172,8 +193,8 @@ async function etherscanSubmit(
     true,
   );
   const result = String(answer.result ?? "");
-  if (/already verified/i.test(result)) return { guid: null, verified: true };
-  if (String(answer.status) === "1" && /^[A-Za-z0-9]{10,80}$/.test(result)) return { guid: result, verified: false };
+  if (/already verified/i.test(result)) return null;
+  if (String(answer.status) === "1" && /^[A-Za-z0-9]{10,80}$/.test(result)) return result;
   throw new Error("etherscan refused the submission");
 }
 
@@ -211,17 +232,21 @@ export async function verifyOne(row: CreatedToken, now = new Date()): Promise<vo
     }
   }
 
-  const explorerOn = serverEnv.TOKEN_CREATOR_EXPLORER_VERIFY === "on" && Boolean(serverEnv.ETHERSCAN_API_KEY);
+  const explorerOn = explorerVerifyOn();
   if (explorerOn && (explorer === "pending" || explorer === "submitted")) {
     try {
-      const status = guid ? await etherscanCheck(chain.evmChainId, guid) : "missing";
-      if (status === "verified") {
+      if ((await etherscanSourceStatus(chain.evmChainId, row.token)) === "verified") {
         explorer = "verified";
         guid = null;
-      } else if (status === "missing") {
-        const submitted = await etherscanSubmit(chain.evmChainId, row);
-        explorer = submitted.verified ? "verified" : "submitted";
-        guid = submitted.guid;
+      } else if (guid) {
+        const job = await etherscanCheck(chain.evmChainId, guid);
+        // Passed, but getsourcecode doesn't show it yet: look again next round (and send again if it never shows).
+        if (job === "done") guid = null;
+        else if (job === "missing") guid = await etherscanSubmit(chain.evmChainId, row);
+        explorer = "submitted";
+      } else {
+        guid = await etherscanSubmit(chain.evmChainId, row);
+        explorer = "submitted";
       }
     } catch (error) {
       lastError = lastError ?? reasonOf(error);
@@ -230,7 +255,7 @@ export async function verifyOne(row: CreatedToken, now = new Date()): Promise<vo
 
   const open = sourcify === "pending" || (explorerOn && (explorer === "pending" || explorer === "submitted"));
   const attempts = row.attempts + 1;
-  const expired = now.getTime() - row.createdAt.getTime() > GIVE_UP_MS;
+  const expired = now.getTime() - row.createdAt.getTime() > GIVE_UP_MS && attempts >= MIN_ATTEMPTS;
   if (open && expired) {
     await updateVerification(row.chain, row.token, {
       sourcify: sourcify === "pending" ? "failed" : sourcify,

@@ -1,7 +1,13 @@
 import "server-only";
 import { serverEnv } from "@/server/env";
-import { tcChain } from "./networks";
+import { getAddress } from "viem";
+import { tcChain, tcExplorerLink } from "./networks";
 import type { CreatedToken } from "./store";
+
+/** Explorer (Etherscan / BscScan) verification is on: the setting and a key. */
+export function explorerVerifyOn(): boolean {
+  return serverEnv.TOKEN_CREATOR_EXPLORER_VERIFY === "on" && Boolean(serverEnv.ETHERSCAN_API_KEY);
+}
 
 /** A created token as pages and APIs show it (JSON-safe; addresses checksummed by the page). */
 export interface CreatedTokenView {
@@ -19,14 +25,17 @@ export interface CreatedTokenView {
     /** null: explorer verification is off on this server. */
     explorer: "pending" | "verified" | "failed" | null;
     explorerName: string;
+    /** The token's page on Sourcify (shown as a link only once Sourcify says "verified"). */
+    sourcifyUrl: string;
+    /** The token's code tab on the explorer (BscScan, Etherscan …); "" on an unknown network. */
+    explorerUrl: string;
   };
 }
 
 export function viewOf(row: CreatedToken): CreatedTokenView {
   const chain = tcChain(row.chain);
-  const explorerOn = serverEnv.TOKEN_CREATOR_EXPLORER_VERIFY === "on" && Boolean(serverEnv.ETHERSCAN_API_KEY);
   const explorer =
-    !explorerOn || row.explorer === "off"
+    !explorerVerifyOn() || row.explorer === "off"
       ? null
       : row.explorer === "verified"
         ? "verified"
@@ -47,6 +56,8 @@ export function viewOf(row: CreatedToken): CreatedTokenView {
       sourcify: row.sourcify === "verified" ? "verified" : row.sourcify === "failed" ? "failed" : "pending",
       explorer,
       explorerName: chain?.explorer.name ?? "",
+      sourcifyUrl: chain ? `https://repo.sourcify.dev/${chain.evmChainId}/${getAddress(row.token)}` : "",
+      explorerUrl: chain ? `${tcExplorerLink(chain, "address", getAddress(row.token))}#code` : "",
     },
   };
 }

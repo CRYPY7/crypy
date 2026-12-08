@@ -108,6 +108,21 @@ export async function updateVerification(
     .where(and(eq(createdTokens.chain, chain), eq(createdTokens.token, token.toLowerCase())));
 }
 
+/**
+ * Queues explorer verification for tokens saved while it was off (explorer "off"), once the owner turns it on: they
+ * become "pending" with a fresh attempt count, due now. Returns how many were queued. Rows already pending, submitted,
+ * verified or failed are left alone.
+ */
+export async function requeueExplorer(options: { db?: Db; now?: Date } = {}): Promise<number> {
+  const db = options.db ?? (await getDb());
+  const queued = await db
+    .update(createdTokens)
+    .set({ explorer: "pending", explorerGuid: null, attempts: 0, nextTryAt: options.now ?? new Date() })
+    .where(eq(createdTokens.explorer, "off"))
+    .returning({ token: createdTokens.token });
+  return queued.length;
+}
+
 /** Verifications that kept failing for 24 hours (admin page). */
 export async function failedVerifications(limit = 50, options: { db?: Db } = {}) {
   const db = options.db ?? (await getDb());

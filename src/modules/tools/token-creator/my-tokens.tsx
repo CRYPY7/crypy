@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { shortenId } from "@/lib/format/amount";
 import { cn } from "@/lib/utils";
+import { fill } from "@/modules/tools/shared/ui";
 import { useWallet } from "@/wallets/wallet-root";
 import type { MineStrings } from "./strings";
 
@@ -17,7 +18,38 @@ interface MineToken {
   createdAt: string;
   name: string;
   symbol: string;
-  verification: { sourcify: "pending" | "verified" | "failed" };
+  verification: {
+    sourcify: VerifyState;
+    /** null: CRYPY doesn't submit to the explorer on this server, so it claims nothing about it. */
+    explorer: VerifyState | null;
+    explorerName: string;
+    sourcifyUrl: string;
+    explorerUrl: string;
+  };
+}
+
+type VerifyState = "pending" | "verified" | "failed";
+
+/** One service's status; linked to that service's page only once it says "verified". */
+function VerifyLine({ state, text, link }: { state: VerifyState; text: string; link: string }) {
+  const Icon = state === "verified" ? Check : state === "failed" ? X : Clock;
+  return (
+    <span
+      className={cn(
+        "flex items-center gap-1.5",
+        state === "verified" ? "text-low" : state === "failed" ? "text-high" : "text-muted-foreground",
+      )}
+    >
+      <Icon aria-hidden="true" className="size-4" />
+      {state === "verified" && link ? (
+        <a href={link} target="_blank" rel="noopener noreferrer" className="hover:underline">
+          {text}
+        </a>
+      ) : (
+        text
+      )}
+    </span>
+  );
 }
 
 type Load = { status: "idle" } | { status: "loading" } | { status: "error" } | { status: "done"; tokens: MineToken[] };
@@ -127,8 +159,7 @@ export function MyTokens({
           </thead>
           <tbody>
             {load.tokens.map((token) => {
-              const v = token.verification.sourcify;
-              const Icon = v === "verified" ? Check : v === "failed" ? X : Clock;
+              const v = token.verification;
               return (
                 <tr key={`${token.chain}-${token.token}`} className="border-b last:border-b-0">
                   <td className="px-4 py-3">
@@ -143,15 +174,16 @@ export function MyTokens({
                   <td className="px-4 py-3">
                     {Number.isNaN(new Date(token.createdAt).getTime()) ? "—" : date.format(new Date(token.createdAt))}
                   </td>
-                  <td className="px-4 py-3">
-                    <span
-                      className={cn(
-                        "flex items-center gap-1.5",
-                        v === "verified" ? "text-low" : v === "failed" ? "text-high" : "text-muted-foreground",
+                  <td className="px-4 py-3" data-testid="tc-mine-verification">
+                    <span className="flex flex-col gap-1">
+                      <VerifyLine state={v.sourcify} text={s[v.sourcify]} link={v.sourcifyUrl} />
+                      {v.explorer && v.explorerName && (
+                        <VerifyLine
+                          state={v.explorer}
+                          text={fill(s.explorer[v.explorer], { explorer: v.explorerName })}
+                          link={v.explorerUrl}
+                        />
                       )}
-                    >
-                      <Icon aria-hidden="true" className="size-4" />
-                      {s[v]}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-end">

@@ -5,7 +5,7 @@ import { after } from "next/server";
 import { locale as localeParam } from "next/root-params";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
-import { Check, Clock, ExternalLink, X } from "lucide-react";
+import { Check, Clock, ExternalLink, Minus, X } from "lucide-react";
 import { getAddress } from "viem";
 import { AutoRefresh } from "@/components/entity/auto-refresh";
 import { CopyButton } from "@/components/entity/copy-button";
@@ -160,7 +160,6 @@ async function DoneContent({ params }: Props) {
   if (verifying) after(() => verifyIfDue(row));
   const lockBase = lockFor(chain.key) ? localePath(locale, "/token-lock/new") : null;
   const trust = t.raw("tools.token-creator.trust") as TrustStrings;
-  const sourcifyLink = `https://repo.sourcify.dev/${chain.evmChainId}/${token}`;
 
   return (
     <div className="flex flex-col gap-6">
@@ -322,11 +321,20 @@ async function DoneContent({ params }: Props) {
                 name={s.verification.sourcify}
                 state={view.verification.sourcify}
                 s={s}
-                link={view.verification.sourcify === "verified" ? sourcifyLink : null}
+                link={view.verification.sourcify === "verified" ? view.verification.sourcifyUrl : null}
               />
-              {view.verification.explorer && (
-                <VerifyRow name={view.verification.explorerName} state={view.verification.explorer} s={s} link={null} />
-              )}
+              {/* The explorer separately: "verified" only once its getsourcecode shows the source; when CRYPY doesn't
+                  submit there (setting off), it says so and links the explorer's code tab to check yourself. */}
+              <VerifyRow
+                name={view.verification.explorerName}
+                state={view.verification.explorer ?? "off"}
+                s={s}
+                link={
+                  view.verification.explorer === null || view.verification.explorer === "verified"
+                    ? view.verification.explorerUrl
+                    : null
+                }
+              />
               {chain.testnet && (
                 <VerifyRow
                   name={t("tools.token-creator.testnets.madeWith")}
@@ -387,11 +395,11 @@ function VerifyRow({
   link,
 }: {
   name: string;
-  state: "pending" | "verified" | "failed";
+  state: "pending" | "verified" | "failed" | "off";
   s: DoneStrings;
   link: string | null;
 }) {
-  const Icon = state === "verified" ? Check : state === "failed" ? X : Clock;
+  const Icon = state === "verified" ? Check : state === "failed" ? X : state === "off" ? Minus : Clock;
   return (
     <li className="flex flex-wrap items-center justify-between gap-2">
       <span className="font-medium">{name}</span>
@@ -412,7 +420,11 @@ function VerifyRow({
           )}
         >
           <Icon aria-hidden="true" className="size-3.5" />
-          {state === "failed" ? s.verification.failedChip : s.verification[state]}
+          {state === "failed"
+            ? s.verification.failedChip
+            : state === "off"
+              ? s.verification.notChecked
+              : s.verification[state]}
         </span>
       </span>
     </li>

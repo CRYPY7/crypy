@@ -1792,7 +1792,7 @@
       "create": {
         "metaTitle": "创建代币",
         "title": "创建您的代币",
-        "intro": "开源、已验证的合约。三个简单步骤。在您于自己的钱包中确认之前，不会发送任何内容。",
+        "intro": "开源合约，已在 Sourcify 验证。三个简单步骤。在您于自己的钱包中确认之前，不会发送任何内容。",
         "steps": {
           "label": "步骤",
           "details": "基本信息",
@@ -2135,9 +2135,9 @@
         "how": {
           "title": "工作原理",
           "s1": "您填写基本信息并选择功能。",
-          "s2": "您的钱包使用我们已验证的模板创建代币。",
+          "s2": "您的钱包使用我们的模板创建代币，其源代码公开在 Sourcify 上。",
           "s2Audited": "您的钱包使用我们经过审计的模板创建代币。",
-          "s3": "其源代码会在几分钟内公开验证。"
+          "s3": "其源代码会在几分钟内在 Sourcify 上完成验证。"
         },
         "buyers": {
           "title": "买家会看到什么",
@@ -2193,7 +2193,8 @@
           "verified": "已验证",
           "failed": "未完成；CRYPY 团队会进行处理",
           "view": "查看",
-          "failedChip": "未完成"
+          "failedChip": "未完成",
+          "notChecked": "CRYPY 未检查"
         },
         "next": {
           "title": "后续步骤",
@@ -2288,9 +2289,14 @@
         },
         "standard": "标准",
         "tax": "带税",
-        "verified": "已验证",
-        "pending": "进行中",
-        "failed": "未验证",
+        "verified": "已在 Sourcify 验证",
+        "pending": "Sourcify：进行中",
+        "failed": "Sourcify：未验证",
+        "explorer": {
+          "verified": "已在 {explorer} 验证",
+          "pending": "{explorer}：进行中",
+          "failed": "{explorer}：未验证"
+        },
         "open": "详情",
         "unnamed": "未命名代币"
       },
@@ -2356,7 +2362,7 @@
           "link": "阅读报告"
         },
         "verified": {
-          "title": "源代码已验证",
+          "title": "源代码已在 Sourcify 验证",
           "text": "在 Sourcify 上公开",
           "link": "查看"
         },
@@ -2374,7 +2380,7 @@
         },
         "compact": {
           "label": "您可以自己核实的内容",
-          "verified": "已验证的源代码",
+          "verified": "已在 Sourcify 验证",
           "oz": "OpenZeppelin v5",
           "custody": "非托管",
           "timelock": "费用变更需等待 48 小时"

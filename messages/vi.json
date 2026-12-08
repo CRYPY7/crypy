@@ -1792,7 +1792,7 @@
       "create": {
         "metaTitle": "Tạo token",
         "title": "Tạo token của bạn",
-        "intro": "Hợp đồng mã nguồn mở, đã xác minh. Ba bước ngắn. Không có gì được gửi đi cho đến khi bạn xác nhận trong chính ví của mình.",
+        "intro": "Hợp đồng mã nguồn mở, đã xác minh trên Sourcify. Ba bước ngắn. Không có gì được gửi đi cho đến khi bạn xác nhận trong chính ví của mình.",
         "steps": {
           "label": "Các bước",
           "details": "Thông tin",
@@ -2135,9 +2135,9 @@
         "how": {
           "title": "Cách hoạt động",
           "s1": "Bạn điền thông tin và chọn tính năng.",
-          "s2": "Ví của bạn tạo token từ mẫu đã xác minh của chúng tôi.",
+          "s2": "Ví của bạn tạo token từ mẫu của chúng tôi, có mã nguồn trên Sourcify.",
           "s2Audited": "Ví của bạn tạo token từ mẫu đã được kiểm toán của chúng tôi.",
-          "s3": "Mã nguồn của token được xác minh công khai trong vài phút."
+          "s3": "Mã nguồn của token được xác minh trên Sourcify trong vài phút."
         },
         "buyers": {
           "title": "Người mua sẽ thấy gì",
@@ -2193,7 +2193,8 @@
           "verified": "Đã xác minh",
           "failed": "Chưa hoàn tất; đội ngũ CRYPY sẽ xem xét",
           "view": "Xem",
-          "failedChip": "Chưa hoàn tất"
+          "failedChip": "Chưa hoàn tất",
+          "notChecked": "CRYPY không kiểm tra"
         },
         "next": {
           "title": "Các bước tiếp theo",
@@ -2288,9 +2289,14 @@
         },
         "standard": "Tiêu chuẩn",
         "tax": "Có thuế",
-        "verified": "Đã xác minh",
-        "pending": "Đang xử lý",
-        "failed": "Chưa xác minh",
+        "verified": "Đã xác minh trên Sourcify",
+        "pending": "Sourcify: đang xử lý",
+        "failed": "Sourcify: chưa xác minh",
+        "explorer": {
+          "verified": "Đã xác minh trên {explorer}",
+          "pending": "{explorer}: đang xử lý",
+          "failed": "{explorer}: chưa xác minh"
+        },
         "open": "Chi tiết",
         "unnamed": "Token chưa đặt tên"
       },
@@ -2356,7 +2362,7 @@
           "link": "Đọc các báo cáo"
         },
         "verified": {
-          "title": "Mã nguồn đã xác minh",
+          "title": "Mã nguồn đã xác minh trên Sourcify",
           "text": "Công khai trên Sourcify",
           "link": "Xem"
         },
@@ -2374,7 +2380,7 @@
         },
         "compact": {
           "label": "Những gì bạn có thể tự kiểm tra",
-          "verified": "Mã nguồn đã xác minh",
+          "verified": "Đã xác minh trên Sourcify",
           "oz": "OpenZeppelin v5",
           "custody": "Phi lưu ký",
           "timelock": "Thay đổi phí phải chờ 48 giờ"

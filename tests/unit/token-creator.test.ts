@@ -339,7 +339,7 @@ describe("created tokens store", () => {
     expect(await store.createdBy(ME)).toHaveLength(1);
     expect(await store.createdBy(OTHER)).toHaveLength(0);
     const view = viewOf(saved);
-    expect(view.verification).toEqual({ sourcify: "pending", explorer: null, explorerName: "BscScan" });
+    expect(view.verification).toMatchObject({ sourcify: "pending", explorer: null, explorerName: "BscScan" });
     // Due for verification a minute after it was seen, not before.
     expect(await store.dueForVerification(5, { now })).toHaveLength(0);
     expect(await store.dueForVerification(5, { now: new Date(now.getTime() + 61_000) })).toHaveLength(1);
