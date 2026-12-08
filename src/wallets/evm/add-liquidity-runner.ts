@@ -19,7 +19,15 @@ import {
   readContracts,
   sendTransaction,
 } from "wagmi/actions";
-import { decodeEventLog, erc20Abi, getAddress, parseAbi, zeroAddress } from "viem";
+import {
+  BaseError,
+  ContractFunctionZeroDataError,
+  decodeEventLog,
+  erc20Abi,
+  getAddress,
+  parseAbi,
+  zeroAddress,
+} from "viem";
 import { sanitizeTokenText } from "@/lib/chains/sanitize";
 import type {
   CreateFailure,
@@ -191,14 +199,24 @@ async function allowances(config: Config, order: LiquidityOrder) {
   return { token: r[0], pair: route.native ? null : r[1], route };
 }
 
-async function lpBalanceOf(config: Config, order: LiquidityOrder): Promise<bigint> {
-  return readContract(config, {
-    chainId: order.chainId as ChainId,
-    address: routeOf(order).pool,
-    abi: erc20Abi,
-    functionName: "balanceOf",
-    args: [getAddress(order.account)],
-  });
+/**
+ * The wallet's LP tokens of the pool. A pool that doesn't exist yet (the first deposit creates it) has no code, so the
+ * read answers nothing: that is 0 LP tokens, not a network failure (found on a BNB Chain fork: every new pool failed
+ * with "The network couldn't be read just now").
+ */
+export async function lpBalanceOf(config: Config, order: LiquidityOrder): Promise<bigint> {
+  try {
+    return await readContract(config, {
+      chainId: order.chainId as ChainId,
+      address: routeOf(order).pool,
+      abi: erc20Abi,
+      functionName: "balanceOf",
+      args: [getAddress(order.account)],
+    });
+  } catch (error) {
+    if (error instanceof BaseError && error.walk((e) => e instanceof ContractFunctionZeroDataError)) return 0n;
+    throw error;
+  }
 }
 
 export async function previewAddLiquidity(config: Config, order: LiquidityOrder): Promise<LiquidityPreview> {
