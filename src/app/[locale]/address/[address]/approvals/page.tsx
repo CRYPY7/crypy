@@ -92,7 +92,12 @@ async function ApprovalsContent({
     return <DailyLimitNotice locale={locale} tier={check.tier} perDay={check.perDay} hours={check.hours} />;
 
   const scope = await chainScopeFor(result.address, "approvals", query.chains, plan.limits);
-  const report = await observe("approvals", () => cachedApprovals(result.address, scope.scan), classifyApprovals);
+  // Owner decision 2026-12-08: the full-history search is Pro only, decided here on the server from the plan.
+  const report = await observe(
+    "approvals",
+    () => cachedApprovals(result.address, scope.scan, "page", plan.limits.fullApprovalHistory),
+    classifyApprovals,
+  );
   const basePath = localePath(locale, `/address/${result.address}`);
   const links = result.lookups.flatMap((lookup) => {
     const chain = getChain(lookup.chain);

@@ -1,3 +1,5 @@
+import type { FullHistoryCoverage } from "./full-history";
+
 /**
  * Token approvals of one wallet on one chain (M6). Family-neutral facts: a chain-family adapter supplies them,
  * lib/approvals/evaluate.ts turns them into risks. Every allowance here was read on-chain; outside sources (GoPlus)
@@ -53,7 +55,7 @@ export interface ApprovalFact {
   /** Last time this approval changed, when known (GoPlus or recent logs). */
   lastChange: { at: number | null; tx: string | null } | null;
   /** How CRYPY found it. */
-  foundBy: ("goplus" | "known-spenders" | "recent-logs" | "permit2" | "history")[];
+  foundBy: ("goplus" | "known-spenders" | "recent-logs" | "permit2" | "history" | "full-history")[];
 }
 
 export interface ApprovalsFacts {
@@ -63,7 +65,13 @@ export interface ApprovalsFacts {
   checkedAt: number;
   approvals: ApprovalFact[];
   /** Which discovery sources answered this time. */
-  sources: { goplus: "ok" | "partial" | "unavailable"; recentLogs: boolean; knownSpenders: boolean };
+  sources: {
+    goplus: "ok" | "partial" | "unavailable";
+    recentLogs: boolean;
+    knownSpenders: boolean;
+    /** The full-history search (Pro; lib/approvals/full-history.ts). Missing in reports saved before 2026-12-08. */
+    fullHistory?: FullHistoryCoverage;
+  };
   /** R4: time each step took, in ms (diagnostics; read by the speed script). */
   steps?: Record<string, number>;
 }

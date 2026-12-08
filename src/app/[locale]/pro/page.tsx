@@ -53,6 +53,7 @@ const GROUPS: { id: "checks" | "scanning" | "tracking" | "exports"; rows: (keyof
       "morePools",
       "scamClones",
       "approvalHistoriesPerDay",
+      "fullApprovalHistory",
       "txPreviewsPerDay",
       "contractReadsPerDay",
       "blockLookupsPerDay",

@@ -482,6 +482,8 @@ export interface ChainFamilyAdapter {
     priority?: "page" | "portfolio" | "background",
     /** Approval history leads (places to look), read on-chain like the others. */
     leads?: Promise<ApprovalLead[]>,
+    /** Pro only (the caller checks the plan): also search the wallet's whole approval history. */
+    fullHistory?: boolean,
   ): Promise<ApprovalsFacts>;
   /**
    * The wallet's transfers on this chain, newest first (M7). `before`: continue from this block (inclusive), or null

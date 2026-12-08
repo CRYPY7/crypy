@@ -15,6 +15,8 @@ export type SavedKind =
   | "balances"
   | "activity"
   | "approvals"
+  /** Pro approvals lists with the full-history search (kept apart so free lists never show what only it found). */
+  | "approvals-full"
   | "token-security"
   | "gas"
   | "transaction"
@@ -39,6 +41,7 @@ export const MAX_AGE_MS: Record<SavedKind, number> = {
   balances: 7 * DAY,
   activity: 7 * DAY,
   approvals: 6 * HOUR,
+  "approvals-full": 6 * HOUR,
   "token-security": 6 * HOUR,
   gas: 10 * 60_000,
   /** Only confirmed transactions are saved, and those don't change (only the confirmation count grows). */

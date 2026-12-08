@@ -96,8 +96,8 @@ export const evmAdapter: ChainFamilyAdapter = {
   },
 
   /** Approvals: GoPlus leads plus CRYPY's own checks, every allowance re-read on-chain (approvals.ts). */
-  getApprovals(chain, owner, heldTokens, priority, leads) {
-    return getEvmApprovals(chain, owner, heldTokens, priority, leads);
+  getApprovals(chain, owner, heldTokens, priority, leads, fullHistory) {
+    return getEvmApprovals(chain, owner, heldTokens, priority, leads, fullHistory);
   },
 
   /** Activity: Alchemy's transfer history (free plan), or the last few hours from the chain without it (activity.ts). */

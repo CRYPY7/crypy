@@ -15,6 +15,7 @@ import type { TokenDetails } from "@/server/tokens/registry";
 import { pricesFor } from "@/server/tokens/prices";
 import { getEvmClient } from "./providers";
 import { dexDeployments } from "./security/dex-registry";
+import { type FullHistoryResult, fullHistoryApprovals } from "./approval-logs";
 
 /**
  * A wallet's approvals on one EVM chain.
@@ -27,7 +28,9 @@ import { dexDeployments } from "./security/dex-registry";
  *   - apps' allowances inside Permit2 for tokens approved to Permit2;
  *   - the wallet's Approval events of the last few hours for the tokens it holds (free nodes only search events by
  *     contract address, so events for other contracts come from GoPlus);
- *   - what the wallet's approval history found (saved when someone reads it; server/approval-history).
+ *   - what the wallet's approval history found (saved when someone reads it; server/approval-history);
+ *   - Pro only (owner decision 2026-12-08): every Approval event the wallet ever emitted, from Alchemy's eth_getLogs
+ *     on Pay As You Go (approval-logs.ts). The page says how far back it searched.
  * Single NFT items (ERC-721 approve, F-041) come from GoPlus's NFT lists and the approval history; each is shown only
  * while the wallet still owns the item and the item's approved address is still the spender.
  * Then every allowance is read again on-chain at one block, and only non-zero ones are kept. The page says the list
@@ -64,6 +67,8 @@ const GOPLUS_MS = 16_000;
 const GOPLUS_PORTFOLIO_MS = 40_000;
 /** Recent Approval events: 0.1–2.5 s on most public nodes; some BNB Chain nodes take 5 s or more for big wallets. */
 const RECENT_MS = 4_000;
+/** Full-history search (Pro): one to a few Alchemy searches of up to 12 s each, side by side with GoPlus. */
+const FULL_MS = 15_000;
 
 const nftAbi = parseAbi([
   "function isApprovedForAll(address owner, address operator) view returns (bool)",
@@ -98,6 +103,8 @@ export async function getEvmApprovals(
   heldTokensInput: string[] | Promise<string[]>,
   priority: GoPlusPriority = "page",
   leadsInput: Promise<ApprovalLead[]> = Promise.resolve([]),
+  /** Pro only: the caller checks the plan (services/approvals.ts). */
+  fullHistory = false,
 ): Promise<ApprovalsFacts> {
   const client = getEvmClient(chain);
   const wallet = getAddress(owner);
@@ -144,7 +151,7 @@ export async function getEvmApprovals(
   };
 
   // 1. Leads: GoPlus and recent events, side by side.
-  const [goplus, recent] = await Promise.all([
+  const [goplus, recent, full] = await Promise.all([
     goplusRequest,
     // A supplementary source: a slow node must not hold the page up (the page then says events weren't searched).
     timed(
@@ -154,7 +161,27 @@ export async function getEvmApprovals(
         items: [],
       }),
     ),
+    fullHistory
+      ? timed(
+          "full",
+          withTimeout<FullHistoryResult>(fullHistoryApprovals(chain, wallet, block), FULL_MS, {
+            coverage: { status: "unavailable" },
+            leads: [],
+          }),
+        )
+      : Promise.resolve<FullHistoryResult>({ coverage: { status: "pro-only" }, leads: [] }),
   ]);
+  for (const l of full.leads)
+    add(
+      {
+        kind: l.kind,
+        token: l.token,
+        spender: l.spender,
+        ...(l.tokenId ? { tokenId: l.tokenId } : {}),
+        logAt: { block: l.block, tx: l.tx },
+      },
+      "full-history",
+    );
   if (goplus.status !== "unavailable") for (const lead of goplus.leads) add({ ...lead, lead }, "goplus");
   for (const r of recent.items) add(r, "recent-logs");
   for (const l of historyLeads.slice(0, MAX_HISTORY_LEADS)) {
@@ -446,7 +473,12 @@ export async function getEvmApprovals(
     block: block.toString(),
     checkedAt: Date.now(),
     approvals,
-    sources: { goplus: goplus.status, recentLogs: recent.read, knownSpenders: held.length > 0 },
+    sources: {
+      goplus: goplus.status,
+      recentLogs: recent.read,
+      knownSpenders: held.length > 0,
+      fullHistory: full.coverage,
+    },
     steps: { ...steps, total: Date.now() - started },
   };
 }

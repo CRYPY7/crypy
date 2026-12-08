@@ -87,6 +87,11 @@ export interface Limits {
   snapshotsPerDay: number;
   /** Approval histories a day. */
   approvalHistoriesPerDay: number;
+  /**
+   * Approvals list: also search the wallet's whole approval history (Alchemy eth_getLogs; owner decision 2026-12-08,
+   * Pro only). Others get GoPlus, popular apps and the last few hours' events. Enforced on the server.
+   */
+  fullApprovalHistory: boolean;
   /** Full holder lists without spending credits (others see the 50 largest holders, or unlock with credits). */
   fullHolderLists: boolean;
 }
@@ -110,6 +115,7 @@ export const LIMITS: Record<Tier, Limits> = {
     pastScans: false,
     snapshotsPerDay: 0,
     approvalHistoriesPerDay: 1,
+    fullApprovalHistory: false,
     fullHolderLists: false,
     deepChecksPerDay: 5,
     extraChains: 0,
@@ -148,6 +154,7 @@ export const LIMITS: Record<Tier, Limits> = {
     pastScans: false,
     snapshotsPerDay: 1,
     approvalHistoriesPerDay: 3,
+    fullApprovalHistory: false,
     fullHolderLists: false,
     deepChecksPerDay: 15,
     extraChains: 1,
@@ -186,6 +193,7 @@ export const LIMITS: Record<Tier, Limits> = {
     pastScans: true,
     snapshotsPerDay: 10,
     approvalHistoriesPerDay: 30,
+    fullApprovalHistory: true,
     fullHolderLists: true,
     deepChecksPerDay: 1000,
     extraChains: Infinity,

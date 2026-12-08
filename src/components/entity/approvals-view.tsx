@@ -163,6 +163,15 @@ export function ApprovalsView({
   const recentSkipped = report.chains
     .filter((c) => c.sources.knownSpenders && !c.sources.recentLogs)
     .map((c) => c.chain);
+  // Owner decision 2026-12-08: say how far back the list searched (Pro: the full history; others: the usual checks).
+  const fullOf = (status: string) =>
+    report.chains.filter((c) => c.sources.fullHistory?.status === status).map((c) => c.chain);
+  const fullComplete = fullOf("complete");
+  const fullUnavailable = fullOf("unavailable");
+  const fullProOnly = fullOf("pro-only");
+  const fullPartial = report.chains.flatMap((c) =>
+    c.sources.fullHistory?.status === "partial" ? [{ chain: c.chain, block: c.sources.fullHistory.fromBlock }] : [],
+  );
 
   return (
     <div className="flex flex-col gap-5">
@@ -212,6 +221,29 @@ export function ApprovalsView({
       {recentSkipped.length > 0 && (
         <p role="note" className="rounded-xl border p-4 text-sm text-muted-foreground">
           {fill(s.recentSkipped!, { chains: chainNames(recentSkipped) })}
+        </p>
+      )}
+      {fullComplete.length > 0 && (
+        <p role="note" data-testid="full-history" className="rounded-xl border p-4 text-sm text-muted-foreground">
+          {fill(s.fullComplete!, { chains: chainNames(fullComplete) })}
+        </p>
+      )}
+      {fullPartial.map((p) => (
+        <p key={p.chain} role="note" className="rounded-xl border p-4 text-sm text-muted-foreground">
+          {fill(s.fullPartial!, {
+            chain: chainInfo(p.chain)?.name ?? p.chain,
+            block: Number(p.block).toLocaleString(locale),
+          })}
+        </p>
+      ))}
+      {fullUnavailable.length > 0 && (
+        <p role="note" className="rounded-xl border p-4 text-sm text-muted-foreground">
+          {fill(s.fullUnavailable!, { chains: chainNames(fullUnavailable) })}
+        </p>
+      )}
+      {fullProOnly.length > 0 && (
+        <p role="note" data-testid="full-history-pro" className="rounded-xl border p-4 text-sm text-muted-foreground">
+          {s.fullProOnly}
         </p>
       )}
       {goplusDown.length > 0 && (

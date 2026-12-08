@@ -41,13 +41,18 @@ export const approvalsTag = (owner: string) => `approvals:${owner.toLowerCase()}
  * Approvals on every live chain with the `approvals` capability. `priority` "portfolio" (Portfolio badges) or
  * "background" lets page reports go first for GoPlus's free capacity. Held tokens come from the (cached) balance overview
  * so common spenders are checked for each. Cached briefly: approvals change when the user revokes.
+ * `fullHistory`: Pro only (plan limit `fullApprovalHistory`, checked by the caller on the server): also search the
+ * wallet's whole approval history. Its results are cached and saved apart, so a free list never shows what only the
+ * Pro search found.
  */
 export async function cachedApprovals(
   owner: string,
   only?: readonly string[],
   priority: GoPlusPriority = "page",
+  fullHistory = false,
 ): Promise<ApprovalsReport> {
   "use cache";
+  const savedKind = fullHistory ? "approvals-full" : "approvals";
   // Cleared when the wallet's approval history finishes, so the leads it saved are read at once.
   cacheTag(approvalsTag(owner));
   const targets = liveChains.filter((chain) => chain.capabilities.approvals && (!only || only.includes(chain.key)));
@@ -57,7 +62,7 @@ export async function cachedApprovals(
   const results = await Promise.all(
     targets.map((chain) =>
       freshOrSaved<ChainApprovals>(
-        `approvals|${owner.toLowerCase()}|${chain.key}`,
+        `${savedKind}|${owner.toLowerCase()}|${chain.key}`,
         async () => {
           const adapter = registry.adapters.find((a) => a.family === chain.family);
           if (!adapter?.getApprovals) throw new Error("Approvals not supported");
@@ -88,7 +93,7 @@ export async function cachedApprovals(
           const leads = readSavedOne<{ leads: ApprovalLead[] }>("approval-leads", owner, chain.key)
             .then((saved) => saved?.data.leads ?? [])
             .catch(() => [] as ApprovalLead[]);
-          const facts = await runHeavy(() => getApprovals(chain, owner, held, priority, leads), priority);
+          const facts = await runHeavy(() => getApprovals(chain, owner, held, priority, leads, fullHistory), priority);
           return {
             chain: facts.chain as ChainKey,
             block: facts.block,
@@ -98,9 +103,9 @@ export async function cachedApprovals(
             readMs: facts.steps ?? Date.now() - started,
           };
         },
-        () => readSavedOne<ChainApprovals>("approvals", owner, chain.key),
+        () => readSavedOne<ChainApprovals>(savedKind, owner, chain.key),
         (checked) => {
-          if (isFullCheck(checked)) void saveResults("approvals", owner, [{ chain: checked.chain, data: checked }]);
+          if (isFullCheck(checked)) void saveResults(savedKind, owner, [{ chain: checked.chain, data: checked }]);
         },
       ),
     ),

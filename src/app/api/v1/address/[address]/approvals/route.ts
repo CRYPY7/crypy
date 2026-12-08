@@ -26,7 +26,12 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const access = await requestAccess(request);
     const chains = await planApiChains(owner, "approvals", chainsParam, access.limits);
     if (chains === null) return fail("INVALID_INPUT");
-    const report = await observe("approvals", () => cachedApprovals(owner, chains), classifyApprovals);
+    // Owner decision 2026-12-08: the full-history search is Pro only.
+    const report = await observe(
+      "approvals",
+      () => cachedApprovals(owner, chains, "page", access.limits.fullApprovalHistory),
+      classifyApprovals,
+    );
     return ok(report, { sources: ["rpc", "goplus"] });
   } catch {
     return fail("UPSTREAM_UNAVAILABLE");
