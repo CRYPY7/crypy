@@ -4,7 +4,8 @@ import { expect, test } from "@playwright/test";
 test("address page shows a Compound-style timelock (Uniswap governance)", async ({ page }) => {
   test.setTimeout(90_000);
   await page.goto("/en/address/0x1a9C8182C09F50C8318d769245beA52c32BE35BC?chains=ethereum");
-  const card = page.getByTestId("timelock");
+  // While the page reloads itself (a chain still reading), a hidden copy of the card can be in the page for a moment.
+  const card = page.getByTestId("timelock").filter({ visible: true });
   await expect(page.getByRole("heading", { name: "Timelock on Ethereum" })).toBeVisible({ timeout: 60_000 });
   await expect(card.getByTestId("timelock-kind")).toHaveText("Compound-style Timelock");
   await expect(card.getByTestId("timelock-delay")).toHaveText("2 days");

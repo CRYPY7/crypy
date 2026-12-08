@@ -8,8 +8,9 @@ test("the Learn hub lists every guide, features one, and filters by topic", asyn
   const start = page.locator("section[aria-labelledby=start-here]");
   await expect(start.getByRole("link")).toHaveAttribute("href", "/en/learn/seed-phrase-safety");
   const grid = page.locator("section[aria-labelledby=all-guides] ul li");
-  // 12 guides: the featured one above, the other 11 in the grid.
-  await expect(grid).toHaveCount(11);
+  // 13 guides (12 + the Token Creator launch guide, published once it went live on BNB Chain): the featured one above,
+  // the other 12 in the grid.
+  await expect(grid).toHaveCount(12);
   await expect(async () => {
     await page.getByRole("button", { name: "Approvals", exact: true }).click();
     await expect(grid).toHaveCount(2, { timeout: 1_000 });

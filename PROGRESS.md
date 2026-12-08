@@ -71,6 +71,32 @@ Last updated: 2026-12-08
 | Token Creator and Token Lock TC-2 (Base, Arbitrum)       | 🟡 Prepared 2026-12-06 (local): hidden until deployed; fees await the owner; Polygon blocked by the fee cap         |
 | Tron support step 1 (X-22), read-only                    | 🟡 Built 2026-12-08 on branch `tron-step1` (local, not pushed): address, tx, token, approvals, search               |
 
+## BNB Chain launch: Token Creator, Token Lock and Liquidity Manager live 2026-12-08 (branch `next-features`, local, not pushed)
+
+The owner deployed the four contracts on BNB Chain mainnet from a single-use deployer
+(`0x908885EbcEa4F75a63f344e9215BC3BFCCe77959`, nonces 0–3), following `contracts/token-creator/MAINNET-LAUNCH.md`.
+
+| Contract           | Address                                      | Block     | Transaction                                                          |
+| ------------------ | -------------------------------------------- | --------- | -------------------------------------------------------------------- |
+| TimelockController | `0x16224b53163832e2c0e200FaC78d6CbaC5CC39A2` | 138201342 | `0x20f28ab4fba4c0afd87c2023ca053fa0db6f592b54f45c3975a318adc1144464` |
+| Standard factory   | `0x572E609937E70731c06cc4ede4156F8070E9D319` | 138201342 | `0xf5e90b87150edbd7329648e1f0e05da22940d13c8e84a698a9437470beafb6c6` |
+| Tax factory        | `0xFFc8f5E02A4C274833aB2834E4156aDafbC45e70` | 138201343 | `0xa98ba4ed8437f9923d43613aec282e8d8f5093f343073772983e7b6f586beaca` |
+| Lock               | `0x670d2DbA8232A461726D28dF2d392CEb619ebBfB` | 138201343 | `0x4a40aba9b3958dbe058961387ef2376993a4ac8b1bb7b45821952e50ac550ec2` |
+
+**Section-5 checks (read on-chain, all match the plan):** all four receipts succeeded; the owner of the three
+contracts is the timelock; guardian and treasury are the owner's wallet; the pass signer is unset; fees 0.1 / 0.15 /
+0.05 BNB with maximums 0.2 / 0.3 / 0.1 BNB; daily limits 20 and 20; timelock delay 48 hours; the owner's wallet is
+proposer, executor and canceller (not admin); the deployer holds no role. Sourcify: exact match for all four.
+
+**Site change:** the `bsc` row of `tokenCreatorDeployments` (`src/config/token-creator.ts`) has the four addresses
+and `fromBlock` 138201342. That makes Token Creator, Token Lock and Liquidity Manager live (BNB Chain first, Ethereum
+"Coming soon", the test networks still open), publishes the "Create a token" Learn guide and makes the tool pages and
+the Token Creator guide indexable. Unit and e2e tests updated to the live state.
+
+**Still for the owner:** send the deployer's leftover BNB back, the pause rehearsal, and the first real use. The
+"Mainnet deployments" section of `contracts/token-creator/README.md` (launch plan section 6) is not written here:
+`contracts/` is outside this work.
+
 ## Tron support step 1 (X-22) 2026-12-08 (branch `tron-step1` from `next-features` 738aae0, local, not pushed)
 
 - **What:** Tron addresses, transactions and TRC-20 tokens pasted into search open real pages with live Tron data.

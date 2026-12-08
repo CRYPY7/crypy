@@ -1,18 +1,15 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Token and LP Lock (revenue Phase B), in the public test-network mode (owner decision 2026-12-07): the lock contract
- * is on BNB Chain Testnet and Sepolia only, so the tool is open there and says so; on a main network the Lock button
- * stays off and a lock page says the contract isn't live there.
+ * Token and LP Lock (revenue Phase B): live on BNB Chain since 2026-12-08, with the public test networks still open
+ * (BNB Chain Testnet and Sepolia). Ethereum shows "Coming soon" until its lock contract is deployed.
  */
 
-test("the landing page says it's open on test networks, with the fee, the guarantees and the lock link", async ({
-  page,
-}) => {
+test("the landing page is live, with the fee, the guarantees and the lock link", async ({ page }) => {
   await page.goto("/en/tools/token-lock");
   const main = page.locator("#main");
   await expect(main.getByRole("heading", { name: "Token and LP Lock", level: 1 })).toBeVisible();
-  await expect(main.getByRole("heading", { name: "Open on test networks" })).toBeVisible();
+  await expect(main.getByRole("heading", { name: "Open on test networks" })).toHaveCount(0);
   await expect(main.getByText("This tool isn't live yet")).toHaveCount(0);
   const fees = main.getByRole("table");
   const row = (name: string) => fees.getByRole("row").filter({ has: page.getByRole("rowheader", { name }) });
@@ -25,7 +22,7 @@ test("the landing page says it's open on test networks, with the fee, the guaran
   await expect(main.getByRole("link", { name: "Lock tokens" }).first()).toBeVisible();
 });
 
-test("the lock form starts on a test network, checks its fields and draws the schedule", async ({ page }) => {
+test("the lock form starts on BNB Chain, checks its fields and draws the schedule", async ({ page }) => {
   await page.goto("/en/token-lock/new");
   const main = page.locator("#main");
   await expect(main.getByRole("heading", { name: "Lock tokens or liquidity", level: 1 })).toBeVisible();
@@ -79,10 +76,11 @@ test("the lock form starts on a test network, checks its fields and draws the sc
   await main.getByLabel("Wallet that can withdraw").blur();
   await expect(main.getByText("Enter a valid wallet address (0x followed by 40 characters).")).toBeVisible();
 
-  // The main networks are coming: listed, not pickable; the form starts on the test network.
+  // BNB Chain is live and picked first; Ethereum is coming; the test networks stay open with their note.
   const networks = main.getByRole("group", { name: /Network/ });
-  await expect(networks.getByRole("radio", { name: /^BNB Chain Coming soon$/ })).toBeDisabled();
-  await expect(networks.getByRole("radio", { name: /^BNB Chain Testnet$/ })).toBeChecked();
+  await expect(networks.getByRole("radio", { name: /^BNB Chain$/ })).toBeChecked();
+  await expect(networks.getByRole("radio", { name: /^Ethereum Coming soon$/ })).toBeDisabled();
+  await expect(networks.getByRole("radio", { name: /^BNB Chain Testnet$/ })).toBeEnabled();
   await expect(main.getByText("Coins and tokens on a test network have no value.").first()).toBeVisible();
   // The summary shows the two wallet steps; nothing is sent without a wallet and a valid form.
   const summary = main.getByRole("complementary", { name: "Lock summary" });
@@ -94,13 +92,15 @@ test("the lock form starts on a test network, checks its fields and draws the sc
   expect(robots).toContain("noindex");
 });
 
-test("My locks asks for a wallet, and a lock page says the contract isn't live yet", async ({ page }) => {
+test("My locks asks for a wallet, and a lock page for a lock that doesn't exist says so", async ({ page }) => {
   await page.goto("/en/token-lock/mine");
   const main = page.locator("#main");
   await expect(main.getByRole("heading", { name: "My locks", level: 1 })).toBeVisible();
   await expect(main.getByText("Connect your wallet to see its locks.")).toBeVisible();
-  await page.goto("/en/token-lock/bsc/42");
-  await expect(page.locator("#main").getByText("The lock contract isn't live on BNB Chain yet.")).toBeVisible();
+  // The lock id is far beyond any lock made so far on BNB Chain.
+  await page.goto("/en/token-lock/bsc/999999999");
+  await expect(page.locator("#main").getByText("There is no lock #999999999 on BNB Chain.")).toBeVisible();
+  await expect(page.locator("#main").getByText("The lock contract isn't live on BNB Chain yet.")).toHaveCount(0);
   const robots = await page.locator('meta[name="robots"]').getAttribute("content");
   expect(robots).toContain("noindex");
 });

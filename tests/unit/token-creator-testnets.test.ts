@@ -41,9 +41,8 @@ describe("Token Creator test networks", () => {
     // Other site chains aren't Token Creator networks.
     expect(off.tcChain("base")).toBeNull();
     const worker = await import("@/server/token-creator/worker");
-    // Only the test networks have contracts so far: with them off, the worker does no Token Creator work.
-    expect(worker.tokenCreatorConfigured()).toBe(false);
-    expect((await worker.tokenCreatorRound()).found).toBe(0);
+    // BNB Chain mainnet is deployed (2026-12-08): with the test networks off, the worker still reads BNB Chain.
+    expect(worker.tokenCreatorConfigured()).toBe(true);
   });
 
   it("appear after the mainnets when TOKEN_CREATOR_TESTNETS=on", async () => {
@@ -71,8 +70,12 @@ describe("Token Creator test networks", () => {
     }
     expect(configuredFactories().find((f) => f.chain === "bsc-testnet")?.fromBlock).toBe(146766275);
     expect(configuredFactories().find((f) => f.chain === "sepolia")?.fromBlock).toBe(12278011);
-    // Mainnets stay empty until the owner deploys there.
-    expect(factoryFor("bsc", "standard")).toBeNull();
+    // BNB Chain mainnet (deployed 2026-12-08); Ethereum stays empty until the owner deploys there.
+    expect(factoryFor("bsc", "standard")).toBe("0x572E609937E70731c06cc4ede4156F8070E9D319");
+    expect(factoryFor("bsc", "tax")).toBe("0xFFc8f5E02A4C274833aB2834E4156aDafbC45e70");
+    expect(lockFor("bsc")).toBe("0x670d2DbA8232A461726D28dF2d392CEb619ebBfB");
+    expect(configuredFactories().find((f) => f.chain === "bsc")?.fromBlock).toBe(138201342);
+    expect(factoryFor("ethereum", "standard")).toBeNull();
     expect(lockFor("ethereum")).toBeNull();
   });
 

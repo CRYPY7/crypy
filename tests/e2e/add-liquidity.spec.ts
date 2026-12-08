@@ -1,23 +1,28 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Liquidity Manager (TC-3 parts 1 and 2) in the public test-network mode (owner decision 2026-12-07): open on BNB
- * Chain Testnet and Sepolia with a clear note, main networks not offered yet. The panels read pools only after a token
- * is entered and never ask a wallet before the person presses a button.
+ * Liquidity Manager (TC-3 parts 1 and 2): live since the Token Creator went live on BNB Chain (2026-12-08). It uses the
+ * exchanges' own routers, so it offers both main networks, and the test networks stay open with a clear note. The panels
+ * read pools only after a token is entered and never ask a wallet before the person presses a button.
  */
 
-test("the page is open on test networks only, with the test-coin note and a 'Testnet' tag in the menu", async ({
+test("the page is live on the main and test networks, with the test-coin note and no 'Testnet' tag", async ({
   page,
 }) => {
   await page.goto("/en/tools/add-liquidity?chain=sepolia");
   const main = page.locator("#main");
   await expect(main.getByRole("heading", { name: "Liquidity Manager", level: 1 })).toBeVisible();
-  await expect(main.getByRole("heading", { name: "Open on test networks" })).toBeVisible();
+  await expect(main.getByRole("heading", { name: "Open on test networks" })).toHaveCount(0);
   await expect(main.getByText("Coins and tokens on a test network have no value.")).toBeVisible();
   await expect(main.getByText("This tool isn't live yet")).toHaveCount(0);
 
   const network = main.getByRole("combobox", { name: "Network" });
-  await expect(network.getByRole("option")).toHaveText(["BNB Chain Testnet", "Sepolia (Ethereum testnet)"]);
+  await expect(network.getByRole("option")).toHaveText([
+    "BNB Chain",
+    "Ethereum",
+    "BNB Chain Testnet",
+    "Sepolia (Ethereum testnet)",
+  ]);
   // The link's network is kept.
   await expect(network).toHaveValue("sepolia");
 
@@ -26,8 +31,8 @@ test("the page is open on test networks only, with the test-coin note and a 'Tes
   await expect(main.getByText(/isn't a valid contract address/)).toBeVisible();
   await expect(main.getByText("CRYPY takes no fee and never holds your coins.", { exact: false })).toBeVisible();
 
-  // The desktop menu tags the tool (the group may be folded, so the text is checked, not its visibility).
-  await expect(page.locator('#tools-sidebar a[href="/en/tools/add-liquidity"]')).toContainText("Testnet");
+  // The desktop menu no longer tags the tool as test-network only (the group may be folded, so the text is checked).
+  await expect(page.locator('#tools-sidebar a[href="/en/tools/add-liquidity"]')).not.toContainText("Testnet");
 });
 
 test("Add, Remove and My pools are tabs of one page, kept in the link", async ({ page }) => {

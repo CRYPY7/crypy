@@ -163,7 +163,16 @@ export interface TokenCreatorDeployment {
 }
 
 export const tokenCreatorDeployments: readonly TokenCreatorDeployment[] = [
-  { chain: "bsc", standardFactory: "", taxFactory: "", lock: "", timelock: "", fromBlock: 0 },
+  // BNB Chain mainnet: deployed 2026-12-08 by the owner from a single-use deployer (blocks 138201342–138201343;
+  // PROGRESS.md, "BNB Chain launch"). Sourcify: exact match for all four.
+  {
+    chain: "bsc",
+    standardFactory: "0x572E609937E70731c06cc4ede4156F8070E9D319",
+    taxFactory: "0xFFc8f5E02A4C274833aB2834E4156aDafbC45e70",
+    lock: "0x670d2DbA8232A461726D28dF2d392CEb619ebBfB",
+    timelock: "0x16224b53163832e2c0e200FaC78d6CbaC5CC39A2",
+    fromBlock: 138201342,
+  },
   { chain: "ethereum", standardFactory: "", taxFactory: "", lock: "", timelock: "", fromBlock: 0 },
   // Test networks (deployed 2026-12-05 by the owner; contracts/token-creator/README.md, "Testnet deployments").
   {

@@ -2,8 +2,8 @@ import { expect, test } from "@playwright/test";
 
 /**
  * Token Creator and Lock launch polish: share cards as link previews, search settings that follow the mainnet switch
- * (open on test networks only here, so the landings stay out of search and out of the sitemap), and the fees in the
- * structured data.
+ * (live on BNB Chain since 2026-12-08, so the landings, the beginner guide and the launch guide are in search and in the
+ * sitemap), and the fees in the structured data.
  */
 
 test("result and lock pages carry their share card as the link preview", async ({ page }) => {
@@ -30,20 +30,21 @@ test("the card APIs check their input", async ({ request }) => {
   expect((await request.get("/api/v1/token-lock/card?chain=bsc-testnet&id=abc")).status()).toBe(400);
 });
 
-test("test-network-only landings stay out of search and the sitemap; the fees are in the structured data", async ({
+test("the live landings are in search and the sitemap; the fees are in the structured data", async ({
   page,
   request,
 }) => {
   await page.goto("/en/tools/token-creator");
-  expect(await page.locator('meta[name="robots"]').getAttribute("content")).toContain("noindex");
+  // An indexable page carries no robots tag at all (the default), so the check is that no noindex tag is there.
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
   const data = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ");
   expect(data).toContain('"isAccessibleForFree":false');
   expect(data).toMatch(/"price":"0\.1","priceCurrency":"BNB"/);
 
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  for (const id of ["token-creator", "token-lock", "add-liquidity"]) expect(sitemap).not.toContain(`/en/tools/${id}<`);
-  expect(sitemap).not.toContain("/learn/create-a-token");
-  expect(sitemap).not.toContain("/token-creator/guide");
-  // The prepared guide is still hidden.
-  expect((await request.get("/en/learn/create-a-token")).status()).toBe(404);
+  for (const id of ["token-creator", "token-lock", "add-liquidity"]) expect(sitemap).toContain(`/en/tools/${id}<`);
+  expect(sitemap).toContain("/en/learn/create-a-token<");
+  expect(sitemap).toContain("/en/token-creator/guide<");
+  // The prepared launch guide is published.
+  expect((await request.get("/en/learn/create-a-token")).status()).toBe(200);
 });
