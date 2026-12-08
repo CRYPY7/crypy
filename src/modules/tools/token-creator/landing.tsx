@@ -9,6 +9,7 @@ import {
   TOKEN_CREATOR_FEES,
   TOKEN_CREATOR_MORE_CHAINS,
   tcChainVisible,
+  tcContractDeployed,
 } from "@/config/token-creator";
 import type { ToolDefinition } from "@/config/tools";
 import type { Locale } from "@/i18n/locales";
@@ -22,6 +23,7 @@ import { cn } from "@/lib/utils";
 export async function TokenCreatorLanding({ tool, locale }: { tool: ToolDefinition; locale: Locale }) {
   const t = await getTranslations("tools.token-creator.landing");
   const tc = await getTranslations("chains");
+  const soon = (await getTranslations("common.status"))("soon");
   // "testnet": open on test networks only (the page says so above).
   const live = tool.status === "live" || tool.status === "beta" || tool.status === "testnet";
   const never = t.raw("never") as string[];
@@ -71,10 +73,19 @@ export async function TokenCreatorLanding({ tool, locale }: { tool: ToolDefiniti
                 const fees = TOKEN_CREATOR_FEES[key];
                 const chain = getChain(key);
                 if (!fees || !chain) return null;
+                // A network without the contract yet keeps its approved fee on show, tagged "Coming soon".
+                const deployed = tcContractDeployed(key, "factory");
                 return (
-                  <tr key={key} className="border-b last:border-b-0">
+                  <tr
+                    key={key}
+                    data-testid={`fee-${key}`}
+                    className={cn("border-b last:border-b-0", !deployed && "text-muted-foreground")}
+                  >
                     <th scope="row" className="px-4 py-3 text-start font-medium">
                       {tc(key)}
+                      {!deployed && (
+                        <span className="ms-2 rounded-full bg-muted px-2 py-0.5 text-xs font-semibold">{soon}</span>
+                      )}
                     </th>
                     <td className="technical px-4 py-3 text-end">
                       {fees.standard} {chain.nativeSymbol}

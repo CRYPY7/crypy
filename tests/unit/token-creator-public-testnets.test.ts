@@ -9,6 +9,7 @@ import { TREASURY_ADDRESS } from "@/config/payments";
 import {
   TOKEN_CREATOR_MAINNET_CONTROLLER,
   type TokenCreatorDeployment,
+  tcContractDeployed,
   tcToolStatus,
   tokenCreatorDeployments,
 } from "@/config/token-creator";
@@ -51,6 +52,20 @@ describe("public test-network mode", () => {
     expect(tcToolStatus("factory", [row("bsc", false, true)])).toBe("soon");
     expect(tcToolStatus("lock", [row("bsc", true, false), row("sepolia", false, true)])).toBe("testnet");
     expect(tcToolStatus("factory", [])).toBe("soon");
+  });
+
+  it("counts a network as payable only once its contract is deployed (fee tables and structured data)", () => {
+    const rows = [row("bsc", true, false), row("ethereum", false, false), row("sepolia", false, true)];
+    expect(tcContractDeployed("bsc", "factory", rows)).toBe(true);
+    expect(tcContractDeployed("bsc", "lock", rows)).toBe(false);
+    expect(tcContractDeployed("ethereum", "factory", rows)).toBe(false);
+    expect(tcContractDeployed("sepolia", "lock", rows)).toBe(true);
+    expect(tcContractDeployed("polygon", "factory", rows)).toBe(false);
+    // Today: BNB Chain has both, Ethereum neither.
+    expect(tcContractDeployed("bsc", "factory")).toBe(true);
+    expect(tcContractDeployed("bsc", "lock")).toBe(true);
+    expect(tcContractDeployed("ethereum", "factory")).toBe(false);
+    expect(tcContractDeployed("ethereum", "lock")).toBe(false);
   });
 
   it("shows a main network without CRYPY's contracts as 'Coming soon', never pickable", () => {

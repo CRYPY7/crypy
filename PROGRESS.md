@@ -93,6 +93,8 @@ and `fromBlock` 138201342. That makes Token Creator, Token Lock and Liquidity Ma
 "Coming soon", the test networks still open), publishes the "Create a token" Learn guide and makes the tool pages and
 the Token Creator guide indexable. Unit and e2e tests updated to the live state.
 
+**Follow-up (same day):** the Token Creator and Token Lock fee tables tag a network without its contract (Ethereum today) "Coming soon", and the structured-data offers list only networks where the contract is deployed (`tcContractDeployed` in `src/config/token-creator.ts`).
+
 **Still for the owner:** send the deployer's leftover BNB back, the pause rehearsal, and the first real use. The
 "Mainnet deployments" section of `contracts/token-creator/README.md` (launch plan section 6) is not written here:
 `contracts/` is outside this work.

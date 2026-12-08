@@ -270,6 +270,20 @@ export function lockFor(chain: string): `0x${string}` | null {
 }
 
 /**
+ * Whether a chain has the contract a tool needs: a token factory for the Token Creator ("factory") or the lock contract
+ * for Token Lock ("lock"). Fee tables and structured-data offers use it, so a network shows as payable only once it is.
+ */
+export function tcContractDeployed(
+  chain: string,
+  contract: "factory" | "lock",
+  deployments: readonly TokenCreatorDeployment[] = tokenCreatorDeployments,
+): boolean {
+  const d = deployments.find((x) => x.chain === chain);
+  if (!d) return false;
+  return contract === "lock" ? d.lock !== "" : d.standardFactory !== "" || d.taxFactory !== "";
+}
+
+/**
  * The status of the Token Creator / Add Liquidity ("factory") and Token Lock ("lock") in the tool list: "live" once a
  * main network has the contract in `tokenCreatorDeployments`, "testnet" while only test networks have it, else "soon".
  * So opening the main networks tonight is this file only: add the addresses, nothing else changes.

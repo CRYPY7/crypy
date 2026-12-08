@@ -15,7 +15,10 @@ test("the landing page is live, with the fees, the never-list and the create lin
   const fees = main.getByRole("table");
   const row = (name: string) => fees.getByRole("row").filter({ has: page.getByRole("rowheader", { name }) });
   await expect(row("BNB Chain")).toContainText(/0\.1 BNB\s*0\.15 BNB/);
+  await expect(row("BNB Chain")).not.toContainText("Coming soon");
+  // Ethereum has no factories yet: its approved fees stay on show, tagged "Coming soon".
   await expect(row("Ethereum")).toContainText(/0\.03 ETH\s*0\.05 ETH/);
+  await expect(main.getByTestId("fee-ethereum")).toContainText("Coming soon");
   await expect(main.getByRole("heading", { name: "What a CRYPY token can never do" })).toBeVisible();
   await expect(main.getByRole("link", { name: "Create a token", exact: true })).toHaveAttribute(
     "href",

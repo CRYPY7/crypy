@@ -40,6 +40,8 @@ test("the live landings are in search and the sitemap; the fees are in the struc
   const data = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ");
   expect(data).toContain('"isAccessibleForFree":false');
   expect(data).toMatch(/"price":"0\.1","priceCurrency":"BNB"/);
+  // Only networks with deployed factories are offers: Ethereum isn't yet.
+  expect(data).not.toContain('"priceCurrency":"ETH"');
 
   const sitemap = await (await request.get("/sitemap.xml")).text();
   for (const id of ["token-creator", "token-lock", "add-liquidity"]) expect(sitemap).toContain(`/en/tools/${id}<`);

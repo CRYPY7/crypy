@@ -14,7 +14,14 @@ test("the landing page is live, with the fee, the guarantees and the lock link",
   const fees = main.getByRole("table");
   const row = (name: string) => fees.getByRole("row").filter({ has: page.getByRole("rowheader", { name }) });
   await expect(row("BNB Chain")).toContainText("0.05 BNB");
+  await expect(row("BNB Chain")).not.toContainText("Coming soon");
+  // Ethereum has no lock contract yet: its approved fee stays on show, tagged "Coming soon".
   await expect(row("Ethereum")).toContainText("0.015 ETH");
+  await expect(main.getByTestId("fee-ethereum")).toContainText("Coming soon");
+  // Search engines see the fee only where the lock is deployed.
+  const data = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ");
+  expect(data).toMatch(/"price":"0\.05","priceCurrency":"BNB"/);
+  expect(data).not.toContain('"priceCurrency":"ETH"');
   await expect(main.getByRole("heading", { name: "What every lock guarantees" })).toBeVisible();
   await expect(main.getByText("Non-custodial")).toBeVisible();
   // No audit report is configured, so the page never claims an audit.

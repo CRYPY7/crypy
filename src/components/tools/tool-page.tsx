@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { ToolIcon } from "@/components/tool-icon";
 import { getChain } from "@/config/chains";
 import { siteUrl } from "@/config/env";
-import { TOKEN_CREATOR_CHAINS, TOKEN_CREATOR_FEES } from "@/config/token-creator";
+import { TOKEN_CREATOR_CHAINS, TOKEN_CREATOR_FEES, tcContractDeployed } from "@/config/token-creator";
 import { relatedTools } from "@/config/related-tools";
 import { getGuides } from "@/content/learn";
 import { type ToolDefinition, getTool } from "@/config/tools";
@@ -40,13 +40,16 @@ export async function toolMetadata(id: string, locale: Locale): Promise<Metadata
 
 /**
  * Structured-data price of a tool: the Token Creator and Token Lock charge a fixed on-chain fee (the owner-approved
- * amounts in config/token-creator.ts, per main network); every other tool is free to use.
+ * amounts in config/token-creator.ts), offered only on the main networks where its contract is deployed; every other
+ * tool is free to use.
  */
-function toolPrice(id: string): { isAccessibleForFree: true } | { isAccessibleForFree: false; offers: object[] } {
+function toolPrice(id: string): { isAccessibleForFree: true } | { isAccessibleForFree: false; offers?: object[] } {
   const kinds =
     id === "token-creator" ? (["standard", "tax"] as const) : id === "token-lock" ? (["lock"] as const) : [];
   if (kinds.length === 0) return { isAccessibleForFree: true };
+  const contract = id === "token-lock" ? "lock" : "factory";
   const offers = TOKEN_CREATOR_CHAINS.flatMap((key) => {
+    if (!tcContractDeployed(key, contract)) return [];
     const fees = TOKEN_CREATOR_FEES[key];
     const chain = getChain(key);
     if (!fees || !chain) return [];
@@ -57,7 +60,7 @@ function toolPrice(id: string): { isAccessibleForFree: true } | { isAccessibleFo
       priceCurrency: chain.nativeSymbol,
     }));
   });
-  return { isAccessibleForFree: false, offers };
+  return offers.length > 0 ? { isAccessibleForFree: false, offers } : { isAccessibleForFree: false };
 }
 
 /** Open Graph image for a tool. Latin font only for now: English text until reviewed non-Latin fonts ship (M9). */
