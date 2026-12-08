@@ -1,6 +1,6 @@
 # CRYPY — Progress
 
-Last updated: 2026-12-07
+Last updated: 2026-12-08
 
 ## Milestones
 
@@ -69,6 +69,30 @@ Last updated: 2026-12-07
 | Paid features Part 2: batch revoke (#11)                 | 🟡 Built 2026-12-03: one confirmation, $1 or free with Pro; owner's real wallet test pending                        |
 | Token Creator and Token Lock (TC-1, BNB Chain, Ethereum) | 🟡 Built 2026-12-05/06 on branch `token-creator` (local): contracts tested, site ready; mainnet deploy by the owner |
 | Token Creator and Token Lock TC-2 (Base, Arbitrum)       | 🟡 Prepared 2026-12-06 (local): hidden until deployed; fees await the owner; Polygon blocked by the fee cap         |
+| Tron support step 1 (X-22), read-only                    | 🟡 Built 2026-12-08 on branch `tron-step1` (local, not pushed): address, tx, token, approvals, search               |
+
+## Tron support step 1 (X-22) 2026-12-08 (branch `tron-step1` from `next-features` 738aae0, local, not pushed)
+
+- **What:** Tron addresses, transactions and TRC-20 tokens pasted into search open real pages with live Tron data.
+  Read-only: no wallet connection, no signing. Plan, status and security review: `docs/TRON-STEP-1-PLAN.md`.
+  - Address page: TRX, staked TRX, energy and bandwidth, TRC-20 balances (TronGrid's free index, or the 10 common
+    tokens one by one when TronGrid is busy, which the page says), USD values from SunSwap v2. Free.
+  - Transaction page: kind, result and failure reason, sender and receiver, function, TRX moved, cost (TRX burned,
+    energy and bandwidth), TRC-20 transfers and approvals. Free (deep check, as every transaction page).
+  - Token page: name, symbol, decimals, supply, price; says plainly that token security checks don't run on Tron yet.
+    Free.
+  - Approvals tab: open permissions found from the wallet's own approve calls, each read live; coverage stated. Free,
+    limited: newest 200 transactions; Pro up to 1,000. Removing one is explained (TronLink or Tronscan).
+- **Data, all free:** PublicNode (Tron JSON-RPC and HTTP API), Alchemy's Tron JSON-RPC when the key is set, TronGrid
+  (optional free `TRONGRID_API_KEY`; without it TronGrid is strictly rate-limited and the pages fall back or say so).
+- **Commits:** 5b0438d plan, 1fb4180 A, 27e10cc B1, d626746 B2, 922aa5d C, 5a3fbea D, 294bbeb E, 3512d39 search.
+- **Checks (2026-12-08):** typecheck, lint, 1,290 unit tests, build, CSS 84,478 bytes (budget 84,480), Tron live
+  tests (LIVE=1). Full e2e: 637 passed, 36 skipped, 2 failed. The timelock test (mobile) passed on a rerun. The
+  saved-results R3 test (desktop) failed twice: BNB Chain stayed "still reading" for 60 s on the EVM address page.
+  This is an EVM path the Tron work doesn't change; the free BNB Chain nodes were slow (Alchemy's daily limit was
+  reached that day). Re-run it after the Alchemy Pay As You Go change.
+- **Not yet on Tron:** activity, internal TRX transfers, NFTs, token security checks, revoke (step 2 with TronLink),
+  portfolio and watchlist.
 
 ## Add Liquidity inside CRYPY (TC-3 part 1) 2026-12-07 (branch `next-features`, local, not pushed)
 

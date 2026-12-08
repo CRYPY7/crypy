@@ -135,6 +135,14 @@ interface ChainConfig {
 
 Adding an EVM chain = one config file. Adding a non-EVM chain = adapter (once per family) + config.
 
+**First non-EVM family: Tron (step 1, 2026-12-08, read-only; `docs/TRON-STEP-1-PLAN.md`).** `ChainConfig`, `ChainKey`
+and `liveChains` stay EVM-only, so EVM tools and pickers never see Tron. `TronChainConfig` (config/tron.ts) and the
+union `Network` / `NetworkKey` (config/networks.ts) cover both families; `BaseFamilyAdapter` and the lookup types are
+generic over the chain key. The search resolver runs over `server/chains/families.ts` (every family, live networks only);
+EVM tools keep `server/chains/registry.ts`. Tron reads: contract calls over Tron's JSON-RPC with the 20-byte hex form of
+an address, accounts and transactions over Tron's HTTP API, lists over TronGrid's free index. Tron pages: address
+(Overview and Approvals tabs), transaction (`?chain=tron`), token (`/token/tron/T…`, no Market tab).
+
 ### 3.4 Universal search resolver (family-aware)
 
 1. Every registered family adapter's `parseAddress` / `parseTxId` runs on the input (format + checksum/decoded-length checks, e.g. `0x`+40 hex → EVM; `T…` base58check 25 bytes → Tron; base58 32-byte key → Solana; `bc1…`/base58check → Bitcoin).
@@ -286,7 +294,7 @@ crypy/
 │  │  └─ format/amount.ts                          # BigInt amount formatting
 │  ├─ server/                                      # server-only
 │  │  ├─ env.ts · page-guard.ts · rate-limit.ts · http/response.ts
-│  │  ├─ chains/{registry.ts, evm/adapter.ts}      # later: tron/, solana/, bitcoin/, ton/ …
+│  │  ├─ chains/{registry.ts, families.ts, evm/, tron/}  # tron/: step 1 read-only (TRON-STEP-1-PLAN.md); later: solana/ …
 │  │  ├─ prices/defillama.ts
 │  │  └─ services/{resolve.ts, lookups.ts}         # resolver is pure (registry injected) → unit-testable
 │  ├─ components/{entity, seo, search, layout, tools, ui}   # tools/tool-page.tsx: shared tool page

@@ -2,6 +2,46 @@
 
 Written 2026-12-08 on branch `tron-step1` (from `next-features` at 738aae0). Local only, nothing pushed.
 
+## Status: built 2026-12-08 (local commits on `tron-step1`, not pushed)
+
+| Part   | Commit  | What                                                                                         |
+| ------ | ------- | -------------------------------------------------------------------------------------------- |
+| A      | 1fb4180 | Chain-family core: Tron address codec, config, adapter, providers                            |
+| B1     | 27e10cc | Address page: TRX, staking, energy and bandwidth, TRC-20 balances                            |
+| B2     | d626746 | TRX and TRC-20 prices from SunSwap v2 (deepest pool, at least $5,000)                        |
+| C      | 922aa5d | Transaction page: kind, result, cost, TRC-20 transfers and approvals                         |
+| D      | 5a3fbea | Basic token page: name, symbol, decimals, supply, price; says security checks aren't on Tron |
+| E      | 294bbeb | Approvals, read-only, with stated coverage (free 200 transactions, Pro 1,000)                |
+| Search | 3512d39 | Tron set live: the search box finds Tron addresses, tokens and transactions                  |
+
+Changes from the plan, decided while building:
+
+- `ChainConfig`, `ChainKey` and `liveChains` stay EVM-only, so every EVM tool and picker is unchanged. Tron has its own
+  `TronChainConfig`; `Network` and `NetworkKey` (config/networks.ts) cover both families, and the shared lookup types
+  are generic over the chain key. Tron is not in `server/chains/registry.ts`; family-wide work uses
+  `server/chains/families.ts`.
+- In search, Tron is asked about a transaction only in its own form (64 hex characters without 0x). A 0x hash is an
+  EVM hash, so EVM searches cost and wait exactly as before. The transaction page with `?chain=tron` accepts both forms.
+- The address page shows Overview and Approvals tabs only (no Activity tab on Tron yet); the token page has no Market
+  tab on Tron.
+- Not shown yet, and said so on the pages: TRX moved inside contracts (internal transfers), NFT (TRC-721) transfers
+  and permissions.
+
+Security review (2026-12-08), no open findings:
+
+- Every route parameter is checked before a provider is asked: base58check for addresses (a typo gets its own note), 64
+  hex for transaction ids. TronGrid paths contain only checked addresses; its paging fingerprint goes back through
+  `URLSearchParams`.
+- All answers are parsed with zod; token text goes through `sanitizeTokenText`; Tron's transaction type and failure
+  reason are sanitized; TRC-10 ids must be digits; log data must be 32-byte hex. Amounts stay BigInt strings.
+- Caps: 2 MB per answer, 200 logs per transaction, 60 tokens per wallet, 5 TronGrid pages and 100 allowance reads per
+  approvals page; every page read goes through the heavy-work queue and the daily deep-check limits.
+- Approvals count only transactions the wallet signed itself, and each one is checked live. A partial search never
+  says "no approvals"; nothing says "safe". No signing anywhere: removing a permission is explained (TronLink or
+  Tronscan), CRYPY's own Tron revoke is step 2.
+- `TRONGRID_API_KEY` is read only on the server and sent only to TronGrid.
+- Same as on EVM token pages: the token page's title reads the token (cached) before the page's own access check.
+
 ## Goal
 
 A Tron address, transaction or TRC-20 token pasted into CRYPY's search opens real pages with real data. This step is
