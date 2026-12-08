@@ -2,7 +2,7 @@
 
 import { CircleMinus, Clock3, RotateCw } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useSyncExternalStore, useTransition } from "react";
+import { useEffect, useState, useSyncExternalStore, useTransition } from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -185,6 +185,8 @@ export function SavedTag({ at, locale, text, pending }: { at: string; locale: st
 
 /** One reload at a time, however many "checking" notices a page shows. */
 let reloadPending = false;
+/** Notices still shown after a reload schedule the next one (each notice that stays mounted hears of every reload). */
+const reloadListeners = new Set<() => void>();
 
 /**
  * U7 (2026-12-05): at most MAX_RELOADS automatic reloads per page address, each waiting longer than the one before
@@ -231,6 +233,16 @@ export function CheckingNotice({
 }) {
   const heading = useText(title, pending, at, locale, { chain });
   const router = useRouter();
+  // A refresh keeps this notice mounted when the chain is still reading: counting reloads makes the effect schedule
+  // the next one (before, only the first reload ever happened and the notice could stay for good).
+  const [reloads, setReloads] = useState(0);
+  useEffect(() => {
+    const heard = () => setReloads((n) => n + 1);
+    reloadListeners.add(heard);
+    return () => {
+      reloadListeners.delete(heard);
+    };
+  }, []);
   useEffect(() => {
     if (reloadPending) return;
     const delay = nextReloadDelay();
@@ -241,6 +253,7 @@ export function CheckingNotice({
       reloadPending = false;
       countReload();
       router.refresh();
+      for (const heard of reloadListeners) heard();
     };
     const whenShown = () => {
       if (document.visibilityState === "visible") reload();
@@ -254,7 +267,7 @@ export function CheckingNotice({
       document.removeEventListener("visibilitychange", whenShown);
       reloadPending = false;
     };
-  }, [router]);
+  }, [router, reloads]);
   return (
     <div
       role="status"
