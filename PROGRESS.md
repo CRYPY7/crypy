@@ -122,6 +122,25 @@ the Token Creator guide indexable. Unit and e2e tests updated to the live state.
 
 **Verification labels, Sourcify and BscScan (same day):** every "Verified" now says where. "Verified on Sourcify" (linked to the token's Sourcify page) appears in My tokens, the result page, the compact list, the trust badge and the create page texts, in 7 languages. BscScan is shown separately, and CRYPY says "Verified on BscScan" only after Etherscan API V2's getsourcecode shows the source. A submission's "Pass" or "Already verified" is not enough. With explorer verification off, the result page says "Not checked by CRYPY" for BscScan and links its Code tab. When verification is switched on, the worker queues the tokens created while it was off (the 4 existing ones). A token is given up only after 24 hours and at least 12 attempts. The submission path is unchanged and now tested: chainid 56, both templates, constructor arguments rebuilt from the factory call. New: `node scripts/verify-explorer-contracts.mjs` verifies the 4 BNB Chain contracts on BscScan with `forge verify-contract` in one command. It reads the compiler, contract name and constructor arguments from Sourcify and skips contracts already verified. The dry run found all 4 on Sourcify; see MAINNET-LAUNCH.md, section 7a. To switch it on, set `ETHERSCAN_API_KEY` and `TOKEN_CREATOR_EXPLORER_VERIFY=on` in `.env.local`. Tests: `tests/unit/token-creator-explorer-verify.test.ts` (7).
 
+**Overnight test sweep, 2026-12-08 (branch next-features, local only, not pushed):** I tested every feature end to end, starting with the Token Creator, Liquidity and Token Lock, using real transactions on a local copy of BNB Chain. The copy is an anvil fork of mainnet, so no real funds and no real chain were used. A test wallet is injected into the browser, and anvil signs for its own public development account, so no key was handled. New command: `pnpm test:e2e:fork`. It needs Foundry's `anvil`. Bugs found and fixed, one commit and one test each:
+- `4ccfc60`: the first liquidity into a new pool always failed with "unreachable". The LP balance read now treats "no pool contract yet" as 0 LP tokens.
+- `96558a5`: on the result page, "Lock the liquidity" never ticked after the LP tokens were locked. It now reads the lock contract's `totalLocked` for the pool.
+- `6cd4eeb`: when the chosen network didn't answer, the approvals page showed "not checked" and, right under it, "No approvals found on ." with an empty network name. Now only "not checked" shows, with "Try again".
+- `8bfc395`: no change needed, the owner's rule now has a test. Any token name is allowed, famous ones included. The form checks only what the contract checks.
+- `c29fbd4`: the fork harness and its 10 tests:
+  - the creator journey: create a tax token, mark the pool, add liquidity, open trading, lock half the LP for a year, remove part of the rest;
+  - a standard token;
+  - revoke an approval, read back as 0 on the chain;
+  - sign in: one free signed message, never a transaction;
+  - make a lock longer: the chain and the page show the new date.
+
+Results: unit 1389 passed (178 skipped). Normal e2e on all pages with live data: 650 passed, 36 skipped, 0 failed. Fork e2e: 10 passed. Typecheck, lint and build are clean; CSS is 84,478 bytes (limit 84,480).
+
+Noticed, not changed:
+- anvil's public development account (`0xf39F…2266`) carries a real EIP-7702 delegation on BNB Chain mainnet. The approvals page rightly warns about it.
+- On a fork, per-token balance reads are too slow, so balances show as unreadable there. The normal suite covers them on the live chains.
+- After a lock is made longer, the page shows the new date within about a minute, as its message says.
+
 **Still for the owner:** the pause rehearsal and the first real use. (The deployer's leftover 0.0092903 BNB went back to the owner's wallet: `0x8c9f4f950e5bf3ada6a821f803333357386e8b8fbda4ea3aff41f1b8733ca5e0`, block 138206696; the deployer holds 0.) The
 "Mainnet deployments" section of `contracts/token-creator/README.md` (launch plan section 6) is not written here:
 `contracts/` is outside this work.
