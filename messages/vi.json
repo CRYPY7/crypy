@@ -5697,6 +5697,26 @@
         "noChecksTitle": "Kiểm tra bảo mật token chưa có trên Tron",
         "noChecks": "CRYPY chưa kiểm tra token Tron về honeypot, thuế, quyền của chủ sở hữu hay người nắm giữ. Trang này chỉ hiển thị những gì hợp đồng tự khai báo, nên không cho biết token có đáng tin hay không.",
         "note": "Đọc trực tiếp từ blockchain Tron. Tên, ký hiệu, số thập phân và tổng cung lấy từ chính hợp đồng token."
+      },
+      "approvals": {
+        "intro": "Các quyền chi tiêu mà ví này đã cấp trên Tron. Một quyền cho phép bên được cấp chuyển token đó khỏi ví này mà không cần hỏi lại, cho đến khi bị gỡ bỏ.",
+        "coverageComplete": "Đã tìm trong mọi giao dịch ví này đã gửi",
+        "coveragePartial": "Chỉ tìm trong các giao dịch mới nhất",
+        "searched": "Đã tìm trong {count, plural, other {#}} giao dịch mới nhất mà ví này đã gửi.",
+        "complete": "Đó là tất cả, nên mọi quyền ví này đã cấp đều được kiểm tra.",
+        "partial": "Các giao dịch cũ hơn chưa được tìm, nên danh sách này có thể thiếu các quyền cũ.",
+        "proMore": "Pro tìm trong tối đa {count} giao dịch.",
+        "unlimitedTitle": "{count, plural, other {#}} quyền không giới hạn",
+        "unlimitedText": "Quyền không giới hạn cho phép bên được cấp chuyển toàn bộ token đó khỏi ví này, cả bây giờ và sau này. Hãy gỡ những quyền bạn không còn cần.",
+        "noneComplete": "Không tìm thấy quyền chi tiêu nào đang mở.",
+        "nonePartial": "Không tìm thấy quyền chi tiêu nào đang mở trong các giao dịch này.",
+        "lastChanged": "Thay đổi lần cuối {date}",
+        "closed": "{count, plural, other {#}} quyền tìm thấy trong các giao dịch này đã đóng (đã dùng hết hoặc đã gỡ).",
+        "unread": "{count, plural, other {#}} quyền hiện không đọc được và không được hiển thị. Hãy thử lại sau một phút.",
+        "pairsCut": "Ví này đã thay đổi quyền cho hơn {count} cặp token và bên được cấp; chỉ {count} cặp mới nhất được kiểm tra.",
+        "revokeTitle": "Cách gỡ một quyền",
+        "revoke": "CRYPY chưa thể gỡ quyền trên Tron. Để gỡ, hãy dùng ví Tron của bạn (ví dụ TronLink) hoặc trang phê duyệt của Tronscan cho ví này, rồi đặt quyền về 0. Bạn ký việc đó trong ví của mình.",
+        "note": "Tìm từ các giao dịch ví này đã gửi; mỗi số lượng được đọc trực tiếp từ hợp đồng token. Quyền NFT (TRC-721) chưa được hiển thị."
       }
     }
   },

@@ -29,6 +29,9 @@ import { chainScopeFor } from "@/server/services/chain-scope";
 import { explorerLink, resolveAddressPage } from "@/server/services/lookups";
 import { observe } from "@/server/outcomes/record";
 import { classifyApprovals } from "@/lib/outcomes/classify";
+import { parseTronAddress } from "@/lib/chains/tron-address";
+import { TronApprovalsContent } from "@/components/entity/tron-approvals";
+import { FREE_PAGES, PRO_PAGES } from "@/server/chains/tron/approvals";
 
 type Props = PageProps<"/[locale]/address/[address]/approvals">;
 
@@ -68,6 +71,18 @@ async function ApprovalsContent({
   const access = await pageAccess();
   if (access !== "ok")
     return <Notice tone="warning">{t(access === "crawler" ? "entity.crawler" : "entity.rateLimited")}</Notice>;
+
+  // A Tron address (step 1 part E): its own read-only list, found from its newest transactions.
+  const tronAddress = parseTronAddress(decodeURIComponent(address));
+  if (tronAddress) {
+    if (tronAddress.checksumValid === false) return <Notice tone="danger">{t("entity.tron.badChecksum")}</Notice>;
+    const { access: plan, check } = await pageDeepCheck(`address:${tronAddress.normalized}`);
+    if (!check.ok)
+      return <DailyLimitNotice locale={locale} tier={check.tier} perDay={check.perDay} hours={check.hours} />;
+    // Free, limited: the newest 200 transactions; Pro searches up to 1,000.
+    const pages = plan.limits.fullDetails ? PRO_PAGES : FREE_PAGES;
+    return <TronApprovalsContent address={tronAddress.normalized} locale={locale} pages={pages} />;
+  }
 
   const result = await resolveAddressPage(address);
   if (result.status === "bad-checksum") {

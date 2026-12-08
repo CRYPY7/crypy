@@ -114,3 +114,30 @@ test("a basic Tron token page: facts, price, and no security verdict", async ({ 
   await page.goto(`/zh-CN/token/tron/${USDT}`);
   await expect(page.locator("#main")).toContainText("Tron 上暂不支持代币安全检查", { timeout: 60_000 });
 });
+
+/** Part E: a wallet that approved USDT and then used the permission up (2026-12-08). */
+const APPROVER = "TLkDJLCW8mr222pLGfTnMxynpUEU34iUqV";
+
+test("Tron approvals: read-only list with its coverage, reached from the address tabs", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto(`/en/address/${APPROVER}`);
+  const tabs = page.getByRole("navigation", { name: "Address sections" });
+  await expect(tabs.getByRole("link", { name: "Overview" })).toBeVisible({ timeout: 60_000 });
+  // Tron has no activity tab yet: no link to a page that doesn't exist.
+  await expect(tabs.getByRole("link", { name: "Activity" })).toHaveCount(0);
+  await tabs.getByRole("link", { name: "Approvals" }).click();
+  await expect(page).toHaveURL(new RegExp(`/en/address/${APPROVER}/approvals$`));
+
+  const main = page.locator("#main");
+  await expect(main.getByRole("heading", { name: "Approvals", level: 1 })).toBeVisible({ timeout: 60_000 });
+  // TronGrid (free, no key in tests) may be busy: then the page says Tron couldn't be read, never "no approvals".
+  const coverage = main.getByTestId("tron-approvals-coverage");
+  const unavailable = main.getByText("Tron couldn't be read right now.");
+  await expect(coverage.or(unavailable)).toBeVisible({ timeout: 60_000 });
+  if (await coverage.isVisible()) {
+    await expect(coverage).toContainText("Searched the newest");
+    await expect(main).toContainText("Removing a permission");
+    await expect(main.getByRole("button", { name: /revoke/i })).toHaveCount(0);
+  }
+  await expect(main).not.toContainText(/\bsafe\b/i);
+});

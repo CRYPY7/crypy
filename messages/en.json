@@ -5824,6 +5824,26 @@
         "noChecksTitle": "Token security checks aren't available on Tron yet",
         "noChecks": "CRYPY doesn't check Tron tokens for honeypots, taxes, owner powers or holders yet. This page shows only what the contract says about itself, so it tells you nothing about whether the token can be trusted.",
         "note": "Read directly from the Tron blockchain. Name, symbol, decimals and supply come from the token contract itself."
+      },
+      "approvals": {
+        "intro": "Spending permissions this wallet gave on Tron. A permission lets the spender move that token from this wallet without asking again, until it is removed.",
+        "coverageComplete": "Every transaction this wallet sent was searched",
+        "coveragePartial": "Only the newest transactions were searched",
+        "searched": "Searched the newest {count, plural, one {# transaction} other {# transactions}} this wallet sent.",
+        "complete": "That is all of them, so every permission it gave was checked.",
+        "partial": "Older transactions weren't searched, so older permissions may be missing from this list.",
+        "proMore": "Pro searches up to {count} transactions.",
+        "unlimitedTitle": "{count, plural, one {# unlimited permission} other {# unlimited permissions}}",
+        "unlimitedText": "An unlimited permission lets the spender move all of that token from this wallet, now and later. Remove permissions you no longer need.",
+        "noneComplete": "No open spending permissions were found.",
+        "nonePartial": "No open spending permissions were found in these transactions.",
+        "lastChanged": "Last changed {date}",
+        "closed": "{count, plural, one {# permission} other {# permissions}} found in these transactions {count, plural, one {is} other {are}} already closed (used up or removed).",
+        "unread": "{count, plural, one {# permission} other {# permissions}} couldn't be read right now and {count, plural, one {isn't} other {aren't}} shown. Try again in a minute.",
+        "pairsCut": "This wallet changed permissions for more than {count} token and spender pairs; only the newest {count} were checked.",
+        "revokeTitle": "Removing a permission",
+        "revoke": "CRYPY can't remove Tron permissions yet. To remove one, use your Tron wallet (for example TronLink) or Tronscan's approvals page for this wallet, and set the permission to zero. You sign that in your wallet.",
+        "note": "Found from the transactions this wallet sent; each amount is read live from the token contract. NFT permissions (TRC-721) aren't shown yet."
       }
     }
   },

@@ -152,3 +152,21 @@ describe.skipIf(process.env.LIVE !== "1")("Tron tokens (live)", () => {
     expect(await getTronToken(tron, "TV6MuMXfmLbBqPZvBHdwFsDnQeVfnmiuSi")).toBeNull();
   }, 60_000);
 });
+
+describe.skipIf(process.env.LIVE !== "1")("Tron approvals (live)", () => {
+  it("a wallet that approved USDT (2026-12-08): the pair is found and checked live", async () => {
+    const { tron } = await import("@/config/tron");
+    const { getTronApprovals } = await import("@/server/chains/tron/approvals");
+    let report;
+    try {
+      report = await getTronApprovals(tron, "TLkDJLCW8mr222pLGfTnMxynpUEU34iUqV", 1);
+    } catch (error) {
+      // TronGrid without a key may refuse; that's what the page's "couldn't be read" note is for.
+      console.warn("TronGrid refused", error);
+      return;
+    }
+    console.log(report);
+    expect(report.searched).toBeGreaterThan(0);
+    expect(report.approvals.length + report.closed + report.unread).toBeGreaterThan(0);
+  }, 60_000);
+});

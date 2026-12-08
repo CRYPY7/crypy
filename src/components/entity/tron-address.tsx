@@ -5,6 +5,8 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { RecordVisit } from "@/components/recent/recent";
 import { EntityHeader, Notice } from "@/components/entity/entity-parts";
 import { ChainHoldingsSection } from "@/components/entity/holdings";
+import { AddressTabs } from "@/components/entity/address-tabs";
+import { TRON_TABS } from "@/components/entity/tron-approvals";
 import type { Locale } from "@/i18n/locales";
 import { formatAmount, shortenId } from "@/lib/format/amount";
 import { buildChainHoldings } from "@/lib/portfolio/holdings";
@@ -46,6 +48,12 @@ export async function TronAddressContent({ address, locale }: { address: string;
         copyLabel={t("entity.copy")}
         copiedLabel={t("entity.copied")}
         links={[{ href: tronExplorerLink("address", address), label: t("entity.viewOn", { explorer: "Tronscan" }) }]}
+      />
+      <AddressTabs
+        basePath={localePath(locale, `/address/${address}`)}
+        current="overview"
+        labels={t.raw("entity.tabs") as { label: string; overview: string; approvals: string; activity: string }}
+        only={TRON_TABS}
       />
     </>
   );

@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 import { tron } from "@/config/tron";
 import { isTronAddress } from "@/lib/chains/tron-address";
 import { type TronAccount, getTronAccount } from "@/server/chains/tron/account";
+import { type TronApprovals, getTronApprovals } from "@/server/chains/tron/approvals";
 import { type TronToken, getTronToken } from "@/server/chains/tron/token";
 import { type TronTxDetails, getTronTx } from "@/server/chains/tron/tx";
 import { runHeavy } from "@/server/heavy/queue";
@@ -37,6 +38,17 @@ export async function cachedTronToken(address: string): Promise<TronToken | null
   cacheLife({ stale: 60, revalidate: 300, expire: 1_800 });
   if (!isTronAddress(address)) return null;
   return runHeavy(() => getTronToken(tron, address), "page");
+}
+
+/**
+ * A Tron wallet's open spending permissions (part E), from its newest `pages` pages of transactions. Read again after
+ * 2 minutes, so a permission removed in TronLink disappears soon.
+ */
+export async function cachedTronApprovals(address: string, pages: number): Promise<TronApprovals | null> {
+  "use cache";
+  cacheLife({ stale: 30, revalidate: 120, expire: 900 });
+  if (!isTronAddress(address)) return null;
+  return runHeavy(() => getTronApprovals(tron, address, pages), "page");
 }
 
 export function tronExplorerLink(kind: "address" | "tx" | "token", id: string): string {

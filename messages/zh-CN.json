@@ -5697,6 +5697,26 @@
         "noChecksTitle": "Tron 上暂不支持代币安全检查",
         "noChecks": "CRYPY 暂不检查 Tron 代币的貔貅盘、税费、所有者权限或持有人。本页只显示合约对自身的描述,无法说明该代币是否可信。",
         "note": "直接从 Tron 区块链读取。名称、符号、小数位和总量来自代币合约本身。"
+      },
+      "approvals": {
+        "intro": "此钱包在 Tron 上授予的代币授权。授权让被授权方无需再次询问即可从此钱包转走该代币,直到授权被撤销。",
+        "coverageComplete": "已检查此钱包发出的全部交易",
+        "coveragePartial": "只检查了最新的交易",
+        "searched": "已检查此钱包发出的最新 {count, plural, other {#}} 笔交易。",
+        "complete": "这就是全部交易,因此它授予的每项授权都已检查。",
+        "partial": "更早的交易未检查,因此列表中可能缺少较早的授权。",
+        "proMore": "Pro 最多检查 {count} 笔交易。",
+        "unlimitedTitle": "{count, plural, other {#}} 项无限授权",
+        "unlimitedText": "无限授权让被授权方现在和以后都能从此钱包转走该代币的全部余额。请撤销不再需要的授权。",
+        "noneComplete": "未发现仍有效的代币授权。",
+        "nonePartial": "在这些交易中未发现仍有效的代币授权。",
+        "lastChanged": "最后更改于 {date}",
+        "closed": "这些交易中找到的 {count, plural, other {#}} 项授权已关闭(已用完或已撤销)。",
+        "unread": "{count, plural, other {#}} 项授权暂时无法读取,未显示。请一分钟后再试。",
+        "pairsCut": "此钱包为超过 {count} 组代币与被授权方更改过授权;只检查了最新的 {count} 组。",
+        "revokeTitle": "如何撤销授权",
+        "revoke": "CRYPY 暂时无法撤销 Tron 上的授权。如需撤销,请使用你的 Tron 钱包(例如 TronLink)或 Tronscan 上此钱包的授权页面,把授权设为零。你需要在自己的钱包中签名。",
+        "note": "根据此钱包发出的交易查找;每个数额都实时读取自代币合约。NFT 授权(TRC-721)暂不显示。"
       }
     }
   },

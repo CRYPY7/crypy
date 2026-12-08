@@ -8,6 +8,7 @@ export function AddressTabs({
   labels,
   approvalsCount,
   chains,
+  only,
 }: {
   basePath: string;
   current: "overview" | "approvals" | "activity";
@@ -15,6 +16,8 @@ export function AddressTabs({
   approvalsCount?: number;
   /** The ?chains= choice, carried across tabs. */
   chains?: string;
+  /** The tabs this address supports (Tron: no activity tab yet); all when unset. */
+  only?: readonly ("overview" | "approvals" | "activity")[];
 }) {
   const q = chains ? `?chains=${encodeURIComponent(chains)}` : "";
   const tab = (active: boolean) =>
@@ -22,11 +25,13 @@ export function AddressTabs({
       "flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-sm whitespace-nowrap",
       active ? "border-primary font-semibold" : "border-transparent text-muted-foreground hover:text-foreground",
     );
-  const items = [
-    { key: "overview", href: `${basePath}${q}`, label: labels.overview },
-    { key: "approvals", href: `${basePath}/approvals${q}`, label: labels.approvals, count: approvalsCount },
-    { key: "activity", href: `${basePath}/activity${q}`, label: labels.activity },
-  ] as const;
+  const items = (
+    [
+      { key: "overview", href: `${basePath}${q}`, label: labels.overview },
+      { key: "approvals", href: `${basePath}/approvals${q}`, label: labels.approvals, count: approvalsCount },
+      { key: "activity", href: `${basePath}/activity${q}`, label: labels.activity },
+    ] as const
+  ).filter((item) => !only || only.includes(item.key));
   return (
     <nav aria-label={labels.label} className="flex gap-1 overflow-x-auto border-b">
       {items.map((item) => (

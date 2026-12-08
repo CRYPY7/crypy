@@ -5697,6 +5697,26 @@
         "noChecksTitle": "Token güvenlik kontrolleri henüz Tron'da kullanılamıyor",
         "noChecks": "CRYPY henüz Tron tokenlerini honeypot, vergi, sahip yetkileri veya sahipler açısından kontrol etmiyor. Bu sayfa yalnızca sözleşmenin kendisi hakkında söylediklerini gösterir; tokene güvenilip güvenilemeyeceği hakkında bir şey söylemez.",
         "note": "Doğrudan Tron blok zincirinden okunur. Ad, sembol, ondalık basamak ve arz, tokenin kendi sözleşmesinden gelir."
+      },
+      "approvals": {
+        "intro": "Bu cüzdanın Tron'da verdiği harcama izinleri. İzin, izin verilen adresin o tokeni bu cüzdandan tekrar sormadan, izin kaldırılana kadar taşımasına olanak tanır.",
+        "coverageComplete": "Bu cüzdanın gönderdiği tüm işlemler tarandı",
+        "coveragePartial": "Yalnızca en yeni işlemler tarandı",
+        "searched": "Bu cüzdanın gönderdiği en yeni {count, plural, other {#}} işlem tarandı.",
+        "complete": "Hepsi bu kadar; verdiği her izin kontrol edildi.",
+        "partial": "Daha eski işlemler taranmadı, bu yüzden eski izinler bu listede olmayabilir.",
+        "proMore": "Pro en fazla {count} işlemi tarar.",
+        "unlimitedTitle": "{count, plural, other {#}} sınırsız izin",
+        "unlimitedText": "Sınırsız izin, izin verilen adresin o tokenin tamamını bu cüzdandan şimdi ve sonra taşımasına olanak tanır. Artık gerekmeyen izinleri kaldırın.",
+        "noneComplete": "Açık harcama izni bulunamadı.",
+        "nonePartial": "Bu işlemlerde açık harcama izni bulunamadı.",
+        "lastChanged": "Son değişiklik: {date}",
+        "closed": "Bu işlemlerde bulunan {count, plural, other {#}} izin zaten kapalı (kullanılmış veya kaldırılmış).",
+        "unread": "{count, plural, other {#}} izin şu anda okunamadı ve gösterilmiyor. Bir dakika sonra tekrar deneyin.",
+        "pairsCut": "Bu cüzdan {count} taneden fazla token ve izinli adres çifti için izin değiştirdi; yalnızca en yeni {count} tanesi kontrol edildi.",
+        "revokeTitle": "İzin nasıl kaldırılır",
+        "revoke": "CRYPY henüz Tron izinlerini kaldıramıyor. Kaldırmak için Tron cüzdanınızı (örneğin TronLink) veya bu cüzdan için Tronscan'in onaylar sayfasını kullanın ve izni sıfıra ayarlayın. Bunu kendi cüzdanınızda imzalarsınız.",
+        "note": "Bu cüzdanın gönderdiği işlemlerden bulunur; her miktar token sözleşmesinden canlı okunur. NFT izinleri (TRC-721) henüz gösterilmiyor."
       }
     }
   },
