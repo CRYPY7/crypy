@@ -82,6 +82,10 @@ describe("free plans of the extra providers (U4)", () => {
     expect(isQuotaRefusal(http(429, "daily request limit reached"))).toBe(true);
     expect(isQuotaRefusal(new Error("You have exceeded your daily credit limit"))).toBe(true);
     expect(isQuotaRefusal(http(429, "Too many requests"))).toBe(false);
+    // Alchemy: the month's capacity or the dashboard's usage limit, not its per-second limit.
+    expect(isQuotaRefusal(http(429, "Monthly capacity limit exceeded. Visit the dashboard"))).toBe(true);
+    expect(isQuotaRefusal(http(429, "Usage limit reached for this app"))).toBe(true);
+    expect(isQuotaRefusal(http(429, "Your app has exceeded its compute units per second capacity"))).toBe(false);
     expect(isQuotaRefusal(new Error("execution reverted"))).toBe(false);
   });
 });

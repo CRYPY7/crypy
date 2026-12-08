@@ -1,4 +1,9 @@
-import { afterAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+// These tests check the free plan's month (30M units); Pay As You Go is in alchemy-plan.test.ts.
+vi.hoisted(() => {
+  process.env.ALCHEMY_PLAN = "free";
+});
 import { alchemyDailyLimit, daysInMonth, monthDays } from "@/server/chains/evm/alchemy-budget";
 
 process.env.PGLITE_DIR = "memory";

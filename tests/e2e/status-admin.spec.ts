@@ -64,7 +64,7 @@ test("admin page: signed out it shows only the sign-in, and is hidden from searc
   await expect(page.getByRole("heading", { level: 1, name: "Admin sign-in" })).toBeVisible();
   await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(1);
   await expect(page.getByText("All checks")).toHaveCount(0);
-  await expect(page.getByText("Free plans used today")).toHaveCount(0);
+  await expect(page.getByText("Providers used today")).toHaveCount(0);
 });
 
 test("admin APIs refuse visitors without an admin session and requests from other sites", async ({ request }) => {
@@ -112,7 +112,7 @@ test("admin: dashboard after sign-in; a published update shows on the status pag
     "All checks",
     "What visitors got (last 24 hours)",
     "Node providers (last hour)",
-    "Free plans used today",
+    "Providers used today",
     "Server",
     "Failed checks (last 24 hours)",
     "Status updates on the public page",

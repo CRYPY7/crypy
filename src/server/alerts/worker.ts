@@ -25,7 +25,7 @@ import { pruneUsageEvents } from "@/server/plans/usage";
 import { pruneTokens } from "@/server/tokens/registry";
 import { PRICE_JOB_MS, runPriceJob } from "@/server/tokens/price-job";
 import { watchVisitorOutcomes } from "@/server/outcomes/watch";
-import { watchProviderBudgets } from "@/server/health/budget-watch";
+import { watchAlchemyMonth, watchProviderBudgets } from "@/server/health/budget-watch";
 import { refreshSecurityLists } from "@/server/security/lists";
 import { tokenCreatorConfigured, tokenCreatorRound } from "@/server/token-creator/worker";
 
@@ -140,6 +140,8 @@ export function startAlertsWorker(): void {
   every(USAGE_MS, () => saveProviderUsage(), "usage", 5_000, false);
   // U12: the admins hear when a provider passes 70%, 90% and 100% of today's share (owner process only).
   every(USAGE_MS, () => watchProviderBudgets(), "budget-watch", 45_000);
+  // Alchemy Pay As You Go: the admins hear when this month's spend passes 50%, 80% and 100% of the site's budget.
+  every(USAGE_MS, () => watchAlchemyMonth(), "alchemy-month", 50_000);
   // What visitors got from each tool (stabilization S0): saved every minute; the owner hears when a tool fails for them.
   every(USAGE_MS, () => watchVisitorOutcomes(), "outcomes", 30_000);
   // Daily security checks for the curated token pages (SEO Phase 3): a few every 10 minutes, oldest first.

@@ -1,6 +1,11 @@
 import { type Server, createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+// These tests check the free plan's pace (250 CU/s); Pay As You Go is in alchemy-plan.test.ts.
+vi.hoisted(() => {
+  process.env.ALCHEMY_PLAN = "free";
+});
 import {
   ALCHEMY_CU_PER_SECOND,
   ALCHEMY_PAUSE_MS,

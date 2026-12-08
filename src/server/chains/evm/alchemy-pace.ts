@@ -1,12 +1,13 @@
 import "server-only";
 import { rateShare } from "@/server/role";
+import { alchemyPlan } from "./alchemy-current";
 
 /**
- * Alchemy's free plan allows about 300 compute units (CU) per second for the whole account: every chain and every
- * request together. Going over it makes Alchemy answer "too many requests" (HTTP 429). This module keeps CRYPY under
+ * Alchemy allows a number of compute units (CU) per second for the whole account: every chain and every request
+ * together (free plan 300, Pay As You Go 10,000 to start; alchemy-plan.ts). Going over it makes Alchemy answer "too many requests" (HTTP 429). This module keeps CRYPY under
  * that line instead of finding out from a refusal.
  *
- * One shared budget per server process, refilled continuously at ALCHEMY_CU_PER_SECOND (a margin below the plan's 300).
+ * One shared budget per server process, refilled continuously at ALCHEMY_CU_PER_SECOND (a margin below the plan's limit).
  * Two ways to use it:
  *
  *  - takeAlchemyNow: ordinary node reads (eth_call, balances, blocks…). Public nodes and other free providers can answer
@@ -19,10 +20,10 @@ import { rateShare } from "@/server/role";
  */
 
 /**
- * Below the free plan's 300 CU/s, leaving room for timing differences between our clock and Alchemy's; this process's
- * share of it when the website and the worker run as separate services (S4).
+ * Below the plan's limit, leaving room for timing differences between our clock and Alchemy's; this process's share of
+ * it when the website and the worker run as separate services (S4).
  */
-export const ALCHEMY_CU_PER_SECOND = Math.round(250 * rateShare());
+export const ALCHEMY_CU_PER_SECOND = Math.round(alchemyPlan.cuPerSecond * rateShare());
 
 /** After Alchemy itself says "too many requests", send nothing to it for this long (its limit is per second). */
 export const ALCHEMY_PAUSE_MS = 2_000;

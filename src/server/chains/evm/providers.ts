@@ -2,7 +2,8 @@ import "server-only";
 import { AlchemyBusyError, noteAlchemyLimited, takeAlchemyNow, waitForAlchemy } from "./alchemy-pace";
 import { limitedFetch } from "@/server/http/limit";
 import { isBackground } from "@/server/background";
-import { alchemyDailyLimit } from "./alchemy-budget";
+import { MONTH_MARGIN, alchemyDailyLimit } from "./alchemy-budget";
+import { alchemyPlan } from "./alchemy-current";
 import { PROVIDER_PLANS, type ProviderPlan, planCost, planLimitToday } from "./provider-plans";
 import { ProviderBusyError, takeProviderNow, waitForProvider } from "./provider-pace";
 import { recordOutcome } from "./provider-health";
@@ -22,9 +23,10 @@ import type { ChainConfig, ChainKey } from "@/config/chains";
 import { serverEnv } from "@/server/env";
 
 /**
- * Free blockchain providers, tried in order, each with a daily budget (zero-API-cost rule).
+ * Blockchain providers, tried in order, each with a daily budget.
  *
- *   1. Alchemy free plan (budget in compute units, ~1/30 of the monthly allowance per day)
+ *   1. Alchemy (budget in compute units: what is left of the month's units spread over the days left; the month's
+ *      units come from the plan: Pay As You Go = the monthly USD budget at Alchemy's price, free = 30M; alchemy-plan.ts)
  *   2. Extra free providers from <CHAIN>_RPC_URLS (dRPC, Ankr, Chainstack, NodeReal, Infura…): each with its own free
  *      plan in its own units (provider-plans.ts); an unknown provider gets RPC_DAILY_REQUESTS requests a day
  *   3. Free public nodes (no budget; they rate-limit on their own)
@@ -203,7 +205,7 @@ const quotaKey = Symbol.for("crypy.quotaUsedUp");
 const quotaHolder = globalThis as unknown as Record<symbol, Map<string, string> | undefined>;
 const quotaUsedUp: Map<string, string> = (quotaHolder[quotaKey] ??= new Map());
 const QUOTA_PATTERN =
-  /quota|daily (?:request |credit )?limit|monthly (?:request |credit )?limit|(?:credit|compute unit)s? (?:limit|exhausted)|out of (?:credits|compute units)|exceeded (?:your|the) (?:plan|daily|monthly)|upgrade your plan/i;
+  /quota|daily (?:request |credit )?limit|monthly (?:request |credit )?limit|(?:credit|compute unit)s? (?:limit|exhausted)|out of (?:credits|compute units)|exceeded (?:your|the) (?:plan|daily|monthly)|upgrade your plan|monthly capacity limit|usage limit (?:reached|exceeded|hit)/i;
 
 /** Whether an error means "your plan's allowance is used up" (not a per-second limit). Exported for tests. */
 export function isQuotaRefusal(error: unknown): boolean {
@@ -244,7 +246,7 @@ export function alchemyLimitToday(now = Date.now()): number {
   if (serverEnv.ALCHEMY_DAILY_CU) return serverEnv.ALCHEMY_DAILY_CU;
   const month = monthHolder[monthKey];
   const known = month && month.day === new Date(now).toISOString().slice(0, 10) ? month.usedEarlier : null;
-  return alchemyDailyLimit({ monthly: serverEnv.ALCHEMY_MONTHLY_CU, usedEarlierThisMonth: known, now });
+  return alchemyDailyLimit({ monthly: alchemyPlan.monthlyUnits, usedEarlierThisMonth: known, now });
 }
 
 /**
@@ -334,6 +336,13 @@ export interface AlchemyBreakdown {
   monthly: number;
   fixedDaily: boolean;
   usedEarlierThisMonth: number | null;
+  /** Pay As You Go or free, the price per million units and the monthly budget in USD (null on the free plan). */
+  plan: "payg" | "free";
+  usdPerMillion: number | null;
+  budgetUsd: number | null;
+  /** Units spent this month, today included (null until earlier days are read), and what the site may spend. */
+  monthSpent: number | null;
+  monthAllowance: number;
 }
 
 /** Today's usage per provider, for the health page (names and numbers only). */
@@ -366,9 +375,15 @@ export function usageSnapshot(): {
                 .sort((a, b) => b.units - a.units),
               ordinaryLimit: Math.round(alchemyLimitToday() * ALCHEMY_ORDINARY_SHARE),
               backgroundLimit: Math.round(alchemyLimitToday() * ALCHEMY_BACKGROUND_SHARE),
-              monthly: serverEnv.ALCHEMY_MONTHLY_CU,
+              monthly: alchemyPlan.monthlyUnits,
               fixedDaily: Boolean(serverEnv.ALCHEMY_DAILY_CU),
-              usedEarlierThisMonth: monthHolder[monthKey]?.usedEarlier ?? null,
+              usedEarlierThisMonth:
+                monthHolder[monthKey]?.day === day ? (monthHolder[monthKey]?.usedEarlier ?? null) : null,
+              plan: alchemyPlan.plan,
+              usdPerMillion: alchemyPlan.usdPerMillion,
+              budgetUsd: alchemyPlan.budgetUsd,
+              monthSpent: monthHolder[monthKey]?.day === day ? monthHolder[monthKey]!.usedEarlier + value.units : null,
+              monthAllowance: Math.floor(alchemyPlan.monthlyUnits * MONTH_MARGIN),
             },
           }
         : provider.startsWith("public:")
@@ -934,12 +949,18 @@ export function archiveClient(chain: ChainConfig): PublicClient | null {
 const logsClients = new Map<ChainKey, PublicClient>();
 
 /**
- * A client for wide event searches (the alerts checker): every provider except Alchemy, whose free plan allows only
- * 10 blocks per eth_getLogs. Callers fall back to getEvmClient (Alchemy included) with 10-block steps when this fails.
+ * A client for wide event searches (the alerts checker): the free providers first; Alchemy only as the last resort and
+ * only on Pay As You Go, where eth_getLogs has no block-range limit (its free plan allows 10 blocks). Alchemy's part
+ * stays inside its daily budget and tiers (meteredHttp). Callers fall back to getEvmClient with 10-block steps when
+ * this fails.
  */
 export function logsClient(chain: ChainConfig): PublicClient {
-  const others = providersFor(chain).filter((provider) => provider.kind !== "alchemy");
-  if (others.length === 0) return getEvmClient(chain);
+  const all = providersFor(chain);
+  const others = [
+    ...all.filter((provider) => provider.kind !== "alchemy"),
+    ...(alchemyPlan.wideLogs ? all.filter((provider) => provider.kind === "alchemy") : []),
+  ];
+  if (others.length === 0 || others.every((provider) => provider.kind === "alchemy")) return getEvmClient(chain);
   let client = logsClients.get(chain.key);
   if (!client) {
     client = createPublicClient({ chain: viemChains[chain.key], transport: rankedFallback(others) }) as PublicClient;

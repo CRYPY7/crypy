@@ -11,6 +11,7 @@ import {
   parseTimelockLogs,
 } from "@/lib/timelock/types";
 import { clientFor, getEvmClient, providersFor } from "./providers";
+import { alchemyPlan } from "./alchemy-current";
 
 /**
  * Timelock inspector (F-174). One multicall finds whether the contract is a timelock (OZ getMinDelay, or Compound's
@@ -82,7 +83,12 @@ export async function getEvmTimelock(chain: ChainConfig, address: string): Promi
     if (to < 0n) break;
     ranges.push([to - STEP + 1n < 0n ? 0n : to - STEP + 1n, to]);
   }
-  const providers = providersFor(chain).filter((p) => p.kind !== "alchemy");
+  // Free providers first; Alchemy last, and only on Pay As You Go (no block-range limit there; 10 blocks on its free
+  // plan). Its calls are metered and stop at its daily budget like every other read.
+  const providers = [
+    ...providersFor(chain).filter((p) => p.kind !== "alchemy"),
+    ...(alchemyPlan.wideLogs ? providersFor(chain).filter((p) => p.kind === "alchemy") : []),
+  ];
   const pages = await Promise.all(
     ranges.map(async ([a, b]) => {
       for (const provider of providers) {

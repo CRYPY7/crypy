@@ -33,11 +33,17 @@ const schema = z.object({
   AVALANCHE_RPC_URLS: urlList,
   LINEA_RPC_URLS: urlList,
   /**
-   * Alchemy budget (zero-API-cost rule). The free plan allows 30M compute units a month; CRYPY spreads what is left
-   * over the days left (server/chains/evm/alchemy-budget.ts). ALCHEMY_DAILY_CU, when set, fixes the day instead.
+   * Alchemy plan and budget (server/chains/evm/alchemy-plan.ts). Pay As You Go (owner, 2026-12-08): a monthly spend
+   * budget in USD at Alchemy's price per million compute units gives the month's units. The free plan: 30M units a
+   * month. ALCHEMY_MONTHLY_CU, when set, is the month's units whatever the plan; ALCHEMY_DAILY_CU fixes the day instead
+   * of spreading the month; ALCHEMY_CU_PER_SECOND overrides the plan's per-second pace.
    */
-  ALCHEMY_MONTHLY_CU: z.coerce.number().int().positive().default(30_000_000),
+  ALCHEMY_PLAN: z.enum(["payg", "free"]).default("payg"),
+  ALCHEMY_MONTHLY_BUDGET_USD: z.coerce.number().positive().max(100_000).default(50),
+  ALCHEMY_USD_PER_MILLION_CU: z.coerce.number().positive().max(100).default(0.525),
+  ALCHEMY_MONTHLY_CU: z.coerce.number().int().positive().optional(),
   ALCHEMY_DAILY_CU: z.coerce.number().int().positive().optional(),
+  ALCHEMY_CU_PER_SECOND: z.coerce.number().int().positive().max(1_000_000).optional(),
   /**
    * B-035: "off" stops reading a wallet's tokens with Alchemy's Portfolio API (all chains in one list) and uses the
    * per-chain token list instead.
@@ -182,8 +188,12 @@ const parsed = schema.safeParse({
   OPTIMISM_RPC_URLS: process.env.OPTIMISM_RPC_URLS || undefined,
   AVALANCHE_RPC_URLS: process.env.AVALANCHE_RPC_URLS || undefined,
   LINEA_RPC_URLS: process.env.LINEA_RPC_URLS || undefined,
+  ALCHEMY_PLAN: process.env.ALCHEMY_PLAN || undefined,
+  ALCHEMY_MONTHLY_BUDGET_USD: process.env.ALCHEMY_MONTHLY_BUDGET_USD || undefined,
+  ALCHEMY_USD_PER_MILLION_CU: process.env.ALCHEMY_USD_PER_MILLION_CU || undefined,
   ALCHEMY_MONTHLY_CU: process.env.ALCHEMY_MONTHLY_CU || undefined,
   ALCHEMY_DAILY_CU: process.env.ALCHEMY_DAILY_CU || undefined,
+  ALCHEMY_CU_PER_SECOND: process.env.ALCHEMY_CU_PER_SECOND || undefined,
   RPC_DAILY_REQUESTS: process.env.RPC_DAILY_REQUESTS || undefined,
   SCAN_MAX_RUNNING: process.env.SCAN_MAX_RUNNING || undefined,
   SCAN_MAX_QUEUED: process.env.SCAN_MAX_QUEUED || undefined,

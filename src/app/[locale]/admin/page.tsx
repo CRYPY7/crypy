@@ -584,6 +584,47 @@ async function Dashboard({ locale, address, show }: { locale: Locale; address: s
                               })}
                       </span>
                       <span>
+                        {p.alchemy.plan === "payg" && p.alchemy.usdPerMillion !== null && p.alchemy.budgetUsd !== null
+                          ? t("admin.providers.alchemyPlanPayg", {
+                              price: numberFormat(locale, {
+                                style: "currency",
+                                currency: "USD",
+                                maximumFractionDigits: 3,
+                              }).format(p.alchemy.usdPerMillion),
+                              budget: usd(Math.round(p.alchemy.budgetUsd * 100)),
+                              units: n.format(p.alchemy.monthly),
+                            })
+                          : t("admin.providers.alchemyPlanFree", { units: n.format(p.alchemy.monthly) })}
+                      </span>
+                      {p.alchemy.monthSpent !== null &&
+                        (() => {
+                          const spent = p.alchemy.monthSpent;
+                          const share = p.alchemy.monthAllowance > 0 ? spent / p.alchemy.monthAllowance : 1;
+                          const level = share >= 1 ? 100 : share >= 0.8 ? 80 : share >= 0.5 ? 50 : null;
+                          const price = p.alchemy.usdPerMillion;
+                          return (
+                            <span
+                              data-testid="alchemy-month"
+                              className={cn(level === 100 ? "text-critical" : level !== null && "text-medium")}
+                            >
+                              {price === null
+                                ? t("admin.providers.alchemySpendFree", {
+                                    spent: n.format(spent),
+                                    allowance: n.format(p.alchemy.monthAllowance),
+                                    percent: Math.round(share * 100),
+                                  })
+                                : t("admin.providers.alchemySpend", {
+                                    spent: n.format(spent),
+                                    allowance: n.format(p.alchemy.monthAllowance),
+                                    spentUsd: usd(Math.round((spent / 1_000_000) * price * 100)),
+                                    allowanceUsd: usd(Math.round((p.alchemy.monthAllowance / 1_000_000) * price * 100)),
+                                    percent: Math.round(share * 100),
+                                  })}
+                              {level !== null && <> {t(`admin.providers.alchemyLevel${level}`)}</>}
+                            </span>
+                          );
+                        })()}
+                      <span>
                         {t("admin.providers.alchemyTiers", {
                           ordinary: n.format(p.alchemy.ordinaryLimit),
                           background: n.format(p.alchemy.backgroundLimit),
