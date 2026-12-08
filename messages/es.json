@@ -5651,6 +5651,43 @@
         "bandwidth": "Ancho de banda",
         "usedOf": "{used} usados de {limit}",
         "note": "La energía y el ancho de banda pagan las transacciones en Tron. Los TRX en staking dan más de ambos; si no alcanzan, las comisiones se pagan en TRX."
+      },
+      "tx": {
+        "details": "Detalles",
+        "contract": "Contrato llamado",
+        "method": "Función",
+        "amount": "Cantidad de TRX",
+        "trc10": "{amount} unidades del token TRC-10 #{id}",
+        "failed": "Tron detuvo esta transacción ({reason}). No se realizó nada de lo que intentaba hacer, pero la comisión se pagó igualmente.",
+        "pending": "Esta transacción aún no está en un bloque. Esta página se actualiza sola.",
+        "approvalNote": "Un permiso de gasto permite al autorizado mover estos tokens de la billetera del propietario sin volver a pedirlo, hasta que se retire.",
+        "note": "Leído directamente de la blockchain de Tron. Aún no se muestran los TRX movidos dentro de contratos (transferencias internas) ni las transferencias de NFT.",
+        "types": {
+          "TransferContract": "Transferencia de TRX",
+          "TransferAssetContract": "Transferencia de token TRC-10",
+          "TriggerSmartContract": "Llamada a contrato",
+          "CreateSmartContract": "Despliegue de contrato",
+          "FreezeBalanceV2Contract": "Poner TRX en staking",
+          "UnfreezeBalanceV2Contract": "Sacar TRX del staking",
+          "WithdrawExpireUnfreezeContract": "Retirar TRX sacados del staking",
+          "DelegateResourceContract": "Delegar energía o ancho de banda",
+          "UnDelegateResourceContract": "Recuperar energía o ancho de banda delegados",
+          "VoteWitnessContract": "Votar por Super Representantes",
+          "WithdrawBalanceContract": "Cobrar recompensas de votación",
+          "AccountCreateContract": "Activar una cuenta",
+          "other": "Transacción de Tron ({type})"
+        },
+        "fee": {
+          "title": "Coste",
+          "burned": "TRX quemados (comisión)",
+          "energy": "Energía usada",
+          "energyStaked": "Energía del staking del remitente",
+          "energyByContract": "Energía pagada por el dueño del contrato",
+          "energyBurned": "TRX quemados por energía",
+          "bandwidth": "Ancho de banda usado",
+          "bandwidthBurned": "TRX quemados por ancho de banda",
+          "note": "En Tron, las transacciones se pagan con energía y ancho de banda. Si el remitente no tiene suficiente, se queman TRX en su lugar."
+        }
       }
     }
   },

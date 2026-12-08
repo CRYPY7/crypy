@@ -118,3 +118,22 @@ describe.skipIf(process.env.LIVE !== "1")("Tron prices (live)", () => {
     expect(prices.tokens.get(JST)!.usd).toBeGreaterThan(0);
   }, 120_000);
 });
+
+describe.skipIf(process.env.LIVE !== "1")("Tron transactions (live)", () => {
+  it("a confirmed contract call: success, cost, and USDT transfers named from the token registry", async () => {
+    vi.doMock("@/server/tokens/registry", async (original) => ({
+      ...(await original<typeof import("@/server/tokens/registry")>()),
+      // No database in unit tests: ask the contracts directly.
+      tokenDetails: async (_chain: string, hexes: string[], read: (h: string[]) => Promise<unknown>) => read(hexes),
+    }));
+    const { tron } = await import("@/config/tron");
+    const { getTronTx } = await import("@/server/chains/tron/tx");
+    const tx = (await getTronTx(tron, TX))!;
+    expect(tx).toMatchObject({ status: "success", type: "TriggerSmartContract", call: true, blockNumber: "88689181" });
+    expect(tx.fee.energyTotal).toBe(783679);
+    expect(tx.transfers.length).toBeGreaterThan(0);
+    expect(tx.transfers.some((m) => m.token === USDT)).toBe(true);
+    expect(tx.tokens[USDT]).toMatchObject({ symbol: "USDT", decimals: 6 });
+    expect(await getTronTx(tron, "ab".repeat(32))).toBeNull();
+  }, 60_000);
+});

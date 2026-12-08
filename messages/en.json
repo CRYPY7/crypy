@@ -5778,6 +5778,43 @@
         "bandwidth": "Bandwidth",
         "usedOf": "{used} used of {limit}",
         "note": "Energy and bandwidth pay for transactions on Tron. Staked TRX gives more of both; without enough, fees are paid in TRX."
+      },
+      "tx": {
+        "details": "Details",
+        "contract": "Contract called",
+        "method": "Function",
+        "amount": "TRX amount",
+        "trc10": "{amount} units of TRC-10 token #{id}",
+        "failed": "Tron stopped this transaction ({reason}). Nothing it tried to do happened, but the fee was still paid.",
+        "pending": "This transaction isn't in a block yet. This page refreshes on its own.",
+        "approvalNote": "A spending permission lets the spender move these tokens from the owner's wallet without asking again, until it is removed.",
+        "note": "Read directly from the Tron blockchain. TRX moved inside contracts (internal transfers) and NFT transfers aren't shown yet.",
+        "types": {
+          "TransferContract": "TRX transfer",
+          "TransferAssetContract": "TRC-10 token transfer",
+          "TriggerSmartContract": "Contract call",
+          "CreateSmartContract": "Contract deployment",
+          "FreezeBalanceV2Contract": "Stake TRX",
+          "UnfreezeBalanceV2Contract": "Unstake TRX",
+          "WithdrawExpireUnfreezeContract": "Withdraw unstaked TRX",
+          "DelegateResourceContract": "Delegate energy or bandwidth",
+          "UnDelegateResourceContract": "Take back delegated energy or bandwidth",
+          "VoteWitnessContract": "Vote for Super Representatives",
+          "WithdrawBalanceContract": "Claim voting rewards",
+          "AccountCreateContract": "Activate an account",
+          "other": "Tron transaction ({type})"
+        },
+        "fee": {
+          "title": "Cost",
+          "burned": "TRX burned (fee)",
+          "energy": "Energy used",
+          "energyStaked": "Energy from the sender's staking",
+          "energyByContract": "Energy paid by the contract's owner",
+          "energyBurned": "TRX burned for energy",
+          "bandwidth": "Bandwidth used",
+          "bandwidthBurned": "TRX burned for bandwidth",
+          "note": "On Tron, transactions are paid with energy and bandwidth. When the sender doesn't have enough, TRX is burned instead."
+        }
       }
     }
   },

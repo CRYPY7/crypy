@@ -111,7 +111,7 @@ async function commonTokenBalances(chain: TronChainConfig, address: string): Pro
 }
 
 /** Name, symbol and decimals of TRC-20 contracts (20-byte hex keys), read from the contracts. */
-function detailsReader(chain: TronChainConfig) {
+export function tronTokenReader(chain: TronChainConfig) {
   const client = getTronClient(chain);
   return async (hexes: string[]) => {
     const out = new Map<string, TokenDetails | null>();
@@ -163,7 +163,7 @@ export async function getTronAccount(chain: TronChainConfig, address: string): P
   ranked.sort((a, b) => commonRank(a[0]) - commonRank(b[0]));
   const kept = ranked.slice(0, MAX_TOKENS);
   const hexOf = new Map(kept.map(([token]) => [token, tronToEvmHex(token).toLowerCase()]));
-  const details = await tokenDetails("tron", [...hexOf.values()], detailsReader(chain));
+  const details = await tokenDetails("tron", [...hexOf.values()], tronTokenReader(chain));
 
   const tokens: RawTokenBalance[] = kept.map(([token, balance]) => {
     const info = details.get(hexOf.get(token)!) ?? null;

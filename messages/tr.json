@@ -5651,6 +5651,43 @@
         "bandwidth": "Bant genişliği",
         "usedOf": "{limit} içinden {used} kullanıldı",
         "note": "Tron'da işlemlerin bedelini enerji ve bant genişliği öder. Stake edilen TRX ikisinden de daha fazla sağlar; yetmezse ücretler TRX ile ödenir."
+      },
+      "tx": {
+        "details": "Ayrıntılar",
+        "contract": "Çağrılan sözleşme",
+        "method": "Fonksiyon",
+        "amount": "TRX miktarı",
+        "trc10": "TRC-10 token #{id} için {amount} birim",
+        "failed": "Tron bu işlemi durdurdu ({reason}). Yapmaya çalıştığı hiçbir şey gerçekleşmedi, ancak ücret yine de ödendi.",
+        "pending": "Bu işlem henüz bir bloğa girmedi. Bu sayfa kendiliğinden yenilenir.",
+        "approvalNote": "Harcama izni, izin verilen adresin bu tokenleri sahibin cüzdanından tekrar sormadan, izin kaldırılana kadar taşımasına olanak tanır.",
+        "note": "Doğrudan Tron blok zincirinden okunur. Sözleşmelerin içinde taşınan TRX (iç transferler) ve NFT transferleri henüz gösterilmiyor.",
+        "types": {
+          "TransferContract": "TRX transferi",
+          "TransferAssetContract": "TRC-10 token transferi",
+          "TriggerSmartContract": "Sözleşme çağrısı",
+          "CreateSmartContract": "Sözleşme dağıtımı",
+          "FreezeBalanceV2Contract": "TRX stake etme",
+          "UnfreezeBalanceV2Contract": "TRX stake'ten çıkarma",
+          "WithdrawExpireUnfreezeContract": "Stake'ten çıkan TRX'i çekme",
+          "DelegateResourceContract": "Enerji veya bant genişliği devretme",
+          "UnDelegateResourceContract": "Devredilen enerji veya bant genişliğini geri alma",
+          "VoteWitnessContract": "Super Representative'lere oy verme",
+          "WithdrawBalanceContract": "Oylama ödüllerini alma",
+          "AccountCreateContract": "Hesap etkinleştirme",
+          "other": "Tron işlemi ({type})"
+        },
+        "fee": {
+          "title": "Maliyet",
+          "burned": "Yakılan TRX (ücret)",
+          "energy": "Kullanılan enerji",
+          "energyStaked": "Göndericinin stake'inden gelen enerji",
+          "energyByContract": "Sözleşme sahibinin ödediği enerji",
+          "energyBurned": "Enerji için yakılan TRX",
+          "bandwidth": "Kullanılan bant genişliği",
+          "bandwidthBurned": "Bant genişliği için yakılan TRX",
+          "note": "Tron'da işlemler enerji ve bant genişliği ile ödenir. Göndericinin yeterli kaynağı yoksa bunun yerine TRX yakılır."
+        }
       }
     }
   },

@@ -5651,6 +5651,43 @@
         "bandwidth": "带宽",
         "usedOf": "已用 {used} / {limit}",
         "note": "在 Tron 上,能量和带宽用于支付交易。质押 TRX 可获得更多能量和带宽;不够时,手续费以 TRX 支付。"
+      },
+      "tx": {
+        "details": "详情",
+        "contract": "调用的合约",
+        "method": "函数",
+        "amount": "TRX 数量",
+        "trc10": "TRC-10 代币 #{id},{amount} 个单位",
+        "failed": "Tron 中止了这笔交易({reason})。它要做的操作都没有发生,但手续费仍已扣除。",
+        "pending": "这笔交易尚未进入区块。本页面会自动刷新。",
+        "approvalNote": "授权允许被授权方无需再次询问即可从所有者的钱包转走这些代币,直到授权被撤销。",
+        "note": "直接从 Tron 区块链读取。合约内部转移的 TRX(内部转账)和 NFT 转账暂不显示。",
+        "types": {
+          "TransferContract": "TRX 转账",
+          "TransferAssetContract": "TRC-10 代币转账",
+          "TriggerSmartContract": "合约调用",
+          "CreateSmartContract": "部署合约",
+          "FreezeBalanceV2Contract": "质押 TRX",
+          "UnfreezeBalanceV2Contract": "解除质押 TRX",
+          "WithdrawExpireUnfreezeContract": "提取已解除质押的 TRX",
+          "DelegateResourceContract": "代理能量或带宽",
+          "UnDelegateResourceContract": "收回代理的能量或带宽",
+          "VoteWitnessContract": "为超级代表投票",
+          "WithdrawBalanceContract": "领取投票奖励",
+          "AccountCreateContract": "激活账户",
+          "other": "Tron 交易({type})"
+        },
+        "fee": {
+          "title": "费用",
+          "burned": "燃烧的 TRX(手续费)",
+          "energy": "消耗的能量",
+          "energyStaked": "来自发送方质押的能量",
+          "energyByContract": "合约所有者支付的能量",
+          "energyBurned": "为能量燃烧的 TRX",
+          "bandwidth": "消耗的带宽",
+          "bandwidthBurned": "为带宽燃烧的 TRX",
+          "note": "在 Tron 上,交易用能量和带宽支付。发送方不够时,会改为燃烧 TRX。"
+        }
       }
     }
   },

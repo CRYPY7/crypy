@@ -54,3 +54,38 @@ test("the Tron address page in Russian", async ({ page }) => {
     timeout: 60_000,
   });
 });
+
+/** Part C: a confirmed contract call (2026-12-08) that moved USDT. */
+const TX = "1b831cd9ae122bd3ec3d86d3f208510cd67504b129e725bd07a6918f1570b009";
+
+test("a Tron transaction page: kind, result, cost and USDT transfers", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto(`/en/tx/${TX}?chain=tron`);
+  const main = page.locator("#main");
+  const tron = main.getByTestId("tron-tx");
+  await expect(tron).toBeVisible({ timeout: 60_000 });
+  await expect(main.getByRole("heading", { name: "Contract call", level: 1 })).toBeVisible();
+  await expect(main.getByTestId("tron-tx-status")).toHaveText("Success");
+  await expect(main.getByText(TX).first()).toBeVisible();
+  await expect(main.getByRole("link", { name: "View on Tronscan" })).toHaveAttribute(
+    "href",
+    `https://tronscan.org/#/transaction/${TX}`,
+  );
+  const transfers = main.getByTestId("tron-tx-transfers");
+  await expect(transfers.getByRole("link", { name: "USDT", exact: true }).first()).toHaveAttribute(
+    "href",
+    `/en/token/tron/${USDT}`,
+  );
+  const cost = main.getByTestId("tron-tx-cost");
+  await expect(cost).toContainText("Energy used");
+  await expect(cost).toContainText("783,679");
+  await expect(main).not.toContainText(/\bsafe\b/i);
+
+  // A hash Tron doesn't know, and the same page in Turkish.
+  await page.goto(`/en/tx/${"ab".repeat(32)}?chain=tron`);
+  await expect(main).toContainText("We couldn't find this transaction on Tron", { timeout: 60_000 });
+  await page.goto(`/tr/tx/${TX}?chain=tron`);
+  await expect(page.getByTestId("tron-tx-cost").getByRole("heading", { name: "Maliyet" })).toBeVisible({
+    timeout: 60_000,
+  });
+});

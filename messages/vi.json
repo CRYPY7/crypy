@@ -5651,6 +5651,43 @@
         "bandwidth": "Băng thông",
         "usedOf": "đã dùng {used} trên {limit}",
         "note": "Năng lượng và băng thông trả cho giao dịch trên Tron. TRX đang stake cho thêm cả hai; nếu không đủ, phí được trả bằng TRX."
+      },
+      "tx": {
+        "details": "Chi tiết",
+        "contract": "Hợp đồng được gọi",
+        "method": "Hàm",
+        "amount": "Số lượng TRX",
+        "trc10": "{amount} đơn vị token TRC-10 #{id}",
+        "failed": "Tron đã dừng giao dịch này ({reason}). Không có hành động nào được thực hiện, nhưng phí vẫn bị trừ.",
+        "pending": "Giao dịch này chưa nằm trong khối nào. Trang này tự làm mới.",
+        "approvalNote": "Quyền chi tiêu cho phép bên được cấp quyền chuyển các token này khỏi ví của chủ sở hữu mà không cần hỏi lại, cho đến khi quyền bị gỡ bỏ.",
+        "note": "Đọc trực tiếp từ blockchain Tron. TRX được chuyển bên trong hợp đồng (giao dịch nội bộ) và các giao dịch NFT chưa được hiển thị.",
+        "types": {
+          "TransferContract": "Chuyển TRX",
+          "TransferAssetContract": "Chuyển token TRC-10",
+          "TriggerSmartContract": "Gọi hợp đồng",
+          "CreateSmartContract": "Triển khai hợp đồng",
+          "FreezeBalanceV2Contract": "Stake TRX",
+          "UnfreezeBalanceV2Contract": "Hủy stake TRX",
+          "WithdrawExpireUnfreezeContract": "Rút TRX đã hủy stake",
+          "DelegateResourceContract": "Ủy quyền năng lượng hoặc băng thông",
+          "UnDelegateResourceContract": "Thu hồi năng lượng hoặc băng thông đã ủy quyền",
+          "VoteWitnessContract": "Bỏ phiếu cho Super Representatives",
+          "WithdrawBalanceContract": "Nhận thưởng bỏ phiếu",
+          "AccountCreateContract": "Kích hoạt tài khoản",
+          "other": "Giao dịch Tron ({type})"
+        },
+        "fee": {
+          "title": "Chi phí",
+          "burned": "TRX bị đốt (phí)",
+          "energy": "Năng lượng đã dùng",
+          "energyStaked": "Năng lượng từ stake của người gửi",
+          "energyByContract": "Năng lượng do chủ hợp đồng trả",
+          "energyBurned": "TRX bị đốt để trả năng lượng",
+          "bandwidth": "Băng thông đã dùng",
+          "bandwidthBurned": "TRX bị đốt để trả băng thông",
+          "note": "Trên Tron, giao dịch được trả bằng năng lượng và băng thông. Khi người gửi không đủ, TRX sẽ bị đốt thay thế."
+        }
       }
     }
   },

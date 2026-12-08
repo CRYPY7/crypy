@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 import { tron } from "@/config/tron";
 import { isTronAddress } from "@/lib/chains/tron-address";
 import { type TronAccount, getTronAccount } from "@/server/chains/tron/account";
+import { type TronTxDetails, getTronTx } from "@/server/chains/tron/tx";
 import { runHeavy } from "@/server/heavy/queue";
 
 /**
@@ -15,6 +16,18 @@ export async function cachedTronAccount(address: string): Promise<TronAccount | 
   cacheLife({ stale: 60, revalidate: 120, expire: 900 });
   if (!isTronAddress(address)) return null;
   return runHeavy(() => getTronAccount(tron, address), "page");
+}
+
+/**
+ * A Tron transaction for the transaction page (part C). A transaction in a block no longer changes: kept 5 minutes.
+ * Pending or unknown ones are read again after 15 seconds (Tron makes a block every 3 seconds).
+ */
+export async function cachedTronTx(hash: string): Promise<TronTxDetails | null> {
+  "use cache";
+  const tx = await runHeavy(() => getTronTx(tron, hash), "page");
+  if (tx && tx.status !== "pending") cacheLife({ stale: 60, revalidate: 300, expire: 3_600 });
+  else cacheLife({ stale: 10, revalidate: 15, expire: 120 });
+  return tx;
 }
 
 export function tronExplorerLink(kind: "address" | "tx" | "token", id: string): string {
