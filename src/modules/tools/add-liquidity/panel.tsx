@@ -79,6 +79,7 @@ export function AddLiquidityPanel({
   heading = true,
   nativeOnly = false,
   initial = null,
+  onChainChange,
 }: {
   chains: readonly LiquidityChain[];
   /** The result page's token (network and address fixed); the standalone page lets the person choose. */
@@ -95,6 +96,8 @@ export function AddLiquidityPanel({
   nativeOnly?: boolean;
   /** The standalone page's starting network and token (from its link); both stay editable. */
   initial?: { chain: TcChainKey | null; token: string; dexId?: string; pair?: string } | null;
+  /** Told when the person picks another network (the standalone page shows the test-network note from it). */
+  onChainChange?: (key: TcChainKey) => void;
 }) {
   const { state: wallet, actions, openWallet } = useWallet();
   const account = wallet.status === "connected" ? wallet.address : null;
@@ -403,7 +406,10 @@ export function AddLiquidityPanel({
       <PoolPicker
         chains={chains}
         chain={chain}
-        onChain={setChainKey}
+        onChain={(key) => {
+          setChainKey(key);
+          onChainChange?.(key);
+        }}
         tokenText={tokenText}
         onToken={setTokenText}
         showToken={!fixed}

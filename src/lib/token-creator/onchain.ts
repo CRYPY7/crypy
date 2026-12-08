@@ -404,7 +404,7 @@ export function dexOptions(chain: string): readonly DexOption[] {
   return DEXES[chain as TcChainKey] ?? [];
 }
 
-/** A v2 pool of the token with the chain's wrapped coin. */
+/** A v2 pool of the token with the chain's wrapped coin (or, from v2PairPools, a stablecoin). */
 export interface DexPool {
   dexId: string;
   exchange: string;
@@ -456,6 +456,56 @@ export const STABLE_PAIR_COINS: Partial<
     { symbol: "USDC", address: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359", decimals: 6 },
   ],
 };
+
+/** Per exchange: whether one of the token's pools there holds liquidity, and which pair it is. */
+export interface PoolLiquidity {
+  /** true: a pool holds liquidity; false: none does; null: none was seen and at least one couldn't be read. */
+  has: boolean | null;
+  /** The pool with liquidity: the coin it pairs with (e.g. "WBNB", "USDT"), wrapped coin first; null when none. */
+  pairedWith: string | null;
+}
+
+/**
+ * Every pool the token's first liquidity may sit in: on each v2 exchange of the network, its pool with the wrapped coin
+ * and with each stablecoin (wrapped coin first). Tax tokens only pair with the wrapped coin (the pool they mark and
+ * tax), so `nativeOnly` keeps those. Addresses are fixed in advance by CREATE2 (the pools may not exist yet).
+ */
+export function v2PairPools(chain: string, token: string, nativeOnly = false): DexPool[] {
+  const coin = V2_POOLS[chain as TcChainKey];
+  if (!coin) return [];
+  const quotes = [
+    { address: coin.wrapped, symbol: coin.wrappedSymbol },
+    ...(nativeOnly ? [] : (STABLE_PAIR_COINS[chain as TcChainKey] ?? [])),
+  ].filter((q) => q.address.toLowerCase() !== token.toLowerCase());
+  return dexOptions(chain).flatMap((d) =>
+    d.kind === "v2" && d.factory && d.initCodeHash
+      ? quotes.map((q) => ({
+          dexId: d.id,
+          exchange: d.name,
+          address: v2PairAddress(
+            { factory: d.factory!, initCodeHash: d.initCodeHash!, solidly: d.solidly },
+            token,
+            q.address,
+          ),
+          pairedWith: q.symbol,
+        }))
+      : [],
+  );
+}
+
+/**
+ * The pool the result page works with on an exchange: the one holding liquidity (whatever its pair), else the pool
+ * with the wrapped coin. Null when the exchange has no v2 pool.
+ */
+export function chosenPairPool(
+  pools: readonly DexPool[],
+  liquidity: Readonly<Record<string, PoolLiquidity>>,
+  dexId: string | undefined,
+): DexPool | null {
+  if (!dexId) return null;
+  const pair = liquidity[dexId]?.has === true ? liquidity[dexId]?.pairedWith : null;
+  return pools.find((p) => p.dexId === dexId && p.pairedWith === pair) ?? pools.find((p) => p.dexId === dexId) ?? null;
+}
 
 /** The exchanges where "Add liquidity here" works on a network (v2 with a checked router), recommended first. */
 export function liquidityDexes(chain: string): readonly DexOption[] {

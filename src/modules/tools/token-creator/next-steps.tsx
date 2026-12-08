@@ -8,7 +8,15 @@ import { type ReactNode, useState } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
 import type { TcChainKey } from "@/config/token-creator";
 import { shortenId } from "@/lib/format/amount";
-import { type DexOption, dexOptions, dexTakesTaxTokens, liquidityDexes, v2Pools } from "@/lib/token-creator/onchain";
+import {
+  type DexOption,
+  type PoolLiquidity,
+  chosenPairPool,
+  dexOptions,
+  dexTakesTaxTokens,
+  liquidityDexes,
+  v2PairPools,
+} from "@/lib/token-creator/onchain";
 import { cn } from "@/lib/utils";
 import type { CreateStep, TokenOwnerAction } from "@/wallets/types";
 import { useWallet } from "@/wallets/wallet-root";
@@ -64,8 +72,8 @@ export function NextSteps({
   tradingOpen: boolean | null;
   /** Tax tokens: whether the token marks its pool on each v2 exchange (read on the server). */
   pools: { address: string; marked: boolean }[];
-  /** Whether the token's pool on each v2 exchange holds liquidity, by exchange id (null: couldn't be read). */
-  liquidity: Record<string, boolean | null>;
+  /** Whether one of the token's pools (any pair) on each v2 exchange holds liquidity, and which, by exchange id. */
+  liquidity: Record<string, PoolLiquidity>;
   strings: DoneStrings["next"];
   help: HelpStrings;
   status: CreateStrings["status"];
@@ -88,11 +96,14 @@ export function NextSteps({
   // Exchanges and pools are worked out here from the token's address (CREATE2), never taken from the server's
   // answer; the server only says which of these pools are marked and hold liquidity.
   const dexes = dexOptions(chain);
-  const myPools = v2Pools(chain, token);
+  // Every pair the token can be added with (coin, USDT, USDC; tax tokens: the coin only). The exchange and the pair
+  // with liquidity are picked by themselves, so liquidity added as TOKEN/USDT ticks the step and is what gets locked.
+  const myPools = v2PairPools(chain, token, kind === "tax");
   const usable = dexes.filter((d) => kind !== "tax" || dexTakesTaxTokens(d));
-  const [dexId, setDexId] = useState(() => (usable.find((d) => liquidity[d.id] === true) ?? usable[0])?.id ?? "");
+  const liquid = (id: string | undefined) => (id ? liquidity[id]?.has === true : false);
+  const [dexId, setDexId] = useState(() => (usable.find((d) => liquid(d.id)) ?? usable[0])?.id ?? "");
   const dex = usable.find((d) => d.id === dexId) ?? usable[0];
-  const chosenPool = myPools.find((p) => p.dexId === dex?.id) ?? null;
+  const chosenPool = chosenPairPool(myPools, liquidity, dex?.id);
   const markedPool = chosenPool
     ? pools.find((p) => p.address.toLowerCase() === chosenPool.address.toLowerCase())
     : undefined;
@@ -170,8 +181,10 @@ export function NextSteps({
       info: s.liquidityInfo,
       example: s.examples.liquidity,
       learn: "liquidity",
-      done: chosenPool !== null && liquidity[dex.id] === true,
-      doneText: s.liquidityDone,
+      done: chosenPool !== null && liquid(dex.id),
+      doneText: chosenPool
+        ? fill(s.liquidityDonePair, { pair: `${symbol}/${chosenPool.pairedWith}`, exchange })
+        : s.liquidityDone,
       body: (
         <>
           <p>{fill(s.liquidityText, { coin: nativeSymbol, exchange })}</p>
@@ -241,7 +254,7 @@ export function NextSteps({
           <p>{s.lockText}</p>
           {!lockUrl ? (
             <p className="text-xs">{fill(s.lockConcentrated, { exchange })}</p>
-          ) : liquidity[dex.id] === true ? (
+          ) : liquid(dex.id) ? (
             <Link
               href={lockUrl}
               prefetch={false}
@@ -292,6 +305,11 @@ export function NextSteps({
             {s.title}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">{s.intro}</p>
+          {kind === "standard" && (
+            <p data-testid="tc-trading-open" className="mt-2 text-sm text-low">
+              {s.tradingOpenStandard}
+            </p>
+          )}
         </div>
 
         {owner && !isOwner && (
@@ -357,7 +375,7 @@ function DexChooser({
   value: string;
   onChange: (id: string) => void;
   taxToken: boolean;
-  liquidity: Record<string, boolean | null>;
+  liquidity: Record<string, PoolLiquidity>;
   s: DoneStrings["next"];
 }) {
   return (
@@ -372,7 +390,7 @@ function DexChooser({
           const off = taxToken && !dexTakesTaxTokens(d);
           const chips = [
             ...(i === 0 ? [{ text: s.recommended, tone: "bg-primary/12 text-primary" }] : []),
-            ...(liquidity[d.id] === true ? [{ text: s.hasLiquidity, tone: "bg-low/15 text-low" }] : []),
+            ...(liquidity[d.id]?.has === true ? [{ text: s.hasLiquidity, tone: "bg-low/15 text-low" }] : []),
             off
               ? { text: s.notForTax, tone: "bg-muted text-muted-foreground" }
               : d.kind === "v2"

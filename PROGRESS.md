@@ -112,6 +112,8 @@ the Token Creator guide indexable. Unit and e2e tests updated to the live state.
 
 **Scanner, template without an owner (same day):** a confirmed CRYPY template whose owner was never set or was given up now passes its owner-only settings ("Nobody can mint new tokens", taxes, limits, cooldown, trading) instead of the general "low": the code is the template byte for byte, so nobody can use them. The Token Creator preview follows the same rule; a unit test checks preview and scanner agree for every template and option combination.
 
+**Result page and Liquidity Manager, owner's SUN token (same day):** the "Add liquidity" step now checks every pair the token can be added with on each exchange (coin, USDT, USDC; tax tokens: the coin only), so SUN/USDT on PancakeSwap v2 ticks it; that pair is picked and "Lock the liquidity" opens with its LP token. The lock picker pairs with the same stablecoin list on every network. A standard token's Next steps say trading is open right away. The Liquidity Manager shows the test-coin note only while a test network is chosen, on the Add, Remove and My pools tabs.
+
 **Still for the owner:** the pause rehearsal and the first real use. (The deployer's leftover 0.0092903 BNB went back to the owner's wallet: `0x8c9f4f950e5bf3ada6a821f803333357386e8b8fbda4ea3aff41f1b8733ca5e0`, block 138206696; the deployer holds 0.) The
 "Mainnet deployments" section of `contracts/token-creator/README.md` (launch plan section 6) is not written here:
 `contracts/` is outside this work.

@@ -146,7 +146,7 @@ async function DoneContent({ params }: Props) {
     tokenFacts(chain.key, [{ token, kind: view.kind }])
       .then((all) => all.get(token.toLowerCase()))
       .catch(() => undefined),
-    poolsWithLiquidity(chain.key, token),
+    poolsWithLiquidity(chain.key, token, view.kind),
   ]);
   const name = facts?.name || t("entity.token.unnamed");
   const symbol = facts?.symbol ?? "";

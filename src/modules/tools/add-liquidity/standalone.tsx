@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { type ReactNode, useState } from "react";
 import type { TcChainKey } from "@/config/token-creator";
 import { cn } from "@/lib/utils";
 import { MyPools, type PoolTarget } from "./my-pools";
@@ -26,6 +27,7 @@ export function AddLiquidityStandalone({
   locale,
   lockBase,
   locksUrl,
+  testnetBar = null,
 }: {
   chains: readonly LiquidityChain[];
   strings: AddLiquidityStrings;
@@ -35,6 +37,8 @@ export function AddLiquidityStandalone({
   locale: string;
   lockBase: string | null;
   locksUrl: string | null;
+  /** The "test networks: coins have no value" note, shown only while a test network is the chosen one. */
+  testnetBar?: ReactNode;
 }) {
   const params = useSearchParams();
   const router = useRouter();
@@ -66,77 +70,93 @@ export function AddLiquidityStandalone({
   const heading = tab === "add" ? strings.title : tab === "remove" ? remove.title : pools.title;
   const intro = tab === "add" ? strings.intro : tab === "remove" ? remove.intro : pools.intro;
   const panelKey = `${tab}|${initial.chain}|${initial.token}|${initial.dexId}|${initial.pair}`;
+  // The network each tab starts on (as the panels pick it), until the person chooses another one there.
+  const startChain = (tab === "pools" ? null : initial.chain) ?? chains[0]?.key ?? null;
+  const [picked, setPicked] = useState<{ key: string; chain: TcChainKey } | null>(null);
+  const shownChain = picked?.key === panelKey ? picked.chain : startChain;
+  const onChainChange = (chain: TcChainKey) => setPicked({ key: panelKey, chain });
+  const onTestnet = chains.find((c) => c.key === shownChain)?.testnet ?? false;
 
   return (
-    <section
-      aria-labelledby="add-liquidity-title"
-      className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 sm:p-6"
-    >
-      <div role="tablist" aria-label={tabs.label} className="flex w-fit flex-wrap rounded-lg border border-border p-1">
-        {TABS.map((t) => (
-          <button
-            key={t}
-            type="button"
-            role="tab"
-            id={`liquidity-tab-${t}`}
-            aria-selected={tab === t}
-            aria-controls="liquidity-tabpanel"
-            onClick={() => tab !== t && go(t)}
-            className={cn(
-              "rounded-md px-3 py-1.5 text-sm font-medium",
-              tab === t ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted",
-            )}
-          >
-            {tabs[t]}
-          </button>
-        ))}
-      </div>
-      <div
-        id="liquidity-tabpanel"
-        role="tabpanel"
-        aria-labelledby={`liquidity-tab-${tab}`}
-        className="flex flex-col gap-4"
+    <>
+      {onTestnet && testnetBar}
+      <section
+        aria-labelledby="add-liquidity-title"
+        className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 sm:p-6"
       >
-        <div>
-          <h2 id="add-liquidity-title" className="text-xl font-semibold">
-            {heading}
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">{intro}</p>
+        <div
+          role="tablist"
+          aria-label={tabs.label}
+          className="flex w-fit flex-wrap rounded-lg border border-border p-1"
+        >
+          {TABS.map((t) => (
+            <button
+              key={t}
+              type="button"
+              role="tab"
+              id={`liquidity-tab-${t}`}
+              aria-selected={tab === t}
+              aria-controls="liquidity-tabpanel"
+              onClick={() => tab !== t && go(t)}
+              className={cn(
+                "rounded-md px-3 py-1.5 text-sm font-medium",
+                tab === t ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted",
+              )}
+            >
+              {tabs[t]}
+            </button>
+          ))}
         </div>
-        {tab === "add" && (
-          <AddLiquidityPanel
-            key={panelKey}
-            chains={chains}
-            fixed={null}
-            initial={initial}
-            strings={strings}
-            locale={locale}
-            lockBase={lockBase}
-            heading={false}
-          />
-        )}
-        {tab === "remove" && (
-          <RemoveLiquidityPanel
-            key={panelKey}
-            chains={chains}
-            initial={initial}
-            strings={remove}
-            add={strings}
-            locale={locale}
-            locksUrl={locksUrl}
-          />
-        )}
-        {tab === "pools" && (
-          <MyPools
-            chains={chains}
-            strings={pools}
-            add={strings}
-            locale={locale}
-            lockBase={lockBase}
-            onOpen={(next, target) => go(next, target)}
-          />
-        )}
-      </div>
-    </section>
+        <div
+          id="liquidity-tabpanel"
+          role="tabpanel"
+          aria-labelledby={`liquidity-tab-${tab}`}
+          className="flex flex-col gap-4"
+        >
+          <div>
+            <h2 id="add-liquidity-title" className="text-xl font-semibold">
+              {heading}
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">{intro}</p>
+          </div>
+          {tab === "add" && (
+            <AddLiquidityPanel
+              key={panelKey}
+              chains={chains}
+              fixed={null}
+              initial={initial}
+              strings={strings}
+              locale={locale}
+              lockBase={lockBase}
+              heading={false}
+              onChainChange={onChainChange}
+            />
+          )}
+          {tab === "remove" && (
+            <RemoveLiquidityPanel
+              key={panelKey}
+              chains={chains}
+              initial={initial}
+              strings={remove}
+              add={strings}
+              locale={locale}
+              locksUrl={locksUrl}
+              onChainChange={onChainChange}
+            />
+          )}
+          {tab === "pools" && (
+            <MyPools
+              chains={chains}
+              strings={pools}
+              add={strings}
+              locale={locale}
+              lockBase={lockBase}
+              onOpen={(next, target) => go(next, target)}
+              onChainChange={onChainChange}
+            />
+          )}
+        </div>
+      </section>
+    </>
   );
 }

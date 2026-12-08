@@ -78,9 +78,6 @@ async function Panel({ locale, live }: { locale: Locale; live: boolean }) {
   const lockChain = chains.find((c) => lockFor(c.key));
   return (
     <div className="flex flex-col gap-4">
-      {chains.some((c) => c.testnet) && (
-        <TestnetBar tag={t("tools.token-creator.testnets.tag")} text={t("tools.token-creator.testnets.notice")} />
-      )}
       <AddLiquidityStandalone
         chains={chains}
         strings={t.raw("tools.add-liquidity.panel") as AddLiquidityStrings}
@@ -90,6 +87,11 @@ async function Panel({ locale, live }: { locale: Locale; live: boolean }) {
         locale={locale}
         lockBase={lockChain ? localePath(locale, "/token-lock/new") : null}
         locksUrl={lockChain ? localePath(locale, "/token-lock/mine") : null}
+        testnetBar={
+          chains.some((c) => c.testnet) ? (
+            <TestnetBar tag={t("tools.token-creator.testnets.tag")} text={t("tools.token-creator.testnets.notice")} />
+          ) : null
+        }
       />
     </div>
   );

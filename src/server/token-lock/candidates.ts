@@ -1,7 +1,7 @@
 import "server-only";
 import { erc20Abi, getAddress } from "viem";
 import { lockFor } from "@/config/token-creator";
-import { V2_POOLS, dexOptions, v2PairAddress } from "@/lib/token-creator/onchain";
+import { STABLE_PAIR_COINS, V2_POOLS, dexOptions, v2PairAddress } from "@/lib/token-creator/onchain";
 import { lockAbi } from "@/lib/token-creator/abi.generated";
 import { type TcChain, tcChain, tcClient } from "@/server/token-creator/networks";
 import { createdBy } from "@/server/token-creator/store";
@@ -39,12 +39,6 @@ export interface LockCandidate {
   from: ("crypy" | "lp" | "wallet")[];
 }
 
-/** Stablecoins a pool is often paired with, besides the wrapped coin (mainnets only; well-known public addresses). */
-const STABLES: Partial<Record<string, `0x${string}`[]>> = {
-  bsc: ["0x55d398326f99059fF775485246999027B3197955", "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d"],
-  ethereum: ["0xdAC17F958D2ee523a2206206994597C13D831ec7", "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"],
-};
-
 /** At most this many created tokens and wallet tokens are paired (keeps one multicall small). */
 const MAX_CREATED = 20;
 const MAX_WALLET = 30;
@@ -68,7 +62,7 @@ export async function lockCandidates(
   // Pools of each token against the coin and the stablecoins on every v2 exchange of the network, fixed in advance by
   // CREATE2 (exist or not).
   const coin = V2_POOLS[chain.key];
-  const bases = coin ? [coin.wrapped, ...(STABLES[chain.key] ?? [])] : [];
+  const bases = coin ? [coin.wrapped, ...(STABLE_PAIR_COINS[chain.key] ?? []).map((c) => c.address)] : [];
   const exchanges = dexOptions(chain.key).flatMap((d) =>
     d.kind === "v2" && d.factory && d.initCodeHash
       ? [{ name: d.name, factory: d.factory, initCodeHash: d.initCodeHash }]

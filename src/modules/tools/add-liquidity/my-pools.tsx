@@ -57,6 +57,7 @@ export function MyPools({
   locale,
   lockBase,
   onOpen,
+  onChainChange,
 }: {
   chains: readonly LiquidityChain[];
   strings: PoolsStrings;
@@ -65,6 +66,8 @@ export function MyPools({
   /** The lock form; null where the lock isn't offered. */
   lockBase: string | null;
   onOpen: (tab: "add" | "remove", target: PoolTarget) => void;
+  /** Told when the person picks another network (the standalone page shows the test-network note from it). */
+  onChainChange?: (key: TcChainKey) => void;
 }) {
   const { state: wallet, openWallet } = useWallet();
   const connected = wallet.status === "connected" ? (wallet.address ?? null) : null;
@@ -135,6 +138,7 @@ export function MyPools({
               value={chain.key}
               onChange={(e) => {
                 setChainKey(e.target.value as TcChainKey);
+                onChainChange?.(e.target.value as TcChainKey);
                 setAsked(null);
               }}
               className={inputClass}

@@ -35,6 +35,24 @@ test("the page is live on the main and test networks, with the test-coin note an
   await expect(page.locator('#tools-sidebar a[href="/en/tools/add-liquidity"]')).not.toContainText("Testnet");
 });
 
+test("the test-coin note shows only while a test network is chosen, on every tab", async ({ page }) => {
+  const note = page.locator("#main").getByText("Coins and tokens on a test network have no value.");
+  const network = page.locator("#main").getByRole("combobox", { name: "Network" });
+  for (const tab of ["", "?tab=remove", "?tab=pools"]) {
+    await page.goto(`/en/tools/add-liquidity${tab}`);
+    // Every tab starts on BNB Chain (a main network): no note.
+    await expect(network).toHaveValue("bsc");
+    await expect(note, tab || "add").toHaveCount(0);
+    await network.selectOption("bsc-testnet");
+    await expect(note, tab || "add").toBeVisible();
+    await network.selectOption("ethereum");
+    await expect(note, tab || "add").toHaveCount(0);
+  }
+  // A link naming a test network starts with the note.
+  await page.goto("/en/tools/add-liquidity?tab=remove&chain=sepolia");
+  await expect(note).toBeVisible();
+});
+
 test("Add, Remove and My pools are tabs of one page, kept in the link", async ({ page }) => {
   await page.goto("/en/tools/add-liquidity");
   const main = page.locator("#main");

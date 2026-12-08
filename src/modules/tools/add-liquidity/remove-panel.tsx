@@ -52,6 +52,7 @@ export function RemoveLiquidityPanel({
   add: a,
   locale,
   locksUrl,
+  onChainChange,
 }: {
   chains: readonly LiquidityChain[];
   initial: { chain: TcChainKey | null; token: string; dexId?: string; pair?: string } | null;
@@ -61,6 +62,8 @@ export function RemoveLiquidityPanel({
   locale: string;
   /** The wallet's locks page, where locked LP is withdrawn; null where the lock isn't offered. */
   locksUrl: string | null;
+  /** Told when the person picks another network (the standalone page shows the test-network note from it). */
+  onChainChange?: (key: TcChainKey) => void;
 }) {
   const { state: wallet, actions, openWallet } = useWallet();
   const account = wallet.status === "connected" ? wallet.address : null;
@@ -277,7 +280,10 @@ export function RemoveLiquidityPanel({
       <PoolPicker
         chains={chains}
         chain={chain}
-        onChain={setChainKey}
+        onChain={(key) => {
+          setChainKey(key);
+          onChainChange?.(key);
+        }}
         tokenText={tokenText}
         onToken={setTokenText}
         showToken

@@ -2,7 +2,7 @@ import "server-only";
 import { getAddress, zeroAddress } from "viem";
 import { sanitizeTokenText } from "@/lib/chains/sanitize";
 import { taxTokenAbi } from "@/lib/token-creator/abi.generated";
-import { type DexPool, v2Pools } from "@/lib/token-creator/onchain";
+import { type DexPool, type PoolLiquidity, v2PairPools, v2Pools } from "@/lib/token-creator/onchain";
 import { tcChain, tcClient } from "./networks";
 
 /**
@@ -100,29 +100,51 @@ const reservesAbi = [
 ] as const;
 
 /**
- * Whether the token's pool (with the chain's wrapped coin) on each v2 exchange holds liquidity, by exchange id: true /
- * false, or null when it couldn't be read. No contract at the pool address yet means nobody has added liquidity.
- * Concentrated (v3/v4) positions aren't read.
+ * Whether the token's pools on each v2 exchange hold liquidity, by exchange id. Every pair the token can be added with
+ * is checked (the wrapped coin, then each stablecoin; tax tokens: the wrapped coin only), so liquidity added as
+ * TOKEN/USDT counts too. No contract at a pool's address yet means nobody has added liquidity there. Concentrated
+ * (v3/v4) positions aren't read. Only the pair's symbol is returned: the page works the pool address out itself.
  */
-export async function poolsWithLiquidity(chainKey: string, token: string): Promise<Record<string, boolean | null>> {
+export async function poolsWithLiquidity(
+  chainKey: string,
+  token: string,
+  kind: "standard" | "tax" = "standard",
+): Promise<Record<string, PoolLiquidity>> {
   const chain = tcChain(chainKey);
   if (!chain) return {};
   const client = tcClient(chain);
-  const entries = await Promise.all(
-    v2Pools(chainKey, token).map(async (pool): Promise<[string, boolean | null]> => {
+  const pools = v2PairPools(chainKey, token, kind === "tax");
+  const read = await Promise.all(
+    pools.map(async (pool): Promise<boolean | null> => {
       try {
         const code = await client.getCode({ address: pool.address });
-        if (!code || code === "0x") return [pool.dexId, false];
+        if (!code || code === "0x") return false;
         const [reserve0, reserve1] = await client.readContract({
           address: pool.address,
           abi: reservesAbi,
           functionName: "getReserves",
         });
-        return [pool.dexId, reserve0 > 0n && reserve1 > 0n];
+        return reserve0 > 0n && reserve1 > 0n;
       } catch {
-        return [pool.dexId, null];
+        return null;
       }
     }),
   );
-  return Object.fromEntries(entries);
+  return summarizeLiquidity(pools, read);
+}
+
+/** Folds each pool's reading into one answer per exchange (pure; exported for tests). */
+export function summarizeLiquidity(
+  pools: readonly Pick<DexPool, "dexId" | "pairedWith">[],
+  read: readonly (boolean | null)[],
+): Record<string, PoolLiquidity> {
+  const out: Record<string, PoolLiquidity> = {};
+  pools.forEach((pool, n) => {
+    const r = read[n] ?? null;
+    const cur = out[pool.dexId];
+    if (!cur) out[pool.dexId] = { has: r, pairedWith: r === true ? pool.pairedWith : null };
+    else if (cur.has !== true && r === true) out[pool.dexId] = { has: true, pairedWith: pool.pairedWith };
+    else if (cur.has === false && r === null) cur.has = null;
+  });
+  return out;
 }
