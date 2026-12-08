@@ -73,7 +73,7 @@ Scope: V1 = 8 tools delivered through a search-first, entity-centric product on 
 ### 3.1 Identifiers
 
 ```ts
-type ChainId = `${string}:${string}`; // CAIP-2: 'eip155:1', 'eip155:56', 'solana:5eykt4Us…', 'bip122:000000000019d6689c085ae165831e93', 'tron:0x2b6653dc'
+type ChainId = `${string}:${string}`; // CAIP-2: 'eip155:1', 'eip155:56', 'solana:5eykt4Us…', 'bip122:000000000019d6689c085ae165831e93', 'tron:728126428'
 type AccountId = `${ChainId}:${string}`; // CAIP-10: 'eip155:56:0xabc…'
 type AssetId = `${ChainId}/${string}:${string}`; // CAIP-19: 'eip155:1/erc20:0xa0b8…', 'eip155:1/slip44:60' (native)
 type ChainKey = "ethereum" | "bsc" | string; // human slug used in URLs

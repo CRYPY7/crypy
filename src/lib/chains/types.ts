@@ -14,6 +14,7 @@ import type { CodeFingerprint } from "@/lib/security/code-fingerprint";
 import type { SafeInfo } from "@/lib/safe/types";
 import type { TokenSecurityFacts } from "@/lib/security/types";
 import type { ChainConfig, ChainFamily, ChainKey } from "@/config/chains";
+import type { Network, NetworkKey } from "@/config/tron";
 
 /** Token amount without precision loss: raw integer as a string + decimals. */
 export interface Amount {
@@ -57,8 +58,9 @@ export interface TokenInfo {
 
 export type AddressKind = "account" | "token" | "contract";
 
-export interface AddressLookup {
-  chain: ChainKey;
+/** `K`: EVM code sees EVM keys only; family-agnostic code (search) uses `AddressLookup<NetworkKey>`. */
+export interface AddressLookup<K extends string = ChainKey> {
+  chain: K;
   kind: AddressKind;
   /** Has sent at least one transaction (accounts) — a cheap "has been used" signal. */
   hasActivity: boolean;
@@ -75,7 +77,7 @@ export interface AddressLookup {
  * Whether an address is in use on a chain: it has code, has sent a transaction or holds the native coin.
  * (A wallet that only ever received tokens counts as unused here; the address page also checks tokens.)
  */
-export function isActiveLookup(lookup: AddressLookup): boolean {
+export function isActiveLookup(lookup: AddressLookup<string>): boolean {
   return (
     lookup.kind !== "account" ||
     lookup.hasActivity ||
@@ -86,8 +88,8 @@ export function isActiveLookup(lookup: AddressLookup): boolean {
 
 export type TxStatus = "success" | "reverted" | "pending";
 
-export interface TxLookup {
-  chain: ChainKey;
+export interface TxLookup<K extends string = ChainKey> {
+  chain: K;
   hash: string;
   status: TxStatus;
   blockNumber: string | null;
@@ -396,8 +398,8 @@ export interface TxDetails extends TxLookup {
   batch?: TxBatch | null;
 }
 
-export interface ChainHead {
-  chain: ChainKey;
+export interface ChainHead<K extends string = ChainKey> {
+  chain: K;
   blockNumber: string;
   latencyMs: number;
 }
@@ -444,6 +446,20 @@ export interface ParsedAddress {
   normalized: string;
   /** true/false when the input carried a checksum (mixed case), null when it did not. */
   checksumValid: boolean | null;
+}
+
+/**
+ * What every chain family offers (Tron step 1): reading formats, the explorer, and the search lookups. The search
+ * resolver needs only this, so a new family plugs into search with one adapter.
+ */
+export interface BaseFamilyAdapter<C = Network> {
+  family: string;
+  parseAddress(input: string): ParsedAddress | null;
+  parseTxId(input: string): string | null;
+  explorerUrl(chain: C, kind: "address" | "tx" | "token", id: string): string;
+  getHead(chain: C): Promise<ChainHead<NetworkKey>>;
+  lookupAddress(chain: C, address: string): Promise<AddressLookup<NetworkKey>>;
+  lookupTransaction(chain: C, hash: string): Promise<TxLookup<NetworkKey> | null>;
 }
 
 /**
