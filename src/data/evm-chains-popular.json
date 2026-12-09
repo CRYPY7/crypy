@@ -1,0 +1,1425 @@
+{
+  "source": "ethereum-lists/chains (MIT)",
+  "at": "2026-12-09",
+  "chains": [
+    {
+      "id": 1,
+      "name": "Ethereum",
+      "slug": "ethereum",
+      "short": "eth",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://api.mycryptoapi.com/eth",
+        "https://cloudflare-eth.com",
+        "https://ethereum-rpc.publicnode.com",
+        "https://mainnet.gateway.tenderly.co",
+        "https://rpc.blocknative.com/boost",
+        "https://rpc.flashbots.net",
+        "https://rpc.flashbots.net/fast",
+        "https://rpc.mevblocker.io"
+      ],
+      "explorers": [
+        {
+          "name": "etherscan",
+          "url": "https://etherscan.io"
+        },
+        {
+          "name": "blockscout",
+          "url": "https://eth.blockscout.com"
+        },
+        {
+          "name": "Routescan",
+          "url": "https://ethereum.routescan.io"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 1
+    },
+    {
+      "id": 56,
+      "name": "BNB Smart Chain",
+      "slug": "bnb-chain",
+      "short": "bnb",
+      "currency": {
+        "name": "BNB Chain Native Token",
+        "symbol": "BNB",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://bsc-dataseed1.bnbchain.org",
+        "https://bsc-dataseed2.bnbchain.org",
+        "https://bsc-dataseed3.bnbchain.org",
+        "https://bsc-dataseed4.bnbchain.org",
+        "https://bsc-dataseed1.defibit.io",
+        "https://bsc-dataseed2.defibit.io",
+        "https://bsc-dataseed3.defibit.io",
+        "https://bsc-dataseed4.defibit.io"
+      ],
+      "explorers": [
+        {
+          "name": "bscscan",
+          "url": "https://bscscan.com"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/bnb"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 2
+    },
+    {
+      "id": 8453,
+      "name": "Base",
+      "slug": "base",
+      "short": "base",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://mainnet.base.org",
+        "https://developer-access-mainnet.base.org",
+        "https://base.gateway.tenderly.co",
+        "https://base-rpc.publicnode.com",
+        "https://rpcfree.com/base-rpc",
+        "https://rpc.baseazul.dev",
+        "https://rpc.satelink.network/rpc/base",
+        "https://xrpc.cl/base"
+      ],
+      "explorers": [
+        {
+          "name": "basescan",
+          "url": "https://basescan.org"
+        },
+        {
+          "name": "basescout",
+          "url": "https://base.blockscout.com"
+        },
+        {
+          "name": "dexguru",
+          "url": "https://base.dex.guru"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 3
+    },
+    {
+      "id": 42161,
+      "name": "Arbitrum One",
+      "slug": "arbitrum",
+      "short": "arb1",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://arb1.arbitrum.io/rpc",
+        "https://arbitrum-one-rpc.publicnode.com",
+        "https://rpcfree.com/arbitrum-rpc",
+        "https://rpc.satelink.network/rpc/arbitrum",
+        "https://xrpc.cl/arbitrum",
+        "https://arbitrum-one-rpc.blockreq.com/v1/rpc/public",
+        "https://api.blockvectra.com/v1/arb_mainnet/public",
+        "https://arbitrum.daybreak-rpc.network"
+      ],
+      "explorers": [
+        {
+          "name": "Arbiscan",
+          "url": "https://arbiscan.io"
+        },
+        {
+          "name": "Arbitrum Explorer",
+          "url": "https://explorer.arbitrum.io"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/arb"
+        }
+      ],
+      "testnet": false,
+      "l2": true,
+      "popular": 4
+    },
+    {
+      "id": 137,
+      "name": "Polygon",
+      "slug": "polygon",
+      "short": "pol",
+      "currency": {
+        "name": "POL",
+        "symbol": "POL",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://polygon.drpc.org",
+        "https://rpc-mainnet.matic.quiknode.pro",
+        "https://polygon-bor-rpc.publicnode.com",
+        "https://polygon.gateway.tenderly.co",
+        "https://rpc.satelink.network/rpc/polygon",
+        "https://rpcfree.com/polygon-rpc",
+        "https://xrpc.cl/polygon",
+        "https://polygon-bor-rpc.blockreq.com/v1/rpc/public"
+      ],
+      "explorers": [
+        {
+          "name": "polygonscan",
+          "url": "https://polygonscan.com"
+        },
+        {
+          "name": "oklink",
+          "url": "https://www.oklink.com/polygon"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/polygon"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 5
+    },
+    {
+      "id": 10,
+      "name": "OP Mainnet",
+      "slug": "optimism",
+      "short": "oeth",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://mainnet.optimism.io",
+        "https://optimism-rpc.publicnode.com",
+        "https://optimism.gateway.tenderly.co",
+        "https://optimism.drpc.org",
+        "https://xrpc.cl/optimism",
+        "https://optimism-rpc.blockreq.com/v1/rpc/public",
+        "https://optimism-mainnet.rpc.thyme.sh/public"
+      ],
+      "explorers": [
+        {
+          "name": "etherscan",
+          "url": "https://optimistic.etherscan.io"
+        },
+        {
+          "name": "blockscout",
+          "url": "https://optimism.blockscout.com"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/opti"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 6
+    },
+    {
+      "id": 43114,
+      "name": "Avalanche C-Chain",
+      "slug": "avalanche",
+      "short": "avax",
+      "currency": {
+        "name": "Avalanche",
+        "symbol": "AVAX",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://api.avax.network/ext/bc/C/rpc",
+        "https://avalanche-c-chain-rpc.publicnode.com",
+        "https://xrpc.cl/avalanche",
+        "https://avalanche-rpc.blockreq.com/v1/rpc/public",
+        "https://api.blockvectra.com/v1/avax_mainnet/public"
+      ],
+      "explorers": [
+        {
+          "name": "Etherscan",
+          "url": "https://snowscan.xyz"
+        },
+        {
+          "name": "Routescan",
+          "url": "https://snowtrace.io"
+        },
+        {
+          "name": "Avascan",
+          "url": "https://avascan.info"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 7
+    },
+    {
+      "id": 59144,
+      "name": "Linea",
+      "slug": "linea",
+      "short": "linea",
+      "currency": {
+        "name": "Linea Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://rpc.linea.build",
+        "https://linea-rpc.publicnode.com",
+        "https://linea-rpc.blockreq.com/v1/rpc/public",
+        "https://api.blockvectra.com/v1/linea_mainnet/public"
+      ],
+      "explorers": [
+        {
+          "name": "Etherscan",
+          "url": "https://lineascan.build"
+        },
+        {
+          "name": "Blockscout",
+          "url": "https://explorer.linea.build"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/linea"
+        }
+      ],
+      "testnet": false,
+      "l2": true,
+      "popular": 8
+    },
+    {
+      "id": 324,
+      "name": "zkSync",
+      "slug": "zksync",
+      "short": "zksync",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": ["https://mainnet.era.zksync.io", "https://zksync.drpc.org"],
+      "explorers": [
+        {
+          "name": "zkSync Era Block Explorer",
+          "url": "https://explorer.zksync.io"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/zksync"
+        }
+      ],
+      "testnet": false,
+      "l2": true,
+      "popular": 9
+    },
+    {
+      "id": 534352,
+      "name": "Scroll",
+      "slug": "scroll",
+      "short": "scr",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://rpc.scroll.io",
+        "https://rpc.ankr.com/scroll",
+        "https://scroll-mainnet.chainstacklabs.com",
+        "https://scroll-rpc.publicnode.com",
+        "https://scroll-rpc.blockreq.com/v1/rpc/public"
+      ],
+      "explorers": [
+        {
+          "name": "Scrollscan",
+          "url": "https://scrollscan.com"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/scroll"
+        }
+      ],
+      "testnet": false,
+      "l2": true,
+      "popular": 10
+    },
+    {
+      "id": 5000,
+      "name": "Mantle",
+      "slug": "mantle",
+      "short": "mantle",
+      "currency": {
+        "name": "Mantle",
+        "symbol": "MNT",
+        "decimals": 18
+      },
+      "rpcs": ["https://rpc.mantle.xyz", "https://mantle-rpc.publicnode.com"],
+      "explorers": [
+        {
+          "name": "mantlescan",
+          "url": "https://mantlescan.xyz"
+        },
+        {
+          "name": "Mantle Explorer",
+          "url": "https://explorer.mantle.xyz"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/mantle"
+        }
+      ],
+      "testnet": false,
+      "l2": true,
+      "popular": 11
+    },
+    {
+      "id": 100,
+      "name": "Gnosis",
+      "slug": "gnosis",
+      "short": "gno",
+      "currency": {
+        "name": "xDAI",
+        "symbol": "XDAI",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://rpc.gnosischain.com",
+        "https://rpc.gnosis.gateway.fm",
+        "https://rpc.ankr.com/gnosis",
+        "https://gnosis-mainnet.public.blastapi.io",
+        "https://gnosis.api.onfinality.io/public",
+        "https://gnosis.blockpi.network/v1/rpc/public",
+        "https://gnosis.oat.farm",
+        "https://gnosis-rpc.publicnode.com"
+      ],
+      "explorers": [
+        {
+          "name": "gnosisscan",
+          "url": "https://gnosisscan.io"
+        },
+        {
+          "name": "blockscout",
+          "url": "https://gnosis.blockscout.com"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/xdai"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 12
+    },
+    {
+      "id": 146,
+      "name": "Sonic",
+      "slug": "sonic",
+      "short": "sonic",
+      "currency": {
+        "name": "Sonic",
+        "symbol": "S",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://rpc.soniclabs.com",
+        "https://sonic-rpc.publicnode.com",
+        "https://sonic.drpc.org",
+        "https://sonic-rpc.blockreq.com/v1/rpc/public"
+      ],
+      "explorers": [
+        {
+          "name": "etherscan",
+          "url": "https://sonicscan.org"
+        },
+        {
+          "name": "sonic",
+          "url": "https://explorer.soniclabs.com"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/sonic"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 13
+    },
+    {
+      "id": 250,
+      "name": "Fantom Opera",
+      "slug": "fantom-opera",
+      "short": "ftm",
+      "currency": {
+        "name": "Fantom",
+        "symbol": "FTM",
+        "decimals": 18
+      },
+      "rpcs": ["https://rpc.ftm.tools", "https://fantom-rpc.publicnode.com", "https://fantom.drpc.org"],
+      "explorers": [
+        {
+          "name": "ftmscan",
+          "url": "https://ftmscan.com"
+        },
+        {
+          "name": "dexguru",
+          "url": "https://fantom.dex.guru"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 14
+    },
+    {
+      "id": 25,
+      "name": "Cronos",
+      "slug": "cronos",
+      "short": "cro",
+      "currency": {
+        "name": "Cronos",
+        "symbol": "CRO",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://evm.cronos.com",
+        "https://cronos-evm-rpc.publicnode.com",
+        "https://cronos.drpc.org",
+        "https://cronos-rpc.blockreq.com/v1/rpc/public"
+      ],
+      "explorers": [
+        {
+          "name": "Cronos Explorer",
+          "url": "https://explorer.cronos.com"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/cro"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 15
+    },
+    {
+      "id": 1284,
+      "name": "Moonbeam",
+      "slug": "moonbeam",
+      "short": "mbeam",
+      "currency": {
+        "name": "Glimmer",
+        "symbol": "GLMR",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://rpc.api.moonbeam.network",
+        "https://moonbeam.public.blastapi.io",
+        "https://moonbeam.api.onfinality.io/public",
+        "https://moonbeam.unitedbloc.com",
+        "https://moonbeam-rpc.publicnode.com",
+        "https://moonbeam.drpc.org"
+      ],
+      "explorers": [
+        {
+          "name": "subscan",
+          "url": "https://moonbeam.subscan.io"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 16
+    },
+    {
+      "id": 42220,
+      "name": "Celo",
+      "slug": "celo",
+      "short": "celo",
+      "currency": {
+        "name": "CELO",
+        "symbol": "CELO",
+        "decimals": 18
+      },
+      "rpcs": ["https://forno.celo.org", "https://celo-rpc.blockreq.com/v1/rpc/public"],
+      "explorers": [
+        {
+          "name": "Celoscan",
+          "url": "https://celoscan.io"
+        },
+        {
+          "name": "blockscout",
+          "url": "https://celo.blockscout.com"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/celo"
+        }
+      ],
+      "testnet": false,
+      "l2": true,
+      "popular": 17
+    },
+    {
+      "id": 8217,
+      "name": "Kaia",
+      "slug": "kaia",
+      "short": "kaia-mainnet",
+      "currency": {
+        "name": "KAIA",
+        "symbol": "KAIA",
+        "decimals": 18
+      },
+      "rpcs": ["https://public-en.node.kaia.io"],
+      "explorers": [
+        {
+          "name": "Kaiascan",
+          "url": "https://kaiascan.io"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 18
+    },
+    {
+      "id": 204,
+      "name": "opBNB",
+      "slug": "opbnb",
+      "short": "obnb",
+      "currency": {
+        "name": "BNB Chain Native Token",
+        "symbol": "BNB",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://opbnb-mainnet-rpc.bnbchain.org",
+        "https://opbnb-mainnet.nodereal.io/v1/64a9df0874fb4a93b9d0a3849de012d3",
+        "https://opbnb-mainnet.nodereal.io/v1/e9a36765eb8a40b9bd12e680a1fd2bc5",
+        "https://opbnb-rpc.publicnode.com",
+        "https://opbnb.drpc.org",
+        "https://opbnb-rpc.blockreq.com/v1/rpc/public"
+      ],
+      "explorers": [
+        {
+          "name": "opbnbscan",
+          "url": "https://opbnbscan.com"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 19
+    },
+    {
+      "id": 169,
+      "name": "Manta Pacific",
+      "slug": "manta-pacific",
+      "short": "manta",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": ["https://pacific-rpc.manta.network/http", "https://manta-pacific.drpc.org"],
+      "explorers": [
+        {
+          "name": "manta-pacific Explorer",
+          "url": "https://pacific-explorer.manta.network"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 20
+    },
+    {
+      "id": 7777777,
+      "name": "Zora",
+      "slug": "zora",
+      "short": "zora",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": ["https://rpc.zora.energy"],
+      "explorers": [
+        {
+          "name": "Zora Network Explorer",
+          "url": "https://explorer.zora.energy"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/zora"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 21
+    },
+    {
+      "id": 34443,
+      "name": "Mode",
+      "slug": "mode",
+      "short": "mode",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": ["https://mainnet.mode.network", "https://mode.drpc.org"],
+      "explorers": [
+        {
+          "name": "modescout",
+          "url": "https://explorer.mode.network"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 22
+    },
+    {
+      "id": 252,
+      "name": "Fraxtal",
+      "slug": "fraxtal",
+      "short": "frax",
+      "currency": {
+        "name": "Frax",
+        "symbol": "FRAX",
+        "decimals": 18
+      },
+      "rpcs": ["https://rpc.frax.com", "https://fraxtal-rpc.publicnode.com"],
+      "explorers": [
+        {
+          "name": "fraxscan",
+          "url": "https://fraxscan.com"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 23
+    },
+    {
+      "id": 1088,
+      "name": "Metis Andromeda",
+      "slug": "metis-andromeda",
+      "short": "metis-andromeda",
+      "currency": {
+        "name": "Metis",
+        "symbol": "METIS",
+        "decimals": 18
+      },
+      "rpcs": ["https://andromeda.metis.io/?owner=1088", "https://metis.drpc.org", "https://metis-rpc.publicnode.com"],
+      "explorers": [
+        {
+          "name": "blockscout",
+          "url": "https://andromeda-explorer.metis.io"
+        }
+      ],
+      "testnet": false,
+      "l2": true,
+      "popular": 24
+    },
+    {
+      "id": 2222,
+      "name": "Kava",
+      "slug": "kava",
+      "short": "kava",
+      "currency": {
+        "name": "Kava",
+        "symbol": "KAVA",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://evm.kava.io",
+        "https://kava-evm.rpc.thirdweb.com",
+        "https://kava-evm-rpc.publicnode.com",
+        "https://evm.kava-rpc.com",
+        "https://rpc.ankr.com/kava_evm",
+        "https://kava.drpc.org"
+      ],
+      "explorers": [
+        {
+          "name": "Kava EVM Explorer",
+          "url": "https://kavascan.com"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 25
+    },
+    {
+      "id": 1313161554,
+      "name": "Aurora",
+      "slug": "aurora",
+      "short": "aurora",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": ["https://mainnet.aurora.dev", "https://aurora.drpc.org"],
+      "explorers": [
+        {
+          "name": "Aurora Explorer",
+          "url": "https://explorer.aurora.dev"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 26
+    },
+    {
+      "id": 196,
+      "name": "X Layer",
+      "slug": "x-layer",
+      "short": "okb",
+      "currency": {
+        "name": "X Layer Global Utility Token",
+        "symbol": "OKB",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://rpc.xlayer.tech",
+        "https://xlayerrpc.okx.com",
+        "https://api.blockvectra.com/v1/xlayer_mainnet/public"
+      ],
+      "explorers": [
+        {
+          "name": "OKLink",
+          "url": "https://www.oklink.com/xlayer"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/xlayer"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 27
+    },
+    {
+      "id": 1116,
+      "name": "Core Blockchain",
+      "slug": "core-blockchain",
+      "short": "core",
+      "currency": {
+        "name": "Core Blockchain Native Token",
+        "symbol": "CORE",
+        "decimals": 18
+      },
+      "rpcs": ["https://rpc.coredao.org", "https://rpc-core.icecreamswap.com", "https://core.drpc.org"],
+      "explorers": [
+        {
+          "name": "Core Scan",
+          "url": "https://scan.coredao.org"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/core"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 28
+    },
+    {
+      "id": 4200,
+      "name": "Merlin",
+      "slug": "merlin",
+      "short": "Merlin-Mainnet",
+      "currency": {
+        "name": "BTC",
+        "symbol": "BTC",
+        "decimals": 18
+      },
+      "rpcs": ["https://rpc.merlinchain.io", "https://rpc-merlin.rockx.com"],
+      "explorers": [
+        {
+          "name": "L2scan",
+          "url": "https://scan.merlinchain.io"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 29
+    },
+    {
+      "id": 60808,
+      "name": "BOB",
+      "slug": "bob",
+      "short": "bob",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": ["https://rpc.gobob.xyz", "https://bob-mainnet.public.blastapi.io"],
+      "explorers": [
+        {
+          "name": "bobscout",
+          "url": "https://explorer.gobob.xyz"
+        }
+      ],
+      "testnet": false,
+      "l2": true,
+      "popular": 30
+    },
+    {
+      "id": 167000,
+      "name": "Taiko",
+      "slug": "taiko",
+      "short": "tko-mainnet",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": ["https://rpc.mainnet.taiko.xyz", "https://taiko-rpc.publicnode.com"],
+      "explorers": [
+        {
+          "name": "etherscan",
+          "url": "https://taikoscan.io"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 31
+    },
+    {
+      "id": 480,
+      "name": "World Chain",
+      "slug": "world-chain",
+      "short": "wc",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://worldchain-mainnet.g.alchemy.com/public",
+        "https://480.rpc.thirdweb.com",
+        "https://worldchain-mainnet.gateway.tenderly.co"
+      ],
+      "explorers": [
+        {
+          "name": "etherscan",
+          "url": "https://worldscan.org"
+        },
+        {
+          "name": "blockscout",
+          "url": "https://worldchain-mainnet.explorer.alchemy.com"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/worldchain"
+        }
+      ],
+      "testnet": false,
+      "l2": true,
+      "popular": 32
+    },
+    {
+      "id": 130,
+      "name": "Unichain",
+      "slug": "unichain",
+      "short": "unichain",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://mainnet.unichain.org",
+        "https://unichain-rpc.publicnode.com",
+        "https://unichain-rpc.blockreq.com/v1/rpc/public",
+        "https://rpc.nodeflare.app/unichain/public"
+      ],
+      "explorers": [
+        {
+          "name": "Unichain Mainnet Explorer",
+          "url": "https://uniscan.xyz"
+        },
+        {
+          "name": "Unichain Mainnet Explorer",
+          "url": "https://unichain.blockscout.com"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/unichain"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 33
+    },
+    {
+      "id": 80094,
+      "name": "Berachain",
+      "slug": "berachain",
+      "short": "berachain",
+      "currency": {
+        "name": "BERA Token",
+        "symbol": "BERA",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://rpc.berachain.com",
+        "https://berachain-rpc.publicnode.com",
+        "https://rpc.berachain-apis.com",
+        "https://berachain-rpc.blockreq.com/v1/rpc/public"
+      ],
+      "explorers": [
+        {
+          "name": "Berascan Berachain Block Explorer",
+          "url": "https://berascan.com"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/bera"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 34
+    },
+    {
+      "id": 1329,
+      "name": "Sei Network",
+      "slug": "sei-network",
+      "short": "sei",
+      "currency": {
+        "name": "Sei",
+        "symbol": "SEI",
+        "decimals": 18
+      },
+      "rpcs": ["https://evm-rpc.sei-apis.com"],
+      "explorers": [
+        {
+          "name": "Seiscan",
+          "url": "https://seiscan.io"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/sei"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 35
+    },
+    {
+      "id": 2741,
+      "name": "Abstract",
+      "slug": "abstract",
+      "short": "abstract",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": ["https://api.mainnet.abs.xyz"],
+      "explorers": [
+        {
+          "name": "Etherscan",
+          "url": "https://abscan.org"
+        },
+        {
+          "name": "Abstract Explorer",
+          "url": "https://explorer.mainnet.abs.xyz"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/abs"
+        }
+      ],
+      "testnet": false,
+      "l2": true,
+      "popular": 36
+    },
+    {
+      "id": 57073,
+      "name": "Ink",
+      "slug": "ink",
+      "short": "ink",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": ["https://rpc-gel.inkonchain.com", "https://rpc-qnd.inkonchain.com"],
+      "explorers": [
+        {
+          "name": "Ink Explorer",
+          "url": "https://explorer.inkonchain.com"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/ink"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 37
+    },
+    {
+      "id": 81457,
+      "name": "Blast",
+      "slug": "blast",
+      "short": "blastmainnet",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://rpc.blast.io",
+        "https://rpc.ankr.com/blast",
+        "https://blast.din.dev/rpc",
+        "https://blastl2-mainnet.public.blastapi.io",
+        "https://blast.blockpi.network/v1/rpc/public",
+        "https://blast-rpc.publicnode.com"
+      ],
+      "explorers": [
+        {
+          "name": "Blastscan",
+          "url": "https://blastscan.io"
+        },
+        {
+          "name": "Blast Explorer",
+          "url": "https://blastexplorer.io"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/blast"
+        }
+      ],
+      "testnet": false,
+      "l2": true,
+      "popular": 38
+    },
+    {
+      "id": 1101,
+      "name": "Polygon zkEVM",
+      "slug": "polygon-zkevm",
+      "short": "zkevm",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": ["https://zkevm-rpc.com", "https://polygon-zkevm.drpc.org"],
+      "explorers": [
+        {
+          "name": "blockscout",
+          "url": "https://zkevm.polygonscan.com"
+        }
+      ],
+      "testnet": false,
+      "l2": true,
+      "popular": 39
+    },
+    {
+      "id": 288,
+      "name": "Boba Network",
+      "slug": "boba-network",
+      "short": "Boba",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://mainnet.boba.network",
+        "https://boba-ethereum.gateway.tenderly.co",
+        "https://gateway.tenderly.co/public/boba-ethereum",
+        "https://boba-eth.drpc.org"
+      ],
+      "explorers": [
+        {
+          "name": "Bobascan",
+          "url": "https://bobascan.com"
+        }
+      ],
+      "testnet": false,
+      "l2": true,
+      "popular": 40
+    },
+    {
+      "id": 30,
+      "name": "Rootstock",
+      "slug": "rootstock",
+      "short": "rsk",
+      "currency": {
+        "name": "Smart Bitcoin",
+        "symbol": "RBTC",
+        "decimals": 18
+      },
+      "rpcs": ["https://public-node.rsk.co", "https://mycrypto.rsk.co"],
+      "explorers": [
+        {
+          "name": "Rootstock Explorer",
+          "url": "https://explorer.rsk.co"
+        },
+        {
+          "name": "blockscout",
+          "url": "https://rootstock.blockscout.com"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 41
+    },
+    {
+      "id": 42170,
+      "name": "Arbitrum Nova",
+      "slug": "arbitrum-nova",
+      "short": "arb-nova",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": ["https://nova.arbitrum.io/rpc", "https://arbitrum-nova-rpc.publicnode.com"],
+      "explorers": [
+        {
+          "name": "Arbitrum Nova Chain Explorer",
+          "url": "https://nova-explorer.arbitrum.io"
+        }
+      ],
+      "testnet": false,
+      "l2": true,
+      "popular": 42
+    },
+    {
+      "id": 40,
+      "name": "Telos EVM",
+      "slug": "telos-evm",
+      "short": "TelosEVM",
+      "currency": {
+        "name": "Telos",
+        "symbol": "TLOS",
+        "decimals": 18
+      },
+      "rpcs": ["https://rpc.telos.net", "https://telos.drpc.org"],
+      "explorers": [
+        {
+          "name": "teloscan",
+          "url": "https://teloscan.io"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 43
+    },
+    {
+      "id": 7000,
+      "name": "ZetaChain",
+      "slug": "zetachain",
+      "short": "zetachain-mainnet",
+      "currency": {
+        "name": "Zeta",
+        "symbol": "ZETA",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://zetachain-evm.blockpi.network/v1/rpc/public",
+        "https://zetachain-mainnet.g.allthatnode.com/archive/evm",
+        "https://zeta-chain.drpc.org",
+        "https://zetachain-mainnet.public.blastapi.io",
+        "https://7000.rpc.thirdweb.com"
+      ],
+      "explorers": [
+        {
+          "name": "ZetaScan",
+          "url": "https://zetascan.com"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 44
+    },
+    {
+      "id": 1135,
+      "name": "Lisk",
+      "slug": "lisk",
+      "short": "lisk",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": ["https://rpc.api.lisk.com"],
+      "explorers": [
+        {
+          "name": "blockscout",
+          "url": "https://blockscout.lisk.com"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 45
+    },
+    {
+      "id": 1868,
+      "name": "Soneium",
+      "slug": "soneium",
+      "short": "soneium",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "rpcs": ["https://rpc.soneium.org"],
+      "explorers": [
+        {
+          "name": "blockscout",
+          "url": "https://soneium.blockscout.com"
+        },
+        {
+          "name": "OKLink",
+          "url": "https://soneium.blockscout.com"
+        },
+        {
+          "name": "SlamVision",
+          "url": "https://soneium.slam.vision"
+        }
+      ],
+      "testnet": false,
+      "l2": true,
+      "popular": 46
+    },
+    {
+      "id": 143,
+      "name": "Monad",
+      "slug": "monad",
+      "short": "mon",
+      "currency": {
+        "name": "Monad",
+        "symbol": "MON",
+        "decimals": 18
+      },
+      "rpcs": ["https://rpc.monad.xyz"],
+      "explorers": [
+        {
+          "name": "Monad Vision",
+          "url": "https://monadvision.com"
+        },
+        {
+          "name": "Monadscan",
+          "url": "https://monadscan.com"
+        },
+        {
+          "name": "Codex Scan",
+          "url": "https://scan.codex.io/mon"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 47
+    },
+    {
+      "id": 50,
+      "name": "XDC Network",
+      "slug": "xdc-network",
+      "short": "xdc",
+      "currency": {
+        "name": "XinFin",
+        "symbol": "XDC",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://erpc.xinfin.network",
+        "https://rpc.xinfin.network",
+        "https://rpc1.xinfin.network",
+        "https://rpc.xdcrpc.com",
+        "https://erpc.xdcrpc.com",
+        "https://rpc.ankr.com/xdc",
+        "https://rpc.xdc.org"
+      ],
+      "explorers": [
+        {
+          "name": "xdcscan",
+          "url": "https://xdcscan.com"
+        },
+        {
+          "name": "openscan",
+          "url": "https://xdcscan.io"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 48
+    },
+    {
+      "id": 14,
+      "name": "Flare",
+      "slug": "flare",
+      "short": "flr",
+      "currency": {
+        "name": "Flare",
+        "symbol": "FLR",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://flare-api.flare.network/ext/C/rpc",
+        "https://flare.rpc.thirdweb.com",
+        "https://flare-bundler.etherspot.io",
+        "https://rpc.ankr.com/flare",
+        "https://01-gravelines-003-01.rpc.tatum.io/ext/bc/C/rpc",
+        "https://01-vinthill-003-02.rpc.tatum.io/ext/bc/C/rpc",
+        "https://rpc.au.cc/flare",
+        "https://flare.enosys.global/ext/C/rpc"
+      ],
+      "explorers": [
+        {
+          "name": "blockscout",
+          "url": "https://flare-explorer.flare.network"
+        },
+        {
+          "name": "Routescan",
+          "url": "https://mainnet.flarescan.com"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 49
+    },
+    {
+      "id": 61,
+      "name": "Ethereum Classic",
+      "slug": "ethereum-classic",
+      "short": "etc",
+      "currency": {
+        "name": "Ether",
+        "symbol": "ETC",
+        "decimals": 18
+      },
+      "rpcs": [
+        "https://etc.rivet.link",
+        "https://besu-at.etc-network.info",
+        "https://geth-at.etc-network.info",
+        "https://etc.etcdesktop.com",
+        "https://etc.mytokenpocket.vip"
+      ],
+      "explorers": [
+        {
+          "name": "blockscout-ethereum-classic",
+          "url": "https://etc.blockscout.com"
+        },
+        {
+          "name": "etcnetworkinfo-blockscout-ethereum-class",
+          "url": "https://explorer-blockscout.etc-network.info"
+        },
+        {
+          "name": "etcnetworkinfo-alethio-ethereum-classic",
+          "url": "https://explorer-alethio.etc-network.info"
+        }
+      ],
+      "testnet": false,
+      "l2": false,
+      "popular": 50
+    }
+  ]
+}

@@ -9,6 +9,8 @@ import type { ChainConfig } from "@/config/chains";
 /** What adding a network needs (a site chain, or a Token Creator test network). */
 export type AddableChain = Pick<ChainConfig, "evmChainId" | "name" | "nativeSymbol" | "nativeDecimals" | "explorer"> & {
   publicRpcUrls: readonly string[];
+  /** The coin's full name (Add Network's public list); the symbol is used when absent. */
+  nativeName?: string;
 };
 
 export type Eip1193Request = (args: { method: string; params?: unknown }) => Promise<unknown>;
@@ -50,7 +52,11 @@ export function addChainParams(chain: AddableChain) {
   return {
     chainId: `0x${chain.evmChainId.toString(16)}`,
     chainName: chain.name,
-    nativeCurrency: { name: chain.nativeSymbol, symbol: chain.nativeSymbol, decimals: chain.nativeDecimals },
+    nativeCurrency: {
+      name: chain.nativeName ?? chain.nativeSymbol,
+      symbol: chain.nativeSymbol,
+      decimals: chain.nativeDecimals,
+    },
     rpcUrls: chain.publicRpcUrls,
     blockExplorerUrls: [chain.explorer.url],
   };

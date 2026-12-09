@@ -1,5 +1,5 @@
 import type { PayQuote } from "./evm/payment";
-import type { TokenToAdd, WalletAddOutcome } from "./evm/wallet-add";
+import type { AddableChain, TokenToAdd, WalletAddOutcome } from "./evm/wallet-add";
 import type { CreateArgs } from "@/lib/token-creator/form";
 /** Wallet state shared with the whole app. Family-neutral so Tron/Solana wallets can join later. */
 export interface WalletState {
@@ -92,7 +92,7 @@ export interface WalletActions {
   /** M8: sign in with a signed message (sign-in-runner.ts). Runs only when the person clicks "Sign in". */
   signIn(signal?: AbortSignal): Promise<SignInOutcome>;
   /** X-03: select or add a network in the connected wallet; null when no wallet is connected. Nothing is signed. */
-  addNetwork(chainId: number): Promise<WalletAddOutcome | null>;
+  addNetwork(chainId: number, chain?: AddableChain): Promise<WalletAddOutcome | null>;
   /** X-03: show a token in the connected wallet; null when no wallet is connected. Nothing is signed. */
   addToken(chainId: number, token: TokenToAdd): Promise<WalletAddOutcome | null>;
   /** X-26: pay a CRYPY quote from the connected wallet (pay-runner.ts). Runs only when the person clicks "Pay". */

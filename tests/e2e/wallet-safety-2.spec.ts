@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Wallet-safety batch 2: ENS (F-247, F-248) and labels (F-014) with live data; Add Network (X-03) against a fake
- * injected wallet; Contract Reader (F-186) and verified-ABI decoding (F-024) with fixed API answers (page.route).
+ * Wallet-safety batch 2: ENS (F-247, F-248) and labels (F-014) with live data; Contract Reader (F-186) and
+ * verified-ABI decoding (F-024) with fixed API answers (page.route). Add Network moved to add-network.spec.ts.
  */
 const VITALIK = "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045";
 const USDC = "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48";
@@ -48,33 +48,6 @@ test("an address that only looks like a saved one is flagged", async ({ page }) 
   const poisoned = `0xd8da${"0".repeat(32)}6045`;
   await page.goto(`/en/address/${poisoned}`);
   await expect(page.getByRole("alert").filter({ hasText: "looks like “My wallet”" })).toBeVisible();
-});
-
-test("Add Network asks the wallet to switch, then to add a network it doesn't know", async ({ page }) => {
-  await page.addInitScript(() => {
-    const calls: unknown[] = [];
-    (window as unknown as { __calls: unknown[] }).__calls = calls;
-    (window as unknown as { ethereum: unknown }).ethereum = {
-      request: async (args: { method: string; params?: unknown }) => {
-        calls.push(args);
-        if (args.method === "wallet_switchEthereumChain")
-          throw Object.assign(new Error("Unrecognized chain ID"), { code: 4902 });
-        return null;
-      },
-    };
-  });
-  await page.goto("/en/tools/add-network");
-  const bsc = page.getByTestId("network-bsc");
-  await expect(bsc).toContainText("56");
-  await bsc.getByRole("button", { name: "Add BNB Chain to wallet" }).click();
-  await expect(bsc.getByTestId("add-to-wallet-result")).toHaveText(/was added to your wallet/);
-  const calls = await page.evaluate(
-    () => (window as unknown as { __calls: { method: string; params: unknown }[] }).__calls,
-  );
-  expect(calls.map((c) => c.method)).toEqual(["wallet_switchEthereumChain", "wallet_addEthereumChain"]);
-  expect(calls[1]!.params).toEqual([
-    expect.objectContaining({ chainId: "0x38", blockExplorerUrls: ["https://bscscan.com"] }),
-  ]);
 });
 
 const abiAnswer = {

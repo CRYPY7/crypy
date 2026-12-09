@@ -1637,18 +1637,18 @@
     },
     "add-network": {
       "name": "Thêm mạng vào ví",
-      "question": "Làm sao thêm BNB Chain, Base hoặc Polygon vào MetaMask?",
-      "description": "Thêm BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche hoặc Linea vào MetaMask, Trust Wallet và các ví khác chỉ với một cú nhấp, với chain ID, RPC và trình khám phá chính xác.",
+      "question": "Làm sao để thêm một mạng như BNB Chain, Base hoặc Polygon vào MetaMask?",
+      "description": "Thêm bất kỳ mạng EVM nào vào MetaMask, Trust Wallet và các ví khác: tìm trong hơn 2.000 mạng theo tên hoặc chain ID, mỗi nút RPC được kiểm tra trước khi thêm.",
       "input": "Một mạng",
       "cta": "Thêm mạng",
       "features": [
-        "Một cú nhấp: ví yêu cầu bạn xác nhận, không ký gì cả",
-        "Chain ID, ký hiệu tiền, RPC công khai và trình khám phá chính thức chính xác",
-        "Dùng được với MetaMask, Trust Wallet và các ví EVM khác"
+        "Tìm trong hơn 2.000 mạng EVM theo tên, đồng tiền hoặc chain ID",
+        "Mỗi nút RPC được kiểm tra trước: chain ID sai bị chặn",
+        "Ví của bạn yêu cầu xác nhận; không ký gì cả"
       ],
       "howTo": [
         "Mở trang này trong trình duyệt của ví, hoặc kết nối ví của bạn.",
-        "Bấm “Thêm … vào ví” ở mạng bạn muốn.",
+        "Tìm mạng theo tên hoặc chain ID, mở mạng đó và chọn một nút hiển thị “Hoạt động”.",
         "Kiểm tra thông tin trong ví rồi xác nhận."
       ],
       "faq": [
@@ -1670,7 +1670,7 @@
         }
       ],
       "seoTitle": "Thêm BNB Chain, Base, Polygon vào MetaMask | CRYPY",
-      "seoDescription": "Thêm BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche hoặc Linea vào MetaMask hay Trust Wallet chỉ với một cú nhấp, đúng chain ID, RPC và trình khám phá.",
+      "seoDescription": "Thêm BNB Chain, Base, Arbitrum, Polygon hoặc bất kỳ mạng nào trong hơn 2.000 mạng EVM vào MetaMask hoặc Trust Wallet, với nút RPC đã kiểm tra và chain ID đúng.",
       "shortName": "Thêm mạng"
     },
     "contract-reader": {
@@ -7954,15 +7954,83 @@
     },
     "addNetwork": {
       "networkName": "Tên mạng",
-      "rpc": "URL RPC",
       "chainId": "Chain ID",
       "symbol": "Ký hiệu tiền",
-      "explorer": "Trình khám phá khối",
       "builtIn": "Ethereum có sẵn trong mọi ví: nút này chỉ chọn mạng đó.",
       "safetyTitle": "Chỉ thêm mạng từ nguồn bạn tin tưởng",
-      "safety": "Địa chỉ RPC của một mạng quyết định ví của bạn hiển thị gì. RPC giả có thể hiển thị số dư bạn không có, ẩn giao dịch và ghi lại địa chỉ của bạn. Thông tin ở trên là các node công khai miễn phí (PublicNode và node của chính các mạng) cùng trình khám phá chính thức. Ví của bạn vẫn yêu cầu bạn xác nhận.",
+      "safety": "Địa chỉ RPC của mạng quyết định những gì ví của bạn hiển thị. Một địa chỉ giả có thể hiển thị số dư bạn không có, ẩn giao dịch và ghi lại địa chỉ của bạn. Hãy kiểm tra chain ID và trình khám phá trước khi xác nhận trong ví.",
       "tokens": "Để thêm token, hãy mở trang của token (tìm địa chỉ hợp đồng), đọc phần kiểm tra bảo mật rồi bấm “Thêm vào ví” ở đó:",
-      "tokensLink": "Trình quét bảo mật token"
+      "tokensLink": "Trình quét bảo mật token",
+      "chainIdHex": "Chain ID (hex)",
+      "currencyName": "Tên đồng tiền",
+      "decimals": "Số thập phân",
+      "explorersTitle": "Trình khám phá khối",
+      "nodesTitle": "Nút RPC",
+      "nodesNote": "Vừa được kiểm tra từ máy chủ của CRYPY: nút phải trả lời đúng chain ID này. Tốc độ được đo từ máy chủ của chúng tôi, không phải từ thiết bị của bạn. Chọn nút mà ví của bạn sẽ dùng.",
+      "recheck": "Kiểm tra lại",
+      "checkFailed": "Hiện không kiểm tra được các nút, nên việc thêm mạng đang tạm dừng. Hãy thử lại sau giây lát.",
+      "addButton": "Thêm {name} vào ví",
+      "blockedMismatch": "Không thể thêm: một nút trả lời bằng chain ID khác. Hãy chọn nút trả lời đúng.",
+      "blockedNone": "Tạm dừng thêm: không có nút nào trả lời đúng. Hãy thử lại sau.",
+      "supportedNote": "CRYPY hỗ trợ: các công cụ của chúng tôi hoạt động trên mạng này. Thông tin bên dưới là thông tin công cụ của chúng tôi sử dụng.",
+      "publicNote": "Từ danh sách chuỗi công khai. Các công cụ của CRYPY chưa hỗ trợ mạng này.",
+      "filter": {
+        "all": "Tất cả",
+        "popular": "Phổ biến",
+        "supported": "CRYPY hỗ trợ",
+        "mainnets": "Mạng chính",
+        "testnets": "Mạng thử nghiệm",
+        "l2": "Lớp 2"
+      },
+      "health": {
+        "checking": "Đang kiểm tra…",
+        "down": "Không phản hồi",
+        "mismatch": "Sai chain ID ({id})",
+        "stale": "Khối mới nhất đã {age}",
+        "slow": "Chậm · {ms} ms",
+        "ok": "Hoạt động · {ms} ms"
+      },
+      "nodeSource": {
+        "crypy": "Nút của CRYPY",
+        "list": "Danh sách công khai"
+      },
+      "searchLabel": "Tìm mạng",
+      "searchPlaceholder": "Tìm theo tên, đồng tiền hoặc chain ID (vd: 56)",
+      "filtersLabel": "Lọc mạng",
+      "showTestnets": "Hiện mạng thử nghiệm",
+      "count": "{count} mạng",
+      "notConnected": "Chưa kết nối ví",
+      "connectedTo": "Đang kết nối: {name}",
+      "connectedUnknown": "Đang kết nối: chain ID {id}",
+      "loadingList": "Đang tải danh sách mạng…",
+      "listError": "Không tải được danh sách mạng.",
+      "retry": "Thử lại",
+      "noResults": "Không có mạng nào khớp “{query}”. Hãy thử chain ID hoặc bật “Hiện mạng thử nghiệm”.",
+      "supportedBadge": "CRYPY hỗ trợ",
+      "publicBadge": "Danh sách công khai",
+      "l2Badge": "L2",
+      "testnetBadge": "Mạng thử nghiệm",
+      "addRow": "Thêm",
+      "addRowLabel": "Thêm {name}: xem chi tiết",
+      "showMore": "Hiện thêm {count}",
+      "popularTitle": "Mạng phổ biến",
+      "allTitle": "Tất cả mạng EVM",
+      "credit": "Các mạng ngoài CRYPY lấy từ danh sách chuỗi công khai (giấy phép MIT), bản chụp ngày {date}:",
+      "page": {
+        "seoTitle": "Thêm {name} vào MetaMask (chain ID {id}) | CRYPY",
+        "seoDescription": "Thêm {name} vào MetaMask, Trust Wallet hoặc ví khác: chain ID {id}, {symbol}, nút RPC được kiểm tra trước khi thêm và trình khám phá chính thức.",
+        "title": "Thêm {name} vào ví của bạn",
+        "intro": "Chain ID {id} · {symbol}. Mỗi nút RPC được kiểm tra trước khi thêm; ví của bạn sẽ yêu cầu xác nhận.",
+        "howTitle": "Cách thêm {name}",
+        "steps": [
+          "Mở trang này trong trình duyệt của ví hoặc kết nối ví của bạn.",
+          "Chọn một nút RPC hiển thị “Hoạt động”. Nút nhanh nhất được chọn sẵn.",
+          "Nhấn “Thêm {name} vào ví”, kiểm tra thông tin trong ví và xác nhận."
+        ],
+        "others": "Các mạng phổ biến khác",
+        "allNetworks": "Tìm trong tất cả mạng",
+        "seoTitleShort": "Thêm {name} vào MetaMask | CRYPY"
+      }
     },
     "contractReader": {
       "network": "Mạng",

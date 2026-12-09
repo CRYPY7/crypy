@@ -45,6 +45,7 @@ for (const theme of ["dark", "light"] as const) {
       "/en/token-lock/new",
       "/en/token-lock/mine",
       "/en/tools/add-network",
+      "/en/tools/add-network/bnb-chain",
       "/en/tools/contract-reader",
       "/en/tools/tx-preview",
       "/en/settings",

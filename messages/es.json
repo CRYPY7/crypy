@@ -1637,18 +1637,18 @@
     },
     "add-network": {
       "name": "Añadir red a la billetera",
-      "question": "¿Cómo añado BNB Chain, Base o Polygon a MetaMask?",
-      "description": "Añade BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche o Linea a MetaMask, Trust Wallet y otras billeteras con un clic, con el ID de cadena, el RPC y el explorador correctos.",
+      "question": "¿Cómo añado una red como BNB Chain, Base o Polygon a MetaMask?",
+      "description": "Añade cualquier red EVM a MetaMask, Trust Wallet y otras billeteras: busca entre más de 2000 redes por nombre o ID de cadena, con cada nodo RPC comprobado antes de añadirlo.",
       "input": "Una red",
       "cta": "Añadir red",
       "features": [
-        "Un clic: tu billetera te pide confirmar, no se firma nada",
-        "ID de cadena, símbolo de moneda, RPC público y explorador oficial correctos",
-        "Funciona con MetaMask, Trust Wallet y otras billeteras EVM"
+        "Busca entre más de 2000 redes EVM por nombre, moneda o ID de cadena",
+        "Cada nodo RPC se comprueba antes: los ID de cadena incorrectos se bloquean",
+        "Tu billetera te pide confirmar; no se firma nada"
       ],
       "howTo": [
         "Abre esta página en el navegador de tu billetera o conecta tu billetera.",
-        "Pulsa «Añadir … a la billetera» en la red que quieras.",
+        "Busca la red por nombre o ID de cadena, ábrela y elige un nodo que muestre «Funciona».",
         "Revisa los datos en tu billetera y confirma."
       ],
       "faq": [
@@ -1670,7 +1670,7 @@
         }
       ],
       "seoTitle": "Añadir BNB Chain, Base y Polygon a MetaMask | CRYPY",
-      "seoDescription": "Añade BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche o Linea a MetaMask o Trust Wallet con un clic, con el ID de cadena, RPC y explorador correctos.",
+      "seoDescription": "Añade BNB Chain, Base, Arbitrum, Polygon o cualquiera de más de 2000 redes EVM a MetaMask o Trust Wallet, con nodos RPC comprobados y el ID de cadena correcto.",
       "shortName": "Añadir red"
     },
     "contract-reader": {
@@ -7954,15 +7954,83 @@
     },
     "addNetwork": {
       "networkName": "Nombre de la red",
-      "rpc": "URL de RPC",
       "chainId": "ID de cadena",
       "symbol": "Símbolo de la moneda",
-      "explorer": "Explorador de bloques",
       "builtIn": "Ethereum viene incluida en todas las billeteras: el botón solo la selecciona.",
       "safetyTitle": "Añade redes solo de fuentes en las que confíes",
-      "safety": "La dirección RPC de una red decide lo que muestra tu billetera. Una falsa puede mostrar saldos que no tienes, ocultar transacciones y registrar tus direcciones. Los datos de arriba son nodos públicos gratuitos (PublicNode y los de las propias redes) y los exploradores oficiales. Tu billetera te pide igualmente que confirmes.",
+      "safety": "La dirección RPC de una red decide lo que muestra tu billetera. Una falsa puede mostrar saldos que no tienes, ocultar transacciones y registrar tus direcciones. Comprueba el ID de cadena y el explorador antes de confirmar en tu billetera.",
       "tokens": "Para añadir un token, abre su página (busca la dirección de su contrato) y pulsa «Añadir a la billetera» allí, después de leer su análisis de seguridad:",
-      "tokensLink": "Escáner de seguridad de tokens"
+      "tokensLink": "Escáner de seguridad de tokens",
+      "chainIdHex": "ID de cadena (hex)",
+      "currencyName": "Nombre de la moneda",
+      "decimals": "Decimales",
+      "explorersTitle": "Exploradores de bloques",
+      "nodesTitle": "Nodos RPC",
+      "nodesNote": "Comprobados ahora desde el servidor de CRYPY: el nodo debe responder con este ID de cadena. La velocidad se mide desde nuestro servidor, no desde tu dispositivo. Elige el nodo que usará tu billetera.",
+      "recheck": "Comprobar de nuevo",
+      "checkFailed": "No se pudieron comprobar los nodos ahora, así que añadir está en pausa. Inténtalo de nuevo en un momento.",
+      "addButton": "Añadir {name} a la billetera",
+      "blockedMismatch": "Añadir está bloqueado: un nodo respondió con otro ID de cadena. Elige un nodo que responda correctamente.",
+      "blockedNone": "Añadir está en pausa: ningún nodo respondió correctamente. Inténtalo más tarde.",
+      "supportedNote": "Compatible con CRYPY: nuestras herramientas funcionan en esta red. Los datos de abajo son los que usan nuestras herramientas.",
+      "publicNote": "De la lista pública de cadenas. Las herramientas de CRYPY aún no cubren esta red.",
+      "filter": {
+        "all": "Todas",
+        "popular": "Populares",
+        "supported": "Compatibles con CRYPY",
+        "mainnets": "Redes principales",
+        "testnets": "Redes de prueba",
+        "l2": "Capa 2"
+      },
+      "health": {
+        "checking": "Comprobando…",
+        "down": "Sin respuesta",
+        "mismatch": "ID de cadena incorrecto ({id})",
+        "stale": "El último bloque tiene {age}",
+        "slow": "Lento · {ms} ms",
+        "ok": "Funciona · {ms} ms"
+      },
+      "nodeSource": {
+        "crypy": "Nodo de CRYPY",
+        "list": "Lista pública"
+      },
+      "searchLabel": "Buscar redes",
+      "searchPlaceholder": "Busca por nombre, moneda o ID de cadena (p. ej. 56)",
+      "filtersLabel": "Filtrar redes",
+      "showTestnets": "Mostrar redes de prueba",
+      "count": "{count} redes",
+      "notConnected": "Ninguna billetera conectada",
+      "connectedTo": "Conectado a: {name}",
+      "connectedUnknown": "Conectado a: ID de cadena {id}",
+      "loadingList": "Cargando la lista de redes…",
+      "listError": "No se pudo cargar la lista de redes.",
+      "retry": "Reintentar",
+      "noResults": "Ninguna red coincide con «{query}». Prueba con su ID de cadena o activa «Mostrar redes de prueba».",
+      "supportedBadge": "Compatible con CRYPY",
+      "publicBadge": "Lista pública",
+      "l2Badge": "L2",
+      "testnetBadge": "Red de prueba",
+      "addRow": "Añadir",
+      "addRowLabel": "Añadir {name}: ver detalles",
+      "showMore": "Mostrar {count} más",
+      "popularTitle": "Redes populares",
+      "allTitle": "Todas las redes EVM",
+      "credit": "Las redes que no son de CRYPY vienen de la lista pública de cadenas (licencia MIT), copia del {date}:",
+      "page": {
+        "seoTitle": "Añadir {name} a MetaMask (ID de cadena {id}) | CRYPY",
+        "seoDescription": "Añade {name} a MetaMask, Trust Wallet u otra billetera: ID de cadena {id}, {symbol}, nodos RPC comprobados antes de añadir y el explorador oficial.",
+        "title": "Añade {name} a tu billetera",
+        "intro": "ID de cadena {id} · {symbol}. Cada nodo RPC se comprueba antes de añadirlo; tu billetera te pide confirmar.",
+        "howTitle": "Cómo añadir {name}",
+        "steps": [
+          "Abre esta página en el navegador de tu billetera o conecta tu billetera.",
+          "Elige un nodo RPC que muestre «Funciona». Se elige el más rápido por ti.",
+          "Pulsa «Añadir {name} a la billetera», revisa los datos en tu billetera y confirma."
+        ],
+        "others": "Otras redes populares",
+        "allNetworks": "Buscar todas las redes",
+        "seoTitleShort": "Añadir {name} a MetaMask | CRYPY"
+      }
     },
     "contractReader": {
       "network": "Red",

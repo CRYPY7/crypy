@@ -1637,18 +1637,18 @@
     },
     "add-network": {
       "name": "Adicionar rede à carteira",
-      "question": "Como adiciono BNB Chain, Base ou Polygon à MetaMask?",
-      "description": "Adicione BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ou Linea à MetaMask, Trust Wallet e outras carteiras com um clique, com o ID da chain, o RPC e o explorador corretos.",
+      "question": "Como adiciono uma rede como BNB Chain, Base ou Polygon à MetaMask?",
+      "description": "Adicione qualquer rede EVM à MetaMask, Trust Wallet e outras carteiras: busque entre mais de 2.000 redes por nome ou ID da cadeia, com cada nó RPC verificado antes de adicionar.",
       "input": "Uma rede",
       "cta": "Adicionar rede",
       "features": [
-        "Um clique: sua carteira pede confirmação, nada é assinado",
-        "ID da chain, símbolo da moeda, RPC público e explorador oficial corretos",
-        "Funciona com MetaMask, Trust Wallet e outras carteiras EVM"
+        "Busque entre mais de 2.000 redes EVM por nome, moeda ou ID da cadeia",
+        "Cada nó RPC é verificado antes: IDs de cadeia errados são bloqueados",
+        "Sua carteira pede confirmação; nada é assinado"
       ],
       "howTo": [
         "Abra esta página no navegador da sua carteira ou conecte sua carteira.",
-        "Aperte “Adicionar … à carteira” na rede que você quer.",
+        "Busque a rede pelo nome ou ID da cadeia, abra-a e escolha um nó que mostre “Funcionando”.",
         "Confira os dados na carteira e confirme."
       ],
       "faq": [
@@ -1670,7 +1670,7 @@
         }
       ],
       "seoTitle": "Adicionar BNB Chain, Base e Polygon à MetaMask | CRYPY",
-      "seoDescription": "Adicione BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ou Linea à MetaMask ou Trust Wallet com um clique, com ID da chain, RPC e explorador corretos.",
+      "seoDescription": "Adicione BNB Chain, Base, Arbitrum, Polygon ou qualquer uma de mais de 2.000 redes EVM à MetaMask ou Trust Wallet, com nós RPC verificados e o ID da cadeia correto.",
       "shortName": "Adicionar rede"
     },
     "contract-reader": {
@@ -7954,15 +7954,83 @@
     },
     "addNetwork": {
       "networkName": "Nome da rede",
-      "rpc": "URL do RPC",
       "chainId": "ID da chain",
       "symbol": "Símbolo da moeda",
-      "explorer": "Explorador de blocos",
       "builtIn": "A Ethereum já vem em todas as carteiras: o botão só a seleciona.",
       "safetyTitle": "Só adicione redes de fontes em que você confia",
-      "safety": "O endereço RPC de uma rede decide o que sua carteira mostra. Um falso pode mostrar saldos que você não tem, esconder transações e registrar seus endereços. Os dados acima são nós públicos gratuitos (PublicNode e os das próprias redes) e os exploradores oficiais. Sua carteira ainda pede que você confirme.",
+      "safety": "O endereço RPC de uma rede decide o que sua carteira mostra. Um falso pode mostrar saldos que você não tem, esconder transações e registrar seus endereços. Confira o ID da cadeia e o explorador antes de confirmar na sua carteira.",
       "tokens": "Para adicionar um token, abra a página dele (pesquise o endereço do contrato) e aperte “Adicionar à carteira” lá, depois de ler a análise de segurança:",
-      "tokensLink": "Scanner de segurança de tokens"
+      "tokensLink": "Scanner de segurança de tokens",
+      "chainIdHex": "ID da cadeia (hex)",
+      "currencyName": "Nome da moeda",
+      "decimals": "Casas decimais",
+      "explorersTitle": "Exploradores de blocos",
+      "nodesTitle": "Nós RPC",
+      "nodesNote": "Verificados agora pelo servidor da CRYPY: o nó deve responder com este ID da cadeia. A velocidade é medida a partir do nosso servidor, não do seu dispositivo. Escolha o nó que sua carteira vai usar.",
+      "recheck": "Verificar de novo",
+      "checkFailed": "Não foi possível verificar os nós agora, então adicionar está pausado. Tente de novo em instantes.",
+      "addButton": "Adicionar {name} à carteira",
+      "blockedMismatch": "Adicionar está bloqueado: um nó respondeu com outro ID da cadeia. Escolha um nó que responda corretamente.",
+      "blockedNone": "Adicionar está pausado: nenhum nó respondeu corretamente. Tente mais tarde.",
+      "supportedNote": "Suportada pela CRYPY: nossas ferramentas funcionam nesta rede. Os dados abaixo são os que nossas ferramentas usam.",
+      "publicNote": "Da lista pública de cadeias. As ferramentas da CRYPY ainda não cobrem esta rede.",
+      "filter": {
+        "all": "Todas",
+        "popular": "Populares",
+        "supported": "Suportadas pela CRYPY",
+        "mainnets": "Redes principais",
+        "testnets": "Redes de teste",
+        "l2": "Camada 2"
+      },
+      "health": {
+        "checking": "Verificando…",
+        "down": "Sem resposta",
+        "mismatch": "ID da cadeia errado ({id})",
+        "stale": "O último bloco tem {age}",
+        "slow": "Lento · {ms} ms",
+        "ok": "Funcionando · {ms} ms"
+      },
+      "nodeSource": {
+        "crypy": "Nó da CRYPY",
+        "list": "Lista pública"
+      },
+      "searchLabel": "Buscar redes",
+      "searchPlaceholder": "Busque por nome, moeda ou ID da cadeia (ex.: 56)",
+      "filtersLabel": "Filtrar redes",
+      "showTestnets": "Mostrar redes de teste",
+      "count": "{count} redes",
+      "notConnected": "Nenhuma carteira conectada",
+      "connectedTo": "Conectado a: {name}",
+      "connectedUnknown": "Conectado a: ID da cadeia {id}",
+      "loadingList": "Carregando a lista de redes…",
+      "listError": "Não foi possível carregar a lista de redes.",
+      "retry": "Tentar de novo",
+      "noResults": "Nenhuma rede corresponde a “{query}”. Tente o ID da cadeia ou ative “Mostrar redes de teste”.",
+      "supportedBadge": "Suportada pela CRYPY",
+      "publicBadge": "Lista pública",
+      "l2Badge": "L2",
+      "testnetBadge": "Rede de teste",
+      "addRow": "Adicionar",
+      "addRowLabel": "Adicionar {name}: ver detalhes",
+      "showMore": "Mostrar mais {count}",
+      "popularTitle": "Redes populares",
+      "allTitle": "Todas as redes EVM",
+      "credit": "As redes que não são da CRYPY vêm da lista pública de cadeias (licença MIT), cópia de {date}:",
+      "page": {
+        "seoTitle": "Adicionar {name} à MetaMask (ID da cadeia {id}) | CRYPY",
+        "seoDescription": "Adicione {name} à MetaMask, Trust Wallet ou outra carteira: ID da cadeia {id}, {symbol}, nós RPC verificados antes de adicionar e o explorador oficial.",
+        "title": "Adicione {name} à sua carteira",
+        "intro": "ID da cadeia {id} · {symbol}. Cada nó RPC é verificado antes de ser adicionado; sua carteira pede que você confirme.",
+        "howTitle": "Como adicionar {name}",
+        "steps": [
+          "Abra esta página no navegador da sua carteira ou conecte sua carteira.",
+          "Escolha um nó RPC que mostre “Funcionando”. O mais rápido já vem escolhido.",
+          "Toque em “Adicionar {name} à carteira”, confira os dados na carteira e confirme."
+        ],
+        "others": "Outras redes populares",
+        "allNetworks": "Buscar todas as redes",
+        "seoTitleShort": "Adicionar {name} à MetaMask | CRYPY"
+      }
     },
     "contractReader": {
       "network": "Rede",

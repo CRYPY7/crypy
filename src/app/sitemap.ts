@@ -7,6 +7,7 @@ import { tcToolStatus } from "@/config/token-creator";
 import { tools } from "@/config/tools";
 import { guideMetas } from "@/content/learn";
 import { selectableLocales } from "@/i18n/locales";
+import { popularChains } from "@/server/chainlist/list";
 import { allSavedChecks } from "@/server/services/token-checks";
 
 /**
@@ -25,6 +26,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       "/legal/risk",
       // Tools open on test networks only are noindex (toolMetadata) until they are live on a main network.
       ...tools.filter((tool) => tool.status !== "testnet").map((tool) => `/tools/${tool.id}`),
+      // Add Network's pages for the 50 popular networks (task 7).
+      ...popularChains.map((chain) => `/tools/add-network/${chain.slug}`),
       "/learn",
       ...liveChains.filter((chain) => chain.capabilities.fees).map((chain) => `/gas/${chainSlugs[chain.key]}`),
       "/tokens",

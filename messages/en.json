@@ -1637,18 +1637,18 @@
     },
     "add-network": {
       "name": "Add Network to Wallet",
-      "question": "How do I add BNB Chain, Base or Polygon to MetaMask?",
-      "description": "Add BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche or Linea to MetaMask, Trust Wallet and other wallets in one click, with the correct chain ID, RPC and explorer.",
+      "question": "How do I add a network like BNB Chain, Base or Polygon to MetaMask?",
+      "description": "Add any EVM network to MetaMask, Trust Wallet and other wallets: search 2,000+ networks by name or chain ID, with each RPC node checked before you add it.",
       "input": "A network",
       "cta": "Add network",
       "features": [
-        "One click: your wallet asks you to confirm, nothing is signed",
-        "Correct chain ID, coin symbol, public RPC and official explorer",
-        "Works with MetaMask, Trust Wallet and other EVM wallets"
+        "Search 2,000+ EVM networks by name, coin or chain ID",
+        "Each RPC node is checked first: wrong chain IDs are blocked",
+        "Your wallet asks you to confirm; nothing is signed"
       ],
       "howTo": [
         "Open this page in your wallet's browser, or connect your wallet.",
-        "Press “Add … to wallet” on the network you want.",
+        "Search the network by name or chain ID, open it and pick a node that shows “Working”.",
         "Check the details in your wallet and confirm."
       ],
       "faq": [
@@ -1670,7 +1670,7 @@
         }
       ],
       "seoTitle": "Add BNB Chain, Base, Polygon to MetaMask | CRYPY",
-      "seoDescription": "Add BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche or Linea to MetaMask or Trust Wallet in one click, with the correct chain ID, RPC and explorer.",
+      "seoDescription": "Add BNB Chain, Base, Arbitrum, Polygon or any of 2,000+ EVM networks to MetaMask or Trust Wallet, with checked RPC nodes and the correct chain ID.",
       "shortName": "Add Network"
     },
     "contract-reader": {
@@ -8081,15 +8081,83 @@
     },
     "addNetwork": {
       "networkName": "Network name",
-      "rpc": "RPC URL",
       "chainId": "Chain ID",
       "symbol": "Currency symbol",
-      "explorer": "Block explorer",
       "builtIn": "Ethereum is built into every wallet: the button only selects it.",
       "safetyTitle": "Only add networks from sources you trust",
-      "safety": "A network's RPC address decides what your wallet shows. A fake one can show balances you don't have, hide transactions and log your addresses. The details above are free public nodes (PublicNode and the networks' own) and the official explorers. Your wallet still asks you to confirm.",
+      "safety": "A network's RPC address decides what your wallet shows. A fake one can show balances you don't have, hide transactions and log your addresses. Check the chain ID and the explorer before you confirm in your wallet.",
       "tokens": "To add a token, open its page (search its contract address) and press “Add to wallet” there, after reading its security check:",
-      "tokensLink": "Token Security Scanner"
+      "tokensLink": "Token Security Scanner",
+      "chainIdHex": "Chain ID (hex)",
+      "currencyName": "Currency name",
+      "decimals": "Decimals",
+      "explorersTitle": "Block explorers",
+      "nodesTitle": "RPC nodes",
+      "nodesNote": "Checked from CRYPY's server just now: the node must answer with this chain ID. Speed is measured from our server, not your device. Pick the node your wallet will use.",
+      "recheck": "Check again",
+      "checkFailed": "The nodes couldn't be checked right now, so adding is paused. Try again in a moment.",
+      "addButton": "Add {name} to wallet",
+      "blockedMismatch": "Adding is blocked: a node answered with a different chain ID. Pick a node that answers correctly.",
+      "blockedNone": "Adding is paused: no node answered correctly. Try again later.",
+      "supportedNote": "Supported by CRYPY: our tools work on this network. The details below are the ones our tools use.",
+      "publicNote": "From the public chain list. CRYPY's tools don't cover this network yet.",
+      "filter": {
+        "all": "All",
+        "popular": "Popular",
+        "supported": "Supported by CRYPY",
+        "mainnets": "Mainnets",
+        "testnets": "Testnets",
+        "l2": "Layer 2"
+      },
+      "health": {
+        "checking": "Checking…",
+        "down": "No answer",
+        "mismatch": "Wrong chain ID ({id})",
+        "stale": "Latest block is {age} old",
+        "slow": "Slow · {ms} ms",
+        "ok": "Working · {ms} ms"
+      },
+      "nodeSource": {
+        "crypy": "CRYPY's node",
+        "list": "Public list"
+      },
+      "searchLabel": "Search networks",
+      "searchPlaceholder": "Search by name, coin or chain ID (e.g. 56)",
+      "filtersLabel": "Filter networks",
+      "showTestnets": "Show testnets",
+      "count": "{count} networks",
+      "notConnected": "No wallet connected",
+      "connectedTo": "Connected to: {name}",
+      "connectedUnknown": "Connected to: chain ID {id}",
+      "loadingList": "Loading the network list…",
+      "listError": "The network list couldn't be loaded.",
+      "retry": "Try again",
+      "noResults": "No network matches “{query}”. Try its chain ID, or turn on “Show testnets”.",
+      "supportedBadge": "Supported by CRYPY",
+      "publicBadge": "Public list",
+      "l2Badge": "L2",
+      "testnetBadge": "Testnet",
+      "addRow": "Add",
+      "addRowLabel": "Add {name}: show details",
+      "showMore": "Show {count} more",
+      "popularTitle": "Popular networks",
+      "allTitle": "All EVM networks",
+      "credit": "Networks other than CRYPY's come from the public chain list (MIT licence), snapshot of {date}:",
+      "page": {
+        "seoTitle": "Add {name} to MetaMask (chain ID {id}) | CRYPY",
+        "seoDescription": "Add {name} to MetaMask, Trust Wallet or another wallet: chain ID {id}, {symbol}, RPC nodes checked before you add, and the official explorer.",
+        "title": "Add {name} to your wallet",
+        "intro": "Chain ID {id} · {symbol}. Each RPC node is checked before you add it; your wallet asks you to confirm.",
+        "howTitle": "How to add {name}",
+        "steps": [
+          "Open this page in your wallet's browser, or connect your wallet.",
+          "Pick an RPC node that shows “Working”. The fastest one is picked for you.",
+          "Press “Add {name} to wallet”, check the details in your wallet and confirm."
+        ],
+        "others": "Other popular networks",
+        "allNetworks": "Search all networks",
+        "seoTitleShort": "Add {name} to MetaMask | CRYPY"
+      }
     },
     "contractReader": {
       "network": "Network",

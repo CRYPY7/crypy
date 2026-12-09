@@ -1637,18 +1637,18 @@
     },
     "add-network": {
       "name": "添加网络到钱包",
-      "question": "如何把 BNB Chain、Base 或 Polygon 添加到 MetaMask？",
-      "description": "一键把 BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 或 Linea 添加到 MetaMask、Trust Wallet 等钱包，链 ID、RPC 和浏览器都准确无误。",
+      "question": "如何将 BNB Chain、Base 或 Polygon 等网络添加到 MetaMask？",
+      "description": "将任意 EVM 网络添加到 MetaMask、Trust Wallet 等钱包：按名称或链 ID 搜索 2000 多个网络，每个 RPC 节点在添加前都会检查。",
       "input": "一个网络",
       "cta": "添加网络",
       "features": [
-        "一键完成：钱包会请你确认，不签署任何内容",
-        "准确的链 ID、货币符号、公共 RPC 和官方浏览器",
-        "支持 MetaMask、Trust Wallet 和其他 EVM 钱包"
+        "按名称、币种或链 ID 搜索 2000 多个 EVM 网络",
+        "先检查每个 RPC 节点：链 ID 错误会被阻止",
+        "钱包会请你确认；不会签名任何内容"
       ],
       "howTo": [
         "在钱包的内置浏览器中打开此页面，或连接你的钱包。",
-        "在需要的网络上按“将 … 添加到钱包”。",
+        "按名称或链 ID 搜索网络，展开后选择显示“正常”的节点。",
         "在钱包中核对信息并确认。"
       ],
       "faq": [
@@ -1670,7 +1670,7 @@
         }
       ],
       "seoTitle": "一键添加 BNB Chain、Base、Polygon 到 MetaMask | CRYPY",
-      "seoDescription": "一键把 BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 或 Linea 添加到 MetaMask 或 Trust Wallet，链 ID、公共 RPC 和官方浏览器准确无误。",
+      "seoDescription": "将 BNB Chain、Base、Arbitrum、Polygon 或 2000 多个 EVM 网络中的任意一个添加到 MetaMask 或 Trust Wallet，RPC 节点已检查，链 ID 正确。",
       "shortName": "添加网络"
     },
     "contract-reader": {
@@ -7954,15 +7954,83 @@
     },
     "addNetwork": {
       "networkName": "网络名称",
-      "rpc": "RPC URL",
       "chainId": "链 ID",
       "symbol": "货币符号",
-      "explorer": "区块浏览器",
       "builtIn": "每个钱包都内置了以太坊：按钮只会切换到它。",
       "safetyTitle": "只添加来自可信来源的网络",
-      "safety": "网络的 RPC 地址决定你的钱包显示什么。虚假的 RPC 可能显示你并不拥有的余额、隐藏交易并记录你的地址。上面的信息来自免费的公共节点（PublicNode 和各网络官方节点）以及官方浏览器。你的钱包仍会请你确认。",
+      "safety": "网络的 RPC 地址决定钱包显示的内容。虚假的 RPC 可能显示你并不拥有的余额、隐藏交易并记录你的地址。在钱包中确认前，请核对链 ID 和区块浏览器。",
       "tokens": "要添加代币，请打开它的页面（搜索合约地址），先阅读安全检查，再在那里按“添加到钱包”：",
-      "tokensLink": "代币安全扫描器"
+      "tokensLink": "代币安全扫描器",
+      "chainIdHex": "链 ID（十六进制）",
+      "currencyName": "币种名称",
+      "decimals": "小数位",
+      "explorersTitle": "区块浏览器",
+      "nodesTitle": "RPC 节点",
+      "nodesNote": "刚刚由 CRYPY 服务器检查：节点必须返回此链 ID。速度是从我们的服务器测得的，而非你的设备。请选择钱包将使用的节点。",
+      "recheck": "重新检查",
+      "checkFailed": "暂时无法检查节点，因此已暂停添加。请稍后再试。",
+      "addButton": "将 {name} 添加到钱包",
+      "blockedMismatch": "已阻止添加：有节点返回了不同的链 ID。请选择返回正确的节点。",
+      "blockedNone": "已暂停添加：没有节点正确响应。请稍后再试。",
+      "supportedNote": "CRYPY 支持：我们的工具可在此网络上使用。以下信息即我们的工具所用的信息。",
+      "publicNote": "来自公共链列表。CRYPY 的工具暂不支持此网络。",
+      "filter": {
+        "all": "全部",
+        "popular": "热门",
+        "supported": "CRYPY 支持",
+        "mainnets": "主网",
+        "testnets": "测试网",
+        "l2": "二层网络"
+      },
+      "health": {
+        "checking": "检查中…",
+        "down": "无响应",
+        "mismatch": "链 ID 错误（{id}）",
+        "stale": "最新区块已是 {age} 前",
+        "slow": "较慢 · {ms} 毫秒",
+        "ok": "正常 · {ms} 毫秒"
+      },
+      "nodeSource": {
+        "crypy": "CRYPY 节点",
+        "list": "公共列表"
+      },
+      "searchLabel": "搜索网络",
+      "searchPlaceholder": "按名称、币种或链 ID 搜索（如 56）",
+      "filtersLabel": "筛选网络",
+      "showTestnets": "显示测试网",
+      "count": "{count} 个网络",
+      "notConnected": "未连接钱包",
+      "connectedTo": "已连接：{name}",
+      "connectedUnknown": "已连接：链 ID {id}",
+      "loadingList": "正在加载网络列表…",
+      "listError": "无法加载网络列表。",
+      "retry": "重试",
+      "noResults": "没有与“{query}”匹配的网络。试试链 ID，或打开“显示测试网”。",
+      "supportedBadge": "CRYPY 支持",
+      "publicBadge": "公共列表",
+      "l2Badge": "L2",
+      "testnetBadge": "测试网",
+      "addRow": "添加",
+      "addRowLabel": "添加 {name}：查看详情",
+      "showMore": "再显示 {count} 个",
+      "popularTitle": "热门网络",
+      "allTitle": "所有 EVM 网络",
+      "credit": "CRYPY 以外的网络来自公共链列表（MIT 许可），快照日期 {date}：",
+      "page": {
+        "seoTitle": "将 {name} 添加到 MetaMask（链 ID {id}）| CRYPY",
+        "seoDescription": "将 {name} 添加到 MetaMask、Trust Wallet 或其他钱包：链 ID {id}、{symbol}、添加前检查过的 RPC 节点以及官方浏览器。",
+        "title": "将 {name} 添加到你的钱包",
+        "intro": "链 ID {id} · {symbol}。每个 RPC 节点在添加前都会被检查；钱包会请你确认。",
+        "howTitle": "如何添加 {name}",
+        "steps": [
+          "在钱包的浏览器中打开此页面，或连接你的钱包。",
+          "选择显示“正常”的 RPC 节点。已为你选好最快的节点。",
+          "点击“将 {name} 添加到钱包”，在钱包中核对信息并确认。"
+        ],
+        "others": "其他热门网络",
+        "allNetworks": "搜索所有网络",
+        "seoTitleShort": "将 {name} 添加到 MetaMask | CRYPY"
+      }
     },
     "contractReader": {
       "network": "网络",

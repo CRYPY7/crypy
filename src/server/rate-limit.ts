@@ -143,6 +143,8 @@ export const bulkLookupLimiter = createRateLimiter({ limit: 240, windowMs: 60_00
 /** Transaction Preview: each check runs a simulation plus token and contract look-ups. */
 export const previewLimiter = createRateLimiter({ limit: 15, windowMs: 60_000 });
 export const blocksLimiter = createRateLimiter({ limit: 30, windowMs: 60_000 });
+/** Add Network node checks (task 7): one request per opened chain, up to 10 nodes each. */
+export const rpcHealthLimiter = createRateLimiter({ limit: 30, windowMs: 60_000 });
 export const healthLimiter = createRateLimiter({ limit: 20, windowMs: 60_000 });
 /**
  * Result pages that read blockchains (address, its tabs, token, transaction, search). U8 (2026-12-05): 20 a minute and

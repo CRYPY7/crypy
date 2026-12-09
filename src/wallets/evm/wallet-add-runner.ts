@@ -48,8 +48,16 @@ export function sessionAllows(provider: ConnectedProvider | null, chainId: numbe
   return !Array.isArray(chains) || chains.includes(`eip155:${chainId}`);
 }
 
-export async function runAddNetwork(config: Config, chainId: number): Promise<WalletAddOutcome | null> {
-  const chain = addable(chainId);
+/**
+ * `custom`: a network from Add Network's public list (task 7), with the node the person chose after it was checked.
+ * Without it, only a CRYPY network or a Token Creator test network can be added.
+ */
+export async function runAddNetwork(
+  config: Config,
+  chainId: number,
+  custom?: AddableChain,
+): Promise<WalletAddOutcome | null> {
+  const chain = custom && custom.evmChainId === chainId ? custom : addable(chainId);
   const provider = chain ? await connectedProvider(config) : null;
   if (!provider?.request || !chain) return null;
   if (!sessionAllows(provider, chainId)) return { status: "unsupported" };

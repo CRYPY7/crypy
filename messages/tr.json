@@ -1637,18 +1637,18 @@
     },
     "add-network": {
       "name": "Cüzdana Ağ Ekle",
-      "question": "BNB Chain, Base veya Polygon'u MetaMask'e nasıl eklerim?",
-      "description": "BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche veya Linea'yı doğru zincir kimliği, RPC ve gezginle tek tıkla MetaMask, Trust Wallet ve diğer cüzdanlara ekleyin.",
+      "question": "BNB Chain, Base veya Polygon gibi bir ağı MetaMask'e nasıl eklerim?",
+      "description": "Herhangi bir EVM ağını MetaMask, Trust Wallet ve diğer cüzdanlara ekleyin: 2.000'den fazla ağda ada veya zincir kimliğine göre arayın; her RPC düğümü eklemeden önce kontrol edilir.",
       "input": "Bir ağ",
       "cta": "Ağ ekle",
       "features": [
-        "Tek tık: cüzdanınız onay ister, hiçbir şey imzalanmaz",
-        "Doğru zincir kimliği, para birimi sembolü, herkese açık RPC ve resmi gezgin",
-        "MetaMask, Trust Wallet ve diğer EVM cüzdanlarıyla çalışır"
+        "2.000'den fazla EVM ağında ad, coin veya zincir kimliğiyle arayın",
+        "Her RPC düğümü önce kontrol edilir: yanlış zincir kimlikleri engellenir",
+        "Cüzdanınız onay ister; hiçbir şey imzalanmaz"
       ],
       "howTo": [
         "Bu sayfayı cüzdanınızın tarayıcısında açın veya cüzdanınızı bağlayın.",
-        "İstediğiniz ağda “… ağını cüzdana ekle” düğmesine basın.",
+        "Ağı adına veya zincir kimliğine göre arayın, açın ve “Çalışıyor” gösteren bir düğüm seçin.",
         "Cüzdanınızdaki bilgileri kontrol edip onaylayın."
       ],
       "faq": [
@@ -1670,7 +1670,7 @@
         }
       ],
       "seoTitle": "BNB Chain, Base, Polygon'u MetaMask'e Ekle | CRYPY",
-      "seoDescription": "BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche veya Linea'yı doğru zincir kimliği, RPC ve gezginle tek tıkla MetaMask veya Trust Wallet'a ekleyin.",
+      "seoDescription": "BNB Chain, Base, Arbitrum, Polygon veya 2.000'den fazla EVM ağından herhangi birini kontrol edilmiş RPC düğümleri ve doğru zincir kimliğiyle MetaMask veya Trust Wallet'a ekleyin.",
       "shortName": "Ağ Ekle"
     },
     "contract-reader": {
@@ -7954,15 +7954,83 @@
     },
     "addNetwork": {
       "networkName": "Ağ adı",
-      "rpc": "RPC URL",
       "chainId": "Zincir kimliği",
       "symbol": "Para birimi sembolü",
-      "explorer": "Blok gezgini",
       "builtIn": "Ethereum her cüzdanda yerleşik olarak bulunur: düğme yalnızca onu seçer.",
       "safetyTitle": "Ağları yalnızca güvendiğiniz kaynaklardan ekleyin",
-      "safety": "Bir ağın RPC adresi cüzdanınızın ne gösterdiğini belirler. Sahte bir RPC sahip olmadığınız bakiyeleri gösterebilir, işlemleri gizleyebilir ve adreslerinizi kaydedebilir. Yukarıdaki bilgiler ücretsiz herkese açık düğümler (PublicNode ve ağların kendi düğümleri) ve resmi gezginlerdir. Cüzdanınız yine de onay ister.",
+      "safety": "Bir ağın RPC adresi cüzdanınızın ne göstereceğini belirler. Sahte bir adres olmayan bakiyeler gösterebilir, işlemleri gizleyebilir ve adreslerinizi kaydedebilir. Cüzdanınızda onaylamadan önce zincir kimliğini ve gezgini kontrol edin.",
       "tokens": "Token eklemek için sayfasını açın (sözleşme adresini arayın), güvenlik kontrolünü okuyun ve orada “Cüzdana ekle” düğmesine basın:",
-      "tokensLink": "Token Güvenlik Tarayıcısı"
+      "tokensLink": "Token Güvenlik Tarayıcısı",
+      "chainIdHex": "Zincir kimliği (hex)",
+      "currencyName": "Para birimi adı",
+      "decimals": "Ondalık basamak",
+      "explorersTitle": "Blok gezginleri",
+      "nodesTitle": "RPC düğümleri",
+      "nodesNote": "Az önce CRYPY sunucusundan kontrol edildi: düğüm bu zincir kimliğiyle yanıt vermelidir. Hız cihazınızdan değil, sunucumuzdan ölçülür. Cüzdanınızın kullanacağı düğümü seçin.",
+      "recheck": "Tekrar kontrol et",
+      "checkFailed": "Düğümler şu anda kontrol edilemedi, bu yüzden ekleme duraklatıldı. Birazdan tekrar deneyin.",
+      "addButton": "{name} ağını cüzdana ekle",
+      "blockedMismatch": "Ekleme engellendi: bir düğüm farklı bir zincir kimliğiyle yanıt verdi. Doğru yanıt veren bir düğüm seçin.",
+      "blockedNone": "Ekleme duraklatıldı: hiçbir düğüm doğru yanıt vermedi. Daha sonra tekrar deneyin.",
+      "supportedNote": "CRYPY tarafından destekleniyor: araçlarımız bu ağda çalışır. Aşağıdaki bilgiler araçlarımızın kullandıklarıdır.",
+      "publicNote": "Herkese açık zincir listesinden. CRYPY araçları bu ağı henüz kapsamıyor.",
+      "filter": {
+        "all": "Tümü",
+        "popular": "Popüler",
+        "supported": "CRYPY destekli",
+        "mainnets": "Ana ağlar",
+        "testnets": "Test ağları",
+        "l2": "Katman 2"
+      },
+      "health": {
+        "checking": "Kontrol ediliyor…",
+        "down": "Yanıt yok",
+        "mismatch": "Yanlış zincir kimliği ({id})",
+        "stale": "Son blok {age} önce",
+        "slow": "Yavaş · {ms} ms",
+        "ok": "Çalışıyor · {ms} ms"
+      },
+      "nodeSource": {
+        "crypy": "CRYPY düğümü",
+        "list": "Herkese açık liste"
+      },
+      "searchLabel": "Ağ ara",
+      "searchPlaceholder": "Ad, coin veya zincir kimliğiyle arayın (ör. 56)",
+      "filtersLabel": "Ağları filtrele",
+      "showTestnets": "Test ağlarını göster",
+      "count": "{count} ağ",
+      "notConnected": "Bağlı cüzdan yok",
+      "connectedTo": "Bağlı: {name}",
+      "connectedUnknown": "Bağlı: zincir kimliği {id}",
+      "loadingList": "Ağ listesi yükleniyor…",
+      "listError": "Ağ listesi yüklenemedi.",
+      "retry": "Tekrar dene",
+      "noResults": "“{query}” ile eşleşen ağ yok. Zincir kimliğini deneyin veya “Test ağlarını göster”i açın.",
+      "supportedBadge": "CRYPY destekli",
+      "publicBadge": "Herkese açık liste",
+      "l2Badge": "L2",
+      "testnetBadge": "Test ağı",
+      "addRow": "Ekle",
+      "addRowLabel": "{name} ekle: ayrıntıları göster",
+      "showMore": "{count} tane daha göster",
+      "popularTitle": "Popüler ağlar",
+      "allTitle": "Tüm EVM ağları",
+      "credit": "CRYPY dışındaki ağlar herkese açık zincir listesinden (MIT lisansı) alınmıştır, {date} tarihli kopya:",
+      "page": {
+        "seoTitle": "{name} ağını MetaMask'e ekle (zincir kimliği {id}) | CRYPY",
+        "seoDescription": "{name} ağını MetaMask, Trust Wallet veya başka bir cüzdana ekleyin: zincir kimliği {id}, {symbol}, eklemeden önce kontrol edilen RPC düğümleri ve resmi gezgin.",
+        "title": "{name} ağını cüzdanınıza ekleyin",
+        "intro": "Zincir kimliği {id} · {symbol}. Her RPC düğümü eklenmeden önce kontrol edilir; cüzdanınız onay ister.",
+        "howTitle": "{name} nasıl eklenir",
+        "steps": [
+          "Bu sayfayı cüzdanınızın tarayıcısında açın veya cüzdanınızı bağlayın.",
+          "“Çalışıyor” gösteren bir RPC düğümü seçin. En hızlısı sizin için seçilir.",
+          "“{name} ağını cüzdana ekle”ye basın, cüzdanınızdaki bilgileri kontrol edin ve onaylayın."
+        ],
+        "others": "Diğer popüler ağlar",
+        "allNetworks": "Tüm ağlarda ara",
+        "seoTitleShort": "{name} ağını MetaMask'e ekle | CRYPY"
+      }
     },
     "contractReader": {
       "network": "Ağ",
