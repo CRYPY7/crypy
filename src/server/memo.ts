@@ -9,7 +9,10 @@ import "server-only";
  * answer stayed unfinished until GoPlus replied, so the next visitor waited 4–6 s.
  *
  * One read per key at a time (callers share it); failures aren't kept; at most `maxEntries` keys (oldest dropped).
+ * Expired answers are swept out at most once a minute (site health 2026-12-09: until then an expired answer stayed in
+ * memory until its key was asked again or the cache was full, so big caches held thousands of stale answers).
  */
+export const SWEEP_EVERY_MS = 60_000;
 export interface Life {
   /** How long this answer may be reused, in ms. */
   ms: number;
@@ -28,8 +31,15 @@ export function newLife(defaultMs: number): Life {
 
 export function memoCache<T>(maxEntries: number) {
   const entries = new Map<string, { until: number; promise: Promise<T> }>();
+  let sweptAt = 0;
+  const sweep = (now: number) => {
+    if (now - sweptAt < SWEEP_EVERY_MS) return;
+    sweptAt = now;
+    for (const [key, entry] of entries) if (now >= entry.until) entries.delete(key);
+  };
   const remember = (key: string, read: (life: Life) => Promise<T>, defaultMs = 60_000): Promise<T> => {
     const now = Date.now();
+    sweep(now);
     const hit = entries.get(key);
     if (hit && now < hit.until) return hit.promise;
     const life = newLife(defaultMs);

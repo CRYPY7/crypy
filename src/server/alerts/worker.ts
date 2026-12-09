@@ -16,6 +16,7 @@ import { pruneAlerts } from "./store";
 import { runInBackground } from "@/server/background";
 import { pruneProviderUsage, saveProviderUsage } from "@/server/chains/evm/usage-store";
 import { pruneOutcomes } from "@/server/outcomes/store";
+import { saveProcessMemory } from "@/server/health/process-memory";
 import { pruneSaved } from "@/server/saved/store";
 import { paymentRound } from "@/server/payments/service";
 import { pruneUsage } from "@/server/plans/access";
@@ -142,6 +143,8 @@ export function startAlertsWorker(): void {
   // Free-plan counters saved every minute, so restarts keep the day's count and Alchemy's limit follows the month.
   // Every process saves its own counts (they are added up), so this runs in both during a switch.
   every(USAGE_MS, () => saveProviderUsage(), "usage", 5_000, false);
+  // Each process's own memory, so the Memory health check can say which one holds it (every process).
+  every(USAGE_MS, () => saveProcessMemory(), "memory", 20_000, false);
   // U12: the admins hear when a provider passes 70%, 90% and 100% of today's share (owner process only).
   every(USAGE_MS, () => watchProviderBudgets(), "budget-watch", 45_000);
   // Alchemy Pay As You Go: the admins hear when this month's spend passes 50%, 80% and 100% of the site's budget.

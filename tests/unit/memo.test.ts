@@ -31,4 +31,15 @@ describe("memoCache", () => {
     await cache.remember("y", async () => "y");
     expect(cache.size()).toBe(2);
   });
+
+  it("sweeps expired answers out of memory (site health 2026-12-09)", async () => {
+    vi.useFakeTimers({ now: 0 });
+    const cache = memoCache<string>(100);
+    for (const k of ["a", "b", "c"]) await cache.remember(k, async () => k, 1_000);
+    expect(cache.size()).toBe(3);
+    vi.setSystemTime(61_000);
+    await cache.remember("d", async () => "d", 1_000);
+    expect(cache.size()).toBe(1);
+    vi.useRealTimers();
+  });
 });

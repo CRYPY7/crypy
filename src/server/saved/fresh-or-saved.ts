@@ -33,7 +33,17 @@ const KEEP_MS = 60_000;
 const MAX_ENTRIES = 5_000;
 const entries = new Map<string, Entry>();
 
+/**
+ * Readings kept for a page's reload are dropped once older than KEEP_MS, checked at most every KEEP_MS (site health
+ * 2026-12-09: they used to stay until their key was asked again or 5,000 had piled up; a big wallet's token list can be
+ * several megabytes).
+ */
+let sweptAt = 0;
 function prune(now: number) {
+  if (now - sweptAt >= KEEP_MS) {
+    sweptAt = now;
+    for (const [key, entry] of entries) if (entry.settled && now - entry.settled.at > KEEP_MS) entries.delete(key);
+  }
   if (entries.size < MAX_ENTRIES) return;
   for (const [key, entry] of entries) if (entry.settled && now - entry.settled.at > KEEP_MS) entries.delete(key);
   // Still full (everything in flight): drop the oldest settled or, failing that, the oldest entries.
@@ -55,6 +65,7 @@ export function forgetKeptReading(key: string, before: number): void {
 /** For tests. */
 export function resetFreshOrSaved(): void {
   entries.clear();
+  sweptAt = 0;
 }
 
 export function freshOrSaved<T>(

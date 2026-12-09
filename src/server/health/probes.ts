@@ -17,7 +17,9 @@ import { tokenSecurityReport } from "@/server/services/lookups";
 import { resolveSearch } from "@/server/services/resolve";
 import { CHECK_EVERY_MS } from "@/server/services/token-checks";
 import { botHealth } from "@/server/telegram/bot";
+import { describeProcesses, extraWebsites } from "@/lib/health/process-memory";
 import { jobHeartbeat } from "./jobs";
+import { readProcessMemory } from "./process-memory";
 
 /**
  * The checks themselves. Each one does a small real piece of what a visitor would do (with fixed, public test data) or
@@ -213,7 +215,18 @@ export const probes: Record<string, Probe> = {
 
   async "server:memory"() {
     const free = freemem() / totalmem();
-    const detail = `${Math.round(free * 100)}% free`;
+    // Which process holds it (each reports every minute), and a website instance an update forgot to stop.
+    const reports = await readProcessMemory();
+    const now = Date.now();
+    const processes = describeProcesses(reports, now);
+    const extra = extraWebsites(reports, now);
+    const detail = [
+      `${Math.round(free * 100)}% free`,
+      processes,
+      extra.length ? `more than one website running (${extra.join(", ")})` : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
     if (free < 0.05) throw new Error(detail);
     return free < 0.15 ? `slow:${detail}` : detail;
   },

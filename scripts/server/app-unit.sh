@@ -52,6 +52,10 @@ WorkingDirectory=${APP_DIR}
 Environment=NODE_ENV=production
 Environment=CRYPY_ROLE=worker
 Environment=CRYPY_RATE_SHARE=0.3
+# Site health 2026-12-09 (memory 5–9% free on the 2 GB server): the worker serves no pages, so its JavaScript heap is
+# kept to 384 MB (Node's own default on 2 GB is about 512 MB); garbage is then collected sooner instead of piling up.
+# (update.sh rewrites .crypy-worker.env on every update, so change the number here.)
+Environment=NODE_OPTIONS=--max-old-space-size=384
 EnvironmentFile=-${APP_DIR}/.crypy-worker.env
 ExecStart=/usr/bin/node ${APP_DIR}/node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3100
 Restart=always
