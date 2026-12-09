@@ -314,6 +314,39 @@ API cost: about 240 Alchemy compute units per estimate (cached), which saves up 
 
 Checks: typecheck, lint, unit (1,512 passed; new: estimator, mode choice, progress, filters, airdrop math, what is counted, estimate cache, resume) and build passed. CSS 84,408 bytes. e2e passed (218): mocked progress, cancel, past-block note and Pro list, airdrop export; live USDT on BNB Chain now (under 10 s), USDT at block 90,000,000, and a small Ethereum token's full snapshot.
 
+**SEO for every page (task 9, 2026-12-09, branch next-features, local).**
+The audit is in `docs/SEO-AUDIT.md`: a crawl of 390 pages of the production build, the top issues, the indexing policy, the keyword list and the speed figures.
+
+- **Sitemap index:**
+  - `/sitemap.xml` is now an index of one file per page type and language: `/sitemaps/<pages|tools|networks|learn|tokens>-<locale>.xml`. It is built by `src/server/seo/sitemap.ts` and replaces `app/sitemap.ts`.
+  - Every URL lists its language versions plus x-default.
+  - lastmod is given only where a real date exists: guide dates, token check dates, the network list date.
+  - Only languages marked complete are listed. A language switched to complete appears automatically.
+- **Canonical and robots:**
+  - The locale layout no longer gives every page the homepage's canonical URL.
+  - Address, transaction and token result pages now point to themselves, with `noindex, follow` (`resultPageMeta`).
+  - Beta languages stay `noindex, follow` (`localeRobots`).
+- **Breadcrumbs:** `Breadcrumbs` writes BreadcrumbList structured data when given `path`. Added to the tools hub, Pro, Hardware wallets, the Token Creator guide and the legal pages.
+- **Titles and headings:**
+  - The legal pages got search titles and descriptions.
+  - Tools get an optional `h1` (the phrase people search for, such as "Token Approval Checker") in 7 languages.
+  - The JSON/CSV description was lengthened.
+- **Thin pages:**
+  - The 50 "Add <network>" pages gained a manual settings list, a layer 1 or layer 2 note, a fake-network warning and a 4-question FAQ (with FAQPage structured data), all from each network's own data.
+  - The Hex, Base58/Base64 and JSON/CSV tools got an "about" section.
+- **Internal links:** a "Popular tools" row in the footer, and "Tools by category" on the homepage (every open tool as a plain link).
+- **Learn:** 3 new guides in all 7 languages: add-bnb-chain-to-metamask, check-transaction-status, find-token-holders. 7 more topics are listed in the audit.
+- **Tests:**
+  - `seo.spec.ts` now also fails on missing hreflang or x-default, a missing BreadcrumbList, a wrong sitemap index and wrong result-page robots or canonicals.
+  - New `tests/unit/sitemap-index.test.ts`.
+  - The other sitemap tests read through `tests/e2e/sitemap-urls.ts`.
+
+**Not done:**
+- Lighthouse: the coordinator approved adding it, but the install was blocked by this machine's permission settings. The speed table uses Chromium's own measurements instead.
+- The 6 beta languages are still not indexed. That waits for the owner's decision.
+
+Owner step: in Google Search Console and Bing Webmaster Tools, resubmit `https://crypy.org/sitemap.xml`, which is now a sitemap index.
+
 **Still for the owner:** the pause rehearsal and the first real use. (The deployer's leftover 0.0092903 BNB went back to the owner's wallet: `0x8c9f4f950e5bf3ada6a821f803333357386e8b8fbda4ea3aff41f1b8733ca5e0`, block 138206696; the deployer holds 0.) The
 "Mainnet deployments" section of `contracts/token-creator/README.md` (launch plan section 6) is not written here:
 `contracts/` is outside this work.
