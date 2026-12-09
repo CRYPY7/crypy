@@ -49,6 +49,7 @@ export default async function HardwareWalletsPage() {
       <Breadcrumbs
         label={t("nav.breadcrumb")}
         items={[{ label: t("nav.home"), href: localePath(locale) }, { label: t("hardwareWallets.title") }]}
+        path={localePath(locale, "/hardware-wallets")}
       />
       <header className="mt-6">
         <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">

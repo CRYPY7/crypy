@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/json-ld";
 import { siteUrl } from "@/config/env";
 import { localePath } from "@/lib/routes";
+import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { notFound } from "next/navigation";
 import { locale as localeParam } from "next/root-params";
 import { getTranslations } from "next-intl/server";
@@ -50,6 +51,11 @@ export default async function ToolsPage() {
             })),
           },
         }}
+      />
+      <Breadcrumbs
+        label={t("nav.breadcrumb")}
+        items={[{ label: t("nav.home"), href: localePath(locale) }, { label: t("toolsDialog.title") }]}
+        path={localePath(locale, "/tools")}
       />
       <h1 className="text-3xl font-bold sm:text-4xl">{t("toolsDialog.title")}</h1>
       <p className="mt-2 mb-8 text-muted-foreground">{t("toolsDialog.description")}</p>

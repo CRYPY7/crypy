@@ -48,6 +48,7 @@ export default async function TokenCreatorGuidePage() {
             { label: t("tools.token-creator.name"), href: toolPath(locale, "token-creator") },
             { label: g.title },
           ]}
+          path={localePath(locale, "/token-creator/guide")}
         />
         <ToolHero icon={<BookOpen className="size-6" />} title={g.title} intro={g.intro} />
         <div className="grid items-start gap-6 lg:grid-cols-[1.6fr_1fr]">

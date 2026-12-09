@@ -1,3 +1,4 @@
+import { resultPageMeta } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { RecordVisit } from "@/components/recent/recent";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
@@ -52,7 +53,10 @@ type Props = PageProps<"/[locale]/tx/[hash]">;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { hash } = await params;
   const t = await getTranslations("entity.tx");
-  return { title: t("metaTitle", { short: shortenId(hash, 10, 6) }), robots: { index: false, follow: false } };
+  return {
+    title: t("metaTitle", { short: shortenId(hash, 10, 6) }),
+    ...resultPageMeta(await localeParam(), `/tx/${hash}`),
+  };
 }
 
 export default function TxPage(props: Props) {

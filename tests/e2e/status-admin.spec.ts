@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { ADMIN_TEST_KEY } from "./admin-wallet";
 import { installSigningWallet } from "./signing-wallet";
+import { sitemapText } from "./sitemap-urls";
 
 /**
  * Public status page and private admin dashboard (M9 Part 5, boards 51–54). Health checks are off on the test server
@@ -53,7 +54,7 @@ test("status page: every tool and chain listed, nothing claimed before a check, 
     "href",
     "/en/status",
   );
-  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const sitemap = await sitemapText(request);
   expect(sitemap).toContain("/en/status</loc>");
   expect(sitemap).not.toContain("/admin");
   expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /*/admin");

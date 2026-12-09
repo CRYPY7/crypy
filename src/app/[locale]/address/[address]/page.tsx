@@ -1,3 +1,4 @@
+import { resultPageMeta } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { RecordVisit } from "@/components/recent/recent";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
@@ -47,7 +48,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { address } = await params;
   const t = await getTranslations("entity.address");
   // Result pages are infinite and personal: never indexed.
-  return { title: t("metaTitle", { short: shortenId(address) }), robots: { index: false, follow: false } };
+  return {
+    title: t("metaTitle", { short: shortenId(address) }),
+    ...resultPageMeta(await localeParam(), `/address/${address}`),
+  };
 }
 
 export default function AddressPage({ params, searchParams }: Props) {

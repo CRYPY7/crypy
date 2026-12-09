@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { localeConfigs, locales } from "../../src/i18n/locales";
+import { sitemapText } from "./sitemap-urls";
 
 /**
  * Wave 1 languages (owner decision 2026-11-23; status "beta" in the code): translated in full and offered in the
@@ -30,7 +31,7 @@ for (const locale of beta) {
     );
     await expect(page.getByText("This guide isn't translated yet")).toHaveCount(0);
 
-    const sitemap = await (await request.get("/sitemap.xml")).text();
+    const sitemap = await sitemapText(request);
     expect(sitemap).not.toContain(`/${locale}/`);
   });
 

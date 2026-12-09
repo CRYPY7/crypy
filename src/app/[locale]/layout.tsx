@@ -14,7 +14,7 @@ import { ToolsDialogLoader } from "@/components/layout/tools-dialog-loader";
 import { ToolIcon } from "@/components/tool-icon";
 import { siteUrl } from "@/config/env";
 import { builtLocales, isLocale, localeConfigs } from "@/i18n/locales";
-import { pageAlternates } from "@/lib/metadata";
+import { localeRobots } from "@/lib/metadata";
 import { chains } from "@/config/chains";
 import { WalletRoot } from "@/wallets/wallet-root";
 import { ProEndingBanner } from "@/components/pro/pro-ending-banner";
@@ -44,7 +44,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: t("title"), template: `%s · ${t("siteName")}` },
     description: t("description"),
     applicationName: t("siteName"),
-    ...pageAlternates(locale),
+    // No canonical or hreflang here: each page sets its own (task 9: pages without one inherited the homepage's).
+    ...localeRobots(locale),
     openGraph: { siteName: t("siteName"), type: "website", locale },
   };
 }

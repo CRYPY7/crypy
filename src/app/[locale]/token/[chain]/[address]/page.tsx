@@ -1,3 +1,5 @@
+import { resultPageMeta } from "@/lib/metadata";
+import { locale } from "next/root-params";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
@@ -23,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       symbol,
       chain: chain || tron ? t(`chains.${chain?.key ?? "tron"}`) : chainKey,
     }),
-    robots: { index: false, follow: false },
+    ...resultPageMeta(await locale(), `/token/${chainKey}/${address}`),
     // F-237: the security card is the link's preview image on X and Telegram.
     ...(chain && /^0x[0-9a-fA-F]{40}$/.test(address)
       ? {

@@ -1,3 +1,4 @@
+import { resultPageMeta } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const images = /^0x[0-9a-fA-F]{40}$/.test(address) ? [`/api/v1/address/${address}/card`] : undefined;
   return {
     title: t("metaTitle", { short: shortenId(address) }),
-    robots: { index: false, follow: false },
+    ...resultPageMeta(await localeParam(), `/address/${address}/approvals`),
     openGraph: { images },
     twitter: { card: "summary_large_image", images },
   };

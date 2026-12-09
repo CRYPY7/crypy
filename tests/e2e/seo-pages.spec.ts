@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { sitemapText } from "./sitemap-urls";
 
 /** SEO Phase 3 (boards 46–50): gas price per chain, and daily checks of curated tokens. */
 
@@ -61,7 +62,7 @@ test("unknown chains and tokens answer 404; the sitemap lists gas pages and the 
   ]) {
     expect((await request.get(path)).status(), path).toBe(404);
   }
-  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const sitemap = await sitemapText(request);
   for (const path of [
     "/en/gas/ethereum",
     "/en/gas/bnb-chain",

@@ -175,6 +175,7 @@ export default async function ProPage() {
       <Breadcrumbs
         label={t("nav.breadcrumb")}
         items={[{ label: t("nav.home"), href: localePath(locale) }, { label: t("pro.title") }]}
+        path={localePath(locale, "/pro")}
       />
 
       <header className="relative mt-6 overflow-hidden rounded-3xl border bg-card px-6 py-12 text-center sm:py-16">

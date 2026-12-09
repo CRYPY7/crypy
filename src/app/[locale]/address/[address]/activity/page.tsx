@@ -1,3 +1,4 @@
+import { resultPageMeta } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -40,7 +41,10 @@ type Props = PageProps<"/[locale]/address/[address]/activity">;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { address } = await params;
   const t = await getTranslations("entity.activity");
-  return { title: t("metaTitle", { short: shortenId(address) }), robots: { index: false, follow: false } };
+  return {
+    title: t("metaTitle", { short: shortenId(address) }),
+    ...resultPageMeta(await localeParam(), `/address/${address}/activity`),
+  };
 }
 
 export default function ActivityPage({ params, searchParams }: Props) {

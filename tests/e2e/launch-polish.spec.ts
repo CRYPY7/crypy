@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { sitemapText } from "./sitemap-urls";
 
 /**
  * Token Creator and Lock launch polish: share cards as link previews, search settings that follow the mainnet switch
@@ -43,7 +44,7 @@ test("the live landings are in search and the sitemap; the fees are in the struc
   // Only networks with deployed factories are offers: Ethereum isn't yet.
   expect(data).not.toContain('"priceCurrency":"ETH"');
 
-  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const sitemap = await sitemapText(request);
   for (const id of ["token-creator", "token-lock", "add-liquidity"]) expect(sitemap).toContain(`/en/tools/${id}<`);
   expect(sitemap).toContain("/en/learn/create-a-token<");
   expect(sitemap).toContain("/en/token-creator/guide<");

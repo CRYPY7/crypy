@@ -1,3 +1,5 @@
+import { resultPageMeta } from "@/lib/metadata";
+import { locale } from "next/root-params";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
@@ -16,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const symbol = lookup?.token?.symbol || t("entity.token.unnamed");
   return {
     title: t("entity.tokenMarket.metaTitle", { symbol, chain: chain ? t(`chains.${chain.key}`) : chainKey }),
-    robots: { index: false, follow: false },
+    ...resultPageMeta(await locale(), `/token/${chainKey}/${address}/market`),
   };
 }
 
