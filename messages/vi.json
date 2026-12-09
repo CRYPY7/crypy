@@ -113,6 +113,19 @@
       "denied": "Không mở được camera. Hãy cho phép trang này dùng camera, hoặc dán địa chỉ.",
       "noAddress": "Đã thấy mã QR nhưng không chứa địa chỉ ví. Hãy thử mã khác.",
       "close": "Đóng trình quét"
+    },
+    "palette": {
+      "goTo": "Đi tới",
+      "tools": "Công cụ",
+      "learn": "Học",
+      "recent": "Tìm kiếm gần đây",
+      "openAddress": "Mở địa chỉ",
+      "openName": "Tra cứu",
+      "openTx": "Mở giao dịch",
+      "clearRecent": "Xóa",
+      "empty": "Không có công cụ hay hướng dẫn nào khớp với “{query}”. Dán địa chỉ ví, name.eth, hợp đồng token hoặc mã hash giao dịch để tra cứu.",
+      "listLabel": "Gợi ý tìm kiếm",
+      "open": "Tìm kiếm"
     }
   },
   "home": {
@@ -125,15 +138,20 @@
       "connectTitle": "Không cần kết nối",
       "connectText": "Quét mọi địa chỉ công khai mà không cần kết nối ví.",
       "sourceTitle": "Mọi kết quả đều ghi nguồn",
-      "sourceText": "Dữ liệu on-chain thật, có thời gian và nguồn rõ ràng."
+      "sourceText": "Dữ liệu on-chain thật, có thời gian và nguồn rõ ràng.",
+      "freeTitle": "Kiểm tra an toàn miễn phí",
+      "freeText": "Không cần tài khoản. Hạn mức hằng ngày đặt lại lúc 00:00 UTC.",
+      "label": "Vì sao bạn có thể tin CRYPY"
     },
     "goals": {
-      "title": "Bạn muốn kiểm tra gì?",
+      "title": "Bạn muốn làm gì?",
       "subtitle": "Chọn một câu hỏi, chúng tôi sẽ mở đúng công cụ."
     },
     "allTools": {
-      "title": "Tất cả công cụ",
-      "filterLabel": "Lọc công cụ theo danh mục"
+      "title": "Tất cả {count} công cụ",
+      "filterLabel": "Lọc công cụ theo danh mục",
+      "showAll": "Hiện tất cả {count} công cụ",
+      "showLess": "Hiện ít công cụ hơn"
     },
     "worksOn": "Hoạt động trên",
     "gas": {
@@ -141,6 +159,53 @@
       "send": "Gửi tốn {usd}",
       "open": "Theo dõi Gas →",
       "gwei": "{value} gwei"
+    },
+    "chips": {
+      "label": "Thử:",
+      "usdt": "USDT trên BNB Chain",
+      "approvals": "Kiểm tra phê duyệt của tôi",
+      "site": "Trang web này có thật không?"
+    },
+    "launch": {
+      "title": "Phát hành token an toàn",
+      "text": "Tạo token từ các mẫu mở của CRYPY, khóa token hoặc thanh khoản, rồi thêm thanh khoản. Mọi bước đều diễn ra trong ví của chính bạn, và các mẫu không có công tắc ẩn để đúc thêm, đưa vào danh sách đen hay tạm dừng.",
+      "verified": "Hợp đồng đã được xác minh trên Sourcify",
+      "audited": "Đã được kiểm toán độc lập",
+      "fees": "Phí trên BNB Chain: {create} BNB để tạo token, {lock} BNB để khóa. Thành viên Pro trả một nửa.",
+      "learn": "Cách tạo token an toàn",
+      "learnLock": "Khóa thanh khoản hoạt động thế nào"
+    },
+    "popular": {
+      "title": "Công cụ phổ biến"
+    },
+    "plans": {
+      "title": "Miễn phí và Pro",
+      "text": "Mọi lần kiểm tra an toàn đều miễn phí. Pro bỏ giới hạn hằng ngày và thêm các công cụ lớn hơn.",
+      "freePrice": "0 $, không cần tài khoản"
+    },
+    "faq": {
+      "title": "Tìm hiểu và câu hỏi thường gặp",
+      "guides": "Hướng dẫn",
+      "allGuides": "Tất cả hướng dẫn",
+      "questions": "Câu hỏi thường gặp",
+      "items": [
+        {
+          "q": "CRYPY có miễn phí không?",
+          "a": "Có. Mọi lần kiểm tra an toàn đều miễn phí, với hạn mức hằng ngày. Pro bỏ giới hạn hằng ngày và thêm các công cụ lớn hơn như ảnh chụp holder và xuất dữ liệu."
+        },
+        {
+          "q": "Tôi có cần kết nối ví không?",
+          "a": "Không. Hãy dán bất kỳ địa chỉ công khai, token hoặc mã hash giao dịch nào. Bạn chỉ kết nối ví để thu hồi phê duyệt hoặc tạo token, và không có gì được gửi đi nếu bạn chưa xác nhận trong ví."
+        },
+        {
+          "q": "CRYPY có thể lấy tiền của tôi không?",
+          "a": "Không. CRYPY không lưu giữ tài sản: không bao giờ hỏi cụm từ khôi phục hay khóa riêng của bạn, và việc kết nối ví không tự ký bất cứ thứ gì."
+        },
+        {
+          "q": "CRYPY có nói một token là an toàn không?",
+          "a": "Không. Kết quả là các tín hiệu từ dữ liệu on-chain và các nguồn được nêu tên như GoPlus. Kết quả sạch giúp giảm rủi ro nhưng không loại trừ được, vì vậy CRYPY không bao giờ đưa ra kết luận \"an toàn\"."
+        }
+      ]
     }
   },
   "tools": {
@@ -3254,8 +3319,8 @@
   "toolsDialog": {
     "title": "Tất cả công cụ",
     "description": "Mọi công cụ của CRYPY, nhóm theo việc chúng giúp bạn làm.",
-    "searchLabel": "Tìm công cụ",
-    "searchPlaceholder": "Tìm công cụ — ví dụ \"phê duyệt\", \"gas\", \"honeypot\"",
+    "searchLabel": "Tìm trong CRYPY",
+    "searchPlaceholder": "Tìm công cụ, hướng dẫn, địa chỉ hoặc mã hash giao dịch",
     "noResults": "Không có công cụ nào khớp với \"{query}\".",
     "noWalletNeeded": "Mọi công cụ đều hoạt động mà không cần kết nối ví, trừ khi có ghi chú khác.",
     "shortcut": "Ctrl K",

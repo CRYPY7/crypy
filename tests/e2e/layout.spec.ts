@@ -54,9 +54,9 @@ test.describe("desktop tools sidebar", () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 
-  test("hides the header search on the home page only", async ({ page }) => {
+  test("shows the header search on every page, the home page included", async ({ page }) => {
     await page.goto("/en");
-    await expect(page.getByRole("banner").getByRole("search")).toBeHidden();
+    await expect(page.getByRole("banner").getByRole("search")).toBeVisible();
     await page.goto("/en/tools/unit-converter");
     await expect(page.getByRole("banner").getByRole("search")).toBeVisible();
   });

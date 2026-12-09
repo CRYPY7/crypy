@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Globe, LayoutGrid, Moon, Sun } from "lucide-react";
+import { ChevronDown, Globe, LayoutGrid, Moon, Search, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { usePathname } from "next/navigation";
 import { Suspense, useId } from "react";
@@ -23,6 +23,22 @@ export function AllToolsButton({ label, className }: { label: string; className?
       <LayoutGrid aria-hidden="true" />
       {label}
       <ChevronDown aria-hidden="true" className="opacity-70" />
+    </button>
+  );
+}
+
+/** Phones and tablets (where the header box is hidden): opens the full search (tools, guides, addresses). */
+export function SearchButton({ label }: { label: string }) {
+  return (
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      aria-label={label}
+      onClick={openToolsDialog}
+      className={cn(buttonVariants({ variant: "outline", size: "icon-md" }), "lg:hidden")}
+      data-testid="header-search-button"
+    >
+      <Search aria-hidden="true" />
     </button>
   );
 }
@@ -76,12 +92,7 @@ function LanguageMenuWithPath(props: LanguageMenuProps) {
   return <LanguageMenuView {...props} pathname={usePathname()} />;
 }
 
-function LanguageMenuView({
-  current,
-  options,
-  label,
-  pathname,
-}: LanguageMenuProps & { pathname: string | null }) {
+function LanguageMenuView({ current, options, label, pathname }: LanguageMenuProps & { pathname: string | null }) {
   const id = useId();
   const popoverId = `${id}-languages`;
   const currentOption = options.find((option) => option.code === current);

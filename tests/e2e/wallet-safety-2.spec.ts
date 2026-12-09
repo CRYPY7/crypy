@@ -10,8 +10,8 @@ const USDC = "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48";
 test("an ENS name in the search opens its address, which shows its primary name", async ({ page }) => {
   await page.goto("/en");
   const search = page.getByRole("search").filter({ visible: true }).first();
-  await search.getByRole("textbox").fill("vitalik.eth");
-  await search.getByRole("textbox").press("Enter");
+  await search.getByRole("combobox").fill("vitalik.eth");
+  await search.getByRole("combobox").press("Enter");
   await page.waitForURL(new RegExp(`/en/address/${VITALIK}`, "i"), { timeout: 30_000 });
   await expect(page.getByTestId("ens-name")).toContainText("vitalik.eth", { timeout: 30_000 });
 });
@@ -19,8 +19,8 @@ test("an ENS name in the search opens its address, which shows its primary name"
 test("an unknown ENS name is explained, not sent to a page", async ({ page }) => {
   await page.goto("/en");
   const search = page.getByRole("search").filter({ visible: true }).first();
-  await search.getByRole("textbox").fill("no-such-name-crypy-e2e-2026.eth");
-  await search.getByRole("textbox").press("Enter");
+  await search.getByRole("combobox").fill("no-such-name-crypy-e2e-2026.eth");
+  await search.getByRole("combobox").press("Enter");
   await expect(page.getByText(/doesn't point to any Ethereum address/)).toBeVisible({ timeout: 30_000 });
 });
 

@@ -5,14 +5,20 @@ import { Loader2, QrCode, Search, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
 import type { Locale } from "@/i18n/locales";
 import { classifySearch, isAddressKind } from "@/lib/search/classify";
 import { formatAmount } from "@/lib/format/amount";
 import { localePath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
+import type { PaletteItem } from "@/lib/search/palette";
+import { usePaletteData, useRecentSearches } from "./palette-store";
 import type { QrStrings } from "./qr-scanner";
+
+// Suggestions (tools, Learn guides, recent searches) load on the first focus of a search box, not with the page.
+const PaletteList = lazy(() => import("./palette-list").then((m) => ({ default: m.PaletteList })));
+type PaletteModule = typeof import("@/lib/search/palette");
 
 // F-213: the camera reader is loaded only when "Scan QR" is clicked.
 const QrScanner = dynamic(() => import("./qr-scanner"), { ssr: false });
@@ -93,6 +99,7 @@ export function UniversalSearch({
   variant = "hero",
   className,
   formLabel,
+  shortcut,
 }: {
   strings: SearchStrings;
   locale: Locale;
@@ -100,6 +107,8 @@ export function UniversalSearch({
   className?: string;
   /** Names the search landmark when a page has a second search box besides the header's. */
   formLabel?: string;
+  /** Header box: the keyboard shortcut shown inside it ("Ctrl K"). */
+  shortcut?: string;
 }) {
   const id = useId();
   const router = useRouter();
@@ -110,6 +119,66 @@ export function UniversalSearch({
   const hero = variant === "hero";
   const rootRef = useRef<HTMLDivElement>(null);
   const open = state.kind === "message" || state.kind === "choose";
+  const palette = usePaletteData();
+  const { recent, add: addRecent, clear: clearRecent } = useRecentSearches();
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [lib, setLib] = useState<PaletteModule | null>(null);
+  const listId = `${id}-list`;
+  const groups = useMemo(
+    () =>
+      lib && palette
+        ? lib.buildPalette(value, { tools: palette.tools, guides: palette.guides, recent }, { tools: hero ? 6 : 5 })
+        : [],
+    [lib, palette, value, recent, hero],
+  );
+  const items = useMemo(() => (lib ? lib.flatItems(groups) : []), [lib, groups]);
+  const showPalette =
+    paletteOpen && state.kind === "idle" && !!palette && !!lib && (items.length > 0 || !!value.trim());
+  const optionId = (item: PaletteItem) => `${listId}-${item.id}`;
+  const activeIndex = items.findIndex((item) => optionId(item) === activeId);
+
+  function loadPalette() {
+    setPaletteOpen(true);
+    if (!lib) void import("@/lib/search/palette").then(setLib);
+  }
+
+  function pick(item: PaletteItem) {
+    setPaletteOpen(false);
+    setActiveId(null);
+    if (item.type === "entity") {
+      setValue(item.value);
+      void run(item.value);
+    } else if (item.type === "tool" || item.type === "guide") {
+      addRecent(value);
+      setValue("");
+      inputRef.current?.blur();
+      router.push(item.type === "tool" ? item.tool.href : item.guide.href);
+    } else {
+      setValue(item.value);
+      if (lib?.detectEntity(item.value)) void run(item.value);
+      else {
+        setPaletteOpen(true);
+        inputRef.current?.focus();
+      }
+    }
+  }
+
+  function onKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
+    if (event.key === "Escape" && showPalette) {
+      setPaletteOpen(false);
+      return;
+    }
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    if (!paletteOpen) loadPalette();
+    if (items.length === 0) return;
+    const step = event.key === "ArrowDown" ? 1 : -1;
+    const next =
+      activeIndex < 0 ? (step > 0 ? 0 : items.length - 1) : (activeIndex + step + items.length) % items.length;
+    setActiveId(optionId(items[next]!));
+    document.getElementById(optionId(items[next]!))?.scrollIntoView({ block: "nearest" });
+  }
 
   // R2 instant search: a pasted or typed address is looked up while the visitor is still on the box, so Enter opens
   // its page at once. Only the last complete address is kept; nothing is sent until the input has a valid format.
@@ -126,6 +195,15 @@ export function UniversalSearch({
     }, 150);
     return () => clearTimeout(timer);
   }, [value]);
+
+  useEffect(() => {
+    if (!paletteOpen) return;
+    const onPointer = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setPaletteOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointer);
+    return () => document.removeEventListener("pointerdown", onPointer);
+  }, [paletteOpen]);
 
   // The compact (header) result floats like a dropdown: close it on Esc or a click outside.
   useEffect(() => {
@@ -146,11 +224,23 @@ export function UniversalSearch({
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
-    const local = classifySearch(value);
+    // A highlighted suggestion wins; text that isn't an address, name or hash opens the best matching tool or guide.
+    const chosen = activeIndex >= 0 ? items[activeIndex] : null;
+    const local0 = classifySearch(value);
+    const fallback =
+      local0.kind === "invalid" ? items.find((item) => item.type === "tool" || item.type === "guide") : null;
+    if (chosen || fallback) return pick((chosen ?? fallback)!);
+    setPaletteOpen(false);
+    await run(value);
+  }
+
+  async function run(text: string) {
+    const local = classifySearch(text);
     if (local.kind === "empty" || local.kind === "invalid") {
       setState({ kind: "message", key: local.kind, tone: "warning" });
       return;
     }
+    addRecent(local.value);
     // A transaction hash opens its page at once; the page finds the chain (R2 instant search).
     if (local.kind === "evm-tx" || local.kind === "tron-tx") {
       router.push(localePath(locale, `/tx/${local.value}`));
@@ -220,7 +310,7 @@ export function UniversalSearch({
   const loading = state.kind === "loading";
 
   return (
-    <div ref={rootRef} className={cn(!hero && "relative", className)}>
+    <div ref={rootRef} className={cn("relative", className)} data-header-search={hero ? undefined : ""}>
       <form
         role="search"
         aria-label={formLabel}
@@ -260,9 +350,18 @@ export function UniversalSearch({
             value={value}
             onChange={(event) => {
               setValue(event.target.value);
+              setActiveId(null);
+              loadPalette();
               if (state.kind !== "loading") setState({ kind: "idle" });
             }}
+            onFocus={loadPalette}
+            onKeyDown={onKeyDown}
             placeholder={strings.placeholder}
+            role="combobox"
+            aria-expanded={showPalette}
+            aria-controls={listId}
+            aria-autocomplete="list"
+            aria-activedescendant={showPalette && activeId ? activeId : undefined}
             aria-describedby={`${id}-result`}
             className={cn(
               "technical min-w-0 flex-1 bg-transparent outline-none placeholder:font-sans placeholder:text-muted-foreground",
@@ -270,6 +369,11 @@ export function UniversalSearch({
             )}
           />
         </div>
+        {shortcut && !value && (
+          <kbd className="hidden rounded-md border px-2 py-0.5 font-mono text-xs text-muted-foreground sm:inline">
+            {shortcut}
+          </kbd>
+        )}
         {hero && (
           <button
             type="button"
@@ -287,6 +391,28 @@ export function UniversalSearch({
           </button>
         )}
       </form>
+      {showPalette && (
+        <div
+          className={cn(
+            "absolute inset-x-0 top-full z-50 mt-2 max-h-72 overflow-y-auto rounded-xl border bg-popover shadow-lg",
+            !hero && "w-[min(28rem,calc(100vw-2rem))]",
+          )}
+        >
+          <Suspense fallback={null}>
+            <PaletteList
+              id={listId}
+              groups={groups}
+              query={value}
+              activeId={activeId}
+              strings={palette!.strings}
+              icons={palette!.icons}
+              onPick={pick}
+              onActive={setActiveId}
+              onClearRecent={clearRecent}
+            />
+          </Suspense>
+        </div>
+      )}
       {scanning && (
         <QrScanner
           strings={strings.qr}

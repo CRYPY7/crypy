@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { type Locale, localeConfigs, selectableLocales } from "@/i18n/locales";
 import { learnPath, localePath, toolPath } from "@/lib/routes";
-import { AllToolsButton, LanguageMenu, ThemeToggle } from "./header-controls";
+import { AllToolsButton, LanguageMenu, SearchButton, ThemeToggle } from "./header-controls";
 import { UniversalSearch } from "@/components/search/universal-search";
 import { getSearchStrings } from "@/components/search/search-strings";
 import { ConnectButton } from "@/wallets/connect-button";
@@ -77,9 +77,11 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
           locale={locale}
           variant="compact"
           strings={{ ...searchStrings, placeholder: t("search.compactPlaceholder") }}
+          shortcut={t("toolsDialog.shortcut")}
           className="header-search order-last hidden w-full lg:order-none lg:ms-6 lg:block lg:w-auto lg:max-w-xl lg:min-w-48 lg:flex-1"
         />
         <div className="ms-auto flex shrink-0 items-center gap-2">
+          <SearchButton label={t("search.palette.open")} />
           <LanguageMenu
             current={locale}
             label={t("nav.language")}

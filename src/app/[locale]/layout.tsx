@@ -20,6 +20,7 @@ import { WalletRoot } from "@/wallets/wallet-root";
 import { ProEndingBanner } from "@/components/pro/pro-ending-banner";
 import { learnPath, localePath, toolPath } from "@/lib/routes";
 import { getCategoryLabels, getToolViews } from "@/lib/tools-view";
+import { getGuides } from "@/content/learn";
 
 // Self-hosted at build time: no requests to Google from the visitor's browser.
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -174,6 +175,30 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
               tools={tools}
               categories={categories}
               icons={icons}
+              searchPath={localePath(locale, "/search")}
+              txPath={localePath(locale, "/tx")}
+              guides={getGuides(locale).map((guide) => ({
+                slug: guide.slug,
+                title: guide.title,
+                summary: guide.summary,
+                href: learnPath(locale, guide.slug),
+              }))}
+              paletteStrings={{
+                groups: {
+                  goTo: t("search.palette.goTo"),
+                  tools: t("search.palette.tools"),
+                  learn: t("search.palette.learn"),
+                  recent: t("search.palette.recent"),
+                },
+                open: {
+                  address: t("search.palette.openAddress"),
+                  name: t("search.palette.openName"),
+                  tx: t("search.palette.openTx"),
+                },
+                clearRecent: t("search.palette.clearRecent"),
+                empty: t.raw("search.palette.empty") as string,
+                listLabel: t("search.palette.listLabel"),
+              }}
               strings={{
                 title: t("toolsDialog.title"),
                 description: t("toolsDialog.description"),

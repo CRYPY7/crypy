@@ -51,8 +51,8 @@ test("header search shows a mistyped address as a floating message with a way fo
   const header = page.getByRole("banner");
   const before = await header.evaluate((element) => element.getBoundingClientRect().height);
   const search = header.getByRole("search");
-  await search.getByRole("textbox").fill("0xdAC17F958D2ee523a2206206994597C13D831eC7");
-  await search.getByRole("textbox").press("Enter");
+  await search.getByRole("combobox").fill("0xdAC17F958D2ee523a2206206994597C13D831eC7");
+  await search.getByRole("combobox").press("Enter");
   const message = header.getByText(/doesn't match its checksum/);
   await expect(message).toBeVisible();
   // The message floats: the header keeps its height.
@@ -60,7 +60,7 @@ test("header search shows a mistyped address as a floating message with a way fo
   await page.keyboard.press("Escape");
   await expect(message).toHaveCount(0);
 
-  await search.getByRole("textbox").press("Enter");
+  await search.getByRole("combobox").press("Enter");
   await header.getByRole("link", { name: "Look it up anyway" }).click();
   await expect(page).toHaveURL(/\/en\/address\/0xdac17f958d2ee523a2206206994597c13d831ec7$/);
   await expect(page.getByRole("heading", { name: "Total value" })).toBeVisible({ timeout: 30_000 });

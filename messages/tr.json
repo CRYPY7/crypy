@@ -113,6 +113,19 @@
       "denied": "Kamera açılamadı. Bu site için kamera erişimine izin verin ya da adresi yapıştırın.",
       "noAddress": "Bir QR kodu bulundu ama cüzdan adresi içermiyor. Başka birini deneyin.",
       "close": "Tarayıcıyı kapat"
+    },
+    "palette": {
+      "goTo": "Git",
+      "tools": "Araçlar",
+      "learn": "Öğren",
+      "recent": "Son aramalar",
+      "openAddress": "Adresi aç",
+      "openName": "Ara",
+      "openTx": "İşlemi aç",
+      "clearRecent": "Temizle",
+      "empty": "“{query}” ile eşleşen araç veya rehber yok. Sorgulamak için bir cüzdan adresi, name.eth, token sözleşmesi veya işlem hash'i yapıştırın.",
+      "listLabel": "Arama önerileri",
+      "open": "Ara"
     }
   },
   "home": {
@@ -125,15 +138,20 @@
       "connectTitle": "Bağlantı gerekmez",
       "connectText": "Cüzdan bağlamadan herhangi bir genel adresi tarayın.",
       "sourceTitle": "Her sonuç kaynağını gösterir",
-      "sourceText": "Zaman damgalı ve kaynağı belirtilmiş gerçek zincir üstü veriler."
+      "sourceText": "Zaman damgalı ve kaynağı belirtilmiş gerçek zincir üstü veriler.",
+      "freeTitle": "Güvenlik kontrolleri ücretsiz",
+      "freeText": "Hesap gerekmez. Günlük haklar 00:00 UTC'de yenilenir.",
+      "label": "CRYPY'ye neden güvenebilirsiniz"
     },
     "goals": {
-      "title": "Neyi kontrol etmek istiyorsunuz?",
+      "title": "Ne yapmak istiyorsunuz?",
       "subtitle": "Bir soru seçin, doğru aracı açalım."
     },
     "allTools": {
-      "title": "Tüm araçlar",
-      "filterLabel": "Araçları kategoriye göre filtrele"
+      "title": "Tüm araçlar ({count})",
+      "filterLabel": "Araçları kategoriye göre filtrele",
+      "showAll": "{count} aracın tümünü göster",
+      "showLess": "Daha az araç göster"
     },
     "worksOn": "Desteklenen ağlar",
     "gas": {
@@ -141,6 +159,53 @@
       "send": "Göndermek {usd}",
       "open": "Gas Takipçisi →",
       "gwei": "{value} gwei"
+    },
+    "chips": {
+      "label": "Deneyin:",
+      "usdt": "BNB Chain'de USDT",
+      "approvals": "Onaylarımı kontrol et",
+      "site": "Bu web sitesi gerçek mi?"
+    },
+    "launch": {
+      "title": "Güvenle token çıkarın",
+      "text": "CRYPY'nin açık şablonlarıyla bir token oluşturun, tokenları veya likiditeyi kilitleyin, ardından likidite ekleyin. Her adım kendi cüzdanınızda gerçekleşir ve şablonlarda gizli basım, kara liste veya duraklatma anahtarı yoktur.",
+      "verified": "Sözleşmeler Sourcify'da doğrulandı",
+      "audited": "Bağımsız olarak denetlendi",
+      "fees": "BNB Chain ücretleri: token oluşturmak {create} BNB, kilitlemek {lock} BNB. Pro üyeler yarısını öder.",
+      "learn": "Güvenle token nasıl oluşturulur",
+      "learnLock": "Likidite kilitleri nasıl çalışır"
+    },
+    "popular": {
+      "title": "Popüler araçlar"
+    },
+    "plans": {
+      "title": "Ücretsiz ve Pro",
+      "text": "Tüm güvenlik kontrolleri ücretsizdir. Pro günlük sınırları kaldırır ve daha büyük araçlar ekler.",
+      "freePrice": "0 $, hesap gerekmez"
+    },
+    "faq": {
+      "title": "Öğrenin ve sık sorulan sorular",
+      "guides": "Rehberler",
+      "allGuides": "Tüm rehberler",
+      "questions": "Sık sorulan sorular",
+      "items": [
+        {
+          "q": "CRYPY ücretsiz mi?",
+          "a": "Evet. Tüm güvenlik kontrolleri günlük bir hakla ücretsizdir. Pro günlük sınırları kaldırır ve sahip anlık görüntüleri ile dışa aktarmalar gibi daha büyük araçlar ekler."
+        },
+        {
+          "q": "Cüzdanımı bağlamam gerekiyor mu?",
+          "a": "Hayır. Herhangi bir herkese açık adresi, tokenı veya işlem hash'ini yapıştırın. Cüzdanı yalnızca bir onayı iptal etmek veya token oluşturmak için bağlarsınız ve cüzdanınızda onaylamadan hiçbir şey gönderilmez."
+        },
+        {
+          "q": "CRYPY fonlarımı alabilir mi?",
+          "a": "Hayır. CRYPY saklama yapmaz: gizli kurtarma ifadenizi veya özel anahtarınızı asla istemez ve cüzdan bağlamak kendiliğinden hiçbir şey imzalamaz."
+        },
+        {
+          "q": "CRYPY bir tokenın güvenli olduğunu söyler mi?",
+          "a": "Hayır. Sonuçlar zincir üstü verilerden ve GoPlus gibi adı belirtilen kaynaklardan gelen sinyallerdir. Temiz bir sonuç riski azaltır ama ortadan kaldırmaz; bu yüzden CRYPY asla \"güvenli\" kararı göstermez."
+        }
+      ]
     }
   },
   "tools": {
@@ -3254,8 +3319,8 @@
   "toolsDialog": {
     "title": "Tüm araçlar",
     "description": "Tüm CRYPY araçları, ne işe yaradıklarına göre gruplandı.",
-    "searchLabel": "Araç bul",
-    "searchPlaceholder": "Araç bul — ör. \"onaylar\", \"gas\", \"honeypot\"",
+    "searchLabel": "CRYPY'de ara",
+    "searchPlaceholder": "Araç, rehber, adres veya işlem hash'i arayın",
     "noResults": "\"{query}\" ile eşleşen araç yok.",
     "noWalletNeeded": "Aksi belirtilmedikçe tüm araçlar cüzdan bağlamadan çalışır.",
     "shortcut": "Ctrl K",

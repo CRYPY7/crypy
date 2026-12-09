@@ -113,6 +113,19 @@
       "denied": "无法打开摄像头。请允许此网站使用摄像头，或粘贴地址。",
       "noAddress": "找到了二维码，但其中没有钱包地址。请换一个试试。",
       "close": "关闭扫描器"
+    },
+    "palette": {
+      "goTo": "前往",
+      "tools": "工具",
+      "learn": "学习",
+      "recent": "最近搜索",
+      "openAddress": "打开地址",
+      "openName": "查询",
+      "openTx": "打开交易",
+      "clearRecent": "清除",
+      "empty": "没有与“{query}”匹配的工具或指南。粘贴钱包地址、name.eth、代币合约或交易哈希即可查询。",
+      "listLabel": "搜索建议",
+      "open": "搜索"
     }
   },
   "home": {
@@ -125,15 +138,20 @@
       "connectTitle": "无需连接",
       "connectText": "无需连接钱包即可扫描任何公开地址。",
       "sourceTitle": "每个结果都注明来源",
-      "sourceText": "真实链上数据，带时间戳并注明出处。"
+      "sourceText": "真实链上数据，带时间戳并注明出处。",
+      "freeTitle": "安全检查免费",
+      "freeText": "无需账户。每日额度在 UTC 00:00 重置。",
+      "label": "为什么可以信任 CRYPY"
     },
     "goals": {
-      "title": "您想检查什么？",
+      "title": "你想做什么？",
       "subtitle": "选择一个问题，我们会打开合适的工具。"
     },
     "allTools": {
-      "title": "全部工具",
-      "filterLabel": "按类别筛选工具"
+      "title": "全部 {count} 个工具",
+      "filterLabel": "按类别筛选工具",
+      "showAll": "显示全部 {count} 个工具",
+      "showLess": "显示更少工具"
     },
     "worksOn": "支持",
     "gas": {
@@ -141,6 +159,53 @@
       "send": "转账约 {usd}",
       "open": "Gas 追踪器 →",
       "gwei": "{value} gwei"
+    },
+    "chips": {
+      "label": "试试：",
+      "usdt": "BNB Chain 上的 USDT",
+      "approvals": "检查我的授权",
+      "site": "这个网站是真的吗？"
+    },
+    "launch": {
+      "title": "安全地发行代币",
+      "text": "使用 CRYPY 的开源模板创建代币，锁定代币或流动性，然后添加流动性。每一步都在你自己的钱包中完成，模板中没有隐藏的增发、黑名单或暂停开关。",
+      "verified": "合约已在 Sourcify 验证",
+      "audited": "已通过独立审计",
+      "fees": "BNB Chain 费用：创建代币 {create} BNB，锁定 {lock} BNB。Pro 会员支付一半。",
+      "learn": "如何安全地创建代币",
+      "learnLock": "流动性锁定如何运作"
+    },
+    "popular": {
+      "title": "热门工具"
+    },
+    "plans": {
+      "title": "免费版与 Pro",
+      "text": "所有安全检查都免费。Pro 取消每日上限，并提供更强大的工具。",
+      "freePrice": "$0，无需账户"
+    },
+    "faq": {
+      "title": "学习与常见问题",
+      "guides": "指南",
+      "allGuides": "全部指南",
+      "questions": "常见问题",
+      "items": [
+        {
+          "q": "CRYPY 免费吗？",
+          "a": "是的。所有安全检查都免费，每天有一定额度。Pro 取消每日上限，并提供持有人快照、导出等更强大的工具。"
+        },
+        {
+          "q": "我需要连接钱包吗？",
+          "a": "不需要。粘贴任意公开地址、代币或交易哈希即可。只有撤销授权或创建代币时才需要连接钱包，未经你在钱包中确认，不会发送任何内容。"
+        },
+        {
+          "q": "CRYPY 能拿走我的资金吗？",
+          "a": "不能。CRYPY 是非托管的：从不索要你的助记词或私钥，连接钱包本身也不会签署任何内容。"
+        },
+        {
+          "q": "CRYPY 会说某个代币是安全的吗？",
+          "a": "不会。结果是来自链上数据和 GoPlus 等具名来源的信号。干净的结果能降低风险，但无法排除风险，因此 CRYPY 从不给出“安全”的结论。"
+        }
+      ]
     }
   },
   "tools": {
@@ -3254,8 +3319,8 @@
   "toolsDialog": {
     "title": "全部工具",
     "description": "CRYPY 的所有工具，按用途分组。",
-    "searchLabel": "查找工具",
-    "searchPlaceholder": "查找工具——例如\"授权\"、\"gas\"、\"貔貅\"",
+    "searchLabel": "搜索 CRYPY",
+    "searchPlaceholder": "搜索工具、指南、地址或交易哈希",
     "noResults": "没有与\"{query}\"匹配的工具。",
     "noWalletNeeded": "除非另有说明，所有工具都无需连接钱包。",
     "shortcut": "Ctrl K",

@@ -113,6 +113,19 @@
       "denied": "No se pudo abrir la cámara. Permite el acceso a la cámara para este sitio o pega la dirección.",
       "noAddress": "Se encontró un código QR, pero no contiene una dirección de wallet. Prueba con otro.",
       "close": "Cerrar el escáner"
+    },
+    "palette": {
+      "goTo": "Ir a",
+      "tools": "Herramientas",
+      "learn": "Aprender",
+      "recent": "Búsquedas recientes",
+      "openAddress": "Abrir dirección",
+      "openName": "Buscar",
+      "openTx": "Abrir transacción",
+      "clearRecent": "Borrar",
+      "empty": "Ninguna herramienta ni guía coincide con “{query}”. Pega una dirección de wallet, un name.eth, un contrato de token o un hash de transacción para consultarlo.",
+      "listLabel": "Sugerencias de búsqueda",
+      "open": "Buscar"
     }
   },
   "home": {
@@ -125,15 +138,20 @@
       "connectTitle": "No hace falta conectar nada",
       "connectText": "Analiza cualquier dirección pública sin conectar una billetera.",
       "sourceTitle": "Cada resultado muestra su fuente",
-      "sourceText": "Datos reales de la blockchain, con fecha, hora y origen."
+      "sourceText": "Datos reales de la blockchain, con fecha, hora y origen.",
+      "freeTitle": "Las comprobaciones de seguridad son gratis",
+      "freeText": "Sin cuenta. Los límites diarios se reinician a las 00:00 UTC.",
+      "label": "Por qué puedes confiar en CRYPY"
     },
     "goals": {
-      "title": "¿Qué quieres revisar?",
+      "title": "¿Qué quieres hacer?",
       "subtitle": "Elige una pregunta y abriremos la herramienta adecuada."
     },
     "allTools": {
-      "title": "Todas las herramientas",
-      "filterLabel": "Filtrar herramientas por categoría"
+      "title": "Las {count} herramientas",
+      "filterLabel": "Filtrar herramientas por categoría",
+      "showAll": "Mostrar las {count} herramientas",
+      "showLess": "Mostrar menos herramientas"
     },
     "worksOn": "Funciona en",
     "gas": {
@@ -141,6 +159,53 @@
       "send": "{usd} por envío",
       "open": "Rastreador de gas →",
       "gwei": "{value} gwei"
+    },
+    "chips": {
+      "label": "Prueba:",
+      "usdt": "USDT en BNB Chain",
+      "approvals": "Revisar mis aprobaciones",
+      "site": "¿Este sitio web es real?"
+    },
+    "launch": {
+      "title": "Lanza un token de forma segura",
+      "text": "Crea un token con las plantillas abiertas de CRYPY, bloquea tokens o liquidez y luego añade liquidez. Cada paso se hace en tu propia wallet, y las plantillas no tienen funciones ocultas de acuñación, lista negra ni pausa.",
+      "verified": "Contratos verificados en Sourcify",
+      "audited": "Auditado de forma independiente",
+      "fees": "Comisiones en BNB Chain: {create} BNB por crear un token, {lock} BNB por bloquear. Los miembros Pro pagan la mitad.",
+      "learn": "Cómo crear un token de forma segura",
+      "learnLock": "Cómo funcionan los bloqueos de liquidez"
+    },
+    "popular": {
+      "title": "Herramientas populares"
+    },
+    "plans": {
+      "title": "Gratis y Pro",
+      "text": "Todas las comprobaciones de seguridad son gratis. Pro quita los límites diarios y añade las herramientas más grandes.",
+      "freePrice": "0 $, sin cuenta"
+    },
+    "faq": {
+      "title": "Aprende y preguntas frecuentes",
+      "guides": "Guías",
+      "allGuides": "Todas las guías",
+      "questions": "Preguntas frecuentes",
+      "items": [
+        {
+          "q": "¿CRYPY es gratis?",
+          "a": "Sí. Todas las comprobaciones de seguridad son gratis, con un límite diario. Pro quita los límites diarios y añade herramientas más grandes, como instantáneas de holders y exportaciones."
+        },
+        {
+          "q": "¿Tengo que conectar mi wallet?",
+          "a": "No. Pega cualquier dirección pública, token o hash de transacción. Solo conectas una wallet para revocar una aprobación o crear un token, y no se envía nada sin tu confirmación en la wallet."
+        },
+        {
+          "q": "¿Puede CRYPY tomar mis fondos?",
+          "a": "No. CRYPY no custodia nada: nunca pide tu frase semilla ni tu clave privada, y conectar una wallet nunca firma nada por sí solo."
+        },
+        {
+          "q": "¿CRYPY dice que un token es seguro?",
+          "a": "No. Los resultados son señales de datos on-chain y de fuentes con nombre, como GoPlus. Un resultado limpio reduce el riesgo pero no lo descarta, por eso CRYPY nunca muestra un veredicto de \"seguro\"."
+        }
+      ]
     }
   },
   "tools": {
@@ -3254,8 +3319,8 @@
   "toolsDialog": {
     "title": "Todas las herramientas",
     "description": "Todas las herramientas de CRYPY, agrupadas según lo que te ayudan a hacer.",
-    "searchLabel": "Buscar una herramienta",
-    "searchPlaceholder": "Busca una herramienta, p. ej. \"aprobaciones\", \"gas\", \"honeypot\"",
+    "searchLabel": "Buscar en CRYPY",
+    "searchPlaceholder": "Busca herramientas, guías, una dirección o un hash de transacción",
     "noResults": "Ninguna herramienta coincide con \"{query}\".",
     "noWalletNeeded": "Todas las herramientas funcionan sin conectar una billetera, salvo que se indique lo contrario.",
     "shortcut": "Ctrl K",

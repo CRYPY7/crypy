@@ -70,9 +70,10 @@ for (const theme of ["dark", "light"] as const) {
 
     test("no accessibility violations: the tools dialog", async ({ page }) => {
       await page.goto("/en", { waitUntil: "load" });
-      // The shortcut works once the page's code has loaded; press again until it opens.
+      // Opened like the phone search button and the All tools button do (wide screens send Ctrl+K to the header
+      // search). Works once the page's code has loaded; try again until it opens.
       await expect(async () => {
-        await page.keyboard.press("Control+k");
+        await page.evaluate(() => window.dispatchEvent(new Event("crypy:open-tools")));
         await expect(page.getByRole("dialog")).toBeVisible({ timeout: 1_000 });
       }).toPass({ timeout: 20_000 });
       await expectNoViolations(page);

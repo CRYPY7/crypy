@@ -34,18 +34,24 @@ test("looks up a pasted address only through CRYPY's own server and opens its pa
   expect(leaked).toEqual([]);
 });
 
-test("opens the All tools menu and finds a tool", async ({ page, isMobile }) => {
+test("finds a tool from the search: header box on wide screens, the search sheet on phones", async ({
+  page,
+  isMobile,
+}) => {
   await page.goto("/en", { waitUntil: "networkidle" });
   if (isMobile) {
     await page.getByRole("navigation", { name: "Primary" }).getByRole("button", { name: "Tools" }).click();
+    const input = page.getByLabel("Search CRYPY");
+    await expect(input).toBeVisible();
+    await input.fill("honeypot");
   } else {
     await page.keyboard.press("Control+k");
+    await expect(page.getByRole("banner").getByRole("combobox")).toBeFocused();
+    await page.keyboard.type("honeypot");
   }
-  const input = page.getByLabel("Find a tool");
-  await expect(input).toBeVisible();
-  await input.fill("honeypot");
-  await expect(page.getByRole("link", { name: /Token Security Scanner/ })).toBeVisible();
-  await page.getByRole("link", { name: /Token Security Scanner/ }).click();
+  const option = page.getByRole("option", { name: /Token Security Scanner/ }).filter({ visible: true });
+  await expect(option).toBeVisible();
+  await option.click();
   await expect(page).toHaveURL(/\/en\/tools\/token-security$/);
   await expect(page.getByLabel("Token contract address")).toBeVisible();
 });
@@ -80,15 +86,28 @@ test("language menu keeps the current page", async ({ page }) => {
   await expect(english).toHaveAttribute("href", "/en/tools/portfolio");
 });
 
-test("loads the tools dialog code only when it is opened", async ({ page }) => {
+test("loads the search suggestions code only when it is used", async ({ page, isMobile }) => {
   const scripts: string[] = [];
   page.on("response", (response) => {
     if (response.url().endsWith(".js")) scripts.push(response.url());
   });
   await page.goto("/en", { waitUntil: "networkidle" });
   const before = scripts.length;
+  // Wide screens: Ctrl+K goes to the header search; phones: it opens the search sheet. Either loads its code now.
   await page.keyboard.press("Control+k");
-  await expect(page.getByLabel("Find a tool")).toBeVisible();
+  if (isMobile) {
+    const sheet = page.getByLabel("Search CRYPY");
+    await expect(sheet).toBeVisible();
+    await sheet.fill("gas");
+  } else {
+    await page.keyboard.type("gas");
+  }
+  await expect(
+    page
+      .getByRole("option", { name: /Gas Tracker/ })
+      .filter({ visible: true })
+      .first(),
+  ).toBeVisible();
   expect(scripts.length).toBeGreaterThan(before);
 });
 

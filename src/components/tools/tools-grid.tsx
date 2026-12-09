@@ -21,13 +21,19 @@ export function ToolsGrid({
   tools,
   categories,
   strings,
+  initial,
 }: {
   tools: ToolView[];
   categories: { id: ToolCategory; label: string }[];
-  strings: { all: string; filterLabel: string; youNeed: string; open: string };
+  strings: { all: string; filterLabel: string; youNeed: string; open: string; showAll?: string; showLess?: string };
+  /** Show this many tools under "All" until "Show all" is pressed (every tool when unset). */
+  initial?: number;
 }) {
   const [picked, setPicked] = useState<ToolCategory | "all">("all");
-  const visible = picked === "all" ? tools : tools.filter((tool) => tool.category === picked);
+  const [expanded, setExpanded] = useState(false);
+  const filtered = picked === "all" ? tools : tools.filter((tool) => tool.category === picked);
+  const collapsible = picked === "all" && initial !== undefined && filtered.length > initial;
+  const visible = collapsible && !expanded ? filtered.slice(0, initial) : filtered;
   const chips: { id: ToolCategory | "all"; label: string }[] = [{ id: "all", label: strings.all }, ...categories];
 
   return (
@@ -89,6 +95,17 @@ export function ToolsGrid({
           </li>
         ))}
       </ul>
+      {collapsible && strings.showAll && (
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          className="mt-5 h-10 rounded-full border border-border px-4 text-sm font-medium text-muted-foreground hover:text-foreground"
+          data-testid="tools-show-all"
+        >
+          {expanded ? strings.showLess : strings.showAll}
+        </button>
+      )}
     </div>
   );
 }

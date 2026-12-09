@@ -113,6 +113,19 @@
       "denied": "The camera couldn't be opened. Allow camera access for this site, or paste the address instead.",
       "noAddress": "A QR code was found, but it holds no wallet address. Try another one.",
       "close": "Close the scanner"
+    },
+    "palette": {
+      "goTo": "Go to",
+      "tools": "Tools",
+      "learn": "Learn",
+      "recent": "Recent searches",
+      "openAddress": "Open address",
+      "openName": "Look up",
+      "openTx": "Open transaction",
+      "clearRecent": "Clear",
+      "empty": "No tool or guide matches “{query}”. Paste a wallet address, name.eth, token contract or transaction hash to look it up.",
+      "listLabel": "Search suggestions",
+      "open": "Search"
     }
   },
   "home": {
@@ -125,15 +138,20 @@
       "connectTitle": "No connection required",
       "connectText": "Scan any public address without connecting a wallet.",
       "sourceTitle": "Every result shows its source",
-      "sourceText": "Real on-chain data, timestamped and attributed."
+      "sourceText": "Real on-chain data, timestamped and attributed.",
+      "freeTitle": "Safety checks are free",
+      "freeText": "No account needed. Daily allowances reset at 00:00 UTC.",
+      "label": "Why you can trust CRYPY"
     },
     "goals": {
-      "title": "What do you want to check?",
+      "title": "What do you want to do?",
       "subtitle": "Pick a question and we'll open the right tool."
     },
     "allTools": {
-      "title": "All tools",
-      "filterLabel": "Filter tools by category"
+      "title": "All {count} tools",
+      "filterLabel": "Filter tools by category",
+      "showAll": "Show all {count} tools",
+      "showLess": "Show fewer tools"
     },
     "worksOn": "Works on",
     "gas": {
@@ -141,6 +159,53 @@
       "send": "{usd} to send",
       "open": "Gas Tracker →",
       "gwei": "{value} gwei"
+    },
+    "chips": {
+      "label": "Try:",
+      "usdt": "USDT on BNB Chain",
+      "approvals": "Check my approvals",
+      "site": "Is this website real?"
+    },
+    "launch": {
+      "title": "Launch a token safely",
+      "text": "Create a token from CRYPY's open templates, lock tokens or liquidity, then add liquidity. Every step runs in your own wallet, and the templates have no hidden mint, blacklist or pause switches.",
+      "verified": "Contracts verified on Sourcify",
+      "audited": "Independently audited",
+      "fees": "Fees on BNB Chain: {create} BNB to create a token, {lock} BNB to lock. Pro members pay half.",
+      "learn": "How to create a token safely",
+      "learnLock": "How liquidity locks work"
+    },
+    "popular": {
+      "title": "Popular tools"
+    },
+    "plans": {
+      "title": "Free and Pro",
+      "text": "Every safety check is free. Pro removes the daily caps and adds the bigger tools.",
+      "freePrice": "$0, no account needed"
+    },
+    "faq": {
+      "title": "Learn and common questions",
+      "guides": "Guides",
+      "allGuides": "All guides",
+      "questions": "Common questions",
+      "items": [
+        {
+          "q": "Is CRYPY free?",
+          "a": "Yes. Every safety check is free, with a daily allowance. Pro removes the daily caps and adds bigger tools such as holder snapshots and exports."
+        },
+        {
+          "q": "Do I need to connect my wallet?",
+          "a": "No. Paste any public address, token or transaction hash. You connect a wallet only to revoke an approval or create a token, and nothing is sent without your confirmation in the wallet."
+        },
+        {
+          "q": "Can CRYPY take my funds?",
+          "a": "No. CRYPY is non-custodial: it never asks for your seed phrase or private key, and connecting a wallet never signs anything by itself."
+        },
+        {
+          "q": "Does CRYPY say a token is safe?",
+          "a": "No. Results are signals from on-chain data and named sources such as GoPlus. A clean result lowers the risk but can't rule it out, so CRYPY never shows a \"safe\" verdict."
+        }
+      ]
     }
   },
   "tools": {
@@ -3381,8 +3446,8 @@
   "toolsDialog": {
     "title": "All tools",
     "description": "Every CRYPY tool, grouped by what it helps you do.",
-    "searchLabel": "Find a tool",
-    "searchPlaceholder": "Find a tool — e.g. \"approvals\", \"gas\", \"honeypot\"",
+    "searchLabel": "Search CRYPY",
+    "searchPlaceholder": "Search tools, guides, an address or a tx hash",
     "noResults": "No tool matches \"{query}\".",
     "noWalletNeeded": "Every tool works without connecting a wallet unless it says otherwise.",
     "shortcut": "Ctrl K",
