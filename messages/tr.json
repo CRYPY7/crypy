@@ -7929,7 +7929,13 @@
         "raw": "ham",
         "contractTag": "sözleşme",
         "walletTag": "cüzdan",
-        "noMatch": "Bu aramayla eşleşen fonksiyon yok."
+        "noMatch": "Bu aramayla eşleşen fonksiyon yok.",
+        "constants": "Sabitler ({count})",
+        "copy": "Değeri kopyala",
+        "copied": "Kopyalandı",
+        "refused": "Okunamıyor: sözleşme bu çağrıyı reddetti.",
+        "adminOnly": "Bunu yalnızca proxy yöneticisi okuyabilir.",
+        "fromSlot": "proxy'nin depolamasından okundu"
       },
       "usage": {
         "title": "Bugünkü okumalarınız",
@@ -8137,7 +8143,8 @@
           "changed": "İşlem testten sonra değişti, bu yüzden hiçbir şey gönderilmedi. Tekrar test edin.",
           "testFailed": "Göndermeden önceki son test başarısız oldu, bu yüzden cüzdanınız açılmadı."
         },
-        "useDot": "Ondalık için nokta kullanın (0.5), binlik ayırıcı kullanmayın."
+        "useDot": "Ondalık için nokta kullanın (0.5), binlik ayırıcı kullanmayın.",
+        "feeKept": "Ağ ücreti için biraz {coin} ayrıldı."
       }
     },
     "txPreview": {

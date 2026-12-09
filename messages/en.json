@@ -8056,7 +8056,13 @@
         "raw": "raw",
         "contractTag": "contract",
         "walletTag": "wallet",
-        "noMatch": "No function matches this search."
+        "noMatch": "No function matches this search.",
+        "constants": "Constants ({count})",
+        "copy": "Copy value",
+        "copied": "Copied",
+        "refused": "Not readable: the contract refused this call.",
+        "adminOnly": "Only the proxy's admin can read this.",
+        "fromSlot": "read from the proxy's storage"
       },
       "usage": {
         "title": "Your reads today",
@@ -8264,7 +8270,8 @@
           "changed": "The transaction changed after the test, so nothing was sent. Test again.",
           "testFailed": "The last test before sending failed, so your wallet wasn't opened."
         },
-        "useDot": "Use a dot for decimals (0.5) and no thousands separators."
+        "useDot": "Use a dot for decimals (0.5) and no thousands separators.",
+        "feeKept": "Some {coin} kept for the network fee."
       }
     },
     "txPreview": {

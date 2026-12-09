@@ -54,6 +54,7 @@ export function ValueView({
   decimals,
   amount,
   kinds,
+  compact = false,
 }: {
   field: AbiField | { value: AbiValue };
   locale: string;
@@ -63,8 +64,14 @@ export function ValueView({
   /** Show the number as a token amount. */
   amount?: AmountInfo | null;
   kinds?: AddressKinds;
+  /** Results table: long addresses, hashes and text shortened, the full value in the tooltip. */
+  compact?: boolean;
 }) {
   const value = field.value;
+  const shorten = (text: string, max: number) =>
+    compact && text.length > max
+      ? `${text.slice(0, Math.ceil(max / 2) - 1)}…${text.slice(-Math.floor(max / 2) + 1)}`
+      : text;
   switch (value.kind) {
     case "address": {
       const kind = kinds?.[value.value.toLowerCase()];
@@ -74,9 +81,10 @@ export function ValueView({
             href={localePath(locale as never, `/address/${value.value}`)}
             prefetch={false}
             dir="ltr"
+            title={compact ? value.value : undefined}
             className="technical break-all text-primary hover:underline"
           >
-            {value.value}
+            {shorten(value.value, 14)}
           </Link>
           {kind && (
             <span className="ms-1.5 text-xs text-muted-foreground">
@@ -113,11 +121,18 @@ export function ValueView({
     case "bool":
       return <span className="technical">{String(value.value)}</span>;
     case "string":
-      return <bdi className="break-all whitespace-pre-wrap">{value.value}</bdi>;
+      return (
+        <bdi
+          title={compact && value.value.length > 80 ? value.value : undefined}
+          className="break-all whitespace-pre-wrap"
+        >
+          {shorten(value.value, 80)}
+        </bdi>
+      );
     case "bytes":
       return (
-        <span dir="ltr" className="technical break-all">
-          {value.value}
+        <span dir="ltr" title={compact ? value.value : undefined} className="technical break-all">
+          {shorten(value.value, 22)}
         </span>
       );
     case "list":

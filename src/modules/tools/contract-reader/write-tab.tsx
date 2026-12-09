@@ -44,6 +44,9 @@ interface WriteTest {
   usage: { used: number; max: number | null } | null;
 }
 
+/** Gas assumed for "Max" before a test has measured the real call. */
+const TYPICAL_GAS = 150_000n;
+
 /** A test is used for sending only while it is this fresh; older ones are run again first. */
 const FRESH_MS = 30_000;
 
@@ -252,6 +255,8 @@ function WriteCard({
   const [args, setArgs] = useState<string[]>(() => fn.inputs.map(() => ""));
   const [unlimited, setUnlimited] = useState(false);
   const [value, setValue] = useState("");
+  /** "Max" kept some coin back for the network fee: say so under the field. */
+  const [feeKept, setFeeKept] = useState(false);
   const [bad, setBad] = useState<number | "value" | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -330,7 +335,13 @@ function WriteCard({
     if (!account || !wallet.actions) return onConnect();
     const balances = await wallet.actions.writeBalances(chain.id, account, target === "value" ? null : loaded.address);
     if (target === "value") {
-      if (balances.native) setValue(formatUnits(balances.native, chain.native.decimals, "en").replace(/,/g, ""));
+      if (!balances.native) return;
+      // Keep back the network fee: the tested gas (or a typical call's) × the current gas price × 1.5.
+      const gas = test?.test.gas ? BigInt(test.test.gas) : TYPICAL_GAS;
+      const reserve = balances.gasPrice ? (gas * BigInt(balances.gasPrice) * 3n) / 2n : 0n;
+      const left = BigInt(balances.native) - reserve;
+      setValue(formatUnits((left > 0n ? left : 0n).toString(), chain.native.decimals, "en").replace(/,/g, ""));
+      setFeeKept(reserve > 0n);
       return;
     }
     if (balances.token && token)
@@ -451,7 +462,10 @@ function WriteCard({
                   value={value}
                   aria-invalid={bad === "value" || undefined}
                   placeholder="0"
-                  onChange={(e) => setValue(e.target.value)}
+                  onChange={(e) => {
+                    setValue(e.target.value);
+                    setFeeKept(false);
+                  }}
                   className="technical h-10 min-w-0 flex-1 rounded-lg border border-input bg-card px-3 text-sm outline-none focus-visible:border-ring aria-invalid:border-critical"
                 />
                 <button
@@ -462,6 +476,9 @@ function WriteCard({
                   {w.max}
                 </button>
               </div>
+              {feeKept && (
+                <p className="mt-1 text-xs text-muted-foreground">{fill(w.feeKept, { coin: chain.native.symbol })}</p>
+              )}
               {bad === "value" && (
                 <p className="mt-1 text-sm text-critical">{value.includes(",") ? w.useDot : w.badInput}</p>
               )}

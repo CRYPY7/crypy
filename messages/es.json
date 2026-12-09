@@ -7929,7 +7929,13 @@
         "raw": "en bruto",
         "contractTag": "contrato",
         "walletTag": "billetera",
-        "noMatch": "Ninguna función coincide con esta búsqueda."
+        "noMatch": "Ninguna función coincide con esta búsqueda.",
+        "constants": "Constantes ({count})",
+        "copy": "Copiar valor",
+        "copied": "Copiado",
+        "refused": "No se puede leer: el contrato rechazó esta llamada.",
+        "adminOnly": "Solo el administrador del proxy puede leer esto.",
+        "fromSlot": "leído del almacenamiento del proxy"
       },
       "usage": {
         "title": "Tus lecturas de hoy",
@@ -8137,7 +8143,8 @@
           "changed": "La transacción cambió después de la prueba, así que no se envió nada. Vuelve a probar.",
           "testFailed": "La última prueba antes de enviar falló, así que no se abrió tu billetera."
         },
-        "useDot": "Usa un punto para los decimales (0.5) y sin separadores de miles."
+        "useDot": "Usa un punto para los decimales (0.5) y sin separadores de miles.",
+        "feeKept": "Se reserva algo de {coin} para la comisión de red."
       }
     },
     "txPreview": {

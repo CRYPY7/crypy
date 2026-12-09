@@ -7929,7 +7929,13 @@
         "raw": "bruto",
         "contractTag": "contrato",
         "walletTag": "carteira",
-        "noMatch": "Nenhuma função corresponde a esta busca."
+        "noMatch": "Nenhuma função corresponde a esta busca.",
+        "constants": "Constantes ({count})",
+        "copy": "Copiar valor",
+        "copied": "Copiado",
+        "refused": "Não é possível ler: o contrato recusou esta chamada.",
+        "adminOnly": "Só o administrador do proxy pode ler isto.",
+        "fromSlot": "lido do armazenamento do proxy"
       },
       "usage": {
         "title": "Suas leituras de hoje",
@@ -8137,7 +8143,8 @@
           "changed": "A transação mudou depois do teste, então nada foi enviado. Teste de novo.",
           "testFailed": "O último teste antes do envio falhou, então sua carteira não foi aberta."
         },
-        "useDot": "Use ponto para os decimais (0.5) e sem separador de milhar."
+        "useDot": "Use ponto para os decimais (0.5) e sem separador de milhar.",
+        "feeKept": "Um pouco de {coin} fica reservado para a taxa de rede."
       }
     },
     "txPreview": {

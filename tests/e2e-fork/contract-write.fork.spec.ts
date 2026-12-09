@@ -133,7 +133,15 @@ test("3. a failing test shows the decoded reason and blocks the send", async ({ 
 test("4. a payable call sends the coin value typed in BNB", async ({ page }) => {
   await openWithAbi(page, WBNB, wbnbAbi);
   const card = page.getByTestId("write-deposit");
-  await card.getByLabel(/BNB sent with it/).fill("0.5");
+  // "Max" keeps some BNB back for the network fee and says so.
+  const field = card.getByLabel(/BNB sent with it/);
+  await card.getByRole("button", { name: "Max" }).click();
+  await expect(card).toContainText("Some BNB kept for the network fee.");
+  const native = BigInt(await rpc<string>("eth_getBalance", [TEST_WALLET, "latest"]));
+  const typed = BigInt(Math.floor(Number(await field.inputValue()) * 1e6)) * 10n ** 12n;
+  expect(typed > 0n && typed < native).toBe(true);
+  await field.fill("0.5");
+  await expect(card).not.toContainText("Some BNB kept for the network fee.");
   const before = await balanceOf(WBNB, TEST_WALLET);
   const review = await testAndReview(page, card);
   await expect(review).toContainText("BNB sent with it");

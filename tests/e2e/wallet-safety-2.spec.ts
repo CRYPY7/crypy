@@ -165,6 +165,8 @@ test("Contract Reader loads verified functions, reads them, and writes nothing w
   await expect(page.getByTestId("read-totalSupply")).toContainText("52000000000000000");
   await expect(page.getByTestId("read-totalSupply")).toContainText("52,000,000,000");
   const balance = page.getByTestId("read-balanceOf");
+  // Functions with inputs are a collapsed, numbered list: open the row first.
+  await balance.locator("summary").click();
   await balance.getByRole("textbox").fill(VITALIK);
   await balance.getByRole("button", { name: "Read", exact: true }).click();
   await expect(balance).toContainText("1500000");

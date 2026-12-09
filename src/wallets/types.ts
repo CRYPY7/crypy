@@ -147,6 +147,8 @@ export interface WriteBalances {
   /** Smallest units; null when unreadable. */
   native: string | null;
   token: string | null;
+  /** The network's current gas price (wei), to keep some coin back for the fee. */
+  gasPrice: string | null;
 }
 
 /** The tested transaction plus what it was built from, so the runner can build it again and compare. */

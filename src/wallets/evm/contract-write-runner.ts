@@ -15,6 +15,7 @@ import {
   call,
   getBalance,
   getConnection,
+  getGasPrice,
   getTransactionCount,
   readContract,
   sendTransaction,
@@ -48,7 +49,7 @@ export async function writeBalances(
 ): Promise<WriteBalances> {
   const id = chainId as ChainId;
   const account = getAddress(owner);
-  const [native, held] = await Promise.all([
+  const [native, held, gasPrice] = await Promise.all([
     getBalance(config, { chainId: id, address: account })
       .then((b) => b.value.toString())
       .catch(() => null),
@@ -63,8 +64,11 @@ export async function writeBalances(
           .then((b) => b.toString())
           .catch(() => null)
       : Promise.resolve(null),
+    getGasPrice(config, { chainId: id })
+      .then((p) => p.toString())
+      .catch(() => null),
   ]);
-  return { native, token: held };
+  return { native, token: held, gasPrice };
 }
 
 export async function switchNetwork(config: Config, chainId: number): Promise<boolean> {

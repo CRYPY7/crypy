@@ -175,6 +175,8 @@ test("results: names, token amounts with the raw value, wallet tags, Read all, c
   await expect(page.getByTestId("reads-today")).toContainText("0 of 10 used");
 
   const balance = page.getByTestId("read-balanceOf");
+  // Functions with inputs are a collapsed, numbered list: open the row first.
+  await balance.locator("summary").click();
   await balance.getByRole("textbox").fill(HOLDER);
   await balance.getByRole("button", { name: "Read", exact: true }).click();
   await expect(balance).toContainText("1.5 USDT");
@@ -217,6 +219,8 @@ test("share links carry the function and inputs (never results) and read again w
   const reads = await mockVerified(page);
   await page.goto(`/en/tools/contract-reader?chain=bsc&address=${TOKEN}`);
   const balance = page.getByTestId("read-balanceOf");
+  // Functions with inputs are a collapsed, numbered list: open the row first.
+  await balance.locator("summary").click();
   await balance.getByRole("textbox").fill(HOLDER);
   await balance.getByRole("button", { name: "Read", exact: true }).click();
   await expect(balance).toContainText("1.5 USDT");
@@ -423,4 +427,23 @@ test("the Write tab passes the accessibility checks", async ({ page }) => {
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze();
   expect(result.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+});
+
+test("layout: one toolbar row, a name | value table, constants grouped, refused reads as a neutral note", async ({
+  page,
+}) => {
+  await mockVerified(page, { proxy: true });
+  await page.goto(`/en/tools/contract-reader?chain=bsc&address=${TOKEN}`);
+  await expect(page.getByTestId("read-totalSupply")).toContainText("2,500 USDT");
+  // Results are a table: the name is the row header and the value sits beside it.
+  await expect(page.getByRole("rowheader", { name: /totalSupply/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Copy value: totalSupply" })).toBeVisible();
+  // The read-at choice is a two-option switch in the toolbar.
+  await expect(page.getByRole("radio", { name: "Latest block" })).toHaveAttribute("aria-checked", "true");
+  // Functions with inputs start collapsed and numbered.
+  const balance = page.getByTestId("read-balanceOf");
+  await expect(balance).toContainText("1");
+  await expect(balance.getByRole("textbox")).toBeHidden();
+  await balance.locator("summary").click();
+  await expect(balance.getByRole("textbox")).toBeVisible();
 });

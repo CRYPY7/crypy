@@ -7929,7 +7929,13 @@
         "raw": "thô",
         "contractTag": "hợp đồng",
         "walletTag": "ví",
-        "noMatch": "Không có hàm nào khớp với tìm kiếm này."
+        "noMatch": "Không có hàm nào khớp với tìm kiếm này.",
+        "constants": "Hằng số ({count})",
+        "copy": "Sao chép giá trị",
+        "copied": "Đã sao chép",
+        "refused": "Không đọc được: hợp đồng đã từ chối lệnh gọi này.",
+        "adminOnly": "Chỉ quản trị viên của proxy mới đọc được giá trị này.",
+        "fromSlot": "đọc từ bộ nhớ của proxy"
       },
       "usage": {
         "title": "Lượt đọc hôm nay",
@@ -8137,7 +8143,8 @@
           "changed": "Giao dịch đã thay đổi sau bài thử nên không có gì được gửi. Hãy thử lại.",
           "testFailed": "Bài thử cuối cùng trước khi gửi đã thất bại nên ví của bạn không được mở."
         },
-        "useDot": "Dùng dấu chấm cho phần thập phân (0.5) và không dùng dấu phân cách hàng nghìn."
+        "useDot": "Dùng dấu chấm cho phần thập phân (0.5) và không dùng dấu phân cách hàng nghìn.",
+        "feeKept": "Giữ lại một ít {coin} cho phí mạng."
       }
     },
     "txPreview": {

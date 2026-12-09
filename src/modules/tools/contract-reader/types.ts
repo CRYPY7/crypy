@@ -113,6 +113,13 @@ export interface ContractReaderStrings {
     contractTag: string;
     walletTag: string;
     noMatch: string;
+    /** {count} */
+    constants: string;
+    copy: string;
+    copied: string;
+    refused: string;
+    adminOnly: string;
+    fromSlot: string;
   };
   usage: {
     title: string;
@@ -242,6 +249,7 @@ export interface WriteStrings {
   panic: string;
   badInput: string;
   useDot: string;
+  feeKept: string;
   changedAfterTest: string;
   /** {max} */
   noTests: string;

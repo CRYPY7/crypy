@@ -18,7 +18,7 @@ export default async function Page() {
   const tool = getTool(ID);
   if (!tool || !isLocale(locale)) notFound();
   return (
-    <ToolPage tool={tool} locale={locale}>
+    <ToolPage tool={tool} locale={locale} wide>
       <Workspace locale={locale} />
     </ToolPage>
   );
