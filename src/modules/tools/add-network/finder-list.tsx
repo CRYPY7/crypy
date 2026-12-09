@@ -34,14 +34,11 @@ export default function FinderList({ s, add, copy, supported, listDate, locale }
   const [list, setList] = useState<ChainEntry[] | null>(null);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const [text, setText] = useState(() =>
-    typeof window === "undefined" ? "" : chainLinkParams(window.location.search).text,
-  );
+  // Rendered in the browser only (finder.tsx), so the address bar can be read straight away.
+  const [text, setText] = useState(() => chainLinkParams(window.location.search).text);
   const [filter, setFilter] = useState<ChainFilter>("all");
   const [testnets, setTestnets] = useState(false);
-  const [open, setOpen] = useState<number | null>(() =>
-    typeof window === "undefined" ? null : chainLinkParams(window.location.search).chain,
-  );
+  const [open, setOpen] = useState<number | null>(() => chainLinkParams(window.location.search).chain);
   const [shown, setShown] = useState(PAGE);
   const { state } = useWallet();
   const supportedById = useMemo(() => new Map(supported.map((n) => [n.id, n])), [supported]);
