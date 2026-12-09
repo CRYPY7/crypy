@@ -44,7 +44,10 @@ describe.skipIf(!live)("contract reader (live)", () => {
     const found = await contractAbi(bsc, USDT_BSC);
     expect(found).toMatchObject({ status: "verified", proxy: null });
     if (found.status === "verified") expect(found.abi.functions.filter(isRead).length).toBeGreaterThan(5);
-    expect(await contractAbi(bsc, "0x000000000000000000000000000000000000dEaD")).toMatchObject({ status: "not-verified", proxy: null });
+    expect(await contractAbi(bsc, "0x000000000000000000000000000000000000dEaD")).toMatchObject({
+      status: "not-verified",
+      proxy: null,
+    });
   }, 30_000);
 
   it("resolves vitalik.eth both ways", async () => {

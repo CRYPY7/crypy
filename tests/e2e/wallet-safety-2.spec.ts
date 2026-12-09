@@ -134,6 +134,8 @@ test("Contract Reader loads verified functions, reads them, and never offers to 
   const reads: unknown[] = [];
   await page.route("**/api/v1/contract/abi**", (route) => route.fulfill({ json: abiAnswer }));
   await page.route("**/api/v1/contract/read", async (route) => {
+    if (route.request().method() === "GET")
+      return route.fulfill({ json: { ok: true, data: { usage: { used: 0, max: 10 } }, meta: { sources: [] } } });
     const body = route.request().postDataJSON() as { calls: { signature: string; args: string[] }[] };
     reads.push(body);
     const value: Record<string, string> = {
@@ -157,20 +159,23 @@ test("Contract Reader loads verified functions, reads them, and never offers to 
   });
   await page.goto(`/en/tools/contract-reader?chain=ethereum&address=${USDC}`);
   await expect(page.getByTestId("contract-summary")).toContainText("FiatTokenProxy");
-  await expect(page.getByTestId("contract-summary")).toContainText("Proxy: the code that runs is FiatTokenV2_2");
+  await expect(page.getByTestId("implementation-note")).toContainText(
+    "Functions come from the current implementation FiatTokenV2_2",
+  );
   await expect(page.getByTestId("read-totalSupply")).toContainText("52000000000000000");
   await expect(page.getByTestId("read-totalSupply")).toContainText("52,000,000,000");
   const balance = page.getByTestId("read-balanceOf");
   await balance.getByRole("textbox").fill(VITALIK);
-  await balance.getByRole("button", { name: "Read" }).click();
+  await balance.getByRole("button", { name: "Read", exact: true }).click();
   await expect(balance).toContainText("1500000");
   expect(reads).toHaveLength(2);
+  expect(reads[0]).toMatchObject({ auto: true });
   expect(reads[1]).toEqual({
     chain: "ethereum",
     address: USDC,
     calls: [{ signature: "balanceOf(address)", args: [VITALIK] }],
   });
-  await expect(page.getByText("Write functions (1)")).toBeVisible();
+  await expect(page.getByRole("tab", { name: /Write \(1\)/ })).toBeVisible();
   await expect(page.getByRole("button", { name: /^transfer/ })).toHaveCount(0);
 });
 
