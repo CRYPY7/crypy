@@ -1,6 +1,6 @@
 # CRYPY — Progress
 
-Last updated: 2026-12-08
+Last updated: 2026-12-09
 
 ## Milestones
 
@@ -71,6 +71,41 @@ Last updated: 2026-12-08
 | Token Creator and Token Lock TC-2 (Base, Arbitrum)       | 🟡 Prepared 2026-12-06 (local): hidden until deployed; fees await the owner; Polygon blocked by the fee cap         |
 | Tron support step 1 (X-22), read-only                    | 🟡 Built 2026-12-08 on branch `tron-step1` (local, not pushed): address, tx, token, approvals, search               |
 
+## Site health fixes 2026-12-09 (branch `main`, local, not pushed)
+
+The admin Site health page showed: memory 9% free (5% once), the alerts checker, Telegram bot and token price refresh
+failing once each, Ethereum wallet activity "having problems" (Alchemy daily budget used), Telegram alerts off, and one
+failed payment. Three commits:
+
+- **063c60c Server memory.** Expired answers in `memoCache` (GoPlus, Sourcify, Etherscan, holders, …) and readings kept
+  in `freshOrSaved` are now swept out once a minute; before, they stayed until their key came back or the cache was
+  full (up to 5,000 entries each). Every process (website instances, worker) reports its own memory each minute; the
+  Memory check now says which process holds it and warns when a second website instance is still running. The worker
+  service runs with a 384 MB JavaScript heap (`app-unit.sh`; Node's default on 2 GB is about 512 MB). Not measured on
+  the server: the per-process numbers will show after deploy whether the 2 GB droplet is enough.
+- **aeddc09 Alerts.** Cause of the three failures: an update handed the background work from the worker service to the
+  idle website instance and back. That instance's job heartbeats were days old ("hasn't run recently") and its Telegram
+  read overlapped the old worker's ("another server reads this bot's messages"). `update.sh` now leaves the work with a
+  running worker service until its restart; a process that takes over restarts its heartbeats; a Telegram conflict counts
+  only after 2 minutes (retry every 15 s until then). "Telegram alerts to you: Off" is not a fault: the admin wallet has
+  no Telegram linked on the live site (owner step).
+- **e66f1e5 Wallet activity.** Activity transfer lists (`alchemy_getAssetTransfers`, the largest Alchemy cost) may use at
+  most 30% of the day's Alchemy units (`ALCHEMY_HISTORY_SHARE`, counted as `alchemy:history` in provider_usage, shown in
+  the admin Alchemy line). Past it, or when Alchemy fails, Ethereum history comes from backup explorers
+  (`explorer-history.ts`): Blockscout with a free key (new optional `BLOCKSCOUT_API_KEY`), Etherscan with
+  `ETHERSCAN_API_KEY`, then keyless Blockscout (measured: about 10 calls per half hour, so it rests after a 429). Other
+  networks still fall back to recent activity. Free, limited level unchanged; API cost: free (5 explorer calls a page).
+  Not tested live: the keyed Blockscout URL (`api.blockscout.com/v2/api?chain_id=1`, from Blockscout's docs) and Etherscan
+  (no key on the PC). Keyless Blockscout was tested live (first page of a large wallet, 49 transfers).
+- **Failed payment (2026-12-03, pro-month, "failed (reverted)"):** the transaction was reverted on-chain, so no USDT
+  moved, $0 was credited and no Pro was granted; the payer lost only the network gas. The same wallet paid successfully
+  on 2026-12-06. Nothing to refund.
+
+Owner steps: add free keys
+`BLOCKSCOUT_API_KEY` (dev.blockscout.com) and/or `ETHERSCAN_API_KEY` to the server's `.env.local`, push, run `update.sh`; link Telegram on the
+Watchlist page with the admin wallet. If the Memory check still shows under 15% free with the per-process numbers, resize
+the droplet to 4 GB.
+
 ## BNB Chain launch: Token Creator, Token Lock and Liquidity Manager live 2026-12-08 (branch `next-features`, local, not pushed)
 
 The owner deployed the four contracts on BNB Chain mainnet from a single-use deployer
@@ -123,6 +158,7 @@ the Token Creator guide indexable. Unit and e2e tests updated to the live state.
 **Verification labels, Sourcify and BscScan (same day):** every "Verified" now says where. "Verified on Sourcify" (linked to the token's Sourcify page) appears in My tokens, the result page, the compact list, the trust badge and the create page texts, in 7 languages. BscScan is shown separately, and CRYPY says "Verified on BscScan" only after Etherscan API V2's getsourcecode shows the source. A submission's "Pass" or "Already verified" is not enough. With explorer verification off, the result page says "Not checked by CRYPY" for BscScan and links its Code tab. When verification is switched on, the worker queues the tokens created while it was off (the 4 existing ones). A token is given up only after 24 hours and at least 12 attempts. The submission path is unchanged and now tested: chainid 56, both templates, constructor arguments rebuilt from the factory call. New: `node scripts/verify-explorer-contracts.mjs` verifies the 4 BNB Chain contracts on BscScan with `forge verify-contract` in one command. It reads the compiler, contract name and constructor arguments from Sourcify and skips contracts already verified. The dry run found all 4 on Sourcify; see MAINNET-LAUNCH.md, section 7a. To switch it on, set `ETHERSCAN_API_KEY` and `TOKEN_CREATOR_EXPLORER_VERIFY=on` in `.env.local`. Tests: `tests/unit/token-creator-explorer-verify.test.ts` (7).
 
 **Overnight test sweep, 2026-12-08 (branch next-features, local only, not pushed):** I tested every feature end to end, starting with the Token Creator, Liquidity and Token Lock, using real transactions on a local copy of BNB Chain. The copy is an anvil fork of mainnet, so no real funds and no real chain were used. A test wallet is injected into the browser, and anvil signs for its own public development account, so no key was handled. New command: `pnpm test:e2e:fork`. It needs Foundry's `anvil`. Bugs found and fixed, one commit and one test each:
+
 - `4ccfc60`: the first liquidity into a new pool always failed with "unreachable". The LP balance read now treats "no pool contract yet" as 0 LP tokens.
 - `96558a5`: on the result page, "Lock the liquidity" never ticked after the LP tokens were locked. It now reads the lock contract's `totalLocked` for the pool.
 - `6cd4eeb`: when the chosen network didn't answer, the approvals page showed "not checked" and, right under it, "No approvals found on ." with an empty network name. Now only "not checked" shows, with "Try again".
@@ -137,11 +173,13 @@ the Token Creator guide indexable. Unit and e2e tests updated to the live state.
 Results: unit 1389 passed (178 skipped). Normal e2e on all pages with live data: 650 passed, 36 skipped, 0 failed. Fork e2e: 10 passed. Typecheck, lint and build are clean; CSS is 84,478 bytes (limit 84,480).
 
 Noticed, not changed:
+
 - anvil's public development account (`0xf39F…2266`) carries a real EIP-7702 delegation on BNB Chain mainnet. The approvals page rightly warns about it.
 - On a fork, per-token balance reads are too slow, so balances show as unreadable there. The normal suite covers them on the live chains.
 - After a lock is made longer, the page shows the new date within about a minute, as its message says.
 
 **Contract Reader upgrade, Steps 1 and 2, 2026-12-08 (branch next-features, local only, not pushed; approved design):**
+
 - `79d3fe3`: ABI from Sourcify first, then Etherscan V2 (one key, every chain; saved 1 day). Proxy types: EIP-1967, beacon, EIP-1822, old ZeppelinOS, EIP-1167 clones and diamonds (up to 30 facets), each linking to its implementation.
 - `44ae0d1`: reads a day: visitors 10, signed-in 25, Pro unlimited. Loading a contract and the automatic no-input reads don't count. A "Your reads today" counter. A failed limit check still allows the read and logs it. Pro: 200 past-block reads a day and full event search. The admin view gets a "Contract Reader use" table: loads, reads, past reads and event searches per chain and day. It holds counts only, no personal data.
 - `334f8f0`: APIs.
@@ -160,23 +198,25 @@ Noticed, not changed:
 - `dd63f8f`: texts in the 7 languages. `a0c383e`: tests: unit tests for the read route's limits, selectors, events, the metric and share links; a new e2e spec, `contract-reader.spec.ts`.
 
 Results:
+
 - Unit: 1418 passed, 178 skipped.
 - e2e (contract reader, wallet-safety-2, a11y, mobile-390, foundation): all passed. CSS is 84,478 bytes.
 - Typecheck, lint and build are clean.
 - Live tests through the local server:
 
-| Contract | Result |
-| --- | --- |
-| USDT (BNB Chain) | All parts work |
-| USDC (Ethereum) | ZeppelinOS proxy → FiatTokenV2_2, last upgrade Jan 2024 |
-| LINK on Arbitrum | Beacon proxy → StandardArbERC20 |
-| Aavegotchi (Polygon) | Diamond; facetAddresses read |
-| Yearn V3 vault | EIP-1167 clone → YearnV3Vault |
+| Contract                     | Result                                                                    |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| USDT (BNB Chain)             | All parts work                                                            |
+| USDC (Ethereum)              | ZeppelinOS proxy → FiatTokenV2_2, last upgrade Jan 2024                   |
+| LINK on Arbitrum             | Beacon proxy → StandardArbERC20                                           |
+| Aavegotchi (Polygon)         | Diamond; facetAddresses read                                              |
+| Yearn V3 vault               | EIP-1167 clone → YearnV3Vault                                             |
 | Unverified Ethereum contract | 11 of 11 functions named; a guessed `cache()` read returned the raw value |
 
 Not tested live: a contract verified on BscScan only. This machine has no Etherscan key, so the explorer path shows "unknown" here; it is covered by unit tests and works with the server key.
 
 **Contract Reader Step 3, write from your wallet, 2026-12-09 (branch next-features, local only, not pushed; approved design):**
+
 - `2c05ff9`: the rules.
   - Risk chips: Normal, Gives access (approve, setApprovalForAll, permit), Can't be undone (ownership, upgrades, roles, diamondCut).
   - Amounts are typed in token units, and the raw value is shown. A comma is refused, so "0,01" can never send 100 times more.
@@ -207,15 +247,17 @@ Not tested live: a contract verified on BscScan only. This machine has no Ethers
   - access-check cost (cache, fewer probes);
   - contract text through sanitizeTokenText;
   - grantRole and the whole-supply approvals.
-  Left as is: "Max" on a payable value fills the whole balance, so the wallet reports too little for gas.
+    Left as is: "Max" on a payable value fills the whole balance, so the wallet reports too little for gas.
 
 Results:
+
 - Unit: 1432 passed, 178 skipped.
 - e2e (contract reader, wallet-safety-2, foundation, a11y, mobile-390): 201 passed, 1 skipped.
 - Fork: 7 passed.
 - Typecheck, lint and build are clean. CSS is 84,478 bytes.
 
 **Contract Reader layout polish, 2026-12-09 (branch next-features, local only, not pushed):** `fe21173`.
+
 - The page uses the full content width. The toolbar is one row: find, a Latest / Past block switch, Read all, Share result.
 - Results are a compact name | value table with types, copy buttons and shortened long values; the full value shows on hover.
 - bytes32 constants are grouped under a collapsed "Constants (n)".
@@ -225,12 +267,14 @@ Results:
 - Results: unit 1432 passed; e2e 203 passed; fork 7 passed. CSS is unchanged at 84,478 bytes.
 
 **Plan and usage as a Pro dashboard (2026-12-09, branch next-features):** /account now opens with a full-width plan card (Pro: "Active until", days left with a bar drawn only from real Pro payments, "Doesn't renew automatically", Add more time, What Pro includes; free: Free plan, Upgrade to Pro and 3 benefits; expired Pro: when it ended and Renew Pro).
+
 - "Today": a tile per daily-limited feature with a meter (used / limit, "No limit" or "Pro only") plus scan credits, and the reset time shown once. Every number comes from usage_counts through GET /api/v1/usage (`usedTodayMany`, one query); a counter that can't be read is left out, never shown as 0. Portfolio history and P&L have no daily counter, so they have no tile.
 - Pro tools grid (8 links), Alerts and connections (Telegram, browser notifications, watched items, active alerts, from the existing stores), Your limits beside it.
 - Recent activity with type icons, relative time (full date on hover) and Show more after 10 rows; Payments with right-aligned amounts, chain icons, quiet Transaction/Receipt buttons, Total paid and an invoice note.
 - Tiles 4 / 2 columns, tables scroll in their box on phones. 7 languages. Tests: unit plan-today.test.ts; e2e account-dashboard.spec.ts (Pro, free, expired Pro, test data via page.route) and pro.spec.ts updated.
 
 **Header search on every page and a new homepage (2026-12-09, branch next-features):**
+
 - One search box in the header on every page (the homepage too), with Ctrl/⌘+K. As you type, a suggestions list opens: "Go to" for an address, name.eth or transaction hash; "Tools" matched by name, question, description and synonyms (`src/config/tool-keywords.ts`: revoke → Approval Checker, honeypot → Token Security Scanner, create token → Token Creator, lock → Token and LP Lock, gas, abi…); "Learn" guides; and recent searches (this browser only) when the box is empty. Combobox/listbox ARIA, arrow keys, Enter, Escape. Text that is not an address opens the best tool on Enter.
 - Phones and tablets: a search button in the header opens the search sheet (the former All tools dialog, now with the same suggestions). The matcher and list load on first use; the tool list is shared with the dialog, so it isn't sent twice.
 - Homepage, top to bottom: hero with the big search, example chips and networks; recently viewed; a 4-item trust strip; "What do you want to do?" (6 tasks, 3 × 2); "Launch a token safely" (Token Creator, Token and LP Lock, Liquidity Manager as steps 1–3, BNB Chain fees, "Contracts verified on Sourcify" only while the factory is live, "Independently audited" only when an audit report is configured); Popular tools (8, ordered by visitor_outcomes counts of the last 30 days once at least 200 requests are counted, else a fixed list; cached hourly); the gas line; All 44 tools with category chips, collapsed to 12 with Show all; Free and Pro; 3 guides and 4 common questions. JSON-LD: WebSite with SearchAction, Organization, and FAQPage.
@@ -238,6 +282,7 @@ Results:
 - Tests: unit `search-palette.test.ts` (matcher, synonyms, groups, entity detection, popular ranking); e2e `search-home.spec.ts` (Ctrl+K, synonyms, arrow keys, recent searches, address "Go to", empty state, phone sheet, homepage sections, heading order, structured data). foundation, layout, address, wallet-safety-2 and a11y specs updated for the combobox. CSS 84,257 bytes.
 
 **Website Safety Check: clearer results (2026-12-09, branch next-features):**
+
 - Verdict at the top with one next step: red for a blocklist hit ("Check my approvals"); amber for a look-alike name, free hosting or a domain under 30 days old; neutral when no list knows the site ("Check a token or contract instead"); "Known real site" for MetaMask's list of real sites, never "safe".
 - Look-alike explainer: this site and the real site side by side with the differing letters highlighted, the trick named (two letters swapped, one left out, added or changed), a link to the real site, and the xn-- explanation for letters from other alphabets (`src/lib/site-check/lookalike.ts`, unit-tested).
 - "What was checked" table, one row per source with a status chip and the list copy date: MetaMask blocklist, MetaMask list of real sites, ScamSniffer (7-day lag as a footnote), CRYPY's name checks, and domain age. Shared `ResultVerdict` and `SourcesTable` components in `modules/tools/shared/result.tsx` for other checking tools.
@@ -246,6 +291,7 @@ Results:
 - Tests: unit `site-lookalike.test.ts`; e2e `site-check.spec.ts` (blocked, look-alike, unknown and known verdicts, share link, axe). 7 languages.
 
 **Portfolio: faster history and P&L, P&L fixes, new layout (2026-12-09, branch next-features):**
+
 - Speed: the day-to-block search now starts from one database query, searches missing days 6 at a time (each one starting from its neighbours' blocks), and a worker job fills in the last 366 days every 10 minutes (free block-header reads). Daily prices: newest day first, then 4 days at a time. Each wallet's closing balances per past day are saved in a new table `wallet_day_balances` (migration 0019). The wallet is stored only as a hash, and rows are kept 120 days. Past days are read once; after that only today, missing days and newly held tokens are read.
 - Owner's wallet, cold database, before → after:
   - History 7d: 11–20 s → 4–6 s.
@@ -286,6 +332,7 @@ Results:
 **Add Network: every EVM network, searchable, with node checks (task 7, 2026-12-09, branch next-features, local).** The Add Network page now lists 2,271 EVM networks from the public chain list ethereum-lists/chains (MIT licence; notice in `public/data/evm-chains.LICENSE.txt`, credit line on the pages). The list is a snapshot in the repository, refreshed by `node scripts/refresh-evm-chains.mjs` (review the diff before committing); filters in `src/lib/chainlist/build.ts`: deprecated and red-flagged chains dropped, only https nodes without `${KEY}` placeholders, logins or private hosts, an https explorer required, all text cleaned. The full list (705 KB, 110 KB gzipped) loads only when the page opens; the 50 popular networks are bundled with the server. Layout: Popular tiles, then search (name, coin or chain ID; "56" finds BNB Chain first), filter chips (All, Popular, Supported by CRYPY, Mainnets, Testnets, Layer 2), "Show testnets", result count, "Connected to: X", 50 rows a page, a row opens its details in place (copyable facts, explorers, nodes). CRYPY's 8 networks are marked "Supported by CRYPY"; others say "From the public chain list. CRYPY's tools don't cover this network yet." Before adding, each node is checked by `POST /api/v1/rpc-health` from CRYPY's server (eth_chainId must match, latest block age, speed; kept a minute; only nodes in the bundled list or CRYPY's own are ever contacted, private addresses refused, 30 requests a minute). It runs on the server because the site's content security policy only lets the browser reach a few fixed nodes; the page says speed is measured from our server. The fastest working node is picked; a node with the wrong chain ID can't be picked and adding is blocked when none answers correctly. `?search=` and `?chain=56` links fill the search or open a network and never add. New pages for the 50 popular networks: `/tools/add-network/<slug>` ("Add BNB Chain to MetaMask"), in the sitemap. Wallet: `addNetwork(chainId, chain?)` now accepts a checked custom network. 7 languages. Cost: free (public nodes, no keys). Checks: typecheck, lint, unit (1,485 passed), build, e2e (add-network, a11y, foundation, seo, seo-pages, languages, launch-polish, wallet-safety-2) passed.
 
 **Top holders for big tokens (task 8, 2026-12-09, branch next-features, local).** The token page's Top holders card no longer stops at "more than 150,000 transfers". The source is picked in this order, and each list says where it came from:
+
 1. CRYPY's own Holder Snapshot, for tokens it can replay.
 2. GoPlus's list of the largest holders, for tokens with more holders than the snapshot's transfer limit, for tokens already known to be too big (saved as `holders-too-big` after a snapshot stopped at the limit), and for any snapshot that can't run (too many transfers, budget, busy, daily limit, error). GoPlus's list reuses the same cached GoPlus answer the security check reads; answers saved before this change are asked again once. Every balance, the supply and the account types are then read on-chain at one block. It is free and never uses a daily snapshot. The list shows "Top N holders, source GoPlus, list updated <time>. Balances read on-chain at block N".
 3. If neither is available, a calm note links to the explorer's holder page, plus Holder Snapshot at a chosen block when the token isn't too big.
@@ -301,6 +348,7 @@ Live check: CAKE on BNB Chain showed 9 holders, top 9 at 97.3% (94.5% is the bur
 Checks: typecheck, lint, unit (1,498 passed) and build passed. e2e (top-holders: CAKE and USDT live, the switch after a too-many snapshot, the explorer note; token-security, holder-snapshot, plan-limits, foundation) passed.
 
 **Holder Snapshot: estimate first, big tokens, progress, cancel, resume, airdrop list (task 8b, 2026-12-09, branch next-features, local).**
+
 - Estimate first. Before anything is counted, two small Alchemy reads (the first transfer, and the newest 1,000 transfers before the block) give the transfer count: exact when the history fits in one page, otherwise the recent rate stretched over the token's life (`src/lib/holder-snapshot/estimate.ts`). Rough estimates get 1.5x the 150,000 limit before a token counts as too big. The estimate waits at most 8 s and is cached 10 minutes. An exact "too big" is saved (`holders-too-big`).
 - Small tokens: the full snapshot as before, now with a progress bar and the time left (from the estimate and the read speed), and a Cancel button.
 - Big tokens, "now": GoPlus's list of the largest holders with every balance read on-chain (the task 8 service), labelled "Largest holders (from GoPlus, balances checked on-chain)". Free, no daily snapshot. On BNB Chain USDT it shows within 10 s.
@@ -342,6 +390,7 @@ The audit is in `docs/SEO-AUDIT.md`: a crawl of 390 pages of the production buil
   - The other sitemap tests read through `tests/e2e/sitemap-urls.ts`.
 
 **Not done:**
+
 - Lighthouse: the install was blocked by this machine's permission settings and the owner didn't ask for it, so the speed table uses Chromium's own measurements.
 
 All 7 languages indexed (owner decision 2026-12-09, in the thread): es, pt-BR, ru, tr, vi and zh-CN are now "complete" in `src/i18n/locales.ts`. They are indexable, in the sitemap index and hreflang, and picked from the browser's language unless the visitor chose one (the NEXT_LOCALE cookie wins). About 60 titles and descriptions that were too long in those languages were shortened. The SEO test now checks every page in all 7 languages, with titles unique per language and Chinese measured by display width (at least 80, about 40 characters).
