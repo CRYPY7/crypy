@@ -173,7 +173,8 @@
       "audited": "Auditado de forma independente",
       "fees": "Taxas na BNB Chain: {create} BNB para criar um token, {lock} BNB para bloquear. Membros Pro pagam metade.",
       "learn": "Como criar um token com segurança",
-      "learnLock": "Como funcionam os bloqueios de liquidez"
+      "learnLock": "Como funcionam os bloqueios de liquidez",
+      "verifiedBoth": "Contratos verificados no Sourcify e no BscScan"
     },
     "popular": {
       "title": "Ferramentas populares"

@@ -173,7 +173,8 @@
       "audited": "已通过独立审计",
       "fees": "BNB Chain 费用：创建代币 {create} BNB，锁定 {lock} BNB。Pro 会员支付一半。",
       "learn": "如何安全地创建代币",
-      "learnLock": "流动性锁定如何运作"
+      "learnLock": "流动性锁定如何运作",
+      "verifiedBoth": "合约已在 Sourcify 和 BscScan 验证"
     },
     "popular": {
       "title": "热门工具"

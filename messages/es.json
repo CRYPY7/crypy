@@ -173,7 +173,8 @@
       "audited": "Auditado de forma independiente",
       "fees": "Comisiones en BNB Chain: {create} BNB por crear un token, {lock} BNB por bloquear. Los miembros Pro pagan la mitad.",
       "learn": "Cómo crear un token de forma segura",
-      "learnLock": "Cómo funcionan los bloqueos de liquidez"
+      "learnLock": "Cómo funcionan los bloqueos de liquidez",
+      "verifiedBoth": "Contratos verificados en Sourcify y BscScan"
     },
     "popular": {
       "title": "Herramientas populares"

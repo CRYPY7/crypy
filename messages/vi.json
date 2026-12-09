@@ -173,7 +173,8 @@
       "audited": "Đã được kiểm toán độc lập",
       "fees": "Phí trên BNB Chain: {create} BNB để tạo token, {lock} BNB để khóa. Thành viên Pro trả một nửa.",
       "learn": "Cách tạo token an toàn",
-      "learnLock": "Khóa thanh khoản hoạt động thế nào"
+      "learnLock": "Khóa thanh khoản hoạt động thế nào",
+      "verifiedBoth": "Hợp đồng đã được xác minh trên Sourcify và BscScan"
     },
     "popular": {
       "title": "Công cụ phổ biến"

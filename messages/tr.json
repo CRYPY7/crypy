@@ -173,7 +173,8 @@
       "audited": "Bağımsız olarak denetlendi",
       "fees": "BNB Chain ücretleri: token oluşturmak {create} BNB, kilitlemek {lock} BNB. Pro üyeler yarısını öder.",
       "learn": "Güvenle token nasıl oluşturulur",
-      "learnLock": "Likidite kilitleri nasıl çalışır"
+      "learnLock": "Likidite kilitleri nasıl çalışır",
+      "verifiedBoth": "Sözleşmeler Sourcify ve BscScan'de doğrulandı"
     },
     "popular": {
       "title": "Popüler araçlar"

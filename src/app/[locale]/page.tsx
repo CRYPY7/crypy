@@ -26,6 +26,7 @@ import { TOKEN_CREATOR_AUDITS, TOKEN_CREATOR_FEES, tcToolStatus } from "@/config
 import { PRODUCTS } from "@/lib/plans/plans";
 import { rankPopular } from "@/lib/home/popular";
 import { popularSummaries } from "@/server/outcomes/popular";
+import { platformVerifiedOnBscScan } from "@/server/token-creator/explorer-badge";
 import { cn } from "@/lib/utils";
 
 const goalStyle: Record<string, string> = {
@@ -237,10 +238,9 @@ export default async function HomePage() {
               </div>
               <div className="flex flex-wrap gap-2 text-sm">
                 {factoryLive && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-low/10 px-2.5 py-0.5 font-medium text-low">
-                    <BadgeCheck className="size-4" aria-hidden="true" />
-                    {t("home.launch.verified")}
-                  </span>
+                  <Suspense fallback={<VerifiedBadge text={t("home.launch.verified")} />}>
+                    <ExplorerVerifiedBadge sourcify={t("home.launch.verified")} both={t("home.launch.verifiedBoth")} />
+                  </Suspense>
                 )}
                 {TOKEN_CREATOR_AUDITS.length > 0 && (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-low/10 px-2.5 py-0.5 font-medium text-low">
@@ -456,5 +456,19 @@ function PopularTiles({ tools }: { tools: ToolView[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** "Verified on Sourcify and BscScan" only when a cached BscScan check confirms all four contracts. */
+async function ExplorerVerifiedBadge({ sourcify, both }: { sourcify: string; both: string }) {
+  return <VerifiedBadge text={(await platformVerifiedOnBscScan()) ? both : sourcify} />;
+}
+
+function VerifiedBadge({ text }: { text: string }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-low/10 px-2.5 py-0.5 font-medium text-low">
+      <BadgeCheck className="size-4" aria-hidden="true" />
+      {text}
+    </span>
   );
 }
