@@ -11,6 +11,9 @@
  *    leave at their average cost, with no profit or loss.
  *  - Realized = what a sale brought − the average cost of the amount sold. A sale of more than was known to be held
  *    has an unknown cost and is not added up.
+ *  - Not swaps (task 6): adding or taking back liquidity (a pool token minted to the wallet, or sent back to its own
+ *    pool contract or burned) and new tokens minted to the wallet (Token Creator) are kept apart, with no profit or
+ *    loss: what goes in leaves at its average cost, what comes back joins at that day's price.
  */
 import { lastClosedDays } from "@/lib/prices/days";
 
@@ -61,7 +64,15 @@ export interface PnlRow {
   realized: number;
   /** Some sales had no known cost (sold more than was known to be held, or unpriced buys): not in `realized`. */
   costUnknown: boolean;
+  /** Some swap sides of this token had no price that day ("No price" on the page). */
+  unpriced: boolean;
   swaps: number;
+  /** Put into pools and taken back (liquidity moves, no profit or loss). */
+  liquidityIn: number;
+  liquidityOut: number;
+  liquidityTxs: number;
+  /** New tokens minted to the wallet (token creation). */
+  minted: number;
 }
 
 export interface ChainPnl {
@@ -75,6 +86,32 @@ export interface ChainPnl {
   unpricedLegs: number;
   /** Some transfers or tokens may be missing (the transfer list or the token list was cut off). */
   partial: boolean;
+  /** Transactions kept out of the swaps: liquidity added or taken back, and new tokens minted. */
+  liquidityTxs: number;
+  mints: number;
+}
+
+export const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
+const LP_SYMBOL = /(^|[-_ ])(LP|UNI-V2|SLP|CAKE-LP|PCS-LP)$|-LP$/i;
+
+/**
+ * What a transaction is, from the wallet's own transfers in it (task 6): a swap, a liquidity move (a pool token
+ * minted to the wallet for tokens sent to that pool, or a pool token sent back to its pool / burned for tokens), a
+ * mint of new tokens (Token Creator: a fee out, new tokens from the zero address), or other transfers.
+ */
+export function classifyTx(legs: readonly Leg[], own: ReadonlySet<string>): "swap" | "liquidity" | "mint" | "transfer" {
+  const outs = legs.filter((l) => l.direction === "out" && !own.has(l.counterparty));
+  const ins = legs.filter((l) => l.direction === "in" && !own.has(l.counterparty));
+  const minted = ins.filter((l) => l.counterparty === ZERO_ADDRESS);
+  if (minted.length > 0) {
+    const intoPool = outs.some((o) => minted.some((m) => o.counterparty === m.token));
+    if (intoPool || minted.some((m) => LP_SYMBOL.test(m.symbol))) return outs.length > 0 ? "liquidity" : "mint";
+    return "mint";
+  }
+  const backToPool = outs.filter((o) => o.counterparty === o.token || o.counterparty === ZERO_ADDRESS);
+  if (backToPool.length > 0 && ins.length > 0) return "liquidity";
+  if (outs.length > 0 && ins.length > 0 && outs.some((o) => ins.some((i) => i.token !== o.token))) return "swap";
+  return "transfer";
 }
 
 /** A raw amount as a number of whole tokens (8 significant decimals kept exactly before the division). */
@@ -138,7 +175,12 @@ export function computeRealized(input: RealizedInput): ChainPnl & { pending: boo
         sent: 0,
         realized: 0,
         costUnknown: false,
+        unpriced: false,
         swaps: 0,
+        liquidityIn: 0,
+        liquidityOut: 0,
+        liquidityTxs: 0,
+        minted: 0,
       };
       rows.set(token, r);
     }
@@ -186,6 +228,8 @@ export function computeRealized(input: RealizedInput): ChainPnl & { pending: boo
 
   let swaps = 0;
   let unpricedLegs = 0;
+  let liquidityTxs = 0;
+  let mints = 0;
   const possibleSales = { count: 0, usd: 0 };
   const byTx = new Map<string, Leg[]>();
   for (const leg of input.legs) {
@@ -206,9 +250,35 @@ export function computeRealized(input: RealizedInput): ChainPnl & { pending: boo
     const ownMove = (l: Leg) => input.own.has(l.counterparty);
     const outs = legs.filter((l) => l.direction === "out" && !ownMove(l));
     const ins = legs.filter((l) => l.direction === "in" && !ownMove(l));
-    const isSwap = outs.length > 0 && ins.length > 0 && outs.some((o) => ins.some((i) => i.token !== o.token));
+    const kind = classifyTx(legs, input.own);
 
-    if (isSwap) {
+    if (kind === "liquidity" || kind === "mint") {
+      if (kind === "liquidity") liquidityTxs++;
+      else mints++;
+      for (const l of legs) {
+        const r = row(l.token, l.symbol);
+        const amount = amountOf(l);
+        if (l.direction === "in") {
+          add(l.token, amount, valueOf(l));
+          if (ownMove(l)) r.received += amount;
+          else if (kind === "mint" && l.counterparty === ZERO_ADDRESS) r.minted += amount;
+          else {
+            r.liquidityOut += amount;
+            r.liquidityTxs++;
+          }
+        } else {
+          take(l.token, amount);
+          if (ownMove(l) || kind === "mint") r.sent += amount;
+          else {
+            r.liquidityIn += amount;
+            r.liquidityTxs++;
+          }
+        }
+      }
+      continue;
+    }
+
+    if (kind === "swap") {
       swaps++;
       const outValues = outs.map(valueOf);
       const inValues = ins.map(valueOf);
@@ -229,6 +299,7 @@ export function computeRealized(input: RealizedInput): ChainPnl & { pending: boo
         r.sold += amount;
         r.swaps++;
         r.proceeds = r.proceeds === null || proceeds === null ? null : r.proceeds + proceeds;
+        if (proceeds === null) r.unpriced = true;
         if (cost === null || proceeds === null) r.costUnknown = true;
         else r.realized += proceeds - cost;
       });
@@ -241,6 +312,7 @@ export function computeRealized(input: RealizedInput): ChainPnl & { pending: boo
         r.bought += amount;
         r.swaps++;
         r.boughtCost = r.boughtCost === null || cost === null ? null : r.boughtCost + cost;
+        if (cost === null) r.unpriced = true;
       });
       // Legs with the visitor's own wallets in the same transaction are moves.
       for (const l of legs.filter(ownMove)) {
@@ -267,8 +339,10 @@ export function computeRealized(input: RealizedInput): ChainPnl & { pending: boo
     }
   }
 
+  // Rows for what was traded, put into pools or minted; plain transfers in and out (airdrops, look-alike "sends")
+  // only move the average cost and aren't listed.
   const list = [...rows.values()]
-    .filter((r) => r.bought > 0 || r.sold > 0 || r.received > 0 || r.sent > 0)
+    .filter((r) => r.bought > 0 || r.sold > 0 || r.liquidityTxs > 0 || r.minted > 0)
     .sort((a, b) => Math.abs(b.realized) - Math.abs(a.realized) || (b.proceeds ?? 0) - (a.proceeds ?? 0));
   return {
     chain: input.chain,
@@ -278,6 +352,8 @@ export function computeRealized(input: RealizedInput): ChainPnl & { pending: boo
     possibleSales,
     unpricedLegs,
     partial: input.partial,
+    liquidityTxs,
+    mints,
     pending,
   };
 }
@@ -290,6 +366,8 @@ export function combinePnl(parts: readonly ChainPnl[]): {
   possibleSales: { count: number; usd: number };
   unpricedLegs: number;
   partial: boolean;
+  liquidityTxs: number;
+  mints: number;
 } {
   const rows = new Map<string, PnlRow & { chain: string }>();
   const nullSum = (a: number | null, b: number | null) => (a === null || b === null ? null : a + b);
@@ -312,7 +390,12 @@ export function combinePnl(parts: readonly ChainPnl[]): {
               sent: was.sent + r.sent,
               realized: was.realized + r.realized,
               costUnknown: was.costUnknown || r.costUnknown,
+              unpriced: was.unpriced || r.unpriced,
               swaps: was.swaps + r.swaps,
+              liquidityIn: was.liquidityIn + r.liquidityIn,
+              liquidityOut: was.liquidityOut + r.liquidityOut,
+              liquidityTxs: was.liquidityTxs + r.liquidityTxs,
+              minted: was.minted + r.minted,
             }
           : { ...r, chain: p.chain },
       );
@@ -330,5 +413,7 @@ export function combinePnl(parts: readonly ChainPnl[]): {
     ),
     unpricedLegs: parts.reduce((s, p) => s + p.unpricedLegs, 0),
     partial: parts.some((p) => p.partial),
+    liquidityTxs: parts.reduce((s, p) => s + (p.liquidityTxs ?? 0), 0),
+    mints: parts.reduce((s, p) => s + (p.mints ?? 0), 0),
   };
 }

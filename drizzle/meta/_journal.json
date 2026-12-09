@@ -134,6 +134,13 @@
       "when": 1796654118295,
       "tag": "0018_daily_prices",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796810312487,
+      "tag": "0019_wallet_day_balances",
+      "breakpoints": true
     }
   ]
 }

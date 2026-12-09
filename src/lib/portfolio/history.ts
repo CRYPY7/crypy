@@ -26,6 +26,47 @@ export interface HistoryPoint {
   usd: number | null;
   /** Holdings that day without a reliable price (left out of the value). */
   unpriced: number;
+  /**
+   * Value moved in (+) or out (−) that day: the change in amounts held since the day before, at that day's prices.
+   * A big jump that is mostly flow is a deposit or withdrawal, not profit. Absent when the day before is unknown.
+   */
+  flowUsd?: number | null;
+}
+
+/** A day counts as a deposit or withdrawal when the moved value is at least this share of the day before's value. */
+export const FLOW_SHARE = 0.2;
+export const FLOW_MIN_USD = 10;
+
+/**
+ * Value moved that day: (amount held − amount held the day before) × that day's price, over priced tokens. Price
+ * changes aren't flow: only changes in amounts count.
+ */
+export function dayFlow(
+  before: ReadonlyMap<string, bigint>,
+  after: ReadonlyMap<string, bigint>,
+  decimals: (token: string) => number | null,
+  prices: ReadonlyMap<string, { usd: number | null }> | undefined,
+): number | null {
+  if (!prices) return null;
+  let flow = 0;
+  for (const token of new Set([...before.keys(), ...after.keys()])) {
+    const price = prices.get(token)?.usd ?? null;
+    const d = decimals(token);
+    if (price === null || d === null) continue;
+    const was = before.get(token) ?? 0n;
+    const now = after.get(token) ?? 0n;
+    if (now === was) continue;
+    flow += now > was ? valueOf(now - was, d, price) : -valueOf(was - now, d, price);
+  }
+  return flow;
+}
+
+/** Whether a point's jump is mostly money moved in or out (a "Deposit" / "Withdrawal" mark on the chart). */
+export function flowKind(point: HistoryPoint, previousUsd: number | null): "deposit" | "withdrawal" | null {
+  const flow = point.flowUsd;
+  if (flow === undefined || flow === null || Math.abs(flow) < FLOW_MIN_USD) return null;
+  if (previousUsd !== null && previousUsd > 0 && Math.abs(flow) < previousUsd * FLOW_SHARE) return null;
+  return flow > 0 ? "deposit" : "withdrawal";
 }
 
 export interface TokenPart {
@@ -89,14 +130,23 @@ export function sumSeries(series: readonly HistoryPoint[][]): HistoryPoint[] {
   return days.map((day) => {
     let usd: number | null = 0;
     let unpriced = 0;
+    let flowUsd: number | null = 0;
     for (const s of series) {
       const p = s.find((x) => x.day === day);
       if (!p || p.usd === null) usd = null;
       else if (usd !== null) usd += p.usd;
       unpriced += p?.unpriced ?? 0;
+      if (p?.flowUsd === undefined || p.flowUsd === null) flowUsd = null;
+      else if (flowUsd !== null) flowUsd += p.flowUsd;
     }
-    return { day, usd, unpriced };
+    return { day, usd, unpriced, flowUsd };
   });
+}
+
+/** Value moved in or out between the first and last known days (the flows of the days after the first). */
+export function netFlow(points: readonly HistoryPoint[]): number {
+  const known = points.filter((p) => p.usd !== null);
+  return known.slice(1).reduce((sum, p) => sum + (p.flowUsd ?? 0), 0);
 }
 
 /** Change from the first to the last known value (null when either is missing or the start is zero). */

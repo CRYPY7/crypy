@@ -578,7 +578,8 @@ export interface ChainFamilyAdapter {
     maxPages: number,
   ): Promise<WalletTransfers | null>;
   /** The last block of a UTC day (yyyy-mm-dd); null while the day isn't over or before the chain started. */
-  getDayCloseBlock?(chain: ChainConfig, day: string): Promise<bigint | null>;
+  /** `near`: known blocks around that time (saved day blocks), which shorten the search. */
+  getDayCloseBlock?(chain: ChainConfig, day: string, near?: bigint[]): Promise<bigint | null>;
   /**
    * USD prices at a past block for the native coin and the tokens, by CRYPY's own price method (Phase 3 foundation A);
    * null when no node that keeps old state is configured. Tokens without a reliable price are left out.

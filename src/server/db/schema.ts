@@ -598,6 +598,25 @@ export const lockEvents = pgTable(
   ],
 );
 
+/**
+ * Portfolio history: a wallet's balances at the close of a past day (task 6 speed). Past days never change, so each is
+ * read once and reused. The wallet is stored only as a one-way hash (server/services/wallet-days.ts), never as its
+ * address. `checked` lists the tokens read that day (JSON array; "native" for the coin) and `balances` the non-zero
+ * ones (JSON object, raw amounts as strings). Rows unused for 120 days are removed.
+ */
+export const walletDayBalances = pgTable(
+  "wallet_day_balances",
+  {
+    chain: text("chain").notNull(),
+    walletKey: text("wallet_key").notNull(),
+    day: text("day").notNull(),
+    checked: text("checked").notNull(),
+    balances: text("balances").notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [uniqueIndex("wallet_day_balances_key").on(table.chain, table.walletKey, table.day)],
+);
+
 export const schema = {
   createdTokens,
   lockEvents,
@@ -628,4 +647,5 @@ export const schema = {
   securityLists,
   dailyPrices,
   dayBlocks,
+  walletDayBalances,
 };

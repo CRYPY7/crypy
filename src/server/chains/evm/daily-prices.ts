@@ -13,10 +13,19 @@ import { oldStateClient } from "./providers";
  */
 
 /** The last block of `day` (UTC); null while the day isn't over or before the chain's first block. */
-export async function evmDayCloseBlock(chain: ChainConfig, day: string, now = Date.now()): Promise<bigint | null> {
+export async function evmDayCloseBlock(
+  chain: ChainConfig,
+  day: string,
+  now = Date.now(),
+  near: bigint[] = [],
+): Promise<bigint | null> {
   const end = dayEnd(day);
   if (end * 1000 > now) return null;
-  const first = await evmBlockAtTime(chain, end);
+  const first = await evmBlockAtTime(
+    chain,
+    end,
+    near.map((b) => Number(b)),
+  );
   // block 1 means the whole day came before the chain started; an estimate means the time is in the future.
   if (first.estimate || first.block <= 1) return null;
   return BigInt(first.block - 1);

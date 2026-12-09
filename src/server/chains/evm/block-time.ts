@@ -67,7 +67,7 @@ function bracket(cache: Map<number, number>, time: number): { lo: number; hi: nu
   return { lo, hi };
 }
 
-export async function evmBlockAtTime(chain: ChainConfig, time: number): Promise<BlockAtTime> {
+export async function evmBlockAtTime(chain: ChainConfig, time: number, near: number[] = []): Promise<BlockAtTime> {
   const client = getEvmClient(chain);
   const cache = new Map<number, number>();
   const latest = await client.getBlock({ blockTag: "latest" });
@@ -80,12 +80,29 @@ export async function evmBlockAtTime(chain: ChainConfig, time: number): Promise<
     const avg = (newestTime - cache.get(newest - back)!) / back;
     return { chain: chain.key, block: newest + Math.ceil((time - newestTime) / avg), time, estimate: true };
   }
+  // Known blocks near the time (e.g. the saved last blocks of the days around it) usually bracket it at once, which
+  // skips the factor-of-ten round (Portfolio history: about 2 rounds a day instead of 5).
+  const hints = near.filter((n) => Number.isInteger(n) && n > 1 && n < newest);
+  if (hints.length) {
+    await headers(chain, client, cache, hints);
+    const { lo, hi } = bracket(cache, time);
+    if (Number.isFinite(lo) && Number.isFinite(hi)) return search(chain, client, cache, time);
+  }
   // Block 0 of some chains has timestamp 0; start from block 1.
   const decades: number[] = [1];
   for (let back = 10; back < newest - 1; back *= 10) decades.push(newest - back);
   await headers(chain, client, cache, decades);
   if (time <= cache.get(1)!) return { chain: chain.key, block: 1, time: cache.get(1)!, estimate: false };
-  // Invariant from here: time(lo) < target <= time(hi).
+  return search(chain, client, cache, time);
+}
+
+/** Narrows a bracket to two neighbouring blocks. Invariant: time(lo) < target <= time(hi). */
+async function search(
+  chain: ChainConfig,
+  client: PublicClient,
+  cache: Map<number, number>,
+  time: number,
+): Promise<BlockAtTime> {
   for (let round = 0; round < MAX_ROUNDS; round++) {
     const { lo, hi } = bracket(cache, time);
     if (hi - lo <= 1) break;

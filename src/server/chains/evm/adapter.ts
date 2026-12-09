@@ -214,8 +214,8 @@ export const evmAdapter: ChainFamilyAdapter = {
     return evmWalletTransfers(chain, wallet, fromBlock, toBlock, maxPages);
   },
 
-  getDayCloseBlock(chain, day) {
-    return evmDayCloseBlock(chain, day);
+  getDayCloseBlock(chain, day, near) {
+    return evmDayCloseBlock(chain, day, Date.now(), near);
   },
 
   getPricesAtBlock(chain, tokens, block) {

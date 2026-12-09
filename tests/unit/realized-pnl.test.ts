@@ -92,7 +92,59 @@ describe("average-cost realized profit and loss", () => {
     expect(result.realized).toBeCloseTo(210, 6);
     // The move to my own wallet is not a possible sale; nothing else left outside a swap.
     expect(result.possibleSales).toEqual({ count: 0, usd: 0 });
-    expect(by.SPAM).toMatchObject({ received: 1000, realized: 0 });
+    // An airdrop alone isn't a trade: it moves the average cost but isn't listed.
+    expect(by.SPAM).toBeUndefined();
+  });
+
+  it("liquidity added and taken back, and new tokens minted, are kept apart from swaps (task 6)", () => {
+    const LP = "0x" + "d".repeat(40);
+    const NEW = "0x" + "e".repeat(40);
+    const FACTORY = "0x" + "f".repeat(40);
+    const ZERO = "0x" + "0".repeat(40);
+    const lp = (hash: string, block: number, direction: Leg["direction"], whole: number, other: string): Leg => ({
+      ...leg(hash, block, direction, LP, whole, other),
+      symbol: "Cake-LP",
+    });
+    const minted = (hash: string, block: number, whole: number): Leg => ({
+      ...leg(hash, block, "in", NEW, whole, ZERO),
+      symbol: "SUN",
+    });
+    const result = computeRealized({
+      chain: "bsc",
+      legs: [
+        // Token Creator: a 0.1 BNB fee, 2,000,000 new tokens from the zero address.
+        leg("0xa", 10, "out", "native", 0.1, FACTORY),
+        minted("0xa", 10, 2_000_000),
+        // Add liquidity: new tokens and USDT into the pool (the LP token's own address), LP tokens minted back.
+        { ...leg("0xb", 20, "out", NEW, 1_000_000, LP), symbol: "SUN" },
+        leg("0xb", 20, "out", USDT, 100, LP),
+        lp("0xb", 20, "in", 316, ZERO),
+        // Take it back: the LP tokens to their pool, the tokens back.
+        lp("0xc", 150, "out", 316, LP),
+        { ...leg("0xc", 150, "in", NEW, 1_000_000, LP), symbol: "SUN" },
+        leg("0xc", 150, "in", USDT, 100, LP),
+        // A move to my own other wallet, and a real swap.
+        leg("0xd", 160, "out", CAKE, 5, MINE),
+        leg("0xe", 250, "out", USDT, 40),
+        leg("0xe", 250, "in", CAKE, 10),
+      ],
+      dayOf,
+      price,
+      openDay: "2026-11-30",
+      opening: new Map([[USDT, { raw: 200n * E18, decimals: 18, symbol: "USDT" }]]),
+      own: new Set([MINE]),
+      internalIncluded: true,
+      partial: false,
+    });
+    expect(result.swaps).toBe(1);
+    expect(result.liquidityTxs).toBe(2);
+    expect(result.mints).toBe(1);
+    const by = Object.fromEntries(result.rows.map((r) => [r.symbol, r]));
+    expect(by.SUN).toMatchObject({ minted: 2_000_000, liquidityIn: 1_000_000, liquidityOut: 1_000_000, swaps: 0 });
+    expect(by["Cake-LP"]).toMatchObject({ swaps: 0, sold: 0, bought: 0, liquidityTxs: 2 });
+    expect(by.USDT).toMatchObject({ swaps: 1, sold: 40, realized: 0 });
+    expect(by.CAKE).toMatchObject({ bought: 10, swaps: 1 });
+    expect(result.rows.every((r) => r.realized === 0)).toBe(true);
   });
 
   it("selling more than was known to be held: cost unknown, not added up; token sends may be sales", () => {
@@ -137,17 +189,35 @@ describe("average-cost realized profit and loss", () => {
     const row = { token: CAKE, symbol: "CAKE", opening: 0, openingCost: 0, bought: 1, boughtCost: 2, sold: 1 };
     const part = (realized: number) => ({
       chain: "bsc",
-      rows: [{ ...row, proceeds: 3, received: 0, sent: 0, realized, costUnknown: false, swaps: 2 }],
+      rows: [
+        {
+          ...row,
+          proceeds: 3,
+          received: 0,
+          sent: 0,
+          realized,
+          costUnknown: false,
+          unpriced: false,
+          swaps: 2,
+          liquidityIn: 0,
+          liquidityOut: 0,
+          liquidityTxs: 0,
+          minted: 0,
+        },
+      ],
       realized,
       swaps: 2,
       possibleSales: { count: 1, usd: 5 },
       unpricedLegs: 0,
       partial: false,
+      liquidityTxs: 1,
+      mints: 0,
     });
     const all = combinePnl([part(1), part(2)]);
     expect(all.rows).toHaveLength(1);
     expect(all.rows[0]).toMatchObject({ chain: "bsc", bought: 2, proceeds: 6, realized: 3 });
     expect(all.possibleSales).toEqual({ count: 2, usd: 10 });
+    expect(all.liquidityTxs).toBe(2);
   });
 });
 

@@ -1,5 +1,5 @@
 import "server-only";
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, gte, inArray, lte } from "drizzle-orm";
 import { getChain } from "@/config/chains";
 import { isClosed, isDay } from "@/lib/prices/days";
 import { registry } from "@/server/chains/registry";
@@ -18,6 +18,8 @@ import { dailyPrices as dailyPricesTable, dayBlocks } from "@/server/db/schema";
 export const NATIVE = "native";
 /** New days read per call (each costs two old-state multicalls); the rest wait for the next call. */
 export const MAX_DAY_READS = 14;
+/** Price days read at once. */
+export const PRICE_PARALLEL = 4;
 
 export interface DailyPrice {
   /** USD per whole token; null = no reliable price that day (no pool deep enough). */
@@ -92,21 +94,31 @@ export async function dailyPrices(
   const missing = wanted.filter((d) => keys.some((k) => !saved.get(d)?.has(k))).reverse();
   const toRead = missing.slice(0, options.maxReads ?? MAX_DAY_READS);
   let archive = true;
-  for (const day of toRead) {
-    const need = list.filter((t) => !saved.get(day)?.has(t.address));
-    const key = `${chainKey}:${day}:${need.map((t) => t.address).join(",")}`;
-    let job = inFlight.get(key);
-    if (!job) {
-      job = readDay(db, found, chainKey, day, need, !saved.get(day)?.has(NATIVE)).finally(() => inFlight.delete(key));
-      inFlight.set(key, job);
-    }
-    const outcome = await job.catch((): ReadOutcome => "failed");
-    if (outcome === "no-archive") {
+  // A few days at once (each day is two old-state multicalls); the day blocks they need are found together first.
+  if (toRead.length > 1) await dayCloseBlocks(chainKey, toRead, { db, now });
+  const queue = [...toRead];
+  const worker = async () => {
+    while (queue.length && archive) {
+      const day = queue.shift()!;
+      const need = list.filter((t) => !saved.get(day)?.has(t.address));
+      const key = `${chainKey}:${day}:${need.map((t) => t.address).join(",")}`;
+      let job = inFlight.get(key);
+      if (!job) {
+        job = readDay(db, found, chainKey, day, need, !saved.get(day)?.has(NATIVE)).finally(() => inFlight.delete(key));
+        inFlight.set(key, job);
+      }
+      const outcome = await job.catch((): ReadOutcome => "failed");
       // No node here keeps old state: nothing more can be read on this network now.
-      archive = false;
-      break;
+      if (outcome === "no-archive") archive = false;
     }
-  }
+  };
+  // The newest day alone first: a network without an old-state node stops after one try.
+  const first = queue.splice(0, 1);
+  const rest = queue.splice(0);
+  queue.push(...first);
+  await worker();
+  queue.push(...rest);
+  await Promise.all(Array.from({ length: PRICE_PARALLEL }, worker));
   saved = await load();
   for (const day of wanted) {
     const got = saved.get(day);
@@ -117,6 +129,88 @@ export async function dailyPrices(
     }
   }
   return { ...result, archive };
+}
+
+/** Day-block searches at once per call (each is a few rounds of block-header reads on the free node rotation). */
+export const DAY_BLOCK_PARALLEL = 6;
+/** Searches in progress, shared by everyone asking for the same day (pages and the worker). */
+const blockSearches = new Map<string, Promise<bigint | null>>();
+
+function shiftDay(day: string, by: number): string {
+  return new Date(Date.parse(`${day}T00:00:00Z`) + by * 86_400_000).toISOString().slice(0, 10);
+}
+
+/**
+ * The last blocks of many closed days at once: saved ones from one query, the rest searched a few at a time, newest
+ * first, each search started from the saved blocks of the days around it (which brackets the time at once). Every
+ * answer is saved and shared. Days before the chain existed come back as null.
+ */
+export async function dayCloseBlocks(
+  chainKey: string,
+  days: string[],
+  options: { db?: Db; now?: number; max?: number } = {},
+): Promise<Map<string, bigint | null>> {
+  const now = options.now ?? Date.now();
+  const out = new Map<string, bigint | null>();
+  const found = adapterFor(chainKey);
+  const wanted = [...new Set(days)].filter((d) => isDay(d) && isClosed(d, now)).sort();
+  if (!found || wanted.length === 0) return out;
+  const db = options.db ?? (await getDb());
+  const rows = await db
+    .select()
+    .from(dayBlocks)
+    .where(
+      and(
+        eq(dayBlocks.chain, chainKey),
+        gte(dayBlocks.day, shiftDay(wanted[0]!, -8)),
+        lte(dayBlocks.day, shiftDay(wanted.at(-1)!, 8)),
+      ),
+    );
+  const known = new Map<string, bigint>(rows.map((r) => [r.day, r.block]));
+  const queue = wanted
+    .filter((d) => !known.has(d))
+    .reverse()
+    .slice(0, options.max ?? Number.POSITIVE_INFINITY);
+  for (const d of wanted) if (known.has(d)) out.set(d, known.get(d)!);
+  const near = (day: string) => {
+    const hints: bigint[] = [];
+    for (let k = 1; k <= 8; k++) {
+      const before = known.get(shiftDay(day, -k));
+      if (before !== undefined) {
+        hints.push(before);
+        break;
+      }
+    }
+    for (let k = 1; k <= 8; k++) {
+      const after = known.get(shiftDay(day, k));
+      if (after !== undefined) {
+        hints.push(after + 1n);
+        break;
+      }
+    }
+    return hints;
+  };
+  const worker = async () => {
+    while (queue.length) {
+      const day = queue.shift()!;
+      const key = `${chainKey}:${day}`;
+      let job = blockSearches.get(key);
+      if (!job) {
+        job = (async () => {
+          const block = await found.adapter.getDayCloseBlock!(found.chain, day, near(day));
+          if (block !== null) await db.insert(dayBlocks).values({ chain: chainKey, day, block }).onConflictDoNothing();
+          return block;
+        })().finally(() => blockSearches.delete(key));
+        blockSearches.set(key, job);
+      }
+      const block = await job.catch(() => undefined);
+      if (block === undefined) continue;
+      out.set(day, block);
+      if (block !== null) known.set(day, block);
+    }
+  };
+  await Promise.all(Array.from({ length: DAY_BLOCK_PARALLEL }, worker));
+  return out;
 }
 
 /** The last block of a closed UTC day on a network (saved once and shared); null before the chain existed. */

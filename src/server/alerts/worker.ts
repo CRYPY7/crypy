@@ -22,6 +22,9 @@ import { pruneUsage } from "@/server/plans/access";
 import { runProReminders } from "@/server/plans/reminders";
 import { releaseRunningLists, runDueList } from "@/server/scan-lists/service";
 import { pruneUsageEvents } from "@/server/plans/usage";
+import { pruneWalletDays } from "@/server/services/wallet-days";
+import { DAY_BLOCKS_MS, fillDayBlocks } from "@/server/services/day-blocks-job";
+import { PREWARM_MS, prewarmPortfolios } from "@/server/services/portfolio-prewarm";
 import { pruneTokens } from "@/server/tokens/registry";
 import { PRICE_JOB_MS, runPriceJob } from "@/server/tokens/price-job";
 import { watchVisitorOutcomes } from "@/server/outcomes/watch";
@@ -132,6 +135,7 @@ export function startAlertsWorker(): void {
       await pruneTokens();
       await pruneUsage();
       await pruneUsageEvents();
+      await pruneWalletDays();
     },
     "housekeeping",
   );
@@ -155,6 +159,28 @@ export function startAlertsWorker(): void {
       },
       "token-checks",
       60_000,
+    );
+  // Portfolio speed (task 6): the shared day→block table for the last year, and yesterday's balances of signed-in
+  // accounts' synced wallets whose history was opened before (see each job for its API cost).
+  if (!skip.has("day-blocks"))
+    every(
+      DAY_BLOCKS_MS,
+      async () => {
+        const { failed } = await fillDayBlocks();
+        if (failed.length) throw new Error(`day blocks not read: ${failed.join(", ")}`);
+      },
+      "day-blocks",
+      75_000,
+    );
+  if (!skip.has("portfolio-prewarm"))
+    every(
+      PREWARM_MS,
+      async () => {
+        const { read } = await prewarmPortfolios();
+        if (read) console.log(`[crypy] portfolio pre-warm: ${read} wallet-network day(s) saved`);
+      },
+      "portfolio-prewarm",
+      150_000,
     );
   // Prices of tokens people looked at in the last week, kept fresh so pages rarely price live (R1 part 2).
   if (!skip.has("prices")) every(PRICE_JOB_MS, () => runPriceJob(), "prices", 45_000);

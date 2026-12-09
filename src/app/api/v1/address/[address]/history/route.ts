@@ -20,6 +20,9 @@ const body = z.strictObject({
     )
     .max(MAX_HISTORY_TOKENS),
   /** The one network a signed-in free account adds (as on the Portfolio reading). */
+  /** Progressive reading: a part of the range counted from the newest day (the page asks newest first). */
+  offset: z.number().int().min(0).max(400).optional(),
+  count: z.number().int().min(1).max(400).optional(),
   extra: z
     .string()
     .regex(/^[a-z0-9-]{2,20}$/)
@@ -40,7 +43,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   if (!limit.allowed) return fail("RATE_LIMITED", { "Retry-After": String(limit.retryAfterSeconds) });
   const parsed = body.safeParse(await readBodyJson(request, 16_000));
   if (!parsed.success) return fail("INVALID_INPUT");
-  const { chain, range, tokens, extra } = parsed.data;
+  const { chain, range, tokens, extra, offset, count } = parsed.data;
   try {
     const { limits } = await requestAccess(request);
     const capable = liveChains.filter((c) => c.family === "evm").map((c) => c.key);
@@ -48,7 +51,8 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     // Longer periods are Pro (the plan decides; the page shows them locked otherwise).
     if (RANGE_DAYS[range as keyof typeof RANGE_DAYS] > limits.portfolioHistoryDays)
       return ok({ status: "locked" }, { sources: [] });
-    const answer = await walletHistory(chain, address, range as keyof typeof RANGE_DAYS, tokens);
+    const window = count !== undefined ? { offset: offset ?? 0, count } : null;
+    const answer = await walletHistory(chain, address, range as keyof typeof RANGE_DAYS, tokens, Date.now(), window);
     return ok(answer, { sources: ["rpc"] });
   } catch {
     return fail("UPSTREAM_UNAVAILABLE");

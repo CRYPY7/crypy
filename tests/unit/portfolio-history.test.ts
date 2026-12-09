@@ -3,7 +3,7 @@
  * networks, and one wallet's history from balances at each day's close and that day's prices.
  */
 import { afterAll, describe, expect, it, vi } from "vitest";
-import { change, historyDays, sumSeries, valueDay, valueOf } from "@/lib/portfolio/history";
+import { change, dayFlow, flowKind, historyDays, netFlow, sumSeries, valueDay, valueOf } from "@/lib/portfolio/history";
 
 vi.mock("server-only", () => ({}));
 
@@ -118,11 +118,43 @@ describe("history days and values", () => {
       { day: "2026-12-06", usd: 5, unpriced: 0 },
     ];
     expect(sumSeries([a, b])).toEqual([
-      { day: "2026-12-05", usd: null, unpriced: 0 },
-      { day: "2026-12-06", usd: 25, unpriced: 1 },
+      { day: "2026-12-05", usd: null, unpriced: 0, flowUsd: null },
+      { day: "2026-12-06", usd: 25, unpriced: 1, flowUsd: null },
     ]);
     expect(change(a)).toEqual({ usd: 10, percent: 1 });
     expect(change([a[0]!])).toBeNull();
+  });
+});
+
+describe("deposits and withdrawals", () => {
+  it("a day's flow counts changes in amounts at that day's prices, never price moves", () => {
+    const prices = new Map([
+      ["native", { usd: 500 }],
+      [CAKE, { usd: 2 }],
+    ]);
+    const before = new Map([["native", 1n * E18]]);
+    // The coin price doubled overnight but nothing moved: no flow.
+    expect(dayFlow(before, new Map([["native", 1n * E18]]), () => 18, prices)).toBe(0);
+    // 1,000 CAKE arrived ($2,000) and 0.5 of the coin left ($250).
+    const after = new Map([
+      ["native", E18 / 2n],
+      [CAKE, 1000n * E18],
+    ]);
+    expect(dayFlow(before, after, () => 18, prices)).toBeCloseTo(1750, 6);
+    expect(dayFlow(before, after, () => 18, undefined)).toBeNull();
+  });
+
+  it("marks a jump as a deposit only when the moved value is large against the day before", () => {
+    expect(flowKind({ day: "d", usd: 1000, unpriced: 0, flowUsd: 900 }, 100)).toBe("deposit");
+    expect(flowKind({ day: "d", usd: 50, unpriced: 0, flowUsd: -950 }, 1000)).toBe("withdrawal");
+    expect(flowKind({ day: "d", usd: 1010, unpriced: 0, flowUsd: 15 }, 1000)).toBeNull();
+    expect(flowKind({ day: "d", usd: 12, unpriced: 0, flowUsd: 5 }, 0)).toBeNull();
+    expect(
+      netFlow([
+        { day: "a", usd: 100, unpriced: 0, flowUsd: 50 },
+        { day: "b", usd: 1000, unpriced: 0, flowUsd: 900 },
+      ]),
+    ).toBe(900);
   });
 });
 
@@ -157,9 +189,54 @@ describe("one wallet's history", () => {
     expect(reads.priced.length).toBeGreaterThan(0);
     expect(reads.priced.every((t) => t.decimals === null)).toBe(true);
     // The same wallet and token with other (wrong) decimals is not answered from the first visitor's saved answer.
+    const first = await walletHistory("bsc", WALLET, "7d", [{ address: CAKE, decimals: 18 }], NOW);
     const before = reads.balances.length;
-    await walletHistory("bsc", WALLET, "7d", [{ address: CAKE, decimals: 6 }], NOW);
-    expect(reads.balances.length).toBeGreaterThan(before);
+    const other = await walletHistory("bsc", WALLET, "7d", [{ address: CAKE, decimals: 6 }], NOW);
+    if (first.status !== "ok" || other.status !== "ok") throw new Error("not ok");
+    expect(other.points.at(-1)!.usd).not.toBeCloseTo(first.points.at(-1)!.usd!, 0);
+    // Raw balances don't depend on decimals: the saved days are reused, nothing is read again.
+    expect(reads.balances.length).toBe(before);
+  });
+
+  it("past days are saved: read once, then reused; a newly followed token is read on its own", async () => {
+    resetHistoryCache();
+    const before = reads.balances.length;
+    await walletHistory("bsc", WALLET, "7d", [{ address: CAKE, decimals: 18 }], NOW);
+    expect(reads.balances.length).toBe(before);
+    const NEW = "0x" + "7".repeat(40);
+    resetHistoryCache();
+    await walletHistory(
+      "bsc",
+      WALLET,
+      "7d",
+      [
+        { address: CAKE, decimals: 18 },
+        { address: NEW, decimals: 18 },
+      ],
+      NOW,
+    );
+    const added = reads.balances.slice(before);
+    expect(added).toHaveLength(7);
+    expect(added.every((r) => r.tokens.length === 1 && r.tokens[0] === NEW)).toBe(true);
+  });
+
+  it("reads a part of the range, newest days first", async () => {
+    resetHistoryCache();
+    const answer = await walletHistory("bsc", WALLET, "30d", [{ address: CAKE, decimals: 18 }], NOW, {
+      offset: 0,
+      count: 7,
+    });
+    if (answer.status !== "ok") throw new Error(answer.status);
+    expect(answer.totalDays).toBe(30);
+    expect(answer.offset).toBe(0);
+    expect(answer.points.map((p) => p.day)).toEqual(historyDays("7d", NOW));
+    const older = await walletHistory("bsc", WALLET, "30d", [{ address: CAKE, decimals: 18 }], NOW, {
+      offset: 7,
+      count: 7,
+    });
+    if (older.status !== "ok") throw new Error(older.status);
+    expect(older.points.at(-1)!.day).toBe("2026-11-29");
+    expect(older.points).toHaveLength(7);
   });
 
   it("unknown networks say so", async () => {
