@@ -86,7 +86,9 @@ test("website check: only the host is sent, and a blocklisted site gets a clear 
   await expect(page.getByText("Only the website name is checked: uniswap-claim.netlify.app")).toBeVisible();
   await page.getByRole("button", { name: "Check site", exact: true }).click();
   await expect(page.getByTestId("site-verdict")).toContainText("On a phishing blocklist");
-  await expect(page.getByText(/ScamSniffer's scam database \(uniswap-claim\.netlify\.app\)/)).toBeVisible();
+  await expect(page.getByTestId("site-sources").getByRole("row", { name: /ScamSniffer scam database/ })).toContainText(
+    "Listed",
+  );
   await expect(page.getByText(/isn't uniswap.org, the real site/)).toBeVisible();
   expect(api).toHaveLength(1);
   const sent = new URL(api[0]!);

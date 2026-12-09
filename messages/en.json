@@ -7968,40 +7968,32 @@
         },
         "lookalike": {
           "title": "Looks like a copy of a real site",
-          "body": "The name is one letter away from a famous crypto site. Scammers register names like this. Type the real site's address yourself instead."
+          "body": "The name is very close to a famous crypto site. Scammers register names like this. Type the real site's address yourself instead."
         },
         "caution": {
-          "title": "Be careful: warning signs in the name",
-          "body": "No blocklist names this site, but its name has signs often seen on scam pages (see below). That isn't proof of a scam: check it's the site you meant to visit."
+          "title": "Be careful: warning signs",
+          "body": "No blocklist names this site, but there are signs often seen on scam pages (see below). That isn't proof of a scam: check it's the site you meant to visit."
         },
         "known": {
-          "title": "On MetaMask's list of real sites",
-          "body": "MetaMask lists this site as a real one. That isn't a safety promise: real sites can be hacked. Check the address bar and read what your wallet asks you to sign."
+          "title": "Known real site",
+          "body": "It's on MetaMask's list of real sites. That isn't a safety promise: real sites can be hacked. Check the address bar and read what your wallet asks you to sign."
         },
         "unknown": {
           "title": "No list knows this site",
           "body": "It isn't on any blocklist CRYPY checks, and it isn't on MetaMask's list of real sites. That's normal for new and small sites, and for fresh scams. Be careful with links you didn't look for yourself."
         }
       },
-      "blockedBy": "Listed by",
-      "sources": {
-        "metamask": "MetaMask's eth-phishing-detect blocklist ({domain})",
-        "scamsniffer": "ScamSniffer's scam database ({domain})"
-      },
-      "lookalike": "Looks like: {site}",
       "signals": {
         "punycode": "The name uses look-alike letters from other alphabets (it starts with “xn--”), a common trick to copy a real name.",
         "ip": "The link points to a bare IP address, not a website name. Real crypto sites don't do this.",
         "openHost": "It's on {host}, where anyone can publish a page in minutes.",
-        "brand": "The name contains “{brand}” but it isn't {official}, the real site."
+        "brand": "The name contains “{brand}” but it isn't {official}, the real site.",
+        "young": "The domain was registered {days} days ago. Many scam sites are only days or weeks old."
       },
       "signalsTitle": "Warning signs (heuristic)",
       "host": "Website checked",
-      "listsTitle": "Lists checked",
-      "listAt": "{list}: copy from {date}",
-      "listMissing": "{list}: no copy yet (checked again soon)",
       "delayNote": "ScamSniffer publishes its open list 7 days late, so the newest scam sites may be missing.",
-      "credit": "Blocklists: MetaMask eth-phishing-detect and ScamSniffer scam-database, used with credit under their licences.",
+      "credit": "Blocklists: MetaMask eth-phishing-detect and ScamSniffer scam-database, used with credit under their licences. Domain age: public RDAP registry data.",
       "always": "No tool can promise a site is safe. Check the address bar every time, and never type your recovery phrase into any website.",
       "errors": {
         "empty": "Enter a website or link.",
@@ -8011,6 +8003,63 @@
         "rateLimited": "Too many checks in a short time. Wait a minute and try again.",
         "unavailable": "The check couldn't run right now. Try again in a minute.",
         "daily": "You've used today's site checks on your plan. They start again at 00:00 UTC. Sign in free for more, or get Pro for no daily cap."
+      },
+      "actions": {
+        "approvals": "Check my approvals",
+        "token": "Check a token or contract instead"
+      },
+      "hostNote": "Only the website name is checked, in lower case, without the path. Letters from other alphabets appear in their xn-- form, as your browser sends them.",
+      "share": "Share link",
+      "shareCopied": "Link copied",
+      "explainer": {
+        "title": "How this name copies {site}",
+        "copy": "This site",
+        "real": "Real site",
+        "open": "Open {site} (the real site)",
+        "tricks": {
+          "swap": "Two letters are swapped.",
+          "missing": "A letter is left out.",
+          "extra": "A letter is added.",
+          "replace": "A letter is changed.",
+          "several": "A few letters are changed.",
+          "brand": "The real name is used inside a different website's name.",
+          "punycode": "Scammers use letters from other alphabets that look like Latin ones. Browsers show such names as xn--…, as here."
+        }
+      },
+      "table": {
+        "title": "What was checked",
+        "cols": {
+          "source": "Source",
+          "status": "Result",
+          "detail": "Details"
+        },
+        "rows": {
+          "metamaskBlock": "MetaMask blocklist",
+          "metamaskReal": "MetaMask list of real sites",
+          "scamsniffer": "ScamSniffer scam database",
+          "name": "Name checks (CRYPY)",
+          "age": "Domain age (RDAP)"
+        },
+        "status": {
+          "listed": "Listed",
+          "notListed": "Not listed",
+          "real": "Listed as real",
+          "noCopy": "No copy yet",
+          "found": "{count} found",
+          "none": "None found",
+          "registered": "Registered",
+          "newDomain": "New domain",
+          "unavailable": "Not available",
+          "skipped": "Not checked"
+        },
+        "copyFrom": "List copy from {date}",
+        "nameDetail": "Look-alike names, free hosting, IP addresses, xn-- letters",
+        "ageUnknown": "The registry didn't answer in time.",
+        "ageSkipped": "Not looked up for free hosting, known sites, IP addresses or endings like co.uk."
+      },
+      "report": {
+        "title": "Report a scam site",
+        "text": "Found a scam site that no list knows yet? Report it so wallets can warn others:"
       }
     },
     "addNetwork": {

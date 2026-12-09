@@ -7841,40 +7841,32 @@
         },
         "lookalike": {
           "title": "Trông giống bản sao của một trang thật",
-          "body": "Tên chỉ khác một chữ cái so với một trang crypto nổi tiếng. Kẻ lừa đảo hay đăng ký tên như vậy. Hãy tự gõ địa chỉ của trang thật."
+          "body": "Tên này rất giống một trang crypto nổi tiếng. Kẻ lừa đảo hay đăng ký những tên như vậy. Hãy tự gõ địa chỉ của trang thật."
         },
         "caution": {
-          "title": "Cẩn thận: tên có dấu hiệu đáng ngờ",
-          "body": "Không danh sách chặn nào có trang này, nhưng tên của nó có dấu hiệu thường thấy ở trang lừa đảo (xem bên dưới). Điều đó không chứng minh là lừa đảo: hãy chắc rằng đây là trang bạn định truy cập."
+          "title": "Cẩn thận: có dấu hiệu cảnh báo",
+          "body": "Không danh sách chặn nào nêu trang này, nhưng có những dấu hiệu thường thấy ở trang lừa đảo (xem bên dưới). Đó không phải bằng chứng lừa đảo: hãy kiểm tra đây đúng là trang bạn định vào."
         },
         "known": {
-          "title": "Có trong danh sách trang thật của MetaMask",
-          "body": "MetaMask liệt kê trang này là trang thật. Đó không phải cam kết an toàn: trang thật vẫn có thể bị tấn công. Kiểm tra thanh địa chỉ và đọc những gì ví yêu cầu bạn ký."
+          "title": "Trang thật đã biết",
+          "body": "Trang này có trong danh sách trang thật của MetaMask. Đó không phải lời hứa an toàn: trang thật vẫn có thể bị hack. Hãy kiểm tra thanh địa chỉ và đọc kỹ những gì ví yêu cầu bạn ký."
         },
         "unknown": {
           "title": "Không danh sách nào biết trang này",
           "body": "Trang không có trong danh sách chặn nào mà CRYPY kiểm tra, cũng không có trong danh sách trang thật của MetaMask. Điều này bình thường với trang mới, trang nhỏ, và cả các vụ lừa đảo vừa xuất hiện. Hãy cẩn thận với liên kết không phải do bạn tự tìm."
         }
       },
-      "blockedBy": "Có trong",
-      "sources": {
-        "metamask": "Danh sách chặn eth-phishing-detect của MetaMask ({domain})",
-        "scamsniffer": "Cơ sở dữ liệu lừa đảo ScamSniffer ({domain})"
-      },
-      "lookalike": "Trông giống: {site}",
       "signals": {
         "punycode": "Tên dùng chữ cái trông giống từ bảng chữ khác (bắt đầu bằng “xn--”), một mẹo phổ biến để sao chép tên thật.",
         "ip": "Liên kết trỏ tới một địa chỉ IP trần, không phải tên trang. Trang crypto thật không làm vậy.",
         "openHost": "Trang nằm trên {host}, nơi ai cũng có thể đăng một trang trong vài phút.",
-        "brand": "Tên có chứa “{brand}” nhưng không phải {official}, trang thật."
+        "brand": "Tên có chứa “{brand}” nhưng không phải {official}, trang thật.",
+        "young": "Tên miền được đăng ký cách đây {days} ngày. Nhiều trang lừa đảo chỉ mới vài ngày hoặc vài tuần tuổi."
       },
       "signalsTitle": "Dấu hiệu đáng ngờ (suy đoán)",
       "host": "Trang đã kiểm tra",
-      "listsTitle": "Danh sách đã kiểm tra",
-      "listAt": "{list}: bản sao ngày {date}",
-      "listMissing": "{list}: chưa có bản sao (sẽ thử lại sớm)",
-      "delayNote": "ScamSniffer công bố danh sách mở trễ 7 ngày, nên có thể thiếu các trang lừa đảo mới nhất.",
-      "credit": "Danh sách chặn: MetaMask eth-phishing-detect và ScamSniffer scam-database, được dùng có ghi nguồn theo giấy phép của họ.",
+      "delayNote": "ScamSniffer công bố danh sách mở chậm 7 ngày, nên có thể thiếu các trang lừa đảo mới nhất.",
+      "credit": "Danh sách chặn: MetaMask eth-phishing-detect và ScamSniffer scam-database, được dùng có ghi nguồn theo giấy phép của họ. Tuổi tên miền: dữ liệu đăng ký RDAP công khai.",
       "always": "Không công cụ nào có thể cam kết một trang là an toàn. Luôn kiểm tra thanh địa chỉ và không bao giờ nhập cụm từ khôi phục vào bất kỳ trang web nào.",
       "errors": {
         "empty": "Nhập một trang web hoặc liên kết.",
@@ -7884,6 +7876,63 @@
         "rateLimited": "Kiểm tra quá nhiều trong thời gian ngắn. Đợi một phút rồi thử lại.",
         "unavailable": "Hiện chưa kiểm tra được. Thử lại sau một phút.",
         "daily": "Bạn đã dùng hết lượt kiểm tra trang web hôm nay của gói. Lượt sẽ làm mới lúc 00:00 UTC. Đăng nhập miễn phí để có thêm lượt, hoặc nâng lên Pro để không giới hạn mỗi ngày."
+      },
+      "actions": {
+        "approvals": "Kiểm tra quyền chi tiêu của tôi",
+        "token": "Kiểm tra token hoặc hợp đồng"
+      },
+      "hostNote": "Chỉ tên trang được kiểm tra, viết thường và không có đường dẫn. Chữ cái từ bảng chữ khác hiển thị ở dạng xn--, như trình duyệt gửi đi.",
+      "share": "Liên kết chia sẻ",
+      "shareCopied": "Đã sao chép liên kết",
+      "explainer": {
+        "title": "Tên này bắt chước {site} như thế nào",
+        "copy": "Trang này",
+        "real": "Trang thật",
+        "open": "Mở {site} (trang thật)",
+        "tricks": {
+          "swap": "Hai chữ cái bị đổi chỗ.",
+          "missing": "Thiếu một chữ cái.",
+          "extra": "Thừa một chữ cái.",
+          "replace": "Một chữ cái bị thay.",
+          "several": "Vài chữ cái bị thay.",
+          "brand": "Tên thật được dùng bên trong tên của một trang web khác.",
+          "punycode": "Kẻ lừa đảo dùng chữ cái từ bảng chữ khác trông giống chữ Latin. Trình duyệt hiển thị những tên này là xn--…, như ở đây."
+        }
+      },
+      "table": {
+        "title": "Những gì đã kiểm tra",
+        "cols": {
+          "source": "Nguồn",
+          "status": "Kết quả",
+          "detail": "Chi tiết"
+        },
+        "rows": {
+          "metamaskBlock": "Danh sách chặn của MetaMask",
+          "metamaskReal": "Danh sách trang thật của MetaMask",
+          "scamsniffer": "Cơ sở dữ liệu lừa đảo ScamSniffer",
+          "name": "Kiểm tra tên (CRYPY)",
+          "age": "Tuổi tên miền (RDAP)"
+        },
+        "status": {
+          "listed": "Có trong danh sách",
+          "notListed": "Không có",
+          "real": "Có trong danh sách trang thật",
+          "noCopy": "Chưa có bản sao",
+          "found": "Tìm thấy {count}",
+          "none": "Không có",
+          "registered": "Đã đăng ký",
+          "newDomain": "Tên miền mới",
+          "unavailable": "Không có dữ liệu",
+          "skipped": "Không kiểm tra"
+        },
+        "copyFrom": "Bản sao danh sách lúc {date}",
+        "nameDetail": "Tên giống, hosting miễn phí, địa chỉ IP, chữ xn--",
+        "ageUnknown": "Nhà đăng ký không trả lời kịp.",
+        "ageSkipped": "Không tra cứu với hosting miễn phí, trang đã biết, địa chỉ IP hoặc đuôi như co.uk."
+      },
+      "report": {
+        "title": "Báo cáo trang lừa đảo",
+        "text": "Bạn gặp trang lừa đảo mà chưa danh sách nào biết? Hãy báo cáo để các ví cảnh báo người khác:"
       }
     },
     "addNetwork": {

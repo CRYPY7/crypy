@@ -173,6 +173,30 @@ export interface SiteCheck {
   signals: HostSignal[];
   /** When each list was last downloaded (ISO); null when CRYPY has no copy yet. */
   lists: { metamask: string | null; scamsniffer: string | null };
+  /** When the domain was registered (public RDAP data); absent when not looked up. */
+  age?: SiteAge;
+}
+
+/** Domains younger than this are a reason for care (most scam sites are days or weeks old). */
+export const NEW_DOMAIN_DAYS = 30;
+
+/**
+ * The registration date from RDAP. "skipped": not looked up for this name (an IP, free hosting where the platform's
+ * own domain is old, a known site, or a two-part ending like co.uk). "unknown": the registry didn't answer in time.
+ */
+export type SiteAge =
+  { status: "found"; registered: string; days: number } | { status: "skipped" } | { status: "unknown" };
+
+/** The domain RDAP is asked about: the last two labels, or null when that would be a shared ending or free hosting. */
+export function registrableDomain(host: string): string | null {
+  if (isIpHost(host)) return null;
+  if (OPEN_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) return null;
+  const labels = host.split(".");
+  if (labels.length < 2) return null;
+  const [second, top] = labels.slice(-2) as [string, string];
+  // co.uk, com.au, org.br…: the registrable name has three labels; skip rather than ask about the ending.
+  if (top.length === 2 && /^(co|com|net|org|gov|edu|ac|or|ne|go)$/.test(second)) return null;
+  return `${second}.${top}`;
 }
 
 /** The verdict from the parts, worst first. A known site still shows any blocklist hit (both are shown). */
@@ -181,5 +205,6 @@ export function siteVerdict(c: Omit<SiteCheck, "verdict">): SiteVerdict {
   if (c.known) return "known";
   if (c.lookalike) return "lookalike";
   if (c.signals.length > 0) return "caution";
+  if (c.age?.status === "found" && c.age.days < NEW_DOMAIN_DAYS) return "caution";
   return "unknown";
 }

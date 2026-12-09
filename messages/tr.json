@@ -7841,40 +7841,32 @@
         },
         "lookalike": {
           "title": "Gerçek bir sitenin kopyasına benziyor",
-          "body": "Ad, ünlü bir kripto sitesinden yalnızca bir harf farklı. Dolandırıcılar böyle adlar kaydeder. Gerçek sitenin adresini kendiniz yazın."
+          "body": "Ad, ünlü bir kripto sitesine çok benziyor. Dolandırıcılar böyle adlar kaydeder. Gerçek sitenin adresini kendiniz yazın."
         },
         "caution": {
-          "title": "Dikkat: adda uyarı işaretleri var",
-          "body": "Hiçbir engel listesi bu siteyi içermiyor, ama adında dolandırıcılık sayfalarında sık görülen işaretler var (aşağıya bakın). Bu bir dolandırıcılık kanıtı değil: ziyaret etmek istediğiniz site olduğundan emin olun."
+          "title": "Dikkat: uyarı işaretleri var",
+          "body": "Hiçbir engel listesi bu siteyi göstermiyor, ancak dolandırıcılık sayfalarında sık görülen işaretler var (aşağıya bakın). Bu bir dolandırıcılık kanıtı değildir: ziyaret etmek istediğiniz site olduğunu kontrol edin."
         },
         "known": {
-          "title": "MetaMask'in gerçek siteler listesinde",
-          "body": "MetaMask bu siteyi gerçek bir site olarak listeliyor. Bu bir güvenlik garantisi değil: gerçek siteler de hacklenebilir. Adres çubuğunu kontrol edin ve cüzdanınızın imzalamanızı istediği şeyi okuyun."
+          "title": "Bilinen gerçek site",
+          "body": "MetaMask'in gerçek siteler listesinde. Bu bir güvenlik vaadi değildir: gerçek siteler de hacklenebilir. Adres çubuğunu kontrol edin ve cüzdanınızın imzalamanızı istediği şeyi okuyun."
         },
         "unknown": {
           "title": "Bu siteyi hiçbir liste bilmiyor",
           "body": "CRYPY'nin kontrol ettiği hiçbir engel listesinde ve MetaMask'in gerçek siteler listesinde yok. Bu, yeni ve küçük siteler ile taze dolandırıcılıklar için normaldir. Kendiniz aramadığınız bağlantılara dikkat edin."
         }
       },
-      "blockedBy": "Listeleyen",
-      "sources": {
-        "metamask": "MetaMask'in eth-phishing-detect engel listesi ({domain})",
-        "scamsniffer": "ScamSniffer dolandırıcılık veritabanı ({domain})"
-      },
-      "lookalike": "Benzediği site: {site}",
       "signals": {
         "punycode": "Ad, başka alfabelerden benzer harfler kullanıyor (“xn--” ile başlıyor); gerçek bir adı kopyalamak için yaygın bir hile.",
         "ip": "Bağlantı bir site adına değil, çıplak bir IP adresine gidiyor. Gerçek kripto siteleri bunu yapmaz.",
         "openHost": "Site {host} üzerinde; burada herkes dakikalar içinde sayfa yayımlayabilir.",
-        "brand": "Ad “{brand}” içeriyor, ama gerçek site olan {official} değil."
+        "brand": "Ad “{brand}” içeriyor, ama gerçek site olan {official} değil.",
+        "young": "Alan adı {days} gün önce kaydedildi. Birçok dolandırıcılık sitesi yalnızca birkaç gün veya haftalıktır."
       },
       "signalsTitle": "Uyarı işaretleri (sezgisel)",
       "host": "Kontrol edilen site",
-      "listsTitle": "Kontrol edilen listeler",
-      "listAt": "{list}: {date} tarihli kopya",
-      "listMissing": "{list}: henüz kopya yok (yakında yeniden denenecek)",
       "delayNote": "ScamSniffer açık listesini 7 gün gecikmeyle yayımlar; bu yüzden en yeni dolandırıcılık siteleri eksik olabilir.",
-      "credit": "Engel listeleri: MetaMask eth-phishing-detect ve ScamSniffer scam-database, lisanslarına uygun olarak kaynak gösterilerek kullanılır.",
+      "credit": "Engel listeleri: MetaMask eth-phishing-detect ve ScamSniffer scam-database, lisanslarına göre kaynak gösterilerek kullanılır. Alan adı yaşı: herkese açık RDAP kayıt verileri.",
       "always": "Hiçbir araç bir sitenin güvenli olduğunu garanti edemez. Adres çubuğunu her zaman kontrol edin ve kurtarma ifadenizi asla bir web sitesine yazmayın.",
       "errors": {
         "empty": "Bir web sitesi ya da bağlantı girin.",
@@ -7884,6 +7876,63 @@
         "rateLimited": "Kısa sürede çok fazla kontrol yapıldı. Bir dakika bekleyip yeniden deneyin.",
         "unavailable": "Kontrol şu anda yapılamadı. Bir dakika sonra yeniden deneyin.",
         "daily": "Planınızın bugünkü site kontrollerini kullandınız. 00:00 UTC'de yenilenir. Daha fazlası için ücretsiz giriş yapın ya da günlük sınır olmadan kullanmak için Pro'ya geçin."
+      },
+      "actions": {
+        "approvals": "Onaylarımı kontrol et",
+        "token": "Bunun yerine token veya sözleşme kontrol et"
+      },
+      "hostNote": "Yalnızca site adı, küçük harfle ve yol olmadan kontrol edilir. Başka alfabelerden harfler, tarayıcınızın gönderdiği gibi xn-- biçiminde görünür.",
+      "share": "Paylaşım bağlantısı",
+      "shareCopied": "Bağlantı kopyalandı",
+      "explainer": {
+        "title": "Bu ad {site} adını nasıl taklit ediyor",
+        "copy": "Bu site",
+        "real": "Gerçek site",
+        "open": "{site} adresini aç (gerçek site)",
+        "tricks": {
+          "swap": "İki harfin yeri değiştirilmiş.",
+          "missing": "Bir harf eksik.",
+          "extra": "Bir harf fazla.",
+          "replace": "Bir harf değiştirilmiş.",
+          "several": "Birkaç harf değiştirilmiş.",
+          "brand": "Gerçek ad, başka bir sitenin adının içinde kullanılmış.",
+          "punycode": "Dolandırıcılar Latin harflerine benzeyen başka alfabelerden harfler kullanır. Tarayıcılar bu adları burada olduğu gibi xn--… olarak gösterir."
+        }
+      },
+      "table": {
+        "title": "Neler kontrol edildi",
+        "cols": {
+          "source": "Kaynak",
+          "status": "Sonuç",
+          "detail": "Ayrıntılar"
+        },
+        "rows": {
+          "metamaskBlock": "MetaMask engel listesi",
+          "metamaskReal": "MetaMask gerçek siteler listesi",
+          "scamsniffer": "ScamSniffer dolandırıcılık veritabanı",
+          "name": "Ad kontrolleri (CRYPY)",
+          "age": "Alan adı yaşı (RDAP)"
+        },
+        "status": {
+          "listed": "Listede",
+          "notListed": "Listede değil",
+          "real": "Gerçek olarak listede",
+          "noCopy": "Henüz kopya yok",
+          "found": "{count} bulundu",
+          "none": "Bulunmadı",
+          "registered": "Kayıtlı",
+          "newDomain": "Yeni alan adı",
+          "unavailable": "Mevcut değil",
+          "skipped": "Kontrol edilmedi"
+        },
+        "copyFrom": "{date} tarihli liste kopyası",
+        "nameDetail": "Benzer adlar, ücretsiz barındırma, IP adresleri, xn-- harfleri",
+        "ageUnknown": "Kayıt kuruluşu zamanında yanıt vermedi.",
+        "ageSkipped": "Ücretsiz barındırma, bilinen siteler, IP adresleri veya co.uk gibi uzantılar için sorgulanmaz."
+      },
+      "report": {
+        "title": "Dolandırıcılık sitesi bildir",
+        "text": "Henüz hiçbir listenin bilmediği bir dolandırıcılık sitesi mi buldunuz? Cüzdanların başkalarını uyarabilmesi için bildirin:"
       }
     },
     "addNetwork": {

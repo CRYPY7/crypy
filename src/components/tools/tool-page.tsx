@@ -305,7 +305,7 @@ export async function ToolPage({
                 >
                   {related && <ToolIcon name={related.icon} className="size-5 text-primary" />}
                   <span className="font-semibold">{t(`tools.${id}.name`)}</span>
-                  <span className="text-sm text-muted-foreground">{t(`tools.${id}.description`)}</span>
+                  <span className="line-clamp-3 text-sm text-muted-foreground">{t(`tools.${id}.description`)}</span>
                 </Link>
               </li>
             );

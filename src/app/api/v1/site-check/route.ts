@@ -1,15 +1,17 @@
 import { type NextRequest } from "next/server";
-import { hostFromInput } from "@/lib/site-check/domain";
+import { hostFromInput, siteVerdict } from "@/lib/site-check/domain";
 import { classifyLists } from "@/lib/outcomes/classify";
 import { fail, ok } from "@/server/http/response";
 import { takeDailyLookup } from "@/server/plans/daily";
 import { observe } from "@/server/outcomes/record";
 import { clientKey, searchLimiter } from "@/server/rate-limit";
+import { domainAge } from "@/server/security/domain-age";
 import { checkSite } from "@/server/security/lists";
 
 /**
  * GET /api/v1/site-check?host=app.example.com → Website Safety Check (X-02). Only a host name is accepted: the page
- * strips the path, query and fragment before asking. Nothing about the request is stored or logged.
+ * strips the path, query and fragment before asking. Nothing about the request is stored or logged. The domain's
+ * registration date comes from RDAP (server/security/domain-age.ts).
  */
 export async function GET(request: NextRequest) {
   const limit = searchLimiter(clientKey(request.headers));
@@ -22,7 +24,12 @@ export async function GET(request: NextRequest) {
   try {
     const result = await observe(
       "site-check",
-      () => checkSite(parsed.host),
+      async () => {
+        // The registry lookup runs beside the list check and never holds it up past 3 seconds.
+        const [site, age] = await Promise.all([checkSite(parsed.host), domainAge(parsed.host)]);
+        const withAge = { ...site, age: site.known ? ({ status: "skipped" } as const) : age };
+        return { ...withAge, verdict: siteVerdict(withAge) };
+      },
       (r) =>
         classifyLists({
           missing: Object.entries(r.lists)
@@ -30,7 +37,7 @@ export async function GET(request: NextRequest) {
             .map(([k]) => k),
         }),
     );
-    return ok(result, { sources: ["metamask-eth-phishing-detect", "scamsniffer-scam-database"] });
+    return ok(result, { sources: ["metamask-eth-phishing-detect", "scamsniffer-scam-database", "rdap"] });
   } catch {
     return fail("UPSTREAM_UNAVAILABLE");
   }

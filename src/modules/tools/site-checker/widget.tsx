@@ -1,10 +1,20 @@
 "use client";
 
-import { useId, useState } from "react";
+import Link from "next/link";
+import { useEffect, useId, useState } from "react";
+import { CopyButton } from "@/components/entity/copy-button";
 import { buttonVariants } from "@/components/ui/button-variants";
-import { type HostError, type HostSignal, type SiteCheck, hostFromInput } from "@/lib/site-check/domain";
+import {
+  type HostError,
+  type HostSignal,
+  NEW_DOMAIN_DAYS,
+  type SiteCheck,
+  hostFromInput,
+} from "@/lib/site-check/domain";
+import { type LookalikeTrick, type NameSegment, lookalikeDiff } from "@/lib/site-check/lookalike";
 import { cn } from "@/lib/utils";
-import { type CommonStrings, FieldError, LinkButton, Notice, Panel, ValueRow, fill, inputClass } from "../shared/ui";
+import { type ResultTone, ResultVerdict, type SourceRow, SourcesTable } from "../shared/result";
+import { type CommonStrings, FieldError, LinkButton, Panel, fill, inputClass } from "../shared/ui";
 
 export interface SiteCheckerStrings {
   label: string;
@@ -14,16 +24,43 @@ export interface SiteCheckerStrings {
   examples: string;
   willSend: string;
   verdict: Record<SiteCheck["verdict"], { title: string; body: string }>;
-  blockedBy: string;
-  sources: { metamask: string; scamsniffer: string };
-  lookalike: string;
-  signals: { punycode: string; ip: string; openHost: string; brand: string };
-  signalsTitle: string;
+  actions: { approvals: string; token: string };
   host: string;
-  listsTitle: string;
-  listAt: string;
-  listMissing: string;
+  hostNote: string;
+  share: string;
+  shareCopied: string;
+  explainer: {
+    title: string;
+    copy: string;
+    real: string;
+    open: string;
+    tricks: Record<LookalikeTrick | "brand" | "punycode", string>;
+  };
+  signals: { punycode: string; ip: string; openHost: string; brand: string; young: string };
+  signalsTitle: string;
+  table: {
+    title: string;
+    cols: { source: string; status: string; detail: string };
+    rows: { metamaskBlock: string; metamaskReal: string; scamsniffer: string; name: string; age: string };
+    status: {
+      listed: string;
+      notListed: string;
+      real: string;
+      noCopy: string;
+      found: string;
+      none: string;
+      registered: string;
+      newDomain: string;
+      unavailable: string;
+      skipped: string;
+    };
+    copyFrom: string;
+    nameDetail: string;
+    ageUnknown: string;
+    ageSkipped: string;
+  };
   delayNote: string;
+  report: { title: string; text: string };
   credit: string;
   always: string;
   errors: Record<HostError | "rateLimited" | "unavailable" | "daily", string>;
@@ -37,29 +74,58 @@ type State =
 
 const EXAMPLES = ["app.uniswap.org", "metamaks.io", "uniswap-claim-rewards.netlify.app"];
 
-const tone: Record<SiteCheck["verdict"], "critical" | "medium" | "low" | "info"> = {
+/** Red for a blocklist hit; amber for a look-alike, free hosting or a new domain; neutral when no list knows it. */
+const tone: Record<SiteCheck["verdict"], ResultTone> = {
   blocked: "critical",
-  lookalike: "critical",
+  lookalike: "medium",
   caution: "medium",
   known: "low",
   unknown: "info",
 };
 
+const REPORT = [
+  { name: "MetaMask (eth-phishing-detect)", href: "https://github.com/MetaMask/eth-phishing-detect/issues/new" },
+  { name: "Google Safe Browsing", href: "https://safebrowsing.google.com/safebrowsing/report_phish/" },
+  { name: "Chainabuse", href: "https://www.chainabuse.com/report" },
+];
+
+function Name({ segments, testId }: { segments: NameSegment[]; testId?: string }) {
+  return (
+    <span className="technical text-sm break-all" data-testid={testId}>
+      {segments.map((s, i) =>
+        s.kind === "diff" ? (
+          <mark key={i} className="rounded-sm bg-critical/14 font-semibold text-critical">
+            {s.text}
+          </mark>
+        ) : (
+          <span key={i}>{s.text}</span>
+        ),
+      )}
+    </span>
+  );
+}
+
 export function SiteChecker({
   strings,
   common,
   locale,
+  links,
 }: {
   strings: SiteCheckerStrings;
   common: CommonStrings;
   locale: string;
+  links: { approvals: string; token: string };
 }) {
   const id = useId();
   const [text, setText] = useState("");
   const [state, setState] = useState<State>({ kind: "idle" });
+  const [shareUrl, setShareUrl] = useState("");
   const parsed = text.trim() ? hostFromInput(text) : null;
-  const date = (iso: string) =>
-    new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
+  const date = (iso: string, time = true) =>
+    new Intl.DateTimeFormat(
+      locale,
+      time ? { dateStyle: "medium", timeStyle: "short" } : { dateStyle: "medium" },
+    ).format(new Date(iso));
 
   async function check(value = text) {
     const host = hostFromInput(value);
@@ -72,8 +138,15 @@ export function SiteChecker({
       // Only the host name leaves the browser: never the path, query or fragment of the link.
       const response = await fetch(`/api/v1/site-check?host=${encodeURIComponent(host.host)}`);
       const body = (await response.json()) as { ok: true; data: SiteCheck } | { ok: false; error: { code: string } };
-      if (body.ok) setState({ kind: "done", result: body.data });
-      else
+      if (body.ok) {
+        setState({ kind: "done", result: body.data });
+        // A link to this result: the host name only, like the request.
+        const url = new URL(window.location.href);
+        url.search = `?site=${encodeURIComponent(body.data.host)}`;
+        url.hash = "";
+        window.history.replaceState(null, "", url);
+        setShareUrl(url.toString());
+      } else
         setState({
           kind: "error",
           message:
@@ -87,6 +160,19 @@ export function SiteChecker({
       setState({ kind: "error", message: strings.errors.unavailable });
     }
   }
+
+  // A shared link (?site=example.com) fills the box and runs the check once.
+  useEffect(() => {
+    const site = new URLSearchParams(window.location.search).get("site");
+    if (!site || !hostFromInput(site).ok) return;
+    const timer = window.setTimeout(() => {
+      setText(site);
+      void check(site);
+    }, 0);
+    return () => window.clearTimeout(timer);
+    // Only on the first render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const signalText = (s: HostSignal) =>
     s.kind === "brand"
@@ -167,60 +253,233 @@ export function SiteChecker({
       </div>
 
       {state.kind === "done" && (
-        <section aria-live="polite" className="mt-6 flex flex-col gap-4 border-t border-border pt-5">
-          <Notice
-            tone={tone[state.result.verdict]}
-            title={strings.verdict[state.result.verdict].title}
-            testId="site-verdict"
-          >
-            <p>{strings.verdict[state.result.verdict].body}</p>
-          </Notice>
-          <dl>
-            <ValueRow label={strings.host} value={state.result.host} common={common} />
-          </dl>
-          {state.result.blocked.length > 0 && (
-            <div>
-              <h3 className="text-sm font-semibold">{strings.blockedBy}</h3>
-              <ul className="mt-2 flex flex-col gap-1 text-sm">
-                {state.result.blocked.map((m) => (
-                  <li key={`${m.source}-${m.domain}`}>{fill(strings.sources[m.source], { domain: m.domain })}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {state.result.lookalike && (
-            <p className="text-sm">{fill(strings.lookalike, { site: state.result.lookalike })}</p>
-          )}
-          {state.result.signals.length > 0 && (
-            <div>
-              <h3 className="text-sm font-semibold">{strings.signalsTitle}</h3>
-              <ul className="mt-2 list-disc ps-5 text-sm">
-                {state.result.signals.map((s) => (
-                  <li key={s.kind}>{signalText(s)}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          <div className="text-sm text-muted-foreground">
-            <h3 className="font-semibold text-foreground">{strings.listsTitle}</h3>
-            <ul className="mt-1">
-              {(["metamask", "scamsniffer"] as const).map((source) => (
-                <li key={source}>
-                  {state.result.lists[source]
-                    ? fill(strings.listAt, {
-                        list: source === "metamask" ? "MetaMask" : "ScamSniffer",
-                        date: date(state.result.lists[source]!),
-                      })
-                    : fill(strings.listMissing, { list: source === "metamask" ? "MetaMask" : "ScamSniffer" })}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-1">{strings.delayNote}</p>
-          </div>
-        </section>
+        <Result
+          result={state.result}
+          strings={strings}
+          common={common}
+          links={links}
+          shareUrl={shareUrl}
+          date={date}
+          signalText={signalText}
+        />
       )}
-      <p className="mt-5 border-t border-border pt-4 text-sm text-muted-foreground">{strings.always}</p>
+      <p className="mt-6 border-t border-border pt-4 text-sm text-muted-foreground">{strings.always}</p>
       <p className="mt-2 text-xs text-muted-foreground">{strings.credit}</p>
     </Panel>
+  );
+}
+
+function Result({
+  result,
+  strings,
+  common,
+  links,
+  shareUrl,
+  date,
+  signalText,
+}: {
+  result: SiteCheck;
+  strings: SiteCheckerStrings;
+  common: CommonStrings;
+  links: { approvals: string; token: string };
+  shareUrl: string;
+  date: (iso: string, time?: boolean) => string;
+  signalText: (s: HostSignal) => string;
+}) {
+  const t = strings.table;
+  const verdict = result.verdict;
+  const action =
+    verdict === "blocked" || verdict === "lookalike"
+      ? { href: links.approvals, text: strings.actions.approvals }
+      : verdict === "known"
+        ? null
+        : { href: links.token, text: strings.actions.token };
+
+  const brand = result.signals.find((s) => s.kind === "brand");
+  const punycode = result.signals.some((s) => s.kind === "punycode");
+  const real = result.lookalike ?? brand?.official ?? null;
+  const diff = result.lookalike ? lookalikeDiff(result.host, result.lookalike) : null;
+  const age = result.age;
+  const young = age?.status === "found" && age.days < NEW_DOMAIN_DAYS;
+  const listedBy = (source: "metamask" | "scamsniffer") => result.blocked.find((b) => b.source === source);
+  const copyDetail = (at: string | null) => (at ? fill(t.copyFrom, { date: date(at) }) : undefined);
+  const nameCount = result.signals.length + (result.lookalike ? 1 : 0);
+
+  const rows: SourceRow[] = [
+    {
+      key: "metamask-block",
+      source: t.rows.metamaskBlock,
+      status: !result.lists.metamask
+        ? { tone: "info", text: t.status.noCopy }
+        : listedBy("metamask")
+          ? { tone: "critical", text: t.status.listed }
+          : { tone: "info", text: t.status.notListed },
+      detail: copyDetail(result.lists.metamask),
+    },
+    {
+      key: "metamask-real",
+      source: t.rows.metamaskReal,
+      status: !result.lists.metamask
+        ? { tone: "info", text: t.status.noCopy }
+        : result.known
+          ? { tone: "low", text: t.status.real }
+          : { tone: "info", text: t.status.notListed },
+      detail: copyDetail(result.lists.metamask),
+    },
+    {
+      key: "scamsniffer",
+      source: `${t.rows.scamsniffer} *`,
+      status: !result.lists.scamsniffer
+        ? { tone: "info", text: t.status.noCopy }
+        : listedBy("scamsniffer")
+          ? { tone: "critical", text: t.status.listed }
+          : { tone: "info", text: t.status.notListed },
+      detail: copyDetail(result.lists.scamsniffer),
+    },
+    {
+      key: "name",
+      source: t.rows.name,
+      status:
+        nameCount > 0
+          ? { tone: "medium", text: fill(t.status.found, { count: nameCount }) }
+          : { tone: "info", text: t.status.none },
+      detail: t.nameDetail,
+    },
+  ];
+  if (age)
+    rows.push({
+      key: "age",
+      source: t.rows.age,
+      status:
+        age.status === "found"
+          ? young
+            ? { tone: "medium", text: t.status.newDomain }
+            : { tone: "info", text: t.status.registered }
+          : age.status === "unknown"
+            ? { tone: "info", text: t.status.unavailable }
+            : { tone: "info", text: t.status.skipped },
+      detail:
+        age.status === "found" ? date(age.registered, false) : age.status === "unknown" ? t.ageUnknown : t.ageSkipped,
+    });
+
+  return (
+    <section aria-live="polite" className="mt-6 flex flex-col gap-5 border-t border-border pt-5">
+      <ResultVerdict
+        tone={tone[verdict]}
+        title={strings.verdict[verdict].title}
+        testId="site-verdict"
+        action={
+          action && (
+            <Link
+              prefetch={false}
+              href={action.href}
+              className={buttonVariants({ variant: verdict === "blocked" ? "default" : "outline" })}
+              data-testid="site-action"
+            >
+              {action.text}
+            </Link>
+          )
+        }
+      >
+        <p>{strings.verdict[verdict].body}</p>
+      </ResultVerdict>
+
+      <div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-sm text-muted-foreground">{strings.host}</span>
+          <span
+            className="technical rounded-full border border-border px-3 py-1 text-sm break-all"
+            data-testid="site-host"
+          >
+            {result.host}
+          </span>
+          <CopyButton value={result.host} label={`${common.copy}: ${strings.host}`} copiedLabel={common.copied} />
+          {shareUrl && (
+            <span className="ms-auto inline-flex items-center gap-2 text-sm text-muted-foreground">
+              {strings.share}
+              <CopyButton value={shareUrl} label={strings.share} copiedLabel={strings.shareCopied} />
+            </span>
+          )}
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">{strings.hostNote}</p>
+      </div>
+
+      {(real || punycode) && (
+        <div className="rounded-xl border border-border p-4" data-testid="site-explainer">
+          <h2 className="font-sans text-sm font-semibold">
+            {real ? fill(strings.explainer.title, { site: real }) : strings.signals.punycode}
+          </h2>
+          {real && (
+            <dl className="mt-3 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1">
+              <dt className="text-sm text-muted-foreground">{strings.explainer.copy}</dt>
+              <dd>
+                {diff ? (
+                  <Name segments={diff.copy} testId="site-copy-name" />
+                ) : (
+                  <span className="technical text-sm break-all">{result.host}</span>
+                )}
+              </dd>
+              <dt className="text-sm text-muted-foreground">{strings.explainer.real}</dt>
+              <dd>{diff ? <Name segments={diff.real} /> : <span className="technical text-sm">{real}</span>}</dd>
+            </dl>
+          )}
+          {real && (
+            <p className="mt-3 text-sm">
+              {diff ? strings.explainer.tricks[diff.trick] : strings.explainer.tricks.brand}
+            </p>
+          )}
+          {punycode && <p className="mt-2 text-sm">{strings.explainer.tricks.punycode}</p>}
+          {real && (
+            <a
+              href={`https://${real}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex text-sm font-medium text-primary underline-offset-4 hover:underline"
+            >
+              {fill(strings.explainer.open, { site: real })}
+            </a>
+          )}
+        </div>
+      )}
+
+      {(result.signals.length > 0 || young) && (
+        <div>
+          <h2 className="font-sans text-sm font-semibold">{strings.signalsTitle}</h2>
+          <ul className="mt-2 list-disc ps-5 text-sm">
+            {result.signals.map((s) => (
+              <li key={s.kind}>{signalText(s)}</li>
+            ))}
+            {young && age?.status === "found" && <li>{fill(strings.signals.young, { days: age.days })}</li>}
+          </ul>
+        </div>
+      )}
+
+      <div>
+        <h2 className="font-sans text-sm font-semibold">{t.title}</h2>
+        <div className="mt-2">
+          <SourcesTable caption={t.title} head={t.cols} rows={rows} testId="site-sources" />
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">* {strings.delayNote}</p>
+      </div>
+
+      <div>
+        <h2 className="font-sans text-sm font-semibold">{strings.report.title}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">{strings.report.text}</p>
+        <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          {REPORT.map((r) => (
+            <li key={r.href}>
+              <a
+                href={r.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+              >
+                {r.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

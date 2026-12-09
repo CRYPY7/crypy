@@ -7841,40 +7841,32 @@
         },
         "lookalike": {
           "title": "看起来是真实网站的仿冒品",
-          "body": "这个名称与一个知名加密网站只差一个字母。骗子会注册这样的名称。请自己输入真实网站的地址。"
+          "body": "这个名称与一个知名加密网站非常相似。骗子会注册这样的名称。请自己输入真实网站的地址。"
         },
         "caution": {
-          "title": "小心：名称中有警示迹象",
-          "body": "没有黑名单收录此网站，但它的名称带有诈骗页面常见的迹象（见下文）。这不能证明是骗局：请确认这是你想访问的网站。"
+          "title": "注意：有警示迹象",
+          "body": "没有黑名单列出此网站，但有诈骗页面常见的迹象（见下文）。这不代表一定是诈骗：请确认这是你想访问的网站。"
         },
         "known": {
-          "title": "在 MetaMask 的真实网站列表中",
-          "body": "MetaMask 将此网站列为真实网站。这不是安全承诺：真实网站也可能被黑。请检查地址栏，并阅读钱包要求你签署的内容。"
+          "title": "已知的真实网站",
+          "body": "它在 MetaMask 的真实网站列表中。这不是安全承诺：真实网站也可能被入侵。请检查地址栏，并仔细阅读钱包要求你签署的内容。"
         },
         "unknown": {
           "title": "没有列表知道这个网站",
           "body": "它不在 CRYPY 检查的任何黑名单上，也不在 MetaMask 的真实网站列表中。这对新网站、小网站以及新出现的骗局都很常见。对不是你自己找到的链接要小心。"
         }
       },
-      "blockedBy": "收录于",
-      "sources": {
-        "metamask": "MetaMask 的 eth-phishing-detect 黑名单（{domain}）",
-        "scamsniffer": "ScamSniffer 诈骗数据库（{domain}）"
-      },
-      "lookalike": "像是：{site}",
       "signals": {
         "punycode": "名称使用了其他文字中的相似字母（以“xn--”开头），这是仿冒真实名称的常见手法。",
         "ip": "链接指向一个裸 IP 地址，而不是网站名称。真实的加密网站不会这样做。",
         "openHost": "它位于 {host}，任何人都能在几分钟内在这里发布页面。",
-        "brand": "名称包含“{brand}”，但它不是真正的网站 {official}。"
+        "brand": "名称包含“{brand}”，但它不是真正的网站 {official}。",
+        "young": "该域名注册于 {days} 天前。许多诈骗网站只存在几天或几周。"
       },
       "signalsTitle": "警示迹象（启发式）",
       "host": "已检查的网站",
-      "listsTitle": "已检查的列表",
-      "listAt": "{list}：{date} 的副本",
-      "listMissing": "{list}：暂无副本（稍后会再试）",
       "delayNote": "ScamSniffer 的公开列表延迟 7 天发布，因此可能缺少最新的诈骗网站。",
-      "credit": "黑名单：MetaMask eth-phishing-detect 和 ScamSniffer scam-database，按其许可注明出处使用。",
+      "credit": "黑名单：MetaMask eth-phishing-detect 和 ScamSniffer scam-database，依其许可注明来源使用。域名年龄：公开的 RDAP 注册数据。",
       "always": "没有任何工具能保证一个网站是安全的。每次都要检查地址栏，绝不要在任何网站上输入你的助记词。",
       "errors": {
         "empty": "请输入网站或链接。",
@@ -7884,6 +7876,63 @@
         "rateLimited": "短时间内检查次数过多。请等一分钟再试。",
         "unavailable": "暂时无法检查。请一分钟后再试。",
         "daily": "你今天在当前方案下的网站检查次数已用完，将在 UTC 00:00 重置。免费登录可获得更多次数，或升级 Pro 不受每日限制。"
+      },
+      "actions": {
+        "approvals": "检查我的授权",
+        "token": "改为检查代币或合约"
+      },
+      "hostNote": "只检查网站名称（小写、不含路径）。其他字母表的字母会以 xn-- 形式显示，与浏览器发送的形式相同。",
+      "share": "分享链接",
+      "shareCopied": "链接已复制",
+      "explainer": {
+        "title": "这个名称如何模仿 {site}",
+        "copy": "此网站",
+        "real": "真实网站",
+        "open": "打开 {site}（真实网站）",
+        "tricks": {
+          "swap": "两个字母调换了位置。",
+          "missing": "少了一个字母。",
+          "extra": "多了一个字母。",
+          "replace": "一个字母被替换。",
+          "several": "有几个字母被替换。",
+          "brand": "真实名称被放进了另一个网站的名称中。",
+          "punycode": "骗子会使用看起来像拉丁字母的其他字母表字符。浏览器会把这类名称显示为 xn--…，如此处所示。"
+        }
+      },
+      "table": {
+        "title": "检查了什么",
+        "cols": {
+          "source": "来源",
+          "status": "结果",
+          "detail": "详情"
+        },
+        "rows": {
+          "metamaskBlock": "MetaMask 黑名单",
+          "metamaskReal": "MetaMask 真实网站列表",
+          "scamsniffer": "ScamSniffer 诈骗数据库",
+          "name": "名称检查（CRYPY）",
+          "age": "域名年龄（RDAP）"
+        },
+        "status": {
+          "listed": "已列入",
+          "notListed": "未列入",
+          "real": "列为真实网站",
+          "noCopy": "暂无副本",
+          "found": "发现 {count} 项",
+          "none": "未发现",
+          "registered": "已注册",
+          "newDomain": "新域名",
+          "unavailable": "无法获取",
+          "skipped": "未检查"
+        },
+        "copyFrom": "列表副本：{date}",
+        "nameDetail": "相似名称、免费托管、IP 地址、xn-- 字母",
+        "ageUnknown": "注册局未及时响应。",
+        "ageSkipped": "免费托管、已知网站、IP 地址或 co.uk 之类的后缀不查询。"
+      },
+      "report": {
+        "title": "举报诈骗网站",
+        "text": "发现了还没有被任何列表收录的诈骗网站？举报它，让钱包可以提醒其他人："
       }
     },
     "addNetwork": {

@@ -7841,40 +7841,32 @@
         },
         "lookalike": {
           "title": "Parece uma cópia de um site verdadeiro",
-          "body": "O nome está a uma letra de um site cripto famoso. Golpistas registram nomes assim. Digite você mesmo o endereço do site verdadeiro."
+          "body": "O nome é muito parecido com o de um site cripto famoso. Golpistas registram nomes assim. Digite você mesmo o endereço do site real."
         },
         "caution": {
-          "title": "Cuidado: sinais de alerta no nome",
-          "body": "Nenhuma lista de bloqueio inclui este site, mas o nome tem sinais comuns em páginas de golpe (veja abaixo). Isso não prova golpe: confira se é o site que você queria visitar."
+          "title": "Cuidado: há sinais de alerta",
+          "body": "Nenhuma lista de bloqueio cita este site, mas há sinais comuns em páginas de golpe (veja abaixo). Isso não prova um golpe: confira se é o site que você queria visitar."
         },
         "known": {
-          "title": "Na lista de sites verdadeiros da MetaMask",
-          "body": "A MetaMask lista este site como verdadeiro. Não é uma promessa de segurança: sites verdadeiros podem ser hackeados. Confira a barra de endereço e leia o que sua carteira pede para assinar."
+          "title": "Site real conhecido",
+          "body": "Está na lista de sites reais da MetaMask. Isso não é uma promessa de segurança: sites reais podem ser hackeados. Confira a barra de endereços e leia o que sua carteira pede para você assinar."
         },
         "unknown": {
           "title": "Nenhuma lista conhece este site",
           "body": "Ele não está em nenhuma lista de bloqueio que a CRYPY verifica, nem na lista de sites verdadeiros da MetaMask. Isso é normal para sites novos e pequenos, e para golpes recentes. Cuidado com links que você não procurou."
         }
       },
-      "blockedBy": "Listado por",
-      "sources": {
-        "metamask": "Lista de bloqueio eth-phishing-detect da MetaMask ({domain})",
-        "scamsniffer": "Banco de dados de golpes da ScamSniffer ({domain})"
-      },
-      "lookalike": "Parece com: {site}",
       "signals": {
         "punycode": "O nome usa letras parecidas de outros alfabetos (começa com “xn--”), um truque comum para copiar um nome verdadeiro.",
         "ip": "O link aponta para um endereço IP, não para um nome de site. Sites cripto verdadeiros não fazem isso.",
         "openHost": "Está em {host}, onde qualquer pessoa publica uma página em minutos.",
-        "brand": "O nome contém “{brand}”, mas não é {official}, o site verdadeiro."
+        "brand": "O nome contém “{brand}”, mas não é {official}, o site verdadeiro.",
+        "young": "O domínio foi registrado há {days} dias. Muitos sites de golpe têm só dias ou semanas."
       },
       "signalsTitle": "Sinais de alerta (heurísticos)",
       "host": "Site verificado",
-      "listsTitle": "Listas verificadas",
-      "listAt": "{list}: cópia de {date}",
-      "listMissing": "{list}: ainda sem cópia (nova tentativa em breve)",
       "delayNote": "A ScamSniffer publica sua lista aberta com 7 dias de atraso, então os sites de golpe mais novos podem faltar.",
-      "credit": "Listas de bloqueio: eth-phishing-detect da MetaMask e scam-database da ScamSniffer, usadas com crédito conforme suas licenças.",
+      "credit": "Listas de bloqueio: MetaMask eth-phishing-detect e ScamSniffer scam-database, usadas com crédito conforme suas licenças. Idade do domínio: dados públicos de registro RDAP.",
       "always": "Nenhuma ferramenta pode prometer que um site é seguro. Confira a barra de endereço sempre e nunca digite sua frase de recuperação em nenhum site.",
       "errors": {
         "empty": "Digite um site ou link.",
@@ -7884,6 +7876,63 @@
         "rateLimited": "Muitas verificações em pouco tempo. Espere um minuto e tente de novo.",
         "unavailable": "A verificação não pôde ser feita agora. Tente de novo em um minuto.",
         "daily": "Você já usou as verificações de sites de hoje do seu plano. Elas voltam às 00:00 UTC. Entre grátis para ter mais, ou assine o Pro para não ter limite diário."
+      },
+      "actions": {
+        "approvals": "Verificar minhas aprovações",
+        "token": "Verificar um token ou contrato"
+      },
+      "hostNote": "Só o nome do site é verificado, em minúsculas e sem o caminho. Letras de outros alfabetos aparecem na forma xn--, como seu navegador as envia.",
+      "share": "Link para compartilhar",
+      "shareCopied": "Link copiado",
+      "explainer": {
+        "title": "Como este nome imita {site}",
+        "copy": "Este site",
+        "real": "Site real",
+        "open": "Abrir {site} (o site real)",
+        "tricks": {
+          "swap": "Duas letras estão trocadas de lugar.",
+          "missing": "Falta uma letra.",
+          "extra": "Há uma letra a mais.",
+          "replace": "Uma letra foi trocada.",
+          "several": "Algumas letras foram trocadas.",
+          "brand": "O nome real é usado dentro do nome de outro site.",
+          "punycode": "Golpistas usam letras de outros alfabetos parecidas com as latinas. Os navegadores mostram esses nomes como xn--…, como aqui."
+        }
+      },
+      "table": {
+        "title": "O que foi verificado",
+        "cols": {
+          "source": "Fonte",
+          "status": "Resultado",
+          "detail": "Detalhes"
+        },
+        "rows": {
+          "metamaskBlock": "Lista de bloqueio da MetaMask",
+          "metamaskReal": "Lista de sites reais da MetaMask",
+          "scamsniffer": "Base de golpes da ScamSniffer",
+          "name": "Verificações do nome (CRYPY)",
+          "age": "Idade do domínio (RDAP)"
+        },
+        "status": {
+          "listed": "Na lista",
+          "notListed": "Fora da lista",
+          "real": "Listado como real",
+          "noCopy": "Ainda sem cópia",
+          "found": "{count} encontrados",
+          "none": "Nenhum",
+          "registered": "Registrado",
+          "newDomain": "Domínio novo",
+          "unavailable": "Indisponível",
+          "skipped": "Não verificado"
+        },
+        "copyFrom": "Cópia da lista de {date}",
+        "nameDetail": "Nomes parecidos, hospedagem gratuita, endereços IP, letras xn--",
+        "ageUnknown": "O registro não respondeu a tempo.",
+        "ageSkipped": "Não consultado para hospedagem gratuita, sites conhecidos, endereços IP ou terminações como co.uk."
+      },
+      "report": {
+        "title": "Denunciar um site de golpe",
+        "text": "Achou um site de golpe que nenhuma lista conhece ainda? Denuncie para que as carteiras avisem outras pessoas:"
       }
     },
     "addNetwork": {

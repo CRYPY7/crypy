@@ -237,6 +237,14 @@ Results:
 - Not claimed: "Verified on BscScan" is not shown, because CRYPY has not confirmed the factory contracts on BscScan (only Sourcify exact matches are recorded).
 - Tests: unit `search-palette.test.ts` (matcher, synonyms, groups, entity detection, popular ranking); e2e `search-home.spec.ts` (Ctrl+K, synonyms, arrow keys, recent searches, address "Go to", empty state, phone sheet, homepage sections, heading order, structured data). foundation, layout, address, wallet-safety-2 and a11y specs updated for the combobox. CSS 84,257 bytes.
 
+**Website Safety Check: clearer results (2026-12-09, branch next-features):**
+- Verdict at the top with one next step: red for a blocklist hit ("Check my approvals"); amber for a look-alike name, free hosting or a domain under 30 days old; neutral when no list knows the site ("Check a token or contract instead"); "Known real site" for MetaMask's list of real sites, never "safe".
+- Look-alike explainer: this site and the real site side by side with the differing letters highlighted, the trick named (two letters swapped, one left out, added or changed), a link to the real site, and the xn-- explanation for letters from other alphabets (`src/lib/site-check/lookalike.ts`, unit-tested).
+- "What was checked" table, one row per source with a status chip and the list copy date: MetaMask blocklist, MetaMask list of real sites, ScamSniffer (7-day lag as a footnote), CRYPY's name checks, and domain age. Shared `ResultVerdict` and `SourcesTable` components in `modules/tools/shared/result.tsx` for other checking tools.
+- Domain age from RDAP (`server/security/domain-age.ts`): the registry is found through IANA's bootstrap file (rdap.org as fallback); 3-second limit, kept a day; only the registrable name is sent; skipped for free hosting, known sites, IPs and endings like co.uk. API cost: free, no key.
+- Domain chip with copy, a share link (`?site=host` runs the check when opened), and "Report a scam site" links (MetaMask eth-phishing-detect, Google Safe Browsing, Chainabuse). Related tools cards on every tool page now clamp descriptions to 3 lines.
+- Tests: unit `site-lookalike.test.ts`; e2e `site-check.spec.ts` (blocked, look-alike, unknown and known verdicts, share link, axe). 7 languages.
+
 **Still for the owner:** the pause rehearsal and the first real use. (The deployer's leftover 0.0092903 BNB went back to the owner's wallet: `0x8c9f4f950e5bf3ada6a821f803333357386e8b8fbda4ea3aff41f1b8733ca5e0`, block 138206696; the deployer holds 0.) The
 "Mainnet deployments" section of `contracts/token-creator/README.md` (launch plan section 6) is not written here:
 `contracts/` is outside this work.
