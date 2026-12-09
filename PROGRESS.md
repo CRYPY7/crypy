@@ -215,6 +215,15 @@ Results:
 - Fork: 7 passed.
 - Typecheck, lint and build are clean. CSS is 84,478 bytes.
 
+**Contract Reader layout polish, 2026-12-09 (branch next-features, local only, not pushed):** `fe21173`.
+- The page uses the full content width. The toolbar is one row: find, a Latest / Past block switch, Read all, Share result.
+- Results are a compact name | value table with types, copy buttons and shortened long values; the full value shows on hover.
+- bytes32 constants are grouped under a collapsed "Constants (n)".
+- Refused reads are a neutral note. `implementation()` shows the address from the proxy's storage instead.
+- Functions with inputs are a numbered, collapsed list.
+- "Max" on a payable value keeps gas × price × 1.5 back for the fee.
+- Results: unit 1432 passed; e2e 203 passed; fork 7 passed. CSS is unchanged at 84,478 bytes.
+
 **Still for the owner:** the pause rehearsal and the first real use. (The deployer's leftover 0.0092903 BNB went back to the owner's wallet: `0x8c9f4f950e5bf3ada6a821f803333357386e8b8fbda4ea3aff41f1b8733ca5e0`, block 138206696; the deployer holds 0.) The
 "Mainnet deployments" section of `contracts/token-creator/README.md` (launch plan section 6) is not written here:
 `contracts/` is outside this work.
