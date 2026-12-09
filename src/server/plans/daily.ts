@@ -13,7 +13,12 @@ export function dailyCapsOff(): boolean {
 }
 
 type DailyLimit =
-  "contractReadsPerDay" | "pastReadsPerDay" | "blockLookupsPerDay" | "siteChecksPerDay" | "txPreviewsPerDay";
+  | "contractReadsPerDay"
+  | "pastReadsPerDay"
+  | "writeTestsPerDay"
+  | "blockLookupsPerDay"
+  | "siteChecksPerDay"
+  | "txPreviewsPerDay";
 
 /**
  * Owner decision 2026-12-05: single lookups that read a blockchain or a data service have a daily cap on free plans

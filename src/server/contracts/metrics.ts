@@ -10,7 +10,7 @@ import { utcDay } from "@/server/plans/access";
  * (usage_counts, pruned after 7 days) under one fixed subject.
  */
 export const METRIC_SUBJECT = "metric:contract-reader";
-export type ContractMetric = "load" | "read" | "past" | "events";
+export type ContractMetric = "load" | "read" | "past" | "events" | "test";
 
 /** Adds `count` to today's tally. Best-effort: never throws, never delays the answer. */
 export function countContractUse(metric: ContractMetric, chain: string, count = 1): void {
@@ -37,6 +37,8 @@ export interface ContractMetricRow {
   read: number;
   past: number;
   events: number;
+  /** Write tab: transactions tested before sending. */
+  test: number;
 }
 
 /** The last `days` days, newest first, one row per day and chain. */
@@ -55,9 +57,9 @@ export function metricRows(rows: { day: string; feature: string; count: number }
   const byKey = new Map<string, ContractMetricRow>();
   for (const row of rows) {
     const [metric, chain] = row.feature.split(":");
-    if (!chain || !["load", "read", "past", "events"].includes(metric!)) continue;
+    if (!chain || !["load", "read", "past", "events", "test"].includes(metric!)) continue;
     const key = `${row.day}|${chain}`;
-    const entry = byKey.get(key) ?? { day: row.day, chain, load: 0, read: 0, past: 0, events: 0 };
+    const entry = byKey.get(key) ?? { day: row.day, chain, load: 0, read: 0, past: 0, events: 0, test: 0 };
     entry[metric as ContractMetric] += row.count;
     byKey.set(key, entry);
   }

@@ -346,7 +346,7 @@ async function Dashboard({ locale, address, show }: { locale: Locale; address: s
           <table className="w-full text-sm" data-testid="contract-reader-use">
             <thead>
               <tr className="text-start text-xs tracking-wide text-muted-foreground uppercase">
-                {(["day", "chain", "load", "read", "past", "events"] as const).map((col) => (
+                {(["day", "chain", "load", "read", "past", "events", "test"] as const).map((col) => (
                   <th key={col} scope="col" className="px-4 py-2 text-start font-semibold">
                     {t(`admin.contractReader.cols.${col}`)}
                   </th>
@@ -364,11 +364,12 @@ async function Dashboard({ locale, address, show }: { locale: Locale; address: s
                   <td className="px-4 py-2 tabular-nums">{n.format(row.read)}</td>
                   <td className="px-4 py-2 tabular-nums">{n.format(row.past)}</td>
                   <td className="px-4 py-2 tabular-nums">{n.format(row.events)}</td>
+                  <td className="px-4 py-2 tabular-nums">{n.format(row.test)}</td>
                 </tr>
               ))}
               {contractUse.length === 0 && (
                 <tr className="border-t">
-                  <td colSpan={6} className="px-4 py-4 text-muted-foreground">
+                  <td colSpan={7} className="px-4 py-4 text-muted-foreground">
                     {t("admin.contractReader.none")}
                   </td>
                 </tr>

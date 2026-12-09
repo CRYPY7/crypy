@@ -52,6 +52,8 @@ export interface Limits {
   contractReadsPerDay: number;
   /** Contract Reader: reads at a past block or date (archive node, Alchemy Pay As You Go), per UTC day. Pro only. */
   pastReadsPerDay: number;
+  /** Contract Reader Write tab: tests of a transaction before sending (the send itself is never limited). */
+  writeTestsPerDay: number;
   /** Contract Reader, Events tab: any block range, address filter and CSV (others: newest 50 of the last 5,000 blocks). */
   fullContractEvents: boolean;
   blockLookupsPerDay: number;
@@ -138,6 +140,7 @@ export const LIMITS: Record<Tier, Limits> = {
     morePools: 3,
     contractReadsPerDay: 10,
     pastReadsPerDay: 0,
+    writeTestsPerDay: 25,
     fullContractEvents: false,
     blockLookupsPerDay: 3,
     siteChecksPerDay: 5,
@@ -179,6 +182,7 @@ export const LIMITS: Record<Tier, Limits> = {
     morePools: 3,
     contractReadsPerDay: 25,
     pastReadsPerDay: 0,
+    writeTestsPerDay: 25,
     fullContractEvents: false,
     blockLookupsPerDay: 10,
     siteChecksPerDay: 20,
@@ -220,6 +224,7 @@ export const LIMITS: Record<Tier, Limits> = {
     morePools: 10,
     contractReadsPerDay: Infinity,
     pastReadsPerDay: 200,
+    writeTestsPerDay: Infinity,
     fullContractEvents: true,
     blockLookupsPerDay: Infinity,
     siteChecksPerDay: Infinity,

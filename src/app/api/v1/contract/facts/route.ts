@@ -2,12 +2,11 @@ import { type NextRequest } from "next/server";
 import { z } from "zod";
 import { getChain } from "@/config/chains";
 import { classifyDone } from "@/lib/outcomes/classify";
-import { getEvmClient } from "@/server/chains/evm/providers";
-import { contractAbi } from "@/server/contracts/abi";
+import { contractCreated } from "@/server/contracts/created";
 import { fail, ok } from "@/server/http/response";
 import { observe } from "@/server/outcomes/record";
 import { clientKey, searchLimiter } from "@/server/rate-limit";
-import { cachedControlHistory, cachedDeployer } from "@/server/services/lookups";
+import { cachedControlHistory } from "@/server/services/lookups";
 
 const query = z.object({
   chain: z.string().max(32),
@@ -57,7 +56,7 @@ export async function GET(request: NextRequest) {
     "contract-abi",
     async (): Promise<ContractFacts> => {
       const [created, history] = await Promise.all([
-        within(createdAt(chain, address), WAIT_MS),
+        within(contractCreated(chain, address), WAIT_MS),
         parsed.data.proxy === "1" ? within(cachedControlHistory(chain.key, address), WAIT_MS) : Promise.resolve(null),
       ]);
       const pending = created === LATE || history === LATE;
@@ -73,18 +72,4 @@ export async function GET(request: NextRequest) {
     classifyDone,
   );
   return ok(facts, { sources: ["sourcify", "rpc"] });
-}
-
-async function createdAt(chain: NonNullable<ReturnType<typeof getChain>>, address: string) {
-  const found = await contractAbi(chain, address).catch(() => null);
-  const creation = found?.status === "verified" ? found.creation : null;
-  if (creation?.block) {
-    const block = await getEvmClient(chain)
-      .getBlock({ blockNumber: BigInt(creation.block) })
-      .catch(() => null);
-    return { time: block ? Number(block.timestamp) : null, creator: creation.creator, tx: creation.tx };
-  }
-  const deployer = await cachedDeployer(chain.key, address);
-  if (!deployer || deployer.status !== "found") return null;
-  return { time: deployer.time, creator: deployer.creator, tx: deployer.tx };
 }

@@ -183,11 +183,12 @@ describe("contract reader metrics and share links", () => {
         { day: "2026-12-07", feature: "load:bsc", count: 3 },
         { day: "2026-12-08", feature: "read:ethereum", count: 2 },
         { day: "2026-12-08", feature: "load:ethereum", count: 5 },
+        { day: "2026-12-08", feature: "test:ethereum", count: 4 },
         { day: "2026-12-08", feature: "junk", count: 9 },
       ]),
     ).toEqual([
-      { day: "2026-12-08", chain: "ethereum", load: 5, read: 2, past: 0, events: 0 },
-      { day: "2026-12-07", chain: "bsc", load: 3, read: 0, past: 0, events: 0 },
+      { day: "2026-12-08", chain: "ethereum", load: 5, read: 2, past: 0, events: 0, test: 4 },
+      { day: "2026-12-07", chain: "bsc", load: 3, read: 0, past: 0, events: 0, test: 0 },
     ]);
   });
 

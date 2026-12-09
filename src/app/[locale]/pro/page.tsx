@@ -57,6 +57,7 @@ const GROUPS: { id: "checks" | "scanning" | "tracking" | "exports"; rows: (keyof
       "txPreviewsPerDay",
       "contractReadsPerDay",
       "pastReadsPerDay",
+      "writeTestsPerDay",
       "fullContractEvents",
       "blockLookupsPerDay",
       "siteChecksPerDay",
