@@ -1614,7 +1614,7 @@
       "input": "Bir sözleşme adresi",
       "cta": "Sözleşmeyi oku",
       "features": [
-        "Fonksiyonlar sözleşmenin Sourcify'daki doğrulanmış kaynağından yüklenir",
+        "Fonksiyonlar Sourcify'daki veya blok gezginindeki (Etherscan, BscScan…) doğrulanmış kaynaktan gelir",
         "Proxy'ler şu anda çalışan koda kadar izlenir",
         "Salt okunur: cüzdan yok, hiçbir şey imzalanmaz veya gönderilmez"
       ],
@@ -1626,7 +1626,7 @@
       "faq": [
         {
           "q": "Fonksiyonlar nereden geliyor?",
-          "a": "Bir sözleşmenin yayımlanan kaynak kodunu zincirde dağıtılan kodla karşılaştıran ücretsiz ve açık bir hizmet olan Sourcify'dan. Burada yalnızca eşleşen (doğrulanmış) sözleşmeler okunabilir."
+          "a": "Bir sözleşmenin yayımlanan kaynak kodunu dağıtılan kodla karşılaştıran ücretsiz ve açık bir hizmet olan Sourcify'dan ya da ağın blok gezgininden (Etherscan, BscScan ve diğerleri). ABI'yi kendiniz de yapıştırabilirsiniz."
         },
         {
           "q": "Kullanmak güvenli mi?",
@@ -1638,7 +1638,7 @@
         },
         {
           "q": "Sözleşme doğrulanmamış. Ne yapmalıyım?",
-          "a": "Yayımlanmış kaynak kodu olmadan fonksiyonlar listelenemez. Bu, ekstra dikkat için bir nedendir: alım satım yapmadan önce tokenı Token Güvenlik Tarayıcısı ile kontrol edin."
+          "a": "CRYPY, sözleşmenin bytecode'unda bulduğu fonksiyonları, adlarını herkese açık bir imza veritabanından tahmin ederek listeler ve basit olanları okumanıza izin verir. ABI'niz varsa onu da yapıştırabilirsiniz. Kaynak kodunun olmaması ekstra dikkat için bir nedendir: alım satım yapmadan önce tokenı Token Güvenlik Tarayıcısı ile kontrol edin."
         }
       ],
       "seoTitle": "Akıllı Sözleşme Okuyucu: Doğrulanmış Sözleşmeler | CRYPY",
@@ -7868,10 +7868,169 @@
       "errors": {
         "address": "Bir sözleşme adresi girin: 0x ve ardından 40 karakter.",
         "no-code": "Bu ağda bu adreste sözleşme yok. Ağı kontrol edin; bir cüzdan olabilir.",
-        "not-verified": "Bu sözleşmenin kaynak kodu Sourcify'da doğrulanmamış, bu yüzden fonksiyonları gösterilemiyor. Doğrulanmamış kod ekstra dikkat gerektirir.",
-        "unavailable": "Sourcify'a veya ağa şu anda ulaşılamadı. Bir dakika sonra tekrar deneyin.",
+        "not-verified": "Bu sözleşmenin kaynak kodu Sourcify'da veya blok gezgininde doğrulanmamış, bu yüzden fonksiyonları gösterilemiyor. Doğrulanmamış kod ekstra dikkat gerektirir.",
+        "unavailable": "Sourcify'a, blok gezginine veya ağa şu anda ulaşılamadı. Bir dakika sonra tekrar deneyin.",
         "rate-limited": "Kısa sürede çok fazla istek. Bir dakika bekleyip tekrar deneyin.",
         "daily": "Planınızın bugünkü sözleşme okumalarını kullandınız. 00:00 UTC'de yenilenir. Daha fazlası için ücretsiz giriş yapın ya da günlük sınır olmadan kullanmak için Pro'ya geçin."
+      },
+      "header": {
+        "proxyKinds": {
+          "eip1167": "Minimal klon · EIP-1167",
+          "eip1967": "Yükseltilebilir proxy · EIP-1967",
+          "beacon": "Beacon proxy · EIP-1967",
+          "eip1822": "Yükseltilebilir proxy · EIP-1822",
+          "zeppelinos": "Yükseltilebilir proxy · ZeppelinOS",
+          "diamond": "Diamond · EIP-2535",
+          "sourcify": "Proxy"
+        },
+        "tokenChip": "Token · {symbol}",
+        "pastedChip": "ABI'yi siz yapıştırdınız",
+        "pastedName": "Yapıştırılmış ABI'li sözleşme",
+        "implementationNote": "Fonksiyonlar güncel uygulama sözleşmesi {name} üzerinden geliyor",
+        "diamondNote": "Fonksiyonlar bu diamond'ın şu anda kullandığı {count} facet'ten geliyor:",
+        "openImplementation": "Uygulama sözleşmesini aç",
+        "copyAddress": "Sözleşme adresini kopyala",
+        "copied": "Kopyalandı",
+        "sourceCode": "Kaynak kodu",
+        "exact": "tam eşleşme",
+        "notChecked": "Bir kaynak şu anda kontrol edilemedi.",
+        "compiler": "Derleyici",
+        "created": "Oluşturulma",
+        "by": "oluşturan:",
+        "lastUpgrade": "Son yükseltme",
+        "looking": "Aranıyor…",
+        "notFound": "Bulunamadı",
+        "neverUpgraded": "Yükseltme bulunamadı",
+        "notUpgradeable": "Yükseltilebilir bir proxy değil",
+        "history": "Geçmiş",
+        "tokenScan": "Token güvenlik taraması",
+        "approvals": "Bu sözleşmeye verilen onaylar",
+        "approvalsHint": "Cüzdanınızın hangi onaylarının bu sözleşmenin tokenlarınızı taşımasına izin verdiğini görün.",
+        "topHolders": "En büyük sahipler"
+      },
+      "tabs": {
+        "read": "Oku",
+        "events": "Olaylar",
+        "source": "Kaynak",
+        "write": "Yaz",
+        "viewOnly": "yalnızca görüntüleme"
+      },
+      "toolbar": {
+        "find": "Fonksiyon bul",
+        "readAt": "Okunacak blok",
+        "latest": "Son blok",
+        "past": "Geçmiş blok veya tarih",
+        "pro": "PRO",
+        "readAll": "Tümünü oku",
+        "share": "Sonucu paylaş",
+        "linkCopied": "Bağlantı kopyalandı"
+      },
+      "cards": {
+        "noInputs": "Girdisiz · sayfa açılınca okunur",
+        "withInputs": "Girdili",
+        "useWallet": "Cüzdanımı kullan",
+        "raw": "ham",
+        "contractTag": "sözleşme",
+        "walletTag": "cüzdan",
+        "noMatch": "Bu aramayla eşleşen fonksiyon yok."
+      },
+      "usage": {
+        "title": "Bugünkü okumalarınız",
+        "used": "{max} okumadan {used} kullanıldı",
+        "note": "Sözleşme yüklemek ve girdisiz okumalar ücretsizdir. Pro'da sınır yoktur.",
+        "unlimited": "Planınızda günlük sınır yok."
+      },
+      "shared": {
+        "title": "Paylaşılan bağlantı",
+        "note": "Sonucu paylaş, bu sözleşmeye ve okuduğunuz son fonksiyona girdileriyle birlikte bir bağlantı kopyalar. Bağlantı açıldığında girdiler doldurulur ve yeniden okunur. Sonuçlar asla bağlantıya eklenmez.",
+        "opened": "Paylaşılan bir bağlantıdan açıldı:"
+      },
+      "writeNever": "CRYPY bu sayfadan asla işlem göndermez.",
+      "past": {
+        "title": "Geçmiş bir blokta oku",
+        "block": "Blok numarası",
+        "date": "Veya tarih ve saat (UTC)",
+        "note": "Geçmiş blokta okumalar bir arşiv düğümü kullanır: günde 200'e kadar, bir Pro özelliğidir. Blok numarası tarihe göre önceliklidir.",
+        "proNote": "Geçmiş bir blokta okuma CRYPY Pro'ya dahildir.",
+        "getPro": "Pro'ya göz at",
+        "readingAt": "{block} numaralı blokta okunuyor…",
+        "readAt": "Sonuçlar {block} numaralı blokta okundu {date}",
+        "errors": {
+          "PRO_ONLY": "Geçmiş bir blokta veya tarihte okuma CRYPY Pro'ya dahildir.",
+          "NO_ARCHIVE": "Bu ağ için şu anda arşiv düğümü yok, bu yüzden eski bloklar okunamıyor. Daha sonra tekrar deneyin.",
+          "PAST_DAILY_LIMIT": "Bugünkü geçmiş blok okumalarınızı kullandınız. 00:00 UTC'de yenilenir.",
+          "FUTURE": "Bu blok veya tarih bu ağda henüz gerçekleşmedi.",
+          "input": "Bir blok numarası veya tarih ve saat girin."
+        }
+      },
+      "source": {
+        "implementation": "Uygulama sözleşmesi",
+        "proxy": "Proxy",
+        "verifiedOn": "Doğrulanmış kaynak: {sources}",
+        "files": "Kaynak dosyaları",
+        "copyFile": "Dosyayı kopyala",
+        "downloadAll": "Tümünü indir (JSON)",
+        "abiJson": "ABI JSON",
+        "loading": "Kaynak dosyaları yükleniyor…",
+        "missing": "Bu adres için doğrulanmış kaynak dosyası bulunamadı.",
+        "truncated": "Uzun dosya: ilk {count} satır gösteriliyor. Tam metin için tümünü indirin.",
+        "untrusted": "Yayımlandığı gibi, düz metin olarak gösterilir. Kaynak koddaki yorumları ve adları sözleşmenin yazarı yazar."
+      },
+      "unverified": {
+        "title": "Doğrulanmamış sözleşme",
+        "chip": "Kaynak kodu yayımlanmamış",
+        "text": "Ne Sourcify'da ne de blok gezgininde bu sözleşmenin kaynak kodu var, bu yüzden CRYPY ne yaptığını gösteremiyor. Aşağıdaki fonksiyon adları bytecode'undan tahmin edildi. Doğrulanmamış sözleşmeler ekstra dikkat gerektirir: bir tokenı almadan veya onay vermeden önce kontrol edin.",
+        "runScan": "Token güvenlik taraması yap",
+        "compare": "Bytecode karşılaştır",
+        "paste": "ABI'yi kendiniz yapıştırın",
+        "selectorsTitle": "Bytecode'da bulunan fonksiyonlar",
+        "selectorsCount": "{found} bulundu · {named} adlandırıldı",
+        "readPossible": "okunabilir",
+        "write": "yazma",
+        "unknown": "Bilinmiyor",
+        "note": "Tahmin edilen bir fonksiyonu okumak normal bir okuma çağrısı gönderir. Tahmin yanlışsa sonuç boş olur veya hata döner.",
+        "namesNote": "Adlar, yaygın fonksiyonlardan oluşan yerleşik bir listeden ve Sourcify'ın herkese açık imza veritabanından gelir. Bunlar tahmindir: farklı fonksiyonlar aynı seçiciyi paylaşabilir.",
+        "none": "Bu sözleşmenin kodunda fonksiyon seçicisi bulunamadı. Alışılmadık bir yapı kullanıyor veya yalnızca çağrıları başka yere iletiyor olabilir.",
+        "loading": "Sözleşmenin bytecode'u okunuyor…"
+      },
+      "paste": {
+        "title": "ABI'yi kendiniz yapıştırın",
+        "label": "ABI (JSON)",
+        "hint": "Fonksiyon ve olaylardan oluşan bir JSON dizisi veya \"abi\" alanı olan bir derleme dosyası. Tarayıcınızda kontrol edilir ve asla kaydedilmez. En fazla 500.000 karakter.",
+        "use": "Bu ABI'yi kullan",
+        "cancel": "İptal",
+        "errors": {
+          "size": "Bu ABI çok büyük (500.000 karakterden fazla).",
+          "json": "Bu geçerli bir JSON değil. ABI'yi dışa aktarıldığı gibi yapıştırın.",
+          "empty": "Bu ABI'de fonksiyon veya olay bulunamadı."
+        },
+        "note": "Yapıştırdığınız ABI kullanılıyor. Doğrulanmış değil: CRYPY bunun sözleşmenin koduyla eşleşip eşleşmediğini bilemez, bu yüzden sonuçlar yanlış veya boş olabilir."
+      },
+      "events": {
+        "event": "Olay",
+        "all": "Tüm olaylar ({count})",
+        "involving": "İlgili adres",
+        "blocks": "Bloklar",
+        "lastBlocks": "Son 5.000 blok",
+        "from": "Başlangıç bloğu",
+        "to": "Bitiş bloğu",
+        "show": "Olayları göster",
+        "csv": "CSV",
+        "freeNote": "Ücretsiz: son 5.000 bloktaki en yeni 50 olay. Pro: istediğiniz blok aralığı, adres filtreleri ve CSV dışa aktarma.",
+        "proNote": "Adres filtresi, blok aralıkları ve daha fazla sayfa CRYPY Pro'ya dahildir.",
+        "colEvent": "Olay",
+        "colDetails": "Ayrıntılar",
+        "colBlock": "Blok",
+        "colTime": "Zaman (UTC)",
+        "colTx": "İşlem",
+        "showing": "{shown} gösteriliyor · adlar ve tutarlar doğrulanmış ABI'den çözüldü",
+        "loadMore": "Daha fazla yükle",
+        "checkApproval": "Bu onayı kontrol et",
+        "none": "Bu bloklarda olay yok.",
+        "gaps": "Bazı blok aralıkları aranamadı, bu yüzden birkaç olay eksik olabilir.",
+        "unknownEvent": "Bilinmeyen olay",
+        "loading": "Aranıyor…",
+        "error": "Olaylar şu anda okunamadı. Bir dakika sonra tekrar deneyin."
       }
     },
     "txPreview": {
@@ -8759,6 +8918,8 @@
       "fullApprovalHistory": "Tüm onay geçmişi araması (Onaylar listesi)",
       "txPreviewsPerDay": "Günlük işlem önizlemesi",
       "contractReadsPerDay": "Günlük sözleşme okuma",
+      "pastReadsPerDay": "Günlük geçmiş blokta sözleşme okuması",
+      "fullContractEvents": "Sözleşme olayları: istediğiniz blok aralığı, filtreler ve CSV",
       "blockLookupsPerDay": "Günlük zaman ve blok araması",
       "siteChecksPerDay": "Günlük site kontrolü",
       "watchEveryMinutes": "İzlenen cüzdanların kontrolü",

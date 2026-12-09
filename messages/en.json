@@ -1614,7 +1614,7 @@
       "input": "A contract address",
       "cta": "Read contract",
       "features": [
-        "Functions loaded from the contract's verified source on Sourcify",
+        "Functions from the verified source on Sourcify or the block explorer (Etherscan, BscScan…)",
         "Proxies followed to the code that runs now",
         "Read-only: no wallet, nothing signed or sent"
       ],
@@ -1626,7 +1626,7 @@
       "faq": [
         {
           "q": "Where do the functions come from?",
-          "a": "From Sourcify, a free and open service that checks a contract's published source code against the code deployed on the chain. Only matching (verified) contracts can be read here."
+          "a": "From Sourcify, a free and open service that checks a contract's published source code against the deployed code, or else from the network's block explorer (Etherscan, BscScan and others). You can also paste an ABI yourself."
         },
         {
           "q": "Is it safe to use?",
@@ -1638,7 +1638,7 @@
         },
         {
           "q": "The contract isn't verified. What now?",
-          "a": "Without published source code the functions can't be listed. That's a reason for extra care: check the token with the Token Security Scanner before trading it."
+          "a": "CRYPY lists the functions it finds in the contract's bytecode, with names guessed from a public signature database, and lets you read the simple ones. You can also paste an ABI if you have it. Missing source code is a reason for extra care: check the token with the Token Security Scanner before trading it."
         }
       ],
       "seoTitle": "Smart Contract Reader: Read Any Verified Contract | CRYPY",
@@ -7995,10 +7995,169 @@
       "errors": {
         "address": "Enter a contract address: 0x followed by 40 characters.",
         "no-code": "There's no contract at this address on this network. Check the network, or it may be a wallet.",
-        "not-verified": "This contract's source code isn't verified on Sourcify, so its functions can't be shown. Unverified code deserves extra care.",
-        "unavailable": "Sourcify or the network couldn't be reached right now. Please try again in a minute.",
+        "not-verified": "This contract's source code isn't verified on Sourcify or the block explorer, so its functions can't be shown. Unverified code deserves extra care.",
+        "unavailable": "Sourcify, the block explorer or the network couldn't be reached right now. Please try again in a minute.",
         "rate-limited": "Too many requests in a short time. Please wait a minute and try again.",
         "daily": "You've used today's contract reads on your plan. They start again at 00:00 UTC. Sign in free for more, or get Pro for no daily cap."
+      },
+      "header": {
+        "proxyKinds": {
+          "eip1167": "Minimal clone · EIP-1167",
+          "eip1967": "Upgradeable proxy · EIP-1967",
+          "beacon": "Beacon proxy · EIP-1967",
+          "eip1822": "Upgradeable proxy · EIP-1822",
+          "zeppelinos": "Upgradeable proxy · ZeppelinOS",
+          "diamond": "Diamond · EIP-2535",
+          "sourcify": "Proxy"
+        },
+        "tokenChip": "Token · {symbol}",
+        "pastedChip": "ABI pasted by you",
+        "pastedName": "Contract with a pasted ABI",
+        "implementationNote": "Functions come from the current implementation {name}",
+        "diamondNote": "Functions come from the {count} facets this diamond uses now:",
+        "openImplementation": "Open implementation",
+        "copyAddress": "Copy contract address",
+        "copied": "Copied",
+        "sourceCode": "Source code",
+        "exact": "exact match",
+        "notChecked": "A source couldn't be checked right now.",
+        "compiler": "Compiler",
+        "created": "Created",
+        "by": "by",
+        "lastUpgrade": "Last upgrade",
+        "looking": "Looking it up…",
+        "notFound": "Not found",
+        "neverUpgraded": "No upgrade found",
+        "notUpgradeable": "Not an upgradeable proxy",
+        "history": "History",
+        "tokenScan": "Token safety scan",
+        "approvals": "Approvals to this contract",
+        "approvalsHint": "See which of your wallet's approvals let this contract move your tokens.",
+        "topHolders": "Top holders"
+      },
+      "tabs": {
+        "read": "Read",
+        "events": "Events",
+        "source": "Source",
+        "write": "Write",
+        "viewOnly": "view only"
+      },
+      "toolbar": {
+        "find": "Find a function",
+        "readAt": "Read at",
+        "latest": "Latest block",
+        "past": "Past block or date",
+        "pro": "PRO",
+        "readAll": "Read all",
+        "share": "Share result",
+        "linkCopied": "Link copied"
+      },
+      "cards": {
+        "noInputs": "No inputs · read when the page opens",
+        "withInputs": "With inputs",
+        "useWallet": "Use my wallet",
+        "raw": "raw",
+        "contractTag": "contract",
+        "walletTag": "wallet",
+        "noMatch": "No function matches this search."
+      },
+      "usage": {
+        "title": "Your reads today",
+        "used": "{used} of {max} used",
+        "note": "Loading a contract and the no-input reads are free. Pro has no limit.",
+        "unlimited": "No daily limit on your plan."
+      },
+      "shared": {
+        "title": "Shared link",
+        "note": "Share result copies a link to this contract and the last function you read, with its inputs. Opening it fills them in and reads again. Results are never in the link.",
+        "opened": "Opened from a shared link:"
+      },
+      "writeNever": "CRYPY never sends a transaction from this page.",
+      "past": {
+        "title": "Read at a past block",
+        "block": "Block number",
+        "date": "Or a date and time (UTC)",
+        "note": "Reads at a past block use an archive node: a Pro feature, up to 200 a day. A block number wins over a date.",
+        "proNote": "Reading at a past block is part of CRYPY Pro.",
+        "getPro": "See Pro",
+        "readingAt": "Reading at block {block}…",
+        "readAt": "Results read at block {block} {date}",
+        "errors": {
+          "PRO_ONLY": "Reading at a past block or date is part of CRYPY Pro.",
+          "NO_ARCHIVE": "No archive node is available for this network right now, so old blocks can't be read. Try again later.",
+          "PAST_DAILY_LIMIT": "You've used today's past-block reads. They start again at 00:00 UTC.",
+          "FUTURE": "That block or date hasn't happened yet on this network.",
+          "input": "Enter a block number or a date and time."
+        }
+      },
+      "source": {
+        "implementation": "Implementation",
+        "proxy": "Proxy",
+        "verifiedOn": "Verified source from {sources}",
+        "files": "Source files",
+        "copyFile": "Copy file",
+        "downloadAll": "Download all (JSON)",
+        "abiJson": "ABI JSON",
+        "loading": "Loading the source files…",
+        "missing": "No verified source files were found for this address.",
+        "truncated": "Long file: the first {count} lines are shown. Download all for the full text.",
+        "untrusted": "Shown as plain text, exactly as published. Comments and names in source code are written by the contract's author."
+      },
+      "unverified": {
+        "title": "Unverified contract",
+        "chip": "Source code not published",
+        "text": "Neither Sourcify nor the block explorer has this contract's source code, so CRYPY can't show what it does. The function names below are guesses from its bytecode. Unverified contracts deserve extra care: check a token before you buy or approve it.",
+        "runScan": "Run a token safety scan",
+        "compare": "Compare bytecode",
+        "paste": "Paste an ABI yourself",
+        "selectorsTitle": "Functions found in the bytecode",
+        "selectorsCount": "{found} found · {named} named",
+        "readPossible": "read possible",
+        "write": "write",
+        "unknown": "Unknown",
+        "note": "Reading a guessed function sends a normal read call. If the guess is wrong, the result is empty or an error.",
+        "namesNote": "Names come from a built-in list of common functions and Sourcify's public signature database. They are guesses: different functions can share the same selector.",
+        "none": "No function selectors were found in this contract's code. It may use an unusual layout, or only forward calls elsewhere.",
+        "loading": "Reading the contract's bytecode…"
+      },
+      "paste": {
+        "title": "Paste an ABI yourself",
+        "label": "ABI (JSON)",
+        "hint": "A JSON array of functions and events, or a build file with an \"abi\" field. It's checked in your browser and never saved. Up to 500,000 characters.",
+        "use": "Use this ABI",
+        "cancel": "Cancel",
+        "errors": {
+          "size": "This ABI is too large (over 500,000 characters).",
+          "json": "This isn't valid JSON. Paste the ABI exactly as exported.",
+          "empty": "No functions or events were found in this ABI."
+        },
+        "note": "Using an ABI you pasted. It isn't verified: CRYPY can't tell whether it matches this contract's code, so results can be wrong or empty."
+      },
+      "events": {
+        "event": "Event",
+        "all": "All events ({count})",
+        "involving": "Involving address",
+        "blocks": "Blocks",
+        "lastBlocks": "Last 5,000 blocks",
+        "from": "From block",
+        "to": "To block",
+        "show": "Show events",
+        "csv": "CSV",
+        "freeNote": "Free: the newest 50 events from the last 5,000 blocks. Pro: any block range, address filters and CSV export.",
+        "proNote": "The address filter, block ranges and more pages are part of CRYPY Pro.",
+        "colEvent": "Event",
+        "colDetails": "Details",
+        "colBlock": "Block",
+        "colTime": "Time (UTC)",
+        "colTx": "Transaction",
+        "showing": "Showing {shown} · names and amounts decoded from the verified ABI",
+        "loadMore": "Load more",
+        "checkApproval": "Check this approval",
+        "none": "No events in these blocks.",
+        "gaps": "Some block ranges couldn't be searched, so a few events may be missing.",
+        "unknownEvent": "Unknown event",
+        "loading": "Searching…",
+        "error": "The events couldn't be read right now. Please try again in a minute."
       }
     },
     "txPreview": {
@@ -9107,6 +9266,19 @@
         "status": "Status"
       },
       "none": "No payments yet."
+    },
+    "contractReader": {
+      "title": "Contract Reader use",
+      "sub": "Contracts loaded and reads people started, per network and UTC day (last 7 days). Counts only: no addresses, visitors or accounts.",
+      "cols": {
+        "day": "Day (UTC)",
+        "chain": "Network",
+        "load": "Contracts loaded",
+        "read": "Reads",
+        "past": "Past-block reads",
+        "events": "Event searches"
+      },
+      "none": "No Contract Reader use in the last 7 days."
     }
   },
   "pro": {
@@ -9158,6 +9330,8 @@
       "fullApprovalHistory": "Full approval history search (Approvals list)",
       "txPreviewsPerDay": "Transaction previews a day",
       "contractReadsPerDay": "Contract reads a day",
+      "pastReadsPerDay": "Contract reads at a past block a day",
+      "fullContractEvents": "Contract events: any block range, filters and CSV",
       "blockLookupsPerDay": "Timestamp and block lookups a day",
       "siteChecksPerDay": "Site checks a day",
       "watchEveryMinutes": "Watched wallets checked",

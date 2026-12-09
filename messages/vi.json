@@ -1614,7 +1614,7 @@
       "input": "Một địa chỉ hợp đồng",
       "cta": "Đọc hợp đồng",
       "features": [
-        "Các hàm được tải từ mã nguồn đã xác minh của hợp đồng trên Sourcify",
+        "Các hàm lấy từ mã nguồn đã xác minh trên Sourcify hoặc trình khám phá khối (Etherscan, BscScan…)",
         "Theo dõi proxy tới đúng mã đang chạy hiện tại",
         "Chỉ đọc: không cần ví, không ký hay gửi gì cả"
       ],
@@ -1626,7 +1626,7 @@
       "faq": [
         {
           "q": "Các hàm lấy từ đâu?",
-          "a": "Từ Sourcify, một dịch vụ mở và miễn phí đối chiếu mã nguồn công bố của hợp đồng với mã đã triển khai trên chuỗi. Chỉ những hợp đồng khớp (đã xác minh) mới đọc được ở đây."
+          "a": "Từ Sourcify, một dịch vụ mở và miễn phí đối chiếu mã nguồn công bố của hợp đồng với mã đã triển khai, hoặc từ trình khám phá khối của mạng (Etherscan, BscScan và các trình khác). Bạn cũng có thể tự dán ABI."
         },
         {
           "q": "Dùng có an toàn không?",
@@ -1638,7 +1638,7 @@
         },
         {
           "q": "Hợp đồng chưa được xác minh. Phải làm sao?",
-          "a": "Không có mã nguồn công bố thì không thể liệt kê các hàm. Đó là lý do để cẩn thận hơn: hãy kiểm tra token bằng Trình quét bảo mật token trước khi giao dịch."
+          "a": "CRYPY liệt kê các hàm tìm thấy trong bytecode của hợp đồng, với tên được đoán từ một cơ sở dữ liệu chữ ký công khai, và cho phép bạn đọc các hàm đơn giản. Bạn cũng có thể dán ABI nếu có. Thiếu mã nguồn là lý do để cẩn thận hơn: hãy kiểm tra token bằng Trình quét bảo mật token trước khi giao dịch."
         }
       ],
       "seoTitle": "Trình đọc hợp đồng thông minh đã xác minh | CRYPY",
@@ -7868,10 +7868,169 @@
       "errors": {
         "address": "Nhập địa chỉ hợp đồng: 0x và 40 ký tự phía sau.",
         "no-code": "Không có hợp đồng nào ở địa chỉ này trên mạng này. Hãy kiểm tra mạng, hoặc đó có thể là một ví.",
-        "not-verified": "Mã nguồn của hợp đồng này chưa được xác minh trên Sourcify, nên không thể hiển thị các hàm. Mã chưa xác minh cần cẩn thận hơn.",
-        "unavailable": "Hiện không kết nối được Sourcify hoặc mạng. Vui lòng thử lại sau một phút.",
+        "not-verified": "Mã nguồn của hợp đồng này chưa được xác minh trên Sourcify hay trình khám phá khối, nên không thể hiển thị các hàm. Mã chưa xác minh cần cẩn thận hơn.",
+        "unavailable": "Hiện không kết nối được Sourcify, trình khám phá khối hoặc mạng. Vui lòng thử lại sau một phút.",
         "rate-limited": "Quá nhiều yêu cầu trong thời gian ngắn. Vui lòng đợi một phút rồi thử lại.",
         "daily": "Bạn đã dùng hết lượt đọc hợp đồng hôm nay của gói. Lượt sẽ làm mới lúc 00:00 UTC. Đăng nhập miễn phí để có thêm lượt, hoặc nâng lên Pro để không giới hạn mỗi ngày."
+      },
+      "header": {
+        "proxyKinds": {
+          "eip1167": "Bản sao tối giản · EIP-1167",
+          "eip1967": "Proxy có thể nâng cấp · EIP-1967",
+          "beacon": "Proxy beacon · EIP-1967",
+          "eip1822": "Proxy có thể nâng cấp · EIP-1822",
+          "zeppelinos": "Proxy có thể nâng cấp · ZeppelinOS",
+          "diamond": "Diamond · EIP-2535",
+          "sourcify": "Proxy"
+        },
+        "tokenChip": "Token · {symbol}",
+        "pastedChip": "ABI do bạn dán",
+        "pastedName": "Hợp đồng với ABI được dán",
+        "implementationNote": "Các hàm lấy từ hợp đồng triển khai hiện tại {name}",
+        "diamondNote": "Các hàm lấy từ {count} facet mà diamond này đang dùng:",
+        "openImplementation": "Mở hợp đồng triển khai",
+        "copyAddress": "Sao chép địa chỉ hợp đồng",
+        "copied": "Đã sao chép",
+        "sourceCode": "Mã nguồn",
+        "exact": "khớp hoàn toàn",
+        "notChecked": "Hiện không kiểm tra được một nguồn.",
+        "compiler": "Trình biên dịch",
+        "created": "Tạo lúc",
+        "by": "bởi",
+        "lastUpgrade": "Nâng cấp gần nhất",
+        "looking": "Đang tra cứu…",
+        "notFound": "Không tìm thấy",
+        "neverUpgraded": "Không thấy lần nâng cấp nào",
+        "notUpgradeable": "Không phải proxy có thể nâng cấp",
+        "history": "Lịch sử",
+        "tokenScan": "Quét bảo mật token",
+        "approvals": "Phê duyệt cho hợp đồng này",
+        "approvalsHint": "Xem những phê duyệt nào trong ví của bạn cho phép hợp đồng này chuyển token của bạn.",
+        "topHolders": "Người nắm giữ lớn nhất"
+      },
+      "tabs": {
+        "read": "Đọc",
+        "events": "Sự kiện",
+        "source": "Mã nguồn",
+        "write": "Ghi",
+        "viewOnly": "chỉ xem"
+      },
+      "toolbar": {
+        "find": "Tìm hàm",
+        "readAt": "Đọc tại",
+        "latest": "Khối mới nhất",
+        "past": "Khối hoặc thời điểm trước đây",
+        "pro": "PRO",
+        "readAll": "Đọc tất cả",
+        "share": "Chia sẻ kết quả",
+        "linkCopied": "Đã sao chép liên kết"
+      },
+      "cards": {
+        "noInputs": "Không có đầu vào · đọc khi mở trang",
+        "withInputs": "Có đầu vào",
+        "useWallet": "Dùng ví của tôi",
+        "raw": "thô",
+        "contractTag": "hợp đồng",
+        "walletTag": "ví",
+        "noMatch": "Không có hàm nào khớp với tìm kiếm này."
+      },
+      "usage": {
+        "title": "Lượt đọc hôm nay",
+        "used": "Đã dùng {used}/{max}",
+        "note": "Tải hợp đồng và các hàm đọc không có đầu vào đều miễn phí. Pro không giới hạn.",
+        "unlimited": "Gói của bạn không giới hạn mỗi ngày."
+      },
+      "shared": {
+        "title": "Liên kết chia sẻ",
+        "note": "Chia sẻ kết quả sẽ sao chép liên kết tới hợp đồng này và hàm bạn đọc gần nhất, kèm đầu vào. Mở liên kết sẽ điền sẵn đầu vào và đọc lại. Kết quả không bao giờ nằm trong liên kết.",
+        "opened": "Mở từ liên kết chia sẻ:"
+      },
+      "writeNever": "CRYPY không bao giờ gửi giao dịch từ trang này.",
+      "past": {
+        "title": "Đọc tại một khối trước đây",
+        "block": "Số khối",
+        "date": "Hoặc ngày giờ (UTC)",
+        "note": "Đọc tại khối trước đây dùng node lưu trữ: tính năng Pro, tối đa 200 lượt mỗi ngày. Số khối được ưu tiên hơn ngày giờ.",
+        "proNote": "Đọc tại khối trước đây là một phần của CRYPY Pro.",
+        "getPro": "Xem Pro",
+        "readingAt": "Đang đọc tại khối {block}…",
+        "readAt": "Kết quả đọc tại khối {block} {date}",
+        "errors": {
+          "PRO_ONLY": "Đọc tại khối hoặc thời điểm trước đây là một phần của CRYPY Pro.",
+          "NO_ARCHIVE": "Hiện không có node lưu trữ cho mạng này nên không đọc được các khối cũ. Vui lòng thử lại sau.",
+          "PAST_DAILY_LIMIT": "Bạn đã dùng hết lượt đọc khối trước đây hôm nay. Lượt sẽ làm mới lúc 00:00 UTC.",
+          "FUTURE": "Khối hoặc thời điểm đó chưa xảy ra trên mạng này.",
+          "input": "Nhập số khối hoặc ngày giờ."
+        }
+      },
+      "source": {
+        "implementation": "Hợp đồng triển khai",
+        "proxy": "Proxy",
+        "verifiedOn": "Mã nguồn đã xác minh từ {sources}",
+        "files": "Tệp mã nguồn",
+        "copyFile": "Sao chép tệp",
+        "downloadAll": "Tải xuống tất cả (JSON)",
+        "abiJson": "ABI JSON",
+        "loading": "Đang tải các tệp mã nguồn…",
+        "missing": "Không tìm thấy tệp mã nguồn đã xác minh nào cho địa chỉ này.",
+        "truncated": "Tệp dài: chỉ hiển thị {count} dòng đầu. Tải xuống tất cả để xem toàn bộ.",
+        "untrusted": "Hiển thị dạng văn bản thuần, đúng như đã công bố. Chú thích và tên trong mã nguồn do tác giả hợp đồng viết."
+      },
+      "unverified": {
+        "title": "Hợp đồng chưa xác minh",
+        "chip": "Mã nguồn chưa công bố",
+        "text": "Cả Sourcify và trình khám phá khối đều không có mã nguồn của hợp đồng này, nên CRYPY không thể cho biết nó làm gì. Tên các hàm bên dưới được đoán từ bytecode. Hợp đồng chưa xác minh cần cẩn thận hơn: hãy kiểm tra token trước khi mua hoặc phê duyệt.",
+        "runScan": "Quét bảo mật token",
+        "compare": "So sánh bytecode",
+        "paste": "Tự dán ABI",
+        "selectorsTitle": "Các hàm tìm thấy trong bytecode",
+        "selectorsCount": "Tìm thấy {found} · có tên {named}",
+        "readPossible": "có thể đọc",
+        "write": "ghi",
+        "unknown": "Không rõ",
+        "note": "Đọc một hàm được đoán sẽ gửi một lệnh gọi đọc bình thường. Nếu đoán sai, kết quả sẽ trống hoặc báo lỗi.",
+        "namesNote": "Tên lấy từ danh sách các hàm phổ biến có sẵn và cơ sở dữ liệu chữ ký công khai của Sourcify. Đó chỉ là phỏng đoán: các hàm khác nhau có thể có cùng bộ chọn.",
+        "none": "Không tìm thấy bộ chọn hàm nào trong mã của hợp đồng này. Có thể nó dùng cấu trúc bất thường, hoặc chỉ chuyển tiếp lệnh gọi sang nơi khác.",
+        "loading": "Đang đọc bytecode của hợp đồng…"
+      },
+      "paste": {
+        "title": "Tự dán ABI",
+        "label": "ABI (JSON)",
+        "hint": "Một mảng JSON gồm các hàm và sự kiện, hoặc một tệp build có trường \"abi\". ABI được kiểm tra trong trình duyệt của bạn và không bao giờ được lưu. Tối đa 500.000 ký tự.",
+        "use": "Dùng ABI này",
+        "cancel": "Hủy",
+        "errors": {
+          "size": "ABI này quá lớn (hơn 500.000 ký tự).",
+          "json": "Đây không phải JSON hợp lệ. Hãy dán ABI đúng như khi xuất.",
+          "empty": "Không tìm thấy hàm hay sự kiện nào trong ABI này."
+        },
+        "note": "Đang dùng ABI bạn đã dán. ABI này chưa được xác minh: CRYPY không biết nó có khớp với mã của hợp đồng hay không, nên kết quả có thể sai hoặc trống."
+      },
+      "events": {
+        "event": "Sự kiện",
+        "all": "Tất cả sự kiện ({count})",
+        "involving": "Liên quan đến địa chỉ",
+        "blocks": "Khối",
+        "lastBlocks": "5.000 khối gần nhất",
+        "from": "Từ khối",
+        "to": "Đến khối",
+        "show": "Xem sự kiện",
+        "csv": "CSV",
+        "freeNote": "Miễn phí: 50 sự kiện mới nhất trong 5.000 khối gần nhất. Pro: mọi khoảng khối, lọc theo địa chỉ và xuất CSV.",
+        "proNote": "Lọc theo địa chỉ, khoảng khối và tải thêm trang là một phần của CRYPY Pro.",
+        "colEvent": "Sự kiện",
+        "colDetails": "Chi tiết",
+        "colBlock": "Khối",
+        "colTime": "Thời gian (UTC)",
+        "colTx": "Giao dịch",
+        "showing": "Đang hiển thị {shown} · tên và số lượng được giải mã từ ABI đã xác minh",
+        "loadMore": "Tải thêm",
+        "checkApproval": "Kiểm tra phê duyệt này",
+        "none": "Không có sự kiện nào trong các khối này.",
+        "gaps": "Một số khoảng khối không tìm được, nên có thể thiếu vài sự kiện.",
+        "unknownEvent": "Sự kiện không rõ",
+        "loading": "Đang tìm…",
+        "error": "Hiện không đọc được các sự kiện. Vui lòng thử lại sau một phút."
       }
     },
     "txPreview": {
@@ -8759,6 +8918,8 @@
       "fullApprovalHistory": "Tìm toàn bộ lịch sử phê duyệt (danh sách Phê duyệt)",
       "txPreviewsPerDay": "Lượt xem trước giao dịch mỗi ngày",
       "contractReadsPerDay": "Lượt đọc hợp đồng mỗi ngày",
+      "pastReadsPerDay": "Lượt đọc hợp đồng tại khối trước đây mỗi ngày",
+      "fullContractEvents": "Sự kiện hợp đồng: mọi khoảng khối, bộ lọc và CSV",
       "blockLookupsPerDay": "Lượt tra thời gian và khối mỗi ngày",
       "siteChecksPerDay": "Lượt kiểm tra trang web mỗi ngày",
       "watchEveryMinutes": "Tần suất kiểm tra ví đang giám sát",

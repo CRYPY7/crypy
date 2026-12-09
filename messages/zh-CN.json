@@ -1614,7 +1614,7 @@
       "input": "一个合约地址",
       "cta": "读取合约",
       "features": [
-        "函数来自合约在 Sourcify 上已验证的源代码",
+        "函数来自 Sourcify 或区块浏览器（Etherscan、BscScan…）上已验证的源代码",
         "自动跟随代理合约到当前运行的代码",
         "只读：无需钱包，不签名也不发送任何内容"
       ],
@@ -1626,7 +1626,7 @@
       "faq": [
         {
           "q": "函数从哪里来？",
-          "a": "来自 Sourcify，这是一个免费开放的服务，会把合约公开的源代码与链上部署的代码进行比对。只有匹配（已验证）的合约才能在这里读取。"
+          "a": "来自 Sourcify，这是一个免费开放的服务，会把合约公开的源代码与部署的代码进行比对；否则来自该网络的区块浏览器（Etherscan、BscScan 等）。你也可以自行粘贴 ABI。"
         },
         {
           "q": "使用安全吗？",
@@ -1638,7 +1638,7 @@
         },
         {
           "q": "合约没有验证，怎么办？",
-          "a": "没有公开源代码就无法列出函数。这本身就需要多加小心：交易前请先用代币安全扫描器检查该代币。"
+          "a": "CRYPY 会列出在合约字节码中找到的函数，并根据公开签名数据库猜测名称，让你读取其中简单的函数。如果你有 ABI，也可以粘贴。缺少源代码本身就需要多加小心：交易前请先用代币安全扫描器检查该代币。"
         }
       ],
       "seoTitle": "智能合约读取器：读取任何已验证合约 | CRYPY",
@@ -7868,10 +7868,169 @@
       "errors": {
         "address": "请输入合约地址：0x 后跟 40 个字符。",
         "no-code": "该网络上这个地址没有合约。请检查网络，或者它可能是一个钱包。",
-        "not-verified": "这个合约的源代码未在 Sourcify 验证，因此无法显示其函数。未验证的代码需要格外小心。",
-        "unavailable": "暂时无法连接 Sourcify 或网络，请一分钟后重试。",
+        "not-verified": "这个合约的源代码未在 Sourcify 或区块浏览器上验证，因此无法显示其函数。未验证的代码需要格外小心。",
+        "unavailable": "暂时无法连接 Sourcify、区块浏览器或网络，请一分钟后重试。",
         "rate-limited": "短时间内请求过多，请等一分钟再试。",
         "daily": "你今天在当前方案下的合约读取次数已用完，将在 UTC 00:00 重置。免费登录可获得更多次数，或升级 Pro 不受每日限制。"
+      },
+      "header": {
+        "proxyKinds": {
+          "eip1167": "最小克隆 · EIP-1167",
+          "eip1967": "可升级代理 · EIP-1967",
+          "beacon": "信标代理 · EIP-1967",
+          "eip1822": "可升级代理 · EIP-1822",
+          "zeppelinos": "可升级代理 · ZeppelinOS",
+          "diamond": "钻石合约 · EIP-2535",
+          "sourcify": "代理合约"
+        },
+        "tokenChip": "代币 · {symbol}",
+        "pastedChip": "你粘贴的 ABI",
+        "pastedName": "使用粘贴 ABI 的合约",
+        "implementationNote": "函数来自当前的实现合约 {name}",
+        "diamondNote": "函数来自这个钻石合约当前使用的 {count} 个 facet：",
+        "openImplementation": "打开实现合约",
+        "copyAddress": "复制合约地址",
+        "copied": "已复制",
+        "sourceCode": "源代码",
+        "exact": "完全匹配",
+        "notChecked": "暂时无法检查某个来源。",
+        "compiler": "编译器",
+        "created": "创建于",
+        "by": "创建者",
+        "lastUpgrade": "最近一次升级",
+        "looking": "正在查询…",
+        "notFound": "未找到",
+        "neverUpgraded": "未发现升级",
+        "notUpgradeable": "不是可升级代理",
+        "history": "历史",
+        "tokenScan": "代币安全扫描",
+        "approvals": "对此合约的授权",
+        "approvalsHint": "查看你钱包中的哪些授权允许这个合约转移你的代币。",
+        "topHolders": "主要持有者"
+      },
+      "tabs": {
+        "read": "读取",
+        "events": "事件",
+        "source": "源代码",
+        "write": "写入",
+        "viewOnly": "仅查看"
+      },
+      "toolbar": {
+        "find": "查找函数",
+        "readAt": "读取位置",
+        "latest": "最新区块",
+        "past": "过去的区块或日期",
+        "pro": "PRO",
+        "readAll": "全部读取",
+        "share": "分享结果",
+        "linkCopied": "链接已复制"
+      },
+      "cards": {
+        "noInputs": "无输入 · 打开页面时读取",
+        "withInputs": "有输入",
+        "useWallet": "使用我的钱包",
+        "raw": "原始值",
+        "contractTag": "合约",
+        "walletTag": "钱包",
+        "noMatch": "没有与此搜索匹配的函数。"
+      },
+      "usage": {
+        "title": "今日读取次数",
+        "used": "已用 {used} / {max}",
+        "note": "加载合约和无输入的读取都免费。Pro 不限次数。",
+        "unlimited": "你的方案没有每日限制。"
+      },
+      "shared": {
+        "title": "分享链接",
+        "note": "“分享结果”会复制一个链接，包含此合约和你最近读取的函数及其输入。打开链接会自动填入输入并重新读取。链接中从不包含结果。",
+        "opened": "通过分享链接打开："
+      },
+      "writeNever": "CRYPY 从不通过此页面发送交易。",
+      "past": {
+        "title": "在过去的区块读取",
+        "block": "区块号",
+        "date": "或日期和时间（UTC）",
+        "note": "在过去的区块读取需要使用归档节点：这是 Pro 功能，每天最多 200 次。同时填写时以区块号为准。",
+        "proNote": "在过去的区块读取属于 CRYPY Pro。",
+        "getPro": "了解 Pro",
+        "readingAt": "正在区块 {block} 读取…",
+        "readAt": "结果读取于区块 {block} {date}",
+        "errors": {
+          "PRO_ONLY": "在过去的区块或日期读取属于 CRYPY Pro。",
+          "NO_ARCHIVE": "此网络暂时没有可用的归档节点，因此无法读取旧区块。请稍后重试。",
+          "PAST_DAILY_LIMIT": "今天的过去区块读取次数已用完，将在 UTC 00:00 重置。",
+          "FUTURE": "该区块或日期在此网络上尚未到来。",
+          "input": "请输入区块号或日期和时间。"
+        }
+      },
+      "source": {
+        "implementation": "实现合约",
+        "proxy": "代理合约",
+        "verifiedOn": "已验证的源代码，来自 {sources}",
+        "files": "源文件",
+        "copyFile": "复制文件",
+        "downloadAll": "全部下载（JSON）",
+        "abiJson": "ABI JSON",
+        "loading": "正在加载源文件…",
+        "missing": "未找到此地址的已验证源文件。",
+        "truncated": "文件较长：仅显示前 {count} 行。全部下载可查看完整内容。",
+        "untrusted": "按公开内容原样以纯文本显示。源代码中的注释和名称由合约作者编写。"
+      },
+      "unverified": {
+        "title": "未验证的合约",
+        "chip": "源代码未公开",
+        "text": "Sourcify 和区块浏览器都没有这个合约的源代码，因此 CRYPY 无法显示它做什么。下面的函数名称是根据其字节码猜测的。未验证的合约需要格外小心：购买或授权代币前请先检查。",
+        "runScan": "运行代币安全扫描",
+        "compare": "比较字节码",
+        "paste": "自行粘贴 ABI",
+        "selectorsTitle": "在字节码中找到的函数",
+        "selectorsCount": "找到 {found} 个 · 已命名 {named} 个",
+        "readPossible": "可读取",
+        "write": "写入",
+        "unknown": "未知",
+        "note": "读取猜测的函数会发送一次普通的读取调用。如果猜错，结果会为空或出错。",
+        "namesNote": "名称来自内置的常见函数列表和 Sourcify 的公开签名数据库。它们只是猜测：不同的函数可能有相同的选择器。",
+        "none": "在这个合约的代码中没有找到函数选择器。它可能使用了不寻常的结构，或只是把调用转发到别处。",
+        "loading": "正在读取合约的字节码…"
+      },
+      "paste": {
+        "title": "自行粘贴 ABI",
+        "label": "ABI（JSON）",
+        "hint": "函数和事件的 JSON 数组，或包含 \"abi\" 字段的构建文件。只在你的浏览器中检查，从不保存。最多 500,000 个字符。",
+        "use": "使用此 ABI",
+        "cancel": "取消",
+        "errors": {
+          "size": "此 ABI 太大（超过 500,000 个字符）。",
+          "json": "这不是有效的 JSON。请按导出时的原样粘贴 ABI。",
+          "empty": "此 ABI 中没有找到函数或事件。"
+        },
+        "note": "正在使用你粘贴的 ABI。它未经验证：CRYPY 无法判断它是否与此合约的代码相符，因此结果可能错误或为空。"
+      },
+      "events": {
+        "event": "事件",
+        "all": "全部事件（{count}）",
+        "involving": "涉及地址",
+        "blocks": "区块",
+        "lastBlocks": "最近 5,000 个区块",
+        "from": "起始区块",
+        "to": "结束区块",
+        "show": "显示事件",
+        "csv": "CSV",
+        "freeNote": "免费：最近 5,000 个区块中最新的 50 个事件。Pro：任意区块范围、地址筛选和 CSV 导出。",
+        "proNote": "地址筛选、区块范围和更多页面属于 CRYPY Pro。",
+        "colEvent": "事件",
+        "colDetails": "详情",
+        "colBlock": "区块",
+        "colTime": "时间（UTC）",
+        "colTx": "交易",
+        "showing": "显示 {shown} 个 · 名称和数量根据已验证的 ABI 解码",
+        "loadMore": "加载更多",
+        "checkApproval": "检查这项授权",
+        "none": "这些区块中没有事件。",
+        "gaps": "部分区块范围无法搜索，因此可能缺少少数事件。",
+        "unknownEvent": "未知事件",
+        "loading": "搜索中…",
+        "error": "暂时无法读取事件，请一分钟后重试。"
       }
     },
     "txPreview": {
@@ -8759,6 +8918,8 @@
       "fullApprovalHistory": "完整授权历史搜索（授权列表）",
       "txPreviewsPerDay": "每日交易预览",
       "contractReadsPerDay": "每日合约读取",
+      "pastReadsPerDay": "每日在过去区块读取合约的次数",
+      "fullContractEvents": "合约事件：任意区块范围、筛选和 CSV",
       "blockLookupsPerDay": "每日时间与区块查询",
       "siteChecksPerDay": "每日网站检查",
       "watchEveryMinutes": "关注钱包的检查频率",

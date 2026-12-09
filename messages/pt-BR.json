@@ -1614,7 +1614,7 @@
       "input": "Um endereço de contrato",
       "cta": "Ler contrato",
       "features": [
-        "Funções carregadas do código-fonte verificado do contrato no Sourcify",
+        "Funções do código verificado no Sourcify ou no explorador de blocos (Etherscan, BscScan…)",
         "Proxies seguidos até o código que roda agora",
         "Só leitura: sem carteira, nada é assinado ou enviado"
       ],
@@ -1626,7 +1626,7 @@
       "faq": [
         {
           "q": "De onde vêm as funções?",
-          "a": "Do Sourcify, um serviço gratuito e aberto que confere o código-fonte publicado de um contrato com o código implantado na chain. Só contratos que batem (verificados) podem ser lidos aqui."
+          "a": "Do Sourcify, um serviço gratuito e aberto que confere o código-fonte publicado de um contrato com o código implantado, ou então do explorador de blocos da rede (Etherscan, BscScan e outros). Você também pode colar um ABI."
         },
         {
           "q": "É seguro usar?",
@@ -1638,7 +1638,7 @@
         },
         {
           "q": "O contrato não está verificado. E agora?",
-          "a": "Sem código-fonte publicado, as funções não podem ser listadas. É motivo para mais cuidado: confira o token no Scanner de segurança de tokens antes de negociá-lo."
+          "a": "O CRYPY lista as funções que encontra no bytecode do contrato, com nomes deduzidos a partir de um banco de dados público de assinaturas, e deixa você ler as simples. Você também pode colar um ABI, se tiver. A falta de código-fonte é motivo para mais cuidado: confira o token com o Scanner de segurança de tokens antes de negociá-lo."
         }
       ],
       "seoTitle": "Leitor de contratos inteligentes verificados | CRYPY",
@@ -7868,10 +7868,169 @@
       "errors": {
         "address": "Digite o endereço de um contrato: 0x seguido de 40 caracteres.",
         "no-code": "Não há contrato neste endereço nesta rede. Confira a rede, ou pode ser uma carteira.",
-        "not-verified": "O código-fonte deste contrato não está verificado no Sourcify, então as funções não podem ser mostradas. Código não verificado pede mais cuidado.",
-        "unavailable": "Não foi possível acessar o Sourcify ou a rede agora. Tente de novo em um minuto.",
+        "not-verified": "O código-fonte deste contrato não está verificado no Sourcify nem no explorador de blocos, então as funções não podem ser mostradas. Código não verificado pede mais cuidado.",
+        "unavailable": "Não foi possível acessar o Sourcify, o explorador de blocos ou a rede agora. Tente de novo em um minuto.",
         "rate-limited": "Muitas solicitações em pouco tempo. Aguarde um minuto e tente de novo.",
         "daily": "Você já usou as leituras de contratos de hoje do seu plano. Elas voltam às 00:00 UTC. Entre grátis para ter mais, ou assine o Pro para não ter limite diário."
+      },
+      "header": {
+        "proxyKinds": {
+          "eip1167": "Clone mínimo · EIP-1167",
+          "eip1967": "Proxy atualizável · EIP-1967",
+          "beacon": "Proxy beacon · EIP-1967",
+          "eip1822": "Proxy atualizável · EIP-1822",
+          "zeppelinos": "Proxy atualizável · ZeppelinOS",
+          "diamond": "Diamond · EIP-2535",
+          "sourcify": "Proxy"
+        },
+        "tokenChip": "Token · {symbol}",
+        "pastedChip": "ABI colado por você",
+        "pastedName": "Contrato com um ABI colado",
+        "implementationNote": "As funções vêm da implementação atual {name}",
+        "diamondNote": "As funções vêm das {count} facetas que este diamond usa agora:",
+        "openImplementation": "Abrir implementação",
+        "copyAddress": "Copiar endereço do contrato",
+        "copied": "Copiado",
+        "sourceCode": "Código-fonte",
+        "exact": "correspondência exata",
+        "notChecked": "Não foi possível conferir uma fonte agora.",
+        "compiler": "Compilador",
+        "created": "Criado",
+        "by": "por",
+        "lastUpgrade": "Última atualização do código",
+        "looking": "Buscando…",
+        "notFound": "Não encontrado",
+        "neverUpgraded": "Nenhuma atualização encontrada",
+        "notUpgradeable": "Não é um proxy atualizável",
+        "history": "Histórico",
+        "tokenScan": "Verificação de segurança do token",
+        "approvals": "Aprovações para este contrato",
+        "approvalsHint": "Veja quais aprovações da sua carteira deixam este contrato mover seus tokens.",
+        "topHolders": "Maiores detentores"
+      },
+      "tabs": {
+        "read": "Leitura",
+        "events": "Eventos",
+        "source": "Código",
+        "write": "Escrita",
+        "viewOnly": "só visualização"
+      },
+      "toolbar": {
+        "find": "Buscar uma função",
+        "readAt": "Ler em",
+        "latest": "Último bloco",
+        "past": "Bloco ou data anterior",
+        "pro": "PRO",
+        "readAll": "Ler tudo",
+        "share": "Compartilhar resultado",
+        "linkCopied": "Link copiado"
+      },
+      "cards": {
+        "noInputs": "Sem entradas · lidas quando a página abre",
+        "withInputs": "Com entradas",
+        "useWallet": "Usar minha carteira",
+        "raw": "bruto",
+        "contractTag": "contrato",
+        "walletTag": "carteira",
+        "noMatch": "Nenhuma função corresponde a esta busca."
+      },
+      "usage": {
+        "title": "Suas leituras de hoje",
+        "used": "{used} de {max} usadas",
+        "note": "Carregar um contrato e as leituras sem entradas são grátis. O Pro não tem limite.",
+        "unlimited": "Seu plano não tem limite diário."
+      },
+      "shared": {
+        "title": "Link compartilhado",
+        "note": "Compartilhar resultado copia um link para este contrato e para a última função que você leu, com as entradas. Ao abrir, elas são preenchidas e lidas de novo. Os resultados nunca vão no link.",
+        "opened": "Aberto a partir de um link compartilhado:"
+      },
+      "writeNever": "O CRYPY nunca envia transações por esta página.",
+      "past": {
+        "title": "Ler em um bloco anterior",
+        "block": "Número do bloco",
+        "date": "Ou uma data e hora (UTC)",
+        "note": "Leituras em um bloco anterior usam um nó de arquivo: um recurso Pro, até 200 por dia. Se você informar um número de bloco, ele vale mais que a data.",
+        "proNote": "Ler em um bloco anterior faz parte do CRYPY Pro.",
+        "getPro": "Ver o Pro",
+        "readingAt": "Lendo no bloco {block}…",
+        "readAt": "Resultados lidos no bloco {block} {date}",
+        "errors": {
+          "PRO_ONLY": "Ler em um bloco ou data anterior faz parte do CRYPY Pro.",
+          "NO_ARCHIVE": "Nenhum nó de arquivo está disponível para esta rede agora, então blocos antigos não podem ser lidos. Tente mais tarde.",
+          "PAST_DAILY_LIMIT": "Você já usou as leituras em blocos anteriores de hoje. Elas voltam às 00:00 UTC.",
+          "FUTURE": "Esse bloco ou essa data ainda não chegou nesta rede.",
+          "input": "Digite um número de bloco ou uma data e hora."
+        }
+      },
+      "source": {
+        "implementation": "Implementação",
+        "proxy": "Proxy",
+        "verifiedOn": "Código verificado de {sources}",
+        "files": "Arquivos-fonte",
+        "copyFile": "Copiar arquivo",
+        "downloadAll": "Baixar tudo (JSON)",
+        "abiJson": "ABI JSON",
+        "loading": "Carregando os arquivos-fonte…",
+        "missing": "Nenhum arquivo-fonte verificado foi encontrado para este endereço.",
+        "truncated": "Arquivo longo: as primeiras {count} linhas são mostradas. Baixe tudo para ver o texto completo.",
+        "untrusted": "Mostrado como texto simples, exatamente como foi publicado. Comentários e nomes no código-fonte são escritos pelo autor do contrato."
+      },
+      "unverified": {
+        "title": "Contrato não verificado",
+        "chip": "Código-fonte não publicado",
+        "text": "Nem o Sourcify nem o explorador de blocos têm o código-fonte deste contrato, então o CRYPY não consegue mostrar o que ele faz. Os nomes de funções abaixo são palpites a partir do bytecode. Contratos não verificados pedem mais cuidado: confira um token antes de comprar ou aprovar.",
+        "runScan": "Fazer uma verificação de segurança do token",
+        "compare": "Comparar bytecode",
+        "paste": "Colar um ABI você mesmo",
+        "selectorsTitle": "Funções encontradas no bytecode",
+        "selectorsCount": "{found} encontradas · {named} com nome",
+        "readPossible": "leitura possível",
+        "write": "escrita",
+        "unknown": "Desconhecida",
+        "note": "Ler uma função deduzida envia uma chamada de leitura normal. Se o palpite estiver errado, o resultado vem vazio ou com erro.",
+        "namesNote": "Os nomes vêm de uma lista interna de funções comuns e do banco de dados público de assinaturas do Sourcify. São palpites: funções diferentes podem ter o mesmo seletor.",
+        "none": "Nenhum seletor de função foi encontrado no código deste contrato. Ele pode usar uma estrutura incomum ou só repassar chamadas para outro lugar.",
+        "loading": "Lendo o bytecode do contrato…"
+      },
+      "paste": {
+        "title": "Colar um ABI você mesmo",
+        "label": "ABI (JSON)",
+        "hint": "Um array JSON de funções e eventos, ou um arquivo de build com um campo \"abi\". Ele é conferido no seu navegador e nunca é salvo. Até 500.000 caracteres.",
+        "use": "Usar este ABI",
+        "cancel": "Cancelar",
+        "errors": {
+          "size": "Este ABI é grande demais (mais de 500.000 caracteres).",
+          "json": "Isto não é um JSON válido. Cole o ABI exatamente como foi exportado.",
+          "empty": "Nenhuma função ou evento foi encontrado neste ABI."
+        },
+        "note": "Usando um ABI que você colou. Ele não é verificado: o CRYPY não consegue saber se ele corresponde ao código deste contrato, então os resultados podem vir errados ou vazios."
+      },
+      "events": {
+        "event": "Evento",
+        "all": "Todos os eventos ({count})",
+        "involving": "Envolvendo o endereço",
+        "blocks": "Blocos",
+        "lastBlocks": "Últimos 5.000 blocos",
+        "from": "Do bloco",
+        "to": "Até o bloco",
+        "show": "Mostrar eventos",
+        "csv": "CSV",
+        "freeNote": "Grátis: os 50 eventos mais recentes dos últimos 5.000 blocos. Pro: qualquer intervalo de blocos, filtros por endereço e exportação em CSV.",
+        "proNote": "O filtro por endereço, os intervalos de blocos e mais páginas fazem parte do CRYPY Pro.",
+        "colEvent": "Evento",
+        "colDetails": "Detalhes",
+        "colBlock": "Bloco",
+        "colTime": "Hora (UTC)",
+        "colTx": "Transação",
+        "showing": "Mostrando {shown} · nomes e valores decodificados com o ABI verificado",
+        "loadMore": "Carregar mais",
+        "checkApproval": "Conferir esta aprovação",
+        "none": "Nenhum evento nesses blocos.",
+        "gaps": "Alguns intervalos de blocos não puderam ser pesquisados, então alguns eventos podem estar faltando.",
+        "unknownEvent": "Evento desconhecido",
+        "loading": "Buscando…",
+        "error": "Não foi possível ler os eventos agora. Tente de novo em um minuto."
       }
     },
     "txPreview": {
@@ -8759,6 +8918,8 @@
       "fullApprovalHistory": "Pesquisa em todo o histórico de aprovações (lista de aprovações)",
       "txPreviewsPerDay": "Prévias de transações por dia",
       "contractReadsPerDay": "Leituras de contratos por dia",
+      "pastReadsPerDay": "Leituras de contratos em um bloco anterior por dia",
+      "fullContractEvents": "Eventos de contratos: qualquer intervalo de blocos, filtros e CSV",
       "blockLookupsPerDay": "Buscas de data e bloco por dia",
       "siteChecksPerDay": "Verificações de sites por dia",
       "watchEveryMinutes": "Verificação das carteiras monitoradas",
