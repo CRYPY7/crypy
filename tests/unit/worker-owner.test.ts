@@ -3,6 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { isWorkerOwner, resetWorkerOwner } from "@/server/worker-owner";
+import { jobHeartbeat, noteJobRun, registerJob, resetJobHeartbeats } from "@/server/health/jobs";
+import { CONFLICT_GRACE_MS, lastingConflict } from "@/server/telegram/bot";
 
 describe("background worker owner (updates without a gap)", () => {
   let dir: string;
@@ -70,5 +72,26 @@ describe("background worker as its own service (S4)", () => {
     expect(isWorkerOwner(1_000)).toBe(false);
     writeFileSync(join(dir, ".crypy-worker"), "3001\n");
     expect(isWorkerOwner(7_000)).toBe(true);
+  });
+
+  it("a process taking over the work starts its job heartbeats afresh (site health 2026-12-09)", () => {
+    resetJobHeartbeats();
+    vi.stubEnv("CRYPY_INSTANCE_PORT", "3000");
+    writeFileSync(join(dir, ".crypy-worker"), "worker\n");
+    registerJob("checker", 60_000, 0);
+    expect(isWorkerOwner(1_000)).toBe(false);
+    writeFileSync(join(dir, ".crypy-worker"), "3000\n");
+    expect(isWorkerOwner(10_000_000)).toBe(true);
+    expect(jobHeartbeat("checker")?.startedAt).toBe(10_000_000);
+    noteJobRun("checker", null, 10_000_100);
+    expect(jobHeartbeat("checker")?.lastOkAt).toBe(10_000_100);
+  });
+});
+
+describe("Telegram bot conflicts", () => {
+  it("a short conflict (an update's switch) isn't a problem; a lasting one is", () => {
+    expect(lastingConflict(undefined, 1_000)).toBe(false);
+    expect(lastingConflict(0, CONFLICT_GRACE_MS)).toBe(false);
+    expect(lastingConflict(0, CONFLICT_GRACE_MS + 1)).toBe(true);
   });
 });

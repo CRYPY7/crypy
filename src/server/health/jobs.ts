@@ -33,6 +33,16 @@ export function noteJobRun(label: string, error: string | null, now = Date.now()
   }
 }
 
+/**
+ * This process just took over the background work (an update's switch, worker-owner.ts): its jobs start counting from
+ * now. Before (site health 2026-12-09) a website instance that had been idle for days took over during an update and
+ * the next health round said "hasn't run recently" for the alerts checker and the price refresh.
+ */
+export function restartHeartbeats(now = Date.now()): void {
+  for (const beat of beats.values())
+    Object.assign(beat, { startedAt: now, lastRunAt: null, lastOkAt: null, lastError: null });
+}
+
 export function jobHeartbeat(label: string): JobHeartbeat | undefined {
   return beats.get(label);
 }

@@ -133,8 +133,15 @@ answers() {
 }
 
 bash "$APP_DIR/scripts/server/app-unit.sh"
-# The live process keeps the background worker until the switch.
-write_file .crypy-worker "$LIVE_PORT"
+# Who runs the background work during the switch. When the worker service runs it, it keeps it until its own restart
+# below (site health 2026-12-09: handing it to the website and back made two processes read the Telegram bot and the
+# health check report the jobs as stopped). Otherwise the live website keeps it until the switch, as before.
+KEEP_WORKER=0
+if [ "$(cat "$APP_DIR/.crypy-worker" 2>/dev/null || true)" = worker ] && systemctl is-active --quiet crypy-worker; then
+  KEEP_WORKER=1
+else
+  write_file .crypy-worker "$LIVE_PORT"
+fi
 write_file ".crypy-instance-$NEW_PORT.env" "CRYPY_DIST_DIR=$NEW"
 systemctl stop "$NEW_UNIT" 2>/dev/null || true
 echo "Starting the new version on port $NEW_PORT beside the live one (port $LIVE_PORT) ..."
@@ -177,7 +184,7 @@ if ! bash "$APP_DIR/scripts/server/nginx-site.sh" "${DOMAIN:-crypy.org}"; then
   systemctl stop "$NEW_UNIT" || true
   exit 1
 fi
-write_file .crypy-worker "$NEW_PORT"
+[ "$KEEP_WORKER" = 1 ] || write_file .crypy-worker "$NEW_PORT"
 systemctl enable "$NEW_UNIT" >/dev/null 2>&1
 
 # Background work (S4): its own service on the new build. The new website instance holds it until the worker answers;
@@ -195,6 +202,7 @@ if [ "$worker_ok" = 1 ]; then
   echo "Background worker running as its own service (crypy-worker)."
 else
   systemctl stop crypy-worker || true
+  write_file .crypy-worker "$NEW_PORT"
   echo "WARNING: the background worker didn't start, so the website (port $NEW_PORT) keeps running it."
   echo "Check: journalctl -u crypy-worker -n 80 --no-pager"
 fi

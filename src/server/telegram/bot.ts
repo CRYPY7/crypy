@@ -147,6 +147,23 @@ interface BotState {
   lastOkAt?: number;
   /** Another server reads this bot's messages (alerts can't be linked here). */
   conflict?: boolean;
+  /** When the current run of conflicts began. */
+  conflictSince?: number;
+}
+
+/**
+ * During an update's switch the old process may still be waiting on Telegram (a read lasts up to 25 s) when the new one
+ * starts reading: Telegram refuses one of them for a moment. Only a refusal lasting longer than this is a problem (site
+ * health 2026-12-09 showed "another server reads this bot's messages" once, at an update). Until then the bot retries
+ * every 15 s instead of every minute.
+ */
+export const CONFLICT_GRACE_MS = 2 * 60_000;
+const SHORT_RETRY_MS = 15_000;
+const LONG_RETRY_MS = 60_000;
+
+/** Whether a run of conflicts that began at `since` is a real problem yet. Exported for tests. */
+export function lastingConflict(since: number | undefined, now = Date.now()): boolean {
+  return since !== undefined && now - since > CONFLICT_GRACE_MS;
 }
 const stateKey = Symbol.for("crypy.telegramBot");
 const store = globalThis as typeof globalThis & { [stateKey]?: BotState };
@@ -155,7 +172,11 @@ const store = globalThis as typeof globalThis & { [stateKey]?: BotState };
 export function botHealth(): { running: boolean; lastOkAt: number | null; conflict: boolean } | null {
   if (!telegramConfigured()) return null;
   const state = store[stateKey];
-  return { running: state?.running ?? false, lastOkAt: state?.lastOkAt ?? null, conflict: state?.conflict ?? false };
+  return {
+    running: state?.running ?? false,
+    lastOkAt: state?.lastOkAt ?? null,
+    conflict: Boolean(state?.conflict) && lastingConflict(state?.conflictSince),
+  };
 }
 
 /** Starts reading the bot's messages (once per server process). Does nothing without a token. */
@@ -191,14 +212,18 @@ export function startTelegramBot(): void {
         }
         state.conflictLogged = false;
         state.conflict = false;
+        state.conflictSince = undefined;
         state.lastOkAt = Date.now();
       } catch (error) {
         if (error instanceof TelegramConflictError) {
-          if (!state.conflictLogged)
-            console.warn("[crypy] Another server is reading this Telegram bot's messages; retrying in a minute.");
-          state.conflictLogged = true;
+          state.conflictSince ??= Date.now();
           state.conflict = true;
-          await new Promise((resolve) => setTimeout(resolve, 60_000));
+          const lasting = lastingConflict(state.conflictSince);
+          if (lasting && !state.conflictLogged) {
+            console.warn("[crypy] Another server is reading this Telegram bot's messages; retrying every minute.");
+            state.conflictLogged = true;
+          }
+          await new Promise((resolve) => setTimeout(resolve, lasting ? LONG_RETRY_MS : SHORT_RETRY_MS));
         } else {
           await new Promise((resolve) => setTimeout(resolve, 5_000));
         }

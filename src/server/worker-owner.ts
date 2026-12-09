@@ -1,6 +1,7 @@
 import "server-only";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { restartHeartbeats } from "@/server/health/jobs";
 
 /**
  * Stabilization S4 (B-023): updates without a gap. On the server, update.sh starts the new version beside the old
@@ -36,6 +37,7 @@ export function isWorkerOwner(now = Date.now()): boolean {
   } catch {
     owner = true;
   }
+  if (cached && !cached.owner && owner) restartHeartbeats(now);
   if (cached && cached.owner !== owner)
     console.log(`[crypy] background worker ${owner ? "taken over by" : "handed over from"} this process (${name})`);
   cached = { at: now, owner };
