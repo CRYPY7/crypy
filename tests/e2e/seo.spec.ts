@@ -1,5 +1,6 @@
 import { readdirSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+import { sitemapPaths } from "./sitemap-urls";
 
 /**
  * SEO guard (SEO_ROADMAP.md, Phase 1): every page in the sitemap must keep a search-ready title and description,
@@ -18,8 +19,7 @@ test.describe("search engine readiness", () => {
   test("every sitemap page has a good title, description, one H1, canonical link and valid structured data", async ({
     request,
   }) => {
-    const sitemap = await (await request.get("/sitemap.xml")).text();
-    const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
+    const paths = await sitemapPaths(request);
     expect(paths.length).toBeGreaterThan(15);
     expect(paths, "personal pages stay out of the sitemap").not.toContain("/en/settings");
 
@@ -46,6 +46,11 @@ test.describe("search engine readiness", () => {
       if (!canonical || new URL(canonical, "http://x").pathname !== path)
         problems.push(`${path}: canonical ${canonical}`);
       if (/<meta name="robots" content="[^"]*noindex/.test(html)) problems.push(`${path}: noindex in the sitemap`);
+      // Task 9: every indexed page names its language versions (x-default included) and gives a breadcrumb trail.
+      const hreflangs = [...html.matchAll(/<link rel="alternate" hrefLang="([^"]+)"/g)].map((m) => m[1]);
+      if (!hreflangs.includes("x-default") || !hreflangs.includes("en"))
+        problems.push(`${path}: hreflang ${hreflangs.join(",") || "missing"}`);
+      if (path !== "/en" && !html.includes('"@type":"BreadcrumbList"')) problems.push(`${path}: no BreadcrumbList`);
       for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
         try {
           JSON.parse(json);
@@ -72,6 +77,35 @@ test.describe("search engine readiness", () => {
     }
     const settings = await (await request.get("/en/settings")).text();
     expect(settings).toMatch(/<meta name="robots" content="noindex, follow"/);
+  });
+
+  test("the sitemap is an index of files by page type and language, with real dates only", async ({ request }) => {
+    const index = await request.get("/sitemap.xml");
+    expect(index.headers()["content-type"]).toContain("xml");
+    const text = await index.text();
+    expect(text).toContain("<sitemapindex");
+    const files = [...text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname);
+    for (const type of ["pages", "tools", "networks", "learn"]) expect(files).toContain(`/sitemaps/${type}-en.xml`);
+    const learn = await (await request.get("/sitemaps/learn-en.xml")).text();
+    expect(learn).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+    expect(learn).toContain('hreflang="x-default"');
+    const pages = await (await request.get("/sitemaps/pages-en.xml")).text();
+    expect(pages, "no invented dates").not.toContain("<lastmod>");
+    for (const path of ["/sitemaps/nothing-en.xml", "/sitemaps/pages-xx.xml", "/sitemaps/pages-en"]) {
+      expect((await request.get(path)).status(), path).toBe(404);
+    }
+  });
+
+  test("result pages point to themselves and stay out of search, with links followed", async ({ request }) => {
+    // Crawlers get the page's metadata in <head> (normal visitors get it streamed).
+    const headers = { "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" };
+    const address = "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045";
+    for (const path of [`/en/address/${address}`, `/en/address/${address}/approvals`]) {
+      const html = await (await request.get(path, { headers })).text();
+      expect(html, path).toMatch(/<meta name="robots" content="noindex, follow"/);
+      const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
+      expect(new URL(canonical!, "http://x").pathname, path).toBe(path);
+    }
   });
 
   test("icons, manifest and the IndexNow key are served", async ({ request }) => {

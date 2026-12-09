@@ -58,19 +58,52 @@ export default async function AddNetworkChainPage({ params }: PageProps<"/[local
   const names = new Map(supported.map((n) => [n.id, n.name]));
   const others = popularChains.filter((c) => c.id !== chain.id).slice(0, 12);
   const steps = t.raw("utilities.addNetwork.page.steps") as string[];
+  // Task 9: real per-network content from the network list (settings to type by hand, an FAQ), so each page answers
+  // "<network> RPC URL / chain ID" searches with this network's own data.
+  const rpc = chain.rpcs[0];
+  const explorer = chain.explorers[0]?.url;
+  const faqValues = {
+    ...values,
+    hex: `0x${chain.id.toString(16)}`,
+    currency: chain.currency.name,
+    rpc: rpc ?? "—",
+    explorer: explorer ?? "—",
+  };
+  const faq = (["chainId", "rpc", "fee", "explorer"] as const).map((key) => ({
+    q: t(`utilities.addNetwork.page.faq.${key}Q`, faqValues),
+    a: t(`utilities.addNetwork.page.faq.${key}A`, faqValues),
+  }));
+  const manual: [string, string, boolean][] = [
+    [t("utilities.addNetwork.page.manual.name"), chain.name, false],
+    [t("utilities.addNetwork.page.manual.rpc"), rpc ?? "—", true],
+    [t("utilities.addNetwork.page.manual.chainId"), String(chain.id), true],
+    [t("utilities.addNetwork.page.manual.symbol"), chain.currency.symbol, true],
+    [t("utilities.addNetwork.page.manual.explorer"), explorer ?? "—", true],
+  ];
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: t("meta.siteName"), item: url("") },
-            { "@type": "ListItem", position: 2, name: toolName, item: url("/tools/add-network") },
-            { "@type": "ListItem", position: 3, name: chain.name, item: url(`/tools/add-network/${slug}`) },
-          ],
-        }}
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: t("meta.siteName"), item: url("") },
+              { "@type": "ListItem", position: 2, name: toolName, item: url("/tools/add-network") },
+              { "@type": "ListItem", position: 3, name: chain.name, item: url(`/tools/add-network/${slug}`) },
+            ],
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faq.map((item) => ({
+              "@type": "Question",
+              name: item.q,
+              acceptedAnswer: { "@type": "Answer", text: item.a },
+            })),
+          },
+        ]}
       />
       <Breadcrumbs
         label={t("nav.breadcrumb")}
@@ -110,6 +143,32 @@ export default async function AddNetworkChainPage({ params }: PageProps<"/[local
             ))}
           </ol>
           <p className="text-sm text-muted-foreground">{strings.s.safety}</p>
+          <h2 id="manual" className="mt-6 text-2xl font-bold">
+            {t("utilities.addNetwork.page.manual.title", values)}
+          </h2>
+          <p>{t("utilities.addNetwork.page.manual.intro", values)}</p>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-xl border bg-card p-4 text-sm">
+            {manual.map(([label, value, technical]) => (
+              <div key={label} className="contents">
+                <dt className="text-muted-foreground">{label}</dt>
+                <dd className={technical ? "technical min-w-0 break-all" : "min-w-0"}>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="text-sm text-muted-foreground">
+            {t(chain.l2 ? "utilities.addNetwork.page.aboutL2" : "utilities.addNetwork.page.aboutL1", faqValues)}
+          </p>
+          <h2 className="mt-6 text-2xl font-bold">{t("utilities.addNetwork.page.fakeTitle", values)}</h2>
+          <p>{t("utilities.addNetwork.page.fake", values)}</p>
+          <h2 className="mt-6 text-2xl font-bold">{t("toolPage.faq")}</h2>
+          <div className="flex flex-col gap-2">
+            {faq.map((item) => (
+              <details key={item.q} className="rounded-xl border bg-card px-4 py-3">
+                <summary className="cursor-pointer font-medium">{item.q}</summary>
+                <p className="mt-2 text-muted-foreground">{item.a}</p>
+              </details>
+            ))}
+          </div>
           <p className="text-xs text-muted-foreground">
             {t("utilities.addNetwork.credit", { date: chainListDate })}{" "}
             <a

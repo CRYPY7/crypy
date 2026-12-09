@@ -83,10 +83,13 @@ test("homepage: hero, trust strip, tasks, launch, popular, all tools, plans, Lea
 
   const allTitle = main.getByRole("heading", { name: /^All \d+ tools$/ });
   await expect(allTitle).toBeVisible();
-  const grid = allTitle.locator("xpath=..").getByRole("list");
+  // The cards' list, not the "Tools by category" links under it (task 9).
+  const grid = allTitle.locator("xpath=..").locator(":scope > :not([data-testid=tools-by-category])").getByRole("list");
   await expect(grid.getByRole("listitem")).toHaveCount(12);
   await main.getByTestId("tools-show-all").click();
   expect(await grid.getByRole("listitem").count()).toBeGreaterThan(12);
+  const byCategory = main.getByTestId("tools-by-category");
+  await expect(byCategory.getByRole("link", { name: "Gas Tracker" })).toHaveAttribute("href", "/en/tools/gas-tracker");
 
   await expect(main.getByTestId("home-plans")).toContainText("Free");
   await expect(main.getByTestId("home-faq").locator("details")).toHaveCount(4);

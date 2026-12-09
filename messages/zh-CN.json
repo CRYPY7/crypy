@@ -151,7 +151,8 @@
       "title": "全部 {count} 个工具",
       "filterLabel": "按类别筛选工具",
       "showAll": "显示全部 {count} 个工具",
-      "showLess": "显示更少工具"
+      "showLess": "显示更少工具",
+      "byCategory": "按类别浏览工具"
     },
     "worksOn": "支持",
     "gas": {
@@ -300,7 +301,8 @@
           "q": "覆盖哪些网络？",
           "a": "Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea。"
         }
-      ]
+      ],
+      "h1": "代币授权检查"
     },
     "balance-scanner": {
       "name": "余额扫描",
@@ -344,7 +346,8 @@
         }
       ],
       "seoTitle": "钱包余额查询：以美元计价 | CRYPY",
-      "seoDescription": "查看任意钱包在 Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea 上的原生币和代币余额及美元价值。免费。"
+      "seoDescription": "查看任意钱包在 Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea 上的原生币和代币余额及美元价值。免费。",
+      "h1": "钱包余额查询"
     },
     "address-analyzer": {
       "name": "地址分析",
@@ -388,7 +391,8 @@
           "q": "覆盖哪些网络？",
           "a": "Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea。"
         }
-      ]
+      ],
+      "h1": "钱包地址分析"
     },
     "portfolio": {
       "name": "资产组合追踪",
@@ -432,7 +436,8 @@
         }
       ],
       "seoTitle": "多钱包加密资产组合追踪 | CRYPY",
-      "seoDescription": "在一个视图中跟踪多个钱包：按网络、钱包和代币显示总价值，并检查授权和诈骗代币。无需注册；保存在您的浏览器中。"
+      "seoDescription": "在一个视图中跟踪多个钱包：按网络、钱包和代币显示总价值，并检查授权和诈骗代币。无需注册；保存在您的浏览器中。",
+      "h1": "加密资产组合追踪"
     },
     "tx-checker": {
       "name": "交易检查",
@@ -476,7 +481,8 @@
         }
       ],
       "seoTitle": "交易检查：交易状态与详情 | CRYPY",
-      "seoDescription": "粘贴交易哈希，用通俗的话查看是否成功、转移了什么、花了多少以及失败原因。支持 8 条链。"
+      "seoDescription": "粘贴交易哈希，用通俗的话查看是否成功、转移了什么、花了多少以及失败原因。支持 8 条链。",
+      "h1": "交易哈希查询"
     },
     "gas-tracker": {
       "name": "Gas 追踪器",
@@ -604,7 +610,8 @@
         }
       ],
       "seoTitle": "wei、gwei 与 ETH 精确换算器 | CRYPY",
-      "seoDescription": "精确换算 wei、gwei、ETH 和 BNB，并可在任意小数位数（6、8、18……）下将代币数量换算为基础单位。在你的浏览器中运行，不会发送任何数据。"
+      "seoDescription": "精确换算 wei、gwei、ETH 和 BNB，并可在任意小数位数（6、8、18……）下将代币数量换算为基础单位。在你的浏览器中运行，不会发送任何数据。",
+      "h1": "wei、gwei 与 ether 换算"
     },
     "hex-converter": {
       "name": "十六进制转换",
@@ -642,7 +649,16 @@
         }
       ],
       "seoTitle": "十六进制与十进制转换器 | CRYPY",
-      "seoDescription": "十六进制与十进制互转，最高 256 位，支持有符号 int256、32 字节形式和文本。在您的浏览器中运行。"
+      "seoDescription": "十六进制与十进制互转，最高 256 位，支持有符号 int256、32 字节形式和文本。在您的浏览器中运行。",
+      "about": {
+        "heading": "十六进制数值从哪里来",
+        "paragraphs": [
+          "区块链用十六进制书写数字：余额、Gas 价格、区块高度和代币数量在交易数据、事件日志和节点返回中都以 0x… 的形式出现。例如 0x0de0b6b3a7640000 在十进制中是 1,000,000,000,000,000,000，正好是一个 18 位小数的代币。",
+          "EVM 链上的数值是 256 位的字，因此本工具能不经四舍五入地处理最大 2^256 − 1 的数字，这是普通计算器或电子表格做不到的。它还会显示有符号（int256）读数，用于可能为负的数值，以及 calldata 和日志中常见的补齐后的 32 字节形式。",
+          "当十六进制数据其实是文字时，例如 revert 原因或旧合约保存的代币名称，本工具会显示可读的文字。一切都在你的浏览器中运行：你粘贴的内容不会发送给 CRYPY。"
+        ]
+      },
+      "h1": "十六进制转十进制"
     },
     "address-formatter": {
       "name": "地址格式检查",
@@ -727,7 +743,8 @@
           "q": "覆盖哪些网络？",
           "a": "Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 和 Linea。"
         }
-      ]
+      ],
+      "h1": "按日期查区块高度"
     },
     "tx-decoder": {
       "name": "交易数据解码",
@@ -1195,7 +1212,15 @@
       ],
       "seoTitle": "Base58、Base64 与十六进制转换器（文本、Base64URL） | CRYPY",
       "seoDescription": "在浏览器中进行 Base58、Base64、Base64URL、十六进制和文本之间的转换。适用于 Solana 密钥、签名和编码数据。",
-      "shortName": "Base58 与 Base64"
+      "shortName": "Base58 与 Base64",
+      "about": {
+        "heading": "各种编码分别用在哪里",
+        "paragraphs": [
+          "同样的字节可以用多种方式书写。十六进制（0x…）是以太坊和其他 EVM 链使用的格式。Base58 去掉了容易混淆的字符，如 0、O、I 和 l：Solana 地址使用它，比特币和 Tron 地址则在其基础上加上校验和（Base58Check）。Base64 和 Base64URL 常见于 API、签名消息和网页令牌。",
+          "在它们之间转换不会改变数据，只改变书写方式，所以字节数保持不变。如果这些字节不是可读的文字，工具会直接说明，而不是显示乱码。",
+          "转换在你的浏览器中完成。即便如此，也绝不要把私钥或助记词粘贴到任何网站，包括本网站。"
+        ]
+      }
     },
     "json-csv": {
       "name": "JSON 与 CSV 格式化工具",
@@ -1232,8 +1257,17 @@
         }
       ],
       "seoTitle": "JSON 格式化工具与 JSON 转 CSV 转换器 | CRYPY",
-      "seoDescription": "在浏览器中格式化、压缩和校验 JSON，并在 JSON 列表与 CSV 之间互相转换。导出的 CSV 可安全用于电子表格。",
-      "shortName": "JSON 与 CSV"
+      "seoDescription": "在浏览器中格式化、压缩并校验 JSON，并显示错误所在的行和列；把 JSON 列表转换为 CSV 或反向转换，导出的表格可安全地在电子表格软件中打开，数据不会离开你的设备。",
+      "shortName": "JSON 与 CSV",
+      "about": {
+        "heading": "JSON 与 CSV 中的区块链数据",
+        "paragraphs": [
+          "区块链 API 和浏览器返回 JSON，而电子表格和记账工具需要 CSV。本工具可以把 JSON 列表（例如转账记录、代币持有人或资产组合导出）转换为每个字段一列的 CSV，也可以把 CSV 转回 JSON 列表。",
+          "当 JSON 无效时，它会显示第一个错误所在的行和列，缺少的逗号或引号很快就能找到。以 =、+、- 或 @ 开头的单元格会被特殊写入，电子表格不会把它们当作公式执行。",
+          "一切都在你的浏览器中运行，你粘贴的数据始终留在你的设备上。"
+        ]
+      },
+      "h1": "JSON 格式化与 JSON 转 CSV"
     },
     "signature-verifier": {
       "name": "签名验证器",
@@ -1633,7 +1667,8 @@
       ],
       "seoTitle": "加密网站安全检查：钓鱼网站检测 | CRYPY",
       "seoDescription": "用 MetaMask 和 ScamSniffer 的钓鱼黑名单检查加密网站或链接，并在连接钱包前识别仿冒域名。",
-      "shortName": "网站检查"
+      "shortName": "网站检查",
+      "h1": "加密网站安全检查"
     },
     "add-network": {
       "name": "添加网络到钱包",
@@ -1671,7 +1706,8 @@
       ],
       "seoTitle": "一键添加 BNB Chain、Base、Polygon 到 MetaMask | CRYPY",
       "seoDescription": "将 BNB Chain、Base、Arbitrum、Polygon 或 2000 多个 EVM 网络中的任意一个添加到 MetaMask 或 Trust Wallet，RPC 节点已检查，链 ID 正确。",
-      "shortName": "添加网络"
+      "shortName": "添加网络",
+      "h1": "添加网络到 MetaMask"
     },
     "contract-reader": {
       "name": "合约读取器",
@@ -1709,7 +1745,8 @@
       ],
       "seoTitle": "智能合约读取器：读取任何已验证合约 | CRYPY",
       "seoDescription": "读取 Ethereum、BNB Chain、Base、Arbitrum、Polygon、Optimism、Avalanche 或 Linea 上任何已验证的智能合约：所有者、供应量、费用和余额。只读，无需钱包。",
-      "shortName": "合约读取器"
+      "shortName": "合约读取器",
+      "h1": "智能合约读取器"
     },
     "tx-preview": {
       "name": "交易预览",
@@ -1797,7 +1834,8 @@
         }
       ],
       "seoTitle": "代币持有人快照：任意区块的全部持有人 | CRYPY",
-      "seoDescription": "获取代币在任意区块或日期的全部持有人，经链上核对：持有人数量和前 50 名免费，完整名单和 CSV 需 Pro。支持 Ethereum、BNB Chain 等网络。"
+      "seoDescription": "获取代币在任意区块或日期的全部持有人，经链上核对：持有人数量和前 50 名免费，完整名单和 CSV 需 Pro。支持 Ethereum、BNB Chain 等网络。",
+      "h1": "代币持有人快照"
     },
     "token-creator": {
       "name": "代币创建器",
@@ -2495,7 +2533,8 @@
         "example": "示例",
         "guide": "阅读新手指南",
         "guideText": "从没创建过代币？本指南用通俗的语言解释每一个选择，大约需要 8 分钟。"
-      }
+      },
+      "h1": "BEP-20 与 ERC-20 代币创建器"
     },
     "token-lock": {
       "name": "代币与 LP 锁定",
@@ -3344,7 +3383,8 @@
     "privacy": "隐私",
     "terms": "条款",
     "risk": "风险披露",
-    "languages": "语言"
+    "languages": "语言",
+    "popularTools": "热门工具"
   },
   "legal": {
     "privacy": {
@@ -3363,7 +3403,9 @@
         "登录后，您可以下载 CRYPY 掌握的有关您账户的所有内容，或删除账户，一次性清除全部内容。数据库备份保留 14 天，因此已删除的数据也会在此期限内从备份中消失。每份备份都会有一份加密副本存放在 Cloudflare；只有 CRYPY 持有打开它的密钥。账户删除后，付款记录仍会保留（不再与账户关联），因为记账需要这些记录。",
         "与大多数网站一样，CRYPY 服务器和 Cloudflare 会保存技术日志（IP 地址、请求的页面、时间和浏览器类型），以保障网站安全和正常运行，例如执行请求频率限制。CRYPY 服务器的日志保留约两周。",
         "CRYPY 不出售个人数据，也不与广告商共享。"
-      ]
+      ],
+      "seoTitle": "隐私政策：CRYPY 保存什么、绝不收集什么 | CRYPY",
+      "seoDescription": "CRYPY 保存哪些数据、绝不收集什么（助记词、私钥）、使用哪些 Cookie，以及回答你查询的区块链数据服务有哪些。在使用前了解你的数据如何被处理。"
     },
     "terms": {
       "title": "使用条款",
@@ -3375,7 +3417,9 @@
         "请公平使用 CRYPY：不要发送大量自动请求来绕过限制，也不要试图破坏、使网站过载或滥用网站。",
         "付费功能：CRYPY Pro 和扫描额度用加密货币从您自己的钱包支付，直接付到 Pro 页面上显示的 CRYPY 钱包，并在付款于区块链上确认后生效。Pro 不会自动续费。区块链上的付款无法自动撤回；少付或在报价过期后才到账的付款会按其价值计入。所有安全检查都保持免费，付费绝不会改变检查结果。",
         "CRYPY 按现状提供，不作任何保证。在法律允许的范围内，CRYPY 不对因使用本网站或依赖其结果而造成的损失负责。"
-      ]
+      ],
+      "seoTitle": "使用条款：CRYPY 免费区块链工具 | CRYPY",
+      "seoDescription": "使用 CRYPY 免费区块链工具的规则：这个非托管服务做什么、不承诺什么、付费功能如何运作，以及你需要承担的部分。使用任何工具前请先阅读这些规则。"
     },
     "risk": {
       "title": "风险披露",
@@ -3385,7 +3429,9 @@
         "CRYPY 的安全检查显示的是自动工具和数据提供商的信号。任何检查都无法证明代币、合约或钱包是安全的。",
         "骗子会创建模仿真实代币和地址的代币和地址。转账前务必核对完整地址。",
         "CRYPY 上的任何内容都不构成财务、法律或税务建议。请始终自行研究。"
-      ]
+      ],
+      "seoTitle": "加密风险披露：安全检查的局限 | CRYPY",
+      "seoDescription": "加密货币有哪些风险，以及为什么任何安全检查都无法证明一个代币、合约或钱包是安全的。在依赖 CRYPY 的任何结果之前，请先阅读这份风险披露说明。"
     }
   },
   "notFound": {
@@ -8044,7 +8090,30 @@
         ],
         "others": "其他热门网络",
         "allNetworks": "搜索所有网络",
-        "seoTitleShort": "将 {name} 添加到 MetaMask | CRYPY"
+        "seoTitleShort": "将 {name} 添加到 MetaMask | CRYPY",
+        "manual": {
+          "title": "{name} 网络参数",
+          "intro": "要手动添加 {name}（在 MetaMask 中：设置、网络、手动添加网络），请填写以下内容：",
+          "name": "网络名称",
+          "rpc": "RPC URL",
+          "chainId": "链 ID",
+          "symbol": "货币符号",
+          "explorer": "区块浏览器 URL"
+        },
+        "aboutL1": "{name} 是一条独立的区块链（第一层）。手续费以 {currency}（{symbol}）支付。",
+        "aboutL2": "{name} 是第二层网络：它把交易发布到另一条区块链上以获得安全性。手续费以 {currency}（{symbol}）支付。",
+        "fakeTitle": "当心假冒的 {name} 网络",
+        "fake": "假冒网络可能显示错误的余额，或让你的交易经过诈骗者运营的节点。确认前请检查链 ID 是否为 {id}，只从你信任的页面添加网络，并且绝不要在提供“添加网络”的网站上输入助记词：添加网络从来不需要它。",
+        "faq": {
+          "chainIdQ": "{name} 的链 ID 是多少？",
+          "chainIdA": "{name} 使用链 ID {id}（十六进制为 {hex}）。钱包用它来区分网络，链 ID 不同的就是另一个网络。",
+          "rpcQ": "{name} 使用哪个 RPC URL？",
+          "rpcA": "{name} 有多个公共 RPC 节点，例如 {rpc}。在你添加之前，CRYPY 会检查上方列表中的每个节点：请选择标记为“正常”的节点。",
+          "feeQ": "{name} 上用什么币支付手续费？",
+          "feeA": "{name} 上的手续费以 {currency}（{symbol}）支付。请在钱包中保留少量 {symbol}，否则交易无法发送。",
+          "explorerQ": "在哪里查看 {name} 的交易？",
+          "explorerA": "在该网络的区块浏览器上：{explorer}。把地址或交易哈希粘贴到那里即可查看记录。"
+        }
       }
     },
     "contractReader": {

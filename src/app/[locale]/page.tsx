@@ -334,6 +334,31 @@ export default async function HomePage() {
             showLess: t("home.allTools.showLess"),
           }}
         />
+        {/* Task 9: every tool, by category, as plain links (the cards above show 12 until expanded). */}
+        <nav
+          aria-label={t("home.allTools.byCategory")}
+          data-testid="tools-by-category"
+          className="mt-8 grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {categories.map((category) => {
+            const inCategory = tools.filter((tool) => tool.category === category.id && tool.status !== "soon");
+            if (inCategory.length === 0) return null;
+            return (
+              <div key={category.id}>
+                <h3 className="font-sans font-semibold">{category.label}</h3>
+                <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-muted-foreground">
+                  {inCategory.map((tool) => (
+                    <li key={tool.id}>
+                      <Link prefetch={false} href={tool.href} className="hover:text-foreground">
+                        {tool.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </nav>
       </section>
 
       <section aria-labelledby="plans-title" className={section}>

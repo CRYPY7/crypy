@@ -151,7 +151,8 @@
       "title": "Tüm araçlar ({count})",
       "filterLabel": "Araçları kategoriye göre filtrele",
       "showAll": "{count} aracın tümünü göster",
-      "showLess": "Daha az araç göster"
+      "showLess": "Daha az araç göster",
+      "byCategory": "Kategoriye göre araçlar"
     },
     "worksOn": "Desteklenen ağlar",
     "gas": {
@@ -300,7 +301,8 @@
           "q": "Hangi ağlar kapsanıyor?",
           "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea."
         }
-      ]
+      ],
+      "h1": "Token Onay Kontrolü"
     },
     "balance-scanner": {
       "name": "Bakiye Tarayıcı",
@@ -344,7 +346,8 @@
         }
       ],
       "seoTitle": "USD Değeriyle Cüzdan Bakiyesi Kontrolü | CRYPY",
-      "seoDescription": "Herhangi bir cüzdanın Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea'daki coin ve token bakiyelerini USD değeriyle görün. Ücretsiz."
+      "seoDescription": "Herhangi bir cüzdanın Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea'daki coin ve token bakiyelerini USD değeriyle görün. Ücretsiz.",
+      "h1": "Cüzdan Bakiye Sorgulama"
     },
     "address-analyzer": {
       "name": "Adres Analizi",
@@ -388,7 +391,8 @@
           "q": "Hangi ağlar kapsanıyor?",
           "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea."
         }
-      ]
+      ],
+      "h1": "Cüzdan Adresi Analizi"
     },
     "portfolio": {
       "name": "Portföy Takipçisi",
@@ -432,7 +436,8 @@
         }
       ],
       "seoTitle": "Çoklu Cüzdan Kripto Portföy Takipçisi | CRYPY",
-      "seoDescription": "Birden çok cüzdanı tek ekranda takip edin: ağa, cüzdana ve tokena göre toplam değer, onay ve dolandırıcı token kontrolleriyle. Kayıt yok; tarayıcınızda saklanır."
+      "seoDescription": "Birden çok cüzdanı tek ekranda takip edin: ağa, cüzdana ve tokena göre toplam değer, onay ve dolandırıcı token kontrolleriyle. Kayıt yok; tarayıcınızda saklanır.",
+      "h1": "Kripto Portföy Takipçisi"
     },
     "tx-checker": {
       "name": "İşlem Kontrolü",
@@ -476,7 +481,8 @@
         }
       ],
       "seoTitle": "İşlem Kontrolü: İşlem Durumu ve Ayrıntılar | CRYPY",
-      "seoDescription": "Bir işlem hash'i yapıştırın; geçip geçmediğini, neyin taşındığını, maliyetini ve neden başarısız olduğunu sade bir dille görün. 8 ağda çalışır."
+      "seoDescription": "Bir işlem hash'i yapıştırın; geçip geçmediğini, neyin taşındığını, maliyetini ve neden başarısız olduğunu sade bir dille görün. 8 ağda çalışır.",
+      "h1": "İşlem Hash Kontrolü"
     },
     "gas-tracker": {
       "name": "Gas Takipçisi",
@@ -604,7 +610,8 @@
         }
       ],
       "seoTitle": "Tam Wei, Gwei ve ETH Dönüştürücü | CRYPY",
-      "seoDescription": "wei, gwei, ETH ve BNB'yi kesin olarak çevirin; token miktarlarını herhangi bir ondalık sayısı (6, 8, 18…) için temel birimlere dönüştürün. Tarayıcınızda çalışır."
+      "seoDescription": "wei, gwei, ETH ve BNB'yi kesin olarak çevirin; token miktarlarını herhangi bir ondalık sayısı (6, 8, 18…) için temel birimlere dönüştürün. Tarayıcınızda çalışır.",
+      "h1": "Wei, Gwei ve Ether Dönüştürücü"
     },
     "hex-converter": {
       "name": "Hex Dönüştürücü",
@@ -642,7 +649,16 @@
         }
       ],
       "seoTitle": "Hex'ten Ondalığa Dönüştürücü | CRYPY",
-      "seoDescription": "256 bite kadar değerleri hex'ten ondalığa ve geri dönüştürün; işaretli int256, 32 baytlık biçim ve metin dahil. Tarayıcınızda çalışır."
+      "seoDescription": "256 bite kadar değerleri hex'ten ondalığa ve geri dönüştürün; işaretli int256, 32 baytlık biçim ve metin dahil. Tarayıcınızda çalışır.",
+      "about": {
+        "heading": "Hex değerleri nereden gelir",
+        "paragraphs": [
+          "Blokzincirler sayıları onaltılık (hex) yazar: bakiyeler, gas fiyatları, blok numaraları ve token miktarları işlem verilerinde, olay kayıtlarında ve düğüm yanıtlarında 0x… değerleri olarak görünür. Örneğin 0x0de0b6b3a7640000 ondalıkta 1.000.000.000.000.000.000'dur: 18 ondalıklı tam bir token.",
+          "EVM zincirlerinde değerler 256 bitlik sözcüklerdir; dönüştürücü 2^256 − 1'e kadar sayılarla yuvarlamadan çalışır, bunu sıradan bir hesap makinesi veya tablo yapamaz. Negatif olabilen değerler için işaretli (int256) okumayı ve calldata ile kayıtlarda görülen dolgulu 32 baytlık biçimi de gösterir.",
+          "Hex veri aslında metinse, örneğin bir revert nedeni ya da eski bir sözleşmenin sakladığı token adıysa, dönüştürücü okunabilir metni gösterir. Her şey tarayıcınızda çalışır: yapıştırdığınız hiçbir şey CRYPY'ye gönderilmez."
+        ]
+      },
+      "h1": "Hex'ten Ondalığa Dönüştürücü"
     },
     "address-formatter": {
       "name": "Adres Biçimlendirici",
@@ -727,7 +743,8 @@
           "q": "Hangi ağlar kapsanıyor?",
           "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea."
         }
-      ]
+      ],
+      "h1": "Tarihe Göre Blok Numarası"
     },
     "tx-decoder": {
       "name": "İşlem Verisi Çözücü",
@@ -1195,7 +1212,15 @@
       ],
       "seoTitle": "Base58, Base64 ve Hex Dönüştürücü (Metin, Base64URL) | CRYPY",
       "seoDescription": "Base58, Base64, Base64URL, hex ve metin arasında tarayıcınızda dönüştürün. Solana anahtarları, imzaları ve kodlanmış veriler için kullanışlı.",
-      "shortName": "Base58 ve Base64"
+      "shortName": "Base58 ve Base64",
+      "about": {
+        "heading": "Hangi kodlama ne için",
+        "paragraphs": [
+          "Aynı baytlar birkaç şekilde yazılabilir. Hex (0x…) Ethereum ve diğer EVM zincirlerinin kullandığı biçimdir. Base58 birbirine benzeyen 0, O, I ve l gibi karakterleri dışarıda bırakır: Solana adresleri bunu kullanır, Bitcoin ve Tron adresleri ise sağlama toplamı ekleyerek kullanır (Base58Check). Base64 ve Base64URL API'lerde, imzalı mesajlarda ve web token'larında yaygındır.",
+          "Aralarında dönüştürmek veriyi değiştirmez, yalnızca yazılışını değiştirir; bayt cinsinden boyut aynı kalır. Baytlar okunabilir metin değilse dönüştürücü bozuk karakterler göstermek yerine bunu söyler.",
+          "Dönüştürme tarayıcınızda yapılır. Yine de özel anahtarınızı veya kurtarma ifadenizi bu site dahil hiçbir siteye yapıştırmayın."
+        ]
+      }
     },
     "json-csv": {
       "name": "JSON ve CSV Biçimlendirici",
@@ -1232,8 +1257,17 @@
         }
       ],
       "seoTitle": "JSON Biçimlendirici ve JSON'dan CSV'ye Dönüştürücü | CRYPY",
-      "seoDescription": "JSON'u tarayıcınızda biçimlendirin, küçültün ve doğrulayın; JSON listelerini CSV'ye ve geri dönüştürün. Tablolar için güvenli CSV dışa aktarımı.",
-      "shortName": "JSON ve CSV"
+      "seoDescription": "JSON'u biçimlendirin, küçültün ve hatanın satır ve sütunuyla doğrulayın; JSON listelerini tarayıcıda CSV'ye ve geri dönüştürün. Güvenli CSV.",
+      "shortName": "JSON ve CSV",
+      "about": {
+        "heading": "JSON ve CSV'de blokzincir verisi",
+        "paragraphs": [
+          "Blokzincir API'leri ve gezginleri JSON ile yanıt verir; tablolar ve muhasebe araçları ise CSV ister. Bu araç transferler, token sahipleri veya bir portföy dışa aktarımı gibi bir JSON listesini her alan için bir sütun olan CSV'ye, CSV'yi de tekrar JSON listesine çevirir.",
+          "JSON geçersizse ilk hatanın satırını ve sütununu gösterir; eksik bir virgül ya da tırnak hemen bulunur. =, +, - veya @ ile başlayacak hücreler, tablo bunları formül olarak çalıştırmayacak şekilde yazılır.",
+          "Her şey tarayıcınızda çalışır, yapıştırdığınız veri cihazınızda kalır."
+        ]
+      },
+      "h1": "JSON Biçimlendirici ve JSON'dan CSV'ye Dönüştürücü"
     },
     "signature-verifier": {
       "name": "İmza Doğrulayıcı",
@@ -1633,7 +1667,8 @@
       ],
       "seoTitle": "Kripto Web Sitesi Güvenlik Kontrolü | CRYPY",
       "seoDescription": "Bir kripto sitesini ya da bağlantıyı MetaMask ve ScamSniffer kimlik avı listelerinde kontrol edin ve cüzdanınızı bağlamadan önce taklit alan adlarını fark edin.",
-      "shortName": "Site Kontrolü"
+      "shortName": "Site Kontrolü",
+      "h1": "Kripto Web Sitesi Güvenlik Kontrolü"
     },
     "add-network": {
       "name": "Cüzdana Ağ Ekle",
@@ -1671,7 +1706,8 @@
       ],
       "seoTitle": "BNB Chain, Base, Polygon'u MetaMask'e Ekle | CRYPY",
       "seoDescription": "BNB Chain, Base, Arbitrum, Polygon veya 2.000'den fazla EVM ağından herhangi birini kontrol edilmiş RPC düğümleri ve doğru zincir kimliğiyle MetaMask veya Trust Wallet'a ekleyin.",
-      "shortName": "Ağ Ekle"
+      "shortName": "Ağ Ekle",
+      "h1": "MetaMask'e Ağ Ekle"
     },
     "contract-reader": {
       "name": "Sözleşme Okuyucu",
@@ -1709,7 +1745,8 @@
       ],
       "seoTitle": "Akıllı Sözleşme Okuyucu: Doğrulanmış Sözleşmeler | CRYPY",
       "seoDescription": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche veya Linea'daki doğrulanmış her sözleşmeyi okuyun: sahip, arz, ücretler ve bakiyeler.",
-      "shortName": "Sözleşme Okuyucu"
+      "shortName": "Sözleşme Okuyucu",
+      "h1": "Akıllı Sözleşme Okuyucu"
     },
     "tx-preview": {
       "name": "İşlem Önizleme",
@@ -1797,7 +1834,8 @@
         }
       ],
       "seoTitle": "Token Sahip Anlık Görüntüsü: Her Blokta Tüm Sahipler",
-      "seoDescription": "Bir token'ın bir blok veya tarihteki tüm sahipleri, zincirde doğrulanmış: sayı ve ilk 50 ücretsiz, tam liste ve CSV Pro ile. Ethereum, BNB Chain ve dahası."
+      "seoDescription": "Bir token'ın bir blok veya tarihteki tüm sahipleri, zincirde doğrulanmış: sayı ve ilk 50 ücretsiz, tam liste ve CSV Pro ile. Ethereum, BNB Chain ve dahası.",
+      "h1": "Token Sahip Anlık Görüntüsü"
     },
     "token-creator": {
       "name": "Token Oluşturucu",
@@ -2495,7 +2533,8 @@
         "example": "Örnek",
         "guide": "Başlangıç rehberini okuyun",
         "guideText": "Hiç token yapmadınız mı? Rehber her seçimi sade bir dille, yaklaşık 8 dakikada açıklar."
-      }
+      },
+      "h1": "BEP-20 ve ERC-20 Token Oluşturucu"
     },
     "token-lock": {
       "name": "Token ve LP Kilidi",
@@ -3344,7 +3383,8 @@
     "privacy": "Gizlilik",
     "terms": "Koşullar",
     "risk": "Risk bildirimi",
-    "languages": "Diller"
+    "languages": "Diller",
+    "popularTools": "Popüler araçlar"
   },
   "legal": {
     "privacy": {
@@ -3363,7 +3403,9 @@
         "Giriş yapmışken CRYPY'nin hesabınız hakkında tuttuğu her şeyi indirebilir veya hesabınızı silerek her şeyi bir kerede kaldırabilirsiniz. Veritabanı yedekleri 14 gün tutulur, bu yüzden silinen veriler bu süre içinde yedeklerden de kaybolur. Her yedeğin şifrelenmiş bir kopyası Cloudflare'da saklanır; onu açan anahtar yalnızca CRYPY'dedir. Ödeme kayıtları, muhasebe için gerekli olduğundan, hesap silindikten sonra hesapla bağlantısı olmadan saklanır.",
         "Çoğu sitede olduğu gibi CRYPY sunucusu ve Cloudflare, siteyi güvende ve çalışır tutmak için, örneğin istek sınırlarını uygulamak amacıyla teknik kayıtlar (IP adresi, istenen sayfa, zaman ve tarayıcı türü) tutar. CRYPY sunucusunun kayıtları yaklaşık iki hafta saklanır.",
         "CRYPY kişisel verileri satmaz ve reklamverenlerle paylaşmaz."
-      ]
+      ],
+      "seoTitle": "Gizlilik politikası: CRYPY neyi saklar, neyi asla | CRYPY",
+      "seoDescription": "CRYPY'nin neyi sakladığı, neyi asla toplamadığı (seed ifadeleri, özel anahtarlar), kullandığı çerezler ve sorgularınızı yanıtlayan blokzincir veri hizmetleri."
     },
     "terms": {
       "title": "Kullanım koşulları",
@@ -3375,7 +3417,9 @@
         "CRYPY'yi adil kullanın: sınırları aşmak için toplu otomatik istek göndermeyin ve siteyi bozmaya, aşırı yüklemeye veya kötüye kullanmaya çalışmayın.",
         "Ücretli özellikler: CRYPY Pro ve tarama kredileri kendi cüzdanınızdan kriptoyla, doğrudan Pro sayfasında gösterilen CRYPY cüzdanına ödenir ve ödeme blokzincirde onaylandığında başlar. Pro otomatik olarak yenilenmez. Blokzincirdeki ödemeler otomatik olarak geri alınamaz; eksik ya da tutarın süresi dolduktan sonra ulaşan bir ödeme değeri kadar hesaba eklenir. Tüm güvenlik kontrolleri ücretsiz kalır ve ödeme yapmak bir kontrolün sonucunu asla değiştirmez.",
         "CRYPY olduğu gibi, hiçbir garanti olmaksızın sunulur. Yasanın izin verdiği ölçüde CRYPY, siteyi kullanmaktan veya sonuçlarına güvenmekten doğan kayıplardan sorumlu değildir."
-      ]
+      ],
+      "seoTitle": "CRYPY ücretsiz blokzincir araçları kullanım koşulları | CRYPY",
+      "seoDescription": "CRYPY'nin ücretsiz blokzincir araçlarını kullanma kuralları: emanetçi olmayan hizmetin ne yaptığı, neyi vaat etmediği ve ücretli özelliklerin nasıl çalıştığı."
     },
     "risk": {
       "title": "Risk bildirimi",
@@ -3385,7 +3429,9 @@
         "CRYPY'nin güvenlik kontrolleri otomatik araçlardan ve veri sağlayıcılarından gelen sinyalleri gösterir. Hiçbir kontrol bir tokenın, kontratın veya cüzdanın güvenli olduğunu kanıtlayamaz.",
         "Dolandırıcılar gerçeklerini taklit eden tokenlar ve adresler oluşturur. Bir şey göndermeden önce adresin tamamını her zaman kontrol edin.",
         "CRYPY'deki hiçbir şey finansal, hukuki veya vergi tavsiyesi değildir. Her zaman kendi araştırmanızı yapın."
-      ]
+      ],
+      "seoTitle": "Kripto risk bildirimi: güvenlik kontrollerinin sınırı | CRYPY",
+      "seoDescription": "Kripto riskleri ve hiçbir güvenlik kontrolünün bir token, sözleşme veya cüzdanın güvenli olduğunu kanıtlayamamasının nedeni. Bir sonuca güvenmeden önce okuyun."
     }
   },
   "notFound": {
@@ -8044,7 +8090,30 @@
         ],
         "others": "Diğer popüler ağlar",
         "allNetworks": "Tüm ağlarda ara",
-        "seoTitleShort": "{name} ağını MetaMask'e ekle | CRYPY"
+        "seoTitleShort": "{name} ağını MetaMask'e ekle | CRYPY",
+        "manual": {
+          "title": "{name} ağ ayarları",
+          "intro": "{name} ağını elle eklemek için (MetaMask'te: Ayarlar, Ağlar, Ağı manuel ekle) şu değerleri girin:",
+          "name": "Ağ adı",
+          "rpc": "RPC URL",
+          "chainId": "Zincir kimliği (chain ID)",
+          "symbol": "Para birimi sembolü",
+          "explorer": "Blok gezgini URL"
+        },
+        "aboutL1": "{name} kendi blokzinciridir (katman 1). Ücretler {currency} ({symbol}) ile ödenir.",
+        "aboutL2": "{name} bir katman 2 ağıdır: güvenlik için işlemlerini başka bir blokzincire yazar. Ücretler {currency} ({symbol}) ile ödenir.",
+        "fakeTitle": "Sahte {name} ağlarından kaçının",
+        "fake": "Sahte bir ağ yanlış bakiye gösterebilir veya işlemlerinizi dolandırıcıların çalıştırdığı bir düğüm üzerinden gönderebilir. Onaylamadan önce zincir kimliğinin {id} olduğunu kontrol edin, ağları yalnızca güvendiğiniz sayfalardan ekleyin ve ağ eklemeyi öneren bir siteye kurtarma ifadenizi asla yazmayın: ağ eklemek için hiçbir zaman gerekmez.",
+        "faq": {
+          "chainIdQ": "{name} zincir kimliği nedir?",
+          "chainIdA": "{name} {id} zincir kimliğini kullanır (hex olarak {hex}). Cüzdanlar ağları bununla ayırt eder; farklı kimliği olan bir ağ başka bir ağdır.",
+          "rpcQ": "{name} hangi RPC URL'yi kullanır?",
+          "rpcA": "{name} ağının birkaç herkese açık RPC düğümü vardır, örneğin {rpc}. CRYPY yukarıdaki listedeki her düğümü siz eklemeden önce kontrol eder: «Çalışıyor» olarak işaretli birini seçin.",
+          "feeQ": "{name} ağında ücretler hangi coin ile ödenir?",
+          "feeA": "{name} ağında ücretler {currency} ({symbol}) ile ödenir. Cüzdanınızda biraz {symbol} tutun, yoksa işlemleriniz gönderilemez.",
+          "explorerQ": "{name} işlemlerini nerede görebilirim?",
+          "explorerA": "Ağın blok gezgininde: {explorer}. Geçmişini görmek için oraya bir adres veya işlem hash'i yapıştırın."
+        }
       }
     },
     "contractReader": {

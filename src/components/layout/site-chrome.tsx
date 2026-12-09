@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { type Locale, localeConfigs, selectableLocales } from "@/i18n/locales";
 import { learnPath, localePath, toolPath } from "@/lib/routes";
+import type { ToolId } from "@/config/tools";
 import { AllToolsButton, LanguageMenu, SearchButton, ThemeToggle } from "./header-controls";
 import { UniversalSearch } from "@/components/search/universal-search";
 import { getSearchStrings } from "@/components/search/search-strings";
@@ -95,12 +96,42 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
   );
 }
 
+/** The footer's "Popular tools" (task 9): the tools people search for most. */
+const POPULAR_TOOLS = [
+  "token-security",
+  "approval-checker",
+  "add-network",
+  "gas-tracker",
+  "portfolio",
+  "tx-checker",
+  "contract-reader",
+  "holder-snapshot",
+  "token-creator",
+  "token-lock",
+  "site-checker",
+] as const satisfies readonly ToolId[];
+
 export async function SiteFooter({ locale }: { locale: Locale }) {
   const t = await getTranslations();
   return (
     <footer className="mt-16 border-t">
       <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-8 gap-y-4 px-4 py-8 text-sm text-muted-foreground sm:px-6">
         <p className="max-w-md">{t("footer.disclaimer")}</p>
+        {/* Task 9: links to the most-used tools from every page. */}
+        <nav aria-label={t("footer.popularTools")} className="flex w-full flex-wrap gap-x-5 gap-y-2">
+          <span className="font-medium text-foreground">{t("footer.popularTools")}</span>
+          {POPULAR_TOOLS.map((id) => (
+            <Link
+              key={id}
+              prefetch={false}
+              data-intent-prefetch=""
+              href={toolPath(locale, id)}
+              className="hover:text-foreground"
+            >
+              {t(`tools.${id}.name`)}
+            </Link>
+          ))}
+        </nav>
         <nav aria-label={t("nav.footer")} className="flex flex-wrap gap-x-5 gap-y-2">
           <Link prefetch={false} data-intent-prefetch="" href={learnPath(locale)} className="hover:text-foreground">
             {t("nav.learn")}

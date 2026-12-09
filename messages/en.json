@@ -151,7 +151,8 @@
       "title": "All {count} tools",
       "filterLabel": "Filter tools by category",
       "showAll": "Show all {count} tools",
-      "showLess": "Show fewer tools"
+      "showLess": "Show fewer tools",
+      "byCategory": "Tools by category"
     },
     "worksOn": "Works on",
     "gas": {
@@ -300,7 +301,8 @@
           "q": "Which chains are covered?",
           "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea."
         }
-      ]
+      ],
+      "h1": "Token Approval Checker"
     },
     "balance-scanner": {
       "name": "Balance Scanner",
@@ -344,7 +346,8 @@
         }
       ],
       "seoTitle": "Wallet Balance Checker: Tokens & USD Value | CRYPY",
-      "seoDescription": "Check any wallet's coin and token balances in USD on Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea. Free, no wallet needed."
+      "seoDescription": "Check any wallet's coin and token balances in USD on Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea. Free, no wallet needed.",
+      "h1": "Wallet Balance Checker"
     },
     "address-analyzer": {
       "name": "Address Analyzer",
@@ -388,7 +391,8 @@
           "q": "Which chains are covered?",
           "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea."
         }
-      ]
+      ],
+      "h1": "Wallet Address Analyzer"
     },
     "portfolio": {
       "name": "Portfolio Tracker",
@@ -432,7 +436,8 @@
         }
       ],
       "seoTitle": "Crypto Portfolio Tracker for Multiple Wallets | CRYPY",
-      "seoDescription": "Track several wallets in one view: total value by chain, wallet and token, with approval and scam-token checks. No sign-up; saved in your browser."
+      "seoDescription": "Track several wallets in one view: total value by chain, wallet and token, with approval and scam-token checks. No sign-up; saved in your browser.",
+      "h1": "Crypto Portfolio Tracker"
     },
     "tx-checker": {
       "name": "Transaction Checker",
@@ -476,7 +481,8 @@
         }
       ],
       "seoTitle": "Transaction Hash Checker: Status & Details | CRYPY",
-      "seoDescription": "Paste a transaction hash to see if it went through, what moved, what it cost and why it failed, in plain English. Works on 8 EVM chains."
+      "seoDescription": "Paste a transaction hash to see if it went through, what moved, what it cost and why it failed, in plain English. Works on 8 EVM chains.",
+      "h1": "Transaction Hash Checker"
     },
     "gas-tracker": {
       "name": "Gas Tracker",
@@ -604,7 +610,8 @@
         }
       ],
       "seoTitle": "Wei to Gwei to ETH Converter (Exact) | CRYPY",
-      "seoDescription": "Convert wei, gwei, ETH and BNB exactly, and token amounts to base units for any decimals (6, 8, 18…). Runs in your browser; nothing is sent."
+      "seoDescription": "Convert wei, gwei, ETH and BNB exactly, and token amounts to base units for any decimals (6, 8, 18…). Runs in your browser; nothing is sent.",
+      "h1": "Wei, Gwei & Ether Converter"
     },
     "hex-converter": {
       "name": "Hex Converter",
@@ -642,7 +649,16 @@
         }
       ],
       "seoTitle": "Hex to Decimal Converter for Blockchain | CRYPY",
-      "seoDescription": "Convert hexadecimal to decimal and back for blockchain values up to 256 bits, with signed int256, 32-byte form and text. Runs in your browser."
+      "seoDescription": "Convert hexadecimal to decimal and back for blockchain values up to 256 bits, with signed int256, 32-byte form and text. Runs in your browser.",
+      "h1": "Hex to Decimal Converter",
+      "about": {
+        "heading": "Where hex values come from",
+        "paragraphs": [
+          "Blockchains write numbers in hexadecimal: balances, gas prices, block numbers and token amounts all appear as 0x… values in raw transaction data, event logs and node answers. For example, 0x0de0b6b3a7640000 is 1,000,000,000,000,000,000 in decimal: exactly one token with 18 decimals.",
+          "Values on EVM chains are 256-bit words, so the converter handles numbers up to 2^256 − 1 without rounding, which a normal calculator or spreadsheet can't do. It also shows the signed (int256) reading, used for values that can be negative, and the padded 32-byte form found in calldata and logs.",
+          "When hex data is really text, such as a revert reason or a token name stored by an older contract, the converter shows the readable text. Everything runs in your browser: nothing you paste is sent to CRYPY."
+        ]
+      }
     },
     "address-formatter": {
       "name": "Address Formatter",
@@ -727,7 +743,8 @@
           "q": "Which chains are covered?",
           "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea."
         }
-      ]
+      ],
+      "h1": "Block Number by Date"
     },
     "tx-decoder": {
       "name": "Transaction Data Decoder",
@@ -1195,7 +1212,15 @@
       ],
       "seoTitle": "Base58, Base64 & Hex Converter (Text, Base64URL) | CRYPY",
       "seoDescription": "Convert between Base58, Base64, Base64URL, hex and text in your browser. Useful for Solana keys, signatures and encoded data.",
-      "shortName": "Base58 & Base64"
+      "shortName": "Base58 & Base64",
+      "about": {
+        "heading": "Which encoding is which",
+        "paragraphs": [
+          "The same bytes can be written in several ways. Hex (0x…) is what Ethereum and other EVM chains use. Base58 leaves out characters that look alike, such as 0, O, I and l: Solana addresses use it, and Bitcoin and Tron addresses use it with a checksum added (Base58Check). Base64 and Base64URL are common in APIs, signed messages and web tokens.",
+          "Converting between them doesn't change the data, only how it is written, so the size in bytes stays the same. If the bytes aren't readable text, the converter says so instead of showing garbled characters.",
+          "Conversion happens in your browser. Even so, never paste a private key or recovery phrase into any website, this one included."
+        ]
+      }
     },
     "json-csv": {
       "name": "JSON & CSV Formatter",
@@ -1232,8 +1257,17 @@
         }
       ],
       "seoTitle": "JSON Formatter & JSON to CSV Converter | CRYPY",
-      "seoDescription": "Format, minify and validate JSON, and convert JSON lists to CSV and back, in your browser. Spreadsheet-safe CSV export.",
-      "shortName": "JSON & CSV"
+      "seoDescription": "Format, minify and validate JSON with the line and column of any error, and convert JSON lists to CSV and back in your browser. Spreadsheet-safe export.",
+      "shortName": "JSON & CSV",
+      "h1": "JSON Formatter & JSON to CSV Converter",
+      "about": {
+        "heading": "Blockchain data in JSON and CSV",
+        "paragraphs": [
+          "Blockchain APIs and explorers answer in JSON, while spreadsheets and accounting tools want CSV. This tool turns a JSON list, such as transfers, token holders or a portfolio export, into CSV with one column per field, and turns CSV back into a JSON list.",
+          "When JSON is invalid, it shows the line and column of the first error, so a missing comma or quote is quick to find. Cells that would start with =, +, - or @ are written so that a spreadsheet won't run them as formulas.",
+          "Everything runs in your browser, so the data you paste stays on your device."
+        ]
+      }
     },
     "signature-verifier": {
       "name": "Signature Verifier",
@@ -1633,7 +1667,8 @@
       ],
       "seoTitle": "Crypto Website Safety Check: Phishing Site Checker | CRYPY",
       "seoDescription": "Check a crypto website or link against MetaMask's and ScamSniffer's phishing blocklists and spot look-alike domains, before you connect your wallet.",
-      "shortName": "Site Check"
+      "shortName": "Site Check",
+      "h1": "Crypto Website Safety Check"
     },
     "add-network": {
       "name": "Add Network to Wallet",
@@ -1671,7 +1706,8 @@
       ],
       "seoTitle": "Add BNB Chain, Base, Polygon to MetaMask | CRYPY",
       "seoDescription": "Add BNB Chain, Base, Arbitrum, Polygon or any of 2,000+ EVM networks to MetaMask or Trust Wallet, with checked RPC nodes and the correct chain ID.",
-      "shortName": "Add Network"
+      "shortName": "Add Network",
+      "h1": "Add Network to MetaMask"
     },
     "contract-reader": {
       "name": "Contract Reader",
@@ -1709,7 +1745,8 @@
       ],
       "seoTitle": "Smart Contract Reader: Read Any Verified Contract | CRYPY",
       "seoDescription": "Read any verified smart contract on Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche or Linea: owner, supply, fees and balances. No wallet.",
-      "shortName": "Contract Reader"
+      "shortName": "Contract Reader",
+      "h1": "Smart Contract Reader"
     },
     "tx-preview": {
       "name": "Transaction Preview",
@@ -1797,7 +1834,8 @@
         }
       ],
       "seoTitle": "Token Holder Snapshot: Every Holder at Any Block | CRYPY",
-      "seoDescription": "Get every holder of a token at a block or date, checked on-chain: holder count and top 50 free, full list and CSV with Pro. Ethereum, BNB Chain and more."
+      "seoDescription": "Get every holder of a token at a block or date, checked on-chain: holder count and top 50 free, full list and CSV with Pro. Ethereum, BNB Chain and more.",
+      "h1": "Token Holder Snapshot"
     },
     "token-creator": {
       "name": "Token Creator",
@@ -2622,7 +2660,8 @@
             "text": "A practice network whose coins have no value."
           }
         ]
-      }
+      },
+      "h1": "BEP-20 & ERC-20 Token Creator"
     },
     "token-lock": {
       "name": "Token and LP Lock",
@@ -3471,7 +3510,8 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "risk": "Risk disclosure",
-    "languages": "Languages"
+    "languages": "Languages",
+    "popularTools": "Popular tools"
   },
   "legal": {
     "privacy": {
@@ -3490,7 +3530,9 @@
         "While signed in, you can download everything CRYPY holds about your account, or delete your account, which removes all of it at once. Database backups are kept for 14 days, so deleted data also disappears from them within that time. An encrypted copy of each backup is stored with Cloudflare; only CRYPY holds the key that opens it. Payment records are kept after an account is deleted, without the link to the account, because they are needed for bookkeeping.",
         "Like most websites, CRYPY's server and Cloudflare keep technical logs (IP address, page requested, time and browser type) to keep the site secure and working, for example to enforce request limits. CRYPY's server logs are kept for about two weeks.",
         "CRYPY does not sell personal data or share it with advertisers."
-      ]
+      ],
+      "seoTitle": "Privacy Policy: What CRYPY Stores and Never Collects | CRYPY",
+      "seoDescription": "What CRYPY stores, what it never collects (seed phrases, private keys), the cookies it uses and the blockchain data services that answer your lookups."
     },
     "terms": {
       "title": "Terms of Use",
@@ -3502,7 +3544,9 @@
         "Please use CRYPY fairly: don't send automated bulk requests that work around its limits, and don't try to break, overload or misuse the site.",
         "Paid features: CRYPY Pro and scan credits are paid in crypto from your own wallet, straight to CRYPY's wallet shown on the Pro page, and start once the payment is confirmed on the blockchain. Pro does not renew automatically. Blockchain payments can't be reversed automatically; a payment that is short or arrives after its quote expired is credited by its value. Every safety check stays free, and paying never changes what a check says.",
         "CRYPY is provided as it is, without warranties. As far as the law allows, CRYPY is not liable for losses from using the site or relying on its results."
-      ]
+      ],
+      "seoTitle": "Terms of Use for CRYPY's Free Blockchain Tools | CRYPY",
+      "seoDescription": "The rules for using CRYPY's free blockchain tools: what the non-custodial service does, what it doesn't promise, how paid features work, and your part."
     },
     "risk": {
       "title": "Risk Disclosure",
@@ -3512,7 +3556,9 @@
         "CRYPY's security checks show signals from automated tools and data providers. No check can prove that a token, contract or wallet is safe.",
         "Scammers create look-alike tokens and addresses. Always check the full address before you send anything.",
         "Nothing on CRYPY is financial, legal or tax advice. Always do your own research."
-      ]
+      ],
+      "seoTitle": "Crypto Risk Disclosure: Limits of Security Checks | CRYPY",
+      "seoDescription": "Crypto risks explained, and why no security check can prove that a token, contract or wallet is safe. Read this before you rely on any CRYPY result."
     }
   },
   "notFound": {
@@ -8171,7 +8217,30 @@
         ],
         "others": "Other popular networks",
         "allNetworks": "Search all networks",
-        "seoTitleShort": "Add {name} to MetaMask | CRYPY"
+        "seoTitleShort": "Add {name} to MetaMask | CRYPY",
+        "manual": {
+          "title": "{name} network settings",
+          "intro": "To add {name} by hand (in MetaMask: Settings, Networks, Add a network manually), enter these values:",
+          "name": "Network name",
+          "rpc": "RPC URL",
+          "chainId": "Chain ID",
+          "symbol": "Currency symbol",
+          "explorer": "Block explorer URL"
+        },
+        "aboutL1": "{name} is its own blockchain (a layer 1). Fees are paid in {currency} ({symbol}).",
+        "aboutL2": "{name} is a layer 2: it posts its transactions to another blockchain for security. Fees are paid in {currency} ({symbol}).",
+        "fakeTitle": "Avoid fake {name} networks",
+        "fake": "A fake network can show a wrong balance or send your transactions through a node run by scammers. Check that the chain ID is {id} before you confirm, add networks only from pages you trust, and never type your recovery phrase into a site that offers to add a network: adding a network never needs it.",
+        "faq": {
+          "chainIdQ": "What is the chain ID of {name}?",
+          "chainIdA": "{name} uses chain ID {id} ({hex} in hex). Wallets use it to tell networks apart, so a network with another ID is a different network.",
+          "rpcQ": "What RPC URL does {name} use?",
+          "rpcA": "{name} has several public RPC nodes, for example {rpc}. CRYPY checks each node in the list above before you add it: pick one marked Working.",
+          "feeQ": "Which coin pays the fees on {name}?",
+          "feeA": "Fees on {name} are paid in {currency} ({symbol}). Keep a little {symbol} in your wallet, or your transactions can't be sent.",
+          "explorerQ": "Where can I see {name} transactions?",
+          "explorerA": "On the network's block explorer: {explorer}. Paste an address or transaction hash there to see its history."
+        }
       }
     },
     "contractReader": {

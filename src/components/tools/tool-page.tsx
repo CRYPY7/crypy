@@ -97,6 +97,10 @@ export async function ToolPage({
   const t = await getTranslations();
   const features = t.raw(`tools.${tool.id}.features`) as string[];
   const howTo = t.has(`tools.${tool.id}.howTo`) ? (t.raw(`tools.${tool.id}.howTo`) as string[]) : [];
+  // Longer background for tools whose page was thin (task 9): when to use it, what it supports, how it differs.
+  const about = t.has(`tools.${tool.id}.about`)
+    ? (t.raw(`tools.${tool.id}.about`) as { heading: string; paragraphs: string[] })
+    : null;
   const faq = t.has(`tools.${tool.id}.faq`) ? (t.raw(`tools.${tool.id}.faq`) as { q: string; a: string }[]) : [];
   // Beta tools work but have a named part still missing (the tool itself says which).
   // "testnet" tools work too (on test networks only, with a note below); their working parts come as `extra`.
@@ -126,7 +130,7 @@ export async function ToolPage({
             description: t(`tools.${tool.id}.description`),
             url: url(`/tools/${tool.id}`),
             applicationCategory: "FinanceApplication",
-            operatingSystem: "Any",
+            operatingSystem: "Web",
             inLanguage: locale,
             ...toolPrice(tool.id),
           },
@@ -165,7 +169,10 @@ export async function ToolPage({
           <p className="text-sm font-semibold tracking-wider text-muted-foreground uppercase">
             {t(`categories.${tool.category}`)}
           </p>
-          <h1 className="text-3xl font-bold sm:text-4xl">{t(`tools.${tool.id}.name`)}</h1>
+          {/* The heading uses the phrase people search for when it differs from the short tool name (task 9). */}
+          <h1 className="text-3xl font-bold sm:text-4xl">
+            {t.has(`tools.${tool.id}.h1`) ? t(`tools.${tool.id}.h1`) : t(`tools.${tool.id}.name`)}
+          </h1>
           <p className="mt-2 text-lg text-muted-foreground">{t(`tools.${tool.id}.question`)}</p>
         </div>
         <ToolFavourite id={tool.id} add={t("toolPage.favouriteAdd")} remove={t("toolPage.favouriteRemove")} />
@@ -232,6 +239,17 @@ export async function ToolPage({
           ))}
         </ul>
       </section>
+
+      {about && (
+        <section className="mt-10 max-w-3xl">
+          <h2 className="text-xl font-semibold">{about.heading}</h2>
+          <div className="mt-3 flex flex-col gap-3">
+            {about.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+      )}
 
       {faq.length > 0 && (
         <section className="mt-10 max-w-3xl">

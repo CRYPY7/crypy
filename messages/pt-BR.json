@@ -151,7 +151,8 @@
       "title": "Todas as {count} ferramentas",
       "filterLabel": "Filtrar ferramentas por categoria",
       "showAll": "Mostrar as {count} ferramentas",
-      "showLess": "Mostrar menos ferramentas"
+      "showLess": "Mostrar menos ferramentas",
+      "byCategory": "Ferramentas por categoria"
     },
     "worksOn": "Funciona na",
     "gas": {
@@ -300,7 +301,8 @@
           "q": "Quais redes são cobertas?",
           "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche e Linea."
         }
-      ]
+      ],
+      "h1": "Verificador de aprovações de tokens"
     },
     "balance-scanner": {
       "name": "Scanner de saldos",
@@ -344,7 +346,8 @@
         }
       ],
       "seoTitle": "Verificador de saldos de carteira em USD | CRYPY",
-      "seoDescription": "Veja os saldos de moedas e tokens de qualquer carteira, com valor em USD, na Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche e Linea. Grátis."
+      "seoDescription": "Veja os saldos de moedas e tokens de qualquer carteira, com valor em USD, na Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche e Linea. Grátis.",
+      "h1": "Consultar saldo da carteira"
     },
     "address-analyzer": {
       "name": "Analisador de endereços",
@@ -388,7 +391,8 @@
           "q": "Quais redes são cobertas?",
           "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche e Linea."
         }
-      ]
+      ],
+      "h1": "Analisador de endereços de carteira"
     },
     "portfolio": {
       "name": "Rastreador de portfólio",
@@ -432,7 +436,8 @@
         }
       ],
       "seoTitle": "Rastreador de portfólio cripto com várias carteiras | CRYPY",
-      "seoDescription": "Acompanhe várias carteiras em uma só tela: valor total por rede, carteira e token, com verificação de aprovações e tokens golpe. Sem cadastro; salvo no seu navegador."
+      "seoDescription": "Acompanhe várias carteiras em uma só tela: valor total por rede, carteira e token, com verificação de aprovações e tokens golpe. Sem cadastro; salvo no seu navegador.",
+      "h1": "Rastreador de portfólio cripto"
     },
     "tx-checker": {
       "name": "Verificador de transações",
@@ -476,7 +481,8 @@
         }
       ],
       "seoTitle": "Verificador de transações: status e detalhes | CRYPY",
-      "seoDescription": "Cole um hash de transação para ver se foi concluída, o que foi movido, quanto custou e por que falhou, em palavras simples. Funciona em 8 redes."
+      "seoDescription": "Cole um hash de transação para ver se foi concluída, o que foi movido, quanto custou e por que falhou, em palavras simples. Funciona em 8 redes.",
+      "h1": "Verificador de hash de transação"
     },
     "gas-tracker": {
       "name": "Rastreador de gás",
@@ -604,7 +610,8 @@
         }
       ],
       "seoTitle": "Conversor exato de wei para gwei e ETH | CRYPY",
-      "seoDescription": "Converta wei, gwei, ETH e BNB com exatidão, e quantidades de tokens em unidades base para qualquer número de decimais (6, 8, 18…). No seu navegador."
+      "seoDescription": "Converta wei, gwei, ETH e BNB com exatidão, e quantidades de tokens em unidades base para qualquer número de decimais (6, 8, 18…). No seu navegador.",
+      "h1": "Conversor de wei, gwei e ether"
     },
     "hex-converter": {
       "name": "Conversor hexadecimal",
@@ -642,7 +649,16 @@
         }
       ],
       "seoTitle": "Conversor de hexadecimal para decimal | CRYPY",
-      "seoDescription": "Converta de hexadecimal para decimal e vice-versa valores de até 256 bits, com int256 com sinal, forma de 32 bytes e texto. No seu navegador."
+      "seoDescription": "Converta de hexadecimal para decimal e vice-versa valores de até 256 bits, com int256 com sinal, forma de 32 bytes e texto. No seu navegador.",
+      "about": {
+        "heading": "De onde vêm os valores hexadecimais",
+        "paragraphs": [
+          "As blockchains escrevem números em hexadecimal: saldos, preços de gas, números de bloco e quantidades de tokens aparecem como valores 0x… nos dados das transações, nos logs de eventos e nas respostas dos nós. Por exemplo, 0x0de0b6b3a7640000 é 1.000.000.000.000.000.000 em decimal: exatamente um token com 18 casas decimais.",
+          "Nas redes EVM os valores são palavras de 256 bits, então o conversor trabalha com números de até 2^256 − 1 sem arredondar, o que uma calculadora ou planilha comum não consegue. Ele também mostra a leitura com sinal (int256), usada para valores que podem ser negativos, e a forma de 32 bytes com preenchimento que aparece em calldata e logs.",
+          "Quando os dados hexadecimais são na verdade texto, como o motivo de um revert ou o nome de um token gravado por um contrato antigo, o conversor mostra o texto legível. Tudo roda no seu navegador: nada do que você cola é enviado ao CRYPY."
+        ]
+      },
+      "h1": "Conversor de hexadecimal para decimal"
     },
     "address-formatter": {
       "name": "Formatador de endereços",
@@ -727,7 +743,8 @@
           "q": "Quais redes são cobertas?",
           "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche e Linea."
         }
-      ]
+      ],
+      "h1": "Número do bloco por data"
     },
     "tx-decoder": {
       "name": "Decodificador de dados de transação",
@@ -1195,7 +1212,15 @@
       ],
       "seoTitle": "Conversor Base58, Base64 e hex (texto, Base64URL) | CRYPY",
       "seoDescription": "Converta entre Base58, Base64, Base64URL, hex e texto no seu navegador. Útil para chaves, assinaturas e dados codificados da Solana.",
-      "shortName": "Base58 e Base64"
+      "shortName": "Base58 e Base64",
+      "about": {
+        "heading": "Qual codificação é qual",
+        "paragraphs": [
+          "Os mesmos bytes podem ser escritos de várias formas. O hexadecimal (0x…) é o que o Ethereum e as outras redes EVM usam. O Base58 deixa de fora caracteres parecidos, como 0, O, I e l: os endereços da Solana o usam, e os do Bitcoin e da Tron o usam com uma soma de verificação (Base58Check). Base64 e Base64URL são comuns em APIs, mensagens assinadas e tokens da web.",
+          "Converter entre eles não muda os dados, só a forma de escrevê-los, então o tamanho em bytes continua o mesmo. Se os bytes não forem texto legível, o conversor avisa em vez de mostrar caracteres embaralhados.",
+          "A conversão acontece no seu navegador. Mesmo assim, nunca cole uma chave privada ou frase de recuperação em nenhum site, inclusive este."
+        ]
+      }
     },
     "json-csv": {
       "name": "Formatador JSON e CSV",
@@ -1232,8 +1257,17 @@
         }
       ],
       "seoTitle": "Formatador JSON e conversor de JSON para CSV | CRYPY",
-      "seoDescription": "Formate, minifique e valide JSON, e converta listas JSON para CSV e vice-versa no seu navegador. Exportação CSV segura para planilhas.",
-      "shortName": "JSON e CSV"
+      "seoDescription": "Formate, minifique e valide JSON com a linha e a coluna de cada erro, e converta listas JSON em CSV e vice-versa no navegador. Exportação segura para planilhas.",
+      "shortName": "JSON e CSV",
+      "about": {
+        "heading": "Dados blockchain em JSON e CSV",
+        "paragraphs": [
+          "As APIs e os exploradores de blockchain respondem em JSON, enquanto planilhas e ferramentas de contabilidade pedem CSV. Esta ferramenta transforma uma lista JSON, como transferências, holders de um token ou uma exportação de portfólio, em CSV com uma coluna por campo, e transforma CSV de volta em lista JSON.",
+          "Quando o JSON é inválido, ela mostra a linha e a coluna do primeiro erro, então uma vírgula ou aspas faltando são fáceis de achar. Células que começariam com =, +, - ou @ são escritas de forma que a planilha não as execute como fórmulas.",
+          "Tudo roda no seu navegador, então os dados que você cola ficam no seu dispositivo."
+        ]
+      },
+      "h1": "Formatador JSON e conversor de JSON para CSV"
     },
     "signature-verifier": {
       "name": "Verificador de assinaturas",
@@ -1633,7 +1667,8 @@
       ],
       "seoTitle": "Verificador de segurança de sites cripto (phishing) | CRYPY",
       "seoDescription": "Verifique um site ou link cripto nas listas de phishing da MetaMask e da ScamSniffer e identifique domínios imitadores antes de conectar sua carteira.",
-      "shortName": "Verificar site"
+      "shortName": "Verificar site",
+      "h1": "Verificador de segurança de sites cripto"
     },
     "add-network": {
       "name": "Adicionar rede à carteira",
@@ -1671,7 +1706,8 @@
       ],
       "seoTitle": "Adicionar BNB Chain, Base e Polygon à MetaMask | CRYPY",
       "seoDescription": "Adicione BNB Chain, Base, Arbitrum, Polygon ou qualquer uma de mais de 2.000 redes EVM à MetaMask ou Trust Wallet, com nós RPC verificados e o ID da cadeia correto.",
-      "shortName": "Adicionar rede"
+      "shortName": "Adicionar rede",
+      "h1": "Adicionar rede à MetaMask"
     },
     "contract-reader": {
       "name": "Leitor de contratos",
@@ -1709,7 +1745,8 @@
       ],
       "seoTitle": "Leitor de contratos inteligentes verificados | CRYPY",
       "seoDescription": "Leia qualquer contrato verificado na Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ou Linea: dono, supply, taxas e saldos. Sem carteira.",
-      "shortName": "Leitor de contratos"
+      "shortName": "Leitor de contratos",
+      "h1": "Leitor de contratos inteligentes"
     },
     "tx-preview": {
       "name": "Prévia de transações",
@@ -1797,7 +1834,8 @@
         }
       ],
       "seoTitle": "Snapshot de holders: todos os holders em qualquer bloco",
-      "seoDescription": "Veja todos os holders de um token em um bloco ou data, conferidos on-chain: contagem e top 50 grátis, lista completa e CSV com Pro. Ethereum, BNB Chain e mais."
+      "seoDescription": "Veja todos os holders de um token em um bloco ou data, conferidos on-chain: contagem e top 50 grátis, lista completa e CSV com Pro. Ethereum, BNB Chain e mais.",
+      "h1": "Snapshot de holders de token"
     },
     "token-creator": {
       "name": "Criador de tokens",
@@ -2495,7 +2533,8 @@
         "example": "Exemplo",
         "guide": "Ler o guia para iniciantes",
         "guideText": "Nunca criou um token? O guia explica cada escolha em palavras simples, em cerca de 8 minutos."
-      }
+      },
+      "h1": "Criador de tokens BEP-20 e ERC-20"
     },
     "token-lock": {
       "name": "Bloqueio de tokens e LP",
@@ -3344,7 +3383,8 @@
     "privacy": "Privacidade",
     "terms": "Termos",
     "risk": "Aviso de riscos",
-    "languages": "Idiomas"
+    "languages": "Idiomas",
+    "popularTools": "Ferramentas populares"
   },
   "legal": {
     "privacy": {
@@ -3363,7 +3403,9 @@
         "Com a sessão iniciada, você pode baixar tudo o que o CRYPY tem sobre a sua conta, ou apagar a conta, o que remove tudo de uma vez. Os backups do banco de dados são mantidos por 14 dias, então os dados apagados também somem deles nesse prazo. Uma cópia criptografada de cada backup fica guardada na Cloudflare; só a CRYPY tem a chave que a abre. Os registros de pagamento são mantidos depois que uma conta é excluída, sem o vínculo com a conta, porque são necessários para a contabilidade.",
         "Como a maioria dos sites, o servidor do CRYPY e a Cloudflare guardam registros técnicos (endereço IP, página pedida, horário e tipo de navegador) para manter o site seguro e funcionando, por exemplo para aplicar limites de requisições. Os registros do servidor do CRYPY são mantidos por cerca de duas semanas.",
         "O CRYPY não vende dados pessoais nem os compartilha com anunciantes."
-      ]
+      ],
+      "seoTitle": "Política de privacidade: o que o CRYPY guarda e nunca | CRYPY",
+      "seoDescription": "O que o CRYPY guarda, o que nunca coleta (frases-semente, chaves privadas), os cookies que usa e os serviços de dados blockchain que respondem às suas consultas."
     },
     "terms": {
       "title": "Termos de uso",
@@ -3375,7 +3417,9 @@
         "Use o CRYPY de forma justa: não envie requisições automáticas em massa para contornar os limites, e não tente quebrar, sobrecarregar ou usar o site de forma indevida.",
         "Recursos pagos: o CRYPY Pro e os créditos de escaneamento são pagos em cripto com a sua própria carteira, direto para a carteira da CRYPY mostrada na página do Pro, e começam quando o pagamento é confirmado na blockchain. O Pro não é renovado automaticamente. Pagamentos na blockchain não podem ser revertidos automaticamente; um pagamento menor ou que chega depois que o valor indicado expirou é creditado pelo seu valor. Todas as verificações de segurança continuam grátis, e pagar nunca muda o que uma verificação diz.",
         "O CRYPY é oferecido como está, sem garantias. Na medida permitida pela lei, o CRYPY não se responsabiliza por perdas decorrentes do uso do site ou da confiança nos seus resultados."
-      ]
+      ],
+      "seoTitle": "Termos de uso das ferramentas blockchain do CRYPY | CRYPY",
+      "seoDescription": "As regras para usar as ferramentas blockchain gratuitas do CRYPY: o que o serviço não custodial faz, o que não promete, como funcionam os recursos pagos."
     },
     "risk": {
       "title": "Aviso de riscos",
@@ -3385,7 +3429,9 @@
         "As verificações de segurança do CRYPY mostram sinais de ferramentas automáticas e provedores de dados. Nenhuma verificação pode provar que um token, contrato ou carteira é seguro.",
         "Golpistas criam tokens e endereços que imitam os verdadeiros. Sempre confira o endereço inteiro antes de enviar qualquer coisa.",
         "Nada no CRYPY é consultoria financeira, jurídica ou tributária. Sempre faça a sua própria pesquisa."
-      ]
+      ],
+      "seoTitle": "Aviso de riscos cripto: limites das verificações | CRYPY",
+      "seoDescription": "Os riscos das criptomoedas e por que nenhuma verificação prova que um token, contrato ou carteira é seguro. Leia antes de confiar em qualquer resultado."
     }
   },
   "notFound": {
@@ -8044,7 +8090,30 @@
         ],
         "others": "Outras redes populares",
         "allNetworks": "Buscar todas as redes",
-        "seoTitleShort": "Adicionar {name} à MetaMask | CRYPY"
+        "seoTitleShort": "Adicionar {name} à MetaMask | CRYPY",
+        "manual": {
+          "title": "Configurações da rede {name}",
+          "intro": "Para adicionar a {name} manualmente (na MetaMask: Configurações, Redes, Adicionar uma rede manualmente), informe estes valores:",
+          "name": "Nome da rede",
+          "rpc": "URL RPC",
+          "chainId": "ID da rede",
+          "symbol": "Símbolo da moeda",
+          "explorer": "URL do explorador de blocos"
+        },
+        "aboutL1": "{name} é uma blockchain própria (uma camada 1). As taxas são pagas em {currency} ({symbol}).",
+        "aboutL2": "{name} é uma camada 2: publica suas transações em outra blockchain para ter segurança. As taxas são pagas em {currency} ({symbol}).",
+        "fakeTitle": "Evite redes {name} falsas",
+        "fake": "Uma rede falsa pode mostrar um saldo errado ou enviar suas transações por um nó controlado por golpistas. Confira se o ID da rede é {id} antes de confirmar, adicione redes só a partir de páginas em que você confia e nunca digite sua frase de recuperação em um site que ofereça adicionar uma rede: adicionar uma rede nunca precisa dela.",
+        "faq": {
+          "chainIdQ": "Qual é o ID da rede {name}?",
+          "chainIdA": "A {name} usa o ID de rede {id} ({hex} em hexadecimal). As carteiras usam esse número para diferenciar as redes, então uma rede com outro ID é outra rede.",
+          "rpcQ": "Qual URL RPC a {name} usa?",
+          "rpcA": "A {name} tem vários nós RPC públicos, por exemplo {rpc}. O CRYPY verifica cada nó da lista acima antes de você adicioná-lo: escolha um marcado como «Funcionando».",
+          "feeQ": "Qual moeda paga as taxas na {name}?",
+          "feeA": "As taxas na {name} são pagas em {currency} ({symbol}). Mantenha um pouco de {symbol} na carteira, senão suas transações não podem ser enviadas.",
+          "explorerQ": "Onde vejo as transações da {name}?",
+          "explorerA": "No explorador de blocos da rede: {explorer}. Cole ali um endereço ou hash de transação para ver o histórico."
+        }
       }
     },
     "contractReader": {

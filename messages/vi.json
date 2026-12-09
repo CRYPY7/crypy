@@ -151,7 +151,8 @@
       "title": "Tất cả {count} công cụ",
       "filterLabel": "Lọc công cụ theo danh mục",
       "showAll": "Hiện tất cả {count} công cụ",
-      "showLess": "Hiện ít công cụ hơn"
+      "showLess": "Hiện ít công cụ hơn",
+      "byCategory": "Công cụ theo danh mục"
     },
     "worksOn": "Hoạt động trên",
     "gas": {
@@ -300,7 +301,8 @@
           "q": "Những mạng nào được hỗ trợ?",
           "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea."
         }
-      ]
+      ],
+      "h1": "Kiểm tra phê duyệt token"
     },
     "balance-scanner": {
       "name": "Quét số dư",
@@ -344,7 +346,8 @@
         }
       ],
       "seoTitle": "Kiểm tra số dư ví kèm giá trị USD | CRYPY",
-      "seoDescription": "Xem số dư coin và token của bất kỳ ví nào kèm giá trị USD trên Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea. Miễn phí."
+      "seoDescription": "Xem số dư coin và token của bất kỳ ví nào kèm giá trị USD trên Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea. Miễn phí.",
+      "h1": "Kiểm tra số dư ví"
     },
     "address-analyzer": {
       "name": "Phân tích địa chỉ",
@@ -388,7 +391,8 @@
           "q": "Những mạng nào được hỗ trợ?",
           "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea."
         }
-      ]
+      ],
+      "h1": "Phân tích địa chỉ ví"
     },
     "portfolio": {
       "name": "Theo dõi danh mục",
@@ -432,7 +436,8 @@
         }
       ],
       "seoTitle": "Theo dõi danh mục crypto nhiều ví | CRYPY",
-      "seoDescription": "Theo dõi nhiều ví trong một màn hình: tổng giá trị theo mạng, ví và token, kèm kiểm tra phê duyệt và token lừa đảo. Không cần đăng ký; lưu trong trình duyệt của bạn."
+      "seoDescription": "Theo dõi nhiều ví trong một màn hình: tổng giá trị theo mạng, ví và token, kèm kiểm tra phê duyệt và token lừa đảo. Không cần đăng ký; lưu trong trình duyệt của bạn.",
+      "h1": "Theo dõi danh mục crypto"
     },
     "tx-checker": {
       "name": "Kiểm tra giao dịch",
@@ -476,7 +481,8 @@
         }
       ],
       "seoTitle": "Kiểm tra giao dịch: trạng thái và chi tiết | CRYPY",
-      "seoDescription": "Dán hash giao dịch để xem nó có thành công không, đã chuyển gì, tốn bao nhiêu và vì sao thất bại, bằng lời dễ hiểu. Hoạt động trên 8 mạng."
+      "seoDescription": "Dán hash giao dịch để xem nó có thành công không, đã chuyển gì, tốn bao nhiêu và vì sao thất bại, bằng lời dễ hiểu. Hoạt động trên 8 mạng.",
+      "h1": "Kiểm tra mã hash giao dịch"
     },
     "gas-tracker": {
       "name": "Theo dõi gas",
@@ -604,7 +610,8 @@
         }
       ],
       "seoTitle": "Chuyển đổi chính xác wei sang gwei và ETH | CRYPY",
-      "seoDescription": "Chuyển đổi chính xác wei, gwei, ETH và BNB, và số lượng token sang đơn vị cơ sở với số chữ số thập phân bất kỳ (6, 8, 18…). Chạy trong trình duyệt của bạn."
+      "seoDescription": "Chuyển đổi chính xác wei, gwei, ETH và BNB, và số lượng token sang đơn vị cơ sở với số chữ số thập phân bất kỳ (6, 8, 18…). Chạy trong trình duyệt của bạn.",
+      "h1": "Chuyển đổi wei, gwei và ether"
     },
     "hex-converter": {
       "name": "Chuyển đổi hex",
@@ -642,7 +649,16 @@
         }
       ],
       "seoTitle": "Chuyển đổi hex sang thập phân | CRYPY",
-      "seoDescription": "Chuyển đổi hex sang thập phân và ngược lại tới 256 bit, gồm int256 có dấu, dạng 32 byte và văn bản. Chạy trong trình duyệt của bạn."
+      "seoDescription": "Chuyển đổi hex sang thập phân và ngược lại tới 256 bit, gồm int256 có dấu, dạng 32 byte và văn bản. Chạy trong trình duyệt của bạn.",
+      "about": {
+        "heading": "Giá trị hex đến từ đâu",
+        "paragraphs": [
+          "Blockchain ghi số ở dạng thập lục phân: số dư, giá gas, số khối và số lượng token đều xuất hiện dưới dạng giá trị 0x… trong dữ liệu giao dịch, nhật ký sự kiện và phản hồi của nút. Ví dụ, 0x0de0b6b3a7640000 là 1.000.000.000.000.000.000 ở hệ thập phân: đúng một token có 18 chữ số thập phân.",
+          "Trên các chuỗi EVM, giá trị là các từ 256 bit, nên công cụ xử lý số tới 2^256 − 1 mà không làm tròn, điều máy tính hay bảng tính thông thường không làm được. Công cụ cũng hiển thị giá trị có dấu (int256) cho các số có thể âm, và dạng 32 byte có đệm thường thấy trong calldata và nhật ký.",
+          "Khi dữ liệu hex thực ra là văn bản, như lý do revert hoặc tên token do hợp đồng cũ lưu, công cụ hiển thị văn bản đọc được. Mọi thứ chạy trong trình duyệt của bạn: không có gì bạn dán được gửi tới CRYPY."
+        ]
+      },
+      "h1": "Chuyển đổi hex sang thập phân"
     },
     "address-formatter": {
       "name": "Kiểm tra định dạng địa chỉ",
@@ -727,7 +743,8 @@
           "q": "Những mạng nào được hỗ trợ?",
           "a": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea."
         }
-      ]
+      ],
+      "h1": "Số khối theo ngày"
     },
     "tx-decoder": {
       "name": "Giải mã dữ liệu giao dịch",
@@ -1195,7 +1212,15 @@
       ],
       "seoTitle": "Chuyển đổi Base58, Base64 và hex (văn bản, Base64URL) | CRYPY",
       "seoDescription": "Chuyển đổi giữa Base58, Base64, Base64URL, hex và văn bản ngay trong trình duyệt. Hữu ích cho khóa, chữ ký và dữ liệu mã hóa của Solana.",
-      "shortName": "Base58 và Base64"
+      "shortName": "Base58 và Base64",
+      "about": {
+        "heading": "Mã hóa nào dùng cho việc gì",
+        "paragraphs": [
+          "Cùng một dãy byte có thể được viết theo nhiều cách. Hex (0x…) là cách Ethereum và các chuỗi EVM khác dùng. Base58 bỏ các ký tự dễ nhầm như 0, O, I và l: địa chỉ Solana dùng nó, còn địa chỉ Bitcoin và Tron dùng nó kèm mã kiểm tra (Base58Check). Base64 và Base64URL phổ biến trong API, tin nhắn đã ký và token web.",
+          "Chuyển đổi giữa chúng không làm thay đổi dữ liệu, chỉ thay đổi cách viết, nên kích thước tính bằng byte vẫn như cũ. Nếu các byte không phải văn bản đọc được, công cụ sẽ nói rõ thay vì hiện ký tự lỗi.",
+          "Việc chuyển đổi diễn ra trong trình duyệt của bạn. Dù vậy, đừng bao giờ dán khóa riêng hay cụm từ khôi phục vào bất kỳ trang web nào, kể cả trang này."
+        ]
+      }
     },
     "json-csv": {
       "name": "Định dạng JSON và CSV",
@@ -1232,8 +1257,17 @@
         }
       ],
       "seoTitle": "Định dạng JSON và chuyển đổi JSON sang CSV | CRYPY",
-      "seoDescription": "Định dạng, rút gọn và kiểm tra JSON, chuyển danh sách JSON sang CSV và ngược lại ngay trong trình duyệt. Xuất CSV an toàn cho bảng tính.",
-      "shortName": "JSON và CSV"
+      "seoDescription": "Định dạng, rút gọn và kiểm tra JSON kèm dòng và cột của lỗi, chuyển danh sách JSON sang CSV và ngược lại ngay trong trình duyệt. Xuất an toàn cho bảng tính.",
+      "shortName": "JSON và CSV",
+      "about": {
+        "heading": "Dữ liệu blockchain ở dạng JSON và CSV",
+        "paragraphs": [
+          "API và trình khám phá blockchain trả lời bằng JSON, còn bảng tính và phần mềm kế toán cần CSV. Công cụ này chuyển một danh sách JSON, như các lần chuyển, người nắm giữ token hoặc dữ liệu xuất danh mục, thành CSV với mỗi trường một cột, và chuyển CSV trở lại danh sách JSON.",
+          "Khi JSON không hợp lệ, công cụ chỉ ra dòng và cột của lỗi đầu tiên, nên dễ tìm dấu phẩy hay dấu ngoặc kép bị thiếu. Ô nào sẽ bắt đầu bằng =, +, - hoặc @ được ghi sao cho bảng tính không chạy chúng như công thức.",
+          "Mọi thứ chạy trong trình duyệt, nên dữ liệu bạn dán vẫn ở trên thiết bị của bạn."
+        ]
+      },
+      "h1": "Định dạng JSON và chuyển JSON sang CSV"
     },
     "signature-verifier": {
       "name": "Xác minh chữ ký",
@@ -1633,7 +1667,8 @@
       ],
       "seoTitle": "Kiểm tra an toàn trang web crypto: phát hiện lừa đảo | CRYPY",
       "seoDescription": "Kiểm tra trang web hoặc liên kết crypto trong danh sách chặn lừa đảo của MetaMask và ScamSniffer, và phát hiện tên miền giả mạo trước khi kết nối ví.",
-      "shortName": "Kiểm tra trang"
+      "shortName": "Kiểm tra trang",
+      "h1": "Kiểm tra an toàn trang web crypto"
     },
     "add-network": {
       "name": "Thêm mạng vào ví",
@@ -1671,7 +1706,8 @@
       ],
       "seoTitle": "Thêm BNB Chain, Base, Polygon vào MetaMask | CRYPY",
       "seoDescription": "Thêm BNB Chain, Base, Arbitrum, Polygon hoặc bất kỳ mạng nào trong hơn 2.000 mạng EVM vào MetaMask hoặc Trust Wallet, với nút RPC đã kiểm tra và chain ID đúng.",
-      "shortName": "Thêm mạng"
+      "shortName": "Thêm mạng",
+      "h1": "Thêm mạng vào MetaMask"
     },
     "contract-reader": {
       "name": "Trình đọc hợp đồng",
@@ -1709,7 +1745,8 @@
       ],
       "seoTitle": "Trình đọc hợp đồng thông minh đã xác minh | CRYPY",
       "seoDescription": "Đọc mọi hợp đồng đã xác minh trên Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche hoặc Linea: chủ sở hữu, nguồn cung, phí và số dư.",
-      "shortName": "Đọc hợp đồng"
+      "shortName": "Đọc hợp đồng",
+      "h1": "Trình đọc hợp đồng thông minh"
     },
     "tx-preview": {
       "name": "Xem trước giao dịch",
@@ -1797,7 +1834,8 @@
         }
       ],
       "seoTitle": "Ảnh chụp người nắm giữ token tại bất kỳ block nào | CRYPY",
-      "seoDescription": "Mọi holder của token tại một block hoặc ngày, đối chiếu on-chain: số lượng và top 50 miễn phí, danh sách đầy đủ và CSV với Pro. Ethereum, BNB Chain và hơn nữa."
+      "seoDescription": "Mọi holder của token tại một block hoặc ngày, đối chiếu on-chain: số lượng và top 50 miễn phí, danh sách đầy đủ và CSV với Pro. Ethereum, BNB Chain và hơn nữa.",
+      "h1": "Ảnh chụp người nắm giữ token"
     },
     "token-creator": {
       "name": "Tạo token",
@@ -2495,7 +2533,8 @@
         "example": "Ví dụ",
         "guide": "Đọc hướng dẫn cho người mới",
         "guideText": "Chưa từng tạo token? Hướng dẫn giải thích mọi lựa chọn bằng lời đơn giản, trong khoảng 8 phút."
-      }
+      },
+      "h1": "Tạo token BEP-20 và ERC-20"
     },
     "token-lock": {
       "name": "Khóa token và LP",
@@ -3344,7 +3383,8 @@
     "privacy": "Quyền riêng tư",
     "terms": "Điều khoản",
     "risk": "Công bố rủi ro",
-    "languages": "Ngôn ngữ"
+    "languages": "Ngôn ngữ",
+    "popularTools": "Công cụ phổ biến"
   },
   "legal": {
     "privacy": {
@@ -3363,7 +3403,9 @@
         "Khi đã đăng nhập, bạn có thể tải mọi thứ CRYPY có về tài khoản của bạn, hoặc xóa tài khoản để xóa tất cả cùng lúc. Bản sao lưu cơ sở dữ liệu được giữ 14 ngày, nên dữ liệu đã xóa cũng biến mất khỏi bản sao lưu trong thời gian đó. Một bản sao đã mã hóa của mỗi bản sao lưu được lưu tại Cloudflare; chỉ CRYPY giữ khóa để mở nó. Hồ sơ thanh toán được giữ lại sau khi tài khoản bị xóa, không còn liên kết với tài khoản, vì cần cho việc kế toán.",
         "Như hầu hết các trang web, máy chủ CRYPY và Cloudflare giữ nhật ký kỹ thuật (địa chỉ IP, trang được yêu cầu, thời gian và loại trình duyệt) để giữ trang an toàn và hoạt động, ví dụ để áp giới hạn yêu cầu. Nhật ký của máy chủ CRYPY được giữ khoảng hai tuần.",
         "CRYPY không bán dữ liệu cá nhân và không chia sẻ với nhà quảng cáo."
-      ]
+      ],
+      "seoTitle": "Chính sách quyền riêng tư: CRYPY lưu gì, không thu gì | CRYPY",
+      "seoDescription": "CRYPY lưu những gì, không bao giờ thu thập gì (cụm từ khôi phục, khóa riêng), cookie được dùng và các dịch vụ dữ liệu blockchain trả lời tra cứu của bạn."
     },
     "terms": {
       "title": "Điều khoản sử dụng",
@@ -3375,7 +3417,9 @@
         "Hãy dùng CRYPY công bằng: đừng gửi lượng lớn yêu cầu tự động để vượt giới hạn, và đừng cố phá hỏng, làm quá tải hay lạm dụng trang.",
         "Tính năng trả phí: CRYPY Pro và tín dụng quét được thanh toán bằng crypto từ ví của chính bạn, thẳng đến ví của CRYPY hiển thị trên trang Pro, và bắt đầu khi khoản thanh toán được xác nhận trên blockchain. Pro không tự động gia hạn. Thanh toán trên blockchain không thể tự động hoàn lại; khoản thanh toán thiếu hoặc đến sau khi mức giá đã báo hết hạn sẽ được cộng theo giá trị. Mọi kiểm tra an toàn vẫn miễn phí, và trả tiền không bao giờ thay đổi kết quả kiểm tra.",
         "CRYPY được cung cấp nguyên trạng, không có bảo đảm. Trong phạm vi pháp luật cho phép, CRYPY không chịu trách nhiệm cho tổn thất do sử dụng trang hoặc dựa vào kết quả của trang."
-      ]
+      ],
+      "seoTitle": "Điều khoản sử dụng công cụ blockchain miễn phí CRYPY | CRYPY",
+      "seoDescription": "Quy tắc sử dụng các công cụ blockchain miễn phí của CRYPY: dịch vụ không lưu ký làm gì, không cam kết gì, các tính năng trả phí hoạt động ra sao và phần của bạn."
     },
     "risk": {
       "title": "Công bố rủi ro",
@@ -3385,7 +3429,9 @@
         "Kiểm tra bảo mật của CRYPY hiển thị tín hiệu từ công cụ tự động và nhà cung cấp dữ liệu. Không lần kiểm tra nào chứng minh được token, hợp đồng hay ví là an toàn.",
         "Kẻ lừa đảo tạo token và địa chỉ bắt chước hàng thật. Luôn kiểm tra toàn bộ địa chỉ trước khi gửi bất cứ thứ gì.",
         "Không nội dung nào trên CRYPY là lời khuyên tài chính, pháp lý hay thuế. Hãy luôn tự tìm hiểu."
-      ]
+      ],
+      "seoTitle": "Công bố rủi ro crypto: giới hạn của kiểm tra bảo mật | CRYPY",
+      "seoDescription": "Rủi ro của tiền mã hóa và vì sao không kiểm tra nào chứng minh được một token, hợp đồng hay ví là an toàn. Hãy đọc trước khi dựa vào bất kỳ kết quả nào."
     }
   },
   "notFound": {
@@ -8044,7 +8090,30 @@
         ],
         "others": "Các mạng phổ biến khác",
         "allNetworks": "Tìm trong tất cả mạng",
-        "seoTitleShort": "Thêm {name} vào MetaMask | CRYPY"
+        "seoTitleShort": "Thêm {name} vào MetaMask | CRYPY",
+        "manual": {
+          "title": "Thông số mạng {name}",
+          "intro": "Để thêm {name} thủ công (trong MetaMask: Cài đặt, Mạng, Thêm mạng thủ công), hãy nhập các giá trị sau:",
+          "name": "Tên mạng",
+          "rpc": "URL RPC",
+          "chainId": "Chain ID",
+          "symbol": "Ký hiệu tiền tệ",
+          "explorer": "URL trình khám phá khối"
+        },
+        "aboutL1": "{name} là một blockchain riêng (lớp 1). Phí được trả bằng {currency} ({symbol}).",
+        "aboutL2": "{name} là mạng lớp 2: mạng này ghi giao dịch của mình lên một blockchain khác để bảo mật. Phí được trả bằng {currency} ({symbol}).",
+        "fakeTitle": "Tránh các mạng {name} giả",
+        "fake": "Mạng giả có thể hiện sai số dư hoặc gửi giao dịch của bạn qua một nút do kẻ lừa đảo vận hành. Hãy kiểm tra chain ID là {id} trước khi xác nhận, chỉ thêm mạng từ những trang bạn tin cậy, và đừng bao giờ nhập cụm từ khôi phục vào trang web đề nghị thêm mạng: thêm mạng không bao giờ cần đến nó.",
+        "faq": {
+          "chainIdQ": "Chain ID của {name} là gì?",
+          "chainIdA": "{name} dùng chain ID {id} ({hex} ở dạng hex). Ví dùng số này để phân biệt các mạng, nên mạng có ID khác là một mạng khác.",
+          "rpcQ": "{name} dùng URL RPC nào?",
+          "rpcA": "{name} có nhiều nút RPC công khai, ví dụ {rpc}. CRYPY kiểm tra từng nút trong danh sách phía trên trước khi bạn thêm: hãy chọn nút được đánh dấu «Hoạt động».",
+          "feeQ": "Phí trên {name} được trả bằng coin nào?",
+          "feeA": "Phí trên {name} được trả bằng {currency} ({symbol}). Hãy giữ một ít {symbol} trong ví, nếu không giao dịch không thể gửi đi.",
+          "explorerQ": "Xem giao dịch {name} ở đâu?",
+          "explorerA": "Trên trình khám phá khối của mạng: {explorer}. Dán địa chỉ hoặc mã hash giao dịch vào đó để xem lịch sử."
+        }
       }
     },
     "contractReader": {
