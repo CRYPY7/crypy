@@ -141,6 +141,41 @@ Noticed, not changed:
 - On a fork, per-token balance reads are too slow, so balances show as unreadable there. The normal suite covers them on the live chains.
 - After a lock is made longer, the page shows the new date within about a minute, as its message says.
 
+**Contract Reader upgrade, Steps 1 and 2, 2026-12-08 (branch next-features, local only, not pushed; approved design):**
+- `79d3fe3`: ABI from Sourcify first, then Etherscan V2 (one key, every chain; saved 1 day). Proxy types: EIP-1967, beacon, EIP-1822, old ZeppelinOS, EIP-1167 clones and diamonds (up to 30 facets), each linking to its implementation.
+- `44ae0d1`: reads a day: visitors 10, signed-in 25, Pro unlimited. Loading a contract and the automatic no-input reads don't count. A "Your reads today" counter. A failed limit check still allows the read and logs it. Pro: 200 past-block reads a day and full event search. The admin view gets a "Contract Reader use" table: loads, reads, past reads and event searches per chain and day. It holds counts only, no personal data.
+- `334f8f0`: APIs.
+  - Reads at a past block or date: Pro only, on the archive node (Alchemy Pay As You Go). Clear errors for "not Pro", "no archive node" and "future block".
+  - Contract facts: created and creator; the last upgrade.
+  - Functions found in unverified bytecode. Names come from a bundled list and the free Sourcify signature database, and every name is checked against its selector.
+  - Source files, shown as text only.
+  - Decoded events. Free: the newest 50 from the last 5,000 blocks, filtered by event. Pro: any range, an address filter and CSV.
+- `ecd0d77`: the page.
+  - Header card: chips, separate Sourcify and explorer ticks, compiler, created, last upgrade, and links to the token scan, approvals and top holders.
+  - Results: output names; token amounts plus the raw value; wallet and contract tags; nested tuples. "Use my wallet" and "Read all".
+  - Share links hold the chain, address, function and inputs, never results; opening one reads again.
+  - Write tab: view only ("CRYPY never sends a transaction from this page").
+  - Source and Events tabs load lazily.
+  - Unverified contracts: a warning card, the functions found in the bytecode, "read possible" on guesses, compare bytecode, and paste an ABI.
+- `dd63f8f`: texts in the 7 languages. `a0c383e`: tests: unit tests for the read route's limits, selectors, events, the metric and share links; a new e2e spec, `contract-reader.spec.ts`.
+
+Results:
+- Unit: 1418 passed, 178 skipped.
+- e2e (contract reader, wallet-safety-2, a11y, mobile-390, foundation): all passed. CSS is 84,478 bytes.
+- Typecheck, lint and build are clean.
+- Live tests through the local server:
+
+| Contract | Result |
+| --- | --- |
+| USDT (BNB Chain) | All parts work |
+| USDC (Ethereum) | ZeppelinOS proxy → FiatTokenV2_2, last upgrade Jan 2024 |
+| LINK on Arbitrum | Beacon proxy → StandardArbERC20 |
+| Aavegotchi (Polygon) | Diamond; facetAddresses read |
+| Yearn V3 vault | EIP-1167 clone → YearnV3Vault |
+| Unverified Ethereum contract | 11 of 11 functions named; a guessed `cache()` read returned the raw value |
+
+Not tested live: a contract verified on BscScan only. This machine has no Etherscan key, so the explorer path shows "unknown" here; it is covered by unit tests and works with the server key.
+
 **Still for the owner:** the pause rehearsal and the first real use. (The deployer's leftover 0.0092903 BNB went back to the owner's wallet: `0x8c9f4f950e5bf3ada6a821f803333357386e8b8fbda4ea3aff41f1b8733ca5e0`, block 138206696; the deployer holds 0.) The
 "Mainnet deployments" section of `contracts/token-creator/README.md` (launch plan section 6) is not written here:
 `contracts/` is outside this work.
