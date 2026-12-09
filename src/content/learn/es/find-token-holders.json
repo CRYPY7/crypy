@@ -1,0 +1,142 @@
+{
+  "title": "Cómo ver los holders de un token y su concentración",
+  "seoTitle": "Holders de un token y su concentración: cómo verlos | CRYPY",
+  "description": "Quién tiene un token y cuánto: por qué importa la concentración, cómo leer los mayores holders, pools y direcciones de quema, y la lista completa en un bloque.",
+  "summary": "Descubre quién tiene un token, qué tan concentrado está y qué no pueden decirte las cifras.",
+  "inShort": [
+    "Si unas pocas billeteras tienen la mayor parte de un token, cualquiera de ellas puede mover mucho el precio al vender.",
+    "No todo gran holder es una persona: pools, direcciones de quema, contratos de bloqueo y exchanges se etiquetan.",
+    "La página del token muestra cuánto tienen los mayores holders; la Instantánea de holders lista a todos en el bloque que elijas."
+  ],
+  "sections": [
+    {
+      "id": "why",
+      "heading": "Por qué importa la distribución de holders",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Todos los saldos de tokens son públicos, así que cualquiera puede ver qué direcciones tienen un token y cuánto. Cómo se reparte el suministro dice algo que ningún gráfico muestra: quién podría mover el precio."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Riesgo de concentración:** cuando un puñado de billeteras tiene una gran parte, una sola venta puede hundir el precio, y el resto de holders no puede hacer nada.",
+            "**Billeteras del equipo y ballenas:** los saldos grandes en la billetera del owner, del creador o en otras desconocidas merecen una mirada más atenta. Muchos rug pulls terminan con el equipo vendiendo su gran parte.",
+            "**Suministro que no se puede vender a voluntad:** los tokens en un pool de liquidez, en una dirección de quema o en un contrato de bloqueo cuentan como holders, pero ninguna persona puede venderlos cuando quiera."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Los datos de holders son una señal entre muchas. Léelos junto con las demás comprobaciones de [Cómo saber si un token es una estafa](guide:check-token-scam)."
+        }
+      ]
+    },
+    {
+      "id": "addresses",
+      "heading": "No todo holder es una persona",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Las direcciones más grandes de una lista de holders a menudo ni siquiera son billeteras. CRYPY etiqueta las que puede identificar:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Pool de liquidez:** los tokens que hacen posible operar. Quien tenga los tokens LP del pool puede retirarlos; consulta [Qué es un bloqueo de liquidez](guide:liquidity-lock).",
+            "**Dirección de quema:** los tokens enviados allí desaparecen para siempre.",
+            "**Contrato de bloqueo:** tokens o tokens LP bloqueados hasta una fecha. Solo están protegidos hasta esa fecha.",
+            "**Billetera de exchange:** una dirección que guarda monedas de muchos clientes.",
+            "**El propio token, su owner y su creador,** y otros contratos conocidos."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Una etiqueta dice qué es una dirección, no si es buena o mala. Una gran billetera desconocida solo es grande."
+        }
+      ]
+    },
+    {
+      "id": "token-page",
+      "heading": "Los mayores holders en la página del token",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Pega la dirección del contrato del token en el [Escáner de seguridad de tokens](tool:token-security). Entre sus comprobaciones está cuánto tienen los **10 mayores holders**, según el proveedor de datos de seguridad GoPlus y sin contar las direcciones de quema. Una parte muy alta aparece como riesgo."
+        },
+        {
+          "type": "p",
+          "text": "Según tu plan, la página del token también puede listar los **20 mayores holders**, leídos del historial de transferencias del token y comprobados con el propio token. Muestra la parte del top 10 dos veces: una con todos los holders y otra sin pools, direcciones de quema ni contratos de bloqueo. La segunda cifra suele ser la más útil."
+        }
+      ]
+    },
+    {
+      "id": "snapshot",
+      "heading": "Todos los holders en un bloque: Instantánea de holders",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La [Instantánea de holders](tool:holder-snapshot) calcula todos los holders de un token en el momento que elijas a partir de su historial completo de transferencias, y luego comprueba los saldos más grandes con las cifras del propio token en ese bloque."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Elige la red y pega la dirección del contrato del token.",
+            "Elige el momento: ahora, una fecha y hora en UTC o un número de bloque.",
+            "Lee el número de holders, la parte que tienen el top 10 y el top 50, y la lista de los mayores holders.",
+            "Usa los filtros para ocultar contratos, pools y contratos de bloqueo, o direcciones de quema, y mira quién queda."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "También marca las **ballenas**: billeteras sin etiqueta que tienen cada una el 1 % o más del suministro. Para un airdrop o una lista de recompensas, la **lista de airdrop** conserva los holders por encima de un saldo mínimo y puede dejar fuera contratos, pools, contratos de bloqueo, direcciones de quema y billeteras de exchanges."
+        },
+        {
+          "type": "p",
+          "text": "El número de holders y los 50 mayores son gratis, dentro de un número diario de instantáneas que depende de tu plan. La lista completa, los gráficos de holders y las exportaciones en CSV, Excel y JSON vienen con CRYPY Pro, o cuestan 1 crédito de escaneo por cada 100 holders. Las instantáneas en una fecha o bloque pasados son parte de Pro."
+        },
+        {
+          "type": "tip",
+          "text": "Antes de enviar un airdrop, revisa tú mismo la lista exportada. CRYPY marca las direcciones que puede identificar, no el propósito de cada contrato, y nunca envía tokens por ti."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Lo que los datos de holders no pueden decirte",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Los exchanges guardan fondos de mucha gente.** Una dirección de exchange puede estar entre los mayores holders y pertenecer a miles de clientes.",
+            "**La liquidez bloqueada se desbloquea.** Un bloqueo protege solo hasta su fecha de fin, y un contrato de bloqueo que puede actualizarse es tan fiable como quien lo opera.",
+            "**Una persona puede usar muchas billeteras.** Repartir una gran parte entre muchas direcciones hace que la concentración parezca menor de lo que es.",
+            "**Los tokens con muchísima actividad son demasiado grandes para una lista completa.** La Instantánea de holders admite tokens de hasta 150.000 transferencias; para los más grandes muestra los mayores holders.",
+            "**Algunos tokens no siguen sus propias transferencias.** Los tokens rebase y de reflexión cambian saldos sin transferencias; CRYPY muestra la cifra del propio token y la marca."
+          ]
+        },
+        {
+          "type": "warning",
+          "text": "Una lista de holders repartida no hace que un token sea fiable, y una concentrada no demuestra una estafa. El owner puede seguir pudiendo cambiar comisiones, bloquear ventas o emitir tokens nuevos."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "¿Qué se considera una concentración alta?",
+      "a": "No hay una línea fija. Mira la parte del top 10 sin pools, direcciones de quema ni contratos de bloqueo, y quiénes son esas billeteras. Cuanto mayor sea la parte en billeteras desconocidas o del equipo, más puede mover el precio una sola venta."
+    },
+    {
+      "q": "¿Por qué el pool de liquidez es el mayor holder?",
+      "a": "El pool guarda los tokens con los que la gente compra y vende. Es normal; lo que importa es quién puede retirar esa liquidez."
+    },
+    {
+      "q": "¿Necesito una billetera para ver los holders?",
+      "a": "Los datos de holders son datos públicos de la blockchain. Cuántas instantáneas puedes hacer al día depende de tu plan; iniciar sesión con tu billetera es gratis y nunca es una transacción."
+    },
+    {
+      "q": "¿Por qué las cifras no coinciden con el explorador de bloques?",
+      "a": "El explorador y CRYPY pueden leer en bloques distintos, etiquetar direcciones de otra forma o tratar distinto los tokens rebase. CRYPY indica el bloque en que se hizo su instantánea."
+    }
+  ]
+}

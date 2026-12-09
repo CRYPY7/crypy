@@ -14,6 +14,9 @@ export const baseGuideSlugs: readonly string[] = [
   "gas-fees",
   "wei-gwei-ether",
   "checksum-addresses",
+  "add-bnb-chain-to-metamask",
+  "check-transaction-status",
+  "find-token-holders",
 ];
 
 /**

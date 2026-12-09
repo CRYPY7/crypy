@@ -1,0 +1,158 @@
+{
+  "title": "Como adicionar a BNB Chain (BSC) à MetaMask",
+  "seoTitle": "Como adicionar a BNB Chain (BSC) à MetaMask | CRYPY",
+  "description": "Adicione a BNB Smart Chain à MetaMask com um clique ou manualmente: chain ID 56, URL de RPC, símbolo BNB e explorador corretos, e como evitar redes falsas.",
+  "summary": "Adicione a BNB Smart Chain à sua carteira com os dados certos e evite redes falsas.",
+  "inShort": [
+    "A BNB Chain (também chamada de BNB Smart Chain ou BSC) usa o chain ID 56 e cobra as taxas em BNB.",
+    "O jeito mais rápido é a ferramenta Adicionar rede: sua carteira mostra os dados e você confirma. Nada é assinado.",
+    "Adicionar uma rede nunca exige sua frase-semente. Quem pedir é golpista."
+  ],
+  "sections": [
+    {
+      "id": "what",
+      "heading": "O que acontece ao adicionar uma rede",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A MetaMask começa na Ethereum. Para ver BNB e tokens BEP-20, ou usar apps na BNB Chain, sua carteira precisa saber como chegar a essa rede: a qual **endereço RPC** pedir os saldos e enviar as transações, e qual **chain ID** a rede usa."
+        },
+        {
+          "type": "p",
+          "text": "Adicionar uma rede só salva essas configurações na sua carteira. Seu endereço é o mesmo em todas as redes EVM, então o endereço que você usa na Ethereum também é seu endereço na BNB Chain. Nada é movido e nada é assinado."
+        },
+        {
+          "type": "warning",
+          "text": "Adicionar uma rede nunca exige sua frase-semente nem sua chave privada. Um site, uma mensagem ou um suposto \"atendente de suporte\" que peça isso está tentando roubar sua carteira."
+        }
+      ]
+    },
+    {
+      "id": "automatic",
+      "heading": "Adicione automaticamente",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Abra a ferramenta [Adicionar rede à carteira](tool:add-network) no navegador da sua carteira, ou conecte sua carteira pelo botão no topo.",
+            "Pesquise **BNB Smart Chain** ou o chain ID **56** e abra a rede.",
+            "Escolha um nó RPC marcado como **Funcionando**. O CRYPY verifica cada nó antes e bloqueia os que respondem com o chain ID errado.",
+            "Sua carteira abre uma janela com os dados da rede. Confira e confirme."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "O botão só pede à sua carteira para adicionar a rede ou mudar para ela. Ele não consegue assinar, enviar nem aprovar nada, e você pode remover a rede da carteira quando quiser."
+        }
+      ]
+    },
+    {
+      "id": "manual",
+      "heading": "Adicione manualmente",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Se a sua carteira não reagir ao botão, digite os dados você mesmo. Na MetaMask, abra o menu de redes, escolha adicionar uma rede, depois adicione manualmente e preencha:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Nome da rede:** BNB Smart Chain (qualquer nome serve; é só um rótulo).",
+            "**URL de RPC:** https://bsc-dataseed1.bnbchain.org",
+            "**Chain ID:** 56 (algumas ferramentas mostram em hexadecimal como 0x38).",
+            "**Símbolo da moeda:** BNB",
+            "**URL do explorador de blocos:** https://bscscan.com"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Outros nós oficiais, como bsc-dataseed2.bnbchain.org, também funcionam. A página [Adicionar rede à carteira](tool:add-network) lista vários e mostra quais estão respondendo agora."
+        }
+      ]
+    },
+    {
+      "id": "trust-wallet",
+      "heading": "Trust Wallet e outras carteiras",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A Trust Wallet já inclui a BNB Smart Chain. Se você não a vê, procure-a na lista de redes ou moedas da carteira e ative; normalmente não há nada para adicionar manualmente. Outras carteiras que aceitam redes personalizadas usam os mesmos cinco dados acima."
+        }
+      ]
+    },
+    {
+      "id": "fake",
+      "heading": "Como identificar uma rede ou um RPC falsos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sua carteira confia no endereço RPC que você informa. Um RPC falso pode mostrar saldos que não existem ou registrar quais endereços você usa. Antes de confirmar, verifique:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Se o **chain ID é 56**. A MetaMask avisa quando o chain ID não bate com a resposta do RPC; não ignore esse aviso.",
+            "Se o **símbolo é BNB**, e não algo parecido.",
+            "Se a **URL de RPC** vem de uma fonte em que você confia, e não de um desconhecido num chat ou de um pop-up num site que você não conhece.",
+            "Se o **explorador é bscscan.com**, escrito exatamente assim."
+          ]
+        },
+        {
+          "type": "warning",
+          "text": "Qualquer site pode pedir para adicionar uma rede. Se você não pediu isso, ou se os dados não batem, recuse."
+        }
+      ]
+    },
+    {
+      "id": "bnb-for-fees",
+      "heading": "Como conseguir BNB para as taxas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Toda transação na BNB Chain, incluindo transferências de tokens, swaps e aprovações, paga a taxa de rede em **BNB**. Sem um pouco de BNB no mesmo endereço, você não consegue movimentar seus tokens."
+        },
+        {
+          "type": "p",
+          "text": "Você pode comprar BNB numa corretora e sacar para o seu endereço. Quando a corretora pedir a rede, escolha **BNB Smart Chain (BEP20)**; enviar por outra rede pode deixar suas moedas onde a carteira não procura. O [Rastreador de gás](tool:gas-tracker) mostra quanto custa agora uma transferência ou um swap na BNB Chain."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Solução de problemas",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**\"O chain ID não corresponde\" ou erro parecido:** o chain ID precisa ser 56. Se você digitou em hexadecimal, use 0x38; caso contrário, use o número simples.",
+            "**O RPC não responde:** o nó pode estar sobrecarregado ou fora do ar. Edite a rede na carteira e use outro nó oficial, ou escolha um marcado como Funcionando em [Adicionar rede à carteira](tool:add-network).",
+            "**O saldo aparece zerado:** confira se a carteira está na BNB Smart Chain. Moedas enviadas por outra rede não aparecem aqui.",
+            "**O token não aparece:** as carteiras só listam os tokens que conhecem. Adicione o token pelo endereço do contrato, ou consulte o endereço no [Scanner de saldos](tool:balance-scanner) para ver o que ele tem na BNB Chain."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Tokens que aparecem na sua carteira sem você ter comprado costumam ser spam para atrair você a um site falso. Você não precisa adicioná-los nem mexer neles."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "BSC é a mesma coisa que BNB Chain?",
+      "a": "Sim. BSC (Binance Smart Chain) é o nome antigo da BNB Smart Chain, a rede com chain ID 56. Carteiras e corretoras usam os dois nomes."
+    },
+    {
+      "q": "Meu endereço na BNB Chain é diferente do da Ethereum?",
+      "a": "Não. As redes EVM usam o mesmo formato de endereço, então um endereço serve nas duas. Os saldos são separados: cada rede guarda o seu."
+    },
+    {
+      "q": "Adicionar uma rede custa alguma coisa?",
+      "a": "Não. Só salva configurações na sua carteira. Não há transação nem taxa."
+    },
+    {
+      "q": "Adicionar uma rede pode dar a alguém acesso aos meus fundos?",
+      "a": "Adicionar uma rede não consegue mover fundos nem assinar nada. Mesmo assim, um RPC falso pode mostrar informações falsas, então adicione apenas redes com os dados corretos e de fontes em que você confia."
+    }
+  ]
+}

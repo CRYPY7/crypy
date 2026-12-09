@@ -1,0 +1,142 @@
+{
+  "title": "Cách xem người nắm giữ token và mức độ tập trung",
+  "seoTitle": "Xem người nắm giữ token và mức độ tập trung | CRYPY",
+  "description": "Ai đang giữ token và giữ bao nhiêu: vì sao mức tập trung quan trọng, cách đọc người nắm giữ lớn nhất, pool, địa chỉ đốt, và danh sách đầy đủ tại một khối.",
+  "summary": "Biết ai đang giữ token, mức độ tập trung ra sao và những gì con số không cho bạn biết.",
+  "inShort": [
+    "Nếu vài ví giữ phần lớn token, bất kỳ ví nào trong số đó cũng có thể làm giá biến động mạnh khi bán.",
+    "Không phải người nắm giữ lớn nào cũng là một người: pool, địa chỉ đốt, hợp đồng khóa và sàn đều được gắn nhãn.",
+    "Trang token cho biết các ví lớn nhất giữ bao nhiêu; Ảnh chụp người nắm giữ liệt kê mọi người nắm giữ tại khối bạn chọn."
+  ],
+  "sections": [
+    {
+      "id": "why",
+      "heading": "Vì sao phân bổ người nắm giữ quan trọng",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mọi số dư token đều công khai, nên ai cũng xem được địa chỉ nào đang giữ token và giữ bao nhiêu. Cách nguồn cung được phân bổ cho biết điều mà không biểu đồ nào cho thấy: ai có thể làm giá biến động."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Rủi ro tập trung:** khi một nhóm nhỏ ví giữ phần lớn, chỉ một lệnh bán có thể làm giá sụp đổ, và những người nắm giữ khác không thể làm gì.",
+            "**Ví của đội ngũ và cá voi:** số dư lớn trong ví của chủ sở hữu, người tạo hoặc các ví không rõ danh tính đáng được xem kỹ hơn. Nhiều vụ rug pull kết thúc bằng việc đội ngũ bán phần lớn token của họ.",
+            "**Nguồn cung không thể bán tùy ý:** token trong pool thanh khoản, ở địa chỉ đốt hoặc trong hợp đồng khóa vẫn được tính là người nắm giữ, nhưng không ai có thể bán chúng bất cứ lúc nào."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Dữ liệu người nắm giữ chỉ là một tín hiệu trong nhiều tín hiệu. Hãy đọc nó cùng các bước kiểm tra khác trong [Cách kiểm tra token có phải lừa đảo](guide:check-token-scam)."
+        }
+      ]
+    },
+    {
+      "id": "addresses",
+      "heading": "Không phải người nắm giữ nào cũng là một người",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Những địa chỉ lớn nhất trong danh sách người nắm giữ thường thậm chí không phải ví. CRYPY gắn nhãn những địa chỉ nó nhận diện được:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Pool thanh khoản:** số token giúp việc giao dịch diễn ra. Ai giữ token LP của pool đều có thể rút chúng ra; xem [Khóa thanh khoản là gì](guide:liquidity-lock).",
+            "**Địa chỉ đốt:** token gửi tới đó biến mất vĩnh viễn.",
+            "**Hợp đồng khóa:** token hoặc token LP bị khóa đến một ngày nhất định. Chúng chỉ được bảo vệ đến ngày đó.",
+            "**Ví sàn giao dịch:** một địa chỉ giữ coin cho rất nhiều khách hàng.",
+            "**Chính token đó, chủ sở hữu token và người tạo token,** cùng các hợp đồng đã biết khác."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nhãn cho biết địa chỉ là gì, không cho biết nó tốt hay xấu. Một ví lớn không rõ danh tính thì chỉ là lớn."
+        }
+      ]
+    },
+    {
+      "id": "token-page",
+      "heading": "Người nắm giữ lớn nhất trên trang token",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dán địa chỉ hợp đồng của token vào [Quét bảo mật token](tool:token-security). Một trong các bước kiểm tra là **10 người nắm giữ lớn nhất** giữ bao nhiêu, theo nhà cung cấp dữ liệu bảo mật GoPlus, không tính địa chỉ đốt. Tỷ lệ quá cao sẽ hiện thành rủi ro."
+        },
+        {
+          "type": "p",
+          "text": "Tùy gói của bạn, trang token còn có thể liệt kê **20 người nắm giữ lớn nhất**, đọc từ lịch sử chuyển token và đối chiếu với chính token. Tỷ lệ của top 10 được hiển thị hai lần: một lần tính mọi người nắm giữ, một lần không tính pool, địa chỉ đốt và hợp đồng khóa. Con số thứ hai thường hữu ích hơn."
+        }
+      ]
+    },
+    {
+      "id": "snapshot",
+      "heading": "Mọi người nắm giữ tại một khối: Ảnh chụp người nắm giữ",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[Ảnh chụp người nắm giữ](tool:holder-snapshot) tính ra mọi người nắm giữ token tại thời điểm bạn chọn từ toàn bộ lịch sử chuyển token, rồi đối chiếu các số dư lớn nhất với số liệu của chính token tại khối đó."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Chọn mạng và dán địa chỉ hợp đồng của token.",
+            "Chọn thời điểm: hiện tại, một ngày giờ theo UTC hoặc một số khối.",
+            "Xem số người nắm giữ, tỷ lệ của top 10 và top 50, và danh sách người nắm giữ lớn nhất.",
+            "Dùng bộ lọc để ẩn hợp đồng, pool và hợp đồng khóa, hoặc địa chỉ đốt, rồi xem ai còn lại."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Công cụ cũng đánh dấu **cá voi**: các ví chưa có nhãn mà mỗi ví giữ từ 1% nguồn cung trở lên. Với airdrop hoặc danh sách thưởng, **danh sách airdrop** giữ lại người nắm giữ có số dư trên mức tối thiểu và có thể loại hợp đồng, pool, hợp đồng khóa, địa chỉ đốt và ví sàn."
+        },
+        {
+          "type": "p",
+          "text": "Số người nắm giữ và 50 người lớn nhất được xem miễn phí, trong giới hạn số ảnh chụp mỗi ngày tùy theo gói của bạn. Danh sách đầy đủ, biểu đồ người nắm giữ và xuất CSV, Excel, JSON có trong CRYPY Pro, hoặc tốn 1 tín dụng quét cho mỗi 100 người nắm giữ. Ảnh chụp tại một ngày hoặc khối trong quá khứ thuộc gói Pro."
+        },
+        {
+          "type": "tip",
+          "text": "Trước khi gửi airdrop, hãy tự kiểm tra danh sách đã xuất. CRYPY đánh dấu những địa chỉ nó nhận diện được, không phải mục đích của mọi hợp đồng, và không bao giờ gửi token thay bạn."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Những điều dữ liệu người nắm giữ không cho biết",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Sàn giữ tiền cho nhiều người.** Một địa chỉ sàn có thể nằm trong nhóm nắm giữ lớn nhất nhưng thuộc về hàng nghìn khách hàng.",
+            "**Thanh khoản bị khóa rồi sẽ mở khóa.** Khóa chỉ bảo vệ đến ngày kết thúc, và hợp đồng khóa có thể nâng cấp thì chỉ đáng tin bằng bên vận hành nó.",
+            "**Một người có thể dùng nhiều ví.** Chia một phần lớn ra nhiều địa chỉ khiến mức tập trung trông thấp hơn thực tế.",
+            "**Token giao dịch quá nhiều thì quá lớn cho danh sách đầy đủ.** Ảnh chụp người nắm giữ hỗ trợ token có tối đa 150.000 lượt chuyển; với token lớn hơn, nó hiển thị những người nắm giữ lớn nhất.",
+            "**Một số token không khớp với lịch sử chuyển của chính nó.** Token rebase và token phản chiếu (reflection) thay đổi số dư mà không cần chuyển; CRYPY hiển thị số liệu của chính token và đánh dấu lại."
+          ]
+        },
+        {
+          "type": "warning",
+          "text": "Danh sách người nắm giữ phân tán không làm token trở nên đáng tin, và danh sách tập trung cũng không chứng minh là lừa đảo. Chủ sở hữu vẫn có thể thay đổi phí, chặn bán hoặc đúc thêm token."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Thế nào là tập trung cao?",
+      "a": "Không có ngưỡng cố định. Hãy xem tỷ lệ của top 10 khi không tính pool, địa chỉ đốt và hợp đồng khóa, và xem các ví đó là ai. Phần nằm trong ví không rõ danh tính hoặc ví đội ngũ càng lớn, một lệnh bán càng có thể làm giá biến động mạnh."
+    },
+    {
+      "q": "Vì sao pool thanh khoản là người nắm giữ lớn nhất?",
+      "a": "Pool giữ số token mà mọi người mua vào và bán ra. Điều đó là bình thường; điều quan trọng là ai có thể rút thanh khoản đó."
+    },
+    {
+      "q": "Tôi có cần ví để xem người nắm giữ không?",
+      "a": "Dữ liệu người nắm giữ là dữ liệu blockchain công khai. Số ảnh chụp bạn có thể tạo mỗi ngày tùy theo gói; đăng nhập bằng ví là miễn phí và không bao giờ là một giao dịch."
+    },
+    {
+      "q": "Vì sao số liệu không khớp với trình khám phá khối?",
+      "a": "Trình khám phá và CRYPY có thể đọc ở các khối khác nhau, gắn nhãn địa chỉ khác nhau hoặc xử lý token rebase khác nhau. CRYPY ghi rõ khối mà ảnh chụp được tạo."
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "title": "Cách thêm BNB Chain (BSC) vào MetaMask",
+  "seoTitle": "Cách thêm BNB Chain (BSC) vào MetaMask từng bước | CRYPY",
+  "description": "Thêm BNB Smart Chain vào MetaMask bằng một cú nhấp hoặc thủ công: chain ID 56, RPC, ký hiệu BNB và trình khám phá đúng, cùng cách nhận biết mạng giả.",
+  "summary": "Thêm BNB Smart Chain vào ví với thông số đúng và tránh các mạng giả mạo.",
+  "inShort": [
+    "BNB Chain (còn gọi là BNB Smart Chain hay BSC) dùng chain ID 56 và trả phí bằng BNB.",
+    "Cách nhanh nhất là công cụ Thêm mạng: ví hiện thông tin chi tiết và bạn xác nhận. Không có gì được ký.",
+    "Thêm mạng không bao giờ cần cụm từ khôi phục. Ai hỏi nó đều là kẻ lừa đảo."
+  ],
+  "sections": [
+    {
+      "id": "what",
+      "heading": "Thêm mạng nghĩa là gì",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "MetaMask mặc định dùng Ethereum. Để thấy BNB và token BEP-20, hoặc dùng ứng dụng trên BNB Chain, ví cần biết cách kết nối tới mạng đó: hỏi số dư và gửi giao dịch qua **địa chỉ RPC** nào, và mạng dùng **chain ID** nào."
+        },
+        {
+          "type": "p",
+          "text": "Thêm mạng chỉ lưu các thông số này vào ví. Địa chỉ của bạn giống nhau trên mọi mạng EVM, nên địa chỉ bạn dùng trên Ethereum cũng là địa chỉ của bạn trên BNB Chain. Không có gì bị chuyển đi và không có gì được ký."
+        },
+        {
+          "type": "warning",
+          "text": "Thêm mạng không bao giờ cần cụm từ khôi phục hay khóa riêng tư. Trang web, tin nhắn hay \"nhân viên hỗ trợ\" nào đòi chúng đều đang tìm cách đánh cắp ví của bạn."
+        }
+      ]
+    },
+    {
+      "id": "automatic",
+      "heading": "Thêm tự động",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Mở công cụ [Thêm mạng vào ví](tool:add-network) trong trình duyệt của ví, hoặc kết nối ví bằng nút ở trên cùng.",
+            "Tìm **BNB Smart Chain** hoặc chain ID **56** rồi mở mạng đó.",
+            "Chọn một nút RPC có nhãn **Hoạt động**. CRYPY kiểm tra từng nút trước và chặn những nút trả về sai chain ID.",
+            "Ví mở một cửa sổ với thông tin mạng. Kiểm tra lại rồi xác nhận."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nút này chỉ yêu cầu ví thêm mạng hoặc chuyển sang mạng đó. Nó không thể ký, gửi hay phê duyệt bất cứ thứ gì, và bạn có thể xóa mạng khỏi ví bất cứ lúc nào."
+        }
+      ]
+    },
+    {
+      "id": "manual",
+      "heading": "Thêm thủ công",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nếu ví không phản hồi khi bấm nút, hãy tự nhập thông số. Trong MetaMask, mở menu mạng, chọn thêm mạng, sau đó chọn thêm thủ công và điền:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Tên mạng:** BNB Smart Chain (tên nào cũng được, chỉ là nhãn).",
+            "**URL RPC:** https://bsc-dataseed1.bnbchain.org",
+            "**Chain ID:** 56 (một số công cụ hiển thị dạng thập lục phân là 0x38).",
+            "**Ký hiệu tiền tệ:** BNB",
+            "**URL trình khám phá khối:** https://bscscan.com"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Các nút chính thức khác như bsc-dataseed2.bnbchain.org cũng dùng được. Trang [Thêm mạng vào ví](tool:add-network) liệt kê nhiều nút và cho biết nút nào đang phản hồi."
+        }
+      ]
+    },
+    {
+      "id": "trust-wallet",
+      "heading": "Trust Wallet và các ví khác",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trust Wallet đã có sẵn BNB Smart Chain. Nếu không thấy, hãy tìm nó trong danh sách mạng hoặc coin của ví và bật lên; thường không cần thêm thủ công. Các ví khác hỗ trợ mạng tùy chỉnh cũng dùng đúng năm thông số ở trên."
+        }
+      ]
+    },
+    {
+      "id": "fake",
+      "heading": "Cách nhận biết mạng hoặc RPC giả",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ví tin vào địa chỉ RPC bạn cung cấp. Một RPC giả có thể hiện số dư không có thật hoặc ghi lại những địa chỉ bạn dùng. Trước khi xác nhận, hãy kiểm tra:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Chain ID là 56.** MetaMask sẽ cảnh báo khi chain ID không khớp với phản hồi của RPC; đừng bỏ qua cảnh báo đó.",
+            "**Ký hiệu là BNB**, không phải một ký hiệu na ná.",
+            "**URL RPC** đến từ nguồn bạn tin tưởng, không phải từ người lạ trong nhóm chat hay cửa sổ bật lên trên một trang lạ.",
+            "**Trình khám phá là bscscan.com**, viết chính xác như vậy."
+          ]
+        },
+        {
+          "type": "warning",
+          "text": "Bất kỳ trang web nào cũng có thể gửi yêu cầu thêm mạng. Nếu bạn không yêu cầu, hoặc thông tin không khớp, hãy từ chối."
+        }
+      ]
+    },
+    {
+      "id": "bnb-for-fees",
+      "heading": "Có BNB để trả phí",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mọi giao dịch trên BNB Chain, kể cả chuyển token, swap và phê duyệt, đều trả phí mạng bằng **BNB**. Nếu không có một ít BNB trong cùng địa chỉ, bạn không thể chuyển token của mình."
+        },
+        {
+          "type": "p",
+          "text": "Bạn có thể mua BNB trên sàn và rút về địa chỉ của mình. Khi sàn hỏi mạng, hãy chọn **BNB Smart Chain (BEP20)**; gửi qua mạng khác có thể khiến coin nằm ở nơi ví của bạn không tìm tới. [Theo dõi gas](tool:gas-tracker) cho biết một lần chuyển hoặc swap trên BNB Chain đang tốn bao nhiêu."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Khắc phục sự cố",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**\"Chain ID không khớp\" hoặc lỗi tương tự:** chain ID phải là 56. Nếu bạn nhập dạng thập lục phân, dùng 0x38; nếu không, dùng số thường.",
+            "**RPC không phản hồi:** nút có thể đang quá tải hoặc ngừng hoạt động. Sửa mạng trong ví và dùng một nút chính thức khác, hoặc chọn nút có nhãn Hoạt động trong [Thêm mạng vào ví](tool:add-network).",
+            "**Số dư hiện bằng 0:** kiểm tra ví đã chuyển sang BNB Smart Chain chưa. Coin gửi qua mạng khác sẽ không hiện ở đây.",
+            "**Token không hiện:** ví chỉ liệt kê những token nó biết. Thêm token bằng địa chỉ hợp đồng, hoặc kiểm tra địa chỉ trong [Quét số dư](tool:balance-scanner) để xem nó đang giữ gì trên BNB Chain."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Những token bạn chưa từng mua mà bỗng xuất hiện trong ví thường là spam nhằm dụ bạn vào trang giả. Bạn không cần thêm hay động vào chúng."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "BSC có phải là BNB Chain không?",
+      "a": "Đúng. BSC (Binance Smart Chain) là tên cũ của BNB Smart Chain, mạng có chain ID 56. Ví và sàn dùng cả hai tên."
+    },
+    {
+      "q": "Địa chỉ BNB Chain của tôi có khác địa chỉ Ethereum không?",
+      "a": "Không. Các mạng EVM dùng chung định dạng địa chỉ, nên một địa chỉ dùng được trên cả hai. Còn số dư thì riêng: mỗi mạng giữ số dư của nó."
+    },
+    {
+      "q": "Thêm mạng có mất phí không?",
+      "a": "Không. Nó chỉ lưu thông số vào ví. Không có giao dịch và không có phí."
+    },
+    {
+      "q": "Thêm mạng có thể cho ai đó quyền truy cập tiền của tôi không?",
+      "a": "Thêm mạng không thể chuyển tiền hay ký bất cứ thứ gì. Tuy vậy, RPC giả vẫn có thể hiện thông tin sai, nên chỉ thêm mạng với thông số đúng từ nguồn bạn tin tưởng."
+    }
+  ]
+}

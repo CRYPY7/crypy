@@ -1,0 +1,158 @@
+{
+  "title": "How to add BNB Chain (BSC) to MetaMask",
+  "seoTitle": "How to Add BNB Chain (BSC) to MetaMask: Step by Step | CRYPY",
+  "description": "Add BNB Smart Chain to MetaMask in one click or by hand: the correct chain ID (56), RPC URL, BNB symbol and explorer, plus how to spot fake networks.",
+  "summary": "Add BNB Smart Chain to your wallet with the right settings, and avoid fake networks.",
+  "inShort": [
+    "BNB Chain (also called BNB Smart Chain or BSC) uses chain ID 56 and pays fees in BNB.",
+    "The quickest way is the Add Network tool: your wallet shows the details and you confirm. Nothing is signed.",
+    "Adding a network never needs your seed phrase. Anyone who asks for it is a scammer."
+  ],
+  "sections": [
+    {
+      "id": "what",
+      "heading": "What adding a network does",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "MetaMask starts on Ethereum. To see BNB and BEP-20 tokens, or to use apps on BNB Chain, your wallet needs to know how to reach that network: which **RPC address** to ask for balances and send transactions to, and which **chain ID** the network uses."
+        },
+        {
+          "type": "p",
+          "text": "Adding a network only saves these settings in your wallet. Your address stays the same on every EVM network, so the address you use on Ethereum is also your BNB Chain address. Nothing moves and nothing is signed."
+        },
+        {
+          "type": "warning",
+          "text": "Adding a network never needs your seed phrase or private key. A site, message or \"support agent\" that asks for it is trying to steal your wallet."
+        }
+      ]
+    },
+    {
+      "id": "automatic",
+      "heading": "Add it automatically",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Open the [Add Network](tool:add-network) tool in your wallet's browser, or connect your wallet with the button at the top.",
+            "Search for **BNB Smart Chain** or chain ID **56** and open it.",
+            "Pick an RPC node marked **Working**. CRYPY checks each node first and blocks nodes that answer with the wrong chain ID.",
+            "Your wallet opens a window with the network details. Check them and confirm."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The button only asks your wallet to add or switch to the network. It can't sign, send or approve anything, and you can remove the network from your wallet at any time."
+        }
+      ]
+    },
+    {
+      "id": "manual",
+      "heading": "Add it by hand",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "If your wallet doesn't react to the button, enter the settings yourself. In MetaMask, open the network menu, choose to add a network, then add one manually and fill in:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Network name:** BNB Smart Chain (any name works; it is only a label).",
+            "**RPC URL:** https://bsc-dataseed1.bnbchain.org",
+            "**Chain ID:** 56 (some tools show it in hex as 0x38).",
+            "**Currency symbol:** BNB",
+            "**Block explorer URL:** https://bscscan.com"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Other official nodes such as bsc-dataseed2.bnbchain.org work too. The [Add Network](tool:add-network) page lists several and shows which ones are answering right now."
+        }
+      ]
+    },
+    {
+      "id": "trust-wallet",
+      "heading": "Trust Wallet and other wallets",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trust Wallet already includes BNB Smart Chain. If you don't see it, look for it in the wallet's list of networks or coins and turn it on; there is usually nothing to add by hand. Other wallets that support custom networks take the same five settings listed above."
+        }
+      ]
+    },
+    {
+      "id": "fake",
+      "heading": "How to spot a fake network or RPC",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Your wallet trusts the RPC address you give it. A fake RPC can show balances that aren't real or record which addresses you use. Before you confirm, check:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The **chain ID is 56**. MetaMask warns you when the chain ID doesn't match the RPC's answer; don't ignore that warning.",
+            "The **symbol is BNB**, not a look-alike.",
+            "The **RPC URL** comes from a source you trust, not from a stranger in a chat or a pop-up on an unknown site.",
+            "The **explorer is bscscan.com**, spelled exactly."
+          ]
+        },
+        {
+          "type": "warning",
+          "text": "A request to add a network can come from any website. If you didn't ask for it, or the details don't match, reject it."
+        }
+      ]
+    },
+    {
+      "id": "bnb-for-fees",
+      "heading": "Getting BNB for fees",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Every transaction on BNB Chain, including token transfers, swaps and approvals, pays its network fee in **BNB**. Without a little BNB in the same address, you can't move your tokens."
+        },
+        {
+          "type": "p",
+          "text": "You can buy BNB on an exchange and withdraw it to your address. When the exchange asks for the network, choose **BNB Smart Chain (BEP20)**; sending on a different network can leave your coins somewhere your wallet doesn't look. The [Gas Tracker](tool:gas-tracker) shows what a transfer or swap on BNB Chain costs right now."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Troubleshooting",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**\"Chain ID doesn't match\" or a similar error:** the chain ID must be 56. If you typed it in hex, use 0x38; otherwise use the plain number.",
+            "**RPC not responding:** the node may be busy or down. Edit the network in your wallet and use another official node, or pick one marked Working in [Add Network](tool:add-network).",
+            "**Balance shows zero:** make sure the wallet is switched to BNB Smart Chain. Coins sent on another network won't appear here.",
+            "**Token not showing:** wallets only list tokens they know. Add the token by its contract address, or check the address in the [Balance Scanner](tool:balance-scanner) to see what it holds on BNB Chain."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Tokens you never bought that appear in your wallet are often spam meant to lure you to a fake site. You don't need to add or touch them."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is BSC the same as BNB Chain?",
+      "a": "Yes. BSC (Binance Smart Chain) is the older name of BNB Smart Chain, the network with chain ID 56. Wallets and exchanges use both names."
+    },
+    {
+      "q": "Is my BNB Chain address different from my Ethereum address?",
+      "a": "No. EVM networks share the same address format, so one wallet address works on both. The balances are separate: each network keeps its own."
+    },
+    {
+      "q": "Does adding a network cost anything?",
+      "a": "No. It only saves settings in your wallet. There is no transaction and no fee."
+    },
+    {
+      "q": "Can adding a network give someone access to my funds?",
+      "a": "Adding a network can't move funds or sign anything. A fake RPC can still show false information, so only add networks with the correct details from sources you trust."
+    }
+  ]
+}

@@ -117,6 +117,32 @@ const baseGuideMetas: readonly LearnGuideMeta[] = [
     related: ["address-poisoning", "wei-gwei-ether", "seed-phrase-safety"],
     published: "2026-11-22",
     updated: "2026-11-22",
+  }, // Task 9: how-to guides for the searches the tools answer.
+  {
+    slug: "add-bnb-chain-to-metamask",
+    topic: "wallet-safety",
+    tool: "add-network",
+    alsoTools: ["gas-tracker"],
+    related: ["gas-fees", "address-poisoning", "seed-phrase-safety"],
+    published: "2026-12-09",
+    updated: "2026-12-09",
+  },
+  {
+    slug: "check-transaction-status",
+    topic: "transactions",
+    tool: "tx-checker",
+    related: ["why-transaction-failed", "read-a-transaction", "gas-fees"],
+    published: "2026-12-09",
+    updated: "2026-12-09",
+  },
+  {
+    slug: "find-token-holders",
+    topic: "token-scams",
+    tool: "holder-snapshot",
+    alsoTools: ["token-security"],
+    related: ["check-token-scam", "liquidity-lock", "honeypot-token"],
+    published: "2026-12-09",
+    updated: "2026-12-09",
   },
 ];
 

@@ -1,0 +1,159 @@
+{
+  "title": "Cách kiểm tra trạng thái giao dịch bằng mã hash",
+  "seoTitle": "Cách kiểm tra trạng thái giao dịch bằng mã hash | CRYPY",
+  "description": "Tìm mã hash giao dịch, xem nó đang chờ, thành công, thất bại, bị loại bỏ hay bị thay thế, đọc phí và biết phải làm gì khi giao dịch bị kẹt.",
+  "summary": "Dán mã hash, xem điều gì đã xảy ra và biết cách xử lý khi giao dịch bị kẹt.",
+  "inShort": [
+    "Mỗi giao dịch có một mã hash: 0x và 64 ký tự. Đó là mã định danh công khai của giao dịch.",
+    "Giao dịch ở trạng thái chờ cho đến khi vào một khối; khi đó nó thành công hoặc thất bại.",
+    "Chỉ ví đã gửi giao dịch mới có thể tăng tốc hoặc hủy giao dịch bị kẹt."
+  ],
+  "sections": [
+    {
+      "id": "hash",
+      "heading": "Mã hash giao dịch là gì",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Khi bạn gửi một giao dịch, mạng gán cho nó một **mã hash**: mã định danh duy nhất gồm 0x và 64 chữ cái, chữ số. Ai cũng có thể tra cứu giao dịch bằng mã hash, vì giao dịch trên blockchain công khai là công khai."
+        },
+        {
+          "type": "p",
+          "text": "Chia sẻ mã hash không khiến ví của bạn gặp rủi ro: nó chỉ cho phép xem giao dịch, không thể thay đổi giao dịch. Mã hash khác với địa chỉ ví, vốn ngắn hơn (0x và 40 ký tự)."
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "heading": "Tìm mã hash ở đâu",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**MetaMask:** mở tab Hoạt động, chạm vào giao dịch và sao chép ID giao dịch hoặc mở nó trên trình khám phá khối.",
+            "**Trust Wallet và các ví di động khác:** mở coin hoặc token, chạm vào giao dịch trong lịch sử và tìm mã hash hoặc liên kết tới trình khám phá.",
+            "**Sàn giao dịch:** trong lịch sử rút tiền, lệnh rút thường hiện TxID hoặc mã hash giao dịch sau khi đã gửi.",
+            "**Ứng dụng:** sau khi bạn xác nhận, nhiều ứng dụng hiện liên kết tới giao dịch. Mã hash là phần dài trong liên kết đó."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "heading": "Kiểm tra bằng công cụ Kiểm tra giao dịch",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Sao chép mã hash từ ví, sàn hoặc ứng dụng.",
+            "Dán vào [Kiểm tra giao dịch](tool:tx-checker). Bạn không cần kết nối ví hay chọn mạng: CRYPY tự tìm mạng cho bạn.",
+            "Đọc dòng tiêu đề: điều gì đã xảy ra (gửi, swap, phê duyệt, thất bại…) và kết quả.",
+            "Nếu giao dịch vẫn đang chờ, cứ để trang mở: giao dịch đang chờ sẽ tự làm mới."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Để hiểu từng phần của kết quả, xem [Cách đọc giao dịch](guide:read-a-transaction)."
+        }
+      ]
+    },
+    {
+      "id": "statuses",
+      "heading": "Ý nghĩa của từng trạng thái",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Đang chờ:** mạng đã nhận giao dịch nhưng nó chưa vào khối nào. Chưa có gì xảy ra.",
+            "**Thành công:** giao dịch đã vào khối và làm đúng việc cần làm.",
+            "**Thất bại:** giao dịch đã vào khối nhưng hợp đồng đã dừng nó. Không việc gì nó định làm xảy ra, nhưng phí mạng vẫn bị trừ. Xem [Vì sao giao dịch của tôi thất bại](guide:why-transaction-failed).",
+            "**Bị thay thế:** người gửi đã xác nhận một giao dịch khác có cùng số thứ tự (**nonce**), ví dụ khi tăng tốc hoặc hủy. Giao dịch gốc sẽ không bao giờ được xác nhận.",
+            "**Bị loại bỏ:** mạng không còn giữ giao dịch và nó không nằm trong khối nào, thường vì phí quá thấp. Nonce của nó vẫn trống, nên ví có thể gửi lại."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kiểm tra giao dịch chỉ báo một giao dịch bị thay thế hoặc bị loại bỏ khi đã thấy bằng chứng. Nếu hoàn toàn không tìm thấy mã hash, có thể giao dịch chưa được gửi, đã bị thay thế hoặc loại bỏ, hoặc nằm trên mạng khác."
+        }
+      ]
+    },
+    {
+      "id": "confirmations",
+      "heading": "Xác nhận",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Khi giao dịch đã vào một khối, mỗi khối mới được thêm sau đó là thêm một **xác nhận**. Càng nhiều xác nhận, kết quả càng chắc chắn. Các sàn thường chờ một số lần xác nhận nhất định trước khi ghi có khoản nạp, nên một giao dịch có thể đã thành công trên blockchain nhưng chưa hiện trong tài khoản sàn ngay."
+        }
+      ]
+    },
+    {
+      "id": "fees",
+      "heading": "Cách đọc phí",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phí bằng lượng gas giao dịch đã dùng nhân với giá gas, trả bằng coin gốc của mạng: ETH, BNB, POL, v.v. Kiểm tra giao dịch cho biết giao dịch đã tốn bao nhiêu, còn chi tiết về gas nằm trong chế độ xem nâng cao."
+        },
+        {
+          "type": "p",
+          "text": "Giao dịch thất bại vẫn phải trả cho phần việc đã làm trước khi dừng. Khi giao dịch còn đang chờ, phí cuối cùng chưa được biết. [Giải thích phí gas](guide:gas-fees) nói chi tiết về phí cơ bản, phí ưu tiên và giới hạn gas."
+        }
+      ]
+    },
+    {
+      "id": "stuck",
+      "heading": "Khi giao dịch chờ quá lâu",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Giao dịch thường phải chờ vì phí thấp hơn mức mạng đang chấp nhận lúc đó. Các lựa chọn nằm trong ví đã gửi nó:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Tăng tốc:** gửi lại cùng giao dịch với cùng nonce và phí cao hơn. Khi giao dịch mới được xác nhận, giao dịch gốc bị thay thế.",
+            "**Hủy:** gửi một giao dịch rỗng cho chính bạn với cùng nonce và phí cao hơn. Nếu nó được xác nhận trước, giao dịch gốc sẽ không bao giờ thực hiện. Việc hủy cũng tốn phí.",
+            "**Chờ:** khi mạng bớt bận, giao dịch vẫn có thể được xác nhận."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các giao dịch sau đó từ cùng ví trên mạng đó phải xếp hàng sau giao dịch bị kẹt, vì mỗi nonce phải được dùng theo thứ tự. Xử lý xong giao dịch bị kẹt thì các giao dịch còn lại mới đi tiếp."
+        },
+        {
+          "type": "warning",
+          "text": "Không ai khác có thể tăng tốc hay hủy giao dịch của bạn. Bất kỳ ai đề nghị \"gỡ kẹt\" giúp và đòi cụm từ khôi phục, hoặc bảo bạn gửi coin trước, đều là kẻ lừa đảo."
+        }
+      ]
+    },
+    {
+      "id": "wrong-network",
+      "heading": "Gửi nhầm mạng?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cùng một địa chỉ dùng được trên mọi mạng EVM, nên giao dịch có thể thành công trên một mạng trong khi bạn tìm nó ở mạng khác. Kiểm tra giao dịch cho biết giao dịch nằm trên mạng nào. Nếu coin đã về địa chỉ của bạn trên một mạng mà ví chưa hiển thị, hãy thêm mạng đó vào ví và coin sẽ hiện ra. Nếu coin đã gửi tới địa chỉ nạp của sàn trên một mạng sàn không hỗ trợ, chỉ bộ phận hỗ trợ của sàn mới giúp được."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Người khác có thể lấy cắp tiền của tôi bằng mã hash giao dịch không?",
+      "a": "Không. Mã hash chỉ xác định một giao dịch vốn đã công khai. Nó không thể dùng để ký hay chuyển bất cứ thứ gì."
+    },
+    {
+      "q": "Giao dịch đã thành công nhưng tôi không thấy token. Vì sao?",
+      "a": "Kiểm tra ví đang ở đúng mạng, rồi thêm token bằng địa chỉ hợp đồng nếu ví chưa hiển thị. Với khoản nạp lên sàn, sàn có thể vẫn đang chờ đủ xác nhận."
+    },
+    {
+      "q": "Vì sao tôi phải trả phí cho giao dịch thất bại?",
+      "a": "Mạng đã làm việc cho đến lúc giao dịch thất bại, và phần việc đó phải được trả phí."
+    },
+    {
+      "q": "Một giao dịch mất bao lâu?",
+      "a": "Tùy vào mạng và mức phí so với nhu cầu. Phần lớn được xác nhận trong vài khối; giao dịch phí thấp trên mạng đang bận có thể phải chờ lâu hơn nhiều."
+    }
+  ]
+}

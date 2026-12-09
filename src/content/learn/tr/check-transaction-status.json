@@ -1,0 +1,159 @@
+{
+  "title": "Bir işlemin durumu hash ile nasıl kontrol edilir",
+  "seoTitle": "İşlem Durumu Hash ile Nasıl Kontrol Edilir | CRYPY",
+  "description": "İşlem hash'inizi bulun; bekliyor mu, onaylandı mı, başarısız mı, düşürüldü mü yoksa değiştirildi mi görün, ücreti okuyun ve takılırsa ne yapacağınızı öğrenin.",
+  "summary": "Hash'i yapıştırın, ne olduğunu görün ve işlem takılırsa ne yapacağınızı öğrenin.",
+  "inShort": [
+    "Her işlemin bir hash'i vardır: 0x ve ardından 64 karakter. Bu, işlemin herkese açık kimliğidir.",
+    "Bir işlem bir bloğa girene kadar bekler; sonra ya başarılı olur ya da başarısız.",
+    "Takılan bir işlem yalnızca onu gönderen cüzdandan hızlandırılabilir veya iptal edilebilir."
+  ],
+  "sections": [
+    {
+      "id": "hash",
+      "heading": "İşlem hash'i nedir",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bir işlem gönderdiğinizde ağ ona bir **hash** verir: 0x ve 64 harf ile rakamdan oluşan benzersiz bir kimlik. Herkese açık blokzincirlerdeki işlemler herkese açık olduğundan, herkes bir işlemi hash'i ile arayabilir."
+        },
+        {
+          "type": "p",
+          "text": "Bir hash'i paylaşmak cüzdanınızı riske atmaz: hash yalnızca işlemi görmeye yarar, onu değiştirmeye değil. Hash, cüzdan adresinizle aynı şey değildir; adres daha kısadır (0x ve 40 karakter)."
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "heading": "Hash nerede bulunur",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**MetaMask:** Etkinlik sekmesini açın, işleme dokunun ve işlem kimliğini kopyalayın ya da işlemi blok gezgininde açın.",
+            "**Trust Wallet ve diğer mobil cüzdanlar:** coini veya tokenı açın, geçmişteki işleme dokunun ve işlem hash'ini ya da gezgin bağlantısını arayın.",
+            "**Borsalar:** çekim geçmişinizde, çekim gönderildikten sonra genellikle bir TxID veya işlem hash'i gösterilir.",
+            "**Uygulamalar:** onayladıktan sonra birçok uygulama işleme giden bir bağlantı gösterir. Hash, bu bağlantının uzun kısmıdır."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "heading": "İşlem Kontrolü ile kontrol edin",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Hash'i cüzdanınızdan, borsadan veya uygulamadan kopyalayın.",
+            "[İşlem Kontrolü](tool:tx-checker) aracına yapıştırın. Cüzdan bağlamanız veya ağ seçmeniz gerekmez: CRYPY ağı sizin için bulur.",
+            "Başlığı okuyun: ne olduğu (gönderim, swap, onay, başarısız…) ve sonuç.",
+            "İşlem hâlâ bekliyorsa sayfayı açık bırakın: bekleyen işlemler kendiliğinden yenilenir."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Sonucun her bölümünün ayrıntılı açıklaması için [Bir işlem nasıl okunur](guide:read-a-transaction) rehberine bakın."
+        }
+      ]
+    },
+    {
+      "id": "statuses",
+      "heading": "Her durum ne anlama gelir",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Bekliyor:** ağ işlemi aldı ama işlem henüz bir blokta değil. Şimdiye kadar hiçbir şey olmadı.",
+            "**Başarılı:** işlem bir blokta ve yapması gerekeni yaptı.",
+            "**Başarısız:** işlem bir blokta ama sözleşme onu durdurdu. Yapmaya çalıştığı hiçbir şey gerçekleşmedi, ancak ağ ücreti yine de ödendi. Bkz. [İşlemim neden başarısız oldu](guide:why-transaction-failed).",
+            "**Değiştirildi:** gönderen, aynı numaraya (**nonce**) sahip başka bir işlemi onayladı; örneğin hızlandırma veya iptal ile. Asıl işlem artık hiçbir zaman onaylanamaz.",
+            "**Düşürüldü:** ağda artık bu işlem yok ve hiçbir blokta da değil; çoğu zaman ücreti çok düşük olduğu için. Nonce'u hâlâ boştur, bu yüzden cüzdan işlemi yeniden gönderebilir."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "İşlem Kontrolü, bir işlemin değiştirildiğini veya düşürüldüğünü yalnızca kanıtını gördüğünde söyler. Bir hash hiç bulunamıyorsa işlem henüz gönderilmemiş, değiştirilmiş ya da düşürülmüş veya başka bir ağda olabilir."
+        }
+      ]
+    },
+    {
+      "id": "confirmations",
+      "heading": "Onaylar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bir işlem bloğa girdikten sonra, ardından eklenen her yeni blok bir **onay** daha demektir. Onay sayısı arttıkça sonuç daha kesinleşir. Borsalar bir yatırmayı hesaba geçirmeden önce genellikle belirli sayıda onay bekler; bu yüzden bir işlem blokzincirde başarılı olduğu halde borsa hesabınızda bir süre görünmeyebilir."
+        }
+      ]
+    },
+    {
+      "id": "fees",
+      "heading": "Ücreti okumak",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ücret, işlemin kullandığı gas ile gas fiyatının çarpımıdır ve ağın kendi coini ile ödenir: ETH, BNB, POL gibi. İşlem Kontrolü işlemin maliyetini gösterir; gas ayrıntıları Gelişmiş görünümdedir."
+        },
+        {
+          "type": "p",
+          "text": "Başarısız bir işlem de durmadan önce yapılan işin bedelini öder. İşlem beklerken nihai ücreti henüz belli değildir. Taban ücret, öncelik ücreti ve gas limiti [Gas ücretleri açıklandı](guide:gas-fees) rehberinde ayrıntılı anlatılır."
+        }
+      ]
+    },
+    {
+      "id": "stuck",
+      "heading": "İşlem uzun süre beklediğinde",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bir işlem genellikle ücreti, ağın o anda kabul ettiğinden düşük olduğu için bekler. Seçenekleriniz işlemi gönderen cüzdandadır:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Hızlandır:** aynı işlemi aynı nonce ve daha yüksek bir ücretle yeniden gönderir. Bu işlem onaylandığında asıl işlem değiştirilmiş olur.",
+            "**İptal et:** aynı nonce ve daha yüksek ücretle kendinize boş bir işlem gönderir. Önce bu onaylanırsa asıl işlem artık gerçekleşemez. İptalin de bir ücreti vardır.",
+            "**Bekle:** ağ sakinleştiğinde işlem yine de onaylanabilir."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Aynı cüzdanın o ağdaki sonraki işlemleri takılan işlemin arkasında bekler, çünkü her nonce sırayla kullanılmalıdır. Takılan işlem çözülünce diğerleri de geçer."
+        },
+        {
+          "type": "warning",
+          "text": "İşleminizi sizden başka kimse hızlandıramaz veya iptal edemez. İşlemi \"kurtarmayı\" teklif edip kurtarma ifadenizi isteyen ya da önce coin göndermenizi isteyen herkes dolandırıcıdır."
+        }
+      ]
+    },
+    {
+      "id": "wrong-network",
+      "heading": "Yanlış ağdan mı gönderdiniz?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Aynı adres tüm EVM ağlarında çalışır; bu yüzden bir işlem bir ağda başarılı olurken siz onu başka bir ağda arıyor olabilirsiniz. İşlem Kontrolü işlemin hangi ağda olduğunu gösterir. Coinler adresinize cüzdanınızın göstermediği bir ağda geldiyse o ağı cüzdanınıza ekleyin, görünecektir. Bir borsanın yatırma adresine, borsanın desteklemediği bir ağdan gittiyse yalnızca borsanın destek ekibi yardımcı olabilir."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "İşlem hash'im ile benden çalınabilir mi?",
+      "a": "Hayır. Hash yalnızca zaten herkese açık olan bir işlemi tanımlar. Hiçbir şeyi imzalamak veya taşımak için kullanılamaz."
+    },
+    {
+      "q": "İşlemim başarılı ama tokenları göremiyorum. Neden?",
+      "a": "Cüzdanınızın doğru ağda olduğunu kontrol edin; token listede yoksa sözleşme adresiyle ekleyin. Borsaya yatırmalarda borsa hâlâ onay bekliyor olabilir."
+    },
+    {
+      "q": "Başarısız bir işlem için neden ücret ödedim?",
+      "a": "Ağ, işlemin başarısız olduğu noktaya kadar işi yaptı ve bu işin bedeli ödenir."
+    },
+    {
+      "q": "Bir işlem ne kadar sürer?",
+      "a": "Ağa ve ücretin talebe göre durumuna bağlıdır. Çoğu birkaç blok içinde onaylanır; yoğun bir ağda düşük ücretli bir işlem çok daha uzun bekleyebilir."
+    }
+  ]
+}

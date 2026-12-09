@@ -8,9 +8,9 @@ test("the Learn hub lists every guide, features one, and filters by topic", asyn
   const start = page.locator("section[aria-labelledby=start-here]");
   await expect(start.getByRole("link")).toHaveAttribute("href", "/en/learn/seed-phrase-safety");
   const grid = page.locator("section[aria-labelledby=all-guides] ul li");
-  // 13 guides (12 + the Token Creator launch guide, published once it went live on BNB Chain): the featured one above,
-  // the other 12 in the grid.
-  await expect(grid).toHaveCount(12);
+  // 16 guides (15 + the Token Creator launch guide, published once it went live on BNB Chain): the featured one above,
+  // the other 15 in the grid.
+  await expect(grid).toHaveCount(15);
   await expect(async () => {
     await page.getByRole("button", { name: "Approvals", exact: true }).click();
     await expect(grid).toHaveCount(2, { timeout: 1_000 });
@@ -19,7 +19,7 @@ test("the Learn hub lists every guide, features one, and filters by topic", asyn
   await expect(grid.first()).toContainText("Token approvals explained");
   await page.getByRole("button", { name: "Wallet safety" }).click();
   // The featured guide is listed again once its topic is chosen.
-  await expect(grid).toHaveCount(3);
+  await expect(grid).toHaveCount(4); // with "Add BNB Chain to MetaMask" (task 9)
   await expect(grid.filter({ hasText: "Your seed phrase" })).toHaveCount(1);
 });
 

@@ -1,0 +1,159 @@
+{
+  "title": "Cómo ver el estado de una transacción con su hash",
+  "seoTitle": "Cómo ver el estado de una transacción con su hash | CRYPY",
+  "description": "Encuentra el hash de tu transacción, mira si está pendiente, confirmada, fallida, descartada o reemplazada, lee la comisión y qué hacer si se atasca.",
+  "summary": "Pega el hash, mira qué pasó y qué hacer cuando se queda atascada.",
+  "inShort": [
+    "Cada transacción tiene un hash: 0x seguido de 64 caracteres. Es su identificador público.",
+    "Una transacción está pendiente hasta que entra en un bloque; entonces sale bien o falla.",
+    "Una transacción atascada solo se puede acelerar o cancelar desde la billetera que la envió."
+  ],
+  "sections": [
+    {
+      "id": "hash",
+      "heading": "Qué es el hash de una transacción",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cuando envías una transacción, la red le asigna un **hash**: un identificador único formado por 0x y 64 letras y números. Cualquiera puede buscar una transacción por su hash, porque las transacciones de las blockchains públicas son públicas."
+        },
+        {
+          "type": "p",
+          "text": "Compartir un hash no es peligroso: solo permite ver la transacción, no cambiarla ni tocar tu billetera. No es lo mismo que tu dirección, que es más corta (0x y 40 caracteres)."
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "heading": "Dónde encontrar el hash",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**MetaMask:** abre la pestaña Actividad, toca la transacción y copia el ID de la transacción o ábrela en el explorador de bloques.",
+            "**Trust Wallet y otras billeteras móviles:** abre la moneda o el token, toca la transacción en el historial y busca el hash o un enlace al explorador.",
+            "**Exchanges:** en tu historial de retiros, el retiro suele mostrar un TxID o hash de transacción una vez enviado.",
+            "**Apps:** después de confirmar, muchas apps muestran un enlace a la transacción. El hash es la parte larga de ese enlace."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "heading": "Revísala con el Verificador de transacciones",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Copia el hash desde tu billetera, el exchange o la app.",
+            "Pégalo en el [Verificador de transacciones](tool:tx-checker). No hace falta conectar una billetera ni elegir red: CRYPY encuentra la red por ti.",
+            "Lee el titular: qué pasó (envío, swap, aprobación, fallo…) y el resultado.",
+            "Si sigue esperando, deja la página abierta: las transacciones pendientes se actualizan solas."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Para recorrer cada parte del resultado, consulta [Cómo leer una transacción](guide:read-a-transaction)."
+        }
+      ]
+    },
+    {
+      "id": "statuses",
+      "heading": "Qué significa cada estado",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Pendiente:** la red tiene la transacción, pero todavía no está en un bloque. Aún no ha pasado nada.",
+            "**Correcta:** está en un bloque e hizo lo que debía hacer.",
+            "**Fallida:** está en un bloque, pero el contrato la detuvo. No ocurrió nada de lo que intentaba hacer, pero la comisión de red se pagó igual. Consulta [Por qué falló mi transacción](guide:why-transaction-failed).",
+            "**Reemplazada:** quien la envió confirmó otra transacción con el mismo número (el **nonce**), por ejemplo al acelerarla o cancelarla. La original ya nunca podrá confirmarse.",
+            "**Descartada:** la red ya no tiene la transacción y no está en ningún bloque, a menudo porque la comisión era demasiado baja. Su nonce sigue libre, así que la billetera puede volver a enviarla."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "El Verificador de transacciones solo dice que una transacción fue reemplazada o descartada cuando ha visto la prueba. Si un hash no aparece, puede que la transacción aún no se haya enviado, que haya sido reemplazada o descartada, o que esté en otra red."
+        }
+      ]
+    },
+    {
+      "id": "confirmations",
+      "heading": "Confirmaciones",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cuando una transacción entra en un bloque, cada bloque nuevo que se añade después cuenta como una **confirmación** más. Cuantas más confirmaciones, más firme es el resultado. Los exchanges suelen esperar un número fijo de confirmaciones antes de acreditar un depósito, así que una transacción puede estar completada en la blockchain y tardar un poco en aparecer en tu cuenta del exchange."
+        }
+      ]
+    },
+    {
+      "id": "fees",
+      "heading": "Cómo leer la comisión",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La comisión es el gas que usó la transacción multiplicado por el precio del gas, y se paga en la moneda propia de la red: ETH, BNB, POL, etc. El Verificador de transacciones muestra cuánto costó la transacción, y su vista avanzada tiene los detalles del gas."
+        },
+        {
+          "type": "p",
+          "text": "Una transacción fallida paga igualmente el trabajo hecho antes de detenerse. Mientras está pendiente, su comisión final todavía no se conoce. [Las comisiones de gas explicadas](guide:gas-fees) detalla la comisión base, la de prioridad y el límite de gas."
+        }
+      ]
+    },
+    {
+      "id": "stuck",
+      "heading": "Cuando una transacción sigue pendiente",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Normalmente una transacción espera porque su comisión es más baja de lo que la red está aceptando en ese momento. Tus opciones están en la billetera que la envió:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Acelerar:** vuelve a enviar la misma transacción con el mismo nonce y una comisión más alta. Cuando esa se confirma, la original queda reemplazada.",
+            "**Cancelar:** envía una transacción vacía a ti mismo con el mismo nonce y una comisión más alta. Si se confirma primero, la original ya no podrá completarse. La cancelación también cuesta una comisión.",
+            "**Esperar:** cuando la red se calme, la transacción todavía puede confirmarse."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Las siguientes transacciones de la misma billetera en esa red esperan detrás de la atascada, porque cada nonce debe usarse en orden. Al resolver la atascada, el resto puede avanzar."
+        },
+        {
+          "type": "warning",
+          "text": "Nadie más puede acelerar ni cancelar tu transacción. Quien se ofrezca a «desatascarla» y te pida tu frase semilla, o que le envíes monedas primero, es un estafador."
+        }
+      ]
+    },
+    {
+      "id": "wrong-network",
+      "heading": "¿La enviaste por la red equivocada?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La misma dirección sirve en todas las redes EVM, así que una transacción puede completarse en una red mientras la buscas en otra. El Verificador de transacciones muestra en qué red está. Si las monedas llegaron a tu dirección en una red que tu billetera no muestra, añade esa red a tu billetera y aparecerán. Si fueron a una dirección de depósito de un exchange en una red que el exchange no admite, solo su equipo de soporte puede ayudarte."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "¿Pueden robarme con el hash de mi transacción?",
+      "a": "No. Un hash solo identifica una transacción que ya es pública. No sirve para firmar ni mover nada."
+    },
+    {
+      "q": "Mi transacción salió bien pero no veo los tokens. ¿Por qué?",
+      "a": "Comprueba que tu billetera está en la red correcta y, si no muestra el token, añádelo por su dirección de contrato. En los depósitos a un exchange, puede que el exchange aún esté esperando confirmaciones."
+    },
+    {
+      "q": "¿Por qué pagué comisión por una transacción fallida?",
+      "a": "La red hizo el trabajo hasta el punto en que la transacción falló, y ese trabajo se paga."
+    },
+    {
+      "q": "¿Cuánto tarda una transacción?",
+      "a": "Depende de la red y de la comisión frente a la demanda. La mayoría se confirma en pocos bloques; una con comisión baja en una red saturada puede esperar mucho más."
+    }
+  ]
+}

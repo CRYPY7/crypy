@@ -1,0 +1,158 @@
+{
+  "title": "BNB Chain (BSC) MetaMask'e nasıl eklenir",
+  "seoTitle": "BNB Chain (BSC) MetaMask'e Nasıl Eklenir: Adım Adım | CRYPY",
+  "description": "BNB Smart Chain'i MetaMask'e tek tıkla veya elle ekleyin: doğru chain ID (56), RPC adresi, BNB sembolü ve gezgin; ayrıca sahte ağları nasıl fark edersiniz.",
+  "summary": "BNB Smart Chain'i cüzdanınıza doğru ayarlarla ekleyin ve sahte ağlardan uzak durun.",
+  "inShort": [
+    "BNB Chain (BNB Smart Chain veya BSC olarak da bilinir) chain ID 56 kullanır ve ücretler BNB ile ödenir.",
+    "En hızlı yol Ağ Ekle aracıdır: cüzdanınız ayrıntıları gösterir, siz onaylarsınız. Hiçbir şey imzalanmaz.",
+    "Ağ eklemek için kurtarma ifadeniz asla gerekmez. Onu isteyen herkes dolandırıcıdır."
+  ],
+  "sections": [
+    {
+      "id": "what",
+      "heading": "Ağ eklemek ne işe yarar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "MetaMask, Ethereum ile başlar. BNB'yi ve BEP-20 tokenlarını görmek ya da BNB Chain'deki uygulamaları kullanmak için cüzdanınızın bu ağa nasıl ulaşacağını bilmesi gerekir: bakiyeleri hangi **RPC adresinden** soracağını, işlemleri nereye göndereceğini ve ağın hangi **chain ID**'yi kullandığını."
+        },
+        {
+          "type": "p",
+          "text": "Ağ eklemek yalnızca bu ayarları cüzdanınıza kaydeder. Adresiniz tüm EVM ağlarında aynıdır; Ethereum'da kullandığınız adres aynı zamanda BNB Chain adresinizdir. Hiçbir şey taşınmaz, hiçbir şey imzalanmaz."
+        },
+        {
+          "type": "warning",
+          "text": "Ağ eklemek için kurtarma ifadeniz veya özel anahtarınız asla gerekmez. Bunu isteyen bir site, mesaj ya da \"destek görevlisi\" cüzdanınızı çalmaya çalışıyordur."
+        }
+      ]
+    },
+    {
+      "id": "automatic",
+      "heading": "Otomatik olarak ekleyin",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "[Cüzdana Ağ Ekle](tool:add-network) aracını cüzdanınızın tarayıcısında açın veya üstteki düğmeyle cüzdanınızı bağlayın.",
+            "**BNB Smart Chain** veya chain ID **56** aratın ve ağı açın.",
+            "**Çalışıyor** olarak işaretli bir RPC düğümü seçin. CRYPY her düğümü önceden kontrol eder ve yanlış chain ID ile yanıt verenleri engeller.",
+            "Cüzdanınız ağ ayrıntılarını gösteren bir pencere açar. Bilgileri kontrol edip onaylayın."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Düğme yalnızca cüzdanınızdan ağı eklemesini veya o ağa geçmesini ister. Hiçbir şeyi imzalayamaz, gönderemez ya da onaylayamaz; ağı cüzdanınızdan istediğiniz zaman kaldırabilirsiniz."
+        }
+      ]
+    },
+    {
+      "id": "manual",
+      "heading": "Elle ekleyin",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cüzdanınız düğmeye tepki vermezse ayarları kendiniz girin. MetaMask'te ağ menüsünü açın, ağ eklemeyi seçin, ardından ağı elle ekleyip şunları doldurun:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Ağ adı:** BNB Smart Chain (herhangi bir ad olur; yalnızca bir etikettir).",
+            "**RPC URL'si:** https://bsc-dataseed1.bnbchain.org",
+            "**Chain ID:** 56 (bazı araçlar onaltılık olarak 0x38 gösterir).",
+            "**Para birimi sembolü:** BNB",
+            "**Blok gezgini URL'si:** https://bscscan.com"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "bsc-dataseed2.bnbchain.org gibi diğer resmi düğümler de çalışır. [Cüzdana Ağ Ekle](tool:add-network) sayfası birkaç düğümü listeler ve şu anda hangilerinin yanıt verdiğini gösterir."
+        }
+      ]
+    },
+    {
+      "id": "trust-wallet",
+      "heading": "Trust Wallet ve diğer cüzdanlar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trust Wallet'ta BNB Smart Chain zaten vardır. Göremiyorsanız cüzdanın ağ veya coin listesinde bulup açın; genellikle elle eklenecek bir şey yoktur. Özel ağ destekleyen diğer cüzdanlar da yukarıdaki beş ayarı kullanır."
+        }
+      ]
+    },
+    {
+      "id": "fake",
+      "heading": "Sahte bir ağ veya RPC nasıl fark edilir",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cüzdanınız verdiğiniz RPC adresine güvenir. Sahte bir RPC gerçek olmayan bakiyeler gösterebilir veya hangi adresleri kullandığınızı kaydedebilir. Onaylamadan önce kontrol edin:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Chain ID 56 olmalı.** MetaMask, chain ID RPC'nin yanıtıyla eşleşmediğinde uyarır; bu uyarıyı görmezden gelmeyin.",
+            "**Sembol BNB olmalı**, ona benzeyen bir şey değil.",
+            "**RPC URL'si** güvendiğiniz bir kaynaktan gelmeli; sohbetteki bir yabancıdan veya tanımadığınız bir sitedeki açılır pencereden değil.",
+            "**Gezgin tam olarak bscscan.com olmalı.**"
+          ]
+        },
+        {
+          "type": "warning",
+          "text": "Herhangi bir web sitesi ağ ekleme isteği gönderebilir. Siz istemediyseniz veya ayrıntılar uyuşmuyorsa reddedin."
+        }
+      ]
+    },
+    {
+      "id": "bnb-for-fees",
+      "heading": "Ücretler için BNB edinmek",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "BNB Chain'deki her işlem, token transferleri, swap'lar ve onaylar dahil, ağ ücretini **BNB** ile öder. Aynı adreste biraz BNB yoksa tokenlarınızı hareket ettiremezsiniz."
+        },
+        {
+          "type": "p",
+          "text": "BNB'yi bir borsadan alıp kendi adresinize çekebilirsiniz. Borsa ağ sorduğunda **BNB Smart Chain (BEP20)** seçin; farklı bir ağdan göndermek coinlerinizin cüzdanınızın bakmadığı bir yerde kalmasına yol açabilir. [Gas Takipçisi](tool:gas-tracker), BNB Chain'de bir transferin veya swap'ın şu anda ne kadar tuttuğunu gösterir."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Sorun giderme",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**\"Chain ID eşleşmiyor\" veya benzer bir hata:** chain ID 56 olmalı. Onaltılık yazdıysanız 0x38 kullanın; aksi halde düz sayıyı yazın.",
+            "**RPC yanıt vermiyor:** düğüm yoğun veya kapalı olabilir. Cüzdanınızda ağı düzenleyip başka bir resmi düğüm kullanın ya da [Cüzdana Ağ Ekle](tool:add-network) sayfasında Çalışıyor olarak işaretli birini seçin.",
+            "**Bakiye sıfır görünüyor:** cüzdanın BNB Smart Chain'e geçtiğinden emin olun. Başka bir ağdan gönderilen coinler burada görünmez.",
+            "**Token görünmüyor:** cüzdanlar yalnızca tanıdıkları tokenları listeler. Tokenı sözleşme adresiyle ekleyin veya adresin BNB Chain'de neler tuttuğunu görmek için [Bakiye Tarayıcı](tool:balance-scanner) aracına bakın."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Hiç satın almadığınız halde cüzdanınızda beliren tokenlar çoğu zaman sizi sahte bir siteye çekmek için gönderilmiş spamdır. Onları eklemeniz veya onlarla bir şey yapmanız gerekmez."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "BSC ile BNB Chain aynı şey mi?",
+      "a": "Evet. BSC (Binance Smart Chain), chain ID'si 56 olan BNB Smart Chain'in eski adıdır. Cüzdanlar ve borsalar iki adı da kullanır."
+    },
+    {
+      "q": "BNB Chain adresim Ethereum adresimden farklı mı?",
+      "a": "Hayır. EVM ağları aynı adres biçimini kullanır, bu yüzden tek bir adres ikisinde de çalışır. Bakiyeler ise ayrıdır: her ağ kendi bakiyesini tutar."
+    },
+    {
+      "q": "Ağ eklemek ücretli mi?",
+      "a": "Hayır. Yalnızca cüzdanınıza ayar kaydeder. İşlem de ücret de yoktur."
+    },
+    {
+      "q": "Ağ eklemek birine fonlarıma erişim verebilir mi?",
+      "a": "Ağ eklemek fon taşıyamaz ve hiçbir şey imzalayamaz. Yine de sahte bir RPC yanlış bilgi gösterebilir; bu yüzden yalnızca doğru ayarlara sahip ağları güvendiğiniz kaynaklardan ekleyin."
+    }
+  ]
+}

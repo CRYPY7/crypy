@@ -1,0 +1,142 @@
+{
+  "title": "How to see a token's holders and holder concentration",
+  "seoTitle": "How to See Token Holders and Holder Concentration | CRYPY",
+  "description": "Who holds a token and how much: why concentration matters, how to read top holders, pools and burn addresses, and how to get a full holder list at any block.",
+  "summary": "Find out who holds a token, how concentrated it is, and what the numbers can't tell you.",
+  "inShort": [
+    "If a few wallets hold most of a token, any one of them can move the price a lot by selling.",
+    "Not every big holder is a person: pools, burn addresses, lock contracts and exchanges are labelled.",
+    "The token page shows how much the top holders own; Holder Snapshot lists every holder at a block you choose."
+  ],
+  "sections": [
+    {
+      "id": "why",
+      "heading": "Why holder distribution matters",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Every token balance is public, so anyone can see which addresses hold a token and how much. How the supply is spread tells you something no chart can: who could move the price."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Concentration risk:** when a handful of wallets hold a large share, one sale can crash the price, and the rest of the holders can't do anything about it.",
+            "**Team and whale wallets:** large balances in the owner's, creator's or other unknown wallets are worth a closer look. Many rug pulls end with the team selling its own large share.",
+            "**Supply that can't be sold at will:** tokens in a liquidity pool, at a burn address or in a lock contract count as holders, but no single person can sell them whenever they like."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Holder data is one signal among many. Read it together with the other checks in [Is this token a scam?](guide:check-token-scam)."
+        }
+      ]
+    },
+    {
+      "id": "addresses",
+      "heading": "Not every holder is a person",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The biggest addresses in a holder list are often not wallets at all. CRYPY labels the ones it can identify:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Liquidity pool:** the tokens that make trading possible. Whoever holds the pool's LP tokens can remove them; see [Liquidity locks](guide:liquidity-lock).",
+            "**Burn address:** tokens sent there are gone for good.",
+            "**Lock contract:** tokens or LP tokens locked until a date. They are only protected until that date.",
+            "**Exchange wallet:** one address holding coins for many customers.",
+            "**The token itself, the token owner and the token creator,** and other known contracts."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A label says what an address is, not whether it is good or bad. A big unknown wallet is only big."
+        }
+      ]
+    },
+    {
+      "id": "token-page",
+      "heading": "Top holders on the token page",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Paste the token's contract address into the [Token Security Scanner](tool:token-security). Among its checks is how much the **top 10 holders** own, from the security data provider GoPlus, with burn addresses left out. A very high share shows up as a risk."
+        },
+        {
+          "type": "p",
+          "text": "Depending on your plan, the token page can also list the **20 largest holders**, read from the token's transfer history and checked against the token itself. It shows the top-10 share twice: once with every holder, and once without pools, burn addresses and lock contracts. The second figure is usually the more useful one."
+        }
+      ]
+    },
+    {
+      "id": "snapshot",
+      "heading": "Every holder at a block: Holder Snapshot",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The [Holder Snapshot](tool:holder-snapshot) works out every holder of a token at the moment you choose, from its full transfer history, then checks the largest balances against the token's own figures at that block."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Pick the network and paste the token's contract address.",
+            "Choose the moment: now, a date and time in UTC, or a block number.",
+            "Read the holder count, the share held by the top 10 and top 50, and the list of the largest holders.",
+            "Use the filters to hide contracts, pools and lock contracts, or burn addresses, and see who is left."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "It also marks **whales**: unlabelled wallets that each hold 1% or more of the supply. For an airdrop or reward list, the **airdrop list** keeps holders above a minimum balance and can leave out contracts, pools, lock contracts, burn addresses and exchange wallets."
+        },
+        {
+          "type": "p",
+          "text": "The holder count and the 50 largest holders are free, within a daily number of snapshots that depends on your plan. The full list, the holder charts and the CSV, Excel and JSON exports come with CRYPY Pro, or cost 1 scan credit per 100 holders. Snapshots at a past date or block are part of Pro."
+        },
+        {
+          "type": "tip",
+          "text": "Before sending an airdrop, check the exported list yourself. CRYPY marks the addresses it can identify, not every contract's purpose, and it never sends tokens for you."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "What holder data can't tell you",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Exchanges hold for many people.** One exchange address can be one of the largest holders while belonging to thousands of customers.",
+            "**Locked liquidity unlocks.** A lock protects only until its end date, and a lock contract that can be upgraded is only as trustworthy as its operator.",
+            "**One person can use many wallets.** Splitting a large share across many addresses makes concentration look lower than it is.",
+            "**Very busy tokens are too big for a full list.** Holder Snapshot handles tokens with up to 150,000 transfers; for bigger ones it shows the largest holders instead.",
+            "**Some tokens don't follow their own transfers.** Rebasing and reflection tokens change balances without transfers; CRYPY shows the token's own figure and marks it."
+          ]
+        },
+        {
+          "type": "warning",
+          "text": "A spread-out holder list doesn't make a token trustworthy, and a concentrated one doesn't prove a scam. The owner may still be able to change fees, block selling or mint new tokens."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What counts as high concentration?",
+      "a": "There is no fixed line. Look at the top-10 share without pools, burn addresses and lock contracts, and at who those wallets are. The larger the share in unknown or team wallets, the more one sale can move the price."
+    },
+    {
+      "q": "Why is the liquidity pool the largest holder?",
+      "a": "The pool holds the tokens people buy from and sell into. That is normal; what matters is who can remove that liquidity."
+    },
+    {
+      "q": "Do I need a wallet to see holders?",
+      "a": "Holder data is public blockchain data. How many snapshots you can take a day depends on your plan; signing in with your wallet is free and is never a transaction."
+    },
+    {
+      "q": "Why don't the numbers match the block explorer?",
+      "a": "Explorers and CRYPY may read at different blocks, label addresses differently or treat rebasing tokens differently. CRYPY shows the block its snapshot was taken at."
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "title": "How to check a transaction's status with its hash",
+  "seoTitle": "How to Check a Transaction Status With Its Hash | CRYPY",
+  "description": "Find your transaction hash, see whether it is pending, confirmed, failed, dropped or replaced, read the fee, and know what to do when it is stuck.",
+  "summary": "Paste the hash, see what happened, and know what to do when it is stuck.",
+  "inShort": [
+    "Every transaction has a hash: 0x followed by 64 characters. It is the transaction's public ID.",
+    "A transaction is pending until it is in a block; then it either succeeded or failed.",
+    "A stuck transaction can only be sped up or cancelled from the wallet that sent it."
+  ],
+  "sections": [
+    {
+      "id": "hash",
+      "heading": "What a transaction hash is",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When you send a transaction, the network gives it a **hash**: a unique ID made of 0x and 64 letters and numbers. Anyone can look a transaction up by its hash, because transactions on public blockchains are public."
+        },
+        {
+          "type": "p",
+          "text": "Sharing a hash doesn't put your wallet at risk: it only lets people look at the transaction, not change it or touch your wallet. It is not the same as your wallet address, which is shorter (0x and 40 characters)."
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "heading": "Where to find the hash",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**MetaMask:** open the Activity tab, tap the transaction, and copy the transaction ID or open it in the block explorer.",
+            "**Trust Wallet and other mobile wallets:** open the coin or token, tap the transaction in the history, and look for the transaction hash or a link to the explorer.",
+            "**Exchanges:** in your withdrawal history, the withdrawal usually shows a TxID or transaction hash once it has been sent.",
+            "**Apps:** after you confirm, many apps show a link to the transaction. The hash is the long part of that link."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "heading": "Check it with the Transaction Checker",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Copy the hash from your wallet, exchange or app.",
+            "Paste it into the [Transaction Checker](tool:tx-checker). You don't need to connect a wallet or pick a network: CRYPY finds the network for you.",
+            "Read the headline: what happened (sent, swapped, approved, failed…) and the result.",
+            "If it is still waiting, leave the page open: pending transactions refresh on their own."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "For a full walk through every part of the result, see [How to read a transaction](guide:read-a-transaction)."
+        }
+      ]
+    },
+    {
+      "id": "statuses",
+      "heading": "What each status means",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Pending:** the network has the transaction but it isn't in a block yet. Nothing has happened so far.",
+            "**Success:** it is in a block and did what it was meant to do.",
+            "**Failed:** it is in a block, but the contract stopped it. Nothing it tried to do happened, but the network fee was still paid. See [Why did my transaction fail](guide:why-transaction-failed).",
+            "**Replaced:** the sender confirmed another transaction with the same number (the **nonce**), for example with a speed-up or cancel. The original can never confirm.",
+            "**Dropped:** the network no longer has the transaction and it isn't in any block, often because its fee was too low. Its nonce is still free, so the wallet may send it again."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The Transaction Checker only says a transaction was replaced or dropped when it has seen the evidence. If a hash isn't found at all, the transaction may not have been sent yet, may have been replaced or dropped, or may be on another network."
+        }
+      ]
+    },
+    {
+      "id": "confirmations",
+      "heading": "Confirmations",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Once a transaction is in a block, every new block added after it is one more **confirmation**. More confirmations mean the result is more settled. Exchanges often wait for a set number of confirmations before they credit a deposit, so a transaction can be successful on the blockchain and still not show in your exchange account for a little while."
+        }
+      ]
+    },
+    {
+      "id": "fees",
+      "heading": "Reading the fee",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The fee is the gas the transaction used times the gas price, paid in the network's own coin: ETH, BNB, POL and so on. The Transaction Checker shows what the transaction cost, and its Advanced view has the gas details."
+        },
+        {
+          "type": "p",
+          "text": "A failed transaction still pays for the work done before it stopped. While a transaction is pending, its final fee isn't known yet. [Gas fees explained](guide:gas-fees) covers base fee, priority fee and gas limit in detail."
+        }
+      ]
+    },
+    {
+      "id": "stuck",
+      "heading": "When a transaction stays pending",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A transaction usually waits because its fee is lower than what the network is taking right now. Your options are in the wallet that sent it:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Speed up:** sends the same transaction again with the same nonce and a higher fee. When that one confirms, the original is replaced.",
+            "**Cancel:** sends an empty transaction to yourself with the same nonce and a higher fee. If it confirms first, the original can never go through. The cancel itself costs a fee.",
+            "**Wait:** when the network gets quieter, the transaction may still confirm."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Later transactions from the same wallet on that network wait behind a stuck one, because each nonce must be used in order. Clearing the stuck one lets the rest go through."
+        },
+        {
+          "type": "warning",
+          "text": "Nobody else can speed up or cancel your transaction. Anyone who offers to \"unstick\" it for you and asks for your seed phrase, or to send coins first, is a scammer."
+        }
+      ]
+    },
+    {
+      "id": "wrong-network",
+      "heading": "Sent on the wrong network?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The same address works on every EVM network, so a transaction can succeed on one network while you look for it on another. The Transaction Checker shows which network the transaction is on. If the coins arrived at your address on a network your wallet doesn't show, add that network to your wallet and they will appear. If they went to an exchange deposit address on a network the exchange doesn't support, only the exchange's support team can help."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can someone steal from me with my transaction hash?",
+      "a": "No. A hash only identifies a transaction that is already public. It can't be used to sign or move anything."
+    },
+    {
+      "q": "My transaction succeeded but I don't see the tokens. Why?",
+      "a": "Check that your wallet is on the right network, then add the token by its contract address if your wallet doesn't list it. For exchange deposits, the exchange may still be waiting for confirmations."
+    },
+    {
+      "q": "Why did I pay a fee for a failed transaction?",
+      "a": "The network did the work up to the point the transaction failed, and that work is paid for."
+    },
+    {
+      "q": "How long does a transaction take?",
+      "a": "It depends on the network and on the fee compared to demand. Most confirm within a few blocks; one with a low fee on a busy network can wait much longer."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "title": "Bir tokenın sahipleri ve sahip yoğunlaşması nasıl görülür",
+  "seoTitle": "Token Sahipleri ve Yoğunlaşma Nasıl Görülür | CRYPY",
+  "description": "Bir tokenı kim, ne kadar tutuyor: yoğunlaşma neden önemli, en büyük sahipler, havuzlar ve yakım adresleri nasıl okunur, bir bloktaki tam liste nasıl alınır.",
+  "summary": "Bir tokenı kimin tuttuğunu, ne kadar yoğunlaştığını ve sayıların söyleyemediklerini öğrenin.",
+  "inShort": [
+    "Bir tokenın büyük kısmı birkaç cüzdandaysa, bunlardan herhangi biri satarak fiyatı çok oynatabilir.",
+    "Her büyük sahip bir kişi değildir: havuzlar, yakım adresleri, kilit sözleşmeleri ve borsalar etiketlenir.",
+    "Token sayfası en büyük sahiplerin payını gösterir; Sahip Anlık Görüntüsü seçtiğiniz bloktaki tüm sahipleri listeler."
+  ],
+  "sections": [
+    {
+      "id": "why",
+      "heading": "Sahip dağılımı neden önemli",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tüm token bakiyeleri herkese açıktır; herkes bir tokenın hangi adreslerde ve ne kadar bulunduğunu görebilir. Arzın nasıl dağıldığı, hiçbir grafiğin gösteremeyeceği bir şeyi söyler: fiyatı kimin oynatabileceğini."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Yoğunlaşma riski:** bir avuç cüzdan büyük bir pay tuttuğunda tek bir satış fiyatı çökertebilir ve diğer sahipler hiçbir şey yapamaz.",
+            "**Ekip ve balina cüzdanları:** sahibin, oluşturucunun veya diğer bilinmeyen cüzdanların büyük bakiyeleri daha yakından incelenmeye değer. Birçok rug pull, ekibin kendi büyük payını satmasıyla biter.",
+            "**İstenildiği an satılamayan arz:** bir likidite havuzundaki, yakım adresindeki veya kilit sözleşmesindeki tokenlar sahip sayılır, ancak hiçbir kişi onları dilediği zaman satamaz."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sahip verisi birçok işaretten yalnızca biridir. Onu [Bir tokenın dolandırıcılık olup olmadığını nasıl anlarsınız](guide:check-token-scam) rehberindeki diğer kontrollerle birlikte değerlendirin."
+        }
+      ]
+    },
+    {
+      "id": "addresses",
+      "heading": "Her sahip bir kişi değildir",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bir sahip listesindeki en büyük adresler çoğu zaman cüzdan bile değildir. CRYPY tanıyabildiklerini etiketler:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Likidite havuzu:** alım satımı mümkün kılan tokenlar. Havuzun LP tokenlarını tutan kişi onları çekebilir; bkz. [Likidite kilidi nedir](guide:liquidity-lock).",
+            "**Yakım adresi:** oraya gönderilen tokenlar sonsuza dek yok olur.",
+            "**Kilit sözleşmesi:** bir tarihe kadar kilitlenmiş tokenlar veya LP tokenları. Yalnızca o tarihe kadar korunurlar.",
+            "**Borsa cüzdanı:** birçok müşterinin coinlerini tutan tek bir adres.",
+            "**Tokenın kendisi, token sahibi ve token oluşturucu,** ayrıca diğer bilinen sözleşmeler."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Etiket bir adresin ne olduğunu söyler, iyi mi kötü mü olduğunu değil. Büyük ve bilinmeyen bir cüzdan yalnızca büyüktür."
+        }
+      ]
+    },
+    {
+      "id": "token-page",
+      "heading": "Token sayfasında en büyük sahipler",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tokenın sözleşme adresini [Token Güvenlik Tarayıcı](tool:token-security) aracına yapıştırın. Kontrollerinden biri, güvenlik verisi sağlayıcısı GoPlus'a göre yakım adresleri hariç **en büyük 10 sahibin** ne kadar tuttuğudur. Çok yüksek bir pay risk olarak görünür."
+        },
+        {
+          "type": "p",
+          "text": "Planınıza bağlı olarak token sayfası, tokenın transfer geçmişinden okunan ve tokenın kendisiyle doğrulanan **en büyük 20 sahibi** de listeleyebilir. İlk 10'un payı iki kez gösterilir: bir kez tüm sahiplerle, bir kez de havuzlar, yakım adresleri ve kilit sözleşmeleri hariç. Genellikle ikinci rakam daha işe yarar."
+        }
+      ]
+    },
+    {
+      "id": "snapshot",
+      "heading": "Bir bloktaki tüm sahipler: Sahip Anlık Görüntüsü",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[Sahip Anlık Görüntüsü](tool:holder-snapshot), seçtiğiniz andaki tüm token sahiplerini tokenın tam transfer geçmişinden hesaplar, ardından en büyük bakiyeleri o bloktaki tokenın kendi verileriyle karşılaştırır."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Ağı seçin ve tokenın sözleşme adresini yapıştırın.",
+            "Anı seçin: şimdi, UTC olarak bir tarih ve saat ya da bir blok numarası.",
+            "Sahip sayısını, ilk 10 ve ilk 50'nin payını ve en büyük sahipler listesini okuyun.",
+            "Filtrelerle sözleşmeleri, havuzları ve kilit sözleşmelerini veya yakım adreslerini gizleyin ve geriye kimin kaldığına bakın."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Araç ayrıca **balinaları** işaretler: her biri arzın %1'ini veya daha fazlasını tutan etiketsiz cüzdanlar. Bir airdrop veya ödül listesi için **airdrop listesi**, minimum bakiyenin üzerindeki sahipleri tutar ve sözleşmeleri, havuzları, kilit sözleşmelerini, yakım adreslerini ve borsa cüzdanlarını dışarıda bırakabilir."
+        },
+        {
+          "type": "p",
+          "text": "Sahip sayısı ve en büyük 50 sahip, planınıza bağlı günlük anlık görüntü sayısı içinde ücretsizdir. Tam liste, sahip grafikleri ve CSV, Excel ve JSON dışa aktarımları CRYPY Pro'ya dahildir ya da her 100 sahip için 1 tarama kredisi tutar. Geçmiş bir tarih veya bloktaki anlık görüntüler Pro'nun parçasıdır."
+        },
+        {
+          "type": "tip",
+          "text": "Bir airdrop göndermeden önce dışa aktarılan listeyi kendiniz kontrol edin. CRYPY tanıyabildiği adresleri işaretler, her sözleşmenin amacını değil; ayrıca sizin adınıza asla token göndermez."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Sahip verisinin söyleyemedikleri",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Borsalar birçok kişi adına tutar.** Bir borsa adresi en büyük sahiplerden biri olup binlerce müşteriye ait olabilir.",
+            "**Kilitli likiditenin kilidi açılır.** Bir kilit yalnızca bitiş tarihine kadar korur; yükseltilebilen bir kilit sözleşmesi de ancak işletmecisi kadar güvenilirdir.",
+            "**Bir kişi birçok cüzdan kullanabilir.** Büyük bir payı birçok adrese bölmek, yoğunlaşmayı olduğundan düşük gösterir.",
+            "**Çok yoğun işlem gören tokenlar tam liste için fazla büyüktür.** Sahip Anlık Görüntüsü en fazla 150.000 transferi olan tokenlarla çalışır; daha büyükleri için en büyük sahipleri gösterir.",
+            "**Bazı tokenlar kendi transferlerini izlemez.** Rebase ve yansıma (reflection) tokenları bakiyeleri transfer olmadan değiştirir; CRYPY tokenın kendi rakamını gösterir ve işaretler."
+          ]
+        },
+        {
+          "type": "warning",
+          "text": "Dağınık bir sahip listesi bir tokenı güvenilir yapmaz, yoğun bir liste de dolandırıcılığı kanıtlamaz. Sahip hâlâ ücretleri değiştirebilir, satışı engelleyebilir veya yeni token basabilir."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Yüksek yoğunlaşma neye denir?",
+      "a": "Sabit bir sınır yoktur. İlk 10'un havuzlar, yakım adresleri ve kilit sözleşmeleri hariç payına ve bu cüzdanların kime ait olduğuna bakın. Bilinmeyen veya ekip cüzdanlarındaki pay ne kadar büyükse, tek bir satış fiyatı o kadar çok oynatabilir."
+    },
+    {
+      "q": "Neden en büyük sahip likidite havuzu?",
+      "a": "Havuz, insanların alım ve satım yaptığı tokenları tutar. Bu normaldir; önemli olan bu likiditeyi kimin çekebileceğidir."
+    },
+    {
+      "q": "Sahipleri görmek için cüzdan gerekir mi?",
+      "a": "Sahip verisi herkese açık blokzincir verisidir. Günde kaç anlık görüntü alabileceğiniz planınıza bağlıdır; cüzdanla giriş yapmak ücretsizdir ve asla bir işlem değildir."
+    },
+    {
+      "q": "Rakamlar neden blok gezginiyle uyuşmuyor?",
+      "a": "Gezgin ve CRYPY farklı bloklarda okuyabilir, adresleri farklı etiketleyebilir veya rebase tokenlarını farklı ele alabilir. CRYPY anlık görüntünün alındığı bloğu gösterir."
+    }
+  ]
+}

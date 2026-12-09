@@ -1,0 +1,159 @@
+{
+  "title": "Como ver o status de uma transação pelo hash",
+  "seoTitle": "Como ver o status de uma transação pelo hash | CRYPY",
+  "description": "Encontre o hash da sua transação, veja se está pendente, confirmada, falhou, foi descartada ou substituída, entenda a taxa e o que fazer se ela travar.",
+  "summary": "Cole o hash, veja o que aconteceu e saiba o que fazer quando ela trava.",
+  "inShort": [
+    "Toda transação tem um hash: 0x seguido de 64 caracteres. É a identificação pública dela.",
+    "Uma transação fica pendente até entrar num bloco; aí ela dá certo ou falha.",
+    "Uma transação travada só pode ser acelerada ou cancelada pela carteira que a enviou."
+  ],
+  "sections": [
+    {
+      "id": "hash",
+      "heading": "O que é o hash de uma transação",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Quando você envia uma transação, a rede atribui a ela um **hash**: uma identificação única formada por 0x e 64 letras e números. Qualquer pessoa pode consultar uma transação pelo hash, porque as transações em blockchains públicas são públicas."
+        },
+        {
+          "type": "p",
+          "text": "Compartilhar um hash não coloca sua carteira em risco: ele só permite ver a transação, não alterá-la. Ele não é a mesma coisa que o endereço da sua carteira, que é mais curto (0x e 40 caracteres)."
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "heading": "Onde encontrar o hash",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**MetaMask:** abra a aba Atividade, toque na transação e copie o ID da transação ou abra-a no explorador de blocos.",
+            "**Trust Wallet e outras carteiras de celular:** abra a moeda ou o token, toque na transação no histórico e procure o hash ou um link para o explorador.",
+            "**Corretoras:** no histórico de saques, o saque costuma mostrar um TxID ou hash da transação depois de enviado.",
+            "**Apps:** depois que você confirma, muitos apps mostram um link para a transação. O hash é a parte longa desse link."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "heading": "Consulte no Verificador de transações",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Copie o hash da sua carteira, corretora ou app.",
+            "Cole no [Verificador de transações](tool:tx-checker). Não é preciso conectar carteira nem escolher rede: o CRYPY encontra a rede para você.",
+            "Leia o título: o que aconteceu (envio, swap, aprovação, falha…) e o resultado.",
+            "Se ainda estiver esperando, deixe a página aberta: transações pendentes se atualizam sozinhas."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Para entender cada parte do resultado, veja [Como ler uma transação](guide:read-a-transaction)."
+        }
+      ]
+    },
+    {
+      "id": "statuses",
+      "heading": "O que cada status significa",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Pendente:** a rede recebeu a transação, mas ela ainda não está num bloco. Nada aconteceu até agora.",
+            "**Sucesso:** está num bloco e fez o que devia fazer.",
+            "**Falhou:** está num bloco, mas o contrato a interrompeu. Nada do que ela tentou fazer aconteceu, mas a taxa de rede foi paga mesmo assim. Veja [Por que minha transação falhou](guide:why-transaction-failed).",
+            "**Substituída:** quem enviou confirmou outra transação com o mesmo número (o **nonce**), por exemplo ao acelerar ou cancelar. A original nunca mais pode ser confirmada.",
+            "**Descartada:** a rede não tem mais a transação e ela não está em nenhum bloco, muitas vezes porque a taxa era baixa demais. O nonce continua livre, então a carteira pode enviá-la de novo."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "O Verificador de transações só diz que uma transação foi substituída ou descartada quando viu a prova. Se um hash não for encontrado, a transação pode ainda não ter sido enviada, pode ter sido substituída ou descartada, ou pode estar em outra rede."
+        }
+      ]
+    },
+    {
+      "id": "confirmations",
+      "heading": "Confirmações",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Quando uma transação entra num bloco, cada novo bloco adicionado depois dele conta como mais uma **confirmação**. Quanto mais confirmações, mais definitivo é o resultado. As corretoras costumam esperar um número fixo de confirmações antes de creditar um depósito, então uma transação pode estar concluída na blockchain e ainda demorar um pouco para aparecer na sua conta da corretora."
+        }
+      ]
+    },
+    {
+      "id": "fees",
+      "heading": "Como entender a taxa",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A taxa é o gás que a transação usou multiplicado pelo preço do gás, paga na moeda própria da rede: ETH, BNB, POL e assim por diante. O Verificador de transações mostra quanto a transação custou, e a visão avançada traz os detalhes do gás."
+        },
+        {
+          "type": "p",
+          "text": "Uma transação que falhou ainda paga pelo trabalho feito antes de parar. Enquanto está pendente, a taxa final ainda não é conhecida. [Taxas de gás explicadas](guide:gas-fees) detalha a taxa base, a taxa de prioridade e o limite de gás."
+        }
+      ]
+    },
+    {
+      "id": "stuck",
+      "heading": "Quando a transação continua pendente",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Normalmente uma transação espera porque a taxa está abaixo do que a rede está aceitando no momento. As opções ficam na carteira que a enviou:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Acelerar:** envia a mesma transação de novo com o mesmo nonce e uma taxa maior. Quando essa for confirmada, a original é substituída.",
+            "**Cancelar:** envia uma transação vazia para você mesmo com o mesmo nonce e uma taxa maior. Se ela for confirmada primeiro, a original nunca mais passa. O cancelamento também custa uma taxa.",
+            "**Esperar:** quando a rede ficar mais tranquila, a transação ainda pode ser confirmada."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "As próximas transações da mesma carteira nessa rede ficam na fila atrás da travada, porque cada nonce precisa ser usado em ordem. Resolver a travada libera as outras."
+        },
+        {
+          "type": "warning",
+          "text": "Ninguém além de você pode acelerar ou cancelar sua transação. Quem se oferecer para \"destravá-la\" e pedir sua frase-semente, ou pedir que você envie moedas antes, é golpista."
+        }
+      ]
+    },
+    {
+      "id": "wrong-network",
+      "heading": "Enviou pela rede errada?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O mesmo endereço funciona em todas as redes EVM, então uma transação pode dar certo numa rede enquanto você procura por ela em outra. O Verificador de transações mostra em qual rede ela está. Se as moedas chegaram ao seu endereço numa rede que sua carteira não mostra, adicione essa rede à carteira e elas vão aparecer. Se foram para um endereço de depósito de corretora numa rede que a corretora não aceita, só o suporte da corretora pode ajudar."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Alguém pode me roubar com o hash da minha transação?",
+      "a": "Não. Um hash só identifica uma transação que já é pública. Ele não serve para assinar nem mover nada."
+    },
+    {
+      "q": "Minha transação deu certo, mas não vejo os tokens. Por quê?",
+      "a": "Confira se a carteira está na rede certa e, se ela não listar o token, adicione-o pelo endereço do contrato. Em depósitos em corretoras, a corretora pode ainda estar esperando confirmações."
+    },
+    {
+      "q": "Por que paguei taxa por uma transação que falhou?",
+      "a": "A rede fez o trabalho até o ponto em que a transação falhou, e esse trabalho é pago."
+    },
+    {
+      "q": "Quanto tempo leva uma transação?",
+      "a": "Depende da rede e da taxa em relação à demanda. A maioria é confirmada em poucos blocos; uma com taxa baixa numa rede congestionada pode esperar bem mais."
+    }
+  ]
+}
