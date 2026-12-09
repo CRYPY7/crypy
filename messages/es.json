@@ -436,7 +436,7 @@
         }
       ],
       "seoTitle": "Portafolio cripto para varias billeteras | CRYPY",
-      "seoDescription": "Sigue varias billeteras en una sola vista: valor total por cadena, billetera y token, con revisión de aprobaciones y tokens estafa. Sin registro; se guarda en tu navegador.",
+      "seoDescription": "Sigue varias billeteras en una vista: valor total por cadena, billetera y token, con revisión de aprobaciones y tokens estafa. Sin registro.",
       "h1": "Seguimiento de portafolio cripto"
     },
     "tx-checker": {
@@ -871,7 +871,7 @@
         }
       ],
       "seoTitle": "Calculadora de market cap y FDV de tokens | CRYPY",
-      "seoDescription": "Calcula la capitalización de mercado, la valoración totalmente diluida y el porcentaje circulante de un token con su suministro y precio. Exacta, en tu navegador.",
+      "seoDescription": "Calcula la capitalización de mercado, la valoración totalmente diluida y el porcentaje circulante de un token a partir de su suministro y precio.",
       "shortName": "Market cap y FDV"
     },
     "apy-calculator": {
@@ -1126,7 +1126,7 @@
           "a": "No. Todo se calcula en tu navegador."
         }
       ],
-      "seoTitle": "Calculadora de hash Keccak-256, selector de función y topic de evento | CRYPY",
+      "seoTitle": "Keccak-256, selector de función y topic de evento | CRYPY",
       "seoDescription": "Calcula hashes Keccak-256 y SHA-256, selectores de funciones de Solidity y topics de eventos en tu navegador. Pega texto, hex o una firma.",
       "shortName": "Keccak y selectores"
     },
@@ -1168,7 +1168,7 @@
           "a": "No. Todo funciona en tu navegador."
         }
       ],
-      "seoTitle": "Codificador y decodificador ABI: codifica llamadas y decodifica datos y logs | CRYPY",
+      "seoTitle": "Codificador y decodificador ABI: llamadas y logs | CRYPY",
       "seoDescription": "Valida la ABI de un contrato, codifica llamadas a funciones y decodifica datos de transacciones y logs de eventos con tu propia ABI. Gratis, en tu navegador.",
       "shortName": "Codificador ABI"
     },
@@ -1341,7 +1341,7 @@
           "a": "No. Todo se decodifica en tu navegador."
         }
       ],
-      "seoTitle": "Decodificador de transacciones en bruto (RLP, EIP-1559) | CRYPY",
+      "seoTitle": "Decodificador de transacciones RLP y EIP-1559 | CRYPY",
       "seoDescription": "Decodifica en tu navegador una transacción firmada de Ethereum: campos, comisiones, remitente y hash. También decodifica cualquier RLP. No se difunde nada.",
       "shortName": "Transacción en bruto"
     },
@@ -1379,7 +1379,7 @@
           "a": "No. Se lee y se procesa dentro de esta pestaña del navegador y nunca sale de tu ordenador. Archivos de hasta 1 GB."
         }
       ],
-      "seoTitle": "Comprobador de hash: verifica el SHA-256 de una descarga | CRYPY",
+      "seoTitle": "Comprobador de hash: verifica el SHA-256 | CRYPY",
       "seoDescription": "Comprueba una app de wallet o una descarga con su checksum SHA-256 publicado, en tu navegador. El archivo nunca se sube. También SHA-512 y SHA-1.",
       "shortName": "Hash de archivo"
     },
@@ -1417,7 +1417,7 @@
           "a": "La eliges tú. Las wallets y las webs de mempool sugieren tasas según la rapidez con que quieras la confirmación. CRYPY no la consulta."
         }
       ],
-      "seoTitle": "Calculadora de comisiones de Bitcoin: vBytes y sat/vB | CRYPY",
+      "seoTitle": "Calculadora de comisiones Bitcoin: vBytes y sat/vB | CRYPY",
       "seoDescription": "Estima el tamaño en vBytes de una transacción de Bitcoin y su comisión en sats y BTC a partir de entradas, salidas y tasa. SegWit y Taproot. En tu navegador.",
       "shortName": "Comisión Bitcoin"
     },
@@ -1455,8 +1455,8 @@
           "a": "No, nunca. La libreta solo acepta direcciones públicas y rechaza todo lo que parezca una frase de recuperación o una clave privada."
         }
       ],
-      "seoTitle": "Libreta de direcciones cripto: detecta el envenenamiento | CRYPY",
-      "seoDescription": "Guarda direcciones cripto de confianza en tu navegador y comprueba cualquier dirección con ellas para detectar estafas de direcciones parecidas. Nada sale de tu dispositivo.",
+      "seoTitle": "Libreta de direcciones cripto contra envenenamiento | CRYPY",
+      "seoDescription": "Guarda direcciones cripto de confianza en tu navegador y compara cualquier dirección con ellas para detectar estafas de direcciones parecidas.",
       "shortName": "Libreta de direcciones"
     },
     "profit-calculator": {
@@ -1876,7 +1876,7 @@
         }
       ],
       "seoTitle": "Creador de tokens: BEP-20 y ERC-20 sin programar | CRYPY",
-      "seoDescription": "Crea un token BEP-20 o ERC-20 con plantillas de código abierto, sin emisión oculta, listas negras ni interruptores de impuestos. Firmas una transacción desde tu billetera.",
+      "seoDescription": "Crea un token BEP-20 o ERC-20 con plantillas de código abierto, sin emisión oculta, listas negras ni interruptores de impuestos. Firmas una transacción.",
       "landing": {
         "feesTitle": "Cuánto cuesta",
         "feesText": "Una comisión que se paga en la misma transacción que crea tu token, más la comisión de red. Los miembros de CRYPY Pro pagan la mitad.",
@@ -2545,7 +2545,7 @@
       "cta": "Bloquear tokens",
       "notLive": "El Bloqueo de tokens y LP se abrirá cuando su contrato esté activo y probado en BNB Smart Chain y Ethereum. Mientras tanto, puedes leer cómo funciona y cuánto costará.",
       "seoTitle": "Bloqueo de tokens y LP: bloquea tokens y liquidez | CRYPY",
-      "seoDescription": "Bloquea tokens o tokens LP en BNB Smart Chain o Ethereum con fecha fija o desbloqueo gradual. Nunca hay desbloqueo anticipado, y cualquiera puede comprobarlo en una página pública.",
+      "seoDescription": "Bloquea tokens o tokens LP en BNB Smart Chain o Ethereum con fecha fija o desbloqueo gradual. Sin desbloqueo anticipado y con página pública.",
       "features": [
         "Bloquea cualquier token o los tokens LP de un pool de liquidez",
         "Desbloquea todo en una fecha, o poco a poco entre dos fechas",
@@ -2990,8 +2990,8 @@
       "input": "La dirección del token, las cantidades y una billetera que las tenga",
       "cta": "Gestionar liquidez",
       "notLive": "Añadir liquidez se abre junto con el Creador de tokens. Hasta entonces puedes leer cómo funciona.",
-      "seoTitle": "Añadir o retirar liquidez en PancakeSwap o Uniswap v2 | CRYPY",
-      "seoDescription": "Crea un pool, añade liquidez o retírala desde tu propia wallet: precios, participación y cantidades antes de firmar, solo aprobaciones exactas, sin comisión de CRYPY.",
+      "seoTitle": "Añadir o retirar liquidez en PancakeSwap y Uniswap | CRYPY",
+      "seoDescription": "Crea un pool, añade o retira liquidez desde tu wallet: precios, participación y cantidades antes de firmar, solo aprobaciones exactas, sin comisión de CRYPY.",
       "features": [
         "Crea un pool nuevo o añade a uno existente",
         "Precio inicial, valor de mercado y parte del pool antes de firmar",
@@ -3337,8 +3337,8 @@
           "a": "No. Todo se calcula en tu navegador."
         }
       ],
-      "seoTitle": "Predictor de direcciones de contrato (CREATE y CREATE2) | CRYPY",
-      "seoDescription": "Calcula la dirección de un contrato inteligente antes del despliegue a partir del desplegador y el nonce, o de una fábrica CREATE2, el salt y el init code. Funciona en tu navegador.",
+      "seoTitle": "Predictor de direcciones de contrato (CREATE2) | CRYPY",
+      "seoDescription": "Calcula la dirección de un contrato antes de desplegarlo, a partir del desplegador y el nonce, o de una fábrica CREATE2, el salt y el init code.",
       "shortName": "Predictor de direcciones"
     }
   },

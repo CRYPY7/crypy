@@ -342,8 +342,9 @@ The audit is in `docs/SEO-AUDIT.md`: a crawl of 390 pages of the production buil
   - The other sitemap tests read through `tests/e2e/sitemap-urls.ts`.
 
 **Not done:**
-- Lighthouse: the coordinator approved adding it, but the install was blocked by this machine's permission settings. The speed table uses Chromium's own measurements instead.
-- The 6 beta languages are still not indexed. That waits for the owner's decision.
+- Lighthouse: the install was blocked by this machine's permission settings and the owner didn't ask for it, so the speed table uses Chromium's own measurements.
+
+All 7 languages indexed (owner decision 2026-12-09, in the thread): es, pt-BR, ru, tr, vi and zh-CN are now "complete" in `src/i18n/locales.ts`. They are indexable, in the sitemap index and hreflang, and picked from the browser's language unless the visitor chose one (the NEXT_LOCALE cookie wins). About 60 titles and descriptions that were too long in those languages were shortened. The SEO test now checks every page in all 7 languages, with titles unique per language and Chinese measured by display width (at least 80, about 40 characters).
 
 Owner step: in Google Search Console and Bing Webmaster Tools, resubmit `https://crypy.org/sitemap.xml`, which is now a sitemap index.
 

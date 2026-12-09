@@ -25,13 +25,14 @@ export interface LocaleConfig {
 
 export const localeConfigs: Record<Locale, LocaleConfig> = {
   en: { code: "en", nativeName: "English", dir: "ltr", status: "complete" },
-  // Wave 1 (owner decision 2026-11-23: the biggest crypto markets first). "beta" keeps them out of search engines.
-  es: { code: "es", nativeName: "Español", dir: "ltr", status: "beta" },
-  "pt-BR": { code: "pt-BR", nativeName: "Português (Brasil)", dir: "ltr", status: "beta" },
-  "zh-CN": { code: "zh-CN", nativeName: "简体中文", dir: "ltr", status: "beta" },
-  ru: { code: "ru", nativeName: "Русский", dir: "ltr", status: "beta" },
-  tr: { code: "tr", nativeName: "Türkçe", dir: "ltr", status: "beta" },
-  vi: { code: "vi", nativeName: "Tiếng Việt", dir: "ltr", status: "beta" },
+  // Wave 1 (owner decision 2026-11-23: the biggest crypto markets first). Complete since 2026-12-09 (owner decision,
+  // task 9): indexed, in the sitemap and hreflang, and picked from the browser's language unless the visitor chose one.
+  es: { code: "es", nativeName: "Español", dir: "ltr", status: "complete" },
+  "pt-BR": { code: "pt-BR", nativeName: "Português (Brasil)", dir: "ltr", status: "complete" },
+  "zh-CN": { code: "zh-CN", nativeName: "简体中文", dir: "ltr", status: "complete" },
+  ru: { code: "ru", nativeName: "Русский", dir: "ltr", status: "complete" },
+  tr: { code: "tr", nativeName: "Türkçe", dir: "ltr", status: "complete" },
+  vi: { code: "vi", nativeName: "Tiếng Việt", dir: "ltr", status: "complete" },
   // Later (kept hidden; right-to-left support stays in place for Urdu and Arabic).
   ur: { code: "ur", nativeName: "اردو", dir: "rtl", status: "planned" },
   ar: { code: "ar", nativeName: "العربية", dir: "rtl", status: "planned" },

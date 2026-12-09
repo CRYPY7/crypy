@@ -99,6 +99,10 @@ Fine as is:
 
 No LCP or CLS problem was found: the largest paint is the first paint (server-rendered text), and nothing shifts. Total blocking time (300–480 ms with the 4x CPU slowdown) comes from React hydration of the shared shell; it is within the existing JavaScript budgets, and no change was made for it in this task.
 
+## Update: all 7 languages indexed
+
+The owner said yes on 2026-12-09. es, pt-BR, ru, tr, vi and zh-CN are now complete. They are indexed, listed in the sitemap index and hreflang, and auto-detected from the browser; a language the visitor picked still wins.
+
 ## Speed after the changes
 
 Same 10 pages, same mobile profile, median of 3 loads. LCP and TBT are in ms; transfer is in KB.

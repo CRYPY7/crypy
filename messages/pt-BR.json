@@ -436,7 +436,7 @@
         }
       ],
       "seoTitle": "Rastreador de portfólio cripto com várias carteiras | CRYPY",
-      "seoDescription": "Acompanhe várias carteiras em uma só tela: valor total por rede, carteira e token, com verificação de aprovações e tokens golpe. Sem cadastro; salvo no seu navegador.",
+      "seoDescription": "Acompanhe várias carteiras em uma tela: valor total por rede, carteira e token, com verificação de aprovações e tokens golpe. Sem cadastro; salvo no navegador.",
       "h1": "Rastreador de portfólio cripto"
     },
     "tx-checker": {
@@ -1126,7 +1126,7 @@
           "a": "Não. Tudo é calculado no seu navegador."
         }
       ],
-      "seoTitle": "Calculadora de hash Keccak-256, seletor de função e topic de evento | CRYPY",
+      "seoTitle": "Hash Keccak-256, seletor de função e topic de evento | CRYPY",
       "seoDescription": "Calcule hashes Keccak-256 e SHA-256, seletores de funções Solidity e topics de eventos no seu navegador. Cole texto, hex ou uma assinatura.",
       "shortName": "Keccak e seletores"
     },
@@ -1168,7 +1168,7 @@
           "a": "Não. Tudo funciona no seu navegador."
         }
       ],
-      "seoTitle": "Codificador e decodificador ABI: codifique chamadas e decodifique dados e logs | CRYPY",
+      "seoTitle": "Codificador e decodificador ABI: chamadas e logs | CRYPY",
       "seoDescription": "Valide a ABI de um contrato, codifique chamadas de função e decodifique dados de transações e logs de eventos com a sua própria ABI. Grátis, no seu navegador.",
       "shortName": "Codificador ABI"
     },
@@ -1303,7 +1303,7 @@
           "a": "Não. O assinante é calculado no seu navegador a partir da própria assinatura."
         }
       ],
-      "seoTitle": "Verificador de assinaturas: quem assinou esta mensagem? | CRYPY",
+      "seoTitle": "Verificador de assinaturas: quem assinou a mensagem? | CRYPY",
       "seoDescription": "Verifique no seu navegador uma mensagem assinada do Ethereum ou uma assinatura EIP-712: veja qual endereço assinou e se confere com o esperado.",
       "shortName": "Verificar assinatura"
     },
@@ -1379,7 +1379,7 @@
           "a": "Não. Ele é lido e processado dentro desta aba do navegador e nunca sai do seu computador. Arquivos de até 1 GB."
         }
       ],
-      "seoTitle": "Verificador de hash: confira o SHA-256 de um download | CRYPY",
+      "seoTitle": "Verificador de hash: confira o SHA-256 de um arquivo | CRYPY",
       "seoDescription": "Confira um app de carteira ou download com o checksum SHA-256 publicado, no seu navegador. O arquivo nunca é enviado. SHA-512 e SHA-1 também.",
       "shortName": "Hash de arquivo"
     },
@@ -1456,7 +1456,7 @@
         }
       ],
       "seoTitle": "Agenda de endereços cripto: detecte envenenamento | CRYPY",
-      "seoDescription": "Guarde endereços cripto confiáveis no seu navegador e confira qualquer endereço com eles para detectar golpes de endereços parecidos. Nada sai do seu dispositivo.",
+      "seoDescription": "Guarde endereços cripto confiáveis no navegador e confira qualquer endereço com eles para detectar golpes de endereços parecidos. Nada sai do seu dispositivo.",
       "shortName": "Agenda de endereços"
     },
     "profit-calculator": {
@@ -1705,7 +1705,7 @@
         }
       ],
       "seoTitle": "Adicionar BNB Chain, Base e Polygon à MetaMask | CRYPY",
-      "seoDescription": "Adicione BNB Chain, Base, Arbitrum, Polygon ou qualquer uma de mais de 2.000 redes EVM à MetaMask ou Trust Wallet, com nós RPC verificados e o ID da cadeia correto.",
+      "seoDescription": "Adicione BNB Chain, Base, Arbitrum, Polygon ou mais de 2.000 redes EVM à MetaMask ou Trust Wallet, com nós RPC verificados e o ID da cadeia correto.",
       "shortName": "Adicionar rede",
       "h1": "Adicionar rede à MetaMask"
     },
@@ -1876,7 +1876,7 @@
         }
       ],
       "seoTitle": "Criador de tokens: BEP-20 e ERC-20 sem código | CRYPY",
-      "seoDescription": "Crie um token BEP-20 ou ERC-20 a partir de modelos de código aberto, sem cunhagem, lista negra ou chaves de taxa ocultas. Você assina uma transação na sua própria carteira.",
+      "seoDescription": "Crie um token BEP-20 ou ERC-20 com modelos de código aberto, sem cunhagem, lista negra ou chaves de taxa ocultas. Você assina uma transação na sua carteira.",
       "landing": {
         "feesTitle": "Quanto custa",
         "feesText": "Uma taxa paga na mesma transação que cria seu token, mais a taxa de rede. Membros do CRYPY Pro pagam metade.",
@@ -2545,7 +2545,7 @@
       "cta": "Bloquear tokens",
       "notLive": "O Bloqueio de tokens e LP abre quando seu contrato estiver no ar e testado na BNB Smart Chain e na Ethereum. Até lá, você pode ler como ele funciona e quanto vai custar.",
       "seoTitle": "Bloqueio de tokens e LP: bloqueie tokens e liquidez | CRYPY",
-      "seoDescription": "Bloqueie tokens ou tokens LP na BNB Smart Chain ou na Ethereum com uma data fixa ou desbloqueio gradual. Nunca há desbloqueio antecipado, e há uma página pública que qualquer pessoa pode conferir.",
+      "seoDescription": "Bloqueie tokens ou tokens LP na BNB Smart Chain ou Ethereum com data fixa ou desbloqueio gradual. Sem desbloqueio antecipado, com página pública para conferir.",
       "features": [
         "Bloqueie qualquer token ou os tokens LP de um pool de liquidez",
         "Desbloqueie tudo em uma data, ou aos poucos entre duas datas",
@@ -2990,8 +2990,8 @@
       "input": "O endereço do token, as quantidades e uma carteira que as tenha",
       "cta": "Gerenciar liquidez",
       "notLive": "Adicionar liquidez abre junto com o Criador de tokens. Até lá, você pode ler como funciona.",
-      "seoTitle": "Adicionar ou retirar liquidez na PancakeSwap ou Uniswap v2 | CRYPY",
-      "seoDescription": "Crie um pool, adicione ou retire liquidez pela sua própria carteira: preços, participação e valores antes de assinar, apenas aprovações exatas, sem taxa da CRYPY.",
+      "seoTitle": "Adicionar ou retirar liquidez: PancakeSwap e Uniswap | CRYPY",
+      "seoDescription": "Crie um pool, adicione ou retire liquidez pela sua carteira: preços, participação e valores antes de assinar, apenas aprovações exatas, sem taxa da CRYPY.",
       "features": [
         "Crie um pool novo ou adicione a um existente",
         "Preço inicial, valor de mercado e parte do pool mostrados antes de assinar",
@@ -3338,7 +3338,7 @@
         }
       ],
       "seoTitle": "Previsor de endereço de contrato (CREATE e CREATE2) | CRYPY",
-      "seoDescription": "Preveja o endereço de um contrato inteligente antes da implantação a partir do implantador e do nonce, ou de uma fábrica CREATE2, do salt e do init code. Funciona no seu navegador.",
+      "seoDescription": "Preveja o endereço de um contrato antes da implantação a partir do implantador e do nonce, ou de uma fábrica CREATE2, do salt e do init code. No seu navegador.",
       "shortName": "Previsor de endereço"
     }
   },
@@ -3404,8 +3404,8 @@
         "Como a maioria dos sites, o servidor do CRYPY e a Cloudflare guardam registros técnicos (endereço IP, página pedida, horário e tipo de navegador) para manter o site seguro e funcionando, por exemplo para aplicar limites de requisições. Os registros do servidor do CRYPY são mantidos por cerca de duas semanas.",
         "O CRYPY não vende dados pessoais nem os compartilha com anunciantes."
       ],
-      "seoTitle": "Política de privacidade: o que o CRYPY guarda e nunca | CRYPY",
-      "seoDescription": "O que o CRYPY guarda, o que nunca coleta (frases-semente, chaves privadas), os cookies que usa e os serviços de dados blockchain que respondem às suas consultas."
+      "seoTitle": "Privacidade: o que o CRYPY guarda e nunca coleta | CRYPY",
+      "seoDescription": "O que o CRYPY guarda, o que nunca coleta (frases-semente, chaves privadas), os cookies que usa e os serviços de dados blockchain que respondem às consultas."
     },
     "terms": {
       "title": "Termos de uso",

@@ -436,7 +436,7 @@
         }
       ],
       "seoTitle": "Theo dõi danh mục crypto nhiều ví | CRYPY",
-      "seoDescription": "Theo dõi nhiều ví trong một màn hình: tổng giá trị theo mạng, ví và token, kèm kiểm tra phê duyệt và token lừa đảo. Không cần đăng ký; lưu trong trình duyệt của bạn.",
+      "seoDescription": "Theo dõi nhiều ví trong một màn hình: tổng giá trị theo mạng, ví và token, kèm kiểm tra phê duyệt và token lừa đảo. Không cần đăng ký; lưu trong trình duyệt.",
       "h1": "Theo dõi danh mục crypto"
     },
     "tx-checker": {
@@ -1126,7 +1126,7 @@
           "a": "Không. Mọi thứ được tính trong trình duyệt của bạn."
         }
       ],
-      "seoTitle": "Công cụ tính hash Keccak-256, bộ chọn hàm và topic sự kiện | CRYPY",
+      "seoTitle": "Hash Keccak-256, bộ chọn hàm và topic sự kiện | CRYPY",
       "seoDescription": "Tính hash Keccak-256 và SHA-256, bộ chọn hàm Solidity và topic sự kiện ngay trong trình duyệt. Dán văn bản, hex hoặc chữ ký.",
       "shortName": "Keccak và bộ chọn"
     },
@@ -1168,7 +1168,7 @@
           "a": "Không. Mọi thứ chạy trong trình duyệt của bạn."
         }
       ],
-      "seoTitle": "Bộ mã hóa và giải mã ABI: mã hóa lệnh gọi, giải mã dữ liệu và nhật ký | CRYPY",
+      "seoTitle": "Mã hóa và giải mã ABI: lệnh gọi, dữ liệu, nhật ký | CRYPY",
       "seoDescription": "Kiểm tra ABI hợp đồng, mã hóa lệnh gọi hàm, giải mã dữ liệu giao dịch và nhật ký sự kiện bằng ABI của chính bạn. Miễn phí, trong trình duyệt.",
       "shortName": "Mã hóa ABI"
     },
@@ -1210,7 +1210,7 @@
           "a": "Không. Việc chuyển đổi diễn ra trong trình duyệt của bạn."
         }
       ],
-      "seoTitle": "Chuyển đổi Base58, Base64 và hex (văn bản, Base64URL) | CRYPY",
+      "seoTitle": "Chuyển đổi Base58, Base64, Base64URL và hex | CRYPY",
       "seoDescription": "Chuyển đổi giữa Base58, Base64, Base64URL, hex và văn bản ngay trong trình duyệt. Hữu ích cho khóa, chữ ký và dữ liệu mã hóa của Solana.",
       "shortName": "Base58 và Base64",
       "about": {
@@ -2545,7 +2545,7 @@
       "cta": "Khóa token",
       "notLive": "Công cụ Khóa token và LP sẽ mở khi hợp đồng của nó đã hoạt động và được kiểm thử trên BNB Smart Chain và Ethereum. Trước đó, bạn có thể đọc cách hoạt động và chi phí dự kiến.",
       "seoTitle": "Khóa token và LP: khóa token và thanh khoản | CRYPY",
-      "seoDescription": "Khóa token hoặc token LP trên BNB Smart Chain hoặc Ethereum với ngày cố định hoặc mở khóa dần. Không bao giờ mở khóa sớm, và có trang công khai để bất kỳ ai cũng kiểm tra được.",
+      "seoDescription": "Khóa token hoặc token LP trên BNB Smart Chain hoặc Ethereum theo ngày cố định hoặc mở dần. Không bao giờ mở khóa sớm, có trang công khai ai cũng kiểm tra được.",
       "features": [
         "Khóa bất kỳ token nào hoặc token LP của một pool thanh khoản",
         "Mở khóa toàn bộ vào một ngày, hoặc mở dần giữa hai ngày",
@@ -2990,7 +2990,7 @@
       "input": "Địa chỉ token, số lượng và một ví đang giữ chúng",
       "cta": "Quản lý thanh khoản",
       "notLive": "Thêm thanh khoản sẽ mở cùng với Trình tạo token. Trong lúc chờ, bạn có thể đọc cách nó hoạt động.",
-      "seoTitle": "Thêm hoặc rút thanh khoản trên PancakeSwap hoặc Uniswap v2 | CRYPY",
+      "seoTitle": "Thêm hoặc rút thanh khoản PancakeSwap, Uniswap v2 | CRYPY",
       "seoDescription": "Tạo pool, thêm hoặc rút thanh khoản từ ví của bạn: giá, tỷ lệ trong pool và số lượng hiện trước khi ký, chỉ phê duyệt đúng số lượng, CRYPY không thu phí.",
       "features": [
         "Tạo pool mới hoặc thêm vào pool có sẵn",
@@ -3404,7 +3404,7 @@
         "Như hầu hết các trang web, máy chủ CRYPY và Cloudflare giữ nhật ký kỹ thuật (địa chỉ IP, trang được yêu cầu, thời gian và loại trình duyệt) để giữ trang an toàn và hoạt động, ví dụ để áp giới hạn yêu cầu. Nhật ký của máy chủ CRYPY được giữ khoảng hai tuần.",
         "CRYPY không bán dữ liệu cá nhân và không chia sẻ với nhà quảng cáo."
       ],
-      "seoTitle": "Chính sách quyền riêng tư: CRYPY lưu gì, không thu gì | CRYPY",
+      "seoTitle": "Quyền riêng tư: CRYPY lưu gì và không thu thập gì | CRYPY",
       "seoDescription": "CRYPY lưu những gì, không bao giờ thu thập gì (cụm từ khôi phục, khóa riêng), cookie được dùng và các dịch vụ dữ liệu blockchain trả lời tra cứu của bạn."
     },
     "terms": {
@@ -3419,7 +3419,7 @@
         "CRYPY được cung cấp nguyên trạng, không có bảo đảm. Trong phạm vi pháp luật cho phép, CRYPY không chịu trách nhiệm cho tổn thất do sử dụng trang hoặc dựa vào kết quả của trang."
       ],
       "seoTitle": "Điều khoản sử dụng công cụ blockchain miễn phí CRYPY | CRYPY",
-      "seoDescription": "Quy tắc sử dụng các công cụ blockchain miễn phí của CRYPY: dịch vụ không lưu ký làm gì, không cam kết gì, các tính năng trả phí hoạt động ra sao và phần của bạn."
+      "seoDescription": "Quy tắc dùng các công cụ blockchain miễn phí của CRYPY: dịch vụ không lưu ký làm gì, không cam kết gì, tính năng trả phí hoạt động ra sao và phần của bạn."
     },
     "risk": {
       "title": "Công bố rủi ro",

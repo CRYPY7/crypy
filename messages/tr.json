@@ -436,7 +436,7 @@
         }
       ],
       "seoTitle": "Çoklu Cüzdan Kripto Portföy Takipçisi | CRYPY",
-      "seoDescription": "Birden çok cüzdanı tek ekranda takip edin: ağa, cüzdana ve tokena göre toplam değer, onay ve dolandırıcı token kontrolleriyle. Kayıt yok; tarayıcınızda saklanır.",
+      "seoDescription": "Birden çok cüzdanı tek ekranda takip edin: ağa, cüzdana ve tokena göre toplam değer, onay ve dolandırıcı token kontrolleriyle. Kayıt yok; tarayıcıda saklanır.",
       "h1": "Kripto Portföy Takipçisi"
     },
     "tx-checker": {
@@ -610,7 +610,7 @@
         }
       ],
       "seoTitle": "Tam Wei, Gwei ve ETH Dönüştürücü | CRYPY",
-      "seoDescription": "wei, gwei, ETH ve BNB'yi kesin olarak çevirin; token miktarlarını herhangi bir ondalık sayısı (6, 8, 18…) için temel birimlere dönüştürün. Tarayıcınızda çalışır.",
+      "seoDescription": "wei, gwei, ETH ve BNB'yi kesin olarak çevirin; token miktarlarını her ondalık sayısı (6, 8, 18…) için temel birimlere dönüştürün. Tarayıcınızda çalışır.",
       "h1": "Wei, Gwei ve Ether Dönüştürücü"
     },
     "hex-converter": {
@@ -871,7 +871,7 @@
         }
       ],
       "seoTitle": "Token piyasa değeri ve FDV hesaplayıcısı | CRYPY",
-      "seoDescription": "Bir tokenın arzından ve fiyatından piyasa değerini, tamamen seyreltilmiş değerlemesini ve dolaşım oranını hesaplayın. Kesin, tarayıcınızda; hiçbir şey gönderilmez.",
+      "seoDescription": "Bir tokenın arzından ve fiyatından piyasa değerini, tamamen seyreltilmiş değerlemesini ve dolaşım oranını hesaplayın. Kesin sonuç, tarayıcınızda.",
       "shortName": "Piyasa değeri ve FDV"
     },
     "apy-calculator": {
@@ -956,7 +956,7 @@
         }
       ],
       "seoTitle": "Kripto LTV ve tasfiye fiyatı hesaplayıcısı | CRYPY",
-      "seoDescription": "Teminat, fiyat ve borçtan bir kripto kredisinin LTV'sini, sağlık faktörünü, borç alma payını ve tasfiye fiyatını hesaplayın. Tarayıcınızda; hiçbir şey gönderilmez."
+      "seoDescription": "Teminat, fiyat ve borçtan bir kripto kredisinin LTV'sini, sağlık faktörünü, borç alma payını ve tasfiye fiyatını hesaplayın. Tarayıcınızda çalışır."
     },
     "impermanent-loss": {
       "name": "Geçici kayıp hesaplayıcısı",
@@ -1126,7 +1126,7 @@
           "a": "Hayır. Her şey tarayıcınızda hesaplanır."
         }
       ],
-      "seoTitle": "Keccak-256 Hash, Fonksiyon Seçici ve Olay Topic Hesaplayıcı | CRYPY",
+      "seoTitle": "Keccak-256 Hash, Fonksiyon Seçici ve Olay Topic | CRYPY",
       "seoDescription": "Keccak-256 ve SHA-256 hash'lerini, Solidity fonksiyon seçicilerini ve olay topic'lerini tarayıcınızda hesaplayın. Metin, hex veya imza yapıştırın.",
       "shortName": "Keccak ve Seçiciler"
     },
@@ -1168,7 +1168,7 @@
           "a": "Hayır. Her şey tarayıcınızda çalışır."
         }
       ],
-      "seoTitle": "ABI Kodlayıcı ve Çözücü: Çağrıları Kodlayın, Veriyi ve Kayıtları Çözün | CRYPY",
+      "seoTitle": "ABI Kodlayıcı ve Çözücü: Çağrılar ve Kayıtlar | CRYPY",
       "seoDescription": "Bir sözleşme ABI'sini doğrulayın, fonksiyon çağrılarını kodlayın, işlem çağrı verisini ve olay kayıtlarını kendi ABI'nizle çözün. Ücretsiz, tarayıcınızda.",
       "shortName": "ABI Kodlayıcı"
     },
@@ -1379,7 +1379,7 @@
           "a": "Hayır. Bu tarayıcı sekmesinde okunur ve hash'i hesaplanır, bilgisayarınızdan asla çıkmaz. 1 GB'a kadar dosyalar."
         }
       ],
-      "seoTitle": "Dosya Hash Kontrolü: İndirmenin SHA-256'sını Doğrulayın | CRYPY",
+      "seoTitle": "Dosya Hash Kontrolü: SHA-256 Doğrulama | CRYPY",
       "seoDescription": "Bir cüzdan uygulamasını veya indirmeyi yayınlanan SHA-256 sağlama toplamıyla tarayıcınızda karşılaştırın. Dosya asla yüklenmez. SHA-512 ve SHA-1 de.",
       "shortName": "Dosya Hash"
     },
@@ -1705,7 +1705,7 @@
         }
       ],
       "seoTitle": "BNB Chain, Base, Polygon'u MetaMask'e Ekle | CRYPY",
-      "seoDescription": "BNB Chain, Base, Arbitrum, Polygon veya 2.000'den fazla EVM ağından herhangi birini kontrol edilmiş RPC düğümleri ve doğru zincir kimliğiyle MetaMask veya Trust Wallet'a ekleyin.",
+      "seoDescription": "BNB Chain, Base, Arbitrum, Polygon veya 2.000'den fazla EVM ağını kontrol edilmiş RPC düğümleri ve doğru zincir kimliğiyle MetaMask veya Trust Wallet'a ekleyin.",
       "shortName": "Ağ Ekle",
       "h1": "MetaMask'e Ağ Ekle"
     },
@@ -1876,7 +1876,7 @@
         }
       ],
       "seoTitle": "Token Oluşturucu: Kod Yazmadan BEP-20 ve ERC-20 | CRYPY",
-      "seoDescription": "Gizli basım, kara liste veya vergi anahtarı olmayan açık kaynak şablonlardan bir BEP-20 veya ERC-20 token oluşturun. Kendi cüzdanınızdan tek bir işlem imzalarsınız.",
+      "seoDescription": "Gizli basım, kara liste veya vergi anahtarı olmayan açık kaynak şablonlardan BEP-20 veya ERC-20 token oluşturun. Kendi cüzdanınızdan tek bir işlem imzalarsınız.",
       "landing": {
         "feesTitle": "Maliyeti ne kadar",
         "feesText": "Tokenınızı oluşturan aynı işlemde ödenen tek bir ücret, artı ağ ücreti. CRYPY Pro üyeleri yarısını öder.",
@@ -2545,7 +2545,7 @@
       "cta": "Token kilitle",
       "notLive": "Token ve LP Kilidi, sözleşmesi BNB Smart Chain ve Ethereum üzerinde yayında olup test edildiğinde açılır. O zamana kadar nasıl çalıştığını ve ne kadar tutacağını okuyabilirsiniz.",
       "seoTitle": "Token ve LP Kilidi: Token ve Likidite Kilitleyin | CRYPY",
-      "seoDescription": "BNB Smart Chain veya Ethereum üzerinde tokenları veya LP tokenlarını sabit bir tarihle ya da kademeli açılmayla kilitleyin. Asla erken kilit açma yok ve herkesin kontrol edebileceği herkese açık bir sayfa.",
+      "seoDescription": "BNB Smart Chain veya Ethereum'da tokenları ya da LP tokenlarını sabit tarihe veya kademeli açılmaya kilitleyin. Erken açma yok, açık kontrol sayfası var.",
       "features": [
         "Herhangi bir tokenı veya bir likidite havuzunun LP tokenlarını kilitleyin",
         "Her şeyin kilidini tek bir tarihte veya iki tarih arasında kademeli olarak açın",
@@ -2990,8 +2990,8 @@
       "input": "Tokenın adresi, miktarlar ve bunları tutan bir cüzdan",
       "cta": "Likiditeyi yönet",
       "notLive": "Likidite Ekle, Token Oluşturucu ile birlikte açılır. O zamana kadar nasıl çalıştığını okuyabilirsiniz.",
-      "seoTitle": "PancakeSwap veya Uniswap v2'de Likidite Ekle veya Çek | CRYPY",
-      "seoDescription": "Kendi cüzdanınızdan havuz oluşturun, likidite ekleyin veya çekin: fiyatlar, havuz payı ve miktarlar imzadan önce gösterilir, yalnızca tam onaylar, CRYPY ücreti yok.",
+      "seoTitle": "PancakeSwap ve Uniswap v2'de Likidite Ekle veya Çek | CRYPY",
+      "seoDescription": "Kendi cüzdanınızdan havuz oluşturun, likidite ekleyin veya çekin: fiyatlar, havuz payı ve miktarlar imzadan önce görünür, tam onaylar, CRYPY ücreti yok.",
       "features": [
         "Yeni bir havuz oluşturun veya mevcut bir havuza ekleyin",
         "Başlangıç fiyatı, piyasa değeri ve havuz payı imzalamadan önce gösterilir",
@@ -3418,7 +3418,7 @@
         "Ücretli özellikler: CRYPY Pro ve tarama kredileri kendi cüzdanınızdan kriptoyla, doğrudan Pro sayfasında gösterilen CRYPY cüzdanına ödenir ve ödeme blokzincirde onaylandığında başlar. Pro otomatik olarak yenilenmez. Blokzincirdeki ödemeler otomatik olarak geri alınamaz; eksik ya da tutarın süresi dolduktan sonra ulaşan bir ödeme değeri kadar hesaba eklenir. Tüm güvenlik kontrolleri ücretsiz kalır ve ödeme yapmak bir kontrolün sonucunu asla değiştirmez.",
         "CRYPY olduğu gibi, hiçbir garanti olmaksızın sunulur. Yasanın izin verdiği ölçüde CRYPY, siteyi kullanmaktan veya sonuçlarına güvenmekten doğan kayıplardan sorumlu değildir."
       ],
-      "seoTitle": "CRYPY ücretsiz blokzincir araçları kullanım koşulları | CRYPY",
+      "seoTitle": "CRYPY blokzincir araçları kullanım koşulları | CRYPY",
       "seoDescription": "CRYPY'nin ücretsiz blokzincir araçlarını kullanma kuralları: emanetçi olmayan hizmetin ne yaptığı, neyi vaat etmediği ve ücretli özelliklerin nasıl çalıştığı."
     },
     "risk": {
@@ -3430,7 +3430,7 @@
         "Dolandırıcılar gerçeklerini taklit eden tokenlar ve adresler oluşturur. Bir şey göndermeden önce adresin tamamını her zaman kontrol edin.",
         "CRYPY'deki hiçbir şey finansal, hukuki veya vergi tavsiyesi değildir. Her zaman kendi araştırmanızı yapın."
       ],
-      "seoTitle": "Kripto risk bildirimi: güvenlik kontrollerinin sınırı | CRYPY",
+      "seoTitle": "Kripto risk bildirimi: kontrollerin sınırları | CRYPY",
       "seoDescription": "Kripto riskleri ve hiçbir güvenlik kontrolünün bir token, sözleşme veya cüzdanın güvenli olduğunu kanıtlayamamasının nedeni. Bir sonuca güvenmeden önce okuyun."
     }
   },
@@ -8079,7 +8079,7 @@
       "credit": "CRYPY dışındaki ağlar herkese açık zincir listesinden (MIT lisansı) alınmıştır, {date} tarihli kopya:",
       "page": {
         "seoTitle": "{name} ağını MetaMask'e ekle (zincir kimliği {id}) | CRYPY",
-        "seoDescription": "{name} ağını MetaMask, Trust Wallet veya başka bir cüzdana ekleyin: zincir kimliği {id}, {symbol}, eklemeden önce kontrol edilen RPC düğümleri ve resmi gezgin.",
+        "seoDescription": "{name} ağını MetaMask, Trust Wallet veya başka bir cüzdana ekleyin: zincir kimliği {id}, {symbol}, önceden kontrol edilen RPC düğümleri ve resmi gezgin.",
         "title": "{name} ağını cüzdanınıza ekleyin",
         "intro": "Zincir kimliği {id} · {symbol}. Her RPC düğümü eklenmeden önce kontrol edilir; cüzdanınız onay ister.",
         "howTitle": "{name} nasıl eklenir",

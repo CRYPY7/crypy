@@ -10,7 +10,7 @@ import { sitemapPaths } from "./sitemap-urls";
 // Search titles: long enough to say what the page is, short enough not to be cut in results (~60 characters).
 const TITLE = { min: 15, max: 60 };
 // Descriptions: Google shows about 150–160 characters. Legal pages may be shorter.
-const DESCRIPTION = { min: 110, max: 160, legalMin: 70 };
+const DESCRIPTION = { min: 110, max: 160, legalMin: 70, cjkMin: 80 };
 
 test.describe("search engine readiness", () => {
   // The same HTML is served to every screen size: one run is enough.
@@ -38,10 +38,12 @@ test.describe("search engine readiness", () => {
       const h1s = html.match(/<h1[\s>]/g)?.length ?? 0;
       const legal = path.includes("/legal/");
 
-      if (title.length < TITLE.min || title.length > TITLE.max) problems.push(`${path}: title ${title.length} chars`);
-      const min = legal ? DESCRIPTION.legalMin : DESCRIPTION.min;
-      if (description.length < min || description.length > DESCRIPTION.max)
-        problems.push(`${path}: description ${description.length} chars`);
+      if (width(title) < TITLE.min || width(title) > TITLE.max) problems.push(`${path}: title ${width(title)} chars`);
+      // Chinese says more per character: 40+ characters (80 by width) is a full description there.
+      const chinese = path.startsWith("/zh-CN/");
+      const min = legal ? DESCRIPTION.legalMin : chinese ? DESCRIPTION.cjkMin : DESCRIPTION.min;
+      if (width(description) < min || width(description) > DESCRIPTION.max)
+        problems.push(`${path}: description ${width(description)} chars`);
       if (h1s !== 1) problems.push(`${path}: ${h1s} H1 headings`);
       if (!canonical || new URL(canonical, "http://x").pathname !== path)
         problems.push(`${path}: canonical ${canonical}`);
@@ -50,7 +52,8 @@ test.describe("search engine readiness", () => {
       const hreflangs = [...html.matchAll(/<link rel="alternate" hrefLang="([^"]+)"/g)].map((m) => m[1]);
       if (!hreflangs.includes("x-default") || !hreflangs.includes("en"))
         problems.push(`${path}: hreflang ${hreflangs.join(",") || "missing"}`);
-      if (path !== "/en" && !html.includes('"@type":"BreadcrumbList"')) problems.push(`${path}: no BreadcrumbList`);
+      if (!/^\/[^/]+$/.test(path) && !html.includes('"@type":"BreadcrumbList"'))
+        problems.push(`${path}: no BreadcrumbList`);
       for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
         try {
           JSON.parse(json);
@@ -58,9 +61,11 @@ test.describe("search engine readiness", () => {
           problems.push(`${path}: structured data isn't valid JSON`);
         }
       }
-      const previous = titles.get(title);
+      // Titles must be unique within a language (the same brand name may appear in two languages).
+      const key = `${path.split("/")[1]} ${title}`;
+      const previous = titles.get(key);
       if (previous) problems.push(`${path}: same title as ${previous}`);
-      titles.set(title, path);
+      titles.set(key, path);
     }
     expect(problems).toEqual([]);
   });
@@ -122,6 +127,11 @@ test.describe("search engine readiness", () => {
     expect(await (await request.get(`/${key}`)).text()).toBe(key!.replace(".txt", ""));
   });
 });
+
+/** Display width as search results show it: Chinese characters take about two Latin characters' room. */
+function width(text: string) {
+  return text.length + (text.match(/[　-鿿＀-￯]/g)?.length ?? 0);
+}
 
 function decode(text: string) {
   return text
