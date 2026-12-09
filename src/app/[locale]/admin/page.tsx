@@ -19,6 +19,7 @@ import { adminAccessFromCookies } from "@/server/admin/auth";
 import { adminPayments } from "@/server/payments/admin";
 import { adminHealth } from "@/server/health/admin";
 import { readTime } from "@/server/health/runner";
+import { contractReaderMetrics } from "@/server/contracts/metrics";
 import { outcomesSince } from "@/server/outcomes/store";
 import { publicUpdates } from "@/server/services/status-updates";
 
@@ -97,12 +98,13 @@ const groups: CheckGroup[] = ["website", "chain", "tool", "alerts", "data", "ser
 async function Dashboard({ locale, address, show }: { locale: Locale; address: string; show?: string }) {
   const t = await getTranslations();
   const now = readTime();
-  const [health, updates, day, week, pay] = await Promise.all([
+  const [health, updates, day, week, pay, contractUse] = await Promise.all([
     adminHealth(now),
     publicUpdates(now),
     outcomesSince(now - 86_400_000).catch(() => []),
     outcomesSince(now - 7 * 86_400_000).catch(() => []),
     adminPayments({ now }).catch(() => null),
+    contractReaderMetrics(7, new Date(now)).catch(() => []),
   ]);
   const weekOf = (tool: string) => week.find((w) => w.tool === tool);
   const n = numberFormat(locale);
@@ -325,6 +327,49 @@ async function Dashboard({ locale, address, show }: { locale: Locale; address: s
                 <tr className="border-t">
                   <td colSpan={9} className="px-4 py-4 text-muted-foreground">
                     {t("admin.outcomes.none")}
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="contract-reader" aria-labelledby="contract-reader-title" className={cn(card, "overflow-hidden")}>
+        <div className="px-4 py-4">
+          <h2 id="contract-reader-title" className="text-lg font-semibold">
+            {t("admin.contractReader.title")}
+          </h2>
+          <p className="text-sm text-muted-foreground">{t("admin.contractReader.sub")}</p>
+        </div>
+        <div className="overflow-x-auto" tabIndex={0} role="group" aria-labelledby="contract-reader-title">
+          <table className="w-full text-sm" data-testid="contract-reader-use">
+            <thead>
+              <tr className="text-start text-xs tracking-wide text-muted-foreground uppercase">
+                {(["day", "chain", "load", "read", "past", "events"] as const).map((col) => (
+                  <th key={col} scope="col" className="px-4 py-2 text-start font-semibold">
+                    {t(`admin.contractReader.cols.${col}`)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {contractUse.map((row) => (
+                <tr key={`${row.day}-${row.chain}`} className="border-t">
+                  <td className="px-4 py-2 tabular-nums">{row.day}</td>
+                  <th scope="row" className="px-4 py-2 text-start font-medium">
+                    {t.has(`chains.${row.chain}`) ? t(`chains.${row.chain}`) : row.chain}
+                  </th>
+                  <td className="px-4 py-2 tabular-nums">{n.format(row.load)}</td>
+                  <td className="px-4 py-2 tabular-nums">{n.format(row.read)}</td>
+                  <td className="px-4 py-2 tabular-nums">{n.format(row.past)}</td>
+                  <td className="px-4 py-2 tabular-nums">{n.format(row.events)}</td>
+                </tr>
+              ))}
+              {contractUse.length === 0 && (
+                <tr className="border-t">
+                  <td colSpan={6} className="px-4 py-4 text-muted-foreground">
+                    {t("admin.contractReader.none")}
                   </td>
                 </tr>
               )}

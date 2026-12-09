@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getChain } from "@/config/chains";
 import { classifyDone } from "@/lib/outcomes/classify";
 import { contractAbi } from "@/server/contracts/abi";
+import { countContractUse } from "@/server/contracts/metrics";
 import { getEvmClient } from "@/server/chains/evm/providers";
 import { fail, ok } from "@/server/http/response";
 import { observe } from "@/server/outcomes/record";
@@ -42,6 +43,8 @@ export async function GET(request: NextRequest) {
       },
       classifyDone,
     );
+    // The Contract Reader's loads (full=1), for the admin's daily use table; the decoder's lookups aren't counted.
+    if (parsed.data.full === "1") countContractUse("load", chain.key);
     return ok({ chain: chain.key, address, ...result }, { sources: ["sourcify", "etherscan", "rpc"] });
   } catch {
     return fail("UPSTREAM_UNAVAILABLE");

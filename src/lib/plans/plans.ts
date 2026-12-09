@@ -45,7 +45,15 @@ export interface Limits {
   /** Token page, Market tab (F-105): pools listed per design (Uniswap v4, Curve, Balancer). */
   morePools: number;
   /** Daily caps of single lookups that read the blockchain or a data service. */
+  /**
+   * Contract Reader reads a person starts (owner decision 2026-12-08: 10 visitors, 25 signed in, Pro no cap). Loading a
+   * contract and the no-input reads made when it opens don't count.
+   */
   contractReadsPerDay: number;
+  /** Contract Reader: reads at a past block or date (archive node, Alchemy Pay As You Go), per UTC day. Pro only. */
+  pastReadsPerDay: number;
+  /** Contract Reader, Events tab: any block range, address filter and CSV (others: newest 50 of the last 5,000 blocks). */
+  fullContractEvents: boolean;
   blockLookupsPerDay: number;
   siteChecksPerDay: number;
   txPreviewsPerDay: number;
@@ -128,7 +136,9 @@ export const LIMITS: Record<Tier, Limits> = {
     topHolders: 20,
     largeTransfers: 5,
     morePools: 3,
-    contractReadsPerDay: 3,
+    contractReadsPerDay: 10,
+    pastReadsPerDay: 0,
+    fullContractEvents: false,
     blockLookupsPerDay: 3,
     siteChecksPerDay: 5,
     txPreviewsPerDay: 2,
@@ -167,7 +177,9 @@ export const LIMITS: Record<Tier, Limits> = {
     topHolders: 20,
     largeTransfers: 5,
     morePools: 3,
-    contractReadsPerDay: 10,
+    contractReadsPerDay: 25,
+    pastReadsPerDay: 0,
+    fullContractEvents: false,
     blockLookupsPerDay: 10,
     siteChecksPerDay: 20,
     txPreviewsPerDay: 5,
@@ -207,6 +219,8 @@ export const LIMITS: Record<Tier, Limits> = {
     largeTransfers: 20,
     morePools: 10,
     contractReadsPerDay: Infinity,
+    pastReadsPerDay: 200,
+    fullContractEvents: true,
     blockLookupsPerDay: Infinity,
     siteChecksPerDay: Infinity,
     txPreviewsPerDay: Infinity,
