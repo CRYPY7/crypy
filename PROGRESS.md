@@ -176,6 +176,45 @@ Results:
 
 Not tested live: a contract verified on BscScan only. This machine has no Etherscan key, so the explorer path shows "unknown" here; it is covered by unit tests and works with the server key.
 
+**Contract Reader Step 3, write from your wallet, 2026-12-09 (branch next-features, local only, not pushed; approved design):**
+- `2c05ff9`: the rules.
+  - Risk chips: Normal, Gives access (approve, setApprovalForAll, permit), Can't be undone (ownership, upgrades, roles, diamondCut).
+  - Amounts are typed in token units, and the raw value is shown. A comma is refused, so "0,01" can never send 100 times more.
+  - Calldata comes only from the ABI encoder.
+  - Custom errors are decoded from the ABI.
+- `e45cfae`: the server.
+  - Access check: Owner only, or Needs a role. It comes from the verified source plus owner()/hasRole and read-only test calls, and is cached for 5 minutes.
+  - Test API:
+    - eth_call, estimateGas and eth_simulateV1 balance changes; totalSupply for approvals;
+    - red warnings: unverified, flagged, or created less than 24 h ago.
+  - Tests are capped at 25 a day for Free, unlimited for Pro. The send itself is never limited, and there is no CRYPY fee.
+  - New admin column for write tests.
+  - Metered rotation only: no paid API.
+- `92586d2`: wallet runner. It sends only the tested transaction: it rebuilds and compares the calldata and runs a last eth_call. It switches the network when needed. It waits 90 s, with "Check again". A rejection goes back to the review.
+- `89b9211`: Write tab and review dialog, in 7 languages.
+  - The review opens only after a passing test.
+  - Risky calls need a tick: final calls, unlimited or whole-supply approvals, approval for all.
+  - A test older than 30 s is re-run, and the transaction is sent only if nothing changed.
+  - Shared links never fill in a write or open the dialog.
+- `a852a1b`: tests.
+  - Unit tests: risk, amounts, ticks, revert decoding, access gates, the calldata check, and the share-link rule.
+  - Fork e2e, 7 of 7 pass: a tax-token transfer, limited and unlimited approve, a revert that blocks the send, a payable value, Owner only on USDT, renounceOwnership, and the wrong network then switch.
+  - e2e: a shared link never fills a write, and an axe check of the Write tab.
+- Security review of the diff: no breach of the required properties. Fixed:
+  - comma decimals;
+  - re-test must equal what was reviewed;
+  - browser-clock freshness;
+  - access-check cost (cache, fewer probes);
+  - contract text through sanitizeTokenText;
+  - grantRole and the whole-supply approvals.
+  Left as is: "Max" on a payable value fills the whole balance, so the wallet reports too little for gas.
+
+Results:
+- Unit: 1432 passed, 178 skipped.
+- e2e (contract reader, wallet-safety-2, foundation, a11y, mobile-390): 201 passed, 1 skipped.
+- Fork: 7 passed.
+- Typecheck, lint and build are clean. CSS is 84,478 bytes.
+
 **Still for the owner:** the pause rehearsal and the first real use. (The deployer's leftover 0.0092903 BNB went back to the owner's wallet: `0x8c9f4f950e5bf3ada6a821f803333357386e8b8fbda4ea3aff41f1b8733ca5e0`, block 138206696; the deployer holds 0.) The
 "Mainnet deployments" section of `contracts/token-creator/README.md` (launch plan section 6) is not written here:
 `contracts/` is outside this work.
