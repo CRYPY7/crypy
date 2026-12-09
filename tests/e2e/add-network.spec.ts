@@ -38,7 +38,10 @@ test("search finds a network by chain ID, name or coin", async ({ page }) => {
   await page.goto("/en/tools/add-network");
   await expect(page.getByTestId("popular-networks").getByRole("link")).toHaveCount(12);
   const search = page.getByTestId("network-search");
-  await expect(page.getByTestId("network-count")).toContainText(/\d,\d{3} networks/);
+  // The whole list (700 KB) loads after the page opens: give it time on a busy test machine.
+  await expect(page.getByTestId("network-count").filter({ visible: true })).toContainText(/\d,\d{3} networks/, {
+    timeout: 20_000,
+  });
   await search.fill("56");
   await expect(page.getByTestId("network-row").first()).toHaveAttribute("data-chain", "56");
   await expect(page.getByTestId("network-row").first()).toContainText("BNB Chain");

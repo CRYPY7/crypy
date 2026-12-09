@@ -198,3 +198,64 @@ describe("node checks (task 7)", () => {
     expect((await knownRpcs(999_999_999_999)).size).toBe(0);
   });
 });
+
+describe("node check address pinning (DNS rebinding)", () => {
+  it("refuses a host when any record is private, even after a public one", async () => {
+    const { vetHost } = await import("@/server/chainlist/rpc-health");
+    const mixed = async () => [
+      { address: "104.18.1.1", family: 4 },
+      { address: "10.0.0.5", family: 4 },
+    ];
+    expect(await vetHost("rpc.example.org", mixed)).toBeNull();
+    expect(await vetHost("rpc.example.org", async () => [])).toBeNull();
+    expect(await vetHost("10.0.0.5", async () => [{ address: "104.18.1.1", family: 4 }])).toBeNull();
+    expect(await vetHost("rpc.example.org", async () => [{ address: "104.18.1.1", family: 4 }])).toEqual({
+      address: "104.18.1.1",
+      family: 4,
+    });
+  });
+
+  it("connects only to the vetted address, whatever a later lookup would say", async () => {
+    const { pinnedLookup } = await import("@/server/chainlist/rpc-health");
+    const lookup = pinnedLookup("104.18.1.1", 4) as unknown as (
+      host: string,
+      options: { all?: boolean },
+      callback: (...args: unknown[]) => void,
+    ) => void;
+    const one = await new Promise((r) => lookup("rpc.example.org", {}, (...args) => r(args)));
+    expect(one).toEqual([null, "104.18.1.1", 4]);
+    const all = await new Promise((r) => lookup("rpc.example.org", { all: true }, (...args) => r(args)));
+    expect(all).toEqual([null, [{ address: "104.18.1.1", family: 4 }]]);
+  });
+
+  it("a rebinding resolver (public first, private second) never gets a request out", async () => {
+    const { checkRpc } = await import("@/server/chainlist/rpc-health");
+    let calls = 0;
+    const rebinding = async () => {
+      calls++;
+      return calls === 1
+        ? [
+            { address: "104.18.1.1", family: 4 },
+            { address: "127.0.0.1", family: 4 },
+          ]
+        : [{ address: "127.0.0.1", family: 4 }];
+    };
+    expect(await checkRpc(424242, "https://rebind.example.org", rebinding)).toEqual({ status: "down" });
+    expect(calls).toBe(1);
+  });
+
+  it("runs at most MAX_CONCURRENT checks at once", async () => {
+    const { checkRpc, MAX_CONCURRENT } = await import("@/server/chainlist/rpc-health");
+    let now = 0;
+    let peak = 0;
+    const slow = async () => {
+      now++;
+      peak = Math.max(peak, now);
+      await new Promise((r) => setTimeout(r, 5));
+      now--;
+      return [{ address: "10.0.0.1", family: 4 }]; // private: refused before any request
+    };
+    await Promise.all(Array.from({ length: 25 }, (_, i) => checkRpc(5000 + i, `https://n${i}.example.org`, slow)));
+    expect(peak).toBe(MAX_CONCURRENT);
+  });
+});
