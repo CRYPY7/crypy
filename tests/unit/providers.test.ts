@@ -5,7 +5,9 @@ import {
   alchemyLimitToday,
   alchemyUnits,
   budgetExhausted,
+  historyShareUsedUp,
   providerLabel,
+  recordHistoryUsage,
   providersFor,
   recordUsage,
   resetUsage,
@@ -105,6 +107,18 @@ describe("Alchemy budget tiers", () => {
       ordinaryLimit: Math.round(alchemyLimitToday() * 0.3),
       backgroundLimit: Math.round(alchemyLimitToday() * 0.5),
     });
+  });
+
+  it("wallet activity lists stop using Alchemy at 30% of the day (site health 2026-12-09)", () => {
+    resetUsage();
+    const calls = Math.ceil((alchemyLimitToday() * 0.3) / alchemyUnits("alchemy_getAssetTransfers"));
+    for (let i = 0; i < calls - 1; i++) recordHistoryUsage("alchemy_getAssetTransfers");
+    expect(historyShareUsedUp()).toBe(false);
+    recordHistoryUsage("alchemy_getAssetTransfers");
+    expect(historyShareUsedUp()).toBe(true);
+    const rows = usageSnapshot();
+    // Shown inside Alchemy's line, never as a provider of its own.
+    expect(rows.some((r) => r.provider === "alchemy:history")).toBe(false);
   });
 });
 

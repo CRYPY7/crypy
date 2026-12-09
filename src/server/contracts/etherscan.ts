@@ -59,7 +59,7 @@ export function takeEtherscanSlot(now = Date.now()): boolean {
   return true;
 }
 
-async function waitForSlot(): Promise<boolean> {
+export async function waitForEtherscanSlot(): Promise<boolean> {
   for (let i = 0; i < 8; i++) {
     if (takeEtherscanSlot()) return true;
     if (pace.inDay >= DAILY_CAP) return false;
@@ -119,7 +119,7 @@ async function fetchSource(life: Life, chainId: number, address: string): Promis
     life.set({ revalidate: 3_600 });
     return saved.data;
   }
-  if (!(await waitForSlot())) {
+  if (!(await waitForEtherscanSlot())) {
     life.set({ revalidate: 60 });
     return { status: "unknown", reason: "busy" };
   }

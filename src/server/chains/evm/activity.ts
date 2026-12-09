@@ -17,8 +17,11 @@ import {
   alchemyProvider,
   budgetExhausted,
   getEvmClient,
+  historyShareUsedUp,
+  recordHistoryUsage,
   recordUsage,
 } from "./providers";
+import { explorerHistoryPage, explorerHistorySupported } from "./explorer-history";
 
 /**
  * A wallet's transfers on one EVM chain, newest first.
@@ -160,10 +163,18 @@ export const HISTORY_WAIT_MS = 10_000;
 type FirstActivity = NonNullable<ChainActivity["first"]>;
 export const FIRST_ACTIVITY_WAIT_MS = 1_500;
 
-async function alchemyCall(provider: Provider, params: Record<string, unknown>, maxWaitMs = HISTORY_WAIT_MS) {
+async function alchemyCall(
+  provider: Provider,
+  params: Record<string, unknown>,
+  maxWaitMs = HISTORY_WAIT_MS,
+  /** A wallet-activity list: counted against its share of the day (ALCHEMY_HISTORY_SHARE). */
+  history = false,
+) {
   if (budgetExhausted(provider)) throw new BudgetExhaustedError(provider.name);
+  if (history && historyShareUsedUp()) throw new BudgetExhaustedError(provider.name);
   await waitForAlchemy(alchemyUnits("alchemy_getAssetTransfers"), maxWaitMs);
   recordUsage(provider, "alchemy_getAssetTransfers");
+  if (history) recordHistoryUsage("alchemy_getAssetTransfers");
   const response = await limitedFetch(provider.url, {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -225,11 +236,12 @@ async function historyPage(
         ...(METADATA.has(chain.key) ? { withMetadata: true } : {}),
       },
       FIRST_ACTIVITY_WAIT_MS,
+      true,
     );
   // The lists first (they take their place in Alchemy's queue now), the optional first-activity calls after them.
   const [sent, received] = await Promise.all([
-    alchemyCall(provider, { ...base, fromAddress: owner }),
-    alchemyCall(provider, { ...base, toAddress: owner }),
+    alchemyCall(provider, { ...base, fromAddress: owner }, HISTORY_WAIT_MS, true),
+    alchemyCall(provider, { ...base, toAddress: owner }, HISTORY_WAIT_MS, true),
   ]);
   const [firstSent, firstReceived] = withFirst
     ? await Promise.all([firstOf("fromAddress").catch(() => null), firstOf("toAddress").catch(() => null)])
@@ -404,7 +416,8 @@ export async function getEvmActivity(
 ): Promise<{ chain: ChainActivity; transfers: Transfer[] }> {
   const client = getEvmClient(chain);
   const provider = alchemyProvider(chain);
-  if (provider) {
+  // Past activity's share of Alchemy's day, the backup explorers answer instead (where the chain has one).
+  if (provider && !historyShareUsedUp()) {
     try {
       // R4: a wallet's first transfer never changes: found once, then stored, so later first pages make 2 Alchemy
       // calls per chain instead of 4 (with five chains at 120 units a call, the last chain waited ~10 s in the
@@ -421,6 +434,27 @@ export async function getEvmActivity(
           next: page.next,
           first: page.first,
           internalIncluded: INTERNAL.has(chain.key),
+          historyFrom: "alchemy",
+        },
+        transfers: await addValues(client, chain, page.list),
+      };
+    } catch {
+      // Fall through to the backup explorers, then the recent-only reading below.
+    }
+  }
+  if (explorerHistorySupported(chain)) {
+    try {
+      const known = before === null ? await readSavedOne<FirstActivity>("first-activity", owner, chain.key) : undefined;
+      const page = await explorerHistoryPage(chain, getAddress(owner), before);
+      await fillTimes(client, page.list);
+      return {
+        chain: {
+          chain: chain.key,
+          source: "history",
+          next: page.next,
+          first: known?.data ?? null,
+          internalIncluded: true,
+          historyFrom: page.via,
         },
         transfers: await addValues(client, chain, page.list),
       };

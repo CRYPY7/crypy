@@ -295,6 +295,30 @@ export function budgetExhausted(provider: Provider, ordinary = false): boolean {
   return used.units >= limit;
 }
 
+/**
+ * Site health 2026-12-09: wallet activity's transfer lists (alchemy_getAssetTransfers, 120 units a call) were the largest
+ * Alchemy cost and used the whole day's budget, so every other Alchemy-only read stopped too. Activity lists may use at
+ * most this share of the day's units; past it, activity reads its history from the backup explorers
+ * (explorer-history.ts, free) where a chain has one, else shows recent activity only. Counted under its own key, saved
+ * like a provider (usage-store.ts) so restarts keep it.
+ */
+export const ALCHEMY_HISTORY_SHARE = 0.3;
+const HISTORY_KEY = "alchemy:history";
+
+export function historyShareUsedUp(): boolean {
+  return usageFor(HISTORY_KEY).units >= alchemyLimitToday() * ALCHEMY_HISTORY_SHARE;
+}
+
+/** Counts an activity transfer-list call against the history share (on top of recordUsage). */
+export function recordHistoryUsage(method: string): void {
+  const used = usageFor(HISTORY_KEY);
+  const units = alchemyUnits(method);
+  used.requests += 1;
+  used.own.requests += 1;
+  used.units += units;
+  used.own.units += units;
+}
+
 /** Requests this provider's account has taken today (the budget of extra providers is counted in requests). */
 export function requestsToday(provider: Provider): number {
   return usageFor(budgetKey(provider)).requests;
@@ -344,6 +368,9 @@ export interface AlchemyBreakdown {
   /** Where the tiers start, in units. */
   ordinaryLimit: number;
   backgroundLimit: number;
+  /** Units wallet activity's transfer lists spent today, and their cap. */
+  historyUnits: number;
+  historyLimit: number;
   /** The monthly plan, whether ALCHEMY_DAILY_CU fixes the day instead, and units spent before today (null: unknown). */
   monthly: number;
   fixedDaily: boolean;
@@ -372,7 +399,7 @@ export function usageSnapshot(): {
 }[] {
   const day = today();
   return [...usage.entries()]
-    .filter(([, value]) => value.day === day)
+    .filter(([provider, value]) => value.day === day && provider !== HISTORY_KEY)
     .map(([provider, value]) =>
       provider === "alchemy"
         ? {
@@ -387,6 +414,8 @@ export function usageSnapshot(): {
                 .sort((a, b) => b.units - a.units),
               ordinaryLimit: Math.round(alchemyLimitToday() * ALCHEMY_ORDINARY_SHARE),
               backgroundLimit: Math.round(alchemyLimitToday() * ALCHEMY_BACKGROUND_SHARE),
+              historyUnits: usage.get(HISTORY_KEY)?.day === day ? usage.get(HISTORY_KEY)!.units : 0,
+              historyLimit: Math.round(alchemyLimitToday() * ALCHEMY_HISTORY_SHARE),
               monthly: alchemyPlan.monthlyUnits,
               fixedDaily: Boolean(serverEnv.ALCHEMY_DAILY_CU),
               usedEarlierThisMonth:

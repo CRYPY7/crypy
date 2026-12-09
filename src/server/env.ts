@@ -151,7 +151,16 @@ const schema = z.object({
     .string()
     .regex(/^[A-Za-z0-9._-]{20,2048}$/, "SAFE_API_KEY looks malformed")
     .optional(),
-  /** Etherscan API V2 key (covers Etherscan and BscScan), used only for source verification of created tokens. */
+  /**
+   * Blockscout API key (free at dev.blockscout.com, no card: 100,000 credits a day, 5 a second). Optional: the backup
+   * source of wallet activity history once Alchemy's share for activity is used (explorer-history.ts). Without it
+   * Blockscout's keyless API allows only about 10 calls per half hour.
+   */
+  BLOCKSCOUT_API_KEY: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{16,128}$/, "BLOCKSCOUT_API_KEY looks malformed")
+    .optional(),
+  /** Etherscan API V2 key (covers Etherscan and BscScan): contract sources, and backup activity history (Ethereum). */
   ETHERSCAN_API_KEY: z
     .string()
     .regex(/^[A-Za-z0-9]{20,64}$/, "ETHERSCAN_API_KEY looks malformed")
@@ -221,6 +230,7 @@ const parsed = schema.safeParse({
   ADMIN_WALLETS: process.env.ADMIN_WALLETS || undefined,
   TOKEN_CREATOR_PASS_SIGNER_KEY: process.env.TOKEN_CREATOR_PASS_SIGNER_KEY || undefined,
   ETHERSCAN_API_KEY: process.env.ETHERSCAN_API_KEY || undefined,
+  BLOCKSCOUT_API_KEY: process.env.BLOCKSCOUT_API_KEY || undefined,
   SAFE_API_KEY: process.env.SAFE_API_KEY || undefined,
   TOKEN_CREATOR_EXPLORER_VERIFY: process.env.TOKEN_CREATOR_EXPLORER_VERIFY || undefined,
   TOKEN_CREATOR_TESTNETS: process.env.TOKEN_CREATOR_TESTNETS || undefined,

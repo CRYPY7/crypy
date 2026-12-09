@@ -676,6 +676,12 @@ async function Dashboard({ locale, address, show }: { locale: Locale; address: s
                           background: n.format(p.alchemy.backgroundLimit),
                         })}
                       </span>
+                      <span>
+                        {t("admin.providers.alchemyHistory", {
+                          used: n.format(p.alchemy.historyUnits),
+                          limit: n.format(p.alchemy.historyLimit),
+                        })}
+                      </span>
                       {p.alchemy.methods.length > 0 && (
                         <span>
                           {t("admin.providers.alchemyTop")}{" "}
