@@ -9,7 +9,8 @@ import { FORK_URL, TEST_WALLET } from "./anvil";
  *    the wallet and CRYPY's server (CRYPY_TEST_FORK_RPC_BSC) all see the same chain.
  * Every wallet request is recorded in window.__walletCalls.
  */
-type WalletOptions = { rejectMethods?: string[] };
+/** `startChainId`: the wallet starts on another network (e.g. "0x1") and switches to BNB Chain when asked. */
+type WalletOptions = { rejectMethods?: string[]; startChainId?: string };
 
 async function forward(body: string): Promise<string> {
   const response = await fetch(FORK_URL, { method: "POST", headers: { "content-type": "application/json" }, body });
@@ -17,6 +18,7 @@ async function forward(body: string): Promise<string> {
 }
 
 export async function installWallet(page: Page, options: WalletOptions = {}) {
+  let chainId = options.startChainId ?? "0x38";
   await page.context().route(/https:\/\/(bsc-rpc\.publicnode\.com|bsc-dataseed\.bnbchain\.org)\//, async (route) => {
     const request = route.request();
     if (request.method() !== "POST") return route.fulfill({ status: 204 });
@@ -30,11 +32,12 @@ export async function installWallet(page: Page, options: WalletOptions = {}) {
       case "eth_accounts":
         return { result: [TEST_WALLET] };
       case "eth_chainId":
-        return { result: "0x38" };
+        return { result: chainId };
       case "net_version":
-        return { result: "56" };
+        return { result: String(Number(chainId)) };
       case "wallet_switchEthereumChain": {
         const id = String((params?.[0] as { chainId?: string })?.chainId ?? "").toLowerCase();
+        if (id === "0x38") chainId = "0x38";
         return id === "0x38"
           ? { result: null }
           : { error: { code: 4902, message: "This test wallet only knows BNB Chain." } };
@@ -57,51 +60,60 @@ export async function installWallet(page: Page, options: WalletOptions = {}) {
       }
     }
   });
-  await page.addInitScript((account) => {
-    const listeners = new Map<string, Set<(...args: unknown[]) => void>>();
-    const calls: { method: string; params?: unknown }[] = [];
-    (window as unknown as { __walletCalls: unknown[] }).__walletCalls = calls;
-    const call = (
-      window as unknown as {
-        __crypyWallet: (
-          m: string,
-          p: unknown,
-        ) => Promise<{ result?: unknown; error?: { code: number; message: string } }>;
-      }
-    ).__crypyWallet;
-    const provider = {
-      isMetaMask: false,
-      isCrypyTestWallet: true,
-      selectedAddress: account,
-      chainId: "0x38",
-      async request(args: { method: string; params?: unknown }) {
-        calls.push({ method: args.method, params: args.params });
-        const answer = await call(args.method, args.params ?? []);
-        if (answer.error) throw Object.assign(new Error(answer.error.message), { code: answer.error.code });
-        return answer.result;
-      },
-      on(event: string, listener: (...args: unknown[]) => void) {
-        if (!listeners.has(event)) listeners.set(event, new Set());
-        listeners.get(event)!.add(listener);
-        return provider;
-      },
-      removeListener(event: string, listener: (...args: unknown[]) => void) {
-        listeners.get(event)?.delete(listener);
-        return provider;
-      },
-    };
-    (window as unknown as { ethereum: unknown }).ethereum = provider;
-    const info = {
-      uuid: "6a1d3c52-6d4f-4c1e-9c43-0c2a5e7f0001",
-      name: "Test Wallet",
-      icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23888'/%3E%3C/svg%3E",
-      rdns: "org.crypy.testwallet",
-    };
-    const announce = () =>
-      window.dispatchEvent(new CustomEvent("eip6963:announceProvider", { detail: Object.freeze({ info, provider }) }));
-    window.addEventListener("eip6963:requestProvider", announce);
-    announce();
-  }, TEST_WALLET);
+  await page.addInitScript(
+    ([account, startChain]) => {
+      const listeners = new Map<string, Set<(...args: unknown[]) => void>>();
+      const calls: { method: string; params?: unknown }[] = [];
+      (window as unknown as { __walletCalls: unknown[] }).__walletCalls = calls;
+      const call = (
+        window as unknown as {
+          __crypyWallet: (
+            m: string,
+            p: unknown,
+          ) => Promise<{ result?: unknown; error?: { code: number; message: string } }>;
+        }
+      ).__crypyWallet;
+      const provider = {
+        isMetaMask: false,
+        isCrypyTestWallet: true,
+        selectedAddress: account,
+        chainId: startChain,
+        async request(args: { method: string; params?: unknown }) {
+          calls.push({ method: args.method, params: args.params });
+          const answer = await call(args.method, args.params ?? []);
+          if (answer.error) throw Object.assign(new Error(answer.error.message), { code: answer.error.code });
+          if (args.method === "wallet_switchEthereumChain" && provider.chainId !== "0x38") {
+            provider.chainId = "0x38";
+            for (const listener of listeners.get("chainChanged") ?? []) listener("0x38");
+          }
+          return answer.result;
+        },
+        on(event: string, listener: (...args: unknown[]) => void) {
+          if (!listeners.has(event)) listeners.set(event, new Set());
+          listeners.get(event)!.add(listener);
+          return provider;
+        },
+        removeListener(event: string, listener: (...args: unknown[]) => void) {
+          listeners.get(event)?.delete(listener);
+          return provider;
+        },
+      };
+      (window as unknown as { ethereum: unknown }).ethereum = provider;
+      const info = {
+        uuid: "6a1d3c52-6d4f-4c1e-9c43-0c2a5e7f0001",
+        name: "Test Wallet",
+        icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23888'/%3E%3C/svg%3E",
+        rdns: "org.crypy.testwallet",
+      };
+      const announce = () =>
+        window.dispatchEvent(
+          new CustomEvent("eip6963:announceProvider", { detail: Object.freeze({ info, provider }) }),
+        );
+      window.addEventListener("eip6963:requestProvider", announce);
+      announce();
+    },
+    [TEST_WALLET, options.startChainId ?? "0x38"] as const,
+  );
 }
 
 /**

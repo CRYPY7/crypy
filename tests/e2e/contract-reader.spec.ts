@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { type Page, expect, test } from "@playwright/test";
 
 /**
@@ -161,7 +162,7 @@ test("header card: chips, honest verification ticks, creation, and the links to 
   await expect(header.getByRole("link", { name: "Approvals to this contract" })).toBeVisible();
 });
 
-test("results: names, token amounts with the raw value, wallet tags, Read all, counter, write tab view-only", async ({
+test("results: names, token amounts with the raw value, wallet tags, Read all, counter, Write tab needs a wallet", async ({
   page,
 }) => {
   const reads = await mockVerified(page);
@@ -189,9 +190,27 @@ test("results: names, token amounts with the raw value, wallet tags, Read all, c
   expect(reads.at(-1)?.calls.map((c) => c.signature)).toEqual(["decimals()", "symbol()", "totalSupply()", "owner()"]);
 
   await page.getByRole("tab", { name: /Write \(1\)/ }).click();
-  await expect(page.getByTestId("contract-writes")).toContainText("CRYPY never sends a transaction from this page.");
-  await expect(page.getByTestId("contract-writes")).toContainText("transfer(address,uint256)");
-  await expect(page.getByRole("button", { name: /^transfer/ })).toHaveCount(0);
+  const writes = page.getByTestId("contract-writes");
+  await expect(writes).toContainText("Nothing is sent until you confirm in your own wallet.");
+  await expect(writes).toContainText("Connect your wallet to test and send a transaction.");
+  await expect(page.getByTestId("write-transfer")).toContainText("Normal");
+  await expect(page.getByTestId("write-transfer").getByRole("button", { name: "Connect wallet" })).toBeVisible();
+});
+
+test("a shared link never fills in or opens a write", async ({ page }) => {
+  const tests: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().includes("/contract/write/")) tests.push(r.url());
+  });
+  await mockVerified(page);
+  const args = encodeURIComponent(JSON.stringify([HOLDER, "1"]));
+  await page.goto(`/en/tools/contract-reader?chain=bsc&address=${TOKEN}&fn=transfer(address,uint256)&args=${args}`);
+  await expect(page.getByTestId("read-totalSupply")).toContainText("USDT");
+  await page.getByRole("tab", { name: /Write \(1\)/ }).click();
+  const card = page.getByTestId("write-transfer");
+  for (const box of await card.getByRole("textbox").all()) await expect(box).toHaveValue("");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  expect(tests).toEqual([]);
 });
 
 test("share links carry the function and inputs (never results) and read again when opened", async ({ page }) => {
@@ -391,4 +410,17 @@ test("390 px: the loaded reader doesn't scroll sideways", async ({ page }, info)
   await expect(page.getByTestId("read-totalSupply")).toContainText("USDT");
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow, `page is ${overflow}px wider than the screen`).toBeLessThanOrEqual(0);
+});
+
+test("the Write tab passes the accessibility checks", async ({ page }) => {
+  await mockVerified(page);
+  await page.goto(`/en/tools/contract-reader?chain=bsc&address=${TOKEN}`);
+  await expect(page.getByTestId("read-totalSupply")).toContainText("USDT");
+  await page.getByRole("tab", { name: /Write \(1\)/ }).click();
+  await expect(page.getByTestId("write-transfer")).toBeVisible();
+  const result = await new AxeBuilder({ page })
+    .include("[data-testid=contract-writes]")
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(result.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
 });

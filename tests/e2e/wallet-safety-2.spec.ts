@@ -130,7 +130,7 @@ const abiAnswer = {
   meta: { sources: ["sourcify"], fetchedAt: "2026-12-02T00:00:00Z" },
 };
 
-test("Contract Reader loads verified functions, reads them, and never offers to write", async ({ page }) => {
+test("Contract Reader loads verified functions, reads them, and writes nothing without a wallet", async ({ page }) => {
   const reads: unknown[] = [];
   await page.route("**/api/v1/contract/abi**", (route) => route.fulfill({ json: abiAnswer }));
   await page.route("**/api/v1/contract/read", async (route) => {
