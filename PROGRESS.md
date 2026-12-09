@@ -224,6 +224,12 @@ Results:
 - "Max" on a payable value keeps gas × price × 1.5 back for the fee.
 - Results: unit 1432 passed; e2e 203 passed; fork 7 passed. CSS is unchanged at 84,478 bytes.
 
+**Plan and usage as a Pro dashboard (2026-12-09, branch next-features):** /account now opens with a full-width plan card (Pro: "Active until", days left with a bar drawn only from real Pro payments, "Doesn't renew automatically", Add more time, What Pro includes; free: Free plan, Upgrade to Pro and 3 benefits; expired Pro: when it ended and Renew Pro).
+- "Today": a tile per daily-limited feature with a meter (used / limit, "No limit" or "Pro only") plus scan credits, and the reset time shown once. Every number comes from usage_counts through GET /api/v1/usage (`usedTodayMany`, one query); a counter that can't be read is left out, never shown as 0. Portfolio history and P&L have no daily counter, so they have no tile.
+- Pro tools grid (8 links), Alerts and connections (Telegram, browser notifications, watched items, active alerts, from the existing stores), Your limits beside it.
+- Recent activity with type icons, relative time (full date on hover) and Show more after 10 rows; Payments with right-aligned amounts, chain icons, quiet Transaction/Receipt buttons, Total paid and an invoice note.
+- Tiles 4 / 2 columns, tables scroll in their box on phones. 7 languages. Tests: unit plan-today.test.ts; e2e account-dashboard.spec.ts (Pro, free, expired Pro, test data via page.route) and pro.spec.ts updated.
+
 **Still for the owner:** the pause rehearsal and the first real use. (The deployer's leftover 0.0092903 BNB went back to the owner's wallet: `0x8c9f4f950e5bf3ada6a821f803333357386e8b8fbda4ea3aff41f1b8733ca5e0`, block 138206696; the deployer holds 0.) The
 "Mainnet deployments" section of `contracts/token-creator/README.md` (launch plan section 6) is not written here:
 `contracts/` is outside this work.

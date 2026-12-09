@@ -9280,16 +9280,9 @@
         "free": "Tài khoản miễn phí",
         "pro": "Pro"
       },
-      "proUntil": "Pro đến {date}",
-      "proDaysLeft": "Còn {days} ngày. Pro không tự động gia hạn.",
-      "freeNote": "Mọi kiểm tra an toàn đều miễn phí. Pro nâng giới hạn của bạn.",
-      "getPro": "Nâng cấp Pro",
       "renew": "Thêm thời gian",
       "creditsTitle": "Tín dụng quét",
-      "creditsNote": "1 tín dụng = 1 ví được quét vượt giới hạn miễn phí. Tín dụng không bao giờ hết hạn.",
       "buyCredits": "Mua tín dụng",
-      "todayTitle": "Lượt quét miễn phí trên máy chủ hôm nay",
-      "scansToday": "Đã dùng {used}/{perDay} lượt quét miễn phí. Sau đó, các lần quét sẽ dùng tín dụng.",
       "resetsIn": "Làm mới sau {hours} giờ {minutes} phút (00:00 UTC)",
       "limitsTitle": "Giới hạn của bạn",
       "limits": {
@@ -9304,7 +9297,7 @@
       "included": "Có",
       "notIncluded": "Không có",
       "unlimited": "Không giới hạn",
-      "historyTitle": "Những gì bạn đã dùng",
+      "historyTitle": "Hoạt động gần đây",
       "historyEmpty": "Chưa có gì. Các lần quét trên máy chủ sẽ hiện ở đây.",
       "historyHead": {
         "when": "Khi nào",
@@ -9362,7 +9355,70 @@
       "loadFailed": "Hiện chưa tải được lịch sử của bạn. Vui lòng tải lại trang.",
       "sizeRevokes": "{count} phê duyệt",
       "revokeIncluded": "Đã gồm trong Pro",
-      "revokeFee": "Phí 1 $"
+      "revokeFee": "Phí 1 $",
+      "hero": {
+        "freePlan": "Gói miễn phí",
+        "active": "Đang hoạt động",
+        "ended": "Đã kết thúc",
+        "activeUntil": "Hoạt động đến {date}",
+        "daysLeft": "Còn {days} ngày",
+        "noRenew": "Không tự động gia hạn: thêm thời gian bất cứ lúc nào bạn muốn.",
+        "endedOn": "Gói Pro của bạn đã kết thúc vào {date}. Danh sách đã lưu, danh sách theo dõi và các khoản thanh toán vẫn ở đây.",
+        "renewPro": "Gia hạn Pro",
+        "upgrade": "Nâng cấp lên Pro",
+        "includes": "Pro bao gồm những gì",
+        "benefits": [
+          "Mọi mạng và đầy đủ chi tiết trong mỗi lần kiểm tra",
+          "Ảnh chụp holder, đọc tại block cũ và toàn bộ lịch sử phê duyệt",
+          "Xuất dữ liệu, danh sách đã lưu và giới hạn hằng ngày cao hơn"
+        ]
+      },
+      "todayHeading": "Hôm nay",
+      "todayKinds": {
+        "serverScans": "Quét hàng loạt trên máy chủ của chúng tôi",
+        "deepChecks": "Kiểm tra chuyên sâu (địa chỉ, token, giao dịch)",
+        "contractReads": "Lượt đọc Contract Reader",
+        "pastReads": "Lượt đọc tại block cũ",
+        "writeTests": "Kiểm thử giao dịch",
+        "snapshots": "Ảnh chụp holder",
+        "approvalHistories": "Lịch sử phê duyệt",
+        "discoveries": "Lượt tìm token",
+        "siteChecks": "Kiểm tra trang web",
+        "txPreviews": "Xem trước giao dịch",
+        "blockLookups": "Tra cứu block"
+      },
+      "todayPartial": "Một số bộ đếm hôm nay hiện không đọc được nên không được hiển thị.",
+      "creditsShort": "Dùng cho các lượt quét vượt giới hạn hằng ngày. Không bao giờ hết hạn.",
+      "noLimit": "Không giới hạn",
+      "proOnly": "Chỉ Pro",
+      "proTools": {
+        "title": "Công cụ Pro",
+        "items": {
+          "holderSnapshot": "Holder Snapshot",
+          "portfolioHistory": "Lịch sử và lãi/lỗ danh mục",
+          "topHolders": "Holder lớn nhất",
+          "batchScanner": "Quét hàng loạt",
+          "largeTransfers": "Cảnh báo chuyển khoản lớn",
+          "approvalHistory": "Toàn bộ lịch sử phê duyệt",
+          "exports": "Xuất dữ liệu (CSV, Excel, JSON)",
+          "savedLists": "Danh sách đã lưu"
+        }
+      },
+      "connections": {
+        "title": "Cảnh báo và kết nối",
+        "manage": "Quản lý cảnh báo",
+        "telegram": "Telegram",
+        "telegramAs": "Đã kết nối với @{name}",
+        "push": "Thông báo trình duyệt",
+        "watchItems": "Mục đang theo dõi",
+        "activeAlerts": "Cảnh báo đang bật",
+        "on": "Đã kết nối",
+        "off": "Tắt"
+      },
+      "showMore": "Hiện thêm {count}",
+      "showLess": "Thu gọn",
+      "totalPaid": "Tổng đã thanh toán:",
+      "invoiceNote": "Cần hóa đơn? Tải biên nhận bên cạnh bất kỳ khoản thanh toán nào."
     }
   },
   "proBanner": {

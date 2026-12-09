@@ -9280,16 +9280,9 @@
         "free": "免费账户",
         "pro": "Pro"
       },
-      "proUntil": "Pro 有效期至 {date}",
-      "proDaysLeft": "还剩 {days} 天。Pro 不会自动续费。",
-      "freeNote": "所有安全检查都是免费的。Pro 会提高您的上限。",
-      "getPro": "获取 Pro",
       "renew": "延长时间",
       "creditsTitle": "扫描额度",
-      "creditsNote": "1 个额度 = 超出免费上限后扫描 1 个钱包。额度永不过期。",
       "buyCredits": "购买额度",
-      "todayTitle": "今日免费服务器扫描",
-      "scansToday": "已用 {used} / {perDay} 次免费扫描。之后的扫描将使用额度。",
       "resetsIn": "{hours} 小时 {minutes} 分钟后恢复（UTC 00:00）",
       "limitsTitle": "您的上限",
       "limits": {
@@ -9304,7 +9297,7 @@
       "included": "包含",
       "notIncluded": "不包含",
       "unlimited": "无限制",
-      "historyTitle": "使用记录",
+      "historyTitle": "最近活动",
       "historyEmpty": "暂无记录。您的服务器扫描会显示在这里。",
       "historyHead": {
         "when": "时间",
@@ -9362,7 +9355,70 @@
       "loadFailed": "目前无法加载您的记录，请刷新页面。",
       "sizeRevokes": "{count} 个授权",
       "revokeIncluded": "已包含在 Pro 中",
-      "revokeFee": "1 美元费用"
+      "revokeFee": "1 美元费用",
+      "hero": {
+        "freePlan": "免费方案",
+        "active": "生效中",
+        "ended": "已结束",
+        "activeUntil": "有效期至 {date}",
+        "daysLeft": "剩余 {days} 天",
+        "noRenew": "不会自动续费：可随时增加时长。",
+        "endedOn": "你的 Pro 方案已于 {date} 结束。已保存的列表、关注列表和付款记录仍保留在这里。",
+        "renewPro": "续订 Pro",
+        "upgrade": "升级到 Pro",
+        "includes": "Pro 包含哪些内容",
+        "benefits": [
+          "每次检查都支持所有网络并显示完整详情",
+          "持有人快照、历史区块读取和完整授权历史",
+          "导出、已保存列表和更高的每日限额"
+        ]
+      },
+      "todayHeading": "今天",
+      "todayKinds": {
+        "serverScans": "服务器批量扫描",
+        "deepChecks": "深度检查（地址、代币、交易）",
+        "contractReads": "Contract Reader 读取",
+        "pastReads": "历史区块读取",
+        "writeTests": "交易测试",
+        "snapshots": "持有人快照",
+        "approvalHistories": "授权历史",
+        "discoveries": "代币发现",
+        "siteChecks": "网站检查",
+        "txPreviews": "交易预览",
+        "blockLookups": "区块查询"
+      },
+      "todayPartial": "今天的部分计数暂时无法读取，因此未显示。",
+      "creditsShort": "用于超出每日限额的扫描。永不过期。",
+      "noLimit": "无限制",
+      "proOnly": "仅限 Pro",
+      "proTools": {
+        "title": "Pro 工具",
+        "items": {
+          "holderSnapshot": "Holder Snapshot",
+          "portfolioHistory": "投资组合历史与盈亏",
+          "topHolders": "前几大持有人",
+          "batchScanner": "批量扫描",
+          "largeTransfers": "大额转账提醒",
+          "approvalHistory": "完整授权历史",
+          "exports": "导出（CSV、Excel、JSON）",
+          "savedLists": "已保存列表"
+        }
+      },
+      "connections": {
+        "title": "提醒与连接",
+        "manage": "管理提醒",
+        "telegram": "Telegram",
+        "telegramAs": "已连接为 @{name}",
+        "push": "浏览器通知",
+        "watchItems": "关注项目",
+        "activeAlerts": "启用的提醒",
+        "on": "已连接",
+        "off": "关闭"
+      },
+      "showMore": "再显示 {count} 条",
+      "showLess": "收起",
+      "totalPaid": "已付总额：",
+      "invoiceNote": "需要发票？下载任意付款旁的收据。"
     }
   },
   "proBanner": {

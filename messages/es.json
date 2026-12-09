@@ -9280,16 +9280,9 @@
         "free": "Cuenta gratis",
         "pro": "Pro"
       },
-      "proUntil": "Pro hasta el {date}",
-      "proDaysLeft": "Quedan {days} días. Pro no se renueva automáticamente.",
-      "freeNote": "Todas las revisiones de seguridad son gratis. Pro aumenta tus límites.",
-      "getPro": "Obtener Pro",
       "renew": "Añadir más tiempo",
       "creditsTitle": "Créditos de escaneo",
-      "creditsNote": "1 crédito = 1 billetera escaneada por encima de tus límites gratis. Los créditos nunca caducan.",
       "buyCredits": "Comprar créditos",
-      "todayTitle": "Escaneos gratis en servidor hoy",
-      "scansToday": "{used} de {perDay} escaneos gratis usados. Después, los escaneos usan créditos.",
       "resetsIn": "Vuelven en {hours} h {minutes} min (00:00 UTC)",
       "limitsTitle": "Tus límites",
       "limits": {
@@ -9304,7 +9297,7 @@
       "included": "Incluido",
       "notIncluded": "No incluido",
       "unlimited": "Sin límite",
-      "historyTitle": "Lo que usaste",
+      "historyTitle": "Actividad reciente",
       "historyEmpty": "Nada todavía. Aquí aparecerán tus escaneos en servidor.",
       "historyHead": {
         "when": "Cuándo",
@@ -9362,7 +9355,70 @@
       "loadFailed": "Tu historial no se pudo cargar ahora. Actualiza la página.",
       "sizeRevokes": "{count} aprobaciones",
       "revokeIncluded": "Incluido en Pro",
-      "revokeFee": "Comisión de $1"
+      "revokeFee": "Comisión de $1",
+      "hero": {
+        "freePlan": "Plan gratuito",
+        "active": "Activo",
+        "ended": "Finalizado",
+        "activeUntil": "Activo hasta el {date}",
+        "daysLeft": "Quedan {days} días",
+        "noRenew": "No se renueva automáticamente: añade tiempo cuando quieras.",
+        "endedOn": "Tu plan Pro terminó el {date}. Tus listas guardadas, tu lista de seguimiento y tus pagos siguen aquí.",
+        "renewPro": "Renovar Pro",
+        "upgrade": "Pasar a Pro",
+        "includes": "Qué incluye Pro",
+        "benefits": [
+          "Todas las redes y todos los detalles en cada comprobación",
+          "Instantáneas de holders, lecturas pasadas e historial completo de aprobaciones",
+          "Exportaciones, listas guardadas y límites diarios más altos"
+        ]
+      },
+      "todayHeading": "Hoy",
+      "todayKinds": {
+        "serverScans": "Escaneos por lotes en nuestros servidores",
+        "deepChecks": "Comprobaciones a fondo (dirección, token, transacción)",
+        "contractReads": "Lecturas del Contract Reader",
+        "pastReads": "Lecturas en un bloque pasado",
+        "writeTests": "Pruebas de transacciones",
+        "snapshots": "Instantáneas de holders",
+        "approvalHistories": "Historiales de aprobaciones",
+        "discoveries": "Búsquedas de tokens",
+        "siteChecks": "Comprobaciones de sitios web",
+        "txPreviews": "Vistas previas de transacciones",
+        "blockLookups": "Consultas de bloques"
+      },
+      "todayPartial": "Algunos contadores de hoy no se pudieron leer ahora, así que no se muestran.",
+      "creditsShort": "Se usan para escaneos por encima de tu límite diario. No caducan.",
+      "noLimit": "Sin límite",
+      "proOnly": "Solo Pro",
+      "proTools": {
+        "title": "Herramientas Pro",
+        "items": {
+          "holderSnapshot": "Holder Snapshot",
+          "portfolioHistory": "Historial y P&L del portafolio",
+          "topHolders": "Principales holders",
+          "batchScanner": "Escáner por lotes",
+          "largeTransfers": "Alertas de grandes transferencias",
+          "approvalHistory": "Historial completo de aprobaciones",
+          "exports": "Exportaciones (CSV, Excel, JSON)",
+          "savedLists": "Listas guardadas"
+        }
+      },
+      "connections": {
+        "title": "Alertas y conexiones",
+        "manage": "Gestionar alertas",
+        "telegram": "Telegram",
+        "telegramAs": "Conectado como @{name}",
+        "push": "Notificaciones del navegador",
+        "watchItems": "Elementos vigilados",
+        "activeAlerts": "Alertas activas",
+        "on": "Conectado",
+        "off": "Desactivado"
+      },
+      "showMore": "Mostrar {count} más",
+      "showLess": "Mostrar menos",
+      "totalPaid": "Total pagado:",
+      "invoiceNote": "¿Necesitas una factura? Descarga el recibo junto a cualquier pago."
     }
   },
   "proBanner": {

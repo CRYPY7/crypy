@@ -107,9 +107,12 @@ test("Plan and usage: sign-in first, then the plan, credits, today's free scans 
   await page.reload();
   await main.getByRole("button", { name: "Connect and sign in" }).click();
   await page.getByRole("button", { name: "Test Wallet" }).click();
-  await expect(main.getByTestId("account-plan")).toContainText("Free account", { timeout: 30_000 });
+  await expect(main.getByTestId("account-plan")).toContainText("Free plan", { timeout: 30_000 });
   await expect(main.getByTestId("account-credits")).toContainText("0");
-  await expect(main.getByTestId("account-today")).toContainText("0 of 3 free scans used");
+  // Real counters from the server: nothing used yet today.
+  await expect(main.getByTestId("today-serverScans")).toContainText(/0\s*\/\s*3/);
+  await expect(main.getByTestId("today-pastReads")).toContainText("Pro only");
+  await expect(main.getByTestId("account-connections")).toContainText("Telegram");
   await expect(main.getByText("Nothing yet. Your server scans will be listed here.")).toBeVisible();
   await expect(main.getByText("No payments yet.")).toBeVisible();
 

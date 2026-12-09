@@ -1,6 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import { and, eq, lt, sql } from "drizzle-orm";
+import { and, eq, inArray, lt, sql } from "drizzle-orm";
 import type { NextRequest } from "next/server";
 import { type Limits, LIMITS, type Tier, tierOf } from "@/lib/plans/plans";
 import { currentUser } from "@/server/auth/request";
@@ -94,6 +94,28 @@ export async function requestAccess(request: NextRequest): Promise<Access> {
   } catch {
     return withTestPlan(await accessFor(null, key), request.headers);
   }
+}
+
+/** Today's counts of several limited features for a subject, in one query (features never used today are 0). */
+export async function usedTodayMany(
+  subject: string,
+  features: readonly string[],
+  options: { db?: Db; now?: Date } = {},
+): Promise<Record<string, number>> {
+  const db = options.db ?? (await getDb());
+  const rows = await db
+    .select({ feature: usageCounts.feature, count: usageCounts.count })
+    .from(usageCounts)
+    .where(
+      and(
+        eq(usageCounts.subject, subject),
+        eq(usageCounts.day, utcDay(options.now)),
+        inArray(usageCounts.feature, [...features]),
+      ),
+    );
+  const counts = Object.fromEntries(features.map((f) => [f, 0]));
+  for (const row of rows) counts[row.feature] = row.count;
+  return counts;
 }
 
 /** Today's count of a limited feature for a subject. */

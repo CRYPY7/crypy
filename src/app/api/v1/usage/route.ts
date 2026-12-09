@@ -4,10 +4,18 @@ import { currentUser, sameOrigin } from "@/server/auth/request";
 import { readBodyJson } from "@/server/http/body";
 import { fail, ok } from "@/server/http/response";
 import { recentPayments } from "@/server/payments/service";
+import { TODAY_COUNTERS } from "@/lib/plans/today";
 import { recordUsage, usageHistory } from "@/server/plans/usage";
+import { requestAccess, usedTodayMany } from "@/server/plans/access";
+import { browserCount } from "@/server/push/store";
+import { alertSettings } from "@/server/services/telegram";
+import { listWatchItems } from "@/server/services/watchlist";
 import { accountLimiter, clientKey } from "@/server/rate-limit";
 
-/** GET /api/v1/usage — the signed-in person's usage history and payments ("Plan and usage" page). */
+/**
+ * GET /api/v1/usage — the signed-in person's "Plan and usage" page: usage history, payments, today's count of every
+ * daily-limited feature (real counters only), and where alerts go (Telegram, browsers, watched items).
+ */
 export async function GET(request: NextRequest) {
   const limit = accountLimiter(clientKey(request.headers));
   if (!limit.allowed) return fail("RATE_LIMITED", { "Retry-After": String(limit.retryAfterSeconds) });
@@ -19,11 +27,32 @@ export async function GET(request: NextRequest) {
   }
   if (!user) return fail("UNAUTHORIZED");
   try {
-    const [events, payments] = await Promise.all([
+    const access = await requestAccess(request);
+    const [events, payments, today, settings, browsers, items] = await Promise.all([
       usageHistory(user.userId),
       recentPayments(user.userId, { limit: 100 }),
+      usedTodayMany(
+        access.subject,
+        TODAY_COUNTERS.map((c) => c.feature),
+      ).catch(() => null),
+      alertSettings(user.userId).catch(() => null),
+      browserCount(user.userId).catch(() => null),
+      listWatchItems(user.userId).catch(() => null),
     ]);
-    return ok({ events, payments }, { sources: [] });
+    return ok(
+      {
+        events,
+        payments,
+        today,
+        connections: {
+          telegram: settings ? { connected: settings.telegram.connected, username: settings.telegram.username } : null,
+          browsers,
+          watchItems: items?.length ?? null,
+          activeAlerts: items ? items.filter((i) => !i.muted).length : null,
+        },
+      },
+      { sources: [] },
+    );
   } catch {
     return fail("UPSTREAM_UNAVAILABLE");
   }

@@ -9693,16 +9693,9 @@
         "free": "Free account",
         "pro": "Pro"
       },
-      "proUntil": "Pro until {date}",
-      "proDaysLeft": "{days} days left. Pro doesn't renew automatically.",
-      "freeNote": "Every safety check is free. Pro raises your limits.",
-      "getPro": "Get Pro",
       "renew": "Add more time",
       "creditsTitle": "Scan credits",
-      "creditsNote": "1 credit = 1 wallet scanned beyond your free limits. Credits never expire.",
       "buyCredits": "Buy credits",
-      "todayTitle": "Free server scans today",
-      "scansToday": "{used} of {perDay} free scans used. After that, scans use credits.",
       "resetsIn": "Starts again in {hours} h {minutes} min (00:00 UTC)",
       "limitsTitle": "Your limits",
       "limits": {
@@ -9717,7 +9710,7 @@
       "included": "Included",
       "notIncluded": "Not included",
       "unlimited": "Unlimited",
-      "historyTitle": "What you used",
+      "historyTitle": "Recent activity",
       "historyEmpty": "Nothing yet. Your server scans will be listed here.",
       "historyHead": {
         "when": "When",
@@ -9775,7 +9768,70 @@
       "loadFailed": "Your history couldn't be loaded right now. Please refresh the page.",
       "sizeRevokes": "{count} approvals",
       "revokeIncluded": "Included in Pro",
-      "revokeFee": "$1 fee"
+      "revokeFee": "$1 fee",
+      "hero": {
+        "freePlan": "Free plan",
+        "active": "Active",
+        "ended": "Ended",
+        "activeUntil": "Active until {date}",
+        "daysLeft": "{days} days left",
+        "noRenew": "Doesn't renew automatically: add time whenever you like.",
+        "endedOn": "Your Pro plan ended on {date}. Your saved lists, watchlist and payments are still here.",
+        "renewPro": "Renew Pro",
+        "upgrade": "Upgrade to Pro",
+        "includes": "What Pro includes",
+        "benefits": [
+          "Every network and full details on every check",
+          "Holder snapshots, past reads and full approval history",
+          "Exports, saved lists and higher daily limits"
+        ]
+      },
+      "todayHeading": "Today",
+      "todayKinds": {
+        "serverScans": "Batch scans on our servers",
+        "deepChecks": "Deep checks (address, token, transaction)",
+        "contractReads": "Contract Reader reads",
+        "pastReads": "Reads at a past block",
+        "writeTests": "Transaction tests",
+        "snapshots": "Holder snapshots",
+        "approvalHistories": "Approval histories",
+        "discoveries": "Token discovery runs",
+        "siteChecks": "Website checks",
+        "txPreviews": "Transaction previews",
+        "blockLookups": "Block lookups"
+      },
+      "todayPartial": "Some of today's counters couldn't be read right now, so they aren't shown.",
+      "creditsShort": "Used for scans beyond your daily limit. Never expire.",
+      "noLimit": "No limit",
+      "proOnly": "Pro only",
+      "proTools": {
+        "title": "Pro tools",
+        "items": {
+          "holderSnapshot": "Holder Snapshot",
+          "portfolioHistory": "Portfolio history and P&L",
+          "topHolders": "Top holders",
+          "batchScanner": "Batch scanner",
+          "largeTransfers": "Large-transfer alerts",
+          "approvalHistory": "Full approval history",
+          "exports": "Exports (CSV, Excel, JSON)",
+          "savedLists": "Saved lists"
+        }
+      },
+      "connections": {
+        "title": "Alerts and connections",
+        "manage": "Manage alerts",
+        "telegram": "Telegram",
+        "telegramAs": "Connected as @{name}",
+        "push": "Browser notifications",
+        "watchItems": "Watched items",
+        "activeAlerts": "Active alerts",
+        "on": "Connected",
+        "off": "Off"
+      },
+      "showMore": "Show {count} more",
+      "showLess": "Show less",
+      "totalPaid": "Total paid:",
+      "invoiceNote": "Need an invoice? Download the receipt next to any payment."
     }
   },
   "proBanner": {

@@ -9280,16 +9280,9 @@
         "free": "Conta grátis",
         "pro": "Pro"
       },
-      "proUntil": "Pro até {date}",
-      "proDaysLeft": "Restam {days} dias. O Pro não é renovado automaticamente.",
-      "freeNote": "Todas as verificações de segurança são grátis. O Pro aumenta seus limites.",
-      "getPro": "Assinar o Pro",
       "renew": "Adicionar mais tempo",
       "creditsTitle": "Créditos de escaneamento",
-      "creditsNote": "1 crédito = 1 carteira escaneada além dos seus limites grátis. Os créditos nunca expiram.",
       "buyCredits": "Comprar créditos",
-      "todayTitle": "Escaneamentos grátis no servidor hoje",
-      "scansToday": "{used} de {perDay} escaneamentos grátis usados. Depois disso, os escaneamentos usam créditos.",
       "resetsIn": "Voltam em {hours} h {minutes} min (00:00 UTC)",
       "limitsTitle": "Seus limites",
       "limits": {
@@ -9304,7 +9297,7 @@
       "included": "Incluído",
       "notIncluded": "Não incluído",
       "unlimited": "Ilimitado",
-      "historyTitle": "O que você usou",
+      "historyTitle": "Atividade recente",
       "historyEmpty": "Nada ainda. Seus escaneamentos no servidor aparecerão aqui.",
       "historyHead": {
         "when": "Quando",
@@ -9362,7 +9355,70 @@
       "loadFailed": "Não foi possível carregar o seu histórico agora. Atualize a página.",
       "sizeRevokes": "{count} aprovações",
       "revokeIncluded": "Incluído no Pro",
-      "revokeFee": "Taxa de US$ 1"
+      "revokeFee": "Taxa de US$ 1",
+      "hero": {
+        "freePlan": "Plano gratuito",
+        "active": "Ativo",
+        "ended": "Encerrado",
+        "activeUntil": "Ativo até {date}",
+        "daysLeft": "Faltam {days} dias",
+        "noRenew": "Não renova automaticamente: adicione tempo quando quiser.",
+        "endedOn": "Seu plano Pro terminou em {date}. Suas listas salvas, sua lista de observação e seus pagamentos continuam aqui.",
+        "renewPro": "Renovar Pro",
+        "upgrade": "Assinar o Pro",
+        "includes": "O que o Pro inclui",
+        "benefits": [
+          "Todas as redes e todos os detalhes em cada verificação",
+          "Snapshots de holders, leituras passadas e histórico completo de aprovações",
+          "Exportações, listas salvas e limites diários maiores"
+        ]
+      },
+      "todayHeading": "Hoje",
+      "todayKinds": {
+        "serverScans": "Varreduras em lote nos nossos servidores",
+        "deepChecks": "Verificações completas (endereço, token, transação)",
+        "contractReads": "Leituras do Contract Reader",
+        "pastReads": "Leituras em um bloco passado",
+        "writeTests": "Testes de transações",
+        "snapshots": "Snapshots de holders",
+        "approvalHistories": "Históricos de aprovações",
+        "discoveries": "Buscas de tokens",
+        "siteChecks": "Verificações de sites",
+        "txPreviews": "Prévias de transações",
+        "blockLookups": "Consultas de blocos"
+      },
+      "todayPartial": "Alguns contadores de hoje não puderam ser lidos agora, por isso não aparecem.",
+      "creditsShort": "Usados em varreduras além do seu limite diário. Nunca expiram.",
+      "noLimit": "Sem limite",
+      "proOnly": "Só no Pro",
+      "proTools": {
+        "title": "Ferramentas Pro",
+        "items": {
+          "holderSnapshot": "Holder Snapshot",
+          "portfolioHistory": "Histórico e P&L do portfólio",
+          "topHolders": "Maiores holders",
+          "batchScanner": "Scanner em lote",
+          "largeTransfers": "Alertas de grandes transferências",
+          "approvalHistory": "Histórico completo de aprovações",
+          "exports": "Exportações (CSV, Excel, JSON)",
+          "savedLists": "Listas salvas"
+        }
+      },
+      "connections": {
+        "title": "Alertas e conexões",
+        "manage": "Gerenciar alertas",
+        "telegram": "Telegram",
+        "telegramAs": "Conectado como @{name}",
+        "push": "Notificações do navegador",
+        "watchItems": "Itens observados",
+        "activeAlerts": "Alertas ativos",
+        "on": "Conectado",
+        "off": "Desligado"
+      },
+      "showMore": "Mostrar mais {count}",
+      "showLess": "Mostrar menos",
+      "totalPaid": "Total pago:",
+      "invoiceNote": "Precisa de uma fatura? Baixe o recibo ao lado de qualquer pagamento."
     }
   },
   "proBanner": {

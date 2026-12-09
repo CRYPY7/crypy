@@ -9280,16 +9280,9 @@
         "free": "Ücretsiz hesap",
         "pro": "Pro"
       },
-      "proUntil": "Pro bitiş tarihi: {date}",
-      "proDaysLeft": "{days} gün kaldı. Pro otomatik olarak yenilenmez.",
-      "freeNote": "Tüm güvenlik kontrolleri ücretsizdir. Pro limitlerinizi yükseltir.",
-      "getPro": "Pro'ya geç",
       "renew": "Süre ekle",
       "creditsTitle": "Tarama kredisi",
-      "creditsNote": "1 kredi = ücretsiz limitlerinizin üzerinde taranan 1 cüzdan. Kredilerin süresi dolmaz.",
       "buyCredits": "Kredi satın al",
-      "todayTitle": "Bugünkü ücretsiz sunucu taramaları",
-      "scansToday": "{perDay} ücretsiz taramadan {used} kullanıldı. Sonrasında taramalar kredi kullanır.",
       "resetsIn": "{hours} sa {minutes} dk sonra yenilenir (00:00 UTC)",
       "limitsTitle": "Limitleriniz",
       "limits": {
@@ -9304,7 +9297,7 @@
       "included": "Dahil",
       "notIncluded": "Dahil değil",
       "unlimited": "Sınırsız",
-      "historyTitle": "Kullandıklarınız",
+      "historyTitle": "Son etkinlik",
       "historyEmpty": "Henüz bir şey yok. Sunucu taramalarınız burada listelenecek.",
       "historyHead": {
         "when": "Ne zaman",
@@ -9362,7 +9355,70 @@
       "loadFailed": "Geçmişiniz şu anda yüklenemedi. Lütfen sayfayı yenileyin.",
       "sizeRevokes": "{count} onay",
       "revokeIncluded": "Pro'ya dahil",
-      "revokeFee": "1 $ ücret"
+      "revokeFee": "1 $ ücret",
+      "hero": {
+        "freePlan": "Ücretsiz plan",
+        "active": "Etkin",
+        "ended": "Sona erdi",
+        "activeUntil": "{date} tarihine kadar etkin",
+        "daysLeft": "{days} gün kaldı",
+        "noRenew": "Otomatik yenilenmez: istediğiniz zaman süre ekleyin.",
+        "endedOn": "Pro planınız {date} tarihinde sona erdi. Kayıtlı listeleriniz, izleme listeniz ve ödemeleriniz burada duruyor.",
+        "renewPro": "Pro'yu yenile",
+        "upgrade": "Pro'ya geç",
+        "includes": "Pro'da neler var",
+        "benefits": [
+          "Her kontrolde tüm ağlar ve tüm ayrıntılar",
+          "Sahip anlık görüntüleri, geçmiş blok okumaları ve tam onay geçmişi",
+          "Dışa aktarmalar, kayıtlı listeler ve daha yüksek günlük limitler"
+        ]
+      },
+      "todayHeading": "Bugün",
+      "todayKinds": {
+        "serverScans": "Sunucularımızda toplu taramalar",
+        "deepChecks": "Derin kontroller (adres, token, işlem)",
+        "contractReads": "Contract Reader okumaları",
+        "pastReads": "Geçmiş bloktaki okumalar",
+        "writeTests": "İşlem testleri",
+        "snapshots": "Sahip anlık görüntüleri",
+        "approvalHistories": "Onay geçmişleri",
+        "discoveries": "Token bulma çalıştırmaları",
+        "siteChecks": "Web sitesi kontrolleri",
+        "txPreviews": "İşlem önizlemeleri",
+        "blockLookups": "Blok sorguları"
+      },
+      "todayPartial": "Bugünkü sayaçların bazıları şu anda okunamadı, bu yüzden gösterilmiyor.",
+      "creditsShort": "Günlük limitinizin üzerindeki taramalarda kullanılır. Süresi dolmaz.",
+      "noLimit": "Limit yok",
+      "proOnly": "Yalnızca Pro",
+      "proTools": {
+        "title": "Pro araçları",
+        "items": {
+          "holderSnapshot": "Holder Snapshot",
+          "portfolioHistory": "Portföy geçmişi ve K/Z",
+          "topHolders": "En büyük sahipler",
+          "batchScanner": "Toplu tarayıcı",
+          "largeTransfers": "Büyük transfer uyarıları",
+          "approvalHistory": "Tam onay geçmişi",
+          "exports": "Dışa aktarmalar (CSV, Excel, JSON)",
+          "savedLists": "Kayıtlı listeler"
+        }
+      },
+      "connections": {
+        "title": "Uyarılar ve bağlantılar",
+        "manage": "Uyarıları yönet",
+        "telegram": "Telegram",
+        "telegramAs": "@{name} olarak bağlı",
+        "push": "Tarayıcı bildirimleri",
+        "watchItems": "İzlenen öğeler",
+        "activeAlerts": "Etkin uyarılar",
+        "on": "Bağlı",
+        "off": "Kapalı"
+      },
+      "showMore": "{count} tane daha göster",
+      "showLess": "Daha az göster",
+      "totalPaid": "Toplam ödenen:",
+      "invoiceNote": "Fatura mı gerekiyor? Herhangi bir ödemenin yanındaki makbuzu indirin."
     }
   },
   "proBanner": {
