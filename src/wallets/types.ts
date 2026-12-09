@@ -129,7 +129,55 @@ export interface WalletActions {
   previewRemoveLiquidity(order: RemovalOrder): Promise<RemovalPreview>;
   /** Remove liquidity: exact LP approval (if needed), then the router's removeLiquidity (remove-liquidity-runner.ts). */
   removeLiquidity(order: RemovalOrder, onStep: (step: RemovalStep) => void): Promise<RemovalOutcome>;
+  /** Contract Reader Write tab: the wallet's coin and token balance (for "Max"). Nothing is signed. */
+  writeBalances(chainId: number, owner: string, token: string | null): Promise<WriteBalances>;
+  /** Contract Reader Write tab: ask the wallet to switch network. Nothing is signed. */
+  switchNetwork(chainId: number): Promise<boolean>;
+  /**
+   * Contract Reader Write tab (contract-write-runner.ts): sends exactly the transaction CRYPY tested and the person
+   * reviewed, after checking it again. On click of "Confirm in wallet" only.
+   */
+  contractWrite(
+    request: ContractWriteRequest,
+    onStep: (step: ContractWriteStep) => void,
+  ): Promise<ContractWriteOutcome>;
 }
+
+export interface WriteBalances {
+  /** Smallest units; null when unreadable. */
+  native: string | null;
+  token: string | null;
+}
+
+/** The tested transaction plus what it was built from, so the runner can build it again and compare. */
+export interface ContractWriteRequest {
+  chainId: number;
+  from: string;
+  to: string;
+  data: string;
+  /** Smallest unit of the network's coin. */
+  value: string;
+  /** The ABI entry of the function, and its arguments in the form the server accepted (numbers as strings). */
+  fn: unknown;
+  args: unknown[];
+}
+
+export type ContractWriteStep = "checking" | "switching" | "testing" | "confirm" | "pending";
+
+export type ContractWriteOutcome =
+  | {
+      status: "sent";
+      hash: string | null;
+      block: string | null;
+      feePaid: string | null;
+      /** The receipt's logs from this contract, for decoding with its events. */
+      logs: { address: string; topics: string[]; data: string; logIndex: number }[];
+    }
+  | {
+      status: "wrong-account" | "wrong-network" | "changed" | "test-failed" | "rejected" | "reverted" | "failed";
+      hash?: string;
+      reason?: string;
+    };
 
 /** Which pool to read: a token and a pair coin ("native" or a stablecoin's address) on one exchange. */
 export interface LiquidityRequest {

@@ -14,6 +14,7 @@ import { previewCreateToken, runCreateToken, runTokenOwnerAction } from "./creat
 import { previewLock, runCreateLock, runLockAction } from "./token-lock-runner";
 import { liquidityState, previewAddLiquidity, runAddLiquidity } from "./add-liquidity-runner";
 import { previewRemoveLiquidity, removalState, runRemoveLiquidity } from "./remove-liquidity-runner";
+import { runContractWrite, switchNetwork, writeBalances } from "./contract-write-runner";
 import { WalletDialog } from "./wallet-dialog";
 
 const config = createWalletConfig();
@@ -53,6 +54,9 @@ const actions: WalletActions = {
   removalState: (request) => removalState(config, request),
   previewRemoveLiquidity: (order) => previewRemoveLiquidity(config, order),
   removeLiquidity: (order, onStep) => runRemoveLiquidity(config, order, onStep),
+  writeBalances: (chainId, owner, token) => writeBalances(config, chainId, owner, token),
+  switchNetwork: (chainId) => switchNetwork(config, chainId),
+  contractWrite: (request, onStep) => runContractWrite(config, request, onStep),
 };
 
 /**

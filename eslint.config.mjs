@@ -119,6 +119,9 @@ const eslintConfig = defineConfig([
       "src/wallets/evm/token-lock-runner.ts",
       "src/wallets/evm/add-liquidity-runner.ts",
       "src/wallets/evm/remove-liquidity-runner.ts",
+      // The reviewed Contract Reader write flow (step 3): only the transaction CRYPY tested and the person reviewed,
+      // rebuilt and compared by contract-write.ts.
+      "src/wallets/evm/contract-write-runner.ts",
     ],
     rules: {
       "no-restricted-imports": [

@@ -194,7 +194,7 @@ describe("revoke transactions (the only transactions CRYPY builds)", () => {
     expect(() => buildRevoke({ ...r, spender: "0x123" })).toThrow(/address/);
   });
 
-  it("only the reviewed revoke, batch revoke, sign-in, payment, token creator, lock and liquidity runners can ask a wallet to send or sign", () => {
+  it("only the reviewed revoke, batch revoke, sign-in, payment, token creator, lock, liquidity and contract-write runners can ask a wallet to send or sign", () => {
     const files: string[] = [];
     const walk = (dir: string) => {
       for (const name of readdirSync(dir)) {
@@ -212,6 +212,7 @@ describe("revoke transactions (the only transactions CRYPY builds)", () => {
       "src/server/token-creator/pass.ts",
       "src/wallets/evm/add-liquidity-runner.ts",
       "src/wallets/evm/batch-revoke-runner.ts",
+      "src/wallets/evm/contract-write-runner.ts",
       "src/wallets/evm/create-token-runner.ts",
       "src/wallets/evm/pay-runner.ts",
       "src/wallets/evm/remove-liquidity-runner.ts",
