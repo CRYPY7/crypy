@@ -5326,7 +5326,9 @@
         "olderText": "您的方案显示最新的 {count} 笔转账。Pro 显示完整历史。",
         "lockTitle": "CRYPY Pro 包含此功能",
         "seePro": "查看 Pro",
-        "proTag": "Pro"
+        "proTag": "Pro",
+        "chainLabel": "网络",
+        "details": "详情（{count} 笔转账）"
       }
     },
     "suspicious": {
@@ -5362,7 +5364,9 @@
       "txFakeToken": "{symbol}（{token}）冒用了 {copies} 的名称，但不是 {chain} 上真正的 {copies} 合约。",
       "txLookalike": "{a} 和 {b} 的开头和结尾相同，但是不同的地址。",
       "txBook": "{address} 的开头和结尾与 {saved}（你地址簿中的“{label}”）相同，但是另一个地址。",
-      "txNothingTaken": "这些转账本身无法从钱包中拿走任何东西。"
+      "txNothingTaken": "这些转账本身无法从钱包中拿走任何东西。",
+      "why": "为什么被标记？",
+      "cardHidden": "下方列表已隐藏 {count} 次投毒尝试。取消勾选“隐藏投毒尝试”即可查看。"
     },
     "chainScope": {
       "picker": {
@@ -5749,7 +5753,14 @@
         "flagged": "在诈骗名单上"
       },
       "note": "名称来自 CRYPY 自己的交易所和已知合约列表，以及公开的诈骗名单。没有名称的地址只是未知，不代表好或坏。垃圾代币已排除。",
-      "pro": "CRYPY Pro 根据整页历史显示最多 20 个往来对象和应用，而不只是前 3 个。"
+      "pro": "CRYPY Pro 根据整页历史显示最多 20 个往来对象和应用，而不只是前 3 个。",
+      "colAddress": "地址",
+      "colApp": "应用或合约",
+      "colChain": "网络",
+      "colTxs": "交易数",
+      "colLast": "最近一次",
+      "txs": "转出 {sent} · 转入 {received}",
+      "showAll": "显示全部（{count}）"
     },
     "largeTransfers": {
       "title": "近期最大转账",

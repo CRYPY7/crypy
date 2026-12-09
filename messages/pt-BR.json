@@ -5326,7 +5326,9 @@
         "olderText": "Seu plano mostra as {count} transferências mais recentes. O Pro mostra o histórico completo.",
         "lockTitle": "Incluído no CRYPY Pro",
         "seePro": "Ver Pro",
-        "proTag": "Pro"
+        "proTag": "Pro",
+        "chainLabel": "Rede",
+        "details": "Detalhes ({count} transferências)"
       }
     },
     "suspicious": {
@@ -5362,7 +5364,9 @@
       "txFakeToken": "{symbol} ({token}) copia o nome de {copies}, mas não é o contrato real de {copies} na {chain}.",
       "txLookalike": "{a} e {b} começam e terminam igual, mas são endereços diferentes.",
       "txBook": "{address} começa e termina como {saved} (“{label}” no seu catálogo de endereços), mas é outro endereço.",
-      "txNothingTaken": "Essas transferências não conseguem levar nada de uma carteira sozinhas."
+      "txNothingTaken": "Essas transferências não conseguem levar nada de uma carteira sozinhas.",
+      "why": "Por que isto foi marcado?",
+      "cardHidden": "Tentativas de envenenamento ocultas na lista abaixo: {count}. Desmarque «Ocultar tentativas de envenenamento» para vê-las."
     },
     "chainScope": {
       "picker": {
@@ -5749,7 +5753,14 @@
         "flagged": "Em uma lista de golpes"
       },
       "note": "Os nomes vêm das listas próprias da CRYPY de exchanges e contratos conhecidos, e de listas públicas de golpes. Um endereço sem nome é apenas desconhecido, nem bom nem ruim. Tokens de spam ficam de fora.",
-      "pro": "O CRYPY Pro mostra até 20 contrapartes e apps de toda a primeira página do histórico, não só as 3 principais."
+      "pro": "O CRYPY Pro mostra até 20 contrapartes e apps de toda a primeira página do histórico, não só as 3 principais.",
+      "colAddress": "Endereço",
+      "colApp": "App ou contrato",
+      "colChain": "Rede",
+      "colTxs": "Transações",
+      "colLast": "Última vez",
+      "txs": "{sent} enviadas · {received} recebidas",
+      "showAll": "Mostrar todos ({count})"
     },
     "largeTransfers": {
       "title": "Maiores transferências recentes",

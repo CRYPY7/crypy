@@ -5326,7 +5326,9 @@
         "olderText": "Gói của bạn hiển thị {count} giao dịch chuyển mới nhất. Pro hiển thị toàn bộ lịch sử.",
         "lockTitle": "Có trong CRYPY Pro",
         "seePro": "Xem Pro",
-        "proTag": "Pro"
+        "proTag": "Pro",
+        "chainLabel": "Mạng",
+        "details": "Chi tiết ({count} lần chuyển)"
       }
     },
     "suspicious": {
@@ -5362,7 +5364,9 @@
       "txFakeToken": "{symbol} ({token}) sao chép tên của {copies}, nhưng không phải hợp đồng {copies} thật trên {chain}.",
       "txLookalike": "{a} và {b} có phần đầu và cuối giống nhau nhưng là hai địa chỉ khác nhau.",
       "txBook": "{address} có phần đầu và cuối giống {saved} (“{label}” trong sổ địa chỉ của bạn) nhưng là một địa chỉ khác.",
-      "txNothingTaken": "Tự các chuyển khoản này không thể lấy gì khỏi một ví."
+      "txNothingTaken": "Tự các chuyển khoản này không thể lấy gì khỏi một ví.",
+      "why": "Vì sao bị đánh dấu?",
+      "cardHidden": "Số lần thử đầu độc đang ẩn khỏi danh sách bên dưới: {count}. Bỏ chọn «Ẩn các lần thử đầu độc» để xem."
     },
     "chainScope": {
       "picker": {
@@ -5749,7 +5753,14 @@
         "flagged": "Có trong danh sách lừa đảo"
       },
       "note": "Tên lấy từ danh sách riêng của CRYPY về sàn giao dịch và hợp đồng đã biết, cùng các danh sách lừa đảo công khai. Địa chỉ không có tên chỉ đơn giản là chưa biết, không tốt cũng không xấu. Token rác được loại bỏ.",
-      "pro": "CRYPY Pro hiển thị tới 20 đối tác và ứng dụng từ toàn bộ trang lịch sử đầu tiên, không chỉ 3 mục đầu."
+      "pro": "CRYPY Pro hiển thị tới 20 đối tác và ứng dụng từ toàn bộ trang lịch sử đầu tiên, không chỉ 3 mục đầu.",
+      "colAddress": "Địa chỉ",
+      "colApp": "Ứng dụng hoặc hợp đồng",
+      "colChain": "Mạng",
+      "colTxs": "Giao dịch",
+      "colLast": "Lần cuối",
+      "txs": "{sent} gửi đi · {received} nhận về",
+      "showAll": "Hiện tất cả ({count})"
     },
     "largeTransfers": {
       "title": "Các giao dịch chuyển lớn gần đây",

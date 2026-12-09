@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
 import {
   type RatedTransfer,
@@ -96,7 +96,8 @@ export function ActivityView({
   const [query, setQuery] = useState("");
   const [hideSpam, setHideSpam] = useState(true);
 
-  const [hideSuspicious, setHideSuspicious] = useHideSuspicious();
+  // Poisoning attempts are hidden until the visitor shows them: the summary card above the list counts them.
+  const [hideSuspicious, setHideSuspicious] = useHideSuspicious(true);
   const book = useBook();
   const bookAddresses = useMemo(() => book.entries.filter((e) => e.family === "evm").map((e) => e.address), [book]);
   const hidden = useMemo(() => new Set(hiddenTokens), [hiddenTokens]);
@@ -124,6 +125,27 @@ export function ActivityView({
     return true;
   });
   const groups = groupTransfers(shown);
+  const hiddenAttempts = hideSuspicious ? attemptCount : 0;
+
+  // The filter bar stays at the top of the list while scrolling on wide screens (where the site header is sticky
+  // too); day headings stick just under it. Offsets are measured, so the inline styles need no extra CSS.
+  const bar = useRef<HTMLDivElement>(null);
+  const [stick, setStick] = useState<{ header: number; bar: number } | null>(null);
+  useEffect(() => {
+    const measure = () => {
+      const header = document.querySelector("header");
+      const sticky = header ? getComputedStyle(header).position === "sticky" : false;
+      setStick(sticky ? { header: header!.offsetHeight, bar: bar.current?.offsetHeight ?? 0 } : null);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    if (bar.current) observer.observe(bar.current);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
 
   // Plan limits (lib/plans/plans.ts): older pages beyond the plan's count and the CSV export point to /pro.
   const plan = usePlan();
@@ -270,7 +292,7 @@ export function ActivityView({
         />
       ))}
 
-      <SuspiciousCard items={rated} s={ss} more={next !== null} />
+      <SuspiciousCard items={rated} s={ss} more={next !== null} hidden={hiddenAttempts} />
 
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label={s.statLast!} value={times.length ? ago(Math.max(...times)) : "—"} />
@@ -288,57 +310,29 @@ export function ActivityView({
           <h2 id="activity-list" className="text-base font-semibold">
             {s.listTitle}
           </h2>
-          <div className="flex gap-2">
-            {plan.limits.activityExport ? (
-              <button
-                type="button"
-                onClick={exportCsv}
-                disabled={rated.length === 0}
-                className={buttonVariants({ variant: "outline", size: "sm" })}
-              >
-                <Download aria-hidden="true" />
-                {s.exportCsv}
-              </button>
-            ) : (
-              <ProLockedLink
-                href={proHref}
-                label={s.exportCsv!}
-                badge={s.proTag!}
-                className={buttonVariants({ variant: "outline", size: "sm" })}
-                testId="activity-csv-pro"
-              />
-            )}
-            <button
-              type="button"
-              onClick={() => startRefresh(() => router.refresh())}
-              className={buttonVariants({ variant: "outline", size: "sm" })}
-            >
-              <RefreshCw aria-hidden="true" className={cn(refreshing && "animate-spin")} />
-              {s.checkAgain}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => startRefresh(() => router.refresh())}
+            className={buttonVariants({ variant: "outline", size: "sm" })}
+          >
+            <RefreshCw aria-hidden="true" className={cn(refreshing && "animate-spin")} />
+            {s.checkAgain}
+          </button>
         </div>
 
-        <div role="group" aria-label={s.filters} className="flex flex-wrap items-center gap-2">
-          {(["all", "in", "out"] as const).map((d) => (
-            <Pill key={d} active={dir === d} onClick={() => setDir(d)}>
-              {s[`dir_${d}`]}
-            </Pill>
-          ))}
-          {(["all", "coin", "token", "nft"] as const).map((k) => (
-            <Pill key={k} active={kind === k} onClick={() => setKind(k)}>
-              {s[`kind_${k}`]}
-            </Pill>
-          ))}
-          {chainState.length > 1 &&
-            ["all", ...chainState.map((c) => c.chain)].map((c) => (
-              <Pill key={c} active={chainFilter === c} onClick={() => setChainFilter(c)}>
-                {c === "all" ? s.allChains : (chainInfo(c)?.name ?? c)}
-              </Pill>
-            ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-lg border px-3 text-sm sm:max-w-sm focus-within:ring-2 focus-within:ring-ring">
+        {/* One filter bar: search, direction, type, chain, time and the export, sticky on wide screens. */}
+        <div
+          ref={bar}
+          role="group"
+          aria-label={s.filters}
+          data-testid="activity-filters"
+          className="flex flex-wrap items-center gap-2 border-b bg-card py-3"
+          style={stick ? { position: "sticky", top: stick.header, zIndex: 20 } : undefined}
+        >
+          <label
+            className="flex h-9 min-w-0 items-center gap-2 rounded-lg border px-3 text-sm sm:max-w-sm focus-within:ring-2 focus-within:ring-ring"
+            style={{ flex: "1 1 14rem" }}
+          >
             <Search aria-hidden="true" className="size-4 text-muted-foreground" />
             <span className="sr-only">{s.search}</span>
             <input
@@ -349,6 +343,36 @@ export function ActivityView({
               dir="ltr"
             />
           </label>
+          {(["all", "in", "out"] as const).map((d) => (
+            <Pill key={d} active={dir === d} onClick={() => setDir(d)}>
+              {s[`dir_${d}`]}
+            </Pill>
+          ))}
+          <span aria-hidden="true" className="text-muted-foreground">
+            ·
+          </span>
+          {(["all", "coin", "token", "nft"] as const).map((k) => (
+            <Pill key={k} active={kind === k} onClick={() => setKind(k)}>
+              {s[`kind_${k}`]}
+            </Pill>
+          ))}
+          {chainState.length > 1 && (
+            <label className="flex items-center gap-2 text-sm">
+              <span className="sr-only">{s.chainLabel}</span>
+              <select
+                value={chainFilter}
+                onChange={(e) => setChainFilter(e.target.value)}
+                className="h-9 rounded-lg border bg-card px-2"
+                data-testid="activity-chain"
+              >
+                {["all", ...chainState.map((c) => c.chain)].map((c) => (
+                  <option key={c} value={c}>
+                    {c === "all" ? s.allChains : (chainInfo(c)?.name ?? c)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <label className="flex items-center gap-2 text-sm">
             <span className="sr-only">{s.range}</span>
             <select
@@ -363,6 +387,27 @@ export function ActivityView({
               ))}
             </select>
           </label>
+          {plan.limits.activityExport ? (
+            <button
+              type="button"
+              onClick={exportCsv}
+              disabled={rated.length === 0}
+              className={buttonVariants({ variant: "outline", size: "sm" })}
+            >
+              <Download aria-hidden="true" />
+              {s.exportCsv}
+            </button>
+          ) : (
+            <ProLockedLink
+              href={proHref}
+              label={s.exportCsv!}
+              badge={s.proTag!}
+              className={buttonVariants({ variant: "outline", size: "sm" })}
+              testId="activity-csv-pro"
+            />
+          )}
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2 text-sm text-muted-foreground">
             <input
               type="checkbox"
@@ -394,7 +439,10 @@ export function ActivityView({
           <div>
             {byDay.map((d) => (
               <div key={d.day}>
-                <h3 className="px-1 pt-4 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                <h3
+                  className="bg-card px-1 pt-4 pb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase"
+                  style={{ position: "sticky", top: stick ? stick.header + stick.bar : 0, zIndex: 10 }}
+                >
                   {d.day}
                 </h3>
                 <ul>
@@ -526,6 +574,9 @@ function Row({
   const outs = ts.filter((t) => t.direction === "out");
   const ins = ts.filter((t) => t.direction === "in");
   const fmt = (t: RatedTransfer) => `${amountText(t, locale)} ${t.asset.symbol}`;
+  // Long swaps name the first token on each side and count the rest; the full list is under "Details".
+  const short = (list: RatedTransfer[]) =>
+    list.length <= 1 ? list.map(fmt).join("") : `${fmt(list[0]!)} +${(list.length - 1).toLocaleString(locale)}`;
   let title: string;
   let icon: "in" | "out" | "swap" | "warn" | "nft";
   if (poisoned) {
@@ -533,7 +584,7 @@ function Row({
     title = fill(poisoned.direction === "in" ? s.titleIn! : s.titleOut!, { what: fmt(poisoned) });
   } else if (group.kind === "swap") {
     icon = "swap";
-    title = fill(s.titleSwap!, { out: outs.map(fmt).join(" + "), in: ins.map(fmt).join(" + ") });
+    title = fill(s.titleSwap!, { out: short(outs), in: short(ins) });
   } else if (ts.length > 1) {
     icon = outs.length ? "out" : "in";
     title = fill(s.titleMulti!, { count: ts.length });
@@ -572,7 +623,8 @@ function Row({
     <li
       className={cn(
         "flex flex-col gap-2 border-t px-1 py-3",
-        poisoned && (poisoned.suspicion!.attempt ? "rounded-lg bg-high/8 px-3" : "rounded-lg bg-critical/8 px-3"),
+        // Only a payment that went to a look-alike is tinted; attempts get a one-line chip.
+        poisoned && !poisoned.suspicion!.attempt && "rounded-lg bg-critical/8 px-3",
       )}
       data-suspicious={poisoned?.suspicion?.kind}
     >
@@ -612,20 +664,27 @@ function Row({
           </Link>
         </div>
       </div>
-      {poisoned && (
-        <p className={cn("ps-14 text-xs", poisoned.suspicion!.attempt ? "text-high" : "text-critical")}>
-          {suspicionText(poisoned, ss)}
-        </p>
-      )}
+      {poisoned &&
+        (poisoned.suspicion!.attempt ? (
+          <details className="ps-14 text-xs">
+            <summary className="cursor-pointer text-high">{ss.why}</summary>
+            <p className="mt-1 text-muted-foreground">{suspicionText(poisoned, ss)}</p>
+          </details>
+        ) : (
+          <p className="ps-14 text-xs text-critical">{suspicionText(poisoned, ss)}</p>
+        ))}
       {ts.length > 1 && !poisoned && (
-        <ul className="ps-14 flex flex-col gap-0.5 text-xs text-muted-foreground">
-          {ts.map((t) => (
-            <li key={t.id}>
-              {t.direction === "in" ? "+" : "−"}
-              {fmt(t)}
-            </li>
-          ))}
-        </ul>
+        <details className="ps-14 text-xs" data-testid="activity-details">
+          <summary className="cursor-pointer text-primary">{fill(s.details!, { count: ts.length })}</summary>
+          <ul className="mt-1 flex flex-col gap-0.5 text-muted-foreground">
+            {ts.map((t) => (
+              <li key={t.id}>
+                {t.direction === "in" ? "+" : "−"}
+                {fmt(t)}
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
     </li>
   );

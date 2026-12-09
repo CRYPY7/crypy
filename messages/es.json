@@ -5326,7 +5326,9 @@
         "olderText": "Tu plan muestra las {count} transferencias más recientes. Pro muestra el historial completo.",
         "lockTitle": "Incluido en CRYPY Pro",
         "seePro": "Ver Pro",
-        "proTag": "Pro"
+        "proTag": "Pro",
+        "chainLabel": "Cadena",
+        "details": "Detalles ({count} transferencias)"
       }
     },
     "suspicious": {
@@ -5362,7 +5364,9 @@
       "txFakeToken": "{symbol} ({token}) copia el nombre de {copies}, pero no es el contrato real de {copies} en {chain}.",
       "txLookalike": "{a} y {b} empiezan y terminan igual, pero son direcciones distintas.",
       "txBook": "{address} empieza y termina como {saved} («{label}» en tu libreta de direcciones), pero es otra dirección.",
-      "txNothingTaken": "Estas transferencias no pueden llevarse nada de una billetera por sí solas."
+      "txNothingTaken": "Estas transferencias no pueden llevarse nada de una billetera por sí solas.",
+      "why": "¿Por qué se marca?",
+      "cardHidden": "Intentos de envenenamiento ocultos en la lista de abajo: {count}. Desmarca «Ocultar intentos de envenenamiento» para verlos."
     },
     "chainScope": {
       "picker": {
@@ -5749,7 +5753,14 @@
         "flagged": "En una lista de estafas"
       },
       "note": "Los nombres vienen de las listas propias de CRYPY de exchanges y contratos conocidos, y de listas públicas de estafas. Una dirección sin nombre es simplemente desconocida, ni buena ni mala. Los tokens spam se omiten.",
-      "pro": "CRYPY Pro muestra hasta 20 contrapartes y apps de toda la primera página del historial, no solo las 3 principales."
+      "pro": "CRYPY Pro muestra hasta 20 contrapartes y apps de toda la primera página del historial, no solo las 3 principales.",
+      "colAddress": "Dirección",
+      "colApp": "App o contrato",
+      "colChain": "Cadena",
+      "colTxs": "Transacciones",
+      "colLast": "Última vez",
+      "txs": "{sent} enviadas · {received} recibidas",
+      "showAll": "Mostrar las {count}"
     },
     "largeTransfers": {
       "title": "Transferencias recientes más grandes",

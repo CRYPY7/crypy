@@ -5453,7 +5453,9 @@
         "olderText": "Your plan shows the newest {count} transfers. Pro shows the full history.",
         "lockTitle": "Included with CRYPY Pro",
         "seePro": "See Pro",
-        "proTag": "Pro"
+        "proTag": "Pro",
+        "chainLabel": "Chain",
+        "details": "Details ({count} transfers)"
       }
     },
     "suspicious": {
@@ -5489,7 +5491,9 @@
       "txFakeToken": "{symbol} ({token}) copies the name of {copies}, but it isn't the real {copies} contract on {chain}.",
       "txLookalike": "{a} and {b} start and end the same way but are different addresses.",
       "txBook": "{address} starts and ends like {saved} (“{label}” in your address book) but is a different address.",
-      "txNothingTaken": "These transfers can't take anything from a wallet by themselves."
+      "txNothingTaken": "These transfers can't take anything from a wallet by themselves.",
+      "why": "Why is this flagged?",
+      "cardHidden": "Poisoning attempts hidden from the list below: {count}. Untick “Hide poisoning attempts” to see them."
     },
     "chainScope": {
       "picker": {
@@ -5876,7 +5880,14 @@
         "flagged": "On a scam list"
       },
       "note": "Names come from CRYPY's own lists of exchanges and known contracts, and from public scam lists. An address without a name is simply unknown, not good or bad. Spam tokens are left out.",
-      "pro": "CRYPY Pro shows up to 20 counterparties and apps from the full first page of history, not only the top 3."
+      "pro": "CRYPY Pro shows up to 20 counterparties and apps from the full first page of history, not only the top 3.",
+      "colAddress": "Address",
+      "colApp": "App or contract",
+      "colChain": "Chain",
+      "colTxs": "Transactions",
+      "colLast": "Last seen",
+      "txs": "{sent} out · {received} in",
+      "showAll": "Show all {count}"
     },
     "largeTransfers": {
       "title": "Largest recent transfers",

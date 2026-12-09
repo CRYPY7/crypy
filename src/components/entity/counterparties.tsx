@@ -1,5 +1,6 @@
 import "server-only";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { Users } from "lucide-react";
 import { ProNote } from "@/components/plans/plan-gate";
@@ -43,6 +44,96 @@ export async function Counterparties({
       : c.label?.kind === "flagged"
         ? k("label.flagged")
         : null;
+  const lastText = (last: number | null) => (last !== null ? date.format(new Date(last * 1000)) : "—");
+
+  const peopleRows = (list: Counterparty[]) =>
+    list.map((c) => (
+      <tr key={`${c.chain}:${c.address}`} className="border-t">
+        <td className="py-2 pe-3">
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <Link
+              href={localePath(locale, `/address/${c.address}`)}
+              prefetch={false}
+              className="technical font-medium text-primary hover:underline"
+            >
+              {shortenId(c.address, 6, 4)}
+            </Link>
+            {labelText(c) && (
+              <span
+                className={
+                  c.label?.kind === "flagged"
+                    ? "rounded-md bg-critical/8 px-1.5 py-0.5 text-xs font-semibold text-critical"
+                    : "rounded-full bg-muted px-2 py-0.5 text-xs"
+                }
+              >
+                {labelText(c)}
+              </span>
+            )}
+          </span>
+        </td>
+        <td className="py-2 pe-3 text-muted-foreground">{t(`chains.${c.chain}`)}</td>
+        <td className="py-2 pe-3 tabular-nums whitespace-nowrap">{k("txs", { sent: c.sent, received: c.received })}</td>
+        <td className="py-2 text-end text-muted-foreground tabular-nums whitespace-nowrap">{lastText(c.last)}</td>
+      </tr>
+    ));
+  const appRows = (list: AppUse[]) =>
+    list.map((a) => (
+      <tr key={`${a.chain}:${a.address}`} className="border-t">
+        <td className="py-2 pe-3">
+          <Link
+            href={localePath(locale, `/address/${a.address}`)}
+            prefetch={false}
+            className="font-medium text-primary hover:underline"
+          >
+            {a.name}
+          </Link>
+        </td>
+        <td className="py-2 pe-3 text-muted-foreground">{t(`chains.${a.chain}`)}</td>
+        <td className="py-2 pe-3 tabular-nums">{a.transactions}</td>
+        <td className="py-2 text-end text-muted-foreground tabular-nums whitespace-nowrap">{lastText(a.last)}</td>
+      </tr>
+    ));
+
+  /** A compact table: the top rows, then the rest behind "Show all" (no script needed). */
+  const table = (first: string, head: ReactNode[], more: ReactNode[], total: number, testId: string) => (
+    <div className="overflow-x-auto" data-testid={testId}>
+      <table className="w-full text-sm" style={{ tableLayout: "fixed", minWidth: "26rem" }}>
+        <colgroup>
+          <col style={{ width: "36%" }} />
+          <col style={{ width: "20%" }} />
+          <col style={{ width: "24%" }} />
+          <col style={{ width: "20%" }} />
+        </colgroup>
+        <thead>
+          <tr className="text-xs text-muted-foreground">
+            <th className="pb-1 pe-3 text-start font-normal">{first}</th>
+            <th className="pb-1 pe-3 text-start font-normal">{k("colChain")}</th>
+            <th className="pb-1 pe-3 text-start font-normal">{k("colTxs")}</th>
+            <th className="pb-1 text-end font-normal">{k("colLast")}</th>
+          </tr>
+        </thead>
+        <tbody>{head}</tbody>
+      </table>
+      {more.length > 0 && (
+        <details className="group">
+          <summary className="cursor-pointer py-2 text-xs font-medium text-primary">
+            {k("showAll", { count: total })}
+          </summary>
+          <table className="w-full text-sm" style={{ tableLayout: "fixed", minWidth: "26rem" }}>
+            <colgroup>
+              <col style={{ width: "36%" }} />
+              <col style={{ width: "20%" }} />
+              <col style={{ width: "24%" }} />
+              <col style={{ width: "20%" }} />
+            </colgroup>
+            <tbody>{more}</tbody>
+          </table>
+        </details>
+      )}
+    </div>
+  );
+  const personRows = peopleRows(shownPeople);
+  const used = appRows(shownApps);
 
   return (
     <section
@@ -58,66 +149,27 @@ export async function Counterparties({
         <span className="rounded-md bg-high/14 px-1.5 py-0.5 text-xs font-semibold text-high">{k("heuristic")}</span>
       </div>
       <p className="text-muted-foreground">{k("intro", { count: transfers })}</p>
-      <div className="mt-3 grid gap-4 md:grid-cols-2">
-        <div>
+      <div className="mt-3 grid gap-6 lg:grid-cols-2">
+        <div data-testid="counterparties-people">
           <h3 className="mb-1 font-semibold">{k("peopleTitle")}</h3>
-          {shownPeople.length === 0 ? (
+          {personRows.length === 0 ? (
             <p className="text-muted-foreground">{k("nonePeople")}</p>
           ) : (
-            <ol className="flex flex-col divide-y" data-testid="counterparties-people">
-              {shownPeople.map((c) => (
-                <li key={`${c.chain}:${c.address}`} className="flex flex-col gap-0.5 py-2">
-                  <span className="flex flex-wrap items-center gap-2">
-                    <Link
-                      href={localePath(locale, `/address/${c.address}`)}
-                      prefetch={false}
-                      className="technical font-medium text-primary hover:underline"
-                    >
-                      {shortenId(c.address, 8, 6)}
-                    </Link>
-                    {labelText(c) && (
-                      <span
-                        className={
-                          c.label?.kind === "flagged"
-                            ? "rounded-md bg-critical/8 px-1.5 py-0.5 text-xs font-semibold text-critical"
-                            : "rounded-full bg-muted px-2 py-0.5 text-xs"
-                        }
-                      >
-                        {labelText(c)}
-                      </span>
-                    )}
-                  </span>
-                  <span className="text-xs text-muted-foreground">
-                    {k("counts", { sent: c.sent, received: c.received, chain: t(`chains.${c.chain}`) })}
-                    {c.last !== null && ` · ${k("last", { date: date.format(new Date(c.last * 1000)) })}`}
-                  </span>
-                </li>
-              ))}
-            </ol>
+            table(
+              k("colAddress"),
+              personRows.slice(0, TOP),
+              personRows.slice(TOP),
+              personRows.length,
+              "counterparties-people-table",
+            )
           )}
         </div>
-        <div>
+        <div data-testid="counterparties-apps">
           <h3 className="mb-1 font-semibold">{k("appsTitle")}</h3>
-          {shownApps.length === 0 ? (
+          {used.length === 0 ? (
             <p className="text-muted-foreground">{k("noneApps")}</p>
           ) : (
-            <ol className="flex flex-col divide-y" data-testid="counterparties-apps">
-              {shownApps.map((a) => (
-                <li key={`${a.chain}:${a.address}`} className="flex flex-col gap-0.5 py-2">
-                  <Link
-                    href={localePath(locale, `/address/${a.address}`)}
-                    prefetch={false}
-                    className="font-medium text-primary hover:underline"
-                  >
-                    {a.name}
-                  </Link>
-                  <span className="text-xs text-muted-foreground">
-                    {k("uses", { count: a.transactions, chain: t(`chains.${a.chain}`) })}
-                    {a.last !== null && ` · ${k("last", { date: date.format(new Date(a.last * 1000)) })}`}
-                  </span>
-                </li>
-              ))}
-            </ol>
+            table(k("colApp"), used.slice(0, TOP), used.slice(TOP), used.length, "counterparties-apps-table")
           )}
         </div>
       </div>
@@ -126,3 +178,6 @@ export async function Counterparties({
     </section>
   );
 }
+
+/** Rows shown before "Show all" (task: a compact Activity tab). */
+const TOP = 5;

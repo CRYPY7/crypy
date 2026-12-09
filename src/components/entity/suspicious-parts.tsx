@@ -16,13 +16,17 @@ export type SuspiciousStrings = Record<string, string>;
 
 const HIDE_KEY = "crypy.hideSuspicious";
 
-/** The visitor's "hide poisoning attempts" choice, kept in this browser (shown by default). */
-export function useHideSuspicious(): [boolean, (hide: boolean) => void] {
-  const [hide, setHide] = useState(false);
+/**
+ * The visitor's "hide poisoning attempts" choice, kept in this browser. Until they choose, `byDefault` applies: the
+ * Address Activity tab hides them (one summary card says how many), Portfolio activity shows them.
+ */
+export function useHideSuspicious(byDefault = false): [boolean, (hide: boolean) => void] {
+  const [hide, setHide] = useState(byDefault);
   useEffect(() => {
     try {
+      const saved = window.localStorage.getItem(HIDE_KEY);
       // eslint-disable-next-line react-hooks/set-state-in-effect -- read once after hydration (localStorage)
-      setHide(window.localStorage.getItem(HIDE_KEY) === "1");
+      if (saved !== null) setHide(saved === "1");
     } catch {
       // Storage blocked: the choice lasts for this visit.
     }
@@ -84,11 +88,14 @@ export function SuspiciousCard({
   items,
   s,
   more,
+  hidden = 0,
 }: {
   items: readonly Pick<RatedTransfer, "suspicion">[];
   s: SuspiciousStrings;
   /** Older transfers exist that weren't loaded (and so weren't checked). */
   more: boolean;
+  /** Poisoning attempts hidden from the list below (the list's own switch shows them). */
+  hidden?: number;
 }) {
   const found = items.filter((t) => t.suspicion);
   if (found.length === 0) return null;
@@ -120,6 +127,11 @@ export function SuspiciousCard({
         </p>
         <p>{s.cardBody}</p>
         <p className="font-medium">{s.advice}</p>
+        {hidden > 0 && (
+          <p className="text-muted-foreground" data-testid="suspicious-hidden">
+            {fill(s.cardHidden!, { count: hidden })}
+          </p>
+        )}
         {more && <p className="text-xs text-muted-foreground">{s.cardLoaded}</p>}
       </div>
     </section>

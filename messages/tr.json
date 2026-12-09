@@ -5326,7 +5326,9 @@
         "olderText": "Planınız en yeni {count} transferi gösterir. Pro tüm geçmişi gösterir.",
         "lockTitle": "CRYPY Pro'ya dahil",
         "seePro": "Pro'yu gör",
-        "proTag": "Pro"
+        "proTag": "Pro",
+        "chainLabel": "Ağ",
+        "details": "Ayrıntılar ({count} transfer)"
       }
     },
     "suspicious": {
@@ -5362,7 +5364,9 @@
       "txFakeToken": "{symbol} ({token}), {copies} adını kopyalıyor ama {chain} üzerindeki gerçek {copies} sözleşmesi değil.",
       "txLookalike": "{a} ve {b} aynı şekilde başlayıp bitiyor ama farklı adresler.",
       "txBook": "{address}, {saved} (adres defterinizdeki “{label}”) gibi başlayıp bitiyor ama farklı bir adres.",
-      "txNothingTaken": "Bu transferler tek başlarına bir cüzdandan hiçbir şey alamaz."
+      "txNothingTaken": "Bu transferler tek başlarına bir cüzdandan hiçbir şey alamaz.",
+      "why": "Bu neden işaretlendi?",
+      "cardHidden": "Aşağıdaki listede gizlenen zehirleme girişimleri: {count}. Görmek için «Zehirleme girişimlerini gizle» işaretini kaldırın."
     },
     "chainScope": {
       "picker": {
@@ -5749,7 +5753,14 @@
         "flagged": "Dolandırıcılık listesinde"
       },
       "note": "Adlar, CRYPY'nin kendi borsa ve bilinen sözleşme listelerinden ve herkese açık dolandırıcılık listelerinden gelir. Adı olmayan bir adres yalnızca bilinmiyordur; iyi ya da kötü değildir. Spam token'lar hariç tutulur.",
-      "pro": "CRYPY Pro, yalnızca ilk 3'ü değil, geçmişin ilk sayfasının tamamından 20'ye kadar karşı taraf ve uygulama gösterir."
+      "pro": "CRYPY Pro, yalnızca ilk 3'ü değil, geçmişin ilk sayfasının tamamından 20'ye kadar karşı taraf ve uygulama gösterir.",
+      "colAddress": "Adres",
+      "colApp": "Uygulama veya sözleşme",
+      "colChain": "Ağ",
+      "colTxs": "İşlemler",
+      "colLast": "Son görülme",
+      "txs": "{sent} giden · {received} gelen",
+      "showAll": "Tümünü göster ({count})"
     },
     "largeTransfers": {
       "title": "En büyük son transferler",
