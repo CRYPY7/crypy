@@ -1,82 +1,42 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useId, useMemo, useState } from "react";
-import type { AbiFunction } from "viem";
-import { SavedLabel } from "@/components/entity/own-label";
-import { type AbiField, type AbiValue, type ReadAnswer, isRead, signatureOf } from "@/lib/contracts/abi";
+import { Suspense, lazy, useCallback, useEffect, useId, useMemo, useState } from "react";
+import type { AbiEvent, AbiFunction } from "viem";
+import { type ContractAbi, isRead, signatureOf } from "@/lib/contracts/abi";
 import { localePath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
-import { FieldError, Notice, Panel, fill, inputClass } from "../shared/ui";
+import { useWallet } from "@/wallets/wallet-root";
+import { FieldError, Panel, inputClass } from "../shared/ui";
+import { type Usage, isFailure, postReads, readShareParams } from "./api";
+import { ContractHeader } from "./header";
+import { type ReadState, ReadTab } from "./read-tab";
+import type { ChainInfo, ContractReaderStrings, Loaded } from "./types";
+import { PasteAbi } from "./unverified";
 
-export interface ContractReaderStrings {
-  network: string;
-  address: string;
-  addressPlaceholder: string;
-  load: string;
-  loading: string;
-  example: string;
-  verified: string;
-  verifiedExact: string;
-  verifiedPartial: string;
-  /** {name} */
-  proxy: string;
-  proxyUnverified: string;
-  proxyImplementationOnly: string;
-  /** {read}, {write} */
-  counts: string;
-  readTitle: string;
-  noReads: string;
-  inputsTitle: string;
-  read: string;
-  reading: string;
-  writeTitle: string;
-  writeNote: string;
-  decodeLink: string;
-  sourcify: string;
-  noValue: string;
-  /** {decimals} */
-  withDecimals: string;
-  argHint: string;
-  results: Record<"reverted" | "bad-args" | "unknown-function" | "not-read" | "failed", string>;
-  errors: Record<"address" | "no-code" | "not-verified" | "unavailable" | "rate-limited" | "daily", string>;
-}
+export type { ContractReaderStrings } from "./types";
+export { ValueView } from "./values";
 
-interface Loaded {
-  chain: string;
-  address: string;
-  name: string;
-  exact: boolean;
-  proxy: { implementation: string; name: string; verified: boolean; selfVerified: boolean } | null;
-  functions: AbiFunction[];
-}
+// Heavier parts load only when opened.
+const SourceTab = lazy(() => import("./source-tab"));
+const EventsTab = lazy(() => import("./events-tab"));
+const Unverified = lazy(() => import("./unverified"));
 
-type ApiError = { code?: string };
+type ErrorKey = keyof ContractReaderStrings["errors"];
+type Tab = "read" | "events" | "source" | "write";
 
 const MAX_AUTO = 40;
-const AMOUNT_NAME = /supply|balance|allowance|amount|cap|reserve/i;
+const EMPTY: ReadState = { answers: {}, kinds: {}, usage: null, at: null };
 
-function errorKey(code: string | undefined): keyof ContractReaderStrings["errors"] {
+function errorKey(code: string | undefined): ErrorKey {
   return code === "DAILY_LIMIT" ? "daily" : code === "RATE_LIMITED" ? "rate-limited" : "unavailable";
 }
 
-async function postReads(
-  chain: string,
-  address: string,
-  calls: { signature: string; args: string[] }[],
-): Promise<ReadAnswer[] | { error: string | undefined }> {
-  const response = await fetch("/api/v1/contract/read", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ chain, address, calls }),
-  });
-  const body = (await response.json()) as { ok: boolean; data?: { results: ReadAnswer[] }; error?: ApiError };
-  return body.ok && body.data ? body.data.results : { error: body.error?.code };
-}
-
 /**
- * Contract Reader (F-186): loads a contract's verified functions from Sourcify (through CRYPY's server) and reads
- * its view functions with eth_call. No wallet, nothing signed. Write functions are listed but never called.
+ * Contract Reader (F-186, upgraded 2026-12-08 to the approved design): loads a contract's verified ABI (Sourcify,
+ * else the Etherscan explorer; proxies followed to their current code) and reads its view functions with eth_call.
+ * No wallet is needed and nothing is ever signed or sent: write functions are listed for reference only, and "Use my
+ * wallet" only fills an address field. Unverified contracts show the functions found in their bytecode.
  */
 export function ContractReader({
   strings,
@@ -85,86 +45,170 @@ export function ContractReader({
   example,
 }: {
   strings: ContractReaderStrings;
-  chains: { key: string; name: string; id: number }[];
+  chains: ChainInfo[];
   locale: string;
   example: { chain: string; address: string };
 }) {
   const id = useId();
+  const wallet = useWallet();
+  const walletAddress = wallet.state.status === "connected" ? (wallet.state.address ?? null) : null;
   const [chain, setChain] = useState(chains[0]?.key ?? "ethereum");
   const [address, setAddress] = useState("");
-  const [error, setError] = useState<keyof ContractReaderStrings["errors"] | null>(null);
+  const [error, setError] = useState<ErrorKey | null>(null);
   const [busy, setBusy] = useState(false);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
-  const [answers, setAnswers] = useState<Record<string, ReadAnswer | "failed">>({});
+  const [unverified, setUnverified] = useState<{ chain: string; address: string } | null>(null);
+  const [pasting, setPasting] = useState(false);
+  const [readState, setReadState] = useState<ReadState>(EMPTY);
+  const [tab, setTab] = useState<Tab>("read");
+  const [initialCall, setInitialCall] = useState<{ signature: string; args: string[] } | null>(null);
 
-  const load = useCallback(async (nextChain: string, nextAddress: string) => {
-    const value = nextAddress.trim();
-    if (!/^0x[0-9a-fA-F]{40}$/.test(value)) return setError("address");
-    setError(null);
-    setBusy(true);
-    setLoaded(null);
-    setAnswers({});
+  const autoRead = useCallback(async (contract: Loaded) => {
+    const auto = contract.functions.filter((fn) => isRead(fn) && fn.inputs.length === 0).slice(0, MAX_AUTO);
+    if (auto.length === 0) return;
+    const calls = auto.map((fn) => ({ signature: signatureOf(fn), args: [], ...(contract.pasted ? { fn } : {}) }));
+    const reply = await postReads(contract.chain, contract.address, calls, { auto: true }).catch(() => null);
+    setReadState((prev) =>
+      reply && !isFailure(reply)
+        ? {
+            ...prev,
+            answers: { ...prev.answers, ...Object.fromEntries(reply.results.map((r) => [r.signature, r])) },
+            kinds: { ...prev.kinds, ...reply.kinds },
+          }
+        : { ...prev, answers: Object.fromEntries(calls.map((c) => [c.signature, "failed" as const])) },
+    );
+  }, []);
+
+  const refreshUsage = useCallback(async () => {
     try {
-      const response = await fetch(`/api/v1/contract/abi?chain=${nextChain}&address=${value}`);
-      const body = (await response.json()) as {
+      const body = (await (await fetch("/api/v1/contract/read")).json()) as {
         ok: boolean;
-        data?: { status: string } & Partial<Loaded> & { abi?: { name: string; functions: AbiFunction[] } };
-        error?: ApiError;
+        data?: { usage: Usage | null };
       };
-      if (!body.ok || !body.data) return setError(errorKey(body.error?.code));
-      if (body.data.status === "no-code") return setError("no-code");
-      if (body.data.status !== "verified" || !body.data.abi) return setError("not-verified");
-      const contract: Loaded = {
-        chain: nextChain,
-        address: value,
-        name: body.data.abi.name,
-        exact: Boolean(body.data.exact),
-        proxy: body.data.proxy ?? null,
-        functions: body.data.abi.functions,
-      };
-      setLoaded(contract);
-      // Functions without inputs are read at once (one request).
-      const auto = contract.functions.filter((fn) => isRead(fn) && fn.inputs.length === 0).slice(0, MAX_AUTO);
-      if (auto.length > 0) {
-        const results = await postReads(
-          nextChain,
-          value,
-          auto.map((fn) => ({ signature: signatureOf(fn), args: [] })),
-        ).catch(() => ({ error: undefined }));
-        if (Array.isArray(results)) setAnswers(Object.fromEntries(results.map((r) => [r.signature, r])));
-        else setAnswers(Object.fromEntries(auto.map((fn) => [signatureOf(fn), "failed" as const])));
-      }
+      if (body.ok && body.data?.usage) setReadState((prev) => ({ ...prev, usage: body.data!.usage }));
     } catch {
-      setError("unavailable");
-    } finally {
-      setBusy(false);
+      // The counter is a convenience; reads still work.
     }
   }, []);
 
-  // Opened from another page: /tools/contract-reader?chain=bsc&address=0x…
+  const load = useCallback(
+    async (nextChain: string, nextAddress: string, keepCall = false) => {
+      const value = nextAddress.trim();
+      if (!/^0x[0-9a-fA-F]{40}$/.test(value)) return setError("address");
+      setError(null);
+      setBusy(true);
+      setLoaded(null);
+      setUnverified(null);
+      setPasting(false);
+      setReadState(EMPTY);
+      setTab("read");
+      if (!keepCall) setInitialCall(null);
+      try {
+        const response = await fetch(`/api/v1/contract/abi?chain=${nextChain}&address=${value}&full=1`);
+        const body = (await response.json()) as {
+          ok: boolean;
+          data?: { status: string; abi?: ContractAbi } & Partial<Omit<Loaded, "functions" | "events">>;
+          error?: { code?: string };
+        };
+        if (!body.ok || !body.data) return setError(errorKey(body.error?.code));
+        const data = body.data;
+        if (data.status === "no-code") return setError("no-code");
+        // The page's own address shows what was opened, so a reload or a shared link reopens it.
+        if (!keepCall) {
+          const url = new URL(window.location.href);
+          url.search = new URLSearchParams({ chain: nextChain, address: value }).toString();
+          window.history.replaceState(null, "", url);
+        }
+        if (data.status !== "verified" || !data.abi) {
+          setUnverified({ chain: nextChain, address: value });
+          return;
+        }
+        const contract: Loaded = {
+          chain: nextChain,
+          address: value,
+          name: data.abi.name,
+          exact: Boolean(data.exact),
+          verification: data.verification ?? { sourcify: "unknown", etherscan: "unknown" },
+          compiler: data.compiler ?? null,
+          proxy: data.proxy ?? null,
+          functions: data.abi.functions,
+          events: (data.abi.events ?? []) as AbiEvent[],
+        };
+        setLoaded(contract);
+        void refreshUsage();
+        await autoRead(contract);
+      } catch {
+        setError("unavailable");
+      } finally {
+        setBusy(false);
+      }
+    },
+    [autoRead, refreshUsage],
+  );
+
+  // Opened from another page or a shared link: ?chain=bsc&address=0x…[&fn=balanceOf(address)&args=["0x…"]]
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const c = params.get("chain");
-    const a = params.get("address");
-    if (!a || !/^0x[0-9a-fA-F]{40}$/.test(a)) return;
-    const nextChain = c && chains.some((x) => x.key === c) ? c : chain;
+    const shared = readShareParams(window.location.search);
+    if (!shared.address) return;
+    const nextChain = shared.chain && chains.some((x) => x.key === shared.chain) ? shared.chain : chain;
     // Reading the URL once on arrival; the form then shows what was opened.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setChain(nextChain);
-    setAddress(a);
-    void load(nextChain, a);
+    setAddress(shared.address);
+    setInitialCall(shared.call);
+    void load(nextChain, shared.address, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const usePasted = (abi: ContractAbi) => {
+    const target =
+      unverified ?? (/^0x[0-9a-fA-F]{40}$/.test(address.trim()) ? { chain, address: address.trim() } : null);
+    if (!target) return setError("address");
+    const contract: Loaded = {
+      chain: target.chain,
+      address: target.address,
+      name: "",
+      exact: false,
+      verification: { sourcify: "unknown", etherscan: "unknown" },
+      compiler: null,
+      proxy: null,
+      functions: abi.functions,
+      events: abi.events ?? [],
+      pasted: true,
+    };
+    setUnverified(null);
+    setPasting(false);
+    setReadState(EMPTY);
+    setTab("read");
+    setLoaded(contract);
+    void refreshUsage();
+    void autoRead(contract);
+  };
+
   const reads = useMemo(() => loaded?.functions.filter(isRead) ?? [], [loaded]);
   const writes = useMemo(() => loaded?.functions.filter((fn) => !isRead(fn)) ?? [], [loaded]);
-  const decimals = useMemo(() => {
-    const answer = answers["decimals()"];
-    if (!answer || answer === "failed" || !answer.ok) return null;
-    const v = answer.fields[0]?.value;
-    const n = v?.kind === "number" ? Number(v.value) : NaN;
-    return Number.isInteger(n) && n >= 0 && n <= 36 ? n : null;
-  }, [answers]);
+  /** ERC-20 details from the no-input reads: decimals() and symbol(). */
+  const token = useMemo(() => {
+    const value = (signature: string) => {
+      const answer = readState.answers[signature];
+      return answer && answer !== "failed" && answer.ok ? answer.fields[0]?.value : undefined;
+    };
+    const decimals = value("decimals()");
+    const symbol = value("symbol()");
+    const n = decimals?.kind === "number" ? Number(decimals.value) : NaN;
+    if (!Number.isInteger(n) || n < 0 || n > 36 || !loaded?.functions.some((fn) => fn.name === "balanceOf"))
+      return null;
+    return { decimals: n, symbol: symbol?.kind === "string" ? symbol.value.slice(0, 16) : "" };
+  }, [readState.answers, loaded]);
+  const chainInfo = chains.find((c) => c.key === (loaded?.chain ?? unverified?.chain ?? chain)) ?? chains[0]!;
+
+  const tabs: { key: Tab; label: string }[] = [
+    { key: "read", label: `${strings.tabs.read} (${reads.length})` },
+    { key: "events", label: strings.tabs.events },
+    { key: "source", label: strings.tabs.source },
+    { key: "write", label: `${strings.tabs.write} (${writes.length}) · ${strings.tabs.viewOnly}` },
+  ];
+  const visibleTabs = loaded?.pasted ? tabs.filter((t) => t.key === "read" || t.key === "write") : tabs;
 
   return (
     <div className="flex flex-col gap-6">
@@ -231,290 +275,127 @@ export function ContractReader({
             >
               {strings.example}
             </button>
+            <button
+              type="button"
+              onClick={() => setPasting(true)}
+              className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+            >
+              {strings.unverified.paste}
+            </button>
           </div>
           <FieldError id={`${id}-error`}>{error ? strings.errors[error] : ""}</FieldError>
         </form>
       </Panel>
 
+      {pasting && <PasteAbi strings={strings} onUse={usePasted} onCancel={() => setPasting(false)} />}
+
+      {unverified && !pasting && (
+        <Suspense fallback={<p className="text-sm text-muted-foreground">{strings.loading}</p>}>
+          <Unverified
+            chain={unverified.chain}
+            address={unverified.address}
+            strings={strings}
+            locale={locale}
+            onPaste={() => setPasting(true)}
+            onError={(code) => setError(errorKey(code))}
+          />
+        </Suspense>
+      )}
+
       {loaded && (
         <>
-          <Panel data-testid="contract-summary">
-            <h2 className="font-heading text-lg font-semibold">{loaded.name || loaded.address}</h2>
-            <p dir="ltr" className="technical text-sm break-all text-muted-foreground">
-              {loaded.address}
+          <ContractHeader
+            loaded={loaded}
+            chain={chainInfo}
+            token={token}
+            strings={strings}
+            locale={locale}
+            walletAddress={walletAddress}
+          />
+          {loaded.pasted && (
+            <p className="rounded-xl border border-medium/40 bg-medium/14 px-3 py-2 text-sm" role="status">
+              {strings.paste.note}
             </p>
-            <div className="mt-3 flex flex-col gap-2">
-              <Notice tone="low" title={loaded.exact ? strings.verifiedExact : strings.verifiedPartial}>
-                {strings.verified}{" "}
-                <a
-                  href={`https://repo.sourcify.dev/${chains.find((c) => c.key === loaded.chain)?.id ?? ""}/${loaded.address}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary underline underline-offset-2"
-                >
-                  {strings.sourcify}
-                </a>
-              </Notice>
-              {loaded.proxy && (
-                <Notice
-                  tone="medium"
-                  title={fill(strings.proxy, { name: loaded.proxy.name || loaded.proxy.implementation })}
-                >
-                  <span dir="ltr" className="technical break-all">
-                    {loaded.proxy.implementation}
-                  </span>
-                  <span className="block">
-                    {!loaded.proxy.verified
-                      ? strings.proxyUnverified
-                      : !loaded.proxy.selfVerified
-                        ? strings.proxyImplementationOnly
-                        : ""}
-                  </span>
-                </Notice>
-              )}
-              <p className="text-sm text-muted-foreground">
-                {fill(strings.counts, { read: reads.length, write: writes.length })}{" "}
-                <Link
-                  href={`${localePath(locale as never, "/tools/tx-decoder")}#contract=${loaded.chain}:${loaded.address}`}
-                  className="text-primary underline underline-offset-2"
-                >
-                  {strings.decodeLink}
-                </Link>
-              </p>
-            </div>
-          </Panel>
-
-          <Panel>
-            <h2 className="mb-3 font-heading text-lg font-semibold">{strings.readTitle}</h2>
-            {reads.length === 0 && <p className="text-sm text-muted-foreground">{strings.noReads}</p>}
-            <ul className="flex flex-col divide-y" data-testid="contract-reads">
-              {reads.map((fn) => (
-                <ReadRow
-                  key={signatureOf(fn)}
-                  fn={fn}
-                  loaded={loaded}
-                  answer={answers[signatureOf(fn)]}
-                  onAnswer={(a) => setAnswers((prev) => ({ ...prev, [signatureOf(fn)]: a }))}
-                  strings={strings}
-                  locale={locale}
-                  decimals={decimals}
-                />
-              ))}
-            </ul>
-          </Panel>
-
-          {writes.length > 0 && (
-            <Panel>
-              <details>
-                <summary className="cursor-pointer font-heading text-lg font-semibold">
-                  {strings.writeTitle} ({writes.length})
-                </summary>
-                <p className="mt-2 text-sm text-muted-foreground">{strings.writeNote}</p>
-                <ul dir="ltr" className="technical mt-3 flex flex-col gap-1 text-sm">
-                  {writes.map((fn) => (
-                    <li key={signatureOf(fn)} className="break-all">
-                      {signatureOf(fn)}
-                      {fn.stateMutability === "payable" && <span className="ms-2 text-xs text-high">payable</span>}
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            </Panel>
           )}
+
+          <div role="tablist" aria-label={strings.readTitle} className="flex flex-wrap gap-1 border-b">
+            {visibleTabs.map((t) => (
+              <button
+                key={t.key}
+                type="button"
+                role="tab"
+                id={`${id}-tab-${t.key}`}
+                aria-selected={tab === t.key}
+                aria-controls={`${id}-panel`}
+                onClick={() => setTab(t.key)}
+                className={cn(
+                  "min-h-11 border-b-2 px-3 text-sm font-medium",
+                  tab === t.key ? "border-primary text-foreground" : "border-transparent text-muted-foreground",
+                )}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${tab}`}>
+            {tab === "read" && (
+              <ReadTab
+                loaded={loaded}
+                state={readState}
+                setState={setReadState}
+                token={token}
+                strings={strings}
+                locale={locale}
+                walletAddress={walletAddress}
+                onConnect={wallet.openWallet}
+                initialCall={initialCall}
+                onError={(code) => setError(errorKey(code))}
+              />
+            )}
+            <Suspense fallback={<p className="text-sm text-muted-foreground">{strings.loading}</p>}>
+              {tab === "events" && (
+                <EventsTab loaded={loaded} chain={chainInfo} token={token} strings={strings} locale={locale} />
+              )}
+              {tab === "source" && <SourceTab loaded={loaded} chain={chainInfo} strings={strings} />}
+            </Suspense>
+            {tab === "write" && <WriteList functions={writes} strings={strings} locale={locale} loaded={loaded} />}
+          </div>
         </>
       )}
     </div>
   );
 }
 
-function ReadRow({
-  fn,
-  loaded,
-  answer,
-  onAnswer,
+function WriteList({
+  functions,
   strings,
   locale,
-  decimals,
+  loaded,
 }: {
-  fn: AbiFunction;
-  loaded: Loaded;
-  answer: ReadAnswer | "failed" | undefined;
-  onAnswer: (answer: ReadAnswer | "failed") => void;
+  functions: AbiFunction[];
   strings: ContractReaderStrings;
   locale: string;
-  decimals: number | null;
+  loaded: Loaded;
 }) {
-  const id = useId();
-  const [args, setArgs] = useState<string[]>(() => fn.inputs.map(() => ""));
-  const [busy, setBusy] = useState(false);
-  const signature = signatureOf(fn);
-
-  const run = async () => {
-    setBusy(true);
-    try {
-      const results = await postReads(loaded.chain, loaded.address, [{ signature, args }]);
-      onAnswer(Array.isArray(results) && results[0] ? results[0] : "failed");
-    } catch {
-      onAnswer("failed");
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const showDecimals = decimals !== null && AMOUNT_NAME.test(fn.name) ? decimals : null;
   return (
-    <li className="py-3" data-testid={`read-${fn.name}`}>
-      <p dir="ltr" className="technical text-sm font-semibold break-all">
-        {fn.name}
-        <span className="font-normal text-muted-foreground">
-          ({fn.inputs.map((p) => `${p.type}${p.name ? ` ${p.name}` : ""}`).join(", ")})
-        </span>
-      </p>
-      {fn.inputs.length > 0 && (
-        <form
-          className="mt-2 flex flex-col gap-2"
-          onSubmit={(event) => {
-            event.preventDefault();
-            void run();
-          }}
-        >
-          {fn.inputs.map((p, i) => (
-            <div key={i}>
-              <label htmlFor={`${id}-${i}`} className="sr-only">
-                {p.name || `arg${i}`}
-              </label>
-              <input
-                id={`${id}-${i}`}
-                dir="ltr"
-                autoComplete="off"
-                spellCheck={false}
-                value={args[i] ?? ""}
-                placeholder={`${p.name || `arg${i}`} (${p.type})`}
-                onChange={(e) => setArgs((prev) => prev.map((v, j) => (j === i ? e.target.value : v)))}
-                className="technical h-10 w-full rounded-lg border border-input bg-card px-3 text-sm outline-none focus-visible:border-ring"
-              />
-            </div>
-          ))}
-          <p className="text-xs text-muted-foreground">{strings.argHint}</p>
-          <button
-            type="submit"
-            disabled={busy}
-            className="h-9 w-fit rounded-lg border border-border-strong px-3 text-sm font-medium hover:bg-muted disabled:opacity-50"
-          >
-            {busy ? strings.reading : strings.read}
-          </button>
-        </form>
-      )}
-      <div className="mt-1.5" aria-live="polite">
-        {answer === "failed" && <p className="text-sm text-high">{strings.results.failed}</p>}
-        {answer && answer !== "failed" && !answer.ok && (
-          <p className="text-sm text-high">{strings.results[answer.error]}</p>
-        )}
-        {answer && answer !== "failed" && answer.ok && (
-          <ul className="flex flex-col gap-1">
-            {answer.fields.map((f, i) => (
-              <li key={i} className="text-sm">
-                {answer.fields.length > 1 && (
-                  <span dir="ltr" className="technical me-2 text-muted-foreground">
-                    {f.name}:
-                  </span>
-                )}
-                <ValueView field={f} locale={locale} strings={strings} decimals={showDecimals} />
-              </li>
-            ))}
-            {answer.fields.length === 0 && <li className="text-sm text-muted-foreground">{strings.noValue}</li>}
-          </ul>
-        )}
-      </div>
-    </li>
+    <Panel data-testid="contract-writes">
+      <p className="rounded-xl bg-muted px-3 py-2 text-sm font-medium">{strings.writeNever}</p>
+      <p className="mt-2 text-sm text-muted-foreground">{strings.writeNote}</p>
+      <ul dir="ltr" className="technical mt-3 flex flex-col gap-1 text-sm">
+        {functions.map((fn) => (
+          <li key={signatureOf(fn)} className="break-all">
+            {signatureOf(fn)}
+            {fn.stateMutability === "payable" && <span className="ms-2 text-xs text-high">payable</span>}
+          </li>
+        ))}
+      </ul>
+      <Link
+        href={`${localePath(locale as never, "/tools/tx-decoder")}#contract=${loaded.chain}:${loaded.address}`}
+        className="mt-3 inline-block text-sm text-primary underline underline-offset-2"
+      >
+        {strings.decodeLink}
+      </Link>
+    </Panel>
   );
-}
-
-function formatUnits(raw: string, decimals: number, locale: string): string {
-  const negative = raw.startsWith("-");
-  const digits = (negative ? raw.slice(1) : raw).padStart(decimals + 1, "0");
-  const whole = digits.slice(0, digits.length - decimals);
-  const fraction = decimals
-    ? digits
-        .slice(digits.length - decimals)
-        .replace(/0+$/, "")
-        .slice(0, 8)
-    : "";
-  const grouped = new Intl.NumberFormat(locale).format(BigInt(whole));
-  const sep = new Intl.NumberFormat(locale).formatToParts(1.5).find((p) => p.type === "decimal")?.value ?? ".";
-  return `${negative ? "-" : ""}${grouped}${fraction ? `${sep}${fraction}` : ""}`;
-}
-
-export function ValueView({
-  field,
-  locale,
-  strings,
-  decimals,
-}: {
-  field: AbiField | { value: AbiValue };
-  locale: string;
-  strings: Pick<ContractReaderStrings, "withDecimals">;
-  decimals?: number | null;
-}) {
-  const value = field.value;
-  switch (value.kind) {
-    case "address":
-      return (
-        <>
-          <Link
-            href={localePath(locale as never, `/address/${value.value}`)}
-            prefetch={false}
-            dir="ltr"
-            className="technical break-all text-primary hover:underline"
-          >
-            {value.value}
-          </Link>
-          <SavedLabel address={value.value} />
-        </>
-      );
-    case "number":
-      return (
-        <span dir="ltr" className="technical break-all">
-          {value.value}
-          {decimals != null && decimals > 0 && (
-            <span className="ms-2 text-muted-foreground">
-              ≈ {formatUnits(value.value, decimals, locale)} ({fill(strings.withDecimals, { decimals })})
-            </span>
-          )}
-        </span>
-      );
-    case "bool":
-      return <span className="technical">{String(value.value)}</span>;
-    case "string":
-      return <bdi className="break-all whitespace-pre-wrap">{value.value}</bdi>;
-    case "bytes":
-      return (
-        <span dir="ltr" className="technical break-all">
-          {value.value}
-        </span>
-      );
-    case "list":
-      return (
-        <ol className="ms-4 list-decimal">
-          {value.items.map((item, i) => (
-            <li key={i}>
-              <ValueView field={{ value: item }} locale={locale} strings={strings} />
-            </li>
-          ))}
-        </ol>
-      );
-    case "tuple":
-      return (
-        <ul className="ms-4 border-s ps-3">
-          {value.fields.map((f, i) => (
-            <li key={i}>
-              <span dir="ltr" className="technical me-2 text-muted-foreground">
-                {f.name}:
-              </span>
-              <ValueView field={f} locale={locale} strings={strings} />
-            </li>
-          ))}
-        </ul>
-      );
-  }
 }

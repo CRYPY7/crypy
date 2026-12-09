@@ -12,7 +12,12 @@ export async function Workspace({ locale }: { locale: Locale }) {
   return (
     <ContractReader
       strings={t.raw("utilities.contractReader") as ContractReaderStrings}
-      chains={liveChains.map((c) => ({ key: c.key, name: t(`chains.${c.key}`), id: c.evmChainId }))}
+      chains={liveChains.map((c) => ({
+        key: c.key,
+        name: t(`chains.${c.key}`),
+        id: c.evmChainId,
+        explorer: c.explorer,
+      }))}
       locale={locale}
       example={EXAMPLE}
     />

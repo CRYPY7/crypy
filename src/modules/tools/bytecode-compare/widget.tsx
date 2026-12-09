@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { type CommonStrings, FieldError, LinkButton, Notice, Panel, ValueRow, fill, inputClass } from "../shared/ui";
 import { type CodeError, type CodeInfo, type Verdict, codeInfo, compareCode, readCode } from "./bytecode";
@@ -111,6 +111,21 @@ function AddressLoader({
       setBusy(false);
     }
   }
+
+  // Opened from the Contract Reader (an unverified contract): ?chain=&a=0x… fills and loads the first code.
+  useEffect(() => {
+    if (side !== "a") return;
+    const params = new URLSearchParams(window.location.search);
+    const a = params.get("a") ?? "";
+    const c = params.get("chain");
+    if (!ADDRESS.test(a)) return;
+    const nextChain = c && chains.some((x) => x.key === c) ? c : chain;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setChain(nextChain);
+    setAddress(a);
+    void load(nextChain, a);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <fieldset className="mt-2 rounded-xl border border-border p-3" data-testid={`bytecode-load-${side}`}>

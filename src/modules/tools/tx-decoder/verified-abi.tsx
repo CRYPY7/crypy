@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 import type { AbiFunction } from "viem";
 import { type AbiDecodeResult, decodeWithAbi } from "@/lib/contracts/abi";
 import { cn } from "@/lib/utils";
-import { ValueView } from "../contract-reader/widget";
+import { ValueView } from "../contract-reader/values";
 import { Notice, fill, inputClass } from "../shared/ui";
 
 export interface VerifiedAbiStrings {
