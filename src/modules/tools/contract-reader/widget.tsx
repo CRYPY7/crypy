@@ -1,10 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { Suspense, lazy, useCallback, useEffect, useId, useMemo, useState } from "react";
-import type { AbiEvent, AbiFunction } from "viem";
+import type { AbiEvent } from "viem";
 import { type ContractAbi, isRead, signatureOf } from "@/lib/contracts/abi";
-import { localePath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { useWallet } from "@/wallets/wallet-root";
 import { FieldError, Panel, inputClass } from "../shared/ui";
@@ -21,6 +19,7 @@ export { ValueView } from "./values";
 const SourceTab = lazy(() => import("./source-tab"));
 const EventsTab = lazy(() => import("./events-tab"));
 const Unverified = lazy(() => import("./unverified"));
+const WriteTab = lazy(() => import("./write-tab"));
 
 type ErrorKey = keyof ContractReaderStrings["errors"];
 type Tab = "read" | "events" | "source" | "write";
@@ -133,6 +132,7 @@ export function ContractReader({
           proxy: data.proxy ?? null,
           functions: data.abi.functions,
           events: (data.abi.events ?? []) as AbiEvent[],
+          errors: data.abi.errors ?? [],
         };
         setLoaded(contract);
         void refreshUsage();
@@ -174,6 +174,7 @@ export function ContractReader({
       proxy: null,
       functions: abi.functions,
       events: abi.events ?? [],
+      errors: abi.errors ?? [],
       pasted: true,
     };
     setUnverified(null);
@@ -206,7 +207,7 @@ export function ContractReader({
     { key: "read", label: `${strings.tabs.read} (${reads.length})` },
     { key: "events", label: strings.tabs.events },
     { key: "source", label: strings.tabs.source },
-    { key: "write", label: `${strings.tabs.write} (${writes.length}) · ${strings.tabs.viewOnly}` },
+    { key: "write", label: `${strings.tabs.write} (${writes.length})` },
   ];
   const visibleTabs = loaded?.pasted ? tabs.filter((t) => t.key === "read" || t.key === "write") : tabs;
 
@@ -359,43 +360,21 @@ export function ContractReader({
               )}
               {tab === "source" && <SourceTab loaded={loaded} chain={chainInfo} strings={strings} />}
             </Suspense>
-            {tab === "write" && <WriteList functions={writes} strings={strings} locale={locale} loaded={loaded} />}
+            {tab === "write" && (
+              <Suspense fallback={<p className="text-sm text-muted-foreground">{strings.loading}</p>}>
+                <WriteTab
+                  loaded={loaded}
+                  chain={chainInfo}
+                  token={token}
+                  strings={strings}
+                  locale={locale}
+                  onWritten={() => void autoRead(loaded)}
+                />
+              </Suspense>
+            )}
           </div>
         </>
       )}
     </div>
-  );
-}
-
-function WriteList({
-  functions,
-  strings,
-  locale,
-  loaded,
-}: {
-  functions: AbiFunction[];
-  strings: ContractReaderStrings;
-  locale: string;
-  loaded: Loaded;
-}) {
-  return (
-    <Panel data-testid="contract-writes">
-      <p className="rounded-xl bg-muted px-3 py-2 text-sm font-medium">{strings.writeNever}</p>
-      <p className="mt-2 text-sm text-muted-foreground">{strings.writeNote}</p>
-      <ul dir="ltr" className="technical mt-3 flex flex-col gap-1 text-sm">
-        {functions.map((fn) => (
-          <li key={signatureOf(fn)} className="break-all">
-            {signatureOf(fn)}
-            {fn.stateMutability === "payable" && <span className="ms-2 text-xs text-high">payable</span>}
-          </li>
-        ))}
-      </ul>
-      <Link
-        href={`${localePath(locale as never, "/tools/tx-decoder")}#contract=${loaded.chain}:${loaded.address}`}
-        className="mt-3 inline-block text-sm text-primary underline underline-offset-2"
-      >
-        {strings.decodeLink}
-      </Link>
-    </Panel>
   );
 }

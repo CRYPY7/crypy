@@ -1616,7 +1616,7 @@
       "features": [
         "Funciones del código verificado en Sourcify o en el explorador de bloques (Etherscan, BscScan…)",
         "Los proxies se siguen hasta el código que se ejecuta ahora",
-        "Solo lectura: sin billetera, no se firma ni se envía nada"
+        "Leer no requiere billetera; escribir se prueba primero y solo se envía desde tu propia billetera"
       ],
       "howTo": [
         "Elige la red y pega la dirección del contrato.",
@@ -1630,7 +1630,7 @@
         },
         {
           "q": "¿Es seguro usarlo?",
-          "a": "Sí. La herramienta solo lee: cada llamada es un eth_call, que no puede cambiar nada, y no interviene ninguna billetera. Las funciones de escritura se muestran pero nunca se llaman."
+          "a": "Leer no requiere billetera: cada lectura es un eth_call, que no puede cambiar nada. Escribir es opcional: CRYPY prueba primero cada transacción, te muestra lo que hará y solo tu propia billetera puede enviarla después de que confirmes allí. CRYPY nunca te pide tu frase semilla ni tu clave privada."
         },
         {
           "q": "¿Qué es un proxy?",
@@ -7852,8 +7852,6 @@
       "read": "Leer",
       "reading": "Leyendo…",
       "writeTitle": "Funciones de escritura",
-      "writeNote": "Solo como referencia. CRYPY nunca envía transacciones desde esta herramienta; cambiar el estado de un contrato requiere tu billetera y su confirmación.",
-      "decodeLink": "Decodificar una transacción a este contrato →",
       "sourcify": "Ver el código en Sourcify",
       "noValue": "No devolvió ningún valor.",
       "withDecimals": "{decimals} decimales",
@@ -7912,8 +7910,7 @@
         "read": "Lectura",
         "events": "Eventos",
         "source": "Código",
-        "write": "Escritura",
-        "viewOnly": "solo ver"
+        "write": "Escritura"
       },
       "toolbar": {
         "find": "Buscar una función",
@@ -7945,7 +7942,7 @@
         "note": "Compartir resultado copia un enlace a este contrato y a la última función que leíste, con sus entradas. Al abrirlo se rellenan y se vuelven a leer. Los resultados nunca van en el enlace.",
         "opened": "Abierto desde un enlace compartido:"
       },
-      "writeNever": "CRYPY nunca envía transacciones desde esta página.",
+      "writeNever": "Prueba y envía funciones de escritura desde tu propia billetera en la pestaña Escritura. No se envía nada sin tu confirmación.",
       "past": {
         "title": "Leer en un bloque anterior",
         "block": "Número de bloque",
@@ -8031,6 +8028,116 @@
         "unknownEvent": "Evento desconocido",
         "loading": "Buscando…",
         "error": "Ahora mismo no se pudieron leer los eventos. Inténtalo de nuevo en un minuto."
+      },
+      "write": {
+        "intro": "Cada transacción se prueba primero y se te muestra en palabras claras. No se envía nada hasta que confirmes en tu propia billetera. CRYPY no cobra ninguna comisión aquí.",
+        "find": "Busca una función, p. ej. transfer",
+        "connect": "Conecta tu billetera para probar y enviar una transacción. Al conectarte solo compartes tu dirección pública.",
+        "connectButton": "Conectar billetera",
+        "wrongNetwork": "Tu billetera está en otra red. Cambia a {network} antes de probar.",
+        "switchButton": "Cambiar a {network}",
+        "switchFailed": "Tu billetera no cambió de red. Elige {network} en tu billetera.",
+        "risk": {
+          "normal": "Normal",
+          "access": "Da acceso",
+          "final": "No se puede deshacer"
+        },
+        "riskHelp": {
+          "access": "Permite que otra dirección use tus tokens o NFT. Las cantidades ilimitadas requieren marcar una casilla más.",
+          "final": "Su efecto no se puede revertir. Tendrás que marcar una casilla antes de enviar."
+        },
+        "ownerOnly": "Solo el dueño",
+        "ownerOnlyNote": "Tu billetera no es la dueña, así que esto fallaría. Está desactivada.",
+        "roleMissing": "Requiere un rol",
+        "roleMissingNote": "Tu billetera no tiene el rol que comprueba esta función, así que esto fallaría. Está desactivada.",
+        "amountHint": "en {symbol} ({decimals} decimales, lo convertimos por ti)",
+        "rawValue": "Valor sin procesar: {raw}",
+        "unlimited": "Ilimitado",
+        "max": "Máx.",
+        "value": "{coin} enviado con ella",
+        "valueHint": "en {coin} ({decimals} decimales)",
+        "test": "Probar y revisar",
+        "testing": "Probando…",
+        "testFailed": "La prueba falló, así que esto no se puede enviar:",
+        "unknownRevert": "el contrato la rechazó sin dar un motivo.",
+        "panic": "el contrato se detuvo con un error interno (código {code}).",
+        "badInput": "Revisa esta entrada.",
+        "changedAfterTest": "La transacción probada no coincide con tus entradas. Vuelve a probar.",
+        "noTests": "Ya usaste las {max} pruebas gratis de hoy. CRYPY Pro no tiene límite.",
+        "testsToday": "Pruebas hoy: {used} de {max}",
+        "rulesTitle": "Reglas de seguridad",
+        "rules": [
+          "Los enlaces compartidos nunca rellenan una transacción.",
+          "Una prueba fallida bloquea el envío.",
+          "Las llamadas de riesgo requieren marcar una casilla más.",
+          "Los contratos no verificados o marcados muestran primero una advertencia roja."
+        ],
+        "pastedNote": "Estás usando un ABI que pegaste. CRYPY no puede comprobar que coincida con este contrato, así que cada revisión empieza con una advertencia roja.",
+        "none": "Ninguna función de escritura coincide.",
+        "review": {
+          "title": "Revisa antes de enviar",
+          "passed": "Prueba superada",
+          "passedNote": "Ejecutamos esta misma transacción sobre el estado actual de la cadena. Debería completarse.",
+          "summaryTransfer": "Vas a enviar {amount} a {to}",
+          "summaryApprove": "Vas a permitir que {spender} gaste hasta {amount} de tus tokens",
+          "summaryApproveUnlimited": "Vas a permitir que {spender} gaste todos estos tokens, sin límite",
+          "summaryCall": "Vas a llamar a {fn} en {contract}",
+          "from": "Desde tu billetera {wallet} en {network}",
+          "balances": "Cambios de saldo (según la prueba)",
+          "you": "Tu billetera",
+          "noChanges": "La prueba no muestra cambios en tus saldos.",
+          "noSimulation": "Los cambios de saldo no se pueden probar en esta red. La transacción en sí sí se probó.",
+          "approvalRow": "Permiso para",
+          "details": "Detalles",
+          "contract": "Contrato",
+          "verified": "verificado",
+          "unverified": "no verificado",
+          "function": "Función",
+          "fee": "Comisión de red (estimada)",
+          "feeUnknown": "Desconocida",
+          "raw": "Datos sin procesar",
+          "riskTitle": {
+            "access": "Esto da acceso a tus activos",
+            "final": "Esto no se puede deshacer"
+          },
+          "riskText": {
+            "access": "La dirección que apruebas puede mover estos activos sin volver a preguntarte, hasta que revoques la aprobación.",
+            "final": "Una vez confirmada en la red, nadie puede revertirla, ni siquiera el dueño del contrato."
+          },
+          "tick": "Entiendo lo que hace esto",
+          "warnUnverified": "El código fuente de este contrato no está verificado. Nadie puede comprobar lo que hace realmente.",
+          "warnFlagged": "Este contrato está marcado por las comprobaciones de CRYPY o por una lista de estafas.",
+          "warnYoung": "Este contrato se creó hace menos de 24 horas.",
+          "cancel": "Cancelar",
+          "confirm": "Confirmar en la billetera",
+          "walletNote": "Tu billetera muestra la misma transacción. Revísala también allí.",
+          "retesting": "La prueba tiene más de 30 segundos. Probando de nuevo…",
+          "close": "Cerrar",
+          "reviewAgain": "La nueva prueba dio un resultado distinto. Revisa de nuevo y luego confirma."
+        },
+        "steps": {
+          "checking": "Comprobando…",
+          "switching": "Cambia la red en tu billetera…",
+          "testing": "Probando una vez más…",
+          "confirm": "Confirma en tu billetera…",
+          "pending": "Esperando a la red…"
+        },
+        "outcome": {
+          "sent": "Listo. Confirmada en el bloque {block}.",
+          "sentNoReceipt": "La transacción de tu billetera está confirmada en la red.",
+          "viewTx": "Ver en {explorer}",
+          "events": "Eventos de esta transacción",
+          "reread": "Los resultados de lectura se actualizaron.",
+          "rejected": "Cancelaste en tu billetera. No se envió nada.",
+          "reverted": "La transacción falló en la red.",
+          "failed": "Algo salió mal. No se envió nada más.",
+          "slow": "Sin respuesta después de 90 segundos. Puede que aún se complete: revisa tu billetera o el explorador.",
+          "wrongAccount": "Tu billetera conectada cambió. Vuelve a probar con la billetera que quieres usar.",
+          "wrongNetwork": "Tu billetera está en otra red, así que no se envió nada.",
+          "changed": "La transacción cambió después de la prueba, así que no se envió nada. Vuelve a probar.",
+          "testFailed": "La última prueba antes de enviar falló, así que no se abrió tu billetera."
+        },
+        "useDot": "Usa un punto para los decimales (0.5) y sin separadores de miles."
       }
     },
     "txPreview": {
@@ -8919,6 +9026,7 @@
       "txPreviewsPerDay": "Vistas previas de transacciones al día",
       "contractReadsPerDay": "Lecturas de contratos al día",
       "pastReadsPerDay": "Lecturas de contratos en un bloque anterior al día",
+      "writeTestsPerDay": "Pruebas de escritura en contratos al día",
       "fullContractEvents": "Eventos de contratos: cualquier rango de bloques, filtros y CSV",
       "blockLookupsPerDay": "Búsquedas de fecha y bloque al día",
       "siteChecksPerDay": "Comprobaciones de sitios al día",

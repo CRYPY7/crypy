@@ -1616,7 +1616,7 @@
       "features": [
         "Các hàm lấy từ mã nguồn đã xác minh trên Sourcify hoặc trình khám phá khối (Etherscan, BscScan…)",
         "Theo dõi proxy tới đúng mã đang chạy hiện tại",
-        "Chỉ đọc: không cần ví, không ký hay gửi gì cả"
+        "Đọc không cần ví; ghi được thử trước và chỉ gửi từ ví của chính bạn"
       ],
       "howTo": [
         "Chọn mạng và dán địa chỉ hợp đồng.",
@@ -1630,7 +1630,7 @@
         },
         {
           "q": "Dùng có an toàn không?",
-          "a": "Có. Công cụ chỉ đọc: mỗi lệnh gọi là một eth_call, không thể thay đổi gì, và không cần ví. Các hàm ghi chỉ được liệt kê, không bao giờ được gọi."
+          "a": "Đọc không cần ví: mỗi lượt đọc là một eth_call, không thể thay đổi bất cứ thứ gì. Ghi là tùy chọn: CRYPY thử từng giao dịch trước, cho bạn thấy nó sẽ làm gì, và chỉ ví của chính bạn mới có thể gửi sau khi bạn xác nhận trong đó. CRYPY không bao giờ hỏi cụm từ khôi phục hay khóa riêng của bạn."
         },
         {
           "q": "Proxy là gì?",
@@ -7852,8 +7852,6 @@
       "read": "Đọc",
       "reading": "Đang đọc…",
       "writeTitle": "Hàm ghi",
-      "writeNote": "Chỉ để tham khảo. CRYPY không bao giờ gửi giao dịch từ công cụ này; thay đổi trạng thái hợp đồng cần ví của bạn và sự xác nhận của bạn.",
-      "decodeLink": "Giải mã một giao dịch gửi tới hợp đồng này →",
       "sourcify": "Xem mã nguồn trên Sourcify",
       "noValue": "Không có giá trị trả về.",
       "withDecimals": "{decimals} chữ số thập phân",
@@ -7912,8 +7910,7 @@
         "read": "Đọc",
         "events": "Sự kiện",
         "source": "Mã nguồn",
-        "write": "Ghi",
-        "viewOnly": "chỉ xem"
+        "write": "Ghi"
       },
       "toolbar": {
         "find": "Tìm hàm",
@@ -7945,7 +7942,7 @@
         "note": "Chia sẻ kết quả sẽ sao chép liên kết tới hợp đồng này và hàm bạn đọc gần nhất, kèm đầu vào. Mở liên kết sẽ điền sẵn đầu vào và đọc lại. Kết quả không bao giờ nằm trong liên kết.",
         "opened": "Mở từ liên kết chia sẻ:"
       },
-      "writeNever": "CRYPY không bao giờ gửi giao dịch từ trang này.",
+      "writeNever": "Thử và gửi các hàm ghi từ ví của chính bạn trong thẻ Ghi. Không có gì được gửi nếu bạn chưa xác nhận.",
       "past": {
         "title": "Đọc tại một khối trước đây",
         "block": "Số khối",
@@ -8031,6 +8028,116 @@
         "unknownEvent": "Sự kiện không rõ",
         "loading": "Đang tìm…",
         "error": "Hiện không đọc được các sự kiện. Vui lòng thử lại sau một phút."
+      },
+      "write": {
+        "intro": "Mọi giao dịch đều được thử trước và giải thích cho bạn bằng lời đơn giản. Không có gì được gửi cho đến khi bạn xác nhận trong ví của chính mình. CRYPY không thu phí ở đây.",
+        "find": "Tìm hàm, ví dụ transfer",
+        "connect": "Kết nối ví để thử và gửi giao dịch. Kết nối chỉ chia sẻ địa chỉ công khai của bạn.",
+        "connectButton": "Kết nối ví",
+        "wrongNetwork": "Ví của bạn đang ở mạng khác. Hãy chuyển sang {network} trước khi thử.",
+        "switchButton": "Chuyển sang {network}",
+        "switchFailed": "Ví của bạn chưa chuyển mạng. Hãy chọn {network} trong ví.",
+        "risk": {
+          "normal": "Bình thường",
+          "access": "Cấp quyền truy cập",
+          "final": "Không thể hoàn tác"
+        },
+        "riskHelp": {
+          "access": "Cho phép một địa chỉ khác sử dụng token hoặc NFT của bạn. Số lượng không giới hạn cần đánh dấu thêm một ô.",
+          "final": "Tác động của nó không thể thu hồi. Bạn cần đánh dấu một ô trước khi gửi."
+        },
+        "ownerOnly": "Chỉ chủ sở hữu",
+        "ownerOnlyNote": "Ví của bạn không phải chủ sở hữu nên lệnh này sẽ thất bại. Đã tắt.",
+        "roleMissing": "Cần vai trò",
+        "roleMissingNote": "Ví của bạn không có vai trò mà hàm này kiểm tra nên lệnh này sẽ thất bại. Đã tắt.",
+        "amountHint": "tính bằng {symbol} ({decimals} chữ số thập phân, được quy đổi giúp bạn)",
+        "rawValue": "Giá trị thô: {raw}",
+        "unlimited": "Không giới hạn",
+        "max": "Tối đa",
+        "value": "{coin} gửi kèm",
+        "valueHint": "tính bằng {coin} ({decimals} chữ số thập phân)",
+        "test": "Thử và xem lại",
+        "testing": "Đang thử…",
+        "testFailed": "Bài thử thất bại nên không thể gửi giao dịch này:",
+        "unknownRevert": "hợp đồng đã từ chối mà không nêu lý do.",
+        "panic": "hợp đồng dừng do lỗi nội bộ (mã {code}).",
+        "badInput": "Hãy kiểm tra đầu vào này.",
+        "changedAfterTest": "Giao dịch đã thử không khớp với đầu vào của bạn. Vui lòng thử lại.",
+        "noTests": "Bạn đã dùng hết {max} lượt thử miễn phí hôm nay. CRYPY Pro không giới hạn.",
+        "testsToday": "Lượt thử hôm nay: {used}/{max}",
+        "rulesTitle": "Quy tắc an toàn",
+        "rules": [
+          "Liên kết chia sẻ không bao giờ tự điền giao dịch.",
+          "Bài thử thất bại sẽ chặn việc gửi.",
+          "Lệnh gọi rủi ro cần đánh dấu thêm một ô.",
+          "Hợp đồng chưa xác minh hoặc bị đánh dấu sẽ hiện cảnh báo đỏ trước."
+        ],
+        "pastedNote": "Bạn đang dùng ABI do bạn dán. CRYPY không thể kiểm tra ABI đó có khớp với hợp đồng này không, nên mọi bước xem lại đều bắt đầu bằng cảnh báo đỏ.",
+        "none": "Không có hàm ghi nào khớp.",
+        "review": {
+          "title": "Xem lại trước khi gửi",
+          "passed": "Đã vượt qua bài thử",
+          "passedNote": "Chúng tôi đã chạy chính giao dịch này trên trạng thái hiện tại của chuỗi. Giao dịch dự kiến sẽ thành công.",
+          "summaryTransfer": "Bạn sắp gửi {amount} tới {to}",
+          "summaryApprove": "Bạn sắp cho phép {spender} chi tiêu tối đa {amount} token của bạn",
+          "summaryApproveUnlimited": "Bạn sắp cho phép {spender} chi tiêu toàn bộ các token này, không giới hạn",
+          "summaryCall": "Bạn sắp gọi {fn} trên {contract}",
+          "from": "Từ ví {wallet} của bạn trên {network}",
+          "balances": "Thay đổi số dư (theo bài thử)",
+          "you": "Ví của bạn",
+          "noChanges": "Bài thử không cho thấy thay đổi nào với số dư của bạn.",
+          "noSimulation": "Không thể thử thay đổi số dư trên mạng này. Bản thân giao dịch đã được thử.",
+          "approvalRow": "Hạn mức cho",
+          "details": "Chi tiết",
+          "contract": "Hợp đồng",
+          "verified": "đã xác minh",
+          "unverified": "chưa xác minh",
+          "function": "Hàm",
+          "fee": "Phí mạng (ước tính)",
+          "feeUnknown": "Không rõ",
+          "raw": "Dữ liệu thô",
+          "riskTitle": {
+            "access": "Lệnh này cấp quyền truy cập tài sản của bạn",
+            "final": "Lệnh này không thể hoàn tác"
+          },
+          "riskText": {
+            "access": "Địa chỉ bạn phê duyệt có thể chuyển các tài sản này mà không cần hỏi lại bạn, cho đến khi bạn thu hồi.",
+            "final": "Khi đã được xác nhận trên mạng, không ai có thể đảo ngược, kể cả chủ sở hữu hợp đồng."
+          },
+          "tick": "Tôi hiểu lệnh này làm gì",
+          "warnUnverified": "Mã nguồn của hợp đồng này chưa được xác minh. Không ai có thể kiểm tra nó thực sự làm gì.",
+          "warnFlagged": "Hợp đồng này bị đánh dấu bởi các kiểm tra của CRYPY hoặc một danh sách lừa đảo.",
+          "warnYoung": "Hợp đồng này được tạo chưa đầy 24 giờ trước.",
+          "cancel": "Hủy",
+          "confirm": "Xác nhận trong ví",
+          "walletNote": "Ví của bạn hiển thị cùng giao dịch này. Hãy kiểm tra cả ở đó.",
+          "retesting": "Bài thử đã quá 30 giây. Đang thử lại…",
+          "close": "Đóng",
+          "reviewAgain": "Lần thử mới cho kết quả khác. Hãy xem lại rồi xác nhận."
+        },
+        "steps": {
+          "checking": "Đang kiểm tra…",
+          "switching": "Hãy chuyển mạng trong ví của bạn…",
+          "testing": "Đang thử thêm một lần…",
+          "confirm": "Hãy xác nhận trong ví…",
+          "pending": "Đang chờ mạng…"
+        },
+        "outcome": {
+          "sent": "Xong. Đã xác nhận tại khối {block}.",
+          "sentNoReceipt": "Giao dịch từ ví của bạn đã được xác nhận trên mạng.",
+          "viewTx": "Xem trên {explorer}",
+          "events": "Sự kiện từ giao dịch này",
+          "reread": "Kết quả đọc đã được cập nhật.",
+          "rejected": "Bạn đã hủy trong ví. Không có gì được gửi.",
+          "reverted": "Giao dịch đã thất bại trên mạng.",
+          "failed": "Đã xảy ra lỗi. Không có gì khác được gửi.",
+          "slow": "Không có phản hồi sau 90 giây. Giao dịch vẫn có thể thành công: hãy kiểm tra ví hoặc trình khám phá khối.",
+          "wrongAccount": "Ví đang kết nối đã thay đổi. Hãy thử lại với ví bạn muốn dùng.",
+          "wrongNetwork": "Ví của bạn đang ở mạng khác nên không có gì được gửi.",
+          "changed": "Giao dịch đã thay đổi sau bài thử nên không có gì được gửi. Hãy thử lại.",
+          "testFailed": "Bài thử cuối cùng trước khi gửi đã thất bại nên ví của bạn không được mở."
+        },
+        "useDot": "Dùng dấu chấm cho phần thập phân (0.5) và không dùng dấu phân cách hàng nghìn."
       }
     },
     "txPreview": {
@@ -8919,6 +9026,7 @@
       "txPreviewsPerDay": "Lượt xem trước giao dịch mỗi ngày",
       "contractReadsPerDay": "Lượt đọc hợp đồng mỗi ngày",
       "pastReadsPerDay": "Lượt đọc hợp đồng tại khối trước đây mỗi ngày",
+      "writeTestsPerDay": "Lượt thử hàm ghi hợp đồng mỗi ngày",
       "fullContractEvents": "Sự kiện hợp đồng: mọi khoảng khối, bộ lọc và CSV",
       "blockLookupsPerDay": "Lượt tra thời gian và khối mỗi ngày",
       "siteChecksPerDay": "Lượt kiểm tra trang web mỗi ngày",

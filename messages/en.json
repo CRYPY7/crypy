@@ -1616,7 +1616,7 @@
       "features": [
         "Functions from the verified source on Sourcify or the block explorer (Etherscan, BscScan…)",
         "Proxies followed to the code that runs now",
-        "Read-only: no wallet, nothing signed or sent"
+        "Reading needs no wallet; writing is tested first and sent only from your own wallet"
       ],
       "howTo": [
         "Choose the network and paste the contract address.",
@@ -1630,7 +1630,7 @@
         },
         {
           "q": "Is it safe to use?",
-          "a": "Yes. The tool only reads: every call is an eth_call, which can't change anything, and no wallet is involved. Write functions are listed but never called."
+          "a": "Reading needs no wallet: every read is an eth_call, which can't change anything. Writing is optional: CRYPY tests each transaction first, shows you what it will do, and only your own wallet can send it after you confirm there. CRYPY never asks for your seed phrase or private key."
         },
         {
           "q": "What is a proxy?",
@@ -7979,8 +7979,6 @@
       "read": "Read",
       "reading": "Reading…",
       "writeTitle": "Write functions",
-      "writeNote": "Listed for reference only. CRYPY never sends transactions from this tool; changing a contract's state needs your wallet and its confirmation.",
-      "decodeLink": "Decode a transaction to this contract →",
       "sourcify": "View source on Sourcify",
       "noValue": "No value returned.",
       "withDecimals": "{decimals} decimals",
@@ -8039,8 +8037,7 @@
         "read": "Read",
         "events": "Events",
         "source": "Source",
-        "write": "Write",
-        "viewOnly": "view only"
+        "write": "Write"
       },
       "toolbar": {
         "find": "Find a function",
@@ -8072,7 +8069,7 @@
         "note": "Share result copies a link to this contract and the last function you read, with its inputs. Opening it fills them in and reads again. Results are never in the link.",
         "opened": "Opened from a shared link:"
       },
-      "writeNever": "CRYPY never sends a transaction from this page.",
+      "writeNever": "Test and send write functions from your own wallet in the Write tab. Nothing is sent without your confirmation.",
       "past": {
         "title": "Read at a past block",
         "block": "Block number",
@@ -8158,6 +8155,116 @@
         "unknownEvent": "Unknown event",
         "loading": "Searching…",
         "error": "The events couldn't be read right now. Please try again in a minute."
+      },
+      "write": {
+        "intro": "Every transaction is tested first and shown to you in plain words. Nothing is sent until you confirm in your own wallet. CRYPY charges no fee here.",
+        "find": "Find a function, e.g. transfer",
+        "connect": "Connect your wallet to test and send a transaction. Connecting only shares your public address.",
+        "connectButton": "Connect wallet",
+        "wrongNetwork": "Your wallet is on another network. Switch to {network} before testing.",
+        "switchButton": "Switch to {network}",
+        "switchFailed": "Your wallet didn't switch. Choose {network} in your wallet.",
+        "risk": {
+          "normal": "Normal",
+          "access": "Gives access",
+          "final": "Can't be undone"
+        },
+        "riskHelp": {
+          "access": "Lets another address use your tokens or NFTs. Unlimited amounts need an extra tick.",
+          "final": "Its effect can't be taken back. You'll need to tick a box before sending."
+        },
+        "ownerOnly": "Owner only",
+        "ownerOnlyNote": "Your wallet isn't the owner, so this would fail. It is turned off.",
+        "roleMissing": "Needs a role",
+        "roleMissingNote": "Your wallet doesn't hold the role this function checks, so this would fail. It is turned off.",
+        "amountHint": "in {symbol} ({decimals} decimals, converted for you)",
+        "rawValue": "Raw value: {raw}",
+        "unlimited": "Unlimited",
+        "max": "Max",
+        "value": "{coin} sent with it",
+        "valueHint": "in {coin} ({decimals} decimals)",
+        "test": "Test and review",
+        "testing": "Testing…",
+        "testFailed": "The test failed, so this can't be sent:",
+        "unknownRevert": "the contract refused it without giving a reason.",
+        "panic": "the contract stopped with an internal error (code {code}).",
+        "badInput": "Check this input.",
+        "changedAfterTest": "The tested transaction doesn't match your inputs. Please test again.",
+        "noTests": "You've used today's {max} free tests. CRYPY Pro has no limit.",
+        "testsToday": "Tests today: {used} of {max}",
+        "rulesTitle": "Safety rules",
+        "rules": [
+          "Shared links never fill in a transaction.",
+          "A failing test blocks the send.",
+          "Risky calls need an extra tick.",
+          "Unverified or flagged contracts show a red warning first."
+        ],
+        "pastedNote": "You're using an ABI you pasted. CRYPY can't check that it matches this contract, so every review starts with a red warning.",
+        "none": "No write functions match.",
+        "review": {
+          "title": "Review before you send",
+          "passed": "Test passed",
+          "passedNote": "We ran this exact transaction against the current state of the chain. It should succeed.",
+          "summaryTransfer": "You're about to send {amount} to {to}",
+          "summaryApprove": "You're about to let {spender} spend up to {amount} of your tokens",
+          "summaryApproveUnlimited": "You're about to let {spender} spend all of these tokens, with no limit",
+          "summaryCall": "You're about to call {fn} on {contract}",
+          "from": "From your wallet {wallet} on {network}",
+          "balances": "Balance changes (from the test)",
+          "you": "Your wallet",
+          "noChanges": "The test shows no change to your balances.",
+          "noSimulation": "Balance changes can't be tested on this network. The transaction itself was tested.",
+          "approvalRow": "Allowance for",
+          "details": "Details",
+          "contract": "Contract",
+          "verified": "verified",
+          "unverified": "unverified",
+          "function": "Function",
+          "fee": "Network fee (estimate)",
+          "feeUnknown": "Unknown",
+          "raw": "Raw data",
+          "riskTitle": {
+            "access": "This gives access to your assets",
+            "final": "This can't be undone"
+          },
+          "riskText": {
+            "access": "The address you approve can move these assets without asking you again, until you revoke it.",
+            "final": "Once it is confirmed on the network, nobody can reverse it, not even the contract's owner."
+          },
+          "tick": "I understand what this does",
+          "warnUnverified": "This contract's source code isn't verified. Nobody can check what it really does.",
+          "warnFlagged": "This contract is flagged by CRYPY's checks or a scam list.",
+          "warnYoung": "This contract was created less than 24 hours ago.",
+          "cancel": "Cancel",
+          "confirm": "Confirm in wallet",
+          "walletNote": "Your wallet shows the same transaction. Check it there too.",
+          "retesting": "The test is more than 30 seconds old. Testing again…",
+          "close": "Close",
+          "reviewAgain": "The new test gave a different result. Check the review again, then confirm."
+        },
+        "steps": {
+          "checking": "Checking…",
+          "switching": "Switch the network in your wallet…",
+          "testing": "Testing once more…",
+          "confirm": "Confirm in your wallet…",
+          "pending": "Waiting for the network…"
+        },
+        "outcome": {
+          "sent": "Done. Confirmed in block {block}.",
+          "sentNoReceipt": "Your wallet's transaction is confirmed on the network.",
+          "viewTx": "View on {explorer}",
+          "events": "Events from this transaction",
+          "reread": "The read results have been updated.",
+          "rejected": "You cancelled in your wallet. Nothing was sent.",
+          "reverted": "The transaction failed on the network.",
+          "failed": "Something went wrong. Nothing else was sent.",
+          "slow": "No answer after 90 seconds. It may still go through: check your wallet or the explorer.",
+          "wrongAccount": "Your connected wallet changed. Test again with the wallet you want to use.",
+          "wrongNetwork": "Your wallet is on another network, so nothing was sent.",
+          "changed": "The transaction changed after the test, so nothing was sent. Test again.",
+          "testFailed": "The last test before sending failed, so your wallet wasn't opened."
+        },
+        "useDot": "Use a dot for decimals (0.5) and no thousands separators."
       }
     },
     "txPreview": {
@@ -9276,7 +9383,8 @@
         "load": "Contracts loaded",
         "read": "Reads",
         "past": "Past-block reads",
-        "events": "Event searches"
+        "events": "Event searches",
+        "test": "Write tests"
       },
       "none": "No Contract Reader use in the last 7 days."
     }
@@ -9331,6 +9439,7 @@
       "txPreviewsPerDay": "Transaction previews a day",
       "contractReadsPerDay": "Contract reads a day",
       "pastReadsPerDay": "Contract reads at a past block a day",
+      "writeTestsPerDay": "Contract write tests a day",
       "fullContractEvents": "Contract events: any block range, filters and CSV",
       "blockLookupsPerDay": "Timestamp and block lookups a day",
       "siteChecksPerDay": "Site checks a day",

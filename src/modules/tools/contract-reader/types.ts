@@ -1,10 +1,13 @@
 import type { AbiEvent, AbiFunction } from "viem";
+import type { AbiError } from "@/lib/contracts/abi";
 
 export interface ChainInfo {
   key: string;
   name: string;
   id: number;
   explorer: { name: string; url: string };
+  /** The network's coin, for payable calls and fees. */
+  native: { symbol: string; decimals: number };
 }
 
 export type ProxyKind = "eip1167" | "eip1967" | "beacon" | "eip1822" | "zeppelinos" | "diamond" | "sourcify";
@@ -26,6 +29,8 @@ export interface Loaded {
   } | null;
   functions: AbiFunction[];
   events: AbiEvent[];
+  /** Custom errors, to explain a failed test of a write. */
+  errors?: AbiError[];
   /** The functions come from an ABI the person pasted (not verified). */
   pasted?: boolean;
 }
@@ -52,8 +57,6 @@ export interface ContractReaderStrings {
   read: string;
   reading: string;
   writeTitle: string;
-  writeNote: string;
-  decodeLink: string;
   sourcify: string;
   noValue: string;
   /** {decimals} */
@@ -91,7 +94,7 @@ export interface ContractReaderStrings {
     approvalsHint: string;
     topHolders: string;
   };
-  tabs: { read: string; events: string; source: string; write: string; viewOnly: string };
+  tabs: { read: string; events: string; source: string; write: string };
   toolbar: {
     find: string;
     readAt: string;
@@ -202,5 +205,108 @@ export interface ContractReaderStrings {
     unknownEvent: string;
     loading: string;
     error: string;
+  };
+  write: WriteStrings;
+}
+
+export interface WriteStrings {
+  intro: string;
+  find: string;
+  connect: string;
+  connectButton: string;
+  /** {network} */
+  wrongNetwork: string;
+  switchButton: string;
+  switchFailed: string;
+  risk: { normal: string; access: string; final: string };
+  riskHelp: { access: string; final: string };
+  ownerOnly: string;
+  ownerOnlyNote: string;
+  roleMissing: string;
+  roleMissingNote: string;
+  /** {symbol}, {decimals} */
+  amountHint: string;
+  /** {raw} */
+  rawValue: string;
+  unlimited: string;
+  max: string;
+  /** {coin} */
+  value: string;
+  /** {coin}, {decimals} */
+  valueHint: string;
+  test: string;
+  testing: string;
+  testFailed: string;
+  unknownRevert: string;
+  /** {code} */
+  panic: string;
+  badInput: string;
+  useDot: string;
+  changedAfterTest: string;
+  /** {max} */
+  noTests: string;
+  /** {used}, {max} */
+  testsToday: string;
+  rulesTitle: string;
+  rules: string[];
+  pastedNote: string;
+  none: string;
+  review: {
+    title: string;
+    passed: string;
+    passedNote: string;
+    /** {amount}, {to} */
+    summaryTransfer: string;
+    /** {amount}, {spender} */
+    summaryApprove: string;
+    /** {spender} */
+    summaryApproveUnlimited: string;
+    /** {fn}, {contract} */
+    summaryCall: string;
+    /** {wallet}, {network} */
+    from: string;
+    balances: string;
+    you: string;
+    noChanges: string;
+    noSimulation: string;
+    approvalRow: string;
+    details: string;
+    contract: string;
+    verified: string;
+    unverified: string;
+    function: string;
+    fee: string;
+    feeUnknown: string;
+    raw: string;
+    riskTitle: { access: string; final: string };
+    riskText: { access: string; final: string };
+    tick: string;
+    warnUnverified: string;
+    warnFlagged: string;
+    warnYoung: string;
+    cancel: string;
+    confirm: string;
+    walletNote: string;
+    retesting: string;
+    reviewAgain: string;
+    close: string;
+  };
+  steps: { checking: string; switching: string; testing: string; confirm: string; pending: string };
+  outcome: {
+    /** {block} */
+    sent: string;
+    sentNoReceipt: string;
+    /** {explorer} */
+    viewTx: string;
+    events: string;
+    reread: string;
+    rejected: string;
+    reverted: string;
+    failed: string;
+    slow: string;
+    wrongAccount: string;
+    wrongNetwork: string;
+    changed: string;
+    testFailed: string;
   };
 }

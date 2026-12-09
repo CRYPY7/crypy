@@ -1616,7 +1616,7 @@
       "features": [
         "Fonksiyonlar Sourcify'daki veya blok gezginindeki (Etherscan, BscScan…) doğrulanmış kaynaktan gelir",
         "Proxy'ler şu anda çalışan koda kadar izlenir",
-        "Salt okunur: cüzdan yok, hiçbir şey imzalanmaz veya gönderilmez"
+        "Okuma için cüzdan gerekmez; yazma işlemleri önce test edilir ve yalnızca kendi cüzdanınızdan gönderilir"
       ],
       "howTo": [
         "Ağı seçin ve sözleşme adresini yapıştırın.",
@@ -1630,7 +1630,7 @@
         },
         {
           "q": "Kullanmak güvenli mi?",
-          "a": "Evet. Araç yalnızca okur: her çağrı hiçbir şeyi değiştiremeyen bir eth_call'dur ve cüzdan kullanılmaz. Yazma fonksiyonları listelenir ama asla çağrılmaz."
+          "a": "Okuma için cüzdan gerekmez: her okuma bir eth_call'dur ve hiçbir şeyi değiştiremez. Yazma isteğe bağlıdır: CRYPY her işlemi önce test eder, ne yapacağını size gösterir ve işlemi yalnızca siz orada onayladıktan sonra kendi cüzdanınız gönderebilir. CRYPY asla kurtarma ifadenizi veya özel anahtarınızı istemez."
         },
         {
           "q": "Proxy nedir?",
@@ -7852,8 +7852,6 @@
       "read": "Oku",
       "reading": "Okunuyor…",
       "writeTitle": "Yazma fonksiyonları",
-      "writeNote": "Yalnızca bilgi amaçlı listelenir. CRYPY bu araçtan asla işlem göndermez; bir sözleşmenin durumunu değiştirmek için cüzdanınız ve onayınız gerekir.",
-      "decodeLink": "Bu sözleşmeye gönderilen bir işlemi çöz →",
       "sourcify": "Kaynağı Sourcify'da görüntüle",
       "noValue": "Değer döndürülmedi.",
       "withDecimals": "{decimals} ondalık",
@@ -7912,8 +7910,7 @@
         "read": "Oku",
         "events": "Olaylar",
         "source": "Kaynak",
-        "write": "Yaz",
-        "viewOnly": "yalnızca görüntüleme"
+        "write": "Yaz"
       },
       "toolbar": {
         "find": "Fonksiyon bul",
@@ -7945,7 +7942,7 @@
         "note": "Sonucu paylaş, bu sözleşmeye ve okuduğunuz son fonksiyona girdileriyle birlikte bir bağlantı kopyalar. Bağlantı açıldığında girdiler doldurulur ve yeniden okunur. Sonuçlar asla bağlantıya eklenmez.",
         "opened": "Paylaşılan bir bağlantıdan açıldı:"
       },
-      "writeNever": "CRYPY bu sayfadan asla işlem göndermez.",
+      "writeNever": "Yazma fonksiyonlarını Yazma sekmesinde kendi cüzdanınızdan test edin ve gönderin. Onayınız olmadan hiçbir şey gönderilmez.",
       "past": {
         "title": "Geçmiş bir blokta oku",
         "block": "Blok numarası",
@@ -8031,6 +8028,116 @@
         "unknownEvent": "Bilinmeyen olay",
         "loading": "Aranıyor…",
         "error": "Olaylar şu anda okunamadı. Bir dakika sonra tekrar deneyin."
+      },
+      "write": {
+        "intro": "Her işlem önce test edilir ve size sade bir dille gösterilir. Kendi cüzdanınızda onaylayana kadar hiçbir şey gönderilmez. CRYPY burada ücret almaz.",
+        "find": "Bir fonksiyon bulun, örneğin transfer",
+        "connect": "Bir işlemi test edip göndermek için cüzdanınızı bağlayın. Bağlanmak yalnızca genel adresinizi paylaşır.",
+        "connectButton": "Cüzdanı bağla",
+        "wrongNetwork": "Cüzdanınız başka bir ağda. Test etmeden önce {network} ağına geçin.",
+        "switchButton": "{network} ağına geç",
+        "switchFailed": "Cüzdanınız ağ değiştirmedi. Cüzdanınızda {network} ağını seçin.",
+        "risk": {
+          "normal": "Normal",
+          "access": "Erişim verir",
+          "final": "Geri alınamaz"
+        },
+        "riskHelp": {
+          "access": "Başka bir adresin tokenlarınızı veya NFT'lerinizi kullanmasına izin verir. Sınırsız tutarlar için ek bir onay kutusu gerekir.",
+          "final": "Etkisi geri alınamaz. Göndermeden önce bir kutuyu işaretlemeniz gerekecek."
+        },
+        "ownerOnly": "Yalnızca sahip",
+        "ownerOnlyNote": "Cüzdanınız sahip değil, bu yüzden bu işlem başarısız olur. Kapatıldı.",
+        "roleMissing": "Rol gerekli",
+        "roleMissingNote": "Cüzdanınız bu fonksiyonun kontrol ettiği role sahip değil, bu yüzden bu işlem başarısız olur. Kapatıldı.",
+        "amountHint": "{symbol} cinsinden ({decimals} ondalık, sizin için dönüştürülür)",
+        "rawValue": "Ham değer: {raw}",
+        "unlimited": "Sınırsız",
+        "max": "Maks.",
+        "value": "Birlikte gönderilen {coin}",
+        "valueHint": "{coin} cinsinden ({decimals} ondalık)",
+        "test": "Test et ve incele",
+        "testing": "Test ediliyor…",
+        "testFailed": "Test başarısız oldu, bu yüzden bu gönderilemez:",
+        "unknownRevert": "sözleşme bir neden belirtmeden reddetti.",
+        "panic": "sözleşme dahili bir hatayla durdu (kod {code}).",
+        "badInput": "Bu girdiyi kontrol edin.",
+        "changedAfterTest": "Test edilen işlem girdilerinizle eşleşmiyor. Lütfen tekrar test edin.",
+        "noTests": "Bugünkü {max} ücretsiz testinizi kullandınız. CRYPY Pro'da sınır yoktur.",
+        "testsToday": "Bugünkü testler: {used} / {max}",
+        "rulesTitle": "Koruma kuralları",
+        "rules": [
+          "Paylaşılan bağlantılar hiçbir zaman işlem doldurmaz.",
+          "Başarısız bir test gönderimi engeller.",
+          "Riskli çağrılar ek bir onay kutusu gerektirir.",
+          "Doğrulanmamış veya işaretlenmiş sözleşmeler önce kırmızı bir uyarı gösterir."
+        ],
+        "pastedNote": "Yapıştırdığınız bir ABI'yi kullanıyorsunuz. CRYPY bunun bu sözleşmeyle eşleştiğini kontrol edemez, bu yüzden her inceleme kırmızı bir uyarıyla başlar.",
+        "none": "Eşleşen yazma fonksiyonu yok.",
+        "review": {
+          "title": "Göndermeden önce inceleyin",
+          "passed": "Test başarılı",
+          "passedNote": "Bu işlemin tam olarak aynısını zincirin mevcut durumu üzerinde çalıştırdık. Başarılı olması beklenir.",
+          "summaryTransfer": "{to} adresine {amount} göndermek üzeresiniz",
+          "summaryApprove": "{spender} adresinin tokenlarınızdan en fazla {amount} harcamasına izin vermek üzeresiniz",
+          "summaryApproveUnlimited": "{spender} adresinin bu tokenların tamamını sınırsız harcamasına izin vermek üzeresiniz",
+          "summaryCall": "{contract} üzerinde {fn} fonksiyonunu çağırmak üzeresiniz",
+          "from": "{network} ağındaki {wallet} cüzdanınızdan",
+          "balances": "Bakiye değişiklikleri (testten)",
+          "you": "Cüzdanınız",
+          "noChanges": "Test, bakiyelerinizde bir değişiklik göstermiyor.",
+          "noSimulation": "Bu ağda bakiye değişiklikleri test edilemiyor. İşlemin kendisi test edildi.",
+          "approvalRow": "Şunun için izin:",
+          "details": "Ayrıntılar",
+          "contract": "Sözleşme",
+          "verified": "doğrulanmış",
+          "unverified": "doğrulanmamış",
+          "function": "Fonksiyon",
+          "fee": "Ağ ücreti (tahmini)",
+          "feeUnknown": "Bilinmiyor",
+          "raw": "Ham veri",
+          "riskTitle": {
+            "access": "Bu, varlıklarınıza erişim verir",
+            "final": "Bu geri alınamaz"
+          },
+          "riskText": {
+            "access": "İzin verdiğiniz adres, siz izni kaldırana kadar bu varlıkları size tekrar sormadan taşıyabilir.",
+            "final": "Ağda onaylandıktan sonra kimse bunu geri alamaz, sözleşmenin sahibi bile."
+          },
+          "tick": "Bunun ne yaptığını anlıyorum",
+          "warnUnverified": "Bu sözleşmenin kaynak kodu doğrulanmamış. Gerçekte ne yaptığını kimse kontrol edemez.",
+          "warnFlagged": "Bu sözleşme CRYPY'nin kontrolleri veya bir dolandırıcılık listesi tarafından işaretlenmiş.",
+          "warnYoung": "Bu sözleşme 24 saatten kısa bir süre önce oluşturuldu.",
+          "cancel": "İptal",
+          "confirm": "Cüzdanda onayla",
+          "walletNote": "Cüzdanınız aynı işlemi gösterir. Orada da kontrol edin.",
+          "retesting": "Test 30 saniyeden eski. Tekrar test ediliyor…",
+          "close": "Kapat",
+          "reviewAgain": "Yeni test farklı bir sonuç verdi. İncelemeyi tekrar kontrol edin, sonra onaylayın."
+        },
+        "steps": {
+          "checking": "Kontrol ediliyor…",
+          "switching": "Cüzdanınızda ağı değiştirin…",
+          "testing": "Bir kez daha test ediliyor…",
+          "confirm": "Cüzdanınızda onaylayın…",
+          "pending": "Ağ bekleniyor…"
+        },
+        "outcome": {
+          "sent": "Tamamlandı. {block} numaralı blokta onaylandı.",
+          "sentNoReceipt": "Cüzdanınızın işlemi ağda onaylandı.",
+          "viewTx": "{explorer} üzerinde görüntüle",
+          "events": "Bu işlemin olayları",
+          "reread": "Okuma sonuçları güncellendi.",
+          "rejected": "Cüzdanınızda iptal ettiniz. Hiçbir şey gönderilmedi.",
+          "reverted": "İşlem ağda başarısız oldu.",
+          "failed": "Bir şeyler ters gitti. Başka hiçbir şey gönderilmedi.",
+          "slow": "90 saniyedir yanıt yok. İşlem yine de gerçekleşebilir: cüzdanınızı veya blok gezginini kontrol edin.",
+          "wrongAccount": "Bağlı cüzdanınız değişti. Kullanmak istediğiniz cüzdanla tekrar test edin.",
+          "wrongNetwork": "Cüzdanınız başka bir ağda, bu yüzden hiçbir şey gönderilmedi.",
+          "changed": "İşlem testten sonra değişti, bu yüzden hiçbir şey gönderilmedi. Tekrar test edin.",
+          "testFailed": "Göndermeden önceki son test başarısız oldu, bu yüzden cüzdanınız açılmadı."
+        },
+        "useDot": "Ondalık için nokta kullanın (0.5), binlik ayırıcı kullanmayın."
       }
     },
     "txPreview": {
@@ -8919,6 +9026,7 @@
       "txPreviewsPerDay": "Günlük işlem önizlemesi",
       "contractReadsPerDay": "Günlük sözleşme okuma",
       "pastReadsPerDay": "Günlük geçmiş blokta sözleşme okuması",
+      "writeTestsPerDay": "Günlük sözleşme yazma testi",
       "fullContractEvents": "Sözleşme olayları: istediğiniz blok aralığı, filtreler ve CSV",
       "blockLookupsPerDay": "Günlük zaman ve blok araması",
       "siteChecksPerDay": "Günlük site kontrolü",

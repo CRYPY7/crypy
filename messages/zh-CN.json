@@ -1616,7 +1616,7 @@
       "features": [
         "函数来自 Sourcify 或区块浏览器（Etherscan、BscScan…）上已验证的源代码",
         "自动跟随代理合约到当前运行的代码",
-        "只读：无需钱包，不签名也不发送任何内容"
+        "读取无需钱包；写入会先经过测试，且只从你自己的钱包发送"
       ],
       "howTo": [
         "选择网络并粘贴合约地址。",
@@ -1630,7 +1630,7 @@
         },
         {
           "q": "使用安全吗？",
-          "a": "安全。这个工具只读取：每次调用都是 eth_call，不会改变任何东西，也不涉及钱包。写入函数只会列出，从不调用。"
+          "a": "读取无需钱包：每次读取都是一次 eth_call，不会改变任何东西。写入是可选的：CRYPY 会先测试每笔交易，向你展示它会做什么，只有在你于自己的钱包中确认后，才由你的钱包发送。CRYPY 绝不索要你的助记词或私钥。"
         },
         {
           "q": "什么是代理合约？",
@@ -7852,8 +7852,6 @@
       "read": "读取",
       "reading": "读取中…",
       "writeTitle": "写入函数",
-      "writeNote": "仅供参考。CRYPY 从不通过此工具发送交易；更改合约状态需要你的钱包并由你确认。",
-      "decodeLink": "解码发送到此合约的交易 →",
       "sourcify": "在 Sourcify 查看源代码",
       "noValue": "没有返回值。",
       "withDecimals": "{decimals} 位小数",
@@ -7912,8 +7910,7 @@
         "read": "读取",
         "events": "事件",
         "source": "源代码",
-        "write": "写入",
-        "viewOnly": "仅查看"
+        "write": "写入"
       },
       "toolbar": {
         "find": "查找函数",
@@ -7945,7 +7942,7 @@
         "note": "“分享结果”会复制一个链接，包含此合约和你最近读取的函数及其输入。打开链接会自动填入输入并重新读取。链接中从不包含结果。",
         "opened": "通过分享链接打开："
       },
-      "writeNever": "CRYPY 从不通过此页面发送交易。",
+      "writeNever": "在“写入”标签页中，从你自己的钱包测试并发送写入函数。未经你确认，不会发送任何内容。",
       "past": {
         "title": "在过去的区块读取",
         "block": "区块号",
@@ -8031,6 +8028,116 @@
         "unknownEvent": "未知事件",
         "loading": "搜索中…",
         "error": "暂时无法读取事件，请一分钟后重试。"
+      },
+      "write": {
+        "intro": "每笔交易都会先经过测试，并用简单的话告诉你它会做什么。在你于自己的钱包中确认之前，不会发送任何内容。CRYPY 在此不收取任何费用。",
+        "find": "查找函数，例如 transfer",
+        "connect": "连接钱包以测试并发送交易。连接只会共享你的公开地址。",
+        "connectButton": "连接钱包",
+        "wrongNetwork": "你的钱包在另一个网络上。测试前请切换到 {network}。",
+        "switchButton": "切换到 {network}",
+        "switchFailed": "你的钱包没有切换网络。请在钱包中选择 {network}。",
+        "risk": {
+          "normal": "普通",
+          "access": "授予访问权限",
+          "final": "无法撤回"
+        },
+        "riskHelp": {
+          "access": "允许另一个地址使用你的代币或 NFT。无限额度需要额外勾选。",
+          "final": "其效果无法撤回。发送前你需要勾选一个确认框。"
+        },
+        "ownerOnly": "仅限所有者",
+        "ownerOnlyNote": "你的钱包不是所有者，因此此操作会失败。已停用。",
+        "roleMissing": "需要角色",
+        "roleMissingNote": "你的钱包没有此函数检查的角色，因此此操作会失败。已停用。",
+        "amountHint": "以 {symbol} 计（{decimals} 位小数，已为你换算）",
+        "rawValue": "原始值：{raw}",
+        "unlimited": "无限",
+        "max": "最大",
+        "value": "随附发送的 {coin}",
+        "valueHint": "以 {coin} 计（{decimals} 位小数）",
+        "test": "测试并检查",
+        "testing": "测试中…",
+        "testFailed": "测试失败，因此无法发送：",
+        "unknownRevert": "合约拒绝了此操作，但未给出原因。",
+        "panic": "合约因内部错误而停止（代码 {code}）。",
+        "badInput": "请检查此输入。",
+        "changedAfterTest": "已测试的交易与你的输入不一致。请重新测试。",
+        "noTests": "你已用完今天的 {max} 次免费测试。CRYPY Pro 不限次数。",
+        "testsToday": "今日测试：{used}/{max}",
+        "rulesTitle": "安全规则",
+        "rules": [
+          "分享链接绝不会自动填入交易。",
+          "测试失败会阻止发送。",
+          "有风险的调用需要额外勾选。",
+          "未验证或被标记的合约会先显示红色警告。"
+        ],
+        "pastedNote": "你正在使用自己粘贴的 ABI。CRYPY 无法检查它是否与此合约匹配，因此每次检查都会先显示红色警告。",
+        "none": "没有匹配的写入函数。",
+        "review": {
+          "title": "发送前检查",
+          "passed": "测试通过",
+          "passedNote": "我们已基于链的当前状态运行了这笔完全相同的交易。它预计会成功。",
+          "summaryTransfer": "你即将向 {to} 发送 {amount}",
+          "summaryApprove": "你即将允许 {spender} 花费你最多 {amount} 的代币",
+          "summaryApproveUnlimited": "你即将允许 {spender} 无限额度地花费你的全部这些代币",
+          "summaryCall": "你即将在 {contract} 上调用 {fn}",
+          "from": "来自你在 {network} 上的钱包 {wallet}",
+          "balances": "余额变化（来自测试）",
+          "you": "你的钱包",
+          "noChanges": "测试显示你的余额没有变化。",
+          "noSimulation": "此网络无法测试余额变化。交易本身已经过测试。",
+          "approvalRow": "授权额度：",
+          "details": "详情",
+          "contract": "合约",
+          "verified": "已验证",
+          "unverified": "未验证",
+          "function": "函数",
+          "fee": "网络费（估算）",
+          "feeUnknown": "未知",
+          "raw": "原始数据",
+          "riskTitle": {
+            "access": "此操作会授予对你资产的访问权限",
+            "final": "此操作无法撤回"
+          },
+          "riskText": {
+            "access": "你授权的地址可以转移这些资产而无需再次询问你，直到你撤销授权。",
+            "final": "一旦在网络上确认，任何人都无法撤回，即使是合约所有者也不行。"
+          },
+          "tick": "我了解此操作的作用",
+          "warnUnverified": "此合约的源代码未经验证。没有人能检查它实际会做什么。",
+          "warnFlagged": "此合约已被 CRYPY 的检查或诈骗名单标记。",
+          "warnYoung": "此合约创建于不到 24 小时前。",
+          "cancel": "取消",
+          "confirm": "在钱包中确认",
+          "walletNote": "你的钱包会显示同一笔交易。请在那里也检查一下。",
+          "retesting": "测试已超过 30 秒。正在重新测试…",
+          "close": "关闭",
+          "reviewAgain": "新的测试结果不同。请重新查看后再确认。"
+        },
+        "steps": {
+          "checking": "检查中…",
+          "switching": "请在钱包中切换网络…",
+          "testing": "再测试一次…",
+          "confirm": "请在钱包中确认…",
+          "pending": "正在等待网络确认…"
+        },
+        "outcome": {
+          "sent": "完成。已在区块 {block} 中确认。",
+          "sentNoReceipt": "你钱包的交易已在网络上确认。",
+          "viewTx": "在 {explorer} 上查看",
+          "events": "此交易产生的事件",
+          "reread": "读取结果已更新。",
+          "rejected": "你已在钱包中取消。没有发送任何内容。",
+          "reverted": "交易在网络上失败了。",
+          "failed": "出了点问题。没有再发送其他内容。",
+          "slow": "90 秒后仍无响应。交易可能仍会完成：请查看你的钱包或区块浏览器。",
+          "wrongAccount": "你连接的钱包已更改。请用你想使用的钱包重新测试。",
+          "wrongNetwork": "你的钱包在另一个网络上，因此没有发送任何内容。",
+          "changed": "交易在测试后发生了变化，因此没有发送任何内容。请重新测试。",
+          "testFailed": "发送前的最后一次测试失败，因此没有打开你的钱包。"
+        },
+        "useDot": "小数请用点号（0.5），不要使用千位分隔符。"
       }
     },
     "txPreview": {
@@ -8919,6 +9026,7 @@
       "txPreviewsPerDay": "每日交易预览",
       "contractReadsPerDay": "每日合约读取",
       "pastReadsPerDay": "每日在过去区块读取合约的次数",
+      "writeTestsPerDay": "每日合约写入测试次数",
       "fullContractEvents": "合约事件：任意区块范围、筛选和 CSV",
       "blockLookupsPerDay": "每日时间与区块查询",
       "siteChecksPerDay": "每日网站检查",

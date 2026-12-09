@@ -17,6 +17,7 @@ export async function Workspace({ locale }: { locale: Locale }) {
         name: t(`chains.${c.key}`),
         id: c.evmChainId,
         explorer: c.explorer,
+        native: { symbol: c.nativeSymbol, decimals: c.nativeDecimals },
       }))}
       locale={locale}
       example={EXAMPLE}
