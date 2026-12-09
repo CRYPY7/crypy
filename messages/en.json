@@ -6681,7 +6681,6 @@
       "checking": "Checking…",
       "checkedAgo": "Checked {when}",
       "checkAgain": "Check again",
-      "checkAgainLabel": "Check {name} again",
       "open": "Open",
       "editLabel": "Rename {name}",
       "remove": "Remove {name} from the portfolio",
@@ -6771,7 +6770,25 @@
       "manualError_amount": "Enter the amount as a number, for example 0.5.",
       "manualError_value": "Enter the value as a number with at most 2 decimals, or leave it empty.",
       "manualError_full": "You can keep up to 30 entries.",
-      "manualError_secret": "This looks like a private key or recovery phrase. Never type those into any website; CRYPY never asks for them."
+      "manualError_secret": "This looks like a private key or recovery phrase. Never type those into any website; CRYPY never asks for them.",
+      "tabsLabel": "Portfolio sections",
+      "tabOverview": "Overview",
+      "tabHoldings": "Holdings",
+      "tabHistory": "History",
+      "tabPnl": "P&L",
+      "tabActivity": "Activity",
+      "change24h": "{change} ({percent}) in 24 hours",
+      "change24hNote": "24-hour change: today's holdings at prices now and 24 hours ago (on-chain DEX pools). Holdings worth {covered} of the total have both prices. Coins moved in or out aren't part of it.",
+      "sparkLabel": "Last reading: {range}",
+      "moreOptions": "Backup and sync options",
+      "safetyChecking": "Safety checks running…",
+      "safetySome": "Nothing flagged so far, but some safety checks didn't run.",
+      "safetyClear": "Safety checks: nothing flagged in the checks that ran.",
+      "colShare": "Share",
+      "col24h": "24h",
+      "smallGroup": "Small and unpriced ({count})",
+      "smallHide": "Hide small and unpriced",
+      "smallNote": "Worth under $1, or without a reliable price. Not counted in the total."
     },
     "watchlist": {
       "loading": "Loading…",
@@ -8789,7 +8806,6 @@
       },
       "pro": "Pro",
       "preview": "Free plans see the last 7 days. CRYPY Pro shows 30 days and a year.",
-      "reading": "Reading past balances… {done} of {total}",
       "at": "at the close of {day}",
       "chartLabel": "Portfolio value from {from} on {first} to {to} on {last}",
       "pending": "Older days' prices are still being worked out. This fills in by itself in a moment.",
@@ -8800,7 +8816,14 @@
       "unpriced": "{count} holdings had no reliable price on the last day and are left out.",
       "partial": "Some tokens moved during this period may be missing (very many transfers).",
       "noArchive": "{wallet} on {chain}: past balances can't be read right now.",
-      "failed": "{wallet} on {chain}: this couldn't be read right now. Try again later."
+      "failed": "{wallet} on {chain}: this couldn't be read right now. Try again later.",
+      "readingDays": "Reading day {done} of {total}…",
+      "readingStart": "Reading the newest days…",
+      "movedInRange": "Of this change, {moved} was moved in or out; price moves account for {market}.",
+      "deposit": "Deposit",
+      "withdrawal": "Withdrawal",
+      "flowNote": "Marked days: the amounts held changed by a large part of the value (coins moved in or out), so that jump isn't a price move.",
+      "chartKeys": "Focus the chart and use the arrow keys to read each day."
     },
     "buyImport": {
       "button": "Import buys from a CSV file",
@@ -8867,7 +8890,16 @@
       "partial": "Some transfers or tokens may be missing (very many transfers).",
       "noArchive": "{wallet} on {chain}: past balances and prices can't be read right now.",
       "noIndex": "{wallet} on {chain}: the transfer list isn't available right now.",
-      "failed": "{wallet} on {chain}: this couldn't be read right now. Try again later."
+      "failed": "{wallet} on {chain}: this couldn't be read right now. Try again later.",
+      "noPriceTotal": "No price",
+      "noSalesTotal": "No sales",
+      "totalHow": "Total: {counted} sales with a price on both sides and a known cost. Left out: {noPrice} sales without a price and {unknown} tokens with an unknown cost. Stablecoins count as $1.",
+      "keptApart": "Not counted as swaps: {liquidity} liquidity moves and {mints} token mints.",
+      "liquidityTitle": "Liquidity and new tokens",
+      "liquidityNote": "Adding liquidity to a pool, taking it back and minting new tokens aren't trades: no profit or loss is counted for them.",
+      "colAdded": "Added to pools",
+      "colRemoved": "Taken back",
+      "colMinted": "Minted"
     }
   },
   "seo": {

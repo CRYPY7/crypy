@@ -61,7 +61,7 @@ for (const asset of batchAssets)
         name: asset.name,
       });
 
-function groupOf(h: Holding): { key: string; symbol: string; name: string } {
+export function groupOf(h: Holding): { key: string; symbol: string; name: string } {
   if (h.kind === "native") {
     const symbol = getChain(h.chain)?.nativeSymbol ?? h.symbol;
     return { key: `native:${symbol}`, symbol, name: h.name };

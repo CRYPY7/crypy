@@ -101,6 +101,7 @@ test("Portfolio activity merges wallets on request, shows own moves once and loa
     [MAIN, SAVINGS],
   );
   await page.reload();
+  await page.getByRole("tab", { name: "Activity" }).click({ timeout: 60_000 });
   const section = page.getByTestId("portfolio-activity");
   await expect(section).toBeVisible({ timeout: 30_000 });
   expect(asked).toEqual([]);
@@ -174,6 +175,7 @@ test("Portfolio activity warns about address poisoning, explains it and can hide
     MAIN,
   );
   await page.reload();
+  await page.getByRole("tab", { name: "Activity" }).click({ timeout: 60_000 });
   const section = page.getByTestId("portfolio-activity");
   await section.getByTestId("activity-start").click();
   const rows = section.getByTestId("activity-row");

@@ -25,8 +25,15 @@ type Answer =
 
 type View =
   | { kind: "idle" }
-  | { kind: "loading"; done: number; total: number }
-  | { kind: "done"; range: PnlRange; answers: { source: PnlSource; answer: Answer }[] };
+  /** Answers so far (rows stream in as each wallet and network is read); `busy` while some are still read. */
+  | {
+      kind: "done";
+      range: PnlRange;
+      answers: { source: PnlSource; answer: Answer }[];
+      busy: boolean;
+      done: number;
+      total: number;
+    };
 
 const PARALLEL = 2;
 const RETRIES = 6;
@@ -81,27 +88,30 @@ export function RealizedPnl({
   const load = async (chosen: PnlRange) => {
     const id = ++run.current;
     setRange(chosen);
-    setView({ kind: "loading", done: 0, total: sources.length });
     const answers = new Map<PnlSource, Answer>();
     let done = 0;
+    const show = (busy: boolean) =>
+      id === run.current &&
+      setView({
+        kind: "done",
+        range: chosen,
+        answers: sources.flatMap((source) => (answers.has(source) ? [{ source, answer: answers.get(source)! }] : [])),
+        busy,
+        done,
+        total: sources.length,
+      });
+    show(true);
     const queue = [...sources];
     const worker = async () => {
       while (queue.length) {
         const source = queue.shift()!;
         answers.set(source, await ask(source, chosen, wallets, extra));
         done++;
-        if (id === run.current) setView({ kind: "loading", done, total: sources.length });
+        show(true);
       }
     };
     await Promise.all(Array.from({ length: PARALLEL }, worker));
-    const show = () =>
-      id === run.current &&
-      setView({
-        kind: "done",
-        range: chosen,
-        answers: sources.map((source) => ({ source, answer: answers.get(source)! })),
-      });
-    show();
+    show(false);
     // Older days' prices are worked out a few at a time on the server: ask again for those still waiting.
     for (let tryNo = 0; tryNo < RETRIES; tryNo++) {
       const waiting = sources.filter((src) => {
@@ -111,11 +121,11 @@ export function RealizedPnl({
       if (waiting.length === 0 || id !== run.current) return;
       await new Promise((r) => setTimeout(r, RETRY_MS));
       for (const src of waiting) answers.set(src, await ask(src, chosen, wallets, extra));
-      show();
+      show(false);
     }
   };
 
-  const busy = view.kind === "loading";
+  const busy = view.kind === "done" && view.busy;
   return (
     <Panel className="flex flex-col gap-3" data-testid="realized-pnl">
       <div className="flex items-center gap-2">
@@ -139,7 +149,7 @@ export function RealizedPnl({
               key={r}
               type="button"
               disabled={busy || sources.length === 0}
-              aria-pressed={view.kind === "done" && range === r}
+              aria-pressed={view.kind === "done" && !view.busy && range === r}
               onClick={() => void load(r)}
               className={cn(
                 buttonVariants({ variant: view.kind === "done" && range === r ? "default" : "outline", size: "sm" }),
@@ -157,7 +167,9 @@ export function RealizedPnl({
         )}
       </div>
       {maxDays < PNL_RANGE_DAYS["30d"] && <p className="text-xs text-muted-foreground">{s.preview}</p>}
-      {view.kind === "done" && <Result s={s} view={view} locale={locale} chainNames={chainNames} />}
+      {view.kind === "done" && view.answers.length > 0 && (
+        <Result s={s} view={view} locale={locale} chainNames={chainNames} />
+      )}
     </Panel>
   );
 }
@@ -183,19 +195,36 @@ function Result({
   const signed = (v: number) => `${v < 0 ? "−" : "+"}${usd(Math.abs(v))}`;
   const amount = (v: number) => new Intl.NumberFormat(locale, { maximumSignificantDigits: 6 }).format(v);
   const traded = all.rows.filter((r) => r.bought > 0 || r.sold > 0);
+  const liquidity = all.rows.filter((r) => r.liquidityIn > 0 || r.liquidityOut > 0 || r.minted > 0);
   const unknown = all.rows.filter((r) => r.costUnknown).length;
+  // Sales that count in the total: a price on both sides and a known cost. Without any, there is no total to show.
+  const sold = all.rows.filter((r) => r.sold > 0);
+  const counted = sold.filter((r) => r.proceeds !== null && !r.costUnknown).length;
+  const noPriceSales = sold.filter((r) => r.proceeds === null).length;
 
   return (
     <div className="flex flex-col gap-3" data-testid="pnl-result">
       <div className="flex flex-wrap items-baseline gap-x-3">
-        <span
-          className={cn("text-2xl font-bold tabular-nums", all.realized < 0 ? "text-critical" : "text-low")}
-          data-testid="pnl-total"
-        >
-          {signed(all.realized)}
-        </span>
+        {counted > 0 ? (
+          <span
+            className={cn("text-2xl font-bold tabular-nums", all.realized < 0 ? "text-critical" : "text-low")}
+            data-testid="pnl-total"
+          >
+            {signed(all.realized)}
+          </span>
+        ) : (
+          <span className="text-2xl font-bold text-muted-foreground" data-testid="pnl-total">
+            {sold.length > 0 ? s.noPriceTotal : s.noSalesTotal}
+          </span>
+        )}
         <span className="text-sm text-muted-foreground">{fill(s.total, { swaps: all.swaps })}</span>
       </div>
+      <p className="text-xs text-muted-foreground" data-testid="pnl-how">
+        {fill(s.totalHow, { counted, noPrice: noPriceSales, unknown })}
+        {(all.liquidityTxs > 0 || all.mints > 0) &&
+          ` ${fill(s.keptApart, { liquidity: all.liquidityTxs, mints: all.mints })}`}
+      </p>
+
       {pending && (
         <p role="status" className="text-xs text-muted-foreground">
           {s.pending}
@@ -240,10 +269,16 @@ function Result({
                   <td
                     className={cn(
                       "px-2 py-2 text-end tabular-nums",
-                      r.sold > 0 && (r.realized < 0 ? "text-critical" : "text-low"),
+                      r.sold > 0 && r.proceeds !== null && (r.realized < 0 ? "text-critical" : "text-low"),
                     )}
                   >
-                    {r.sold > 0 ? signed(r.realized) : "—"}
+                    {r.sold === 0 ? (
+                      "—"
+                    ) : r.proceeds === null ? (
+                      <span className="text-muted-foreground">{s.noPrice}</span>
+                    ) : (
+                      signed(r.realized)
+                    )}
                     {r.costUnknown && <span className="block text-xs text-muted-foreground">{s.costUnknown}</span>}
                   </td>
                 </tr>
@@ -253,6 +288,43 @@ function Result({
         </div>
       ) : (
         <p className="text-sm text-muted-foreground">{s.noSwaps}</p>
+      )}
+      {liquidity.length > 0 && (
+        <div className="flex flex-col gap-2" data-testid="pnl-liquidity">
+          <h3 className="text-sm font-semibold">{s.liquidityTitle}</h3>
+          <p className="text-xs text-muted-foreground">{s.liquidityNote}</p>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[34rem] text-sm">
+              <thead className="border-y border-border text-muted-foreground">
+                <tr>
+                  <th className="px-2 py-2 text-start font-medium">{s.colToken}</th>
+                  <th className="px-2 py-2 text-end font-medium">{s.colAdded}</th>
+                  <th className="px-2 py-2 text-end font-medium">{s.colRemoved}</th>
+                  <th className="px-2 py-2 text-end font-medium">{s.colMinted}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {liquidity.slice(0, 20).map((r) => (
+                  <tr key={`${r.chain}:${r.token}`}>
+                    <td className="px-2 py-2">
+                      <bdi className="font-medium">
+                        {r.token === "native" ? r.symbol : r.symbol || shortenId(r.token)}
+                      </bdi>
+                      <span className="block text-xs text-muted-foreground">{chainNames[r.chain] ?? r.chain}</span>
+                    </td>
+                    <td className="px-2 py-2 text-end tabular-nums">
+                      {r.liquidityIn > 0 ? amount(r.liquidityIn) : "—"}
+                    </td>
+                    <td className="px-2 py-2 text-end tabular-nums">
+                      {r.liquidityOut > 0 ? amount(r.liquidityOut) : "—"}
+                    </td>
+                    <td className="px-2 py-2 text-end tabular-nums">{r.minted > 0 ? amount(r.minted) : "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
       )}
       <ul className="flex flex-col gap-1 text-xs text-muted-foreground">
         <li>{s.method}</li>

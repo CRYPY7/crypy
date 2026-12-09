@@ -313,6 +313,8 @@ test("Portfolio: 'Set up alerts' offers its wallets; keeping the list on the acc
 
   // Signed in now: Portfolio offers to keep the list on the account.
   await page.goto("/en/tools/portfolio");
+  // Task 6: backup and sync live in the summary's "…" menu.
+  await main.getByTestId("portfolio-more").click({ timeout: 30_000 });
   const sync = main.getByTestId("portfolio-account").getByRole("switch");
   await expect(sync).not.toBeChecked({ timeout: 30_000 });
   // The switch changes once the account has saved the list.

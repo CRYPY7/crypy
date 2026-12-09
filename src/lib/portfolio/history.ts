@@ -157,3 +157,29 @@ export function change(points: readonly HistoryPoint[]): { usd: number; percent:
   if (first === undefined || last === undefined || first === null || last === null || known.length < 2) return null;
   return { usd: last - first, percent: first > 0 ? (last - first) / first : null };
 }
+
+/** Part sizes, newest first: a week shows at once, then the rest in a few larger parts. */
+export const FIRST_PART = 7;
+const PART_SIZES = [14, 32];
+
+/** The parts after the first week, newest first. */
+export function laterParts(totalDays: number): { offset: number; count: number }[] {
+  const out: { offset: number; count: number }[] = [];
+  let offset = FIRST_PART;
+  let i = 0;
+  while (offset < totalDays) {
+    const count = Math.min(PART_SIZES[Math.min(i, PART_SIZES.length - 1)]!, totalDays - offset);
+    out.push({ offset, count });
+    offset += count;
+    i++;
+  }
+  return out;
+}
+
+/** Rounds a chart's top value up to 1, 2 or 5 × a power of ten. */
+export function niceMax(value: number): number {
+  if (!(value > 0)) return 1;
+  const power = 10 ** Math.floor(Math.log10(value));
+  const step = [1, 2, 5, 10].find((m) => m * power >= value)!;
+  return step * power;
+}

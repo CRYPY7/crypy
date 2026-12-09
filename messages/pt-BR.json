@@ -6554,7 +6554,6 @@
       "checking": "Verificando…",
       "checkedAgo": "Verificado {when}",
       "checkAgain": "Verificar de novo",
-      "checkAgainLabel": "Verificar {name} de novo",
       "open": "Abrir",
       "editLabel": "Renomear {name}",
       "remove": "Remover {name} do portfólio",
@@ -6644,7 +6643,25 @@
       "manualError_amount": "Informe a quantidade como número, por exemplo 0.5.",
       "manualError_value": "Informe o valor como número com no máximo 2 casas decimais, ou deixe vazio.",
       "manualError_full": "Você pode guardar até 30 entradas.",
-      "manualError_secret": "Isto parece uma chave privada ou frase de recuperação. Nunca digite isso em nenhum site; o CRYPY nunca pede."
+      "manualError_secret": "Isto parece uma chave privada ou frase de recuperação. Nunca digite isso em nenhum site; o CRYPY nunca pede.",
+      "tabsLabel": "Seções do portfólio",
+      "tabOverview": "Visão geral",
+      "tabHoldings": "Ativos",
+      "tabHistory": "Histórico",
+      "tabPnl": "Lucros",
+      "tabActivity": "Atividade",
+      "change24h": "{change} ({percent}) em 24 horas",
+      "change24hNote": "Variação em 24 horas: os ativos de hoje aos preços de agora e de 24 horas atrás (pools DEX on-chain). Ativos que somam {covered} do total têm os dois preços. Moedas que entraram ou saíram não contam.",
+      "sparkLabel": "Última leitura: {range}",
+      "moreOptions": "Opções de backup e sincronização",
+      "safetyChecking": "Verificações de segurança em andamento…",
+      "safetySome": "Nada sinalizado até agora, mas algumas verificações de segurança não rodaram.",
+      "safetyClear": "Verificações de segurança: nada sinalizado nas que rodaram.",
+      "colShare": "Participação",
+      "col24h": "24 h",
+      "smallGroup": "Pequenos e sem preço ({count})",
+      "smallHide": "Ocultar pequenos e sem preço",
+      "smallNote": "Valem menos de US$ 1 ou não têm preço confiável. Não entram no total."
     },
     "watchlist": {
       "loading": "Carregando…",
@@ -8662,7 +8679,6 @@
       },
       "pro": "Pro",
       "preview": "Planos gratuitos veem os últimos 7 dias. O CRYPY Pro mostra 30 dias e um ano.",
-      "reading": "Lendo saldos passados… {done} de {total}",
       "at": "no fechamento de {day}",
       "chartLabel": "Valor da carteira de {from} em {first} para {to} em {last}",
       "pending": "Os preços dos dias mais antigos ainda estão sendo calculados. Isso se completa sozinho em instantes.",
@@ -8673,7 +8689,14 @@
       "unpriced": "{count} posições não tinham preço confiável no último dia e ficam de fora.",
       "partial": "Alguns tokens movidos neste período podem estar faltando (muitíssimas transferências).",
       "noArchive": "{wallet} na {chain}: saldos passados não podem ser lidos agora.",
-      "failed": "{wallet} na {chain}: não foi possível ler agora. Tente mais tarde."
+      "failed": "{wallet} na {chain}: não foi possível ler agora. Tente mais tarde.",
+      "readingDays": "Lendo o dia {done} de {total}…",
+      "readingStart": "Lendo os dias mais recentes…",
+      "movedInRange": "Desta variação, {moved} entrou ou saiu; as variações de preço respondem por {market}.",
+      "deposit": "Depósito",
+      "withdrawal": "Saque",
+      "flowNote": "Dias marcados: as quantidades mudaram em grande parte do valor (moedas entraram ou saíram), então esse salto não é variação de preço.",
+      "chartKeys": "Foque o gráfico e use as setas para ler cada dia."
     },
     "buyImport": {
       "button": "Importar compras de um arquivo CSV",
@@ -8740,7 +8763,16 @@
       "partial": "Algumas transferências ou tokens podem estar faltando (transferências demais).",
       "noArchive": "{wallet} em {chain}: saldos e preços passados não podem ser lidos agora.",
       "noIndex": "{wallet} em {chain}: a lista de transferências não está disponível agora.",
-      "failed": "{wallet} em {chain}: não foi possível ler agora. Tente mais tarde."
+      "failed": "{wallet} em {chain}: não foi possível ler agora. Tente mais tarde.",
+      "noPriceTotal": "Sem preço",
+      "noSalesTotal": "Sem vendas",
+      "totalHow": "Total: {counted} vendas com preço dos dois lados e custo conhecido. Ficam de fora: {noPrice} vendas sem preço e {unknown} tokens com custo desconhecido. Stablecoins contam como US$ 1.",
+      "keptApart": "Não contam como swaps: {liquidity} movimentos de liquidez e {mints} emissões de tokens.",
+      "liquidityTitle": "Liquidez e tokens novos",
+      "liquidityNote": "Adicionar liquidez a um pool, retirá-la e emitir tokens novos não são negociações: não se conta lucro nem prejuízo para eles.",
+      "colAdded": "Adicionado a pools",
+      "colRemoved": "Retirado",
+      "colMinted": "Emitido"
     }
   },
   "seo": {

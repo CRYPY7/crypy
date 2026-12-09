@@ -6554,7 +6554,6 @@
       "checking": "Đang kiểm tra…",
       "checkedAgo": "Đã kiểm tra {when}",
       "checkAgain": "Kiểm tra lại",
-      "checkAgainLabel": "Kiểm tra lại {name}",
       "open": "Mở",
       "editLabel": "Đổi tên {name}",
       "remove": "Xóa {name} khỏi danh mục",
@@ -6644,7 +6643,25 @@
       "manualError_amount": "Nhập số lượng dạng số, ví dụ 0.5.",
       "manualError_value": "Nhập giá trị dạng số với tối đa 2 chữ số thập phân, hoặc để trống.",
       "manualError_full": "Bạn có thể lưu tối đa 30 mục.",
-      "manualError_secret": "Nội dung này giống khóa riêng hoặc cụm từ khôi phục. Đừng bao giờ nhập chúng vào bất kỳ trang web nào; CRYPY không bao giờ yêu cầu."
+      "manualError_secret": "Nội dung này giống khóa riêng hoặc cụm từ khôi phục. Đừng bao giờ nhập chúng vào bất kỳ trang web nào; CRYPY không bao giờ yêu cầu.",
+      "tabsLabel": "Các phần của danh mục",
+      "tabOverview": "Tổng quan",
+      "tabHoldings": "Tài sản",
+      "tabHistory": "Lịch sử",
+      "tabPnl": "Lãi/lỗ",
+      "tabActivity": "Hoạt động",
+      "change24h": "{change} ({percent}) trong 24 giờ",
+      "change24hNote": "Thay đổi 24 giờ: tài sản hôm nay theo giá hiện tại và giá 24 giờ trước (pool DEX on-chain). Tài sản chiếm {covered} tổng giá trị có đủ cả hai giá. Coin chuyển vào hoặc ra không được tính.",
+      "sparkLabel": "Lần đọc gần nhất: {range}",
+      "moreOptions": "Tùy chọn sao lưu và đồng bộ",
+      "safetyChecking": "Đang chạy kiểm tra an toàn…",
+      "safetySome": "Chưa có gì bị đánh dấu, nhưng một số kiểm tra an toàn chưa chạy.",
+      "safetyClear": "Kiểm tra an toàn: không có gì bị đánh dấu trong các kiểm tra đã chạy.",
+      "colShare": "Tỷ trọng",
+      "col24h": "24 giờ",
+      "smallGroup": "Nhỏ và chưa có giá ({count})",
+      "smallHide": "Ẩn mục nhỏ và chưa có giá",
+      "smallNote": "Trị giá dưới 1 $ hoặc không có giá đáng tin cậy. Không tính vào tổng."
     },
     "watchlist": {
       "loading": "Đang tải…",
@@ -8662,7 +8679,6 @@
       },
       "pro": "Pro",
       "preview": "Gói miễn phí xem 7 ngày gần nhất. CRYPY Pro hiển thị 30 ngày và một năm.",
-      "reading": "Đang đọc số dư trước đây… {done} / {total}",
       "at": "vào cuối ngày {day}",
       "chartLabel": "Giá trị danh mục từ {from} ngày {first} đến {to} ngày {last}",
       "pending": "Giá của các ngày cũ hơn vẫn đang được tính. Phần này sẽ tự cập nhật sau giây lát.",
@@ -8673,7 +8689,14 @@
       "unpriced": "{count} tài sản không có giá đáng tin cậy vào ngày cuối và không được tính.",
       "partial": "Có thể thiếu một số token được chuyển trong khoảng thời gian này (quá nhiều giao dịch chuyển).",
       "noArchive": "{wallet} trên {chain}: hiện không đọc được số dư trước đây.",
-      "failed": "{wallet} trên {chain}: hiện không đọc được. Hãy thử lại sau."
+      "failed": "{wallet} trên {chain}: hiện không đọc được. Hãy thử lại sau.",
+      "readingDays": "Đang đọc ngày {done} / {total}…",
+      "readingStart": "Đang đọc các ngày gần nhất…",
+      "movedInRange": "Trong thay đổi này, {moved} là tiền chuyển vào hoặc ra; biến động giá chiếm {market}.",
+      "deposit": "Nạp vào",
+      "withdrawal": "Rút ra",
+      "flowNote": "Ngày được đánh dấu: số lượng nắm giữ thay đổi bằng một phần lớn giá trị (coin chuyển vào hoặc ra), nên bước nhảy đó không phải do giá.",
+      "chartKeys": "Chọn biểu đồ và dùng phím mũi tên để đọc từng ngày."
     },
     "buyImport": {
       "button": "Nhập lệnh mua từ tệp CSV",
@@ -8740,7 +8763,16 @@
       "partial": "Có thể thiếu một số chuyển khoản hoặc token (quá nhiều chuyển khoản).",
       "noArchive": "{wallet} trên {chain}: hiện không đọc được số dư và giá trong quá khứ.",
       "noIndex": "{wallet} trên {chain}: danh sách chuyển khoản hiện không có sẵn.",
-      "failed": "{wallet} trên {chain}: hiện không đọc được. Hãy thử lại sau."
+      "failed": "{wallet} trên {chain}: hiện không đọc được. Hãy thử lại sau.",
+      "noPriceTotal": "Không có giá",
+      "noSalesTotal": "Không có lệnh bán",
+      "totalHow": "Tổng: {counted} lệnh bán có giá ở cả hai phía và giá vốn đã biết. Không tính: {noPrice} lệnh bán không có giá và {unknown} token chưa rõ giá vốn. Stablecoin tính là 1 $.",
+      "keptApart": "Không tính là swap: {liquidity} lần thêm/rút thanh khoản và {mints} lần đúc token.",
+      "liquidityTitle": "Thanh khoản và token mới",
+      "liquidityNote": "Thêm thanh khoản vào pool, rút lại và đúc token mới không phải là giao dịch mua bán: không tính lãi hay lỗ cho chúng.",
+      "colAdded": "Đã thêm vào pool",
+      "colRemoved": "Đã rút",
+      "colMinted": "Đã đúc"
     }
   },
   "seo": {

@@ -2,14 +2,19 @@
 
 import { ProLockedLink } from "@/components/plans/pro-locked";
 import {
+  ArrowDown,
+  ArrowUp,
   ChevronRight,
   Download,
+  Ellipsis,
   KeyRound,
+  Loader2,
   Pencil,
   PieChart,
   Plus,
   RefreshCw,
   ShieldAlert,
+  ShieldCheck,
   Trash2,
   TriangleAlert,
   Wallet,
@@ -24,7 +29,16 @@ import { ChainIcon } from "@/components/chain-icon";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { formatUsd } from "@/lib/format/money";
 import type { ChainHoldings } from "@/lib/portfolio/holdings";
-import { type WalletOverview, combinePortfolio, portfolioCsv } from "@/lib/portfolio/combine";
+import { type CombinedHolding, type WalletOverview, combinePortfolio, portfolioCsv } from "@/lib/portfolio/combine";
+import {
+  type ChainQuotes,
+  type HoldingSort,
+  type Quote,
+  arrangeHoldings,
+  changeTokens,
+  dayChange,
+} from "@/lib/portfolio/day-change";
+import { HISTORY_RANGES, type HistoryRange } from "@/lib/portfolio/history";
 import { concentration } from "@/lib/portfolio/concentration";
 import { checkWalletInput, cleanLabel } from "@/lib/portfolio/input";
 import { FREE_CHAINS, LIMITS } from "@/lib/plans/plans";
@@ -39,7 +53,7 @@ import {
   serializePortfolio,
 } from "@/lib/portfolio/storage";
 import { PortfolioActivity } from "./activity";
-import { type HistorySource, PortfolioHistory } from "./history";
+import { type HistorySource, PortfolioHistory, SPARK_EVENT, SPARK_KEY } from "./history";
 import { type PnlSource, RealizedPnl } from "./realized";
 import { cn } from "@/lib/utils";
 import { Panel, fill, inputClass } from "@/modules/tools/shared/ui";
@@ -130,6 +144,47 @@ const HOLDINGS_PAGE = 25;
  * with the rest of the portfolio. The server applies it only on a free account's plan.
  */
 const EXTRA_KEY = "crypy.portfolioExtraChain";
+
+const PORTFOLIO_TABS = ["overview", "holdings", "history", "pnl", "activity"] as const;
+type PortfolioTab = (typeof PORTFOLIO_TABS)[number];
+
+interface Spark {
+  range: HistoryRange;
+  at: number;
+  points: [string, number | null][];
+}
+
+function readSpark(): string | null {
+  try {
+    return window.localStorage.getItem(SPARK_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function subscribeSpark(listener: () => void) {
+  window.addEventListener(SPARK_EVENT, listener);
+  window.addEventListener("storage", listener);
+  return () => {
+    window.removeEventListener(SPARK_EVENT, listener);
+    window.removeEventListener("storage", listener);
+  };
+}
+
+function parseSpark(raw: string | null): Spark | null {
+  if (!raw) return null;
+  try {
+    const value = JSON.parse(raw) as Spark;
+    if (!HISTORY_RANGES.includes(value.range) || !Array.isArray(value.points)) return null;
+    const points = value.points.filter(
+      (p): p is [string, number | null] =>
+        Array.isArray(p) && typeof p[0] === "string" && (p[1] === null || Number.isFinite(p[1])),
+    );
+    return { range: value.range, at: Number(value.at) || 0, points: points.slice(-400) };
+  } catch {
+    return null;
+  }
+}
 
 function readExtra(): string | null {
   try {
@@ -499,6 +554,55 @@ export default function PortfolioTracker({
     refresh();
   };
 
+  const [tab, setTab] = useState<PortfolioTab>(() => {
+    if (typeof window === "undefined") return "overview";
+    const hash = window.location.hash.slice(1) as PortfolioTab;
+    return PORTFOLIO_TABS.includes(hash) ? hash : "overview";
+  });
+  const chooseTab = (next: PortfolioTab) => {
+    setTab(next);
+    try {
+      window.history.replaceState(null, "", next === "overview" ? window.location.pathname : `#${next}`);
+    } catch {
+      // History blocked: the tab still changes.
+    }
+  };
+  const [sort, setSort] = useState<{ by: HoldingSort; desc: boolean }>({ by: "value", desc: true });
+  const [showSmall, setShowSmall] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const sparkRaw = useSyncExternalStore(subscribeSpark, readSpark, () => null);
+  const spark = useMemo(() => parseSpark(sparkRaw), [sparkRaw]);
+
+  // The 24-hour column and change: prices now and 24 hours ago for the largest holdings, once the balances are in.
+  const [quotes, setQuotes] = useState<ChainQuotes>({});
+  const changeAsk = useMemo(() => (loading ? null : JSON.stringify(changeTokens(overviews))), [loading, overviews]);
+  useEffect(() => {
+    if (!changeAsk) return;
+    let live = true;
+    const wanted = Object.entries(JSON.parse(changeAsk) as Record<string, string[]>);
+    void Promise.all(
+      wanted.map(async ([chain, tokens]) => {
+        try {
+          const response = await fetch("/api/v1/portfolio/changes", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ chain, tokens }),
+          });
+          const body = (await response.json()) as { ok: boolean; data?: { quotes: Record<string, Quote> } };
+          return body.ok && body.data ? ([chain, body.data.quotes] as const) : null;
+        } catch {
+          return null;
+        }
+      }),
+    ).then((answers) => {
+      if (live) setQuotes(Object.fromEntries(answers.filter((a) => a !== null)));
+    });
+    return () => {
+      live = false;
+    };
+  }, [changeAsk]);
+  const day = useMemo(() => dayChange(overviews, quotes), [overviews, quotes]);
+
   const exportCsv = () => {
     const url = URL.createObjectURL(new Blob([portfolioCsv(summary, chainName)], { type: "text/csv;charset=utf-8" }));
     const link = document.createElement("a");
@@ -580,36 +684,142 @@ export default function PortfolioTracker({
   }
 
   const change = comparison ? summary.totalUsd - comparison.snapshot.totalUsd : null;
-  const holdings = showAll ? summary.holdings : summary.holdings.slice(0, HOLDINGS_PAGE);
+  const arranged = arrangeHoldings(summary.holdings, sort.by, sort.desc, day?.byKey ?? null);
+  const holdings = showAll ? arranged.main : arranged.main.slice(0, HOLDINGS_PAGE);
+  const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1, signDisplay: "always" });
+  const share = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 });
+  const signedUsd = (v: number) => `${v >= 0 ? "+" : "−"}${usd(Math.abs(v), locale)}`;
+  const tabs: { key: PortfolioTab; label: string }[] = [
+    { key: "overview", label: s.tabOverview! },
+    { key: "holdings", label: s.tabHoldings! },
+    { key: "history", label: s.tabHistory! },
+    { key: "pnl", label: s.tabPnl! },
+    { key: "activity", label: s.tabActivity! },
+  ];
+  const onTabKey = (e: React.KeyboardEvent) => {
+    const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
+    if (!keys.includes(e.key)) return;
+    e.preventDefault();
+    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+    const at = tabs.findIndex((t) => t.key === tab);
+    const step = (e.key === "ArrowRight") !== rtl ? 1 : -1;
+    const next = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : (at + step + tabs.length) % tabs.length;
+    chooseTab(tabs[next]!.key);
+    document.getElementById(`portfolio-tab-${tabs[next]!.key}`)?.focus();
+  };
+  const sortHeader = (by: HoldingSort, label: string, align: "start" | "end", className?: string) => (
+    <th
+      className={cn("py-2 font-medium", align === "end" ? "text-end" : "text-start", className ?? "px-2")}
+      aria-sort={sort.by === by ? (sort.desc ? "descending" : "ascending") : "none"}
+    >
+      <button
+        type="button"
+        className="inline-flex items-center gap-1 hover:text-foreground"
+        onClick={() => setSort((prev) => ({ by, desc: prev.by === by ? !prev.desc : by !== "name" }))}
+      >
+        {label}
+        {sort.by === by &&
+          (sort.desc ? (
+            <ArrowDown className="size-3" aria-hidden="true" />
+          ) : (
+            <ArrowUp className="size-3" aria-hidden="true" />
+          ))}
+      </button>
+    </th>
+  );
+  const holdingRow = (h: CombinedHolding, small: boolean) => {
+    const move = day?.byKey.get(h.key);
+    return (
+      <tr key={h.key} data-testid={small ? "holding-small" : "holding-row"}>
+        <td className="px-4 py-2 sm:px-6">
+          <span className="flex items-center gap-2">
+            <TokenMark holding={h} />
+            <span className="min-w-0">
+              {h.link ? (
+                <a className="font-medium hover:underline" href={`${tokenPrefix}${h.link.chain}/${h.link.address}`}>
+                  <bdi>{h.symbol}</bdi>
+                </a>
+              ) : (
+                <bdi className="font-medium">{h.symbol}</bdi>
+              )}
+              <span className="block max-w-56 truncate text-xs text-muted-foreground">{h.name}</span>
+            </span>
+          </span>
+        </td>
+        <td className="px-2 py-2">
+          <span className="flex gap-1">
+            {h.chains.map((c) => (
+              <ChainIcon key={c} chain={c} size={16} />
+            ))}
+          </span>
+        </td>
+        <td className="px-2 py-2 text-end tabular-nums">
+          {new Intl.NumberFormat(locale, { maximumSignificantDigits: 6 }).format(h.amount)}
+        </td>
+        <td className="px-2 py-2 text-end tabular-nums">
+          {h.valueUsd === null ? <span className="text-muted-foreground">{s.noPrice}</span> : usd(h.valueUsd, locale)}
+        </td>
+        <td className="px-2 py-2 text-end tabular-nums text-muted-foreground">
+          {h.valueUsd !== null && summary.totalUsd > 0 ? share.format(h.valueUsd / summary.totalUsd) : "—"}
+        </td>
+        <td
+          className={cn(
+            "px-2 py-2 text-end tabular-nums",
+            move === undefined ? "text-muted-foreground" : move < 0 ? "text-critical" : "text-low",
+          )}
+        >
+          {move === undefined ? "—" : percent.format(move)}
+        </td>
+        {buyPrices.size > 0 && <VsBuy h={h} buyPrices={buyPrices} locale={locale} />}
+        <td className="px-4 py-2 text-end tabular-nums sm:px-6">{h.wallets}</td>
+      </tr>
+    );
+  };
+
+  const safetyStatus = checking ? s.safetyChecking : someUnchecked ? s.safetySome : s.safetyClear;
 
   return (
     <div className="flex flex-col gap-4">
       {/* Summary */}
       <Panel>
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <p className="text-sm text-muted-foreground">{fill(s.totalOf!, { count: data.wallets.length })}</p>
-            <p className="mt-1 text-3xl font-bold tabular-nums sm:text-4xl" data-testid="portfolio-total">
-              {loading && summary.loadedWallets === 0 ? "…" : usd(summary.totalUsd, locale)}
-            </p>
-            {change !== null && comparison && Math.abs(change) >= 0.01 && (
-              <>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex flex-wrap items-end gap-x-6 gap-y-2">
+            <div>
+              <p className="text-sm text-muted-foreground">{fill(s.totalOf!, { count: data.wallets.length })}</p>
+              <p className="mt-1 text-3xl font-bold tabular-nums sm:text-4xl" data-testid="portfolio-total">
+                {loading && summary.loadedWallets === 0 ? "…" : usd(summary.totalUsd, locale)}
+              </p>
+              {day && !loading && (
+                <p
+                  className={cn("mt-1 text-sm font-medium tabular-nums", day.usd < 0 ? "text-critical" : "text-low")}
+                  data-testid="portfolio-24h"
+                  title={fill(s.change24hNote!, { covered: share.format(day.covered) })}
+                >
+                  {fill(s.change24h!, {
+                    change: signedUsd(day.usd),
+                    percent: day.percent === null ? "" : percent.format(day.percent),
+                  })}
+                </p>
+              )}
+              {change !== null && comparison && Math.abs(change) >= 0.01 && (
                 <p className={cn("mt-1 text-sm tabular-nums", change >= 0 ? "text-low" : "text-critical")}>
                   {fill(s.sinceLast!, {
-                    change: `${change >= 0 ? "+" : "−"}${usd(Math.abs(change), locale)}`,
+                    change: signedUsd(change),
                     when: since(comparison.snapshot.at, comparison.now, locale),
                   })}
                 </p>
-                <p className="text-xs text-muted-foreground">{s.notProfit}</p>
-              </>
-            )}
-            {loading && (
-              <p className="mt-1 text-sm text-muted-foreground" role="status">
-                {fill(s.loadingWallets!, { done: summary.loadedWallets + failed.length, total: data.wallets.length })}
-              </p>
+              )}
+              {loading && (
+                <p className="mt-1 text-sm text-muted-foreground" role="status">
+                  {fill(s.loadingWallets!, { done: summary.loadedWallets + failed.length, total: data.wallets.length })}
+                </p>
+              )}
+            </div>
+            {spark && (
+              <Sparkline spark={spark} label={fill(s.sparkLabel!, { range: historyStrings.ranges[spark.range] })} />
             )}
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button type="button" onClick={refresh} disabled={loading} className={secondaryButton}>
               <RefreshCw className={cn("size-4", loading && "animate-spin")} aria-hidden="true" />
               {s.refresh}
@@ -632,34 +842,28 @@ export default function PortfolioTracker({
               <Plus className="size-4" aria-hidden="true" />
               {s.addWallet}
             </button>
+            <button
+              type="button"
+              className={cn(secondaryButton, "px-3")}
+              aria-expanded={menuOpen}
+              aria-controls="portfolio-more"
+              aria-label={s.moreOptions}
+              title={s.moreOptions}
+              onClick={() => setMenuOpen((v) => !v)}
+              data-testid="portfolio-more"
+            >
+              <Ellipsis className="size-4" aria-hidden="true" />
+            </button>
           </div>
         </div>
+        {(change !== null && comparison && Math.abs(change) >= 0.01) || day ? (
+          <p className="mt-2 text-xs text-muted-foreground">{s.notProfit}</p>
+        ) : null}
 
-        <dl className="mt-5 grid gap-3 sm:grid-cols-3">
-          <Stat
-            value={String(summary.pricedTokens)}
-            label={s.statTokens!}
-            note={summary.unpricedTokens ? fill(s.statTokensNote!, { count: summary.unpricedTokens }) : undefined}
-          />
-          <Stat
-            value={approvalCount || !checking ? String(approvalCount) : "…"}
-            label={s.statApprovals!}
-            note={
-              approvalCount
-                ? fill(s.inWallets!, { count: approvalWallets.length })
-                : checking
-                  ? s.checking
-                  : s.noneFound
-            }
-            tone={approvalCount ? "warn" : undefined}
-          />
-          <Stat
-            value={flagged.length || !checking ? String(flagged.length) : "…"}
-            label={s.statFlagged!}
-            note={flagged.length ? s.flaggedBy : checking ? s.checking : s.noneFound}
-            tone={flagged.length ? "bad" : undefined}
-          />
-        </dl>
+        <div id="portfolio-more" hidden={!menuOpen} className="mt-4 rounded-xl border border-border p-4">
+          <PortfolioAccount s={s} data={data} save={writeSaved} />
+          <PortfolioBackup s={s} data={data} limit={maxWallets} save={writeSaved} />
+        </div>
 
         {plan.loaded && plan.tier !== "pro" && (
           <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm" data-testid="portfolio-networks">
@@ -689,85 +893,6 @@ export default function PortfolioTracker({
             <a href={`/${locale}/pro`} className="font-medium text-primary underline-offset-4 hover:underline">
               {s.extraPro}
             </a>
-          </div>
-        )}
-        <PortfolioAccount s={s} data={data} save={writeSaved} />
-        <PortfolioBackup s={s} data={data} limit={maxWallets} save={writeSaved} />
-        <div className="mt-4">
-          <ManualEntries s={s} locale={locale} onChainTotal={loading ? null : summary.totalUsd} />
-        </div>
-
-        {summary.byChain.length > 0 && summary.totalUsd > 0 && (
-          <div className="mt-5">
-            <p className="mb-2 text-sm font-medium">{s.byChain}</p>
-            <div className="flex h-3 overflow-hidden rounded-full bg-muted" aria-hidden="true">
-              {summary.byChain.map((c) => (
-                <span
-                  key={c.chain}
-                  style={{ width: `${(c.totalUsd / summary.totalUsd) * 100}%`, background: chainColor[c.chain] }}
-                />
-              ))}
-            </div>
-            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-              {summary.byChain.map((c) => (
-                <li key={c.chain} className="flex items-center gap-1.5">
-                  <span
-                    className="size-2.5 rounded-full"
-                    style={{ background: chainColor[c.chain] }}
-                    aria-hidden="true"
-                  />
-                  {chainName(c.chain)}
-                  <span className="text-muted-foreground tabular-nums">
-                    {usd(c.totalUsd, locale)} · {Math.round((c.totalUsd / summary.totalUsd) * 100)}%
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {concentrated && !loading && (
-          <div
-            role="note"
-            data-testid="portfolio-concentration"
-            data-level={concentrated.level}
-            className={cn(
-              "mt-5 flex items-start gap-2 rounded-xl border p-3 text-sm",
-              concentrated.level === "warning" ? "border-high/50 bg-high/8" : "border-border bg-muted/40",
-            )}
-          >
-            <PieChart
-              className={cn(
-                "mt-0.5 size-4 shrink-0",
-                concentrated.level === "warning" ? "text-high" : "text-muted-foreground",
-              )}
-              aria-hidden="true"
-            />
-            <div className="flex flex-col gap-1">
-              <p className="font-medium">
-                {fill(s.concentrationTitle!, {
-                  share: `${Math.round(concentrated.share * 100)}%`,
-                  symbol: concentrated.holding.symbol,
-                })}
-              </p>
-              <p className="text-muted-foreground">
-                {s.concentrationBody}{" "}
-                {concentrated.level === "warning" && (
-                  <>
-                    {s.concentrationUnknown}{" "}
-                    {concentrated.holding.link && (
-                      <a
-                        className="font-medium text-primary hover:underline"
-                        href={`${tokenPrefix}${concentrated.holding.link.chain}/${concentrated.holding.link.address}`}
-                      >
-                        {s.concentrationCheck}
-                      </a>
-                    )}
-                  </>
-                )}
-              </p>
-              <p className="text-xs text-muted-foreground">{s.concentrationNote}</p>
-            </div>
           </div>
         )}
 
@@ -815,291 +940,527 @@ export default function PortfolioTracker({
         )}
       </Panel>
 
-      {/* Wallets */}
-      <Panel className="p-0 sm:p-0">
-        <div className="flex items-center justify-between gap-2 px-4 pt-4 sm:px-6 sm:pt-5">
-          <h2 className="text-lg font-semibold">{s.walletsTitle}</h2>
-          <span className="text-sm text-muted-foreground">
-            {fill(s.walletCount!, { count: data.wallets.length, max: maxWallets })}
-          </span>
-          {full && plan.tier !== "pro" && (
-            <a
-              href={`/${locale}/pro`}
-              className="text-sm font-semibold text-primary underline"
-              data-testid="portfolio-pro"
-            >
-              {fill(s.morePro!, { max: LIMITS.pro.portfolioWallets })}
-            </a>
-          )}
-        </div>
-        <ul className="mt-3 divide-y divide-border border-t border-border">
-          {summary.wallets.map((w, i) => {
-            const saved = data.wallets[i]!;
-            const load = loads[w.address];
-            const check = safety[w.address];
-            const report = load?.status === "ok" && check?.status === "ok" ? check.report : null;
-            const checkingThis = load?.status === "ok" && !check;
-            const attention = report?.approvals?.attention ?? 0;
-            const risky = report?.flagged?.tokens.length ?? 0;
-            const share = summary.totalUsd > 0 ? Math.round((w.totalUsd / summary.totalUsd) * 100) : 0;
-            return (
-              <li
-                key={w.address}
-                className="flex flex-wrap items-center gap-3 px-4 py-3 sm:px-6"
-                data-testid="portfolio-wallet"
-              >
-                <div className="min-w-0 flex-1 basis-48">
-                  <p className="truncate font-medium">{w.label || s.unnamed}</p>
-                  <p className="technical text-xs text-muted-foreground" dir="ltr">
-                    {short(w.address)}
-                  </p>
-                  {w.chains.length > 0 && (
-                    <span className="mt-1 flex gap-1">
-                      {w.chains.map((c) => (
-                        <ChainIcon key={c.chain} chain={c.chain} size={16} />
-                      ))}
-                    </span>
-                  )}
-                </div>
-                <div className="text-end">
-                  <p className="font-semibold tabular-nums">
-                    {load?.status === "ok" ? usd(w.totalUsd, locale) : load?.status === "error" ? s.notLoaded : "…"}
-                  </p>
-                  {load?.status === "ok" && <p className="text-xs text-muted-foreground tabular-nums">{share}%</p>}
-                </div>
-                <div className="flex min-w-36 flex-wrap justify-end gap-1">
-                  {attention > 0 && <Badge tone="warn">{fill(s.badgeApprovals!, { count: attention })}</Badge>}
-                  {risky > 0 && <Badge tone="bad">{fill(s.badgeFlagged!, { count: risky })}</Badge>}
-                  {report && !attention && !risky && fullyChecked(report) && <Badge>{s.badgeNothing}</Badge>}
-                  {checkingThis && <Badge>{s.checking}</Badge>}
-                  {check?.status === "ok" && (
-                    <span className="w-full text-end text-xs text-muted-foreground">
-                      {fill(s.checkedAgo!, { when: since(check.at, Math.max(clock, check.at), locale) })}
-                      {" · "}
-                      <button
-                        type="button"
-                        className="text-primary hover:underline"
-                        onClick={() => checkAgain(w.address)}
-                        aria-label={fill(s.checkAgainLabel!, { name: w.label || short(w.address) })}
-                      >
-                        {s.checkAgain}
-                      </button>
-                    </span>
-                  )}
-                </div>
-                <div className="flex items-center gap-1">
-                  <a
-                    href={`${addressPrefix}${w.address}`}
-                    className="inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm text-primary hover:bg-muted"
-                  >
-                    {s.open}
-                    <ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true" />
-                  </a>
-                  <IconButton
-                    label={fill(s.editLabel!, { name: w.label || short(w.address) })}
-                    onClick={() => setDialog({ edit: saved })}
-                  >
-                    <Pencil className="size-4" aria-hidden="true" />
-                  </IconButton>
-                  <IconButton
-                    label={fill(s.remove!, { name: w.label || short(w.address) })}
-                    onClick={() => remove(w.address)}
-                  >
-                    <Trash2 className="size-4" aria-hidden="true" />
-                  </IconButton>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-        {connected && !connectedSaved && !full && (
-          <div className="border-t border-border px-4 py-3 sm:px-6">
-            <button
-              type="button"
-              className="text-sm text-primary hover:underline"
-              onClick={() => saveWallet(connected, s.myWallet!)}
-            >
-              {fill(s.addConnected!, { address: short(connected) })}
-            </button>
-          </div>
-        )}
-      </Panel>
+      {/* Sections */}
+      <div
+        role="tablist"
+        aria-label={s.tabsLabel}
+        className="flex gap-1 overflow-x-auto pb-1"
+        data-testid="portfolio-tabs"
+      >
+        {tabs.map((t) => (
+          <button
+            key={t.key}
+            id={`portfolio-tab-${t.key}`}
+            type="button"
+            role="tab"
+            aria-selected={tab === t.key}
+            aria-controls={`portfolio-panel-${t.key}`}
+            tabIndex={tab === t.key ? 0 : -1}
+            onClick={() => chooseTab(t.key)}
+            onKeyDown={onTabKey}
+            className={cn(
+              "h-10 shrink-0 rounded-xl px-4 text-sm font-medium whitespace-nowrap",
+              tab === t.key ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted",
+            )}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
 
-      {/* Safety */}
-      {(approvalCount > 0 || flagged.length > 0 || someUnchecked) && (
+      {/* Overview */}
+      <div
+        role="tabpanel"
+        id="portfolio-panel-overview"
+        aria-labelledby="portfolio-tab-overview"
+        hidden={tab !== "overview"}
+        className="flex flex-col gap-4"
+      >
         <Panel>
-          <h2 className="text-lg font-semibold">{s.safetyTitle}</h2>
-          <div className="mt-3 flex flex-col gap-3">
-            {approvalWallets.map(({ wallet: w, report }) => (
-              <div key={w.address} className="flex items-start gap-3 rounded-xl border border-high/40 bg-high/8 p-3">
-                <KeyRound className="mt-0.5 size-5 shrink-0 text-high" aria-hidden="true" />
-                <div className="min-w-0">
-                  <p className="font-medium">
-                    {fill(s.approvalsIn!, { count: report.approvals!.attention, name: w.label || short(w.address) })}
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    {fill(s.onChains!, { chains: report.approvals!.chains.map(chainName).join(", ") })}
-                  </p>
-                  <a className="text-sm text-primary hover:underline" href={`${addressPrefix}${w.address}/approvals`}>
-                    {s.reviewApprovals}
-                  </a>
-                </div>
-              </div>
-            ))}
-            {flagged.map((t) => (
-              <div
-                key={`${t.wallet.address}:${t.chain}:${t.address}`}
-                className="flex items-start gap-3 rounded-xl border border-critical/40 bg-critical/8 p-3"
-              >
-                <ShieldAlert className="mt-0.5 size-5 shrink-0 text-critical" aria-hidden="true" />
-                <div className="min-w-0">
-                  <p className="font-medium">
-                    {fill(t.reason === "honeypot" ? s.flagHoneypot! : s.flagSellTax!, {
-                      symbol: t.symbol,
-                      name: t.wallet.label || short(t.wallet.address),
-                      chain: chainName(t.chain),
-                      tax: t.sellTax === null ? "?" : `${Math.round(t.sellTax * 100)}%`,
-                    })}
-                  </p>
-                  <p className="text-sm text-muted-foreground">{s.flagSource}</p>
-                  <a className="text-sm text-primary hover:underline" href={`${tokenPrefix}${t.chain}/${t.address}`}>
-                    {s.openReport}
-                  </a>
-                </div>
-              </div>
-            ))}
-            {someUnchecked && <p className="text-sm text-muted-foreground">{s.someUnchecked}</p>}
-          </div>
-          <p className="mt-3 text-xs text-muted-foreground">{s.safetyNote}</p>
-        </Panel>
-      )}
+          <dl className="grid gap-3 sm:grid-cols-3">
+            <Stat
+              value={String(summary.pricedTokens)}
+              label={s.statTokens!}
+              note={summary.unpricedTokens ? fill(s.statTokensNote!, { count: summary.unpricedTokens }) : undefined}
+            />
+            <Stat
+              value={approvalCount || !checking ? String(approvalCount) : "…"}
+              label={s.statApprovals!}
+              note={
+                approvalCount
+                  ? fill(s.inWallets!, { count: approvalWallets.length })
+                  : checking
+                    ? s.checking
+                    : s.noneFound
+              }
+              tone={approvalCount ? "warn" : undefined}
+            />
+            <Stat
+              value={flagged.length || !checking ? String(flagged.length) : "…"}
+              label={s.statFlagged!}
+              note={flagged.length ? s.flaggedBy : checking ? s.checking : s.noneFound}
+              tone={flagged.length ? "bad" : undefined}
+            />
+          </dl>
+          {!loading && approvalCount === 0 && flagged.length === 0 && (
+            <p
+              className="mt-3 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground"
+              data-testid="safety-status"
+            >
+              {checking ? (
+                <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+              ) : (
+                <ShieldCheck className="size-3.5" aria-hidden="true" />
+              )}
+              <span aria-live="polite">{safetyStatus}</span>
+              {!checking && someUnchecked && (
+                <button
+                  type="button"
+                  className="font-medium text-primary hover:underline"
+                  onClick={() => data.wallets.forEach((w) => checkAgain(w.address))}
+                >
+                  {s.retry}
+                </button>
+              )}
+            </p>
+          )}
 
-      <WatchForChanges s={s} watchlistPath={`/${locale}/tools/watchlist`} count={data.wallets.length} />
+          {summary.byChain.length > 0 && summary.totalUsd > 0 && (
+            <div className="mt-5">
+              <p className="mb-2 text-sm font-medium">{s.byChain}</p>
+              <div className="flex h-3 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+                {summary.byChain.map((c) => (
+                  <span
+                    key={c.chain}
+                    style={{ width: `${(c.totalUsd / summary.totalUsd) * 100}%`, background: chainColor[c.chain] }}
+                  />
+                ))}
+              </div>
+              <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                {summary.byChain.map((c) => (
+                  <li key={c.chain} className="flex items-center gap-1.5">
+                    <span
+                      className="size-2.5 rounded-full"
+                      style={{ background: chainColor[c.chain] }}
+                      aria-hidden="true"
+                    />
+                    {chainName(c.chain)}
+                    <span className="text-muted-foreground tabular-nums">
+                      {usd(c.totalUsd, locale)} · {Math.round((c.totalUsd / summary.totalUsd) * 100)}%
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {concentrated && !loading && (
+            <div
+              role="note"
+              data-testid="portfolio-concentration"
+              data-level={concentrated.level}
+              className={cn(
+                "mt-5 flex items-start gap-2 rounded-xl border p-3 text-sm",
+                concentrated.level === "warning" ? "border-high/50 bg-high/8" : "border-border bg-muted/40",
+              )}
+            >
+              <PieChart
+                className={cn(
+                  "mt-0.5 size-4 shrink-0",
+                  concentrated.level === "warning" ? "text-high" : "text-muted-foreground",
+                )}
+                aria-hidden="true"
+              />
+              <div className="flex flex-col gap-1">
+                <p className="font-medium">
+                  {fill(s.concentrationTitle!, {
+                    share: `${Math.round(concentrated.share * 100)}%`,
+                    symbol: concentrated.holding.symbol,
+                  })}
+                </p>
+                <p className="text-muted-foreground">
+                  {s.concentrationBody}{" "}
+                  {concentrated.level === "warning" && (
+                    <>
+                      {s.concentrationUnknown}{" "}
+                      {concentrated.holding.link && (
+                        <a
+                          className="font-medium text-primary hover:underline"
+                          href={`${tokenPrefix}${concentrated.holding.link.chain}/${concentrated.holding.link.address}`}
+                        >
+                          {s.concentrationCheck}
+                        </a>
+                      )}
+                    </>
+                  )}
+                </p>
+                <p className="text-xs text-muted-foreground">{s.concentrationNote}</p>
+              </div>
+            </div>
+          )}
+        </Panel>
+        {/* Safety */}
+        {(approvalCount > 0 || flagged.length > 0) && (
+          <Panel>
+            <h2 className="text-lg font-semibold">{s.safetyTitle}</h2>
+            <div className="mt-3 flex flex-col gap-3">
+              {approvalWallets.map(({ wallet: w, report }) => (
+                <div key={w.address} className="flex items-start gap-3 rounded-xl border border-high/40 bg-high/8 p-3">
+                  <KeyRound className="mt-0.5 size-5 shrink-0 text-high" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <p className="font-medium">
+                      {fill(s.approvalsIn!, { count: report.approvals!.attention, name: w.label || short(w.address) })}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {fill(s.onChains!, { chains: report.approvals!.chains.map(chainName).join(", ") })}
+                    </p>
+                    <a className="text-sm text-primary hover:underline" href={`${addressPrefix}${w.address}/approvals`}>
+                      {s.reviewApprovals}
+                    </a>
+                  </div>
+                </div>
+              ))}
+              {flagged.map((t) => (
+                <div
+                  key={`${t.wallet.address}:${t.chain}:${t.address}`}
+                  className="flex items-start gap-3 rounded-xl border border-critical/40 bg-critical/8 p-3"
+                >
+                  <ShieldAlert className="mt-0.5 size-5 shrink-0 text-critical" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <p className="font-medium">
+                      {fill(t.reason === "honeypot" ? s.flagHoneypot! : s.flagSellTax!, {
+                        symbol: t.symbol,
+                        name: t.wallet.label || short(t.wallet.address),
+                        chain: chainName(t.chain),
+                        tax: t.sellTax === null ? "?" : `${Math.round(t.sellTax * 100)}%`,
+                      })}
+                    </p>
+                    <p className="text-sm text-muted-foreground">{s.flagSource}</p>
+                    <a className="text-sm text-primary hover:underline" href={`${tokenPrefix}${t.chain}/${t.address}`}>
+                      {s.openReport}
+                    </a>
+                  </div>
+                </div>
+              ))}
+              {someUnchecked && <p className="text-sm text-muted-foreground">{s.someUnchecked}</p>}
+            </div>
+            <p className="mt-3 text-xs text-muted-foreground">{s.safetyNote}</p>
+          </Panel>
+        )}
+
+        {/* Wallets */}
+        <Panel className="p-0 sm:p-0">
+          <div className="flex items-center justify-between gap-2 px-4 pt-4 sm:px-6 sm:pt-5">
+            <h2 className="text-lg font-semibold">{s.walletsTitle}</h2>
+            <span className="text-sm text-muted-foreground">
+              {fill(s.walletCount!, { count: data.wallets.length, max: maxWallets })}
+            </span>
+            {full && plan.tier !== "pro" && (
+              <a
+                href={`/${locale}/pro`}
+                className="text-sm font-semibold text-primary underline"
+                data-testid="portfolio-pro"
+              >
+                {fill(s.morePro!, { max: LIMITS.pro.portfolioWallets })}
+              </a>
+            )}
+          </div>
+          <ul className="mt-3 divide-y divide-border border-t border-border">
+            {summary.wallets.map((w, i) => {
+              const saved = data.wallets[i]!;
+              const load = loads[w.address];
+              const check = safety[w.address];
+              const report = load?.status === "ok" && check?.status === "ok" ? check.report : null;
+              const checkingThis = load?.status === "ok" && !check;
+              const attention = report?.approvals?.attention ?? 0;
+              const risky = report?.flagged?.tokens.length ?? 0;
+              const share = summary.totalUsd > 0 ? Math.round((w.totalUsd / summary.totalUsd) * 100) : 0;
+              return (
+                <li
+                  key={w.address}
+                  className="flex flex-wrap items-center gap-3 px-4 py-3 sm:px-6"
+                  data-testid="portfolio-wallet"
+                >
+                  <div className="min-w-0 flex-1 basis-48">
+                    <p className="truncate font-medium">{w.label || s.unnamed}</p>
+                    <p className="technical text-xs text-muted-foreground" dir="ltr">
+                      {short(w.address)}
+                    </p>
+                    {w.chains.length > 0 && (
+                      <span className="mt-1 flex gap-1">
+                        {w.chains.map((c) => (
+                          <ChainIcon key={c.chain} chain={c.chain} size={16} />
+                        ))}
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-end">
+                    <p className="font-semibold tabular-nums">
+                      {load?.status === "ok" ? usd(w.totalUsd, locale) : load?.status === "error" ? s.notLoaded : "…"}
+                    </p>
+                    {load?.status === "ok" && <p className="text-xs text-muted-foreground tabular-nums">{share}%</p>}
+                  </div>
+                  <div className="flex min-w-36 flex-wrap justify-end gap-1">
+                    {attention > 0 && <Badge tone="warn">{fill(s.badgeApprovals!, { count: attention })}</Badge>}
+                    {risky > 0 && <Badge tone="bad">{fill(s.badgeFlagged!, { count: risky })}</Badge>}
+                    {report && !attention && !risky && fullyChecked(report) && <Badge>{s.badgeNothing}</Badge>}
+                    {checkingThis && <Badge>{s.checking}</Badge>}
+                    {check?.status === "ok" && (
+                      <span className="w-full text-end text-xs text-muted-foreground">
+                        {fill(s.checkedAgo!, { when: since(check.at, Math.max(clock, check.at), locale) })}
+                        {" · "}
+                        <button
+                          type="button"
+                          className="text-primary hover:underline"
+                          onClick={() => checkAgain(w.address)}
+                        >
+                          {s.checkAgain}
+                          <span className="sr-only"> ({w.label || short(w.address)})</span>
+                        </button>
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <a
+                      href={`${addressPrefix}${w.address}`}
+                      className="inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm text-primary hover:bg-muted"
+                    >
+                      {s.open}
+                      <ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true" />
+                    </a>
+                    <IconButton
+                      label={fill(s.editLabel!, { name: w.label || short(w.address) })}
+                      onClick={() => setDialog({ edit: saved })}
+                    >
+                      <Pencil className="size-4" aria-hidden="true" />
+                    </IconButton>
+                    <IconButton
+                      label={fill(s.remove!, { name: w.label || short(w.address) })}
+                      onClick={() => remove(w.address)}
+                    >
+                      <Trash2 className="size-4" aria-hidden="true" />
+                    </IconButton>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          {connected && !connectedSaved && !full && (
+            <div className="border-t border-border px-4 py-3 sm:px-6">
+              <button
+                type="button"
+                className="text-sm text-primary hover:underline"
+                onClick={() => saveWallet(connected, s.myWallet!)}
+              >
+                {fill(s.addConnected!, { address: short(connected) })}
+              </button>
+            </div>
+          )}
+        </Panel>
+
+        <WatchForChanges s={s} watchlistPath={`/${locale}/tools/watchlist`} count={data.wallets.length} />
+        <Panel>
+          <ManualEntries s={s} locale={locale} onChainTotal={loading ? null : summary.totalUsd} />
+        </Panel>
+      </div>
 
       {/* Holdings */}
-      {summary.holdings.length > 0 && (
+      <div
+        role="tabpanel"
+        id="portfolio-panel-holdings"
+        aria-labelledby="portfolio-tab-holdings"
+        hidden={tab !== "holdings"}
+        className="flex flex-col gap-4"
+      >
         <Panel className="p-0 sm:p-0">
           <h2 className="px-4 pt-4 text-lg font-semibold sm:px-6 sm:pt-5">{s.holdingsTitle}</h2>
           <p className="px-4 text-sm text-muted-foreground sm:px-6">{s.holdingsNote}</p>
-          <div className="mt-3 overflow-x-auto">
-            <table className="w-full min-w-[34rem] text-sm">
-              <thead className="border-y border-border text-start text-muted-foreground">
-                <tr>
-                  <th className="px-4 py-2 text-start font-medium sm:px-6">{s.colToken}</th>
-                  <th className="px-2 py-2 text-start font-medium">{s.colChains}</th>
-                  <th className="px-2 py-2 text-end font-medium">{s.colAmount}</th>
-                  <th className="px-2 py-2 text-end font-medium">{s.colValue}</th>
-                  {buyPrices.size > 0 && <th className="px-2 py-2 text-end font-medium">{buyStrings.colVsBuy}</th>}
-                  <th className="px-4 py-2 text-end font-medium sm:px-6">{s.colWallets}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {holdings.map((h) => (
-                  <tr key={h.key}>
-                    <td className="px-4 py-2 sm:px-6">
-                      {h.link ? (
-                        <a
-                          className="font-medium hover:underline"
-                          href={`${tokenPrefix}${h.link.chain}/${h.link.address}`}
-                        >
-                          {h.symbol}
-                        </a>
-                      ) : (
-                        <span className="font-medium">{h.symbol}</span>
-                      )}
-                      <span className="block max-w-56 truncate text-xs text-muted-foreground">{h.name}</span>
-                    </td>
-                    <td className="px-2 py-2">
-                      <span className="flex gap-1">
-                        {h.chains.map((c) => (
-                          <ChainIcon key={c} chain={c} size={16} />
-                        ))}
-                      </span>
-                    </td>
-                    <td className="px-2 py-2 text-end tabular-nums">
-                      {new Intl.NumberFormat(locale, { maximumSignificantDigits: 6 }).format(h.amount)}
-                    </td>
-                    <td className="px-2 py-2 text-end tabular-nums">
-                      {h.valueUsd === null ? (
-                        <span className="text-muted-foreground">{s.noPrice}</span>
-                      ) : (
-                        usd(h.valueUsd, locale)
-                      )}
-                    </td>
-                    {buyPrices.size > 0 && <VsBuy h={h} buyPrices={buyPrices} locale={locale} />}
-                    <td className="px-4 py-2 text-end tabular-nums sm:px-6">{h.wallets}</td>
+          {summary.holdings.length === 0 ? (
+            <p className="px-4 py-4 text-sm text-muted-foreground sm:px-6">{loading ? s.checking : s.noneFound}</p>
+          ) : (
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full min-w-[40rem] text-sm" data-testid="holdings-table">
+                <thead className="border-y border-border text-start text-muted-foreground">
+                  <tr>
+                    {sortHeader("name", s.colToken!, "start", "px-4 sm:px-6")}
+                    <th className="px-2 py-2 text-start font-medium">{s.colChains}</th>
+                    {sortHeader("amount", s.colAmount!, "end")}
+                    {sortHeader("value", s.colValue!, "end")}
+                    <th className="px-2 py-2 text-end font-medium">{s.colShare}</th>
+                    {sortHeader("change", s.col24h!, "end")}
+                    {buyPrices.size > 0 && <th className="px-2 py-2 text-end font-medium">{buyStrings.colVsBuy}</th>}
+                    <th className="px-4 py-2 text-end font-medium sm:px-6">{s.colWallets}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {holdings.map((h) => holdingRow(h, false))}
+                  {showSmall && arranged.small.map((h) => holdingRow(h, true))}
+                </tbody>
+              </table>
+            </div>
+          )}
           {buyPrices.size > 0 && (
             <p className="px-4 pt-3 text-xs text-muted-foreground sm:px-6">{buyStrings.vsBuyNote}</p>
           )}
           <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm text-muted-foreground sm:px-6">
-            <span>{summary.hiddenSpam > 0 ? fill(s.spamHidden!, { count: summary.hiddenSpam }) : ""}</span>
-            {summary.holdings.length > HOLDINGS_PAGE && (
+            <span className="flex flex-col gap-1">
+              {arranged.small.length > 0 && (
+                <button
+                  type="button"
+                  className="text-start text-primary hover:underline"
+                  aria-expanded={showSmall}
+                  onClick={() => setShowSmall((v) => !v)}
+                  data-testid="holdings-small"
+                >
+                  {showSmall ? s.smallHide : fill(s.smallGroup!, { count: arranged.small.length })}
+                </button>
+              )}
+              {arranged.small.length > 0 && <span className="text-xs">{s.smallNote}</span>}
+              {summary.hiddenSpam > 0 && <span>{fill(s.spamHidden!, { count: summary.hiddenSpam })}</span>}
+            </span>
+            {arranged.main.length > HOLDINGS_PAGE && (
               <button type="button" className="text-primary hover:underline" onClick={() => setShowAll((v) => !v)}>
-                {showAll ? s.showFewer : fill(s.showAll!, { count: summary.holdings.length })}
+                {showAll ? s.showFewer : fill(s.showAll!, { count: arranged.main.length })}
               </button>
             )}
           </div>
+          {day && (
+            <p className="px-4 pb-4 text-xs text-muted-foreground sm:px-6">
+              {fill(s.change24hNote!, { covered: share.format(day.covered) })}
+            </p>
+          )}
         </Panel>
-      )}
+        <BuyPrices s={buyStrings} locale={locale} />
+      </div>
 
-      <BuyPrices s={buyStrings} locale={locale} />
+      {/* History */}
+      <div
+        role="tabpanel"
+        id="portfolio-panel-history"
+        aria-labelledby="portfolio-tab-history"
+        hidden={tab !== "history"}
+      >
+        <PortfolioHistory
+          s={historyStrings}
+          sources={(data.wallets ?? []).flatMap((w): HistorySource[] => {
+            const load = loads[w.address];
+            if (load?.status !== "ok") return [];
+            return load.report.overview.chains.map((c) => ({
+              wallet: w.address,
+              chain: c.chain,
+              nativeSymbol: c.visible.find((h) => h.kind === "native")?.symbol ?? "",
+              tokens: c.visible
+                .filter((h) => h.kind === "token" && h.address && !h.spam)
+                .slice(0, 60)
+                .map((h) => ({ address: h.address!, decimals: h.amount.decimals, symbol: h.symbol })),
+            }));
+          })}
+          locale={locale}
+          chainNames={chainNames}
+          maxDays={(plan.tier === "pro" ? LIMITS.pro : LIMITS.free).portfolioHistoryDays}
+          extra={extra}
+          proHref={`/${locale}/pro`}
+        />
+      </div>
 
-      <PortfolioHistory
-        s={historyStrings}
-        sources={(data.wallets ?? []).flatMap((w): HistorySource[] => {
-          const load = loads[w.address];
-          if (load?.status !== "ok") return [];
-          return load.report.overview.chains.map((c) => ({
-            wallet: w.address,
-            chain: c.chain,
-            nativeSymbol: c.visible.find((h) => h.kind === "native")?.symbol ?? "",
-            tokens: c.visible
-              .filter((h) => h.kind === "token" && h.address && !h.spam)
-              .slice(0, 60)
-              .map((h) => ({ address: h.address!, decimals: h.amount.decimals, symbol: h.symbol })),
-          }));
-        })}
-        locale={locale}
-        chainNames={chainNames}
-        maxDays={(plan.tier === "pro" ? LIMITS.pro : LIMITS.free).portfolioHistoryDays}
-        extra={extra}
-        proHref={`/${locale}/pro`}
-      />
+      {/* P&L */}
+      <div role="tabpanel" id="portfolio-panel-pnl" aria-labelledby="portfolio-tab-pnl" hidden={tab !== "pnl"}>
+        <RealizedPnl
+          s={realizedStrings}
+          sources={(data.wallets ?? []).flatMap((w): PnlSource[] => {
+            const load = loads[w.address];
+            if (load?.status !== "ok") return [];
+            return load.report.overview.chains.map((c) => ({ wallet: w.address, chain: c.chain }));
+          })}
+          wallets={data.wallets.map((w) => w.address)}
+          locale={locale}
+          chainNames={chainNames}
+          maxDays={(plan.tier === "pro" ? LIMITS.pro : LIMITS.free).realizedPnlDays}
+          extra={extra}
+          proHref={`/${locale}/pro`}
+        />
+      </div>
 
-      <RealizedPnl
-        s={realizedStrings}
-        sources={(data.wallets ?? []).flatMap((w): PnlSource[] => {
-          const load = loads[w.address];
-          if (load?.status !== "ok") return [];
-          return load.report.overview.chains.map((c) => ({ wallet: w.address, chain: c.chain }));
-        })}
-        wallets={data.wallets.map((w) => w.address)}
-        locale={locale}
-        chainNames={chainNames}
-        maxDays={(plan.tier === "pro" ? LIMITS.pro : LIMITS.free).realizedPnlDays}
-        extra={extra}
-        proHref={`/${locale}/pro`}
-      />
-
-      <PortfolioActivity
-        s={activityStrings}
-        suspicious={suspiciousStrings}
-        wallets={data.wallets.map((w) => ({ address: w.address, label: w.label }))}
-        locale={locale}
-        chainNames={chainNames}
-        addressPrefix={addressPrefix}
-        txPrefix={txPrefix}
-        proHref={`/${locale}/pro`}
-      />
+      {/* Activity */}
+      <div
+        role="tabpanel"
+        id="portfolio-panel-activity"
+        aria-labelledby="portfolio-tab-activity"
+        hidden={tab !== "activity"}
+      >
+        <PortfolioActivity
+          s={activityStrings}
+          suspicious={suspiciousStrings}
+          wallets={data.wallets.map((w) => ({ address: w.address, label: w.label }))}
+          locale={locale}
+          chainNames={chainNames}
+          addressPrefix={addressPrefix}
+          txPrefix={txPrefix}
+          proHref={`/${locale}/pro`}
+        />
+      </div>
 
       <p className="text-xs text-muted-foreground">{s.privacyNote}</p>
       {addDialog}
     </div>
+  );
+}
+
+const NATIVE_ICON: Record<string, string> = { ETH: "ethereum", BNB: "bsc", POL: "polygon", AVAX: "avalanche" };
+const COIN_ICON: Record<string, string> = { "asset:usdt": "usdt", "asset:usdc": "usdc" };
+
+/**
+ * A holding's mark: the coin's own logo where CRYPY ships one (network coins, USDT, USDC: local CC0 files), otherwise
+ * its first letter. No outside logo service: images load only from this site.
+ */
+function TokenMark({ holding }: { holding: CombinedHolding }) {
+  const native = holding.key.startsWith("native:") ? NATIVE_ICON[holding.symbol] : undefined;
+  if (native) return <ChainIcon chain={native} size={24} />;
+  const coin = COIN_ICON[holding.key];
+  if (coin)
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={`/coins/${coin}.svg`} width={24} height={24} alt="" aria-hidden="true" className="shrink-0" />
+    );
+  return (
+    <span
+      aria-hidden="true"
+      className="grid size-6 shrink-0 place-items-center rounded-full bg-muted text-xs font-semibold text-muted-foreground"
+    >
+      {Array.from(holding.symbol)[0]?.toUpperCase() ?? "?"}
+    </span>
+  );
+}
+
+/** The summary's small chart: the total series of the last "Value over time" reading kept in this browser. */
+function Sparkline({ spark, label }: { spark: Spark; label: string }) {
+  const values = spark.points.map(([, v]) => v).filter((v): v is number => v !== null);
+  if (values.length < 2) return null;
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const span = max - min || 1;
+  const known = spark.points.flatMap(([, v], i) => (v === null ? [] : [{ i, v }]));
+  const line = known
+    .map(
+      ({ i, v }, n) =>
+        `${n ? "L" : "M"}${((i / (spark.points.length - 1)) * 120).toFixed(1)},${(36 - ((v - min) / span) * 32).toFixed(1)}`,
+    )
+    .join("");
+  const up = values.at(-1)! >= values[0]!;
+  return (
+    <figure className="flex flex-col gap-1" dir="ltr" data-testid="portfolio-spark">
+      <svg
+        viewBox="0 0 120 40"
+        width="120"
+        height="40"
+        className={up ? "text-low" : "text-critical"}
+        role="img"
+        aria-label={label}
+      >
+        <path d={line} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      </svg>
+      <figcaption className="text-xs text-muted-foreground">{label}</figcaption>
+    </figure>
   );
 }
 

@@ -292,7 +292,6 @@ export async function cachedTokenQuotes(
   const found = adapterFor(chainKey);
   if (!found?.adapter.getTokenQuotes) return null;
   const tokens = joined.split(",").filter((a) => /^0x[0-9a-f]{40}$/.test(a));
-  if (tokens.length === 0) return {};
   return Object.fromEntries(await found.adapter.getTokenQuotes(found.chain, tokens));
 }
 

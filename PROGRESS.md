@@ -245,6 +245,44 @@ Results:
 - Domain chip with copy, a share link (`?site=host` runs the check when opened), and "Report a scam site" links (MetaMask eth-phishing-detect, Google Safe Browsing, Chainabuse). Related tools cards on every tool page now clamp descriptions to 3 lines.
 - Tests: unit `site-lookalike.test.ts`; e2e `site-check.spec.ts` (blocked, look-alike, unknown and known verdicts, share link, axe). 7 languages.
 
+**Portfolio: faster history and P&L, P&L fixes, new layout (2026-12-09, branch next-features):**
+- Speed: the day-to-block search now starts from one database query, searches missing days 6 at a time (each one starting from its neighbours' blocks), and a worker job fills in the last 366 days every 10 minutes (free block-header reads). Daily prices: newest day first, then 4 days at a time. Each wallet's closing balances per past day are saved in a new table `wallet_day_balances` (migration 0019). The wallet is stored only as a hash, and rows are kept 120 days. Past days are read once; after that only today, missing days and newly held tokens are read.
+- Owner's wallet, cold database, before → after:
+  - History 7d: 11–20 s → 4–6 s.
+  - History 30d: 37–51 s → 13–24 s.
+  - History 1y: 110–149 s → 22–52 s.
+  - History repeat 30d/1y: 0.4–1.2 s (BNB Chain 30d: 7 s, while prices were still being worked out).
+  - P&L 90d (ETH): 130 s → 31 s. P&L repeat 30d: 0.4–0.6 s.
+  - The page draws the newest week first and then older days ("Reading day 12 of 30"). P&L rows appear as each wallet and network answers.
+- Pre-warm job (every 30 minutes):
+  - Covers only signed-in users' synced portfolios, on their plan's networks; at most 60 wallet/network pairs a round.
+  - Reads only yesterday's balances and prices.
+  - Pauses at 80% of the Alchemy monthly budget.
+  - Expected cost: about 26 CU per wallet per network per day.
+- P&L correctness:
+  - Not counted as swaps (listed in a separate "Liquidity and new tokens" table, with no profit or loss): liquidity added or taken back, LP tokens, mints from the zero address, and moves between the user's own wallets.
+  - Airdropped tokens never bought or sold aren't listed.
+  - Sales without a price show "No price", and the total says "No price" / "No sales" instead of +$0.00.
+  - One line explains what the total includes and what was left out. Stablecoins count as $1.
+- Layout:
+  - Summary: total, 24-hour change, change since the last look, and a sparkline of the last history reading. Buttons: Refresh, Export, Add wallet, and a "…" menu with backup and sync.
+  - Tabs: Overview, Holdings, History, P&L, Activity. The tab is kept in the address (#holdings). Arrow keys move between tabs; on phones the tabs scroll sideways.
+  - Holdings:
+    - sortable by token, amount, value and 24h;
+    - % of portfolio and a 24h column;
+    - coin logos for network coins, USDT and USDC (other tokens get a letter mark; no outside logo service);
+    - holdings under $1 or without a price are collapsed into "Small and unpriced (N)".
+  - The 24-hour change comes from a new free endpoint, `/api/v1/portfolio/changes`: on-chain DEX prices now and 24 hours ago for up to 15 tokens per network, cached 5 minutes.
+  - History:
+    - area chart with a zero baseline, value and date axes, and a tooltip that follows the pointer or the arrow keys;
+    - days where coins moved in or out are marked "Deposit" / "Withdrawal", and the change is split into moved value and price moves;
+    - by-network and largest-holdings breakdowns side by side.
+  - The safety card appears only when there is something to show; otherwise a one-line status with Try again.
+- Tests:
+  - Unit: `portfolio-day-change.test.ts`, `wallet-days.test.ts`, plus updates to `portfolio-history.test.ts` (saved days, windows, deposits) and `realized-pnl.test.ts` (liquidity and mints).
+  - E2E: new `portfolio-tabs.spec.ts` (tabs, keyboard, address, sorting, small group, newest-first history parts, chart tooltip, axe). portfolio, activity and watchlist specs now open the right tab.
+  - 7 languages. CSS unchanged (84,356 bytes).
+
 **Still for the owner:** the pause rehearsal and the first real use. (The deployer's leftover 0.0092903 BNB went back to the owner's wallet: `0x8c9f4f950e5bf3ada6a821f803333357386e8b8fbda4ea3aff41f1b8733ca5e0`, block 138206696; the deployer holds 0.) The
 "Mainnet deployments" section of `contracts/token-creator/README.md` (launch plan section 6) is not written here:
 `contracts/` is outside this work.

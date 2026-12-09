@@ -10,7 +10,10 @@ export interface TokenQuote {
   usd24h: number | null;
 }
 
-/** F-221: prices now and 24 hours ago for a few tokens, from on-chain DEX pools (no paid price API). */
+/**
+ * F-221: prices now and 24 hours ago for a few tokens (and the network's own coin, as "native"), from on-chain DEX
+ * pools (no paid price API).
+ */
 export async function getEvmTokenQuotes(chain: ChainConfig, tokens: string[]): Promise<Map<string, TokenQuote>> {
   const client = getEvmClient(chain);
   const list = tokens.map((address) => ({ address, decimals: null }));
@@ -25,6 +28,8 @@ export async function getEvmTokenQuotes(chain: ChainConfig, tokens: string[]): P
     })(),
   ]);
   const out = new Map<string, TokenQuote>();
+  // The network's own coin comes with every reading (its price anchors the others): "native".
+  out.set("native", { usd: now.native?.usd ?? null, usd24h: then?.native?.usd ?? null });
   for (const t of tokens) {
     const key = t.toLowerCase();
     out.set(key, { usd: now.tokens.get(key)?.usd ?? null, usd24h: then?.tokens.get(key)?.usd ?? null });

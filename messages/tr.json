@@ -6554,7 +6554,6 @@
       "checking": "Kontrol ediliyor…",
       "checkedAgo": "{when} kontrol edildi",
       "checkAgain": "Tekrar kontrol et",
-      "checkAgainLabel": "{name} cüzdanını tekrar kontrol et",
       "open": "Aç",
       "editLabel": "{name} adını değiştir",
       "remove": "{name} cüzdanını portföyden kaldır",
@@ -6644,7 +6643,25 @@
       "manualError_amount": "Miktarı sayı olarak girin, örneğin 0.5.",
       "manualError_value": "Değeri en fazla 2 ondalıklı bir sayı olarak girin ya da boş bırakın.",
       "manualError_full": "En fazla 30 kayıt tutabilirsiniz.",
-      "manualError_secret": "Bu bir özel anahtar veya kurtarma ifadesine benziyor. Bunları hiçbir web sitesine yazmayın; CRYPY bunları asla istemez."
+      "manualError_secret": "Bu bir özel anahtar veya kurtarma ifadesine benziyor. Bunları hiçbir web sitesine yazmayın; CRYPY bunları asla istemez.",
+      "tabsLabel": "Portföy bölümleri",
+      "tabOverview": "Genel bakış",
+      "tabHoldings": "Varlıklar",
+      "tabHistory": "Geçmiş",
+      "tabPnl": "Kâr/Zarar",
+      "tabActivity": "Hareketler",
+      "change24h": "24 saatte {change} ({percent})",
+      "change24hNote": "24 saatlik değişim: bugünkü varlıklar, şimdiki ve 24 saat önceki fiyatlarla (zincir üstü DEX havuzları). Toplamın {covered} kadarını oluşturan varlıkların iki fiyatı da var. Gelen veya giden coinler buna dahil değil.",
+      "sparkLabel": "Son okuma: {range}",
+      "moreOptions": "Yedekleme ve eşitleme seçenekleri",
+      "safetyChecking": "Güvenlik kontrolleri sürüyor…",
+      "safetySome": "Şimdilik işaretlenen bir şey yok, ancak bazı güvenlik kontrolleri çalışmadı.",
+      "safetyClear": "Güvenlik kontrolleri: çalışan kontrollerde işaretlenen bir şey yok.",
+      "colShare": "Pay",
+      "col24h": "24 sa",
+      "smallGroup": "Küçük ve fiyatsız ({count})",
+      "smallHide": "Küçük ve fiyatsızları gizle",
+      "smallNote": "Değeri 1 $'ın altında veya güvenilir fiyatı yok. Toplama dahil edilmez."
     },
     "watchlist": {
       "loading": "Yükleniyor…",
@@ -8662,7 +8679,6 @@
       },
       "pro": "Pro",
       "preview": "Ücretsiz planlar son 7 günü görür. CRYPY Pro 30 günü ve bir yılı gösterir.",
-      "reading": "Geçmiş bakiyeler okunuyor… {done} / {total}",
       "at": "{day} kapanışında",
       "chartLabel": "Portföy değeri: {first} tarihinde {from}, {last} tarihinde {to}",
       "pending": "Daha eski günlerin fiyatları hâlâ hesaplanıyor. Birazdan kendiliğinden tamamlanır.",
@@ -8673,7 +8689,14 @@
       "unpriced": "{count} varlığın son gün güvenilir fiyatı yoktu ve hesaba katılmadı.",
       "partial": "Bu dönemde taşınan bazı tokenler eksik olabilir (çok fazla transfer).",
       "noArchive": "{chain} üzerinde {wallet}: geçmiş bakiyeler şu anda okunamıyor.",
-      "failed": "{chain} üzerinde {wallet}: şu anda okunamadı. Daha sonra tekrar deneyin."
+      "failed": "{chain} üzerinde {wallet}: şu anda okunamadı. Daha sonra tekrar deneyin.",
+      "readingDays": "{total} günün {done}. günü okunuyor…",
+      "readingStart": "En yeni günler okunuyor…",
+      "movedInRange": "Bu değişimin {moved} kadarı giriş veya çıkış; fiyat hareketlerinin payı {market}.",
+      "deposit": "Yatırma",
+      "withdrawal": "Çekme",
+      "flowNote": "İşaretli günler: tutulan miktarlar değerin büyük bir kısmı kadar değişti (coin girdi veya çıktı), bu yüzden o sıçrama fiyat hareketi değil.",
+      "chartKeys": "Grafiğe odaklanıp her günü okumak için ok tuşlarını kullanın."
     },
     "buyImport": {
       "button": "CSV dosyasından alımları içe aktar",
@@ -8740,7 +8763,16 @@
       "partial": "Bazı transferler veya token'lar eksik olabilir (çok fazla transfer).",
       "noArchive": "{chain} ağında {wallet}: geçmiş bakiyeler ve fiyatlar şu an okunamıyor.",
       "noIndex": "{chain} ağında {wallet}: transfer listesi şu an kullanılamıyor.",
-      "failed": "{chain} ağında {wallet}: şu an okunamadı. Daha sonra tekrar deneyin."
+      "failed": "{chain} ağında {wallet}: şu an okunamadı. Daha sonra tekrar deneyin.",
+      "noPriceTotal": "Fiyat yok",
+      "noSalesTotal": "Satış yok",
+      "totalHow": "Toplam: iki tarafında da fiyatı ve maliyeti bilinen {counted} satış. Dışarıda kalanlar: fiyatı olmayan {noPrice} satış ve maliyeti bilinmeyen {unknown} token. Stablecoinler 1 $ sayılır.",
+      "keptApart": "Takas sayılmayanlar: {liquidity} likidite hareketi ve {mints} token basımı.",
+      "liquidityTitle": "Likidite ve yeni tokenler",
+      "liquidityNote": "Havuza likidite eklemek, geri almak ve yeni token basmak alım satım değildir: bunlar için kâr ya da zarar hesaplanmaz.",
+      "colAdded": "Havuzlara eklenen",
+      "colRemoved": "Geri alınan",
+      "colMinted": "Basılan"
     }
   },
   "seo": {

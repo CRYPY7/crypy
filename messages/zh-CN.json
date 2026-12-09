@@ -6554,7 +6554,6 @@
       "checking": "检查中…",
       "checkedAgo": "{when}检查",
       "checkAgain": "重新检查",
-      "checkAgainLabel": "重新检查 {name}",
       "open": "打开",
       "editLabel": "重命名 {name}",
       "remove": "从资产组合中移除 {name}",
@@ -6644,7 +6643,25 @@
       "manualError_amount": "请以数字填写数量，例如 0.5。",
       "manualError_value": "请以最多两位小数的数字填写价值，或留空。",
       "manualError_full": "最多可保存 30 条。",
-      "manualError_secret": "这看起来像私钥或助记词。切勿在任何网站输入；CRYPY 从不索取。"
+      "manualError_secret": "这看起来像私钥或助记词。切勿在任何网站输入；CRYPY 从不索取。",
+      "tabsLabel": "投资组合分区",
+      "tabOverview": "概览",
+      "tabHoldings": "持仓",
+      "tabHistory": "历史",
+      "tabPnl": "盈亏",
+      "tabActivity": "动态",
+      "change24h": "24 小时 {change}（{percent}）",
+      "change24hNote": "24 小时变化：今天的持仓按当前价格与 24 小时前价格计算（链上 DEX 资金池）。占总值 {covered} 的持仓两个价格都有。转入或转出的币不计入。",
+      "sparkLabel": "上次读取：{range}",
+      "moreOptions": "备份与同步选项",
+      "safetyChecking": "安全检查进行中…",
+      "safetySome": "目前没有标记项，但有些安全检查没有运行。",
+      "safetyClear": "安全检查：已运行的检查中没有标记项。",
+      "colShare": "占比",
+      "col24h": "24 小时",
+      "smallGroup": "小额和无价格（{count}）",
+      "smallHide": "隐藏小额和无价格",
+      "smallNote": "价值低于 1 美元或没有可靠价格，不计入总值。"
     },
     "watchlist": {
       "loading": "加载中…",
@@ -8662,7 +8679,6 @@
       },
       "pro": "Pro",
       "preview": "免费套餐可查看最近 7 天。CRYPY Pro 可查看 30 天和一年。",
-      "reading": "正在读取历史余额… {done} / {total}",
       "at": "{day} 收盘时",
       "chartLabel": "投资组合价值:{first} 为 {from},{last} 为 {to}",
       "pending": "较早日期的价格仍在计算中,稍后会自动补全。",
@@ -8673,7 +8689,14 @@
       "unpriced": "{count} 项持仓在最后一天没有可靠价格,未计入。",
       "partial": "此期间转移过的部分代币可能缺失(转账过多)。",
       "noArchive": "{chain} 上的 {wallet}:暂时无法读取历史余额。",
-      "failed": "{chain} 上的 {wallet}:暂时无法读取,请稍后再试。"
+      "failed": "{chain} 上的 {wallet}:暂时无法读取,请稍后再试。",
+      "readingDays": "正在读取第 {done} 天，共 {total} 天…",
+      "readingStart": "正在读取最近几天…",
+      "movedInRange": "此变化中有 {moved} 是转入或转出；价格变动带来 {market}。",
+      "deposit": "转入",
+      "withdrawal": "转出",
+      "flowNote": "标记的日子：持有数量的变化占价值的很大一部分（有币转入或转出），因此该跳变不是价格变动。",
+      "chartKeys": "聚焦图表后用方向键逐日查看。"
     },
     "buyImport": {
       "button": "从 CSV 文件导入买入记录",
@@ -8740,7 +8763,16 @@
       "partial": "部分转账或代币可能缺失（转账过多）。",
       "noArchive": "{chain} 上的 {wallet}：目前无法读取历史余额和价格。",
       "noIndex": "{chain} 上的 {wallet}：转账记录目前不可用。",
-      "failed": "{chain} 上的 {wallet}：目前无法读取，请稍后再试。"
+      "failed": "{chain} 上的 {wallet}：目前无法读取，请稍后再试。",
+      "noPriceTotal": "无价格",
+      "noSalesTotal": "无卖出",
+      "totalHow": "合计：{counted} 笔双方都有价格且成本已知的卖出。未计入：{noPrice} 笔无价格的卖出和 {unknown} 个成本未知的代币。稳定币按 1 美元计。",
+      "keptApart": "不算作兑换：{liquidity} 次流动性操作和 {mints} 次代币铸造。",
+      "liquidityTitle": "流动性与新代币",
+      "liquidityNote": "向资金池添加流动性、撤回流动性以及铸造新代币都不是交易：不计算盈亏。",
+      "colAdded": "添加到资金池",
+      "colRemoved": "已撤回",
+      "colMinted": "已铸造"
     }
   },
   "seo": {

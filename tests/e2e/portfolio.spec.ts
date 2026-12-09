@@ -61,8 +61,11 @@ test("two wallets: combined total, wallet rows, holdings, kept after reload, rem
   // Both wallets loaded: no "…" left and a dollar total.
   await expect(main.getByRole("status")).toHaveCount(0, { timeout: 120_000 });
   await expect(main.getByTestId("portfolio-total")).toHaveText(/^\$[\d,]+\.\d{2}$/);
+  // Task 6: holdings have their own tab.
+  await main.getByRole("tab", { name: "Holdings" }).click();
   await expect(main.getByRole("heading", { name: "Top holdings" })).toBeVisible();
-  await expect(main.getByRole("cell", { name: /^ETH/ }).first()).toBeVisible();
+  await expect(main.getByRole("cell", { name: /ETH/ }).first()).toBeVisible();
+  await main.getByRole("tab", { name: "Overview" }).click();
   await expect(main.getByText(/^Safe$/)).toHaveCount(0);
   // F-099: shown only when one holding is at least half of the live total; when shown, it's information, not advice.
   const concentrated = main.getByTestId("portfolio-concentration");
@@ -125,7 +128,7 @@ test("B-034: balances show at once; safety badges say 'Checking…' until their 
     await page.reload();
     await expect(row.getByText(/^Checked /)).toBeVisible({ timeout: 120_000 });
     expect(safetyAsked).toHaveLength(1);
-    await row.getByRole("button", { name: "Check Main again" }).click();
+    await row.getByRole("button", { name: "Check again (Main)" }).click();
     await expect.poll(() => safetyAsked.length).toBe(2);
   } else {
     // GoPlus didn't answer every check (free plan busy): nothing is remembered, so the next visit checks again.
@@ -248,6 +251,8 @@ test("Portfolio history: the 7-day preview from fixed answers; longer periods ar
           parts: [{ token: "native", usd: base + 60 }],
           partial: false,
           pending: false,
+          totalDays: 7,
+          offset: 0,
         },
         meta: { sources: [] },
       },
@@ -263,6 +268,7 @@ test("Portfolio history: the 7-day preview from fixed answers; longer periods ar
     VITALIK,
   );
   await page.reload();
+  await page.locator("#main").getByRole("tab", { name: "History" }).click({ timeout: 60_000 });
   const history = page.locator("#main").getByTestId("portfolio-history");
   await expect(history.getByRole("heading", { name: "Value over time" })).toBeVisible({ timeout: 60_000 });
   await expect(history.getByTestId("history-locked-30d")).toHaveAttribute("href", "/en/pro");
@@ -332,6 +338,7 @@ test("buy prices from a CSV file: kept in this browser, compared with today's pr
     VITALIK,
   );
   await page.reload();
+  await page.locator("#main").getByRole("tab", { name: "Holdings" }).click({ timeout: 60_000 });
   const panel = page.locator("#main").getByTestId("buy-prices");
   await expect(panel.getByRole("heading", { name: "Your buy prices" })).toBeVisible({ timeout: 60_000 });
   const uploads: string[] = [];
@@ -465,6 +472,7 @@ test("Profit and loss taken: the 7-day preview from fixed answers; longer period
     [VITALIK, OTHER],
   );
   await page.reload();
+  await page.locator("#main").getByRole("tab", { name: "P&L" }).click({ timeout: 60_000 });
   const panel = page.locator("#main").getByTestId("realized-pnl");
   await expect(panel.getByRole("heading", { name: "Profit and loss taken" })).toBeVisible({ timeout: 60_000 });
   await expect(panel.getByTestId("pnl-locked-30d")).toHaveAttribute("href", "/en/pro");
