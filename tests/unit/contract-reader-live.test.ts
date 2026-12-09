@@ -30,7 +30,7 @@ describe.skipIf(!live)("contract reader (live)", () => {
     const decimals = found.abi.functions.find((f) => signatureOf(f) === "decimals()")!;
     const value = await getEvmClient(eth).readContract({ address: USDC, abi: [decimals], functionName: "decimals" });
     expect(outputFields(decimals, value)).toEqual([
-      { name: "arg0", type: "uint8", value: { kind: "number", value: "6" } },
+      { name: "decimals", type: "uint8", value: { kind: "number", value: "6" } },
     ]);
     // F-024: a real transfer call decodes with the verified ABI.
     const data = `0xa9059cbb000000000000000000000000${VITALIK.slice(2).toLowerCase()}${1_000_000n.toString(16).padStart(64, "0")}`;
@@ -44,7 +44,7 @@ describe.skipIf(!live)("contract reader (live)", () => {
     const found = await contractAbi(bsc, USDT_BSC);
     expect(found).toMatchObject({ status: "verified", proxy: null });
     if (found.status === "verified") expect(found.abi.functions.filter(isRead).length).toBeGreaterThan(5);
-    expect(await contractAbi(bsc, "0x000000000000000000000000000000000000dEaD")).toEqual({ status: "not-verified" });
+    expect(await contractAbi(bsc, "0x000000000000000000000000000000000000dEaD")).toMatchObject({ status: "not-verified", proxy: null });
   }, 30_000);
 
   it("resolves vitalik.eth both ways", async () => {

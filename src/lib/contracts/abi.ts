@@ -4,6 +4,7 @@
  * only well-formed function entries are kept, with limits on size and nesting.
  */
 import {
+  type AbiEvent,
   type AbiFunction,
   type AbiParameter,
   type Hex,
@@ -14,6 +15,7 @@ import {
 } from "viem";
 
 export const MAX_FUNCTIONS = 400;
+export const MAX_EVENTS = 200;
 const MAX_PARAMS = 32;
 const MAX_DEPTH = 4;
 const NAME = /^[A-Za-z_$][A-Za-z0-9_$]{0,63}$/;
@@ -24,6 +26,8 @@ export interface ContractAbi {
   /** Contract name from the verified source (compilation target). */
   name: string;
   functions: AbiFunction[];
+  /** The contract's events (for the Events tab); absent where only functions were kept. */
+  events?: AbiEvent[];
 }
 
 function cleanParam(raw: unknown, depth: number): AbiParameter | null {
@@ -65,6 +69,47 @@ export function cleanFunctions(raw: unknown): AbiFunction[] {
     });
   }
   return out;
+}
+
+/** Keeps the event entries of an ABI that are well-formed (at most MAX_EVENTS); anything else is dropped. */
+export function cleanEvents(raw: unknown): AbiEvent[] {
+  if (!Array.isArray(raw)) return [];
+  const out: AbiEvent[] = [];
+  for (const entry of raw.slice(0, 2_000) as Record<string, unknown>[]) {
+    if (out.length >= MAX_EVENTS) break;
+    if (!entry || entry.type !== "event" || typeof entry.name !== "string" || !NAME.test(entry.name)) continue;
+    const inputs = Array.isArray(entry.inputs) ? entry.inputs : [];
+    if (inputs.length > MAX_PARAMS) continue;
+    const params = inputs.map((p) => {
+      const clean = cleanParam(p, 0);
+      return clean ? { ...clean, indexed: (p as { indexed?: unknown })?.indexed === true } : null;
+    });
+    if (params.some((p) => !p)) continue;
+    // At most 3 indexed inputs (4 with an anonymous event): anything else can't be a real event.
+    const indexed = params.filter((p) => p!.indexed).length;
+    const anonymous = entry.anonymous === true;
+    if (indexed > (anonymous ? 4 : 3)) continue;
+    out.push({ type: "event", name: entry.name, anonymous, inputs: params as AbiEvent["inputs"] });
+  }
+  return out;
+}
+
+/** "Transfer(address,address,uint256)": the canonical signature an event's topic is made from. */
+export function eventSignatureOf(event: AbiEvent): string {
+  return `${event.name}(${event.inputs.map((p) => typeText(p as AbiParameter)).join(",")})`;
+}
+
+/** Merges events of several ABIs (one entry per signature, first wins). */
+export function mergeEvents(...lists: (AbiEvent[] | undefined)[]): AbiEvent[] {
+  const seen = new Set<string>();
+  const out: AbiEvent[] = [];
+  for (const event of lists.flatMap((l) => l ?? [])) {
+    const signature = eventSignatureOf(event);
+    if (seen.has(signature)) continue;
+    seen.add(signature);
+    out.push(event);
+  }
+  return out.slice(0, MAX_EVENTS);
 }
 
 function typeText(p: AbiParameter): string {
@@ -143,10 +188,17 @@ function field(param: AbiParameter, index: number, raw: unknown): AbiField {
   return { name: param.name || `arg${index}`, type: typeText(param), value: toAbiValue(param, raw) };
 }
 
-/** Outputs of a read call as named fields. */
+/**
+ * Outputs of a read call as named fields. An unnamed output is called after the function when it is the only one
+ * (`owner()` → "owner"), else after its type and position ("uint256_1").
+ */
 export function outputFields(fn: AbiFunction, result: unknown): AbiField[] {
   const values = fn.outputs.length === 1 ? [result] : Array.isArray(result) ? result : [];
-  return fn.outputs.map((p, i) => field(p, i, values[i]));
+  return fn.outputs.map((p, i) => {
+    const out = field(p, i, values[i]);
+    if (p.name) return out;
+    return { ...out, name: fn.outputs.length === 1 ? fn.name : `${p.type.replace(/\[.*$/, "")}_${i}` };
+  });
 }
 
 /** One answer of the Contract Reader's read API. */
@@ -258,4 +310,31 @@ export function parseArg(param: AbiParameter, input: unknown): ArgResult {
   }
   if (param.type === "string") return { ok: true, value: typeof input === "string" ? input : text };
   return { ok: false };
+}
+
+/** Largest ABI a person may paste (characters). */
+export const MAX_PASTED_ABI = 500_000;
+
+/**
+ * "Paste an ABI yourself": JSON text → the ABI's functions and events, checked like a verified one. Accepts a plain ABI
+ * array or an object with an `abi` field (Hardhat/Foundry artifacts). Runs in the browser; nothing is sent anywhere.
+ */
+export function parsePastedAbi(
+  text: string,
+): { ok: true; abi: ContractAbi } | { ok: false; reason: "size" | "json" | "empty" } {
+  if (text.length > MAX_PASTED_ABI) return { ok: false, reason: "size" };
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text.trim());
+  } catch {
+    return { ok: false, reason: "json" };
+  }
+  const list =
+    parsed && typeof parsed === "object" && !Array.isArray(parsed) && Array.isArray((parsed as { abi?: unknown }).abi)
+      ? (parsed as { abi: unknown[] }).abi
+      : parsed;
+  const functions = cleanFunctions(list);
+  const events = cleanEvents(list);
+  if (functions.length === 0 && events.length === 0) return { ok: false, reason: "empty" };
+  return { ok: true, abi: { name: "", functions, events } };
 }

@@ -31,7 +31,9 @@ export type SavedKind =
   /** F-051 follow-up: a watched wallet's real contacts (address → last seen, ms), for the Watchlist poisoning check. */
   | "peer-contacts"
   /** F-031: a pending transaction's sender and nonce, to tell "replaced" from "dropped" once the network forgets it. */
-  | "pending-tx";
+  | "pending-tx"
+  /** Contract Reader: a contract's Etherscan getsourcecode answer (one call a day per contract at most). */
+  | "contract-etherscan";
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -57,6 +59,7 @@ export const MAX_AGE_MS: Record<SavedKind, number> = {
   /** Contacts are forgotten after 30 days (PEER_DAYS), saved or not. */
   "peer-contacts": 30 * DAY,
   "pending-tx": 7 * DAY,
+  "contract-etherscan": DAY,
 };
 
 /** Deleted this long after the subject was last looked up. */
