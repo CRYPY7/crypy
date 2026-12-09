@@ -97,8 +97,52 @@ export function parseGoPlusLeads(entry: Record<string, unknown>): GoPlusLeads {
   return { lpHolders: list(entry.lp_holders, "address"), pairs: list(entry.dex, "pair") };
 }
 
+/** One of GoPlus's largest holders (task 8): a lead to check on-chain, never shown as a fact without that check. */
+export interface GoPlusHolder {
+  address: string;
+  /** GoPlus's share of the supply (0–1), from its own last index. */
+  percent: number | null;
+  isContract: boolean | null;
+  isLocked: boolean | null;
+  /** GoPlus's name for the address (an exchange, a pool, a locker), cleaned. */
+  tag: string | null;
+}
+
+export interface GoPlusHolderList {
+  holders: GoPlusHolder[];
+  owner: string | null;
+  creator: string | null;
+}
+
+/** Parses GoPlus's top holder list (up to 20). Exported for tests; never trusts field types. */
+export function parseGoPlusHolders(entry: Record<string, unknown>): GoPlusHolderList {
+  const holders = (Array.isArray(entry.holders) ? (entry.holders as Record<string, unknown>[]) : [])
+    .filter((h) => typeof h?.address === "string" && ADDRESS.test(h.address))
+    .slice(0, 20)
+    .map((h) => {
+      const percent = Number(h.percent);
+      return {
+        address: (h.address as string).toLowerCase(),
+        percent:
+          typeof h.percent === "string" && Number.isFinite(percent) && percent >= 0 && percent <= 1 ? percent : null,
+        isContract: flag(h.is_contract),
+        isLocked: flag(h.is_locked),
+        tag: sanitizeTokenText(h.tag, 40) || null,
+      };
+    });
+  const address = (v: unknown) => (typeof v === "string" && ADDRESS.test(v) ? v.toLowerCase() : null);
+  return { holders, owner: address(entry.owner_address), creator: address(entry.creator_address) };
+}
+
 export type GoPlusResult =
-  { status: "ok"; facts: ExternalFacts; leads: GoPlusLeads } | { status: "unavailable" | "not-listed" };
+  | {
+      status: "ok";
+      facts: ExternalFacts;
+      leads: GoPlusLeads;
+      /** Absent in answers saved before task 8. */
+      holders?: GoPlusHolderList;
+    }
+  | { status: "unavailable" | "not-listed" };
 
 /**
  * GoPlus's token report. `priority` decides who goes first when the free plan's pace is used up (goplus-budget.ts);
@@ -118,11 +162,26 @@ export function goPlusToken(
   );
 }
 
+/**
+ * GoPlus's token report with its top holder list (task 8). Answers saved before the list was kept don't have it: those
+ * are asked again once (a normal page-priority call), instead of showing no list for up to an hour.
+ */
+export async function goPlusTokenWithHolders(chainId: number, address: string): Promise<GoPlusResult> {
+  const result = await goPlusToken(chainId, address, "page");
+  if (result.status !== "ok" || result.holders) return result;
+  return goPlusTokenMemo.remember(
+    `${chainId}|${address.toLowerCase()}|holders`,
+    (life) => goPlusTokenRead(life, chainId, address, "page", true),
+    300_000,
+  );
+}
+
 async function goPlusTokenRead(
   life: Life,
   chainId: number,
   address: string,
   priority: GoPlusPriority = "page",
+  needHolders = false,
 ): Promise<GoPlusResult> {
   // S3 (B-005): GoPlus's answers are saved in the database. One up to an hour old is reused without calling GoPlus
   // (also after a restart); when GoPlus is busy or down, one up to a day old fills in. The page shows when GoPlus
@@ -131,7 +190,8 @@ async function goPlusTokenRead(
   // R3: Portfolio's badges reuse an answer up to 6 hours old (the limit for safety data): they check up to 8 tokens per
   // wallet, and asking GoPlus again after an hour queued them behind page checks (16–21 s after a restart).
   const reuseMs = priority === "portfolio" ? GOPLUS_PORTFOLIO_REUSE_MS : GOPLUS_REUSE_MS;
-  if (stored && Date.now() - Date.parse(stored.savedAt) < reuseMs) {
+  const lacksHolders = needHolders && stored?.data.status === "ok" && !stored.data.holders;
+  if (stored && !lacksHolders && Date.now() - Date.parse(stored.savedAt) < reuseMs) {
     life.set({ revalidate: 600, expire: 3600 });
     return stored.data;
   }
@@ -177,6 +237,7 @@ async function goPlusTokenRead(
       status: "ok",
       facts: parseGoPlus(entry, Date.now()),
       leads: parseGoPlusLeads(entry),
+      holders: parseGoPlusHolders(entry),
     };
     void saveResults("goplus-token", address, [{ chain: String(chainId), data: result }]);
     life.set({ revalidate: 3600, expire: 86_400 });

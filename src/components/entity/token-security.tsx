@@ -297,7 +297,16 @@ export async function TokenSecuritySection({
               <Suspense fallback={<div className="h-32 animate-pulse rounded-2xl border bg-muted/40" />}>
                 <DeployerCard chainKey={chainKey} address={address} locale={locale} />
               </Suspense>
-              <TopHoldersCard chainKey={chainKey} address={address} locale={locale} />
+              <TopHoldersCard
+                chainKey={chainKey}
+                address={address}
+                locale={locale}
+                holderCount={report.facts.external?.holders?.count ?? null}
+                owner={report.facts.owner.owner}
+                creator={report.facts.external?.creator ?? null}
+                decimals={report.facts.token.decimals}
+                symbol={report.facts.token.symbol}
+              />
             </>
           )
         }

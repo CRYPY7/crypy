@@ -140,7 +140,8 @@ test("liquidity card: every holder with its lock or control, read on-chain (FLOK
 /** F-065: top holders start on a click and reuse Holder Snapshot (fixed API answers, so no daily snapshot is used). */
 test("top holders: 20 largest with labels, top-10 share without pools", async ({ page }) => {
   test.setTimeout(90_000);
-  const TOKEN = "0x6982508145454Ce325dDbE47a25d4ec3d2311933";
+  // LDO: fewer holders than a snapshot's transfer limit, so the card offers a snapshot (task 8).
+  const TOKEN = "0x5A98FcBEA516Cf06857215779Fd812CA3beF1B32";
   const ID = "0123456789abcdef0123456789abcdef";
   const started: unknown[] = [];
   let polls = 0;
@@ -172,7 +173,7 @@ test("top holders: 20 largest with labels, top-10 share without pools", async ({
           chain: "ethereum",
           block: "21000000",
           status: "done",
-          token: { address: TOKEN.toLowerCase(), name: "Pepe", symbol: "PEPE", decimals: 18 },
+          token: { address: TOKEN.toLowerCase(), name: "Lido DAO", symbol: "LDO", decimals: 18 },
           summary: {
             holders: 4321,
             held: "1",
@@ -197,7 +198,10 @@ test("top holders: 20 largest with labels, top-10 share without pools", async ({
   await expect(card).toContainText("Liquidity pool: Uniswap v2");
   await expect(card).toContainText("Exchange wallet: Binance");
   // Ranks 2–11 (the pool is skipped): 999…990 millionths = 0.99%.
-  await expect(card.getByTestId("top-holders-top10")).toHaveText("Top 10 holders hold 0.99%");
+  await expect(card.getByTestId("top-holders-top10")).toHaveText(
+    "Top 10 hold 1% · excluding pools, burn and lockers: 0.99%",
+  );
+  await expect(card.getByTestId("top-holders-source")).toContainText("Source: CRYPY Holder Snapshot at block 21000000");
   await expect(card).toContainText("4,321 holders");
   // F-127: no unlabelled wallet holds 1% or more in this fixture.
   await expect(card.getByTestId("top-holders-whales")).toContainText("No whales");

@@ -227,3 +227,25 @@ describe("v3 position value", () => {
     expect(positionValue(0n, -1000, 1000, Q96)).toBe(0);
   });
 });
+
+describe("GoPlus top holder list (task 8)", () => {
+  it("keeps valid addresses only, cleans tags and never trusts field types", async () => {
+    const { parseGoPlusHolders } = await import("@/server/security/external");
+    const list = parseGoPlusHolders({
+      holders: [
+        { address: "0x" + "A".repeat(40), percent: "0.25", is_contract: 1, is_locked: 0, tag: "Binance\u202e 8" },
+        { address: "not-an-address", percent: "0.5" },
+        { address: "0x" + "b".repeat(40), percent: "7", is_contract: "x", tag: 5 },
+      ],
+      owner_address: "0x" + "c".repeat(40),
+      creator_address: "",
+    });
+    expect(list.holders).toEqual([
+      { address: "0x" + "a".repeat(40), percent: 0.25, isContract: true, isLocked: false, tag: "Binance 8" },
+      { address: "0x" + "b".repeat(40), percent: null, isContract: null, isLocked: null, tag: null },
+    ]);
+    expect(list.owner).toBe("0x" + "c".repeat(40));
+    expect(list.creator).toBeNull();
+    expect(parseGoPlusHolders({ holders: "nope" }).holders).toEqual([]);
+  });
+});

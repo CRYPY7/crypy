@@ -10,6 +10,7 @@ import {
   activeJobOf,
   existingSnapshot,
   joinSnapshot,
+  knownTooBig,
   snapshotAvailability,
   startSnapshot,
 } from "@/server/holder-snapshot/service";
@@ -35,7 +36,8 @@ const RESOLVE_MS = 20_000;
 /**
  * POST /api/v1/holder-snapshots {chain, token, at?: {time} | {block}} — starts a holder snapshot (or joins the same
  * one someone already ran) and answers {id}. Refusals are answers: "active" (one at a time, with its id), "daily"
- * (plan limit `snapshotsPerDay`), "budget" (Alchemy's daily allowance is used up), "unavailable" (no transfer
+ * (plan limit `snapshotsPerDay`), "too-many" (this token already stopped at the transfer limit; nothing counted),
+ * "budget" (Alchemy's daily allowance is used up), "unavailable" (no transfer
  * history on this network), "future" (that date or block hasn't happened), "busy" (the line is full).
  */
 export async function POST(request: NextRequest) {
@@ -51,6 +53,11 @@ export async function POST(request: NextRequest) {
 
   const availability = snapshotAvailability(chain);
   if (availability !== "ok") return ok({ refused: availability, resetsAt }, { sources: [] });
+
+  // Task 8: a token that already stopped at the transfer limit can't finish now either; nothing is counted.
+  if (!parsed.data.at && (await knownTooBig(chain.key, token))) {
+    return ok({ refused: "too-many" as const }, { sources: [] });
+  }
 
   const access = await requestAccess(request);
   const active = activeJobOf(access.subject);

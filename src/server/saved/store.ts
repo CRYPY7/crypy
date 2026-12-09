@@ -33,7 +33,9 @@ export type SavedKind =
   /** F-031: a pending transaction's sender and nonce, to tell "replaced" from "dropped" once the network forgets it. */
   | "pending-tx"
   /** Contract Reader: a contract's Etherscan getsourcecode answer (one call a day per contract at most). */
-  | "contract-etherscan";
+  | "contract-etherscan"
+  /** Task 8: a token whose Holder Snapshot stopped at the transfer limit (its history only grows). */
+  | "holders-too-big";
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -60,6 +62,7 @@ export const MAX_AGE_MS: Record<SavedKind, number> = {
   "peer-contacts": 30 * DAY,
   "pending-tx": 7 * DAY,
   "contract-etherscan": DAY,
+  "holders-too-big": 90 * DAY,
 };
 
 /** Deleted this long after the subject was last looked up. */

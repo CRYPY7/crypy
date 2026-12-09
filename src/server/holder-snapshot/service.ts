@@ -31,6 +31,7 @@ import { limitedFetch } from "@/server/http/limit";
 import { classifySnapshot } from "@/lib/outcomes/classify";
 import { recordOutcome } from "@/server/outcomes/record";
 import { redactKeys } from "@/server/redact";
+import { readSavedOne, saveResults } from "@/server/saved/store";
 
 /**
  * Holder snapshot jobs (Revenue Phase A, owner decision 2026-12-04).
@@ -329,6 +330,8 @@ async function runJob(job: Job): Promise<void> {
             : error instanceof NotToken
               ? "not-token"
               : "error";
+    // Task 8: the next visitor goes straight to the big-token list, without a snapshot that can't finish.
+    if (job.error === "too-many") rememberTooBig(job.chain, job.token);
     recordOutcome(
       "holder-snapshot",
       job.error === "not-token" || job.error === "too-many"
@@ -446,6 +449,18 @@ async function typesAt(client: PublicClient, addresses: string[], block: bigint)
   }
   return out;
 }
+
+/** Task 8: tokens whose snapshot stopped at the transfer limit (saved, so a restart remembers them). */
+function rememberTooBig(chain: string, token: string) {
+  void saveResults("holders-too-big", token.toLowerCase(), [{ chain, data: { at: Date.now() } }]).catch(() => {});
+}
+
+export async function knownTooBig(chain: string, token: string): Promise<boolean> {
+  return !!(await readSavedOne("holders-too-big", token.toLowerCase(), chain).catch(() => undefined));
+}
+
+/** Exported for the top-holders fallback (task 8): account types at a block, in chunks. */
+export { typesAt };
 
 /** For tests: forget every job. */
 export function resetSnapshots() {
