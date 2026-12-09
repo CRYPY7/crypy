@@ -623,7 +623,7 @@ function Row({
     <li
       className={cn(
         "flex flex-col gap-2 border-t px-1 py-3",
-        // Only a payment that went to a look-alike is tinted; attempts get a one-line chip.
+        // Only a payment that went to a look-alike is tinted; every finding gets a chip and a "Why" expander.
         poisoned && !poisoned.suspicion!.attempt && "rounded-lg bg-critical/8 px-3",
       )}
       data-suspicious={poisoned?.suspicion?.kind}
@@ -664,15 +664,15 @@ function Row({
           </Link>
         </div>
       </div>
-      {poisoned &&
-        (poisoned.suspicion!.attempt ? (
-          <details className="ps-14 text-xs">
-            <summary className="cursor-pointer text-high">{ss.why}</summary>
-            <p className="mt-1 text-muted-foreground">{suspicionText(poisoned, ss)}</p>
-          </details>
-        ) : (
-          <p className="ps-14 text-xs text-critical">{suspicionText(poisoned, ss)}</p>
-        ))}
+      {/* Every finding: a chip in the title and the explanation one click away (the card above sums them up). */}
+      {poisoned && (
+        <details className="ps-14 text-xs">
+          <summary className={cn("cursor-pointer", poisoned.suspicion!.attempt ? "text-high" : "text-critical")}>
+            {ss.why}
+          </summary>
+          <p className="mt-1 text-muted-foreground">{suspicionText(poisoned, ss)}</p>
+        </details>
+      )}
       {ts.length > 1 && !poisoned && (
         <details className="ps-14 text-xs" data-testid="activity-details">
           <summary className="cursor-pointer text-primary">{fill(s.details!, { count: ts.length })}</summary>
