@@ -8600,8 +8600,8 @@
       "dateLabel": "Date and time (UTC)",
       "blockLabel": "Block number",
       "start": "Take snapshot",
-      "starting": "Starting…",
-      "perDay": "{count} snapshots a day on your plan. Each one reads the token's whole transfer history (up to 150,000 transfers).",
+      "starting": "Checking the token's history…",
+      "perDay": "{count} snapshots a day on your plan.",
       "queued": "Waiting for a free slot…",
       "running": "Reading the token's transfer history… {transfers} transfers so far",
       "finishing": "Checking the largest balances against the token…",
@@ -8618,7 +8618,9 @@
         "future": "That date or block hasn't happened yet, or is too recent. Pick an earlier one.",
         "busy": "Many snapshots are running right now. Try again in a few minutes.",
         "network": "Couldn't reach CRYPY. Check your connection and try again.",
-        "lost": "This snapshot is no longer available (it was kept for an hour, or the server restarted). Take it again."
+        "lost": "This snapshot is no longer available (it was kept for an hour, or the server restarted). Take it again.",
+        "cancelled": "This snapshot was cancelled. It wasn't counted.",
+        "pro": "Balances at a past block are part of CRYPY Pro."
       },
       "active": "You already have a snapshot running. Showing it.",
       "title": "{symbol} on {chain} at block {block}",
@@ -8648,8 +8650,7 @@
         "rank": "#",
         "address": "Address",
         "balance": "Balance",
-        "share": "Share",
-        "type": "Type"
+        "share": "Share"
       },
       "types": {
         "wallet": "Wallet",
@@ -8665,7 +8666,6 @@
         "known": "Known contract"
       },
       "correctedMark": "Read from the token (differs from its transfers)",
-      "hideContracts": "Wallets only (hide contracts, pools, lock contracts and burn addresses)",
       "search": "Find an address",
       "showing": "Showing {shown} of {total}",
       "more": "Show more",
@@ -8716,6 +8716,57 @@
         "some": "Whales: {count} unlabelled wallets hold 1% or more each, {share} of the supply together.",
         "none": "No whales: no unlabelled wallet holds 1% or more of the supply.",
         "note": "Exchanges, pools, lock contracts, burn addresses and known contracts are labelled and not counted. A big unknown wallet is only big, not good or bad."
+      },
+      "limitsNote": "Full lists for tokens with up to 150,000 transfers. Bigger tokens get their largest holders instead: free for now, Pro for a past date. Failed or cancelled snapshots aren't counted.",
+      "cancel": "Cancel",
+      "cancelled": "Snapshot cancelled. It wasn't counted.",
+      "progress": "{percent} done · {transfers} of about {estimate} transfers",
+      "progressLabel": "Snapshot progress",
+      "etaMin": "about {min} min left",
+      "etaSoon": "less than a minute left",
+      "resumed": "Carrying on from where the last attempt stopped.",
+      "big": {
+        "title": "Largest holders of {symbol} on {chain}",
+        "pastTitle": "Today's largest holders of {symbol} at block {block}",
+        "why": "This token has too many transfers for a full snapshot, so here are its largest holders instead. Free: no daily snapshot was used.",
+        "pastNote": "These are today's largest holders (GoPlus's list) with their balances at this block. The largest holders on that day may have been different.",
+        "source": "Largest holders (from GoPlus, balances checked on-chain): {count} addresses, list updated {time}, balances read at block {block}.",
+        "topN": "Top {count} hold",
+        "net": "Excluding pools, burn and lockers",
+        "pastWhy": "A full list at a past date needs the token's whole transfer history, and this token has too many transfers. Nothing was counted. CRYPY can read the balances of today's largest holders at block {block} instead; the largest holders on that day may have been different.",
+        "pastButton": "Show their balances at block {block}",
+        "pastLocked": "Balances at a past block",
+        "pastPro": "Pro: reads an archive node and uses one of the day's Holder Snapshots (given back if it can't be read).",
+        "unavailable": "GoPlus has no list of this token's largest holders right now. Try again later, or see the holders on the block explorer."
+      },
+      "filters": {
+        "title": "Filters",
+        "contracts": "Hide contracts",
+        "pools": "Hide pools and lock contracts",
+        "burn": "Hide burn addresses"
+      },
+      "roles": {
+        "owner": "Token owner",
+        "creator": "Token creator"
+      },
+      "airdrop": {
+        "title": "Airdrop list",
+        "intro": "Holders with at least a minimum balance, for an airdrop or a reward list.",
+        "min": "Minimum balance ({symbol})",
+        "exclude": "Leave out contracts, pools, lock contracts, burn addresses and exchange wallets",
+        "count": "{count} addresses hold {amount} together.",
+        "countLoaded": "{count} addresses so far hold {amount} together (in the rows loaded; the export reads the whole list).",
+        "invalid": "Enter a number, like 100 or 0.5.",
+        "export": "Export airdrop CSV",
+        "note": "Check the list before sending anything. CRYPY never sends tokens for you."
+      },
+      "yours": {
+        "title": "Your snapshots",
+        "note": "Kept on CRYPY's server for an hour.",
+        "queued": "Waiting",
+        "running": "Running",
+        "done": "{holders} holders",
+        "failed": "Stopped"
       }
     },
     "portfolioActivity": {

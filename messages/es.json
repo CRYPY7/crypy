@@ -8473,8 +8473,8 @@
       "dateLabel": "Fecha y hora (UTC)",
       "blockLabel": "Número de bloque",
       "start": "Tomar instantánea",
-      "starting": "Iniciando…",
-      "perDay": "{count} instantáneas al día en tu plan. Cada una lee todo el historial de transferencias del token (hasta 150.000 transferencias).",
+      "starting": "Revisando el historial del token…",
+      "perDay": "{count} instantáneas al día con tu plan.",
       "queued": "Esperando un hueco libre…",
       "running": "Leyendo el historial de transferencias del token… {transfers} transferencias por ahora",
       "finishing": "Comprobando los mayores saldos contra el token…",
@@ -8491,7 +8491,9 @@
         "future": "Esa fecha o bloque aún no ha llegado o es demasiado reciente. Elige uno anterior.",
         "busy": "Hay muchas instantáneas en curso. Inténtalo de nuevo en unos minutos.",
         "network": "No se pudo conectar con CRYPY. Revisa tu conexión e inténtalo de nuevo.",
-        "lost": "Esta instantánea ya no está disponible (se guardaba una hora o el servidor se reinició). Tómala de nuevo."
+        "lost": "Esta instantánea ya no está disponible (se guardaba una hora o el servidor se reinició). Tómala de nuevo.",
+        "cancelled": "Esta instantánea se canceló. No se ha contado.",
+        "pro": "Los saldos en un bloque pasado son parte de CRYPY Pro."
       },
       "active": "Ya tienes una instantánea en curso. Se muestra esa.",
       "title": "{symbol} en {chain} en el bloque {block}",
@@ -8521,8 +8523,7 @@
         "rank": "#",
         "address": "Dirección",
         "balance": "Saldo",
-        "share": "Porcentaje",
-        "type": "Tipo"
+        "share": "Porcentaje"
       },
       "types": {
         "wallet": "Wallet",
@@ -8538,7 +8539,6 @@
         "known": "Contrato conocido"
       },
       "correctedMark": "Leído del token (difiere de sus transferencias)",
-      "hideContracts": "Solo wallets (ocultar contratos, pools, contratos de bloqueo y direcciones de quema)",
       "search": "Buscar una dirección",
       "showing": "Mostrando {shown} de {total}",
       "more": "Mostrar más",
@@ -8589,6 +8589,57 @@
         "some": "Ballenas: {count} billeteras sin etiqueta tienen cada una el 1 % o más, en total el {share} del suministro.",
         "none": "Sin ballenas: ninguna billetera sin etiqueta tiene el 1 % o más del suministro.",
         "note": "Los exchanges, pools, contratos de bloqueo, direcciones de quema y contratos conocidos están etiquetados y no se cuentan. Una billetera grande desconocida solo es grande, no buena ni mala."
+      },
+      "limitsNote": "Listas completas para tokens con hasta 150.000 transferencias. Los tokens más grandes muestran sus mayores holders: gratis para ahora, Pro para una fecha pasada. Las instantáneas fallidas o canceladas no cuentan.",
+      "cancel": "Cancelar",
+      "cancelled": "Instantánea cancelada. No se ha contado.",
+      "progress": "{percent} hecho · {transfers} de unas {estimate} transferencias",
+      "progressLabel": "Progreso de la instantánea",
+      "etaMin": "quedan unos {min} min",
+      "etaSoon": "queda menos de un minuto",
+      "resumed": "Continúa desde donde se detuvo el intento anterior.",
+      "big": {
+        "title": "Mayores holders de {symbol} en {chain}",
+        "pastTitle": "Mayores holders actuales de {symbol} en el bloque {block}",
+        "why": "Este token tiene demasiadas transferencias para una instantánea completa, así que aquí están sus mayores holders. Gratis: no se usó ninguna instantánea diaria.",
+        "pastNote": "Estos son los mayores holders de hoy (lista de GoPlus) con sus saldos en este bloque. Los mayores holders de ese día pueden haber sido otros.",
+        "source": "Mayores holders (de GoPlus, saldos comprobados on-chain): {count} direcciones, lista actualizada {time}, saldos leídos en el bloque {block}.",
+        "topN": "Los {count} mayores tienen",
+        "net": "Sin pools, quema ni bloqueos",
+        "pastWhy": "Una lista completa en una fecha pasada necesita todo el historial de transferencias del token, y este token tiene demasiadas. No se ha contado nada. CRYPY puede leer los saldos de los mayores holders de hoy en el bloque {block}; los mayores holders de ese día pueden haber sido otros.",
+        "pastButton": "Ver sus saldos en el bloque {block}",
+        "pastLocked": "Saldos en un bloque pasado",
+        "pastPro": "Pro: lee un nodo de archivo y usa una de las instantáneas del día (se devuelve si no se puede leer).",
+        "unavailable": "GoPlus no tiene ahora una lista de los mayores holders de este token. Inténtalo más tarde o mira los holders en el explorador de bloques."
+      },
+      "filters": {
+        "title": "Filtros",
+        "contracts": "Ocultar contratos",
+        "pools": "Ocultar pools y contratos de bloqueo",
+        "burn": "Ocultar direcciones de quema"
+      },
+      "roles": {
+        "owner": "Propietario del token",
+        "creator": "Creador del token"
+      },
+      "airdrop": {
+        "title": "Lista de airdrop",
+        "intro": "Holders con al menos un saldo mínimo, para un airdrop o una lista de recompensas.",
+        "min": "Saldo mínimo ({symbol})",
+        "exclude": "Excluir contratos, pools, contratos de bloqueo, direcciones de quema y wallets de exchanges",
+        "count": "{count} direcciones tienen {amount} en total.",
+        "countLoaded": "{count} direcciones hasta ahora tienen {amount} en total (en las filas cargadas; la exportación lee la lista completa).",
+        "invalid": "Escribe un número, como 100 o 0.5.",
+        "export": "Exportar CSV de airdrop",
+        "note": "Revisa la lista antes de enviar nada. CRYPY nunca envía tokens por ti."
+      },
+      "yours": {
+        "title": "Tus instantáneas",
+        "note": "Se guardan en el servidor de CRYPY durante una hora.",
+        "queued": "En espera",
+        "running": "En curso",
+        "done": "{holders} holders",
+        "failed": "Detenida"
       }
     },
     "portfolioActivity": {

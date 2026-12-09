@@ -8473,8 +8473,8 @@
       "dateLabel": "Tarih ve saat (UTC)",
       "blockLabel": "Blok numarası",
       "start": "Anlık görüntü al",
-      "starting": "Başlatılıyor…",
-      "perDay": "Planınızda günde {count} anlık görüntü. Her biri token'ın tüm transfer geçmişini okur (en fazla 150.000 transfer).",
+      "starting": "Tokenin geçmişi kontrol ediliyor…",
+      "perDay": "Planınızda günde {count} anlık görüntü.",
       "queued": "Boş bir yer bekleniyor…",
       "running": "Token'ın transfer geçmişi okunuyor… şu ana kadar {transfers} transfer",
       "finishing": "En büyük bakiyeler token'la kontrol ediliyor…",
@@ -8491,7 +8491,9 @@
         "future": "O tarih veya blok henüz gelmedi ya da çok yeni. Daha önceki birini seçin.",
         "busy": "Şu anda çok sayıda anlık görüntü çalışıyor. Birkaç dakika sonra tekrar deneyin.",
         "network": "CRYPY'ye ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
-        "lost": "Bu anlık görüntü artık mevcut değil (bir saat saklanıyordu veya sunucu yeniden başladı). Tekrar alın."
+        "lost": "Bu anlık görüntü artık mevcut değil (bir saat saklanıyordu veya sunucu yeniden başladı). Tekrar alın.",
+        "cancelled": "Bu anlık görüntü iptal edildi. Sayılmadı.",
+        "pro": "Geçmiş bir bloktaki bakiyeler CRYPY Pro'ya dahildir."
       },
       "active": "Zaten çalışan bir anlık görüntünüz var. O gösteriliyor.",
       "title": "{chain} üzerinde {symbol}, blok {block}",
@@ -8521,8 +8523,7 @@
         "rank": "#",
         "address": "Adres",
         "balance": "Bakiye",
-        "share": "Pay",
-        "type": "Tür"
+        "share": "Pay"
       },
       "types": {
         "wallet": "Cüzdan",
@@ -8538,7 +8539,6 @@
         "known": "Bilinen sözleşme"
       },
       "correctedMark": "Token'dan okundu (transferlerinden farklı)",
-      "hideContracts": "Yalnızca cüzdanlar (sözleşmeleri, havuzları, kilit sözleşmelerini ve yakım adreslerini gizle)",
       "search": "Bir adres bul",
       "showing": "{total} içinden {shown} gösteriliyor",
       "more": "Daha fazla göster",
@@ -8589,6 +8589,57 @@
         "some": "Balinalar: etiketsiz {count} cüzdanın her biri %1 veya daha fazlasına sahip, toplam arzın {share} kadarı.",
         "none": "Balina yok: etiketsiz hiçbir cüzdan arzın %1 veya daha fazlasına sahip değil.",
         "note": "Borsalar, havuzlar, kilit sözleşmeleri, yakım adresleri ve bilinen sözleşmeler etiketlenir ve sayılmaz. Büyük bir bilinmeyen cüzdan yalnızca büyüktür; iyi ya da kötü değildir."
+      },
+      "limitsNote": "150.000 transfere kadar olan tokenler için tam liste. Daha büyük tokenlerde en büyük sahipler gösterilir: şimdi için ücretsiz, geçmiş bir tarih için Pro. Başarısız veya iptal edilen anlık görüntüler sayılmaz.",
+      "cancel": "İptal",
+      "cancelled": "Anlık görüntü iptal edildi. Sayılmadı.",
+      "progress": "{percent} tamamlandı · yaklaşık {estimate} transferden {transfers}",
+      "progressLabel": "Anlık görüntü ilerlemesi",
+      "etaMin": "yaklaşık {min} dk kaldı",
+      "etaSoon": "bir dakikadan az kaldı",
+      "resumed": "Önceki denemenin durduğu yerden devam ediliyor.",
+      "big": {
+        "title": "{chain} üzerinde {symbol} en büyük sahipleri",
+        "pastTitle": "{symbol} bugünkü en büyük sahipleri, {block} numaralı blokta",
+        "why": "Bu tokenin tam anlık görüntü için çok fazla transferi var. Bu yüzden en büyük sahipleri gösteriliyor. Ücretsiz: günlük anlık görüntü kullanılmadı.",
+        "pastNote": "Bunlar bugünkü en büyük sahipler (GoPlus listesi) ve bu bloktaki bakiyeleri. O gün en büyük sahipler farklı olabilir.",
+        "source": "En büyük sahipler (GoPlus'tan, bakiyeler zincir üstünde kontrol edildi): {count} adres, liste güncellemesi {time}, bakiyeler {block} numaralı blokta okundu.",
+        "topN": "İlk {count} sahip",
+        "net": "Havuzlar, yakma ve kilitler hariç",
+        "pastWhy": "Geçmiş bir tarihte tam liste için tokenin tüm transfer geçmişi gerekir ve bu tokenin transferi çok fazla. Hiçbir şey sayılmadı. CRYPY bunun yerine bugünkü en büyük sahiplerin {block} numaralı bloktaki bakiyelerini okuyabilir; o gün en büyük sahipler farklı olabilir.",
+        "pastButton": "{block} numaralı bloktaki bakiyelerini göster",
+        "pastLocked": "Geçmiş bir bloktaki bakiyeler",
+        "pastPro": "Pro: bir arşiv düğümünü okur ve günün anlık görüntülerinden birini kullanır (okunamazsa geri verilir).",
+        "unavailable": "GoPlus'ta şu anda bu tokenin en büyük sahiplerinin listesi yok. Daha sonra tekrar deneyin veya sahipleri blok gezgininde görün."
+      },
+      "filters": {
+        "title": "Filtreler",
+        "contracts": "Kontratları gizle",
+        "pools": "Havuzları ve kilit kontratlarını gizle",
+        "burn": "Yakma adreslerini gizle"
+      },
+      "roles": {
+        "owner": "Token sahibi",
+        "creator": "Token oluşturucusu"
+      },
+      "airdrop": {
+        "title": "Airdrop listesi",
+        "intro": "Bir airdrop veya ödül listesi için en az belirli bir bakiyesi olan sahipler.",
+        "min": "En düşük bakiye ({symbol})",
+        "exclude": "Kontratları, havuzları, kilit kontratlarını, yakma adreslerini ve borsa cüzdanlarını dışarıda bırak",
+        "count": "{count} adres toplam {amount} tutuyor.",
+        "countLoaded": "Şimdilik {count} adres toplam {amount} tutuyor (yüklenen satırlarda; dışa aktarma tüm listeyi okur).",
+        "invalid": "100 veya 0.5 gibi bir sayı girin.",
+        "export": "Airdrop CSV dışa aktar",
+        "note": "Bir şey göndermeden önce listeyi kontrol edin. CRYPY asla sizin yerinize token göndermez."
+      },
+      "yours": {
+        "title": "Anlık görüntüleriniz",
+        "note": "CRYPY sunucusunda bir saat saklanır.",
+        "queued": "Bekliyor",
+        "running": "Çalışıyor",
+        "done": "{holders} sahip",
+        "failed": "Durdu"
       }
     },
     "portfolioActivity": {

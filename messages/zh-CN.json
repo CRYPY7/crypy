@@ -8473,8 +8473,8 @@
       "dateLabel": "日期和时间（UTC）",
       "blockLabel": "区块号",
       "start": "生成快照",
-      "starting": "正在开始…",
-      "perDay": "你的方案每天可生成 {count} 次快照。每次都会读取代币的全部转账历史（最多 150,000 笔转账）。",
+      "starting": "正在检查代币历史…",
+      "perDay": "你的套餐每天可做 {count} 次快照。",
       "queued": "正在等待空闲名额…",
       "running": "正在读取代币的转账历史… 已读取 {transfers} 笔转账",
       "finishing": "正在用代币核对最大的余额…",
@@ -8491,7 +8491,9 @@
         "future": "该日期或区块尚未到来，或距离现在太近。请选择更早的时间。",
         "busy": "当前有很多快照正在运行。请几分钟后重试。",
         "network": "无法连接 CRYPY。请检查网络连接后重试。",
-        "lost": "该快照已不可用（仅保留一小时，或服务器已重启）。请重新生成。"
+        "lost": "该快照已不可用（仅保留一小时，或服务器已重启）。请重新生成。",
+        "cancelled": "此快照已取消，未计次。",
+        "pro": "过去区块的余额属于 CRYPY Pro。"
       },
       "active": "你已有一个正在运行的快照，正在显示它。",
       "title": "{chain} 上的 {symbol}，区块 {block}",
@@ -8521,8 +8523,7 @@
         "rank": "#",
         "address": "地址",
         "balance": "余额",
-        "share": "占比",
-        "type": "类型"
+        "share": "占比"
       },
       "types": {
         "wallet": "钱包",
@@ -8538,7 +8539,6 @@
         "known": "已知合约"
       },
       "correctedMark": "从代币读取（与其转账记录不同）",
-      "hideContracts": "仅钱包（隐藏合约、流动性池、锁仓合约和销毁地址）",
       "search": "查找地址",
       "showing": "显示 {shown} / {total}",
       "more": "显示更多",
@@ -8589,6 +8589,57 @@
         "some": "巨鲸:{count} 个无标签钱包各持有 1% 或以上,合计占供应量的 {share}。",
         "none": "没有巨鲸:没有无标签钱包持有供应量的 1% 或以上。",
         "note": "交易所、流动性池、锁仓合约、销毁地址和已知合约都已标注,不计入。大额未知钱包只是体量大,无所谓好坏。"
+      },
+      "limitsNote": "转账不超过 150,000 笔的代币可获得完整名单。更大的代币改为显示最大持有者：当前免费，过去日期需 Pro。失败或取消的快照不计次。",
+      "cancel": "取消",
+      "cancelled": "快照已取消，未计次。",
+      "progress": "已完成 {percent} · 约 {estimate} 笔转账中的 {transfers} 笔",
+      "progressLabel": "快照进度",
+      "etaMin": "约剩 {min} 分钟",
+      "etaSoon": "剩余不到一分钟",
+      "resumed": "从上次中断的地方继续。",
+      "big": {
+        "title": "{symbol} 在 {chain} 上的最大持有者",
+        "pastTitle": "{symbol} 当前最大持有者在区块 {block} 的余额",
+        "why": "此代币的转账过多，完整快照无法处理，因此改为显示其最大持有者。免费：未使用每日快照。",
+        "pastNote": "这些是当前的最大持有者（GoPlus 名单）在此区块的余额。那一天的最大持有者可能不同。",
+        "source": "最大持有者（来自 GoPlus，余额已链上核对）：{count} 个地址，名单更新于 {time}，余额读取于区块 {block}。",
+        "topN": "前 {count} 名持有",
+        "net": "不含资金池、销毁和锁仓",
+        "pastWhy": "过去日期的完整名单需要代币的全部转账历史，而此代币的转账过多。未计次。CRYPY 可以改为读取当前最大持有者在区块 {block} 的余额；那一天的最大持有者可能不同。",
+        "pastButton": "显示他们在区块 {block} 的余额",
+        "pastLocked": "过去区块的余额",
+        "pastPro": "Pro：读取归档节点，并使用当天的一次快照（无法读取时退回）。",
+        "unavailable": "GoPlus 目前没有此代币的最大持有者名单。请稍后再试，或在区块浏览器查看持有者。"
+      },
+      "filters": {
+        "title": "筛选",
+        "contracts": "隐藏合约",
+        "pools": "隐藏资金池和锁仓合约",
+        "burn": "隐藏销毁地址"
+      },
+      "roles": {
+        "owner": "代币所有者",
+        "creator": "代币创建者"
+      },
+      "airdrop": {
+        "title": "空投名单",
+        "intro": "余额不低于最低值的持有者，用于空投或奖励名单。",
+        "min": "最低余额（{symbol}）",
+        "exclude": "排除合约、资金池、锁仓合约、销毁地址和交易所钱包",
+        "count": "{count} 个地址共持有 {amount}。",
+        "countLoaded": "目前 {count} 个地址共持有 {amount}（基于已加载的行；导出会读取完整名单）。",
+        "invalid": "请输入数字，例如 100 或 0.5。",
+        "export": "导出空投 CSV",
+        "note": "发送任何东西之前请先核对名单。CRYPY 从不代你发送代币。"
+      },
+      "yours": {
+        "title": "你的快照",
+        "note": "在 CRYPY 服务器上保留一小时。",
+        "queued": "等待中",
+        "running": "进行中",
+        "done": "{holders} 个持有者",
+        "failed": "已停止"
       }
     },
     "portfolioActivity": {

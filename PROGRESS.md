@@ -300,6 +300,20 @@ Live check: CAKE on BNB Chain showed 9 holders, top 9 at 97.3% (94.5% is the bur
 
 Checks: typecheck, lint, unit (1,498 passed) and build passed. e2e (top-holders: CAKE and USDT live, the switch after a too-many snapshot, the explorer note; token-security, holder-snapshot, plan-limits, foundation) passed.
 
+**Holder Snapshot: estimate first, big tokens, progress, cancel, resume, airdrop list (task 8b, 2026-12-09, branch next-features, local).**
+- Estimate first. Before anything is counted, two small Alchemy reads (the first transfer, and the newest 1,000 transfers before the block) give the transfer count: exact when the history fits in one page, otherwise the recent rate stretched over the token's life (`src/lib/holder-snapshot/estimate.ts`). Rough estimates get 1.5x the 150,000 limit before a token counts as too big. The estimate waits at most 8 s and is cached 10 minutes. An exact "too big" is saved (`holders-too-big`).
+- Small tokens: the full snapshot as before, now with a progress bar and the time left (from the estimate and the read speed), and a Cancel button.
+- Big tokens, "now": GoPlus's list of the largest holders with every balance read on-chain (the task 8 service), labelled "Largest holders (from GoPlus, balances checked on-chain)". Free, no daily snapshot. On BNB Chain USDT it shows within 10 s.
+- Big tokens at a past date: an honest note that a full list isn't possible and nothing was counted, plus, for Pro, "today's largest holders" with their balances at that block from an archive node. That uses one daily snapshot, given back if it can't be read, and the page says the holders on that day may have been different. The estimate number isn't shown for big tokens (a stretched rate can be far off); the note only says it's over the limit.
+- No-charge rules: the estimate refusal, GoPlus "now", failed runs (as before) and cancelled runs are never counted. Only a real snapshot or the Pro archive read uses a daily snapshot.
+- Server job: "Your snapshots" list (GET /api/v1/holder-snapshots, kept an hour); cancel (POST {action:"cancel"}; the job stops when nobody follows it); each page is retried 3 times; a run that stops on an error keeps its progress for 30 minutes, and the next attempt at the same token and block carries on from that page. Finished snapshots are still shared per token and block.
+- Result view: tag chips (exchange, pool, locker, burn, contract or wallet, whale, token owner or creator), share bars, search, three filters (hide contracts / pools and lockers / burn addresses), free top 50 and Pro full list with CSV/Excel/JSON as before, and an airdrop list (minimum balance, leave out non-people, CSV of address and amount; Pro export).
+- The limits moved into a small note under the button. 7 languages.
+
+API cost: about 240 Alchemy compute units per estimate (cached), which saves up to 18,000 units on every big token that used to run 150 pages and fail. GoPlus "now" is free. The Pro past-block list costs one archive multicall.
+
+Checks: typecheck, lint, unit (1,512 passed; new: estimator, mode choice, progress, filters, airdrop math, what is counted, estimate cache, resume) and build passed. CSS 84,408 bytes. e2e passed (218): mocked progress, cancel, past-block note and Pro list, airdrop export; live USDT on BNB Chain now (under 10 s), USDT at block 90,000,000, and a small Ethereum token's full snapshot.
+
 **Still for the owner:** the pause rehearsal and the first real use. (The deployer's leftover 0.0092903 BNB went back to the owner's wallet: `0x8c9f4f950e5bf3ada6a821f803333357386e8b8fbda4ea3aff41f1b8733ca5e0`, block 138206696; the deployer holds 0.) The
 "Mainnet deployments" section of `contracts/token-creator/README.md` (launch plan section 6) is not written here:
 `contracts/` is outside this work.

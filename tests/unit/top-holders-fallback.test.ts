@@ -12,6 +12,9 @@ vi.mock("@/server/holder-snapshot/service", () => ({
   activeJobOf: () => null,
   existingSnapshot: () => null,
   joinSnapshot: () => {},
+  sampleTransfers: async () => null,
+  rememberTooBig: () => {},
+  snapshotsOf: () => [],
   startSnapshot: () => {
     state.started++;
     return "job-1";
@@ -49,6 +52,9 @@ vi.mock("@/server/chains/evm/providers", () => ({
         who === C ? { status: "failure" } : { status: "success", result: who === A ? 100n : who === B ? 400n : 0n },
       ),
   }),
+}));
+vi.mock("@/server/chains/evm/token-details", () => ({
+  evmTokenDetails: async () => new Map([[TOKEN, { name: "Test", symbol: "TST", decimals: 18 }]]),
 }));
 vi.mock("@/server/chains/evm/security/address-labels", () => ({
   addressLabels: async () => new Map([[B, { label: "pool", name: "PancakeSwap v2" }]]),
@@ -156,7 +162,7 @@ describe("top holders: no daily snapshot is used on the fallback (task 8)", () =
     const { POST } = await import("@/app/api/v1/holder-snapshots/route");
     state.tooBig = true;
     const json = await (await POST(post("/api/v1/holder-snapshots", { chain: "bsc", token: TOKEN }))).json();
-    expect(json.data).toEqual({ refused: "too-many" });
+    expect(json.data).toEqual({ refused: "too-many", mode: "big" });
     expect(state.taken).toBe(0);
     expect(state.started).toBe(0);
   });

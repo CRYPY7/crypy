@@ -32,6 +32,8 @@ import { classifySnapshot } from "@/lib/outcomes/classify";
 import { recordOutcome } from "@/server/outcomes/record";
 import { redactKeys } from "@/server/redact";
 import { readSavedOne, saveResults } from "@/server/saved/store";
+import { memoCache } from "@/server/memo";
+import type { TransferSample } from "@/lib/holder-snapshot/estimate";
 
 /**
  * Holder snapshot jobs (Revenue Phase A, owner decision 2026-12-04).
@@ -62,7 +64,7 @@ const KEEP_MS = 60 * 60_000;
 const MAX_JOBS = 200;
 
 export type SnapshotStatus = "queued" | "running" | "done" | "failed";
-export type SnapshotError = "too-many" | "budget" | "unavailable" | "not-token" | "error";
+export type SnapshotError = "too-many" | "budget" | "unavailable" | "not-token" | "cancelled" | "error";
 
 export interface SnapshotToken {
   address: string;
@@ -100,6 +102,15 @@ interface Job {
   charged: Set<string>;
   /** Started as "now" (shared with later "now" requests for a few minutes). */
   now: boolean;
+  /** Estimated transfers up to the block (task 8b), for the progress bar; null when not estimated. */
+  estimate: number | null;
+  /** When the transfer history started being read (after any wait in line). */
+  startedAt: number | null;
+  /** Everyone who asked for it cancelled: the job stops at the next page. */
+  cancelled: boolean;
+  /** Transfers carried over from an earlier attempt of the same snapshot that stopped on an error. */
+  carried: number;
+  symbol: string | null;
   createdAt: number;
   finishedAt: number | null;
 }
@@ -108,6 +119,29 @@ const holder = globalThis as unknown as { __crypyHolderSnapshots?: Map<string, J
 const jobs = (holder.__crypyHolderSnapshots ??= new Map<string, Job>());
 
 export class SnapshotBusy extends Error {}
+
+/**
+ * Where a snapshot that stopped on an error (a provider failure or the daily allowance) had got to (task 8b): the
+ * balances so far and the next page. A new attempt at the same token and block carries on from here instead of reading
+ * the history again. Kept 30 minutes.
+ */
+interface PartialRun {
+  balances: Map<string, bigint>;
+  growth: HolderGrowth;
+  pageKey: string;
+  pages: number;
+  transfers: number;
+  savedAt: number;
+}
+const RESUME_MS = 30 * 60_000;
+const partialHolder = globalThis as unknown as { __crypyHolderPartials?: Map<string, PartialRun> };
+const partials = (partialHolder.__crypyHolderPartials ??= new Map<string, PartialRun>());
+
+function takePartial(key: string): PartialRun | null {
+  const found = partials.get(key);
+  partials.delete(key);
+  return found && Date.now() - found.savedAt < RESUME_MS ? found : null;
+}
 
 function prune(now = Date.now()) {
   for (const [id, job] of jobs) if (job.finishedAt !== null && now - job.finishedAt > KEEP_MS) jobs.delete(id);
@@ -165,7 +199,7 @@ export function startSnapshot(
   chain: ChainConfig,
   token: string,
   block: bigint,
-  options: { now: boolean; charged: boolean },
+  options: { now: boolean; charged: boolean; estimate?: number | null },
 ): string {
   prune();
   const key = `${chain.key}:${token.toLowerCase()}:${block}`;
@@ -186,6 +220,11 @@ export function startSnapshot(
     viewers: new Set([subject]),
     charged: new Set(options.charged ? [subject] : []),
     now: options.now,
+    estimate: options.estimate ?? null,
+    startedAt: null,
+    cancelled: false,
+    carried: 0,
+    symbol: null,
     createdAt: Date.now(),
     finishedAt: null,
   };
@@ -211,6 +250,57 @@ export function claimRefund(job: Job, subject: string): boolean {
   return true;
 }
 
+/**
+ * Cancels a person's waiting or running snapshot (task 8b). They stop seeing it; when nobody else is following it, the
+ * job stops at its next page. Returns true when the person's daily snapshot should be given back (once): a cancelled
+ * run is never charged.
+ */
+export function cancelSnapshot(job: Job, subject: string): boolean {
+  if (job.status !== "queued" && job.status !== "running") return false;
+  job.viewers.delete(subject);
+  if (job.viewers.size === 0) {
+    job.cancelled = true;
+    if (job.status === "queued") {
+      job.status = "failed";
+      job.error = "cancelled";
+      job.finishedAt = Date.now();
+    }
+  }
+  if (!job.charged.has(subject)) return false;
+  job.charged.delete(subject);
+  return true;
+}
+
+export interface SnapshotListItem {
+  id: string;
+  chain: string;
+  token: string;
+  symbol: string | null;
+  block: string;
+  status: SnapshotStatus;
+  holders: number | null;
+  createdAt: number;
+}
+
+/** The person's snapshots kept in memory (task 8b, "Your snapshots"), newest first. */
+export function snapshotsOf(subject: string): SnapshotListItem[] {
+  prune();
+  return [...jobs.values()]
+    .filter((job) => job.viewers.has(subject) && job.error !== "cancelled")
+    .sort((a, b) => b.createdAt - a.createdAt)
+    .slice(0, 10)
+    .map((job) => ({
+      id: job.id,
+      chain: job.chain,
+      token: job.token,
+      symbol: job.result?.token.symbol ?? job.symbol,
+      block: job.block.toString(),
+      status: job.status,
+      holders: job.result?.summary.holders ?? null,
+      createdAt: job.createdAt,
+    }));
+}
+
 export type SnapshotJob = Job;
 
 function pump() {
@@ -223,6 +313,7 @@ function pump() {
 }
 
 class TooMany extends Error {}
+class Cancelled extends Error {}
 class NotToken extends Error {}
 class Unavailable extends Error {}
 
@@ -249,13 +340,39 @@ async function runJob(job: Job): Promise<void> {
         : Promise.resolve(null),
     ]);
     if (!details) throw new NotToken();
-    const balances = new Map<string, bigint>();
+    job.symbol = details.symbol;
+    // Task 8b: carry on from an earlier attempt that stopped on an error, if there is one.
+    const resume = takePartial(job.key);
+    const balances = resume?.balances ?? new Map<string, bigint>();
     // The replay also counts holders day by day (F-067): the same pass, no extra reads.
-    const growth = new HolderGrowth(balances);
-    let pageKey: string | undefined;
+    const growth = resume?.growth ?? new HolderGrowth(balances);
+    let pageKey: string | undefined = resume?.pageKey;
+    if (resume) {
+      job.pages = resume.pages;
+      job.transfers = resume.transfers;
+      job.carried = resume.transfers;
+    }
+    job.startedAt = Date.now();
     do {
+      if (job.cancelled) throw new Cancelled();
       if (job.pages >= MAX_PAGES) throw new TooMany();
-      const page = await transfersPage(provider, job.token, job.block, pageKey);
+      let page: Awaited<ReturnType<typeof transfersPage>>;
+      try {
+        page = await pageWithRetry(provider, job.token, job.block, pageKey);
+      } catch (error) {
+        // Keep what was read, so the next attempt at this snapshot doesn't start over.
+        if (pageKey) {
+          partials.set(job.key, {
+            balances,
+            growth,
+            pageKey,
+            pages: job.pages,
+            transfers: job.transfers,
+            savedAt: Date.now(),
+          });
+        }
+        throw error;
+      }
       growth.apply(page.transfers);
       job.pages++;
       job.transfers += page.transfers.length;
@@ -329,12 +446,14 @@ async function runJob(job: Job): Promise<void> {
             ? "unavailable"
             : error instanceof NotToken
               ? "not-token"
-              : "error";
+              : error instanceof Cancelled
+                ? "cancelled"
+                : "error";
     // Task 8: the next visitor goes straight to the big-token list, without a snapshot that can't finish.
     if (job.error === "too-many") rememberTooBig(job.chain, job.token);
     recordOutcome(
       "holder-snapshot",
-      job.error === "not-token" || job.error === "too-many"
+      job.error === "not-token" || job.error === "too-many" || job.error === "cancelled"
         ? { outcome: "full", reasons: [] }
         : { outcome: job.error === "error" ? "error" : "partial", reasons: [job.error] },
       Date.now() - job.createdAt,
@@ -346,6 +465,18 @@ async function runJob(job: Job): Promise<void> {
     }
   } finally {
     job.finishedAt = Date.now();
+  }
+}
+
+/** Tries a page up to 3 times (a short wait between), except when the allowance is used up. */
+async function pageWithRetry(provider: Provider, token: string, block: bigint, pageKey: string | undefined) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await transfersPage(provider, token, block, pageKey);
+    } catch (error) {
+      if (attempt >= 3 || error instanceof BudgetExhaustedError) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 1_000 * attempt));
+    }
   }
 }
 
@@ -450,8 +581,104 @@ async function typesAt(client: PublicClient, addresses: string[], block: bigint)
   return out;
 }
 
+const estimates = memoCache<TransferSample | null>(500);
+
+/**
+ * Task 8b: a quick look at a token's transfer history before a snapshot starts, in two small reads (its first transfer,
+ * and the newest page before the block). See `estimateTransfers` for how the count is worked out. Kept 10 minutes;
+ * null when the history can't be read now (the snapshot then runs as before).
+ */
+export function sampleTransfers(chain: ChainConfig, token: string, block: bigint): Promise<TransferSample | null> {
+  return estimates.remember(
+    `${chain.key}|${token.toLowerCase()}|${block}`,
+    async (life) => {
+      const provider = alchemyProvider(chain);
+      if (!provider || budgetExhausted(provider)) {
+        life.set({ revalidate: 0 });
+        return null;
+      }
+      try {
+        const [first, newest] = await Promise.all([
+          transfersRaw(provider, token, block, { order: "asc", maxCount: 1 }),
+          transfersRaw(provider, token, block, { order: "desc", maxCount: PAGE_SIZE }),
+        ]);
+        return sampleFrom(first, newest);
+      } catch {
+        life.set({ revalidate: 0 });
+        return null;
+      }
+    },
+    10 * 60_000,
+  );
+}
+
+/** The sample from the two reads (exported for tests). */
+export function sampleFrom(
+  first: { transfers: { block: bigint | null }[] },
+  newest: { transfers: { block: bigint | null }[]; pageKey?: string },
+): TransferSample {
+  const blocks = newest.transfers.map((t) => t.block).filter((b): b is bigint => b !== null);
+  return {
+    firstBlock: first.transfers[0]?.block ?? null,
+    count: newest.transfers.length,
+    oldestBlock: blocks.length ? blocks.reduce((a, b) => (b < a ? b : a)) : null,
+    more: !!newest.pageKey,
+  };
+}
+
+async function transfersRaw(
+  provider: Provider,
+  token: string,
+  block: bigint,
+  options: { order: "asc" | "desc"; maxCount: number },
+): Promise<{ transfers: { block: bigint | null }[]; pageKey?: string }> {
+  const method = "alchemy_getAssetTransfers";
+  if (budgetExhausted(provider)) throw new BudgetExhaustedError(provider.name);
+  await waitForAlchemy(alchemyUnits(method), PAGE_WAIT_MS);
+  recordUsage(provider, method);
+  const response = await limitedFetch(provider.url, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method,
+      params: [
+        {
+          fromBlock: "0x0",
+          toBlock: `0x${block.toString(16)}`,
+          contractAddresses: [token],
+          category: ["erc20"],
+          order: options.order,
+          excludeZeroValue: true,
+          maxCount: `0x${options.maxCount.toString(16)}`,
+        },
+      ],
+    }),
+    signal: AbortSignal.timeout(PAGE_TIMEOUT_MS),
+    cache: "no-store",
+  });
+  if (!response.ok) {
+    if (response.status === 429) noteAlchemyLimited();
+    discardBody(response);
+    throw new Error(`Transfers provider responded ${response.status}`);
+  }
+  const json = (await response.json()) as { result?: { transfers?: unknown[]; pageKey?: string }; error?: unknown };
+  if (json.error || !json.result) throw new Error("Transfers provider error");
+  return {
+    transfers: (json.result.transfers ?? []).map((raw) => ({ block: blockOf(raw) })),
+    pageKey: json.result.pageKey || undefined,
+  };
+}
+
+/** The block number of a transfer in Alchemy's answer (untrusted). */
+export function blockOf(raw: unknown): bigint | null {
+  const value = (raw as { blockNum?: unknown } | null)?.blockNum;
+  return typeof value === "string" && /^0x[0-9a-fA-F]{1,16}$/.test(value) ? BigInt(value) : null;
+}
+
 /** Task 8: tokens whose snapshot stopped at the transfer limit (saved, so a restart remembers them). */
-function rememberTooBig(chain: string, token: string) {
+export function rememberTooBig(chain: string, token: string) {
   void saveResults("holders-too-big", token.toLowerCase(), [{ chain, data: { at: Date.now() } }]).catch(() => {});
 }
 
@@ -465,4 +692,5 @@ export { typesAt };
 /** For tests: forget every job. */
 export function resetSnapshots() {
   jobs.clear();
+  partials.clear();
 }

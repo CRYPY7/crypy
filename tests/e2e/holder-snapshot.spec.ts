@@ -77,6 +77,7 @@ test.describe("as Pro (exports are Pro only)", () => {
     let polls = 0;
     let unlocked = false;
     await page.route("**/api/v1/holder-snapshots", async (route) => {
+      if (route.request().method() === "GET") return route.fulfill({ json: { ok: true, data: { snapshots: [] } } });
       started.push(route.request().postDataJSON());
       await route.fulfill({ json: { ok: true, data: { id: ID, shared: false }, meta: { sources: [] } } });
     });
@@ -114,9 +115,9 @@ test.describe("as Pro (exports are Pro only)", () => {
     await expect(page.getByTestId("snapshot-charts-locked")).toContainText("Holder charts");
     await expect(page.getByTestId("snapshot-charts")).toHaveCount(0);
 
-    await page.getByLabel("Wallets only (hide contracts, pools, lock contracts and burn addresses)").check();
+    await page.getByLabel("Hide pools and lock contracts").check();
     await expect(result.getByTestId("holder-row")).toHaveCount(49);
-    await page.getByLabel("Wallets only (hide contracts, pools, lock contracts and burn addresses)").uncheck();
+    await page.getByLabel("Hide pools and lock contracts").uncheck();
 
     await page.getByTestId("snapshot-unlock").click();
     await expect(page.getByTestId("snapshot-locked")).toHaveCount(0);
@@ -128,8 +129,15 @@ test.describe("as Pro (exports are Pro only)", () => {
     await page.getByRole("button", { name: "Show more" }).click();
     await expect(result.getByTestId("holder-row")).toHaveCount(120);
 
+    // Task 8b: the airdrop helper (people at or above a minimum balance), exported as address and amount.
+    await page.getByTestId("airdrop-min").fill("900");
+    await expect(page.getByTestId("airdrop-count")).toHaveText("100 addresses hold 94,950 PEPE together.");
+    const airdrop = page.waitForEvent("download");
+    await page.getByTestId("airdrop-export").click();
+    expect((await airdrop).suggestedFilename()).toBe("crypy-airdrop-PEPE-ethereum-21000000.csv");
+
     const download = page.waitForEvent("download");
-    await page.getByRole("button", { name: "CSV" }).click();
+    await page.getByRole("button", { name: "CSV", exact: true }).click();
     const file = await download;
     expect(file.suggestedFilename()).toBe("crypy-holders-PEPE-ethereum-21000000.csv");
   });
@@ -166,4 +174,115 @@ test("Holder Snapshot checks the address and explains a refusal", async ({ page 
   await expect(page.getByTestId("holder-snapshot").getByRole("alert")).toContainText(
     "You've used today's 2 snapshots. More from 00:00 UTC",
   );
+});
+
+test.describe("task 8b: progress, cancel, and tokens too big for a full list", () => {
+  test.use(asPlan("pro"));
+
+  test("a running snapshot shows its progress and time left, and can be cancelled without being counted", async ({
+    page,
+  }) => {
+    const actions: unknown[] = [];
+    await page.route("**/api/v1/holder-snapshots", (route) =>
+      route.request().method() === "GET"
+        ? route.fulfill({ json: { ok: true, data: { snapshots: [] } } })
+        : route.fulfill({ json: { ok: true, data: { id: ID, shared: false }, meta: { sources: [] } } }),
+    );
+    await page.route(`**/api/v1/holder-snapshots/${ID}*`, (route) => {
+      if (route.request().method() === "POST") {
+        actions.push(route.request().postDataJSON());
+        return route.fulfill({ json: { ok: true, data: { cancelled: true } } });
+      }
+      return route.fulfill({
+        json: {
+          ok: true,
+          data: {
+            id: ID,
+            status: "running",
+            transfers: 10_000,
+            pages: 10,
+            estimate: 40_000,
+            startedAt: 1_000_000,
+            now: 1_010_000,
+            carried: 0,
+          },
+        },
+      });
+    });
+    await page.goto(`/en/tools/holder-snapshot?chain=ethereum&token=${TOKEN}`);
+    await expect(page.getByTestId("snapshot-limits")).toContainText("Failed or cancelled snapshots aren't counted.");
+    await page.getByTestId("snapshot-start").click();
+    const progress = page.getByTestId("snapshot-progress");
+    await expect(progress.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "25");
+    await expect(progress).toContainText("25% done · 10,000 of about 40,000 transfers · less than a minute left");
+    await page.getByTestId("snapshot-cancel").click();
+    await expect(page.getByText("Snapshot cancelled. It wasn't counted.")).toBeVisible();
+    expect(actions).toEqual([{ action: "cancel" }]);
+  });
+
+  test("a big token at a past block gets an honest note, and Pro can read today's largest holders there", async ({
+    page,
+  }) => {
+    const asked: unknown[] = [];
+    await page.route("**/api/v1/holder-snapshots", (route) =>
+      route.request().method() === "GET"
+        ? route.fulfill({ json: { ok: true, data: { snapshots: [] } } })
+        : route.fulfill({
+            json: {
+              ok: true,
+              data: { refused: "too-many", mode: "big", block: "20000000", estimate: 2_400_000 },
+            },
+          }),
+    );
+    await page.route("**/api/v1/token-holders", (route) => {
+      asked.push(route.request().postDataJSON());
+      return route.fulfill({
+        json: {
+          ok: true,
+          data: {
+            status: "ok",
+            source: "goplus",
+            listedAt: Date.parse("2026-12-09T00:00:00Z"),
+            block: "20000000",
+            holderCount: 400_000,
+            supply: String(10n ** 24n),
+            token: { symbol: "PEPE", name: "Pepe", decimals: 18 },
+            rows: rows(0, 10).map((r) => ({ ...r, role: r.rank === 2 ? "owner" : null, checked: true })),
+          },
+        },
+      });
+    });
+    await page.goto(`/en/tools/holder-snapshot?chain=ethereum&token=${TOKEN}`);
+    await page.getByLabel("A block number").check();
+    await page.getByLabel("Block number", { exact: true }).fill("20000000");
+    await page.getByTestId("snapshot-start").click();
+    await expect(page.getByTestId("snapshot-past")).toContainText(
+      "this token has too many transfers. Nothing was counted.",
+    );
+    await page.getByTestId("snapshot-leaders").click();
+    const result = page.getByTestId("holder-snapshot-result");
+    await expect(result).toContainText("Today's largest holders of PEPE at block 20,000,000");
+    await expect(page.getByTestId("snapshot-big")).toContainText("may have been different");
+    await expect(result.getByTestId("holder-row")).toHaveCount(10);
+    await expect(result).toContainText("Token owner");
+    await expect(page.getByTestId("snapshot-locked")).toHaveCount(0);
+    expect(asked).toEqual([{ chain: "ethereum", token: TOKEN, block: "20000000" }]);
+  });
+});
+
+test("visitors see the past-block list as Pro, without spending anything", async ({ page }) => {
+  await page.route("**/api/v1/holder-snapshots", (route) =>
+    route.request().method() === "GET"
+      ? route.fulfill({ json: { ok: true, data: { snapshots: [] } } })
+      : route.fulfill({
+          json: { ok: true, data: { refused: "too-many", mode: "big", block: "20000000", estimate: null } },
+        }),
+  );
+  await page.goto(`/en/tools/holder-snapshot?chain=ethereum&token=${TOKEN}`);
+  await page.getByLabel("A block number").check();
+  await page.getByLabel("Block number", { exact: true }).fill("20000000");
+  await page.getByTestId("snapshot-start").click();
+  await expect(page.getByTestId("snapshot-past")).toContainText("too many transfers. Nothing was counted.");
+  await expect(page.getByTestId("snapshot-leaders")).toHaveCount(0);
+  await expect(page.getByTestId("snapshot-past").getByRole("link", { name: /Balances at a past block/ })).toBeVisible();
 });

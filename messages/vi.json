@@ -8473,8 +8473,8 @@
       "dateLabel": "Ngày giờ (UTC)",
       "blockLabel": "Số block",
       "start": "Chụp ảnh",
-      "starting": "Đang bắt đầu…",
-      "perDay": "{count} ảnh chụp mỗi ngày với gói của bạn. Mỗi lần đọc toàn bộ lịch sử chuyển khoản của token (tối đa 150.000 giao dịch).",
+      "starting": "Đang kiểm tra lịch sử token…",
+      "perDay": "{count} snapshot mỗi ngày với gói của bạn.",
       "queued": "Đang chờ chỗ trống…",
       "running": "Đang đọc lịch sử chuyển khoản của token… đã có {transfers} giao dịch",
       "finishing": "Đang đối chiếu các số dư lớn nhất với token…",
@@ -8491,7 +8491,9 @@
         "future": "Ngày hoặc block đó chưa đến hoặc quá gần hiện tại. Hãy chọn thời điểm sớm hơn.",
         "busy": "Hiện có nhiều ảnh chụp đang chạy. Hãy thử lại sau vài phút.",
         "network": "Không thể kết nối CRYPY. Kiểm tra kết nối và thử lại.",
-        "lost": "Ảnh chụp này không còn nữa (chỉ được giữ một giờ, hoặc máy chủ đã khởi động lại). Hãy chụp lại."
+        "lost": "Ảnh chụp này không còn nữa (chỉ được giữ một giờ, hoặc máy chủ đã khởi động lại). Hãy chụp lại.",
+        "cancelled": "Snapshot này đã bị hủy. Không bị tính.",
+        "pro": "Số dư tại một block trong quá khứ thuộc CRYPY Pro."
       },
       "active": "Bạn đã có một ảnh chụp đang chạy. Đang hiển thị nó.",
       "title": "{symbol} trên {chain} tại block {block}",
@@ -8521,8 +8523,7 @@
         "rank": "#",
         "address": "Địa chỉ",
         "balance": "Số dư",
-        "share": "Tỷ lệ",
-        "type": "Loại"
+        "share": "Tỷ lệ"
       },
       "types": {
         "wallet": "Ví",
@@ -8538,7 +8539,6 @@
         "known": "Hợp đồng đã biết"
       },
       "correctedMark": "Đọc từ token (khác với lịch sử chuyển)",
-      "hideContracts": "Chỉ ví (ẩn hợp đồng, pool, hợp đồng khóa và địa chỉ đốt)",
       "search": "Tìm một địa chỉ",
       "showing": "Đang hiển thị {shown} / {total}",
       "more": "Xem thêm",
@@ -8589,6 +8589,57 @@
         "some": "Cá voi: {count} ví không nhãn, mỗi ví giữ từ 1% trở lên, cộng lại {share} tổng cung.",
         "none": "Không có cá voi: không ví không nhãn nào giữ từ 1% tổng cung trở lên.",
         "note": "Sàn giao dịch, pool, hợp đồng khóa, địa chỉ đốt và hợp đồng đã biết được gắn nhãn và không được tính. Một ví lớn chưa rõ chỉ là lớn, không tốt cũng không xấu."
+      },
+      "limitsNote": "Danh sách đầy đủ cho token có tới 150.000 giao dịch chuyển. Token lớn hơn sẽ hiện các holder lớn nhất: miễn phí cho hiện tại, Pro cho một ngày trong quá khứ. Snapshot lỗi hoặc bị hủy không bị tính.",
+      "cancel": "Hủy",
+      "cancelled": "Đã hủy snapshot. Không bị tính.",
+      "progress": "Xong {percent} · {transfers} trên khoảng {estimate} giao dịch chuyển",
+      "progressLabel": "Tiến độ snapshot",
+      "etaMin": "còn khoảng {min} phút",
+      "etaSoon": "còn chưa tới một phút",
+      "resumed": "Tiếp tục từ chỗ lần thử trước dừng lại.",
+      "big": {
+        "title": "Holder lớn nhất của {symbol} trên {chain}",
+        "pastTitle": "Holder lớn nhất hôm nay của {symbol} tại block {block}",
+        "why": "Token này có quá nhiều giao dịch chuyển cho một snapshot đầy đủ, nên đây là các holder lớn nhất của nó. Miễn phí: không dùng snapshot nào trong ngày.",
+        "pastNote": "Đây là các holder lớn nhất hôm nay (danh sách của GoPlus) với số dư tại block này. Các holder lớn nhất vào ngày đó có thể đã khác.",
+        "source": "Holder lớn nhất (từ GoPlus, số dư đã kiểm tra on-chain): {count} địa chỉ, danh sách cập nhật {time}, số dư đọc tại block {block}.",
+        "topN": "Top {count} nắm giữ",
+        "net": "Không tính pool, đốt và khóa",
+        "pastWhy": "Danh sách đầy đủ tại một ngày trong quá khứ cần toàn bộ lịch sử chuyển của token, và token này có quá nhiều. Không có gì bị tính. CRYPY có thể đọc số dư của các holder lớn nhất hôm nay tại block {block}; các holder lớn nhất vào ngày đó có thể đã khác.",
+        "pastButton": "Xem số dư của họ tại block {block}",
+        "pastLocked": "Số dư tại một block trong quá khứ",
+        "pastPro": "Pro: đọc một node lưu trữ và dùng một trong các snapshot của ngày (được trả lại nếu không đọc được).",
+        "unavailable": "Hiện GoPlus chưa có danh sách holder lớn nhất của token này. Hãy thử lại sau hoặc xem holder trên trình khám phá block."
+      },
+      "filters": {
+        "title": "Bộ lọc",
+        "contracts": "Ẩn hợp đồng",
+        "pools": "Ẩn pool và hợp đồng khóa",
+        "burn": "Ẩn địa chỉ đốt"
+      },
+      "roles": {
+        "owner": "Chủ sở hữu token",
+        "creator": "Người tạo token"
+      },
+      "airdrop": {
+        "title": "Danh sách airdrop",
+        "intro": "Các holder có ít nhất một số dư tối thiểu, cho một đợt airdrop hoặc danh sách thưởng.",
+        "min": "Số dư tối thiểu ({symbol})",
+        "exclude": "Bỏ qua hợp đồng, pool, hợp đồng khóa, địa chỉ đốt và ví sàn",
+        "count": "{count} địa chỉ nắm giữ tổng cộng {amount}.",
+        "countLoaded": "Hiện có {count} địa chỉ nắm giữ tổng cộng {amount} (trong các hàng đã tải; bản xuất đọc toàn bộ danh sách).",
+        "invalid": "Nhập một số, ví dụ 100 hoặc 0.5.",
+        "export": "Xuất CSV airdrop",
+        "note": "Hãy kiểm tra danh sách trước khi gửi bất cứ thứ gì. CRYPY không bao giờ gửi token thay bạn."
+      },
+      "yours": {
+        "title": "Snapshot của bạn",
+        "note": "Được giữ trên máy chủ CRYPY trong một giờ.",
+        "queued": "Đang chờ",
+        "running": "Đang chạy",
+        "done": "{holders} holder",
+        "failed": "Đã dừng"
       }
     },
     "portfolioActivity": {
