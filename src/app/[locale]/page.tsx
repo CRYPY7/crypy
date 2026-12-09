@@ -76,6 +76,7 @@ export default async function HomePage() {
   const faq = t.raw("home.faq.items") as { q: string; a: string }[];
   const fees = TOKEN_CREATOR_FEES.bsc;
   const factoryLive = tcToolStatus("factory") === "live";
+  const count = new Intl.NumberFormat(locale);
   const usd = (cents: number) =>
     new Intl.NumberFormat(locale, { style: "currency", currency: "USD", minimumFractionDigits: 2 }).format(cents / 100);
 
@@ -334,19 +335,24 @@ export default async function HomePage() {
             showLess: t("home.allTools.showLess"),
           }}
         />
-        {/* Task 9: every tool, by category, as plain links (the cards above show 12 until expanded). */}
+        {/* Task 9: every tool, by category, as plain links (the cards above show 12 until expanded). Balanced
+            columns (as many 15rem columns as fit: 3 on desktop, 2 on tablet, 1 on phone), one tool per line. Inline
+            column styles keep the shared CSS within its budget. */}
         <nav
           aria-label={t("home.allTools.byCategory")}
           data-testid="tools-by-category"
-          className="mt-8 grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-8 text-sm"
+          style={{ columnWidth: "15rem", columnGap: "2rem" }}
         >
           {categories.map((category) => {
             const inCategory = tools.filter((tool) => tool.category === category.id && tool.status !== "soon");
             if (inCategory.length === 0) return null;
             return (
-              <div key={category.id}>
-                <h3 className="font-sans font-semibold">{category.label}</h3>
-                <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-muted-foreground">
+              <div key={category.id} className="pb-6" style={{ breakInside: "avoid" }}>
+                <h3 className="font-sans text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                  {category.label} · {count.format(inCategory.length)}
+                </h3>
+                <ul className="mt-2 flex flex-col gap-1.5 text-muted-foreground">
                   {inCategory.map((tool) => (
                     <li key={tool.id}>
                       <Link prefetch={false} href={tool.href} className="hover:text-foreground">
