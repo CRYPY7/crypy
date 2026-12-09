@@ -16,11 +16,19 @@ import {
 
 export const MAX_FUNCTIONS = 400;
 export const MAX_EVENTS = 200;
+export const MAX_ERRORS = 100;
 const MAX_PARAMS = 32;
 const MAX_DEPTH = 4;
 const NAME = /^[A-Za-z_$][A-Za-z0-9_$]{0,63}$/;
 const TYPE =
   /^(?:address|bool|string|bytes(?:[1-9]|[12][0-9]|3[0-2])?|u?int(?:8|16|24|32|40|48|56|64|72|80|88|96|104|112|120|128|136|144|152|160|168|176|184|192|200|208|216|224|232|240|248|256)?|tuple)(?:\[\d{0,6}\])*$/;
+
+/** A custom error entry (`error NotOwner(address caller)`). */
+export interface AbiError {
+  type: "error";
+  name: string;
+  inputs: AbiParameter[];
+}
 
 export interface ContractAbi {
   /** Contract name from the verified source (compilation target). */
@@ -28,6 +36,8 @@ export interface ContractAbi {
   functions: AbiFunction[];
   /** The contract's events (for the Events tab); absent where only functions were kept. */
   events?: AbiEvent[];
+  /** The contract's custom errors (to explain a failed test of a write); absent where only functions were kept. */
+  errors?: AbiError[];
 }
 
 function cleanParam(raw: unknown, depth: number): AbiParameter | null {
@@ -92,6 +102,35 @@ export function cleanEvents(raw: unknown): AbiEvent[] {
     out.push({ type: "event", name: entry.name, anonymous, inputs: params as AbiEvent["inputs"] });
   }
   return out;
+}
+
+/** Keeps the custom error entries of an ABI that are well-formed (at most MAX_ERRORS); anything else is dropped. */
+export function cleanErrors(raw: unknown): AbiError[] {
+  if (!Array.isArray(raw)) return [];
+  const out: AbiError[] = [];
+  for (const entry of raw.slice(0, 2_000) as Record<string, unknown>[]) {
+    if (out.length >= MAX_ERRORS) break;
+    if (!entry || entry.type !== "error" || typeof entry.name !== "string" || !NAME.test(entry.name)) continue;
+    const inputs = Array.isArray(entry.inputs) ? entry.inputs : [];
+    if (inputs.length > MAX_PARAMS) continue;
+    const params = inputs.map((p) => cleanParam(p, 0));
+    if (params.some((p) => !p)) continue;
+    out.push({ type: "error", name: entry.name, inputs: params as AbiParameter[] });
+  }
+  return out;
+}
+
+/** Merges custom errors of several ABIs (one entry per signature, first wins). */
+export function mergeErrors(...lists: (AbiError[] | undefined)[]): AbiError[] {
+  const seen = new Set<string>();
+  const out: AbiError[] = [];
+  for (const error of lists.flatMap((l) => l ?? [])) {
+    const signature = `${error.name}(${error.inputs.map((p: AbiParameter) => typeText(p as AbiParameter)).join(",")})`;
+    if (seen.has(signature)) continue;
+    seen.add(signature);
+    out.push(error);
+  }
+  return out.slice(0, MAX_ERRORS);
 }
 
 /** "Transfer(address,address,uint256)": the canonical signature an event's topic is made from. */
@@ -336,5 +375,5 @@ export function parsePastedAbi(
   const functions = cleanFunctions(list);
   const events = cleanEvents(list);
   if (functions.length === 0 && events.length === 0) return { ok: false, reason: "empty" };
-  return { ok: true, abi: { name: "", functions, events } };
+  return { ok: true, abi: { name: "", functions, events, errors: cleanErrors(list) } };
 }

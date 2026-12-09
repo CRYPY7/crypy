@@ -2,7 +2,16 @@ import "server-only";
 import { type AbiEvent, getAddress } from "viem";
 import { type ChainConfig } from "@/config/chains";
 import { sanitizeTokenText } from "@/lib/chains/sanitize";
-import { type ContractAbi, cleanEvents, cleanFunctions, mergeEvents, mergeFunctions } from "@/lib/contracts/abi";
+import {
+  type AbiError,
+  type ContractAbi,
+  cleanErrors,
+  cleanEvents,
+  cleanFunctions,
+  mergeErrors,
+  mergeEvents,
+  mergeFunctions,
+} from "@/lib/contracts/abi";
 import { type SourceFile, cleanSourceMap, mainFirst } from "@/lib/contracts/sources";
 import { discardBody } from "@/server/http/discard";
 import { limitedFetch } from "@/server/http/limit";
@@ -68,6 +77,8 @@ interface SourcifyAnswer {
   compiler: string | null;
   functions: ContractAbi["functions"];
   events: AbiEvent[];
+  /** Custom errors (absent in answers saved before errors were kept). */
+  errors?: AbiError[];
   implementations: { address: string; name: string }[];
   creation: Creation | null;
 }
@@ -132,6 +143,7 @@ export function readSourcifyAnswer(json: unknown): SourcifyAnswer {
       typeof j.compilation?.compilerVersion === "string" ? sanitizeTokenText(j.compilation.compilerVersion, 64) : null,
     functions: cleanFunctions(j.abi),
     events: cleanEvents(j.abi),
+    errors: cleanErrors(j.abi),
     implementations,
     creation: creation.creator || creation.tx || creation.block ? creation : null,
   };
@@ -194,6 +206,7 @@ async function ownSource(chain: ChainConfig, address: string, explorer: Explorer
       compiler: fromExplorer.compiler || null,
       functions: cleanFunctions(fromExplorer.abi),
       events: cleanEvents(fromExplorer.abi),
+      errors: cleanErrors(fromExplorer.abi),
       implementations: fromExplorer.implementation ? [{ address: fromExplorer.implementation, name: "" }] : [],
       creation: null,
       verification,
@@ -236,7 +249,12 @@ export async function contractAbi(
   );
   if (targets.length === 0) {
     if (!own.verified) return { status: "not-verified", verification: own.verification, proxy: null };
-    return verifiedLookup(own, { name: own.name, functions: own.functions, events: own.events }, null, own.exact);
+    return verifiedLookup(
+      own,
+      { name: own.name, functions: own.functions, events: own.events, errors: own.errors ?? [] },
+      null,
+      own.exact,
+    );
   }
   const impls = await Promise.all(targets.map((a) => ownSource(chain, a, "fallback").catch(() => null)));
   const first = impls[0];
@@ -266,6 +284,7 @@ export async function contractAbi(
     name: own.verified ? own.name : (first?.name ?? ""),
     functions: mergeFunctions(...verifiedImpls.map((i) => i.functions), own.functions),
     events: mergeEvents(...verifiedImpls.map((i) => i.events), own.events),
+    errors: mergeErrors(...verifiedImpls.map((i) => i.errors), own.errors),
   };
   const base = own.verified ? own : verifiedImpls[0]!;
   return verifiedLookup(
