@@ -155,7 +155,7 @@ export const probes: Record<string, Probe> = {
     }
     if (!transfers.length) throw new Error("no transfers for a wallet that has them");
     if (page.historyFrom && page.historyFrom !== "alchemy")
-      return `full history from ${page.historyFrom === "etherscan" ? "Etherscan" : "Blockscout"} (Alchemy's share for activity is used today)`;
+      return `full history from ${{ etherscan: "Etherscan", blockscout: "Blockscout", ankr: "Ankr" }[page.historyFrom]} (Alchemy's share for activity is used today)`;
   },
 
   async "tool:gas"() {

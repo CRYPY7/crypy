@@ -71,6 +71,26 @@ Last updated: 2026-12-10
 | Token Creator and Token Lock TC-2 (Base, Arbitrum)       | 🟡 Prepared 2026-12-06 (local): hidden until deployed; fees await the owner; Polygon blocked by the fee cap         |
 | Tron support step 1 (X-22), read-only                    | 🟡 Built 2026-12-08 on branch `tron-step1` (local, not pushed): address, tx, token, approvals, search               |
 
+## Backups for what only Alchemy did 2026-12-10 (branch `main`, local, not pushed)
+
+Owner's question: where Alchemy is used most, and how the site keeps working at its limit. Ordinary node reads already
+moved to other providers; full token lists and wallet history (outside four chains) did not. Now:
+
+- **Ankr's index (`ankr-index.ts`)** with the Ankr key already in the `*_RPC_URLS` lists, all eight EVM chains:
+  - _Token lists:_ when Alchemy can't answer, Ankr names the wallet's tokens (one call for every chain) and the amounts
+    are read from the chain; at most 1,000 tokens a chain, then marked as cut off. Before: well-known tokens only.
+  - _Wallet history:_ after Etherscan and Blockscout; the only backup on BNB Chain, Base, Avalanche and Linea. No internal
+    transfers (the page says so).
+  - _Limits:_ 700 credits a call in Ankr's free 200M a month; stops at 70% of Ankr's day; at most 25 calls a minute per
+    process (the plan allows about 30), of which history may use 18, so about 6 history pages a minute. Visitors only.
+- **Large transfers, mints and shared-pool transactions** now read free nodes (recent blocks) once Alchemy's day is used;
+  before, they failed because the check was only "is there a key".
+- **Still Alchemy only:** realized profit and loss, portfolio history, approval history, a deployer's other contracts and
+  Pro's full approval search.
+- API cost: free. Free, limited level unchanged.
+- Checked live on the PC: token lists of one wallet with both sources on Ethereum, BNB Chain, Base and Avalanche: no token
+  of Alchemy's missing, no amount different; history pages on BNB Chain (two pages, no repeats), Base, Avalanche and Linea.
+
 ## Blockscout key as a backup explorer 2026-12-10 (branch `main`; live since 7af5a8c, Polygon correction local)
 
 **Correction after the owner's real-key test (2026-12-10):** the free key answered 200 on Ethereum, Arbitrum and Optimism

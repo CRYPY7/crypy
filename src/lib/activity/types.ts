@@ -44,7 +44,7 @@ export interface ChainActivity {
   /** Internal transfers (coins moved by contracts) are included on this chain. */
   internalIncluded: boolean;
   /** Where a full history came from: Alchemy, or a backup explorer once Alchemy's share is used (site health). */
-  historyFrom?: "alchemy" | "etherscan" | "blockscout";
+  historyFrom?: "alchemy" | "etherscan" | "blockscout" | "ankr";
 }
 
 export interface ActivityFacts {

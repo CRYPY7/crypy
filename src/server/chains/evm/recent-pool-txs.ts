@@ -2,7 +2,7 @@ import "server-only";
 import { type Hex, getAddress, pad } from "viem";
 import type { ChainConfig } from "@/config/chains";
 import { assetTransfersPage } from "./alchemy-transfers";
-import { alchemyProvider, logsClient } from "./providers";
+import { alchemyWithBudget, logsClient } from "./providers";
 
 /**
  * Transactions in which a token recently moved in or out of a shared pool contract (Uniswap v4's PoolManager,
@@ -20,7 +20,7 @@ export async function recentTransferHashes(
   token: string,
   holder: string,
 ): Promise<string[] | null> {
-  const provider = alchemyProvider(chain);
+  const provider = alchemyWithBudget(chain);
   if (provider) {
     const base = {
       category: ["erc20"],

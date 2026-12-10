@@ -8,6 +8,7 @@ import { waitForEtherscanSlot } from "@/server/contracts/etherscan";
 import { serverEnv } from "@/server/env";
 import { discardBody } from "@/server/http/discard";
 import { limitedFetch } from "@/server/http/limit";
+import { ankrHistory, ankrIndexConfigured } from "./ankr-index";
 import { type Provider, budgetExhausted, recordUsage } from "./providers";
 
 /**
@@ -20,14 +21,16 @@ import { type Provider, budgetExhausted, recordUsage } from "./providers";
  *  2. Blockscout's API with a free key (BLOCKSCOUT_API_KEY, dev.blockscout.com, no card: 100,000 credits a day at 20
  *     credits a call, 5 calls a second): about 900 pages a day. Counted like an RPC provider's plan (provider-plans.ts),
  *     so all processes share one daily count, restarts keep it and the admin page shows it.
- *  3. Blockscout's explorer API without a key: measured 2026-12-09 at about 10 calls per half hour per server, so it is
+ *  3. Ankr's index (ankr-index.ts) with the Ankr key from the *_RPC_URLS lists: every chain, 3 calls a page (it has no
+ *     internal transfers, and the page says so). The only source for BNB Chain, Base, Avalanche and Linea.
+ *  4. Blockscout's explorer API without a key: measured 2026-12-09 at about 10 calls per half hour per server, so it is
  *     a last resort and rests until the time its 429 answer names.
  *
- * API-cost: free. One page = 5 calls (coins, internal coins, tokens, NFTs, multi-token NFTs). Each answer is untrusted
+ * API-cost: free. One explorer page = 5 calls (coins, internal coins, tokens, NFTs, multi-token NFTs). Each answer is untrusted
  * and checked field by field.
  */
-export type ExplorerName = "etherscan" | "blockscout";
-type Source = "etherscan" | "blockscout-key" | "blockscout";
+export type ExplorerName = "etherscan" | "blockscout" | "ankr";
+type Source = "etherscan" | "blockscout-key" | "ankr" | "blockscout";
 
 interface ExplorerChain {
   chainId: number;
@@ -42,7 +45,7 @@ interface ExplorerChain {
 /**
  * Chains with a backup history source (checked 2026-12-10 against docs.etherscan.io/supported-chains and Blockscout's
  * own chain list, api.blockscout.com/api/json/config; keyed Blockscout confirmed with the owner's free key on chains 1,
- * 42161 and 10, while 137 answered 402: Polygon needs a paid Blockscout plan). Not here: BNB Chain and Avalanche (not served by Blockscout,
+ * 42161 and 10, while 137 answered 402: Polygon needs a paid Blockscout plan). Chains not here have only Ankr: BNB Chain and Avalanche (not served by Blockscout,
  * paid on Etherscan), Base (paid on both), Linea (not served by Blockscout). The public Arbitrum and Polygon
  * Blockscout explorers answer servers with a browser check.
  */
@@ -64,11 +67,11 @@ const BLOCKSCOUT: Provider = { name: "blockscout.com", kind: "extra", url: BLOCK
 /** The sources to try for this chain, in order. Exported for tests. */
 export function explorerSources(chainKey: string): Source[] {
   const config = CHAINS[chainKey];
-  if (!config) return [];
   return [
-    ...(config.etherscanFree && serverEnv.ETHERSCAN_API_KEY ? (["etherscan"] as const) : []),
-    ...(config.blockscoutFree && serverEnv.BLOCKSCOUT_API_KEY ? (["blockscout-key"] as const) : []),
-    ...(config.blockscout ? (["blockscout"] as const) : []),
+    ...(config?.etherscanFree && serverEnv.ETHERSCAN_API_KEY ? (["etherscan"] as const) : []),
+    ...(config?.blockscoutFree && serverEnv.BLOCKSCOUT_API_KEY ? (["blockscout-key"] as const) : []),
+    ...(ankrIndexConfigured() ? (["ankr"] as const) : []),
+    ...(config?.blockscout ? (["blockscout"] as const) : []),
   ];
 }
 
@@ -332,9 +335,24 @@ export async function explorerHistoryPage(
   internalComplete: boolean;
 }> {
   const config = CHAINS[chain.key];
-  if (!config) throw new Error("no backup history source for this chain");
   let lastError: unknown = null;
   for (const explorer of explorerSources(chain.key)) {
+    if (explorer === "ankr") {
+      try {
+        const { coins, tokens, nfts } = await ankrHistory(chain, owner, before, EXPLORER_PAGE_SIZE);
+        const lists: ExplorerList[] = [
+          { action: "txlist", rows: coins },
+          { action: "tokentx", rows: tokens },
+          // One mixed list of single and multi-token NFTs, read with the rows' own amounts.
+          { action: "token1155tx", rows: nfts },
+        ];
+        return { ...mergeExplorerLists(lists, chain, owner), via: "ankr", internalComplete: false };
+      } catch (error) {
+        lastError = error;
+        continue;
+      }
+    }
+    if (!config) continue;
     if ((restingUntil.get(restKey(explorer, config)) ?? 0) > Date.now()) continue;
     if (
       explorer === "blockscout-key" &&

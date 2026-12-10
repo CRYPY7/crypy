@@ -3,7 +3,7 @@ import { getAddress } from "viem";
 import type { ChainConfig } from "@/config/chains";
 import type { Mint, MintHistory } from "@/lib/security/mints";
 import { assetTransfersPage } from "./alchemy-transfers";
-import { alchemyProvider, getEvmClient, logsClient } from "./providers";
+import { alchemyWithBudget, getEvmClient, logsClient } from "./providers";
 
 /**
  * Mints of a token (F-064): Transfer events from the zero address. Alchemy's Transfers API lists them newest first
@@ -46,7 +46,7 @@ export function parseMintTransfer(raw: unknown, token: string): Mint | null {
 export async function getEvmMints(chain: ChainConfig, address: string): Promise<MintHistory> {
   const token = getAddress(address.toLowerCase());
   const base = { chain: chain.key, address: token.toLowerCase(), checkedAt: Date.now() };
-  const provider = alchemyProvider(chain);
+  const provider = alchemyWithBudget(chain);
   if (provider) {
     const page = await assetTransfersPage(provider, {
       fromBlock: "0x0",

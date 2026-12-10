@@ -1053,7 +1053,27 @@ export async function oldStateClient(chain: ChainConfig): Promise<PublicClient |
   return probe.client;
 }
 
-/** The Alchemy provider for Alchemy-only methods (token index), if configured and within budget. */
+/**
+ * Ankr's multichain endpoint (Advanced API, ankr-index.ts), from the key in any chain's *_RPC_URLS; null without one.
+ * Same account and budget as Ankr's node endpoints.
+ */
+export function ankrProvider(): Provider | null {
+  for (const url of Object.values(extraUrls).flat()) {
+    if (providerLabel(url) !== "ankr.com") continue;
+    const key = new URL(url).pathname.split("/").filter(Boolean).pop() ?? "";
+    if (/^[A-Za-z0-9]{32,128}$/.test(key))
+      return { name: "ankr.com", kind: "extra", url: `https://rpc.ankr.com/multichain/${key}` };
+  }
+  return null;
+}
+
+/** Alchemy while it may still be used today; null sends the caller to its free-node reading. */
+export function alchemyWithBudget(chain: ChainConfig): Provider | null {
+  const provider = alchemyProvider(chain);
+  return provider && !budgetExhausted(provider) ? provider : null;
+}
+
+/** The Alchemy provider for Alchemy-only methods (token index), if configured. */
 export function alchemyProvider(chain: ChainConfig): Provider | null {
   return providersFor(chain).find((provider) => provider.kind === "alchemy") ?? null;
 }

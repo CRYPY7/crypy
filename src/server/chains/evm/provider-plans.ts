@@ -3,7 +3,8 @@
  * its official pages (checked 2026-12-05; re-check before changing a number):
  *
  * - NodeReal (docs.nodereal.io/docs/pricing-plan, /compute-units-cus): 10M CU a month, 150 CU/s per key.
- * - Ankr (ankr.com/docs/rpc-service/service-plans): 200M API credits a month, 200 credits per EVM request, ~30 req/s.
+ * - Ankr (ankr.com/docs/rpc-service/service-plans): 200M API credits a month, 200 credits per EVM request, ~30 req/s;
+ *   700 per Advanced API request (ankr.com/docs/advanced-api/pricing, checked 2026-12-10).
  * - Infura (docs.infura.io/get-started/pricing, /credit-cost): 3M credits a day, 500 credits/s.
  * - dRPC (docs.drpc.org/pricing/requests): 50M CU per 30 days; about 20 CU per request on the owner's dashboard.
  * - Chainstack (chainstack.com/pricing, docs.chainstack.com/docs/rps-plan-limits): 3M request units a month, 25 RPS.
@@ -48,7 +49,12 @@ export const PROVIDER_PLANS: Readonly<Record<string, ProviderPlan>> = {
     unit: "credits",
     period: "month",
     amount: 200_000_000,
-    costs: {},
+    costs: {
+      ankr_getAccountBalance: 700,
+      ankr_getTransactionsByAddress: 700,
+      ankr_getTokenTransfers: 700,
+      ankr_getNftTransfers: 700,
+    },
     defaultCost: 200,
     // About 30 requests a second (1,800 a minute) × 200 credits.
     perSecond: 6_000,

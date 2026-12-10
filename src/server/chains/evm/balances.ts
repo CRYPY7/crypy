@@ -4,6 +4,7 @@ import { type Hex, type PublicClient, erc20Abi, getAddress } from "viem";
 import { z } from "zod";
 import type { ChainConfig } from "@/config/chains";
 import type { BalanceCoverage, ChainBalances, RawTokenBalance } from "@/lib/chains/types";
+import { ankrTokenContracts } from "./ankr-index";
 import { noteAlchemyLimited, waitForAlchemy } from "./alchemy-pace";
 import {
   BudgetExhaustedError,
@@ -138,9 +139,36 @@ export async function listTokensFromAlchemy(
   return { tokens, truncated: true, entries };
 }
 
+/** Tokens read from the backup index at most (most valuable first); more than this is marked as cut off. */
+export const MAX_BACKUP_TOKENS = 1_000;
+
+/**
+ * The second token index (Ankr), when Alchemy can't answer: it names the tokens, and the amounts are then read from the
+ * chain itself.
+ */
+async function listTokensFromBackup(client: PublicClient, chain: ChainConfig, owner: Hex): Promise<ListResult> {
+  const { tokens: listed, more } = await ankrTokenContracts(chain, owner);
+  const addresses = listed.slice(0, MAX_BACKUP_TOKENS);
+  const { tokens, failed } = addresses.length
+    ? await readHeldTokens(client, addresses, owner)
+    : { tokens: [], failed: 0 };
+  // A few junk contracts always refuse; many refusals mean the nodes didn't answer.
+  if (failed > addresses.length / 2) throw new Error("token amounts couldn't be read");
+  return { tokens, truncated: more || listed.length > addresses.length, entries: addresses.length };
+}
+
 /** Balances of the chain's well-known tokens, read directly from the contracts (no key needed). */
 async function listCommonTokens(client: PublicClient, chain: ChainConfig, owner: Hex): Promise<ListedToken[]> {
   const addresses = chain.commonTokens.map((token) => getAddress(token));
+  return (await readHeldTokens(client, addresses, owner)).tokens;
+}
+
+/** The owner's balance of each token, read from the contracts; zeros are left out. */
+async function readHeldTokens(
+  client: PublicClient,
+  addresses: Hex[],
+  owner: Hex,
+): Promise<{ tokens: ListedToken[]; failed: number }> {
   const results = await client.multicall({
     allowFailure: true,
     contracts: addresses.map((address) => ({
@@ -150,10 +178,11 @@ async function listCommonTokens(client: PublicClient, chain: ChainConfig, owner:
       args: [owner],
     })),
   });
-  return addresses.flatMap((address, i) => {
+  const tokens = addresses.flatMap((address, i) => {
     const result = results[i];
     return result?.status === "success" && result.result > 0n ? [{ address, raw: result.result }] : [];
   });
+  return { tokens, failed: results.filter((r) => r.status !== "success").length };
 }
 
 /** Whether the address holds any of the chain's well-known tokens (one multicall): a cheap "is it used here" hint. */
@@ -297,10 +326,12 @@ export async function getEvmBalances(
     coverage = result.truncated ? "truncated" : "full";
     checkedEntries = result.entries;
   } catch {
-    // Honest fallback: only well-known tokens, and the page says so.
-    const listed = await listCommonTokens(client, chain, owner);
+    const backup = await listTokensFromBackup(client, chain, owner).catch(() => null);
+    // Honest last fallback: only well-known tokens, and the page says so.
+    const listed = backup?.tokens ?? (await listCommonTokens(client, chain, owner));
     tokensPromise = readMetadata(client, chain.key, listed);
-    coverage = "common-only";
+    coverage = !backup ? "common-only" : backup.truncated ? "truncated" : "full";
+    checkedEntries = backup?.entries;
   }
 
   const [native, tokens] = await Promise.all([nativePromise, tokensPromise]);
