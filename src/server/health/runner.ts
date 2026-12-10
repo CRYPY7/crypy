@@ -93,11 +93,29 @@ export async function runProbe(
   }
 }
 
+/**
+ * Runs the due checks side by side, then the database check alone. Six parts of the status page depend on it, and on a
+ * 1-CPU server its 1-second limit was also measuring the other checks (and, right after an update, opening the
+ * connection): one slow reading marked all six "having problems". A slow answer is measured once more; a failure
+ * counts at once. Exported for tests.
+ */
+export async function runDue(
+  due: readonly CheckDefinition[],
+  from: Readonly<Record<string, Probe | undefined>>,
+): Promise<Omit<CheckResult, "at">[]> {
+  const results = await Promise.all(due.filter((d) => d.id !== "database").map((d) => runProbe(d, from[d.id])));
+  const database = due.find((d) => d.id === "database");
+  if (!database) return results;
+  let reading = await runProbe(database, from.database);
+  if (reading.status === "slow") reading = await runProbe(database, from.database);
+  return [...results, reading];
+}
+
 /** One health round (worker, every 5 minutes): runs the due checks side by side and saves every result. */
 export async function runHealthRound(now = Date.now()): Promise<{ ran: number; failed: string[] }> {
   const due = dueChecks(checkDefinitions, lastRun, now);
   for (const d of due) lastRun.set(d.id, now);
-  const results = await Promise.all(due.map((d) => runProbe(d, probes[d.id])));
+  const results = await runDue(due, probes);
   if (results.length) {
     const db = await getDb();
     const at = new Date();

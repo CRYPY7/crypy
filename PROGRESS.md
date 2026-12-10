@@ -71,6 +71,14 @@ Last updated: 2026-12-10
 | Token Creator and Token Lock TC-2 (Base, Arbitrum)       | 🟡 Prepared 2026-12-06 (local): hidden until deployed; fees await the owner; Polygon blocked by the fee cap         |
 | Tron support step 1 (X-22), read-only                    | 🟡 Built 2026-12-08 on branch `tron-step1` (local, not pushed): address, tx, token, approvals, search               |
 
+## Status page: six parts "having problems" 2026-12-10 (branch `main`, local, not pushed)
+
+Owner's screenshot: Portfolio, Watchlist, Token Creator, Token and LP Lock, Telegram alerts and daily token checks at
+once. They are exactly the parts that depend on the `database` check. A few minutes later the live page showed everything
+working. The saved reading wasn't seen from the PC, so the cause is likely, not confirmed: one slow answer (over 1 s) near
+an update, when all checks ran side by side on one CPU. The database check now runs alone after the others, and a slow
+answer is measured once more; failures still count at once (`runDue` in `server/health/runner.ts`).
+
 ## Backups for what only Alchemy did 2026-12-10 (branch `main`, local, not pushed)
 
 Owner's question: where Alchemy is used most, and how the site keeps working at its limit. Ordinary node reads already
