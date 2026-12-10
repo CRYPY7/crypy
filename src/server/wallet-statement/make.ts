@@ -4,9 +4,18 @@ import { getChain } from "@/config/chains";
 import { knownContract } from "@/config/known-contracts";
 import { STATEMENT_MAX_ROWS } from "@/lib/plans/plans";
 import { daysBetween, utcDay } from "@/lib/prices/days";
-import { type StatementView, dailyBalances, isZeroRow, mainParties, newestRows, usdValue } from "@/lib/statement/view";
+import {
+  type StatementProblem,
+  type StatementView,
+  dailyBalances,
+  isZeroRow,
+  mainParties,
+  newestRows,
+  usdValue,
+} from "@/lib/statement/view";
 import { runForStatement } from "@/server/background";
-import { statementShareUsedUp } from "@/server/chains/evm/providers";
+import { AlchemyBusyError } from "@/server/chains/evm/alchemy-pace";
+import { BudgetExhaustedError, statementShareUsedUp } from "@/server/chains/evm/providers";
 import { NATIVE, dailyPrices } from "@/server/services/daily-prices";
 import { cachedTokenLookup } from "@/server/services/lookups";
 import { walletStatement } from "@/server/services/wallet-statement";
@@ -22,6 +31,16 @@ export interface StatementRequest {
 
 /** New price days read for one statement; the prices are saved and shared, so later statements need fewer. */
 const MAX_PRICE_DAYS = { limited: 31, full: 120 } as const;
+
+/** What to tell the person when reading failed: the day's data is used up, a source didn't answer, or our own fault. */
+export function problemOf(error: unknown): StatementProblem {
+  if (error instanceof BudgetExhaustedError) return "budget";
+  const sourceFailed =
+    error instanceof AlchemyBusyError ||
+    (error instanceof Error &&
+      (/^(Timeout|Abort)Error$/.test(error.name) || /provider|fetch failed/i.test(error.message)));
+  return sourceFailed ? "no-data" : "error";
+}
 
 /** Makes one statement: the numbers (services/wallet-statement.ts), names, dollar values and the plan's view of it. */
 export async function makeStatement(

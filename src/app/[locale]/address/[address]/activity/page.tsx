@@ -16,6 +16,7 @@ import { knownContract, knownContractsFor } from "@/config/known-contracts";
 import { isLocale } from "@/i18n/locales";
 import { shortenId } from "@/lib/format/amount";
 import { localePath } from "@/lib/routes";
+import { PageAccessNotice } from "@/components/entity/page-access-notice";
 import { pageAccess } from "@/server/page-guard";
 import { DailyLimitNotice } from "@/components/plans/plan-gate";
 import { pageDeepCheck } from "@/server/plans/page";
@@ -68,8 +69,7 @@ async function ActivityContent({
   if (!isLocale(locale)) notFound();
   const t = await getTranslations();
   const access = await pageAccess();
-  if (access !== "ok")
-    return <Notice tone="warning">{t(access === "crawler" ? "entity.crawler" : "entity.rateLimited")}</Notice>;
+  if (access !== "ok") return <PageAccessNotice access={access} />;
 
   const result = await resolveAddressPage(address);
   if (result.status === "bad-checksum") {

@@ -3460,7 +3460,7 @@
         "Hesap olmadan diliniz, temanız, portföy listeniz, son görüntülenenler ve görünüm tercihleriniz yalnızca kendi tarayıcınızda saklanır. Portföydeki adresler bakiyeleri sorgulamak için tek tek gönderilir; her adres sorgusunda olduğu gibi her cüzdanın son sonucu en fazla 7 gün saklanır, ancak listeniz ve etiketleriniz asla saklanmaz. Portföyün son güvenlik kontrolü sonuçları da her ziyarette yeniden çalışmaması için tarayıcınızda 6 saat saklanır.",
         "Toplu Bakiye Tarayıcı'da bir liste taradığınızda adresler tarama sürerken sunucunun belleğinde tutulur ve bittikten en geç 1 saat sonra silinir. Asla kayda geçirilmez veya diske yazılmaz; etiketler tarayıcınızdan hiç çıkmaz. Bir liste kaydederseniz (CRYPY Pro), adresleri, zincirleri ve tokenleri ile son 5 taramasının sonuçları, listeyi veya hesabı silene kadar hesabınızla birlikte saklanır; verilerinizi indirdiğinizde bunlar da dahil edilir.",
         "Cüzdan ekstresi oluşturduğunuzda, girdiğiniz adres ve hazırlanan ekstre, geri dönebilmeniz için sunucunun belleğinde en fazla 24 saat tutulur, sonra silinir. Asla kayda geçirilmez veya CRYPY'nin veritabanına yazılmaz. Tek bir tam ekstre için ödeme yaparsanız CRYPY, ekstreyi ücretsiz yeniden oluşturabilmeniz için geri döndürülemez bir parmak izini 24 saat boyunca hesabınızla birlikte saklar. PDF ve diğer dosyalar kendi tarayıcınızda oluşturulur.",
-        "Çerezler: CRYPY yalnızca çalışmak için gereken çerezleri kullanır: NEXT_LOCALE (diliniz), crypy_chains (hangi ağların taranacağı) ve crypy_session (yalnızca giriş yaptıktan sonra). Reklam veya analiz çerezi ya da izleme betiği yoktur. Siteyi koruyan Cloudflare, insanları botlardan ayırmak için kendi güvenlik çerezini (__cf_bm gibi) ayarlayabilir.",
+        "Çerezler: CRYPY yalnızca çalışmak için gereken çerezleri kullanır: NEXT_LOCALE (diliniz), crypy_js (tarayıcınızın sayfayı çalıştırdığını gösterir; herkes için aynıdır), crypy_chains (hangi ağların taranacağı) ve crypy_session (yalnızca giriş yaptıktan sonra). Reklam veya analiz çerezi ya da izleme betiği yoktur. Siteyi koruyan Cloudflare, insanları botlardan ayırmak için kendi güvenlik çerezini (__cf_bm gibi) ayarlayabilir.",
         "Cüzdan bağlamak isteğe bağlıdır. CRYPY yalnızca genel adresinizi okur ve bağlanmak asla bir şey imzalamanızı istemez. WalletConnect ile bağlanırsanız bağlantı Reown'un WalletConnect hizmeti üzerinden geçer.",
         "Cüzdanınızla giriş yapmak isteğe bağlıdır ve yalnızca izleme listesi ve uyarılar, daha yüksek ücretsiz limitler ve CRYPY Pro için gerekir. Bu imzalı bir mesajdır, asla bir işlem değil. Ardından CRYPY cüzdan adresinizi, etiketleri ve uyarı seçenekleriyle izleme listenizi, sessiz saatlerinizi ve saat diliminizi ve bir oturum kodunu (yalnızca parmak izi) saklar. Portföyünüzü hesabınızda tutmayı seçerseniz adresleri ve etiketleri de saklanır.",
         "Uyarılar için Telegram'ı bağlarsanız CRYPY, uyarıları göndermek için Telegram sohbet kimliğinizi ve kullanıcı adınızı saklar ve uyarı geçmişinizi 90 gün tutar. Telegram mesajları kendi gizlilik politikasına göre iletir. Tarayıcı bildirimlerini açarsanız CRYPY, bildirimleri gönderebilmek için her tarayıcının push adresini ve şifreleme anahtarını saklar; tarayıcı üreticisinin push hizmeti (Google, Mozilla, Apple veya Microsoft) şifreli bildirimi kendi gizlilik politikasına göre iletir. Bildirimleri kapatmak o tarayıcının adresini siler.",
@@ -5977,7 +5977,8 @@
         "revoke": "CRYPY henüz Tron izinlerini kaldıramıyor. Kaldırmak için Tron cüzdanınızı (örneğin TronLink) veya bu cüzdan için Tronscan'in onaylar sayfasını kullanın ve izni sıfıra ayarlayın. Bunu kendi cüzdanınızda imzalarsınız.",
         "note": "Bu cüzdanın gönderdiği işlemlerden bulunur; her miktar token sözleşmesinden canlı okunur. NFT izinleri (TRC-721) henüz gösterilmiyor."
       }
-    }
+    },
+    "needsBrowser": "Bu sayfanın canlı blokzincir verilerini göstermesi için JavaScript ve çerezler gerekir. CRYPY için ikisine de izin verip sayfayı yenileyin."
   },
   "wallet": {
     "connect": "Cüzdan bağla",
@@ -9131,7 +9132,8 @@
         "credit": "Tek seferlik ekstreniz başka bir sekmede zaten kullanıldı. Ücret alınmadı.",
         "error": "Ekstre oluşturulurken bir sorun çıktı. Lütfen tekrar deneyin.",
         "notCounted": "Bu, ekstre haklarınızdan düşülmedi.",
-        "back": "Bilgileri değiştir"
+        "back": "Bilgileri değiştir",
+        "retry": "Tekrar dene"
       },
       "result": {
         "title": "{symbol} ekstresi",

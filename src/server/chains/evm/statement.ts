@@ -4,15 +4,23 @@ import type { ChainConfig } from "@/config/chains";
 import { knownContract } from "@/config/known-contracts";
 import type { StatementData, StatementLimits } from "@/lib/chains/types";
 import type { StatementMovement, StatementSentTx } from "@/lib/statement/compute";
-import { type AnkrSentTx, ankrSentTxs } from "./ankr-index";
+import { type AnkrSentTx, ankrSentTxs, ankrTokenRows } from "./ankr-index";
 import { assetTransfersPage } from "./alchemy-transfers";
-import { type Provider, alchemyProvider, getEvmClient, oldStateClient } from "./providers";
+import {
+  BudgetExhaustedError,
+  type Provider,
+  alchemyProvider,
+  freeOldStateClient,
+  getEvmClient,
+  oldStateClient,
+} from "./providers";
 
 /**
  * Wallet Statement, EVM part: everything that changed one wallet's balance of one asset between two blocks.
  *
  * - Movements: Alchemy's transfer index, both directions (120 units a page of 1,000). A coin statement also needs the
- *   coins moved by contracts ("internal"), so it exists only on networks where that index was tested.
+ *   coins moved by contracts ("internal"), so it exists only on networks where that index was tested. A page that
+ *   fails is asked again; when Alchemy still can't answer, a token's transfers come from Ankr's free index.
  * - Balances: read at the block before the period and at its last block (old-state node).
  * - Fees: the receipt of each transaction the wallet sent (free nodes first, like every ordinary read); for busy
  *   wallets, Ankr's free transaction list instead (1,000 a call).
@@ -79,6 +87,65 @@ export function parseIndexRow(raw: unknown, owner: string): IndexRow | null {
   };
 }
 
+/** Pauses before a page of the index is asked again. One refused page used to end the whole statement (2026-12-10). */
+const RETRY_AFTER_MS = [1_000, 3_000];
+
+/** A page of the index, asked up to three times. The day's budget being used up won't change in seconds. */
+export async function withRetries<T>(
+  read: () => Promise<T>,
+  signal?: AbortSignal,
+  pauses: readonly number[] = RETRY_AFTER_MS,
+): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
+    signal?.throwIfAborted();
+    try {
+      return await read();
+    } catch (error) {
+      if (error instanceof BudgetExhaustedError || attempt >= pauses.length) throw error;
+      await new Promise((resolve) => setTimeout(resolve, pauses[attempt]));
+    }
+  }
+}
+
+/** One untrusted row of the backup index (ankr-index.ts); null when malformed or not this wallet's. */
+export function parseBackupRow(r: Record<string, string>, owner: string): IndexRow | null {
+  const number = (v: string | undefined) => (v && /^\d{1,15}$/.test(v) ? Number(v) : null);
+  const block = number(r.block);
+  const log = number(r.logIndex);
+  if (block === null || log === null || !HASH.test(r.hash ?? "") || !/^\d{1,78}$/.test(r.value ?? "")) return null;
+  if (!ADDRESS.test(r.from ?? "") || !ADDRESS.test(r.to ?? "")) return null;
+  const me = owner.toLowerCase();
+  const [from, to, hash] = [r.from!.toLowerCase(), r.to!.toLowerCase(), r.hash!.toLowerCase()];
+  if (from !== me && to !== me) return null;
+  return {
+    id: `${hash}:log:${log}`,
+    hash,
+    block,
+    time: number(r.time),
+    order: log,
+    direction: from === me ? (to === me ? "self" : "out") : "in",
+    from,
+    to,
+    raw: BigInt(r.value!),
+    internal: false,
+    external: false,
+  };
+}
+
+/** A token's transfers from Ankr's free index, in the shape `indexRows` gives. */
+async function backupRows(chain: ChainConfig, owner: string, token: string, from: number, to: number, maxRows: number) {
+  // Ankr lists every token of the wallet, so a few pages more than this token needs.
+  const raw = await ankrTokenRows(chain, owner, token, from, to, Math.ceil(maxRows / PAGE) + 4);
+  const rows = new Map<string, IndexRow>();
+  let unreadable = 0;
+  for (const r of raw) {
+    const row = parseBackupRow(r, owner);
+    if (!row) unreadable++;
+    else if (row.block >= from && row.block <= to) rows.set(row.id, row);
+  }
+  return { rows: [...rows.values()], unreadable, coveredTo: to };
+}
+
 /** Runs `work` over the items a few at a time. */
 async function pooled<T, R>(items: readonly T[], work: (item: T) => Promise<R>): Promise<R[]> {
   const out = new Array<R>(items.length);
@@ -114,23 +181,20 @@ async function indexRows(
     let lastBlock = from - 1;
     for (let page = 0; page < maxPages; page++) {
       signal?.throwIfAborted();
-      const answer = await assetTransfersPage(
-        provider,
-        {
-          fromBlock: hex(from),
-          toBlock: hex(to),
-          category,
-          order: "asc",
-          excludeZeroValue: false,
-          withMetadata: true,
-          maxCount: hex(PAGE),
-          [mine]: owner,
-          ...(extra.contractAddresses ? { contractAddresses: extra.contractAddresses } : {}),
-          ...(extra.other ? { [mine === "fromAddress" ? "toAddress" : "fromAddress"]: extra.other } : {}),
-          ...(pageKey ? { pageKey } : {}),
-        },
-        { waitMs: 30_000 },
-      );
+      const request = {
+        fromBlock: hex(from),
+        toBlock: hex(to),
+        category,
+        order: "asc",
+        excludeZeroValue: false,
+        withMetadata: true,
+        maxCount: hex(PAGE),
+        [mine]: owner,
+        ...(extra.contractAddresses ? { contractAddresses: extra.contractAddresses } : {}),
+        ...(extra.other ? { [mine === "fromAddress" ? "toAddress" : "fromAddress"]: extra.other } : {}),
+        ...(pageKey ? { pageKey } : {}),
+      };
+      const answer = await withRetries(() => assetTransfersPage(provider, request, { waitMs: 30_000 }), signal);
       for (const raw of answer.transfers) {
         const row = parseIndexRow(raw, owner);
         if (row) {
@@ -329,7 +393,11 @@ export async function evmStatementData(
           { contractAddresses: [asset] },
           limits.maxTransfers,
           limits.signal,
-        )
+        ).catch(async (error: unknown) => {
+          // Not for the wrapped coin: its deposits and withdrawals are coin movements, which only Alchemy lists.
+          if (limits.signal?.aborted || wrapped) throw error;
+          return backupRows(chain, owner, asset, from, to, limits.maxTransfers).catch(() => Promise.reject(error));
+        })
       : indexRows(provider, owner, from, to, ["external", "internal"], {}, limits.maxTransfers, limits.signal),
     wrapped
       ? indexRows(
@@ -361,10 +429,13 @@ export async function evmStatementData(
 
   limits.signal?.throwIfAborted();
   limits.onStep?.("balances", rows.length);
-  const [opening, closing] = await Promise.all([
-    balanceAt(old, owner, asset, from - 1),
-    balanceAt(old, owner, asset, coveredTo),
-  ]);
+  const balance = async (block: number) => {
+    const read = await balanceAt(old, owner, asset, block);
+    if (read !== null) return read;
+    const free = await freeOldStateClient(chain).catch(() => null);
+    return free ? balanceAt(free, owner, asset, block) : null;
+  };
+  const [opening, closing] = await Promise.all([balance(from - 1), balance(coveredTo)]);
 
   limits.signal?.throwIfAborted();
   limits.onStep?.("fees");

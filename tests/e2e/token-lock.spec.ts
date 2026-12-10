@@ -101,7 +101,7 @@ test("the lock form starts on BNB Chain, checks its fields and draws the schedul
   await expect(summary.getByText(/never unlimited/)).toBeVisible();
   // No wallet yet: the summary offers to connect one instead of a Lock button.
   await expect(main.getByTestId("tl-lock")).toHaveCount(0);
-  const robots = await page.locator('meta[name="robots"]').getAttribute("content");
+  const robots = await page.locator('meta[name="robots"]').first().getAttribute("content");
   expect(robots).toContain("noindex");
 });
 
@@ -114,6 +114,6 @@ test("My locks asks for a wallet, and a lock page for a lock that doesn't exist 
   await page.goto("/en/token-lock/bsc/999999999");
   await expect(page.locator("#main").getByText("There is no lock #999999999 on BNB Chain.")).toBeVisible();
   await expect(page.locator("#main").getByText("The lock contract isn't live on BNB Chain yet.")).toHaveCount(0);
-  const robots = await page.locator('meta[name="robots"]').getAttribute("content");
+  const robots = await page.locator('meta[name="robots"]').first().getAttribute("content");
   expect(robots).toContain("noindex");
 });

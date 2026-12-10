@@ -27,6 +27,7 @@ import { ShareButton } from "@/modules/tools/token-creator/next-steps";
 import { transparencyFacts } from "@/server/token-creator/transparency";
 import { HelpProvider, InfoTip } from "@/modules/tools/token-creator/info-tip";
 import type { LockCreateStrings, LockManageStrings, LockViewStrings } from "@/modules/tools/token-lock/strings";
+import { PageAccessNotice } from "@/components/entity/page-access-notice";
 import { pageAccess } from "@/server/page-guard";
 import { tcChain, tcChainName } from "@/server/token-creator/networks";
 import { LOCK_LIST_LIMIT, type LockState, lockState, locksOfToken } from "@/server/token-lock/state";
@@ -100,8 +101,7 @@ async function LockContent({ params }: Props) {
     );
 
   const access = await pageAccess();
-  if (access !== "ok")
-    return <Notice tone="warning">{t(access === "crawler" ? "entity.crawler" : "entity.rateLimited")}</Notice>;
+  if (access !== "ok") return <PageAccessNotice access={access} />;
 
   // Read first (no JSX inside try: render errors must reach the error boundary, not this catch).
   let lock: LockState | null = null;

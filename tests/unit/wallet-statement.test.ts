@@ -7,7 +7,18 @@ import {
 } from "@/lib/statement/compute";
 import { isZeroRow } from "@/lib/statement/view";
 import { parseAnkrSentTx } from "@/server/chains/evm/ankr-index";
-import { feeOf, findGapBlocks, listKnowsAll, parseIndexRow, receiptOf } from "@/server/chains/evm/statement";
+import { AlchemyBusyError } from "@/server/chains/evm/alchemy-pace";
+import { BudgetExhaustedError } from "@/server/chains/evm/providers";
+import {
+  feeOf,
+  findGapBlocks,
+  listKnowsAll,
+  parseBackupRow,
+  parseIndexRow,
+  receiptOf,
+  withRetries,
+} from "@/server/chains/evm/statement";
+import { problemOf } from "@/server/wallet-statement/make";
 
 const ME = `0x${"a".repeat(40)}`;
 const OTHER = `0x${"b".repeat(40)}`;
@@ -166,6 +177,48 @@ describe("wallet statement calculation", () => {
 });
 
 describe("wallet statement reading", () => {
+  it("asks a refused index page again, but not when the day's budget is used up", async () => {
+    let calls = 0;
+    const flaky = (failures: number, error: Error) => async () => {
+      calls++;
+      if (calls <= failures) throw error;
+      return "page";
+    };
+    await expect(withRetries(flaky(2, new Error("503")), undefined, [0, 0])).resolves.toBe("page");
+    expect(calls).toBe(3);
+    calls = 0;
+    await expect(withRetries(flaky(9, new Error("503")), undefined, [0, 0])).rejects.toThrow("503");
+    expect(calls).toBe(3);
+    calls = 0;
+    await expect(withRetries(flaky(9, new BudgetExhaustedError("x")), undefined, [0, 0])).rejects.toThrow();
+    expect(calls).toBe(1);
+  });
+
+  it("reads a backup row and refuses a malformed or foreign one", () => {
+    const row = { block: "12", time: "34", hash: hash(1), from: OTHER, to: ME, logIndex: "5", value: "100" };
+    expect(parseBackupRow(row, ME)).toMatchObject({ block: 12, time: 34, order: 5, direction: "in", raw: 100n });
+    expect(parseBackupRow({ ...row, from: ME, to: OTHER }, ME)).toMatchObject({ direction: "out" });
+    expect(parseBackupRow({ ...row, from: ME }, ME)).toMatchObject({ direction: "self" });
+    for (const bad of [
+      { value: "1.5" },
+      { value: "" },
+      { logIndex: "" },
+      { hash: "0x1" },
+      { to: OTHER },
+      { block: "" },
+    ])
+      expect(parseBackupRow({ ...row, ...bad }, ME)).toBeNull();
+  });
+
+  it("says why a statement couldn't be read", () => {
+    expect(problemOf(new BudgetExhaustedError("x"))).toBe("budget");
+    expect(problemOf(new AlchemyBusyError())).toBe("no-data");
+    expect(problemOf(new Error("Transfers provider responded 503"))).toBe("no-data");
+    expect(problemOf(new DOMException("slow", "TimeoutError"))).toBe("no-data");
+    expect(problemOf(new TypeError("fetch failed"))).toBe("no-data");
+    expect(problemOf(new TypeError("x is not a function"))).toBe("error");
+  });
+
   const raw = {
     blockNum: "0x10",
     hash: hash(1),

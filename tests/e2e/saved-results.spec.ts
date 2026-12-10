@@ -160,6 +160,37 @@ test.describe("crawlers on result pages (S3, B-021 follow-up)", () => {
     const html = await res.text();
     expect(html).toContain("Automated clients and crawlers get no live data here.");
   });
+
+  // 2026-12-10: programs that look like browsers but never run scripts were about 98% of result pages.
+  test("a program that only downloads the page starts no lookups; a browser passes by itself", async ({
+    request,
+    page,
+    baseURL,
+  }, info) => {
+    test.skip(info.project.name !== "desktop", "one run is enough");
+    const path = "/en/address/0x000000000000000000000000000000000000dEaD";
+    const agent = { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/140.0.0.0 Safari/537.36" };
+    const html = await (await request.get(path, { headers: agent })).text();
+    expect(html).toContain("This page needs JavaScript and cookies");
+    expect(html).not.toContain("Total value");
+    const marked = await (await request.get(path, { headers: { ...agent, cookie: "crypy_js=1" } })).text();
+    expect(marked).not.toContain("This page needs JavaScript and cookies to show live blockchain data. Please");
+
+    // A first visit: the marker is set and the result follows without a click.
+    expect(await page.context().cookies(baseURL)).toEqual([]);
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 }).filter({ visible: true })).toBeVisible({ timeout: 60_000 });
+    expect((await page.context().cookies(baseURL)).map((c) => c.name)).toContain("crypy_js");
+  });
+
+  test("without scripts the page says what it needs", async ({ browser, baseURL }, info) => {
+    test.skip(info.project.name !== "desktop", "one run is enough");
+    const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+    const page = await context.newPage();
+    await page.goto("/en/search?q=0x000000000000000000000000000000000000dEaD");
+    expect(await page.content()).toContain("This page needs JavaScript and cookies");
+    await context.close();
+  });
 });
 
 test("approvals on a chain that didn't answer: 'not checked', never 'No approvals found'", async ({ page }) => {

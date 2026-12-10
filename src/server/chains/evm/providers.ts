@@ -286,10 +286,12 @@ export function budgetExhausted(provider: Provider, ordinary = false): boolean {
     let limit = extraLimitToday(provider);
     // U14: background work stops using an extra plan at 30% of the day; public nodes take it on from there.
     if (isBackground()) limit = Math.floor(limit * EXTRA_BACKGROUND_SHARE);
+    else if (provider.name === "ankr.com" && !isStatementWork()) limit = Math.floor(limit * (1 - ANKR_STATEMENT_SHARE));
     return (planOf(provider) ? used.units : used.requests) >= limit;
   }
   const today = alchemyLimitToday();
-  let limit = today;
+  // The statements' share is theirs alone: other pages once used the whole day, and no statement could be made.
+  let limit = isStatementWork() ? today : today * (1 - ALCHEMY_STATEMENT_SHARE);
   if (isBackground()) limit = Math.min(limit, today * ALCHEMY_BACKGROUND_SHARE);
   if (ordinary) limit = Math.min(limit, today * ALCHEMY_ORDINARY_SHARE);
   return used.units >= limit;
@@ -321,9 +323,12 @@ export function recordHistoryUsage(method: string): void {
 
 /**
  * Wallet Statement (owner-approved plan, 2026-12-10): statements may use at most this share of the day's Alchemy units,
- * so a run of large ones can't stop the rest of the site. Checked before a statement starts.
+ * so a run of large ones can't stop the rest of the site (checked before a statement starts), and nothing else may use
+ * it, so the rest of the site can't stop statements, which people also pay for (2026-12-10, `budgetExhausted`).
  */
 export const ALCHEMY_STATEMENT_SHARE = 0.1;
+/** The same for Ankr, whose index is the statements' backup: about 500 index calls a day. */
+export const ANKR_STATEMENT_SHARE = 0.05;
 const STATEMENT_KEY = "alchemy:statement";
 
 export function statementShareUsedUp(): boolean {
@@ -1037,8 +1042,11 @@ const OLD_STATE_PROBE_MS = 6 * 3_600_000;
  * chain's first common token's code a million blocks back, once per 6 hours per chain. Null when none can.
  */
 export async function oldStateClient(chain: ChainConfig): Promise<PublicClient | null> {
-  const archive = archiveClient(chain);
-  if (archive) return archive;
+  return archiveClient(chain) ?? freeOldStateClient(chain);
+}
+
+/** The free part of `oldStateClient`, also asked when Alchemy can't answer. */
+export async function freeOldStateClient(chain: ChainConfig): Promise<PublicClient | null> {
   let probe = oldStateProbes.get(chain.key);
   if (!probe || Date.now() - probe.at > OLD_STATE_PROBE_MS) {
     const token = chain.commonTokens[0];

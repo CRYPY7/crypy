@@ -3587,7 +3587,7 @@
         "Without an account, your language, theme, portfolio list, recently viewed items and display choices are saved only in your own browser. The portfolio's addresses are sent one at a time to look up their balances; like any address lookup, each wallet's last result is kept for up to 7 days, but your list and labels never are. The Portfolio's latest safety check results are also kept in your browser for 6 hours, so they don't run on every visit.",
         "When you scan a list in the Batch Balance Scanner, its addresses are held in the server's memory while the scan runs and deleted within 1 hour after it ends. They are never logged or written to disk, and labels never leave your browser. If you save a list (CRYPY Pro), its addresses, chains and tokens, and the results of its last 5 scans, are kept with your account until you delete the list or the account; they are included when you download your data.",
         "When you make a wallet statement, the address you enter and the finished statement are held in the server's memory for up to 24 hours, so you can come back to it, then deleted. They are never logged or saved in CRYPY's database. If you pay for a single full statement, CRYPY keeps a one-way fingerprint of it with your account for 24 hours so you can make it again at no cost. PDF and other files are made in your own browser.",
-        "Cookies: CRYPY uses only cookies it needs to work: NEXT_LOCALE (your language), crypy_chains (which chains to scan) and crypy_session (only after you sign in). There are no advertising or analytics cookies and no tracking scripts. Cloudflare, which protects the site, may set its own security cookie (such as __cf_bm) to tell people apart from bots.",
+        "Cookies: CRYPY uses only cookies it needs to work: NEXT_LOCALE (your language), crypy_js (shows that your browser runs the page; the same for everyone), crypy_chains (which chains to scan) and crypy_session (only after you sign in). There are no advertising or analytics cookies and no tracking scripts. Cloudflare, which protects the site, may set its own security cookie (such as __cf_bm) to tell people apart from bots.",
         "Connecting a wallet is optional. CRYPY only reads your public address from it, and connecting never asks you to sign anything. If you connect through WalletConnect, the connection runs through Reown's WalletConnect service.",
         "Signing in with your wallet is optional and needed only for the Watchlist and alerts, higher free limits and CRYPY Pro. It is a signed message, never a transaction. CRYPY then stores your wallet address, your watchlist with its labels and alert choices, your quiet hours and time zone, and a session code (only its fingerprint). If you choose to keep your portfolio on your account, its addresses and labels are stored too.",
         "If you connect Telegram for alerts, CRYPY stores your Telegram chat ID and username to send alerts there, and keeps your alert history for 90 days. Telegram delivers the messages under its own privacy policy. If you turn on browser notifications, CRYPY stores each browser's push address and encryption key to send them; the browser maker's push service (Google, Mozilla, Apple or Microsoft) passes on the encrypted notification under its own privacy policy. Turning them off deletes that browser's address.",
@@ -6104,7 +6104,8 @@
         "revoke": "CRYPY can't remove Tron permissions yet. To remove one, use your Tron wallet (for example TronLink) or Tronscan's approvals page for this wallet, and set the permission to zero. You sign that in your wallet.",
         "note": "Found from the transactions this wallet sent; each amount is read live from the token contract. NFT permissions (TRC-721) aren't shown yet."
       }
-    }
+    },
+    "needsBrowser": "This page needs JavaScript and cookies to show live blockchain data. Please allow both for CRYPY and reload the page."
   },
   "wallet": {
     "connect": "Connect wallet",
@@ -9258,7 +9259,8 @@
         "credit": "Your single statement was already used in another tab. Nothing was charged.",
         "error": "Something went wrong while making this statement. Please try again.",
         "notCounted": "This didn't use up one of your statements.",
-        "back": "Change the details"
+        "back": "Change the details",
+        "retry": "Try again"
       },
       "result": {
         "title": "{symbol} statement",

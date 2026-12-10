@@ -28,6 +28,18 @@ describe("proxy with a backslash in the path", () => {
     expect(location.search).toBe("?chain=bsc");
   });
 
+  it("accepts a language in any spelling: /pt-br, /ZH-cn, /EN", () => {
+    for (const [from, to] of [
+      ["/pt-br/tools?x=1", "/pt-BR/tools?x=1"],
+      ["/ZH-cn", "/zh-CN"],
+      ["/EN/tools", "/en/tools"],
+    ]) {
+      const answer = proxy(new NextRequest(`https://crypy.org${from}`));
+      expect(answer.status).toBe(308);
+      expect(answer.headers.get("location")).toBe(`https://crypy.org${to}`);
+    }
+  });
+
   it("still answers 404 for unknown tools and passes known ones through", () => {
     expect(proxy(new NextRequest("https://crypy.org/en/tools/not-a-real-tool")).status).toBe(404);
     expect(proxy(new NextRequest("https://crypy.org/en/tools/token-security")).headers.get("x-middleware-next")).toBe(

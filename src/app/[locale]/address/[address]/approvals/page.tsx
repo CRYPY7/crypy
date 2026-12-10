@@ -19,6 +19,7 @@ import { getChain, liveChains } from "@/config/chains";
 import { isLocale } from "@/i18n/locales";
 import { shortenId } from "@/lib/format/amount";
 import { localePath } from "@/lib/routes";
+import { PageAccessNotice } from "@/components/entity/page-access-notice";
 import { pageAccess } from "@/server/page-guard";
 import { DailyLimitNotice } from "@/components/plans/plan-gate";
 import { pageDeepCheck } from "@/server/plans/page";
@@ -70,8 +71,7 @@ async function ApprovalsContent({
   if (!isLocale(locale)) notFound();
   const t = await getTranslations();
   const access = await pageAccess();
-  if (access !== "ok")
-    return <Notice tone="warning">{t(access === "crawler" ? "entity.crawler" : "entity.rateLimited")}</Notice>;
+  if (access !== "ok") return <PageAccessNotice access={access} />;
 
   // A Tron address (step 1 part E): its own read-only list, found from its newest transactions.
   const tronAddress = parseTronAddress(decodeURIComponent(address));

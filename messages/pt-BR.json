@@ -3460,7 +3460,7 @@
         "Sem uma conta, seu idioma, tema, lista do portfólio, itens vistos recentemente e preferências de exibição ficam salvos apenas no seu navegador. Os endereços do portfólio são enviados um de cada vez para consultar os saldos; como em qualquer consulta de endereço, o último resultado de cada carteira é mantido por até 7 dias, mas sua lista e seus rótulos nunca. Os resultados mais recentes das verificações de segurança do portfólio também ficam salvos no seu navegador por 6 horas, para não serem repetidas a cada visita.",
         "Quando você escaneia uma lista no Scanner de saldos em lote, os endereços ficam na memória do servidor durante o escaneamento e são apagados em até 1 hora depois do fim. Nunca são registrados nem gravados em disco, e os rótulos nunca saem do seu navegador. Se você salvar uma lista (CRYPY Pro), seus endereços, redes e tokens, e os resultados das últimas 5 varreduras, ficam com sua conta até você excluir a lista ou a conta; eles são incluídos quando você baixa seus dados.",
         "Quando você cria um extrato de carteira, o endereço informado e o extrato pronto ficam na memória do servidor por até 24 horas, para você poder voltar a ele, e depois são apagados. Nunca são registrados em logs nem salvos no banco de dados do CRYPY. Se você pagar por um extrato completo avulso, o CRYPY guarda com a sua conta uma impressão digital irreversível dele por 24 horas, para você poder criá-lo de novo sem custo. O PDF e os outros arquivos são criados no seu próprio navegador.",
-        "Cookies: o CRYPY usa só os cookies de que precisa para funcionar: NEXT_LOCALE (seu idioma), crypy_chains (quais redes analisar) e crypy_session (só depois que você entra). Não há cookies de publicidade nem de análise, nem scripts de rastreamento. A Cloudflare, que protege o site, pode definir o próprio cookie de segurança (como __cf_bm) para diferenciar pessoas de robôs.",
+        "Cookies: o CRYPY usa só os cookies de que precisa para funcionar: NEXT_LOCALE (seu idioma), crypy_js (mostra que seu navegador executa a página; igual para todos), crypy_chains (quais redes analisar) e crypy_session (só depois que você entra). Não há cookies de publicidade nem de análise, nem scripts de rastreamento. A Cloudflare, que protege o site, pode definir o próprio cookie de segurança (como __cf_bm) para diferenciar pessoas de robôs.",
         "Conectar uma carteira é opcional. O CRYPY só lê o seu endereço público, e conectar nunca pede que você assine nada. Se você conectar pelo WalletConnect, a conexão passa pelo serviço WalletConnect da Reown.",
         "Entrar com a sua carteira é opcional e só é necessário para o monitoramento e os alertas, limites gratuitos maiores e o CRYPY Pro. É uma mensagem assinada, nunca uma transação. Depois disso, o CRYPY guarda o endereço da sua carteira, sua lista de monitoramento com rótulos e opções de alerta, seu horário de silêncio e fuso horário, e um código de sessão (só a impressão digital dele). Se você escolher manter o portfólio na sua conta, os endereços e rótulos dele também são guardados.",
         "Se você conectar o Telegram para os alertas, o CRYPY guarda o ID e o nome de usuário do seu chat no Telegram para enviar os alertas, e mantém o seu histórico de alertas por 90 dias. O Telegram entrega as mensagens conforme a própria política de privacidade. Se você ativar as notificações do navegador, o CRYPY guarda o endereço push e a chave de criptografia de cada navegador para enviá-las; o serviço push do fabricante do navegador (Google, Mozilla, Apple ou Microsoft) repassa a notificação criptografada conforme a própria política de privacidade. Ao desativá-las, o endereço daquele navegador é apagado.",
@@ -5977,7 +5977,8 @@
         "revoke": "A CRYPY ainda não remove permissões na Tron. Para remover uma, use sua carteira Tron (por exemplo a TronLink) ou a página de aprovações da Tronscan para esta carteira e defina a permissão como zero. Você assina isso na sua carteira.",
         "note": "Encontrado a partir das transações enviadas por esta carteira; cada valor é lido ao vivo do contrato do token. Permissões de NFT (TRC-721) ainda não são mostradas."
       }
-    }
+    },
+    "needsBrowser": "Esta página precisa de JavaScript e cookies para mostrar dados de blockchain ao vivo. Permita os dois para o CRYPY e recarregue a página."
   },
   "wallet": {
     "connect": "Conectar carteira",
@@ -9131,7 +9132,8 @@
         "credit": "Seu extrato avulso já foi usado em outra aba. Nada foi cobrado.",
         "error": "Algo deu errado ao criar este extrato. Tente de novo.",
         "notCounted": "Isso não gastou nenhum dos seus extratos.",
-        "back": "Mudar os dados"
+        "back": "Mudar os dados",
+        "retry": "Tentar novamente"
       },
       "result": {
         "title": "Extrato de {symbol}",

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { getChain } from "@/config/chains";
-import { runInBackground } from "@/server/background";
+import { runForStatement, runInBackground } from "@/server/background";
 import {
   alchemyLimitToday,
   alchemyUnits,
@@ -11,6 +11,7 @@ import {
   providersFor,
   recordUsage,
   resetUsage,
+  statementShareUsedUp,
   usageSnapshot,
 } from "@/server/chains/evm/providers";
 
@@ -86,6 +87,16 @@ describe("Alchemy budget tiers", () => {
     expect(runInBackground(() => budgetExhausted(alchemy))).toBe(true);
     spendTo(day);
     expect(budgetExhausted(alchemy)).toBe(true);
+  });
+
+  it("keeps a part of the day for wallet statements, however busy the rest of the site is", () => {
+    const day = alchemyLimitToday();
+    spendTo(day * 0.9);
+    expect(budgetExhausted(alchemy)).toBe(true);
+    expect(runForStatement(() => budgetExhausted(alchemy))).toBe(false);
+    expect(statementShareUsedUp()).toBe(false);
+    spendTo(day);
+    expect(runForStatement(() => budgetExhausted(alchemy))).toBe(true);
   });
 
   it("counts units by method and the part spent by background work", async () => {

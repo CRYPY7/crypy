@@ -3460,7 +3460,7 @@
         "Khi không có tài khoản, ngôn ngữ, giao diện, danh sách danh mục, mục đã xem gần đây và tùy chọn hiển thị chỉ được lưu trong trình duyệt của bạn. Các địa chỉ trong danh mục được gửi lần lượt từng cái để tra số dư; như mọi lần tra cứu địa chỉ, kết quả gần nhất của mỗi ví được giữ tối đa 7 ngày, nhưng danh sách và nhãn của bạn thì không bao giờ. Kết quả kiểm tra an toàn gần nhất của danh mục cũng được lưu trong trình duyệt của bạn trong 6 giờ, để không phải chạy lại mỗi lần truy cập.",
         "Khi bạn quét một danh sách trong Quét số dư hàng loạt, các địa chỉ chỉ được giữ trong bộ nhớ máy chủ khi đang quét và bị xóa trong vòng 1 giờ sau khi xong. Chúng không bao giờ được ghi log hay ghi ra đĩa, và nhãn không bao giờ rời khỏi trình duyệt của bạn. Nếu bạn lưu một danh sách (CRYPY Pro), địa chỉ, chuỗi và token của nó cùng kết quả của 5 lần quét gần nhất được giữ cùng tài khoản của bạn cho tới khi bạn xóa danh sách hoặc tài khoản; chúng có trong dữ liệu khi bạn tải xuống.",
         "Khi bạn tạo sao kê ví, địa chỉ bạn nhập và bản sao kê hoàn tất được giữ trong bộ nhớ máy chủ tối đa 24 giờ để bạn có thể quay lại xem, sau đó bị xóa. Chúng không bao giờ được ghi log hay lưu vào cơ sở dữ liệu của CRYPY. Nếu bạn mua lẻ một bản sao kê đầy đủ, CRYPY giữ một dấu vân tay không thể đảo ngược của bản đó cùng tài khoản của bạn trong 24 giờ để bạn có thể tạo lại miễn phí. PDF và các tệp khác được tạo ngay trong trình duyệt của bạn.",
-        "Cookie: CRYPY chỉ dùng các cookie cần thiết để hoạt động: NEXT_LOCALE (ngôn ngữ), crypy_chains (mạng cần quét) và crypy_session (chỉ sau khi bạn đăng nhập). Không có cookie quảng cáo, phân tích hay tập lệnh theo dõi. Cloudflare, dịch vụ bảo vệ trang, có thể đặt cookie bảo mật riêng (như __cf_bm) để phân biệt người với bot.",
+        "Cookie: CRYPY chỉ dùng các cookie cần thiết để hoạt động: NEXT_LOCALE (ngôn ngữ), crypy_js (cho biết trình duyệt của bạn chạy được trang; giống nhau cho mọi người), crypy_chains (mạng cần quét) và crypy_session (chỉ sau khi bạn đăng nhập). Không có cookie quảng cáo, phân tích hay tập lệnh theo dõi. Cloudflare, dịch vụ bảo vệ trang, có thể đặt cookie bảo mật riêng (như __cf_bm) để phân biệt người với bot.",
         "Kết nối ví là tùy chọn. CRYPY chỉ đọc địa chỉ công khai của bạn, và kết nối không bao giờ yêu cầu bạn ký gì. Nếu bạn kết nối qua WalletConnect, kết nối đi qua dịch vụ WalletConnect của Reown.",
         "Đăng nhập bằng ví là tùy chọn và chỉ cần cho danh sách theo dõi và cảnh báo, giới hạn miễn phí cao hơn và CRYPY Pro. Đó là một tin nhắn được ký, không bao giờ là giao dịch. Sau đó CRYPY lưu địa chỉ ví, danh sách theo dõi kèm nhãn và tùy chọn cảnh báo, giờ yên lặng và múi giờ, cùng một mã phiên (chỉ lưu dấu vân tay của mã). Nếu bạn chọn giữ danh mục trong tài khoản, địa chỉ và nhãn của danh mục cũng được lưu.",
         "Nếu bạn kết nối Telegram để nhận cảnh báo, CRYPY lưu ID cuộc trò chuyện và tên người dùng Telegram để gửi cảnh báo, và giữ lịch sử cảnh báo 90 ngày. Telegram chuyển tin nhắn theo chính sách quyền riêng tư của họ. Nếu bạn bật thông báo trình duyệt, CRYPY lưu địa chỉ push và khóa mã hóa của từng trình duyệt để gửi thông báo; dịch vụ push của hãng trình duyệt (Google, Mozilla, Apple hoặc Microsoft) chuyển tiếp thông báo đã mã hóa theo chính sách quyền riêng tư của họ. Tắt thông báo sẽ xóa địa chỉ của trình duyệt đó.",
@@ -5977,7 +5977,8 @@
         "revoke": "CRYPY chưa thể gỡ quyền trên Tron. Để gỡ, hãy dùng ví Tron của bạn (ví dụ TronLink) hoặc trang phê duyệt của Tronscan cho ví này, rồi đặt quyền về 0. Bạn ký việc đó trong ví của mình.",
         "note": "Tìm từ các giao dịch ví này đã gửi; mỗi số lượng được đọc trực tiếp từ hợp đồng token. Quyền NFT (TRC-721) chưa được hiển thị."
       }
-    }
+    },
+    "needsBrowser": "Trang này cần JavaScript và cookie để hiển thị dữ liệu blockchain trực tiếp. Vui lòng cho phép cả hai cho CRYPY rồi tải lại trang."
   },
   "wallet": {
     "connect": "Kết nối ví",
@@ -9131,7 +9132,8 @@
         "credit": "Bản sao kê mua lẻ của bạn đã được dùng ở tab khác. Bạn không bị tính phí.",
         "error": "Đã xảy ra lỗi khi tạo bản sao kê này. Vui lòng thử lại.",
         "notCounted": "Lần này không trừ vào số bản sao kê của bạn.",
-        "back": "Thay đổi thông tin"
+        "back": "Thay đổi thông tin",
+        "retry": "Thử lại"
       },
       "result": {
         "title": "Sao kê {symbol}",

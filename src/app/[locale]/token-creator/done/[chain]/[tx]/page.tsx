@@ -22,6 +22,7 @@ import type { CreateStrings, DoneStrings, TrustStrings } from "@/modules/tools/t
 import type { AddLiquidityStrings } from "@/modules/tools/add-liquidity/strings";
 import { TestnetBar } from "@/modules/tools/token-creator/trust";
 import { AddToWallet, type AddToWalletStrings } from "@/wallets/add-to-wallet";
+import { PageAccessNotice } from "@/components/entity/page-access-notice";
 import { pageAccess } from "@/server/page-guard";
 import { poolsWithLiquidity, tokenFacts } from "@/server/token-creator/facts";
 import { madeWithCrypy } from "@/server/token-creator/made-with";
@@ -95,8 +96,7 @@ async function DoneContent({ params }: Props) {
     );
 
   const access = await pageAccess();
-  if (access !== "ok")
-    return <Notice tone="warning">{t(access === "crawler" ? "entity.crawler" : "entity.rateLimited")}</Notice>;
+  if (access !== "ok") return <PageAccessNotice access={access} />;
 
   // Read first (no JSX inside try: render errors must reach the error boundary, not this catch).
   let row: CreatedToken | null = null;

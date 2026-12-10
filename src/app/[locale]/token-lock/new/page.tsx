@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { Lock } from "lucide-react";
 import { isAddress } from "viem";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
-import { EntitySkeleton, Notice } from "@/components/entity/entity-parts";
+import { EntitySkeleton } from "@/components/entity/entity-parts";
 import { TOKEN_CREATOR_FEES, type TcChainKey, lockFor } from "@/config/token-creator";
 import { isLocale } from "@/i18n/locales";
 import { localePath, toolPath } from "@/lib/routes";
@@ -17,6 +17,7 @@ import { todayUtc } from "@/modules/tools/token-lock/format";
 import type { LockChipStrings, LockCreateStrings } from "@/modules/tools/token-lock/strings";
 import type { TrustStrings } from "@/modules/tools/token-creator/strings";
 import { SecuritySection, TestnetBar, ToolHero, TrustStrip } from "@/modules/tools/token-creator/trust";
+import { PageAccessNotice } from "@/components/entity/page-access-notice";
 import { pageAccess } from "@/server/page-guard";
 import { factoryState } from "@/server/token-creator/factories";
 import {
@@ -57,8 +58,7 @@ async function CreateContent({ searchParams }: Pick<Props, "searchParams">) {
   if (!isLocale(locale)) notFound();
   const t = await getTranslations();
   const access = await pageAccess();
-  if (access !== "ok")
-    return <Notice tone="warning">{t(access === "crawler" ? "entity.crawler" : "entity.rateLimited")}</Notice>;
+  if (access !== "ok") return <PageAccessNotice access={access} />;
 
   const chains: LockChainOption[] = await Promise.all(
     // Mainnets, then the test networks when the server switched them on (TOKEN_CREATOR_TESTNETS=on).

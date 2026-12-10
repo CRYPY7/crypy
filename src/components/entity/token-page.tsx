@@ -28,6 +28,7 @@ import { sanitizeTokenText } from "@/lib/chains/sanitize";
 import { TokenStarButton } from "@/components/token-watch/star-button";
 import { MadeWithCrypyLine } from "@/components/entity/made-with-crypy";
 import { TokenLocksSection } from "@/components/entity/token-locks";
+import { PageAccessNotice } from "@/components/entity/page-access-notice";
 import { pageAccess } from "@/server/page-guard";
 import { DailyLimitNotice } from "@/components/plans/plan-gate";
 import { pageDeepCheck } from "@/server/plans/page";
@@ -49,8 +50,7 @@ export async function TokenContent({
   const t = await getTranslations();
 
   const access = await pageAccess();
-  if (access !== "ok")
-    return <Notice tone="warning">{t(access === "crawler" ? "entity.crawler" : "entity.rateLimited")}</Notice>;
+  if (access !== "ok") return <PageAccessNotice access={access} />;
   if (!chain) {
     const { check } = await pageDeepCheck(`token:tron:${tron!.normalized}`);
     if (!check.ok)

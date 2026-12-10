@@ -20,7 +20,7 @@ import { STATEMENT_CHAINS } from "@/server/services/wallet-statement";
 import { switchOn } from "@/server/switches";
 import { classifyStatement } from "@/lib/outcomes/classify";
 import { type JobOutcome, statementJobs } from "@/server/wallet-statement/jobs";
-import { type StatementRequest, makeStatement } from "@/server/wallet-statement/make";
+import { type StatementRequest, makeStatement, problemOf } from "@/server/wallet-statement/make";
 
 const address = z.string().regex(/^0x[0-9a-fA-F]{40}$/);
 const body = z.object({
@@ -103,7 +103,8 @@ export async function POST(request: NextRequest) {
             throw error;
           }),
         (o) => classifyStatement("view" in o ? o.view.status : o.problem, "view" in o && o.view.cut),
-      );
+        // Outside `observe`, so the dashboard keeps the real reason while the person gets a plain one.
+      ).catch((error: unknown): JobOutcome => ({ problem: problemOf(error) }));
       if (!("view" in outcome) || control.signal.aborted) return outcome;
       if (tier === "pro") await addStatementRows(subject, outcome.view.counts.all, { now: startedAt }).catch(() => {});
       // A single statement is used up only by one CRYPY could finish.

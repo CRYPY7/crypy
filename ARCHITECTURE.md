@@ -364,7 +364,8 @@ crypy/
 - Secrets server-only (`src/server/*` imports `server-only`); only `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` public (domain-restricted to crypy.org + localhost in Reown).
 - CSP `connect-src` lists only the RPC hosts and WalletConnect/Reown services in use; add a host there when adding a provider the browser talks to.
 - Result pages that call providers are rate-limited per visitor (`page-guard.ts`), `noindex` and disallowed in robots.txt.
-  `pageAccess()` returns `ok | limited | crawler`: known crawlers and scripted clients (`lib/crawler.ts`, by user
+  `pageAccess()` returns `ok | limited | crawler | unmarked` (no `crypy_js` cookie yet: `BrowserCheck` sets it and
+  refreshes once, so programs that never run scripts start no lookups): known crawlers and scripted clients (`lib/crawler.ts`, by user
   agent; empty counts as scripted) get a notice and no lookups at all, so a bot that ignores robots.txt costs nothing.
 - zod validation; family-specific format/checksum validation in adapters.
 - Rate limiting, security headers, plain-text rendering of third-party strings, allow-listed explorer links.
@@ -1737,6 +1738,12 @@ to `STATEMENT_CHAINS` only after the live test passes there; L2s need receipts f
   never sends it to a server, so the wallet stays out of every log.
 - **Fees on token statements** come from receipts. A receipt the free nodes no longer have is asked from the old-state
   node; if nobody has it, the fee is "unknown", never zero.
+- **Kept for statements:** 10% of Alchemy's day and 5% of Ankr's can't be used by anything else (`budgetExhausted`). On
+  2026-12-10 the other pages had used both up by 20:45 UTC and no statement could be made.
+- **When Alchemy doesn't answer:** each page of its transfer index is asked up to three times (`withRetries`); then a token's
+  transfers come from Ankr's free index (`ankrTokenRows`) and old balances from free nodes that keep them. The balance
+  check is the same, so a gap would show. Coins (BNB, ETH) and the wrapped coin have no such backup: only Alchemy lists
+  coins moved by contracts. `problemOf` tells the person why; the dashboard keeps the technical reason.
 - **Plan card** (`wallet-statement/plan-card.tsx`): what the person's plan gives, a free sign-in and Pro, all from `LIMITS`;
   Pro sees only its own use. When the day is used up, the next steps replace the Create button; the server still decides.
 

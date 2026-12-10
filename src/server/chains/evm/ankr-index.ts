@@ -1,7 +1,7 @@
 import "server-only";
 import { type Hex, getAddress } from "viem";
 import type { ChainConfig, ChainKey } from "@/config/chains";
-import { isBackground } from "@/server/background";
+import { isBackground, isStatementWork } from "@/server/background";
 import { discardBody } from "@/server/http/discard";
 import { limitedFetch } from "@/server/http/limit";
 import {
@@ -54,7 +54,8 @@ export function resetAnkrIndex(): void {
 
 function usable(provider: Provider | null, calls: number, perMinute: number, now = Date.now()): provider is Provider {
   if (!provider || isBackground() || now < state.restUntil) return false;
-  if (budgetExhausted(provider) || budgetShareUsed(provider) >= INDEX_SHARE) return false;
+  // A statement may use the part of the day kept for it (ANKR_STATEMENT_SHARE).
+  if (budgetExhausted(provider) || (!isStatementWork() && budgetShareUsed(provider) >= INDEX_SHARE)) return false;
   state.calls = state.calls.filter((t) => now - t < 60_000);
   return state.calls.length + calls <= perMinute;
 }
@@ -205,6 +206,51 @@ export async function ankrHistory(
       tokenSymbol: text(r.collectionSymbol),
     })),
   };
+}
+
+// ---- One token's transfers ----------------------------------------------------------------------------
+
+/**
+ * Every transfer of one token a wallet made or received between two blocks, in `ankrHistory`'s row shape, for the Wallet
+ * Statement when Alchemy's index can't answer. Ankr ignores its contract filter (checked 2026-12-10), so other tokens are
+ * dropped here. Throws when the whole range can't be listed: part of it must never pass for all of it.
+ */
+export async function ankrTokenRows(
+  chain: ChainConfig,
+  owner: string,
+  token: string,
+  fromBlock: number,
+  toBlock: number,
+  maxPages: number,
+): Promise<Record<string, string>[]> {
+  const out: Record<string, string>[] = [];
+  let pageToken: string | undefined;
+  for (let page = 0; page < maxPages; page++) {
+    const result = await ask(book(1), "ankr_getTokenTransfers", {
+      blockchain: [NAMES[chain.key]],
+      address: [getAddress(owner)],
+      fromBlock,
+      toBlock,
+      descOrder: false,
+      pageSize: 1_000,
+      ...(pageToken ? { pageToken } : {}),
+    });
+    for (const r of rowsOf(result, "transfers"))
+      if (text(r.contractAddress).toLowerCase() === token.toLowerCase())
+        out.push({
+          block: text(r.blockHeight),
+          time: text(r.timestamp),
+          hash: text(r.transactionHash),
+          from: text(r.fromAddress),
+          to: text(r.toAddress),
+          logIndex: text(r.logIndex),
+          value: text(r.valueRawInteger),
+        });
+    const next = (result as { nextPageToken?: unknown }).nextPageToken;
+    pageToken = typeof next === "string" && next ? next : undefined;
+    if (!pageToken) return out;
+  }
+  throw new Error("Ankr index: too many transfers");
 }
 
 // ---- Transactions a wallet sent ---------------------------------------------------------------------

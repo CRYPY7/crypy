@@ -8,6 +8,7 @@ import { Suspense } from "react";
 import { EntitySkeleton, Notice } from "@/components/entity/entity-parts";
 import { isLocale } from "@/i18n/locales";
 import { localePath } from "@/lib/routes";
+import { PageAccessNotice } from "@/components/entity/page-access-notice";
 import { pageAccess } from "@/server/page-guard";
 import { resolveInput } from "@/server/services/lookups";
 import { observe } from "@/server/outcomes/record";
@@ -38,8 +39,7 @@ async function SearchResult({ searchParams }: PageProps<"/[locale]/search">) {
 
   if (!q) return <Notice>{t("search.result.empty")}</Notice>;
   const access = await pageAccess();
-  if (access !== "ok")
-    return <Notice tone="warning">{t(access === "crawler" ? "entity.crawler" : "search.result.rate-limited")}</Notice>;
+  if (access !== "ok") return <PageAccessNotice access={access} />;
 
   const result = await observe("search", () => resolveInput(q), classifySearch).catch(() => null);
   if (!result || result.status === "unavailable") {

@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { LOCALE_COOKIE, detectableLocales, isLocale } from "@/i18n/locales";
+import { LOCALE_COOKIE, detectableLocales, isLocale, locales } from "@/i18n/locales";
 import { negotiateLocale } from "@/i18n/negotiate";
 import { toolIds } from "@/config/tools";
 import { guideSlugs } from "@/content/learn/slugs";
@@ -47,10 +47,11 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // "/EN/tools" → "/en/tools" (one redirect instead of "/en/EN/tools").
-  if (firstSegment && firstSegment !== firstSegment.toLowerCase() && isLocale(firstSegment.toLowerCase())) {
+  // "/EN/tools" → "/en/tools" and "/pt-br/tools" → "/pt-BR/tools" (one redirect instead of a 404 at "/en/pt-br/tools").
+  const spelled = firstSegment && locales.find((known) => known.toLowerCase() === firstSegment.toLowerCase());
+  if (spelled) {
     const url = request.nextUrl.clone();
-    url.pathname = `/${firstSegment.toLowerCase()}${pathname.slice(firstSegment.length + 1)}`;
+    url.pathname = `/${spelled}${pathname.slice(firstSegment.length + 1)}`;
     return NextResponse.redirect(url, 308);
   }
 

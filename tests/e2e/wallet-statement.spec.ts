@@ -235,6 +235,16 @@ test("a running statement can be cancelled, and a problem says what to do", asyn
   await expect(page.getByTestId("statement-problem")).toContainText("more than 1,000 transactions");
   await page.getByRole("button", { name: "Change the details" }).click();
   await expect(page.getByTestId("statement-form").getByLabel("Wallet address")).toHaveValue(WALLET);
+
+  // The blockchain didn't answer: "Try again" starts the same statement at once.
+  await page.unrouteAll({ behavior: "ignoreErrors" });
+  await mock(page, { id: ID }, [job({ status: "failed", problem: "no-data" })]);
+  await page.getByRole("button", { name: "Create statement" }).click();
+  await expect(page.getByTestId("statement-problem")).toContainText("couldn't be read right now");
+  await page.unrouteAll({ behavior: "ignoreErrors" });
+  await mock(page, { id: ID }, [job({})]);
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByTestId("statement-progress")).toBeVisible();
 });
 
 test("the server refuses a bad address, an open day and another site", async ({ request, baseURL }) => {

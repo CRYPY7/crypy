@@ -102,7 +102,7 @@ test("the beginner guide explains each choice and the help panels link to it", a
   for (const id of ["before", "supply", "owner", "taxes", "liquidity", "lock", "renounce", "glossary"])
     await expect(main.locator(`section#${id}`)).toBeVisible();
   // Live on BNB Chain, so the guide is published for search engines.
-  const robots = await page.locator('meta[name="robots"]').getAttribute("content");
+  const robots = await page.locator('meta[name="robots"]').first().getAttribute("content");
   expect(robots).not.toContain("noindex");
   await page.goto("/en/token-creator/new");
   await main.getByRole("button", { name: "More about: Symbol" }).click();
@@ -120,7 +120,7 @@ test("My tokens asks for a wallet, and a result link for an unknown transaction 
   await page.goto(`/en/token-creator/done/bsc/0x${"ab".repeat(32)}`);
   await expect(page.locator("#main").getByText("Transaction not found")).toBeVisible();
   await expect(page.locator("#main").getByText("Token creation isn't open on BNB Chain yet.")).toHaveCount(0);
-  const robots = await page.locator('meta[name="robots"]').getAttribute("content");
+  const robots = await page.locator('meta[name="robots"]').first().getAttribute("content");
   expect(robots).toContain("noindex");
 });
 

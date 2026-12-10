@@ -37,6 +37,7 @@ import { getChain } from "@/config/chains";
 import { isLocale } from "@/i18n/locales";
 import { shortenId } from "@/lib/format/amount";
 import { localePath } from "@/lib/routes";
+import { PageAccessNotice } from "@/components/entity/page-access-notice";
 import { pageAccess } from "@/server/page-guard";
 import { DailyLimitNotice, ProLockedSection } from "@/components/plans/plan-gate";
 import { ProLockedLink } from "@/components/plans/pro-locked";
@@ -75,8 +76,7 @@ async function TxContent({ params, searchParams }: Props) {
   const t = await getTranslations();
 
   const access = await pageAccess();
-  if (access !== "ok")
-    return <Notice tone="warning">{t(access === "crawler" ? "entity.crawler" : "entity.rateLimited")}</Notice>;
+  if (access !== "ok") return <PageAccessNotice access={access} />;
 
   const chainKey = typeof query.chain === "string" ? query.chain : undefined;
 

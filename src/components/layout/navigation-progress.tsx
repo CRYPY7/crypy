@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { markBrowser } from "@/lib/browser-marker";
 
 /**
  * B-029 (board 59): every page change shows that it's loading.
@@ -14,7 +15,6 @@ import { useEffect, useRef, useState } from "react";
  * result pages (addresses, transactions) are never prefetched, because each read costs blockchain requests.
  */
 const SHOW_AFTER_MS = 150;
-const JS_COOKIE = "crypy_js";
 const GIVE_UP_MS = 20_000;
 
 function internalTarget(event: MouseEvent): HTMLAnchorElement | null {
@@ -36,11 +36,10 @@ export function NavigationProgress({ label }: { label: string }) {
   const target = useRef<string | null>(null);
   const prefetched = useRef(new Set<string>());
 
-  // U2 (2026-12-05): a browser that runs the page's scripts gets this marker, so the server can count result pages
-  // asked for by real browsers vs. by clients that never run scripts (most bots). Not personal: the same value for all.
+  // U2 (2026-12-05): a browser that runs the page's scripts gets this marker, so the server can tell real
+  // browsers from clients that never run scripts (most bots). Not personal: the same value for all.
   useEffect(() => {
-    if (!document.cookie.includes(`${JS_COOKIE}=1`))
-      document.cookie = `${JS_COOKIE}=1; path=/; max-age=31536000; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`;
+    markBrowser();
   }, []);
 
   const clear = () => {

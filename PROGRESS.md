@@ -72,6 +72,31 @@ Last updated: 2026-12-10
 | Tron support step 1 (X-22), read-only                    | 🟡 Built 2026-12-08 on branch `tron-step1` (local, not pushed): address, tx, token, approvals, search               |
 | Wallet Statement (Ethereum, BNB Chain)                   | ✅ Live 2026-12-10 (ceb213a): page, files, $2.99 single, 7 languages                                                |
 
+## Bots no longer use up the day's free data 2026-12-10 (owner approved publishing the same day)
+
+The owner's live statement failed. Site health gave the reason: `Daily budget used up for alchemy`. By 20:45 UTC other
+pages had used all of the day's Alchemy, Ankr and NodeReal allowance, so the Alchemy backups built earlier that day
+(977d2f4, Blockscout key 7af5a8c) had little left to give either. Of 1,208 result pages counted since the last restart,
+27 came from browsers that had run CRYPY's scripts before and 1,175 did not (bots, plus some first visits).
+
+- **Lookups start only in a browser that runs scripts.** `pageAccess` answers `unmarked` without the `crypy_js` cookie;
+  `BrowserCheck` sets it and refreshes once, so people pass by themselves on their first page. Without JavaScript or
+  cookies the page says what it needs (7 languages). The cookie is now named in the privacy policy. A bot that drives a
+  full browser still passes. Limits per visitor hardly help: Cloudflare counted 99,360 addresses in 24 hours against about
+  67,000 result requests, so each address opens about one page. Next step if use stays high: Cloudflare's free managed
+  challenge on result pages only.
+- **Kept for statements:** 10% of Alchemy's day and 5% of Ankr's.
+- **Cloudflare's numbers (24 h to 21:13 UTC):** 68,740 page views but about 1,000 script files, 2,980 visits, 95% desktop.
+  Around 17:00 UTC pages took 90 to 120 s while the server had 4% of its memory free. Recommended to the owner: one custom
+  rule with a managed challenge on `/address/`, `/token/` and `/tx/` pages for requests without the `crypy_js` cookie
+  (not `/api/`, not verified bots). The owner adds it in Cloudflare; not confirmed yet.
+- **Fixed:** `/pt-br/…` and `/zh-cn/…` ended in a 404; a language is now accepted in any spelling (`proxy.ts`).
+- **Statements try again** (3 times a page), then read token transfers from Ankr's index; the page says the real reason and
+  has "Try again".
+- **Checks:** types, lint and build passed; 1,669 unit tests passed (182 skipped). Full browser run: 745 passed, 45 skipped,
+  4 failed. Two of them read a robots tag that the page refresh now repeats (both say noindex; tests corrected). The others
+  are the known flaky `saved-results` one and one `top-holders` one. All five affected files then passed three times in a row.
+
 ## Plan card, Pro page and a more professional look 2026-12-10 (owner approved publishing the same day)
 
 - **Wallet Statement:** the Create button sits under Period, and a plan card below the form says what the visitor has today,

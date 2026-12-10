@@ -636,6 +636,8 @@ export function WalletStatementWidget({
 
   const problem = (job: StatementJobAnswer) => {
     const busyForPro = (job.transactions ?? 0) > STATEMENT_MAX_ROWS.full;
+    // The details are gone after a reload: then only "Change the details" makes sense.
+    const canRetry = (job.problem === "no-data" || job.problem === "error") && walletOk && periodOk;
     const key = job.problem === "too-large" && busyForPro ? "too-large-full" : (job.problem ?? "error");
     return (
       <Panel className="flex flex-col items-start gap-3" data-testid="statement-problem">
@@ -643,7 +645,23 @@ export function WalletStatementWidget({
         <p role="alert">{fill(s.problems[key], { count: count(job.transactions ?? 0) })}</p>
         <p className="text-sm text-muted-foreground">{s.problems.notCounted}</p>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={backToForm} className={buttonVariants({ size: "md" })}>
+          {canRetry && (
+            <button
+              type="button"
+              onClick={() => {
+                backToForm();
+                void start();
+              }}
+              className={buttonVariants({ size: "md" })}
+            >
+              {s.problems.retry}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={backToForm}
+            className={buttonVariants({ size: "md", variant: canRetry ? "outline" : "default" })}
+          >
             {s.problems.back}
           </button>
           {key === "too-large" && !isPro && (

@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { Coins } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
-import { EntitySkeleton, Notice } from "@/components/entity/entity-parts";
+import { EntitySkeleton } from "@/components/entity/entity-parts";
 import { TOKEN_CREATOR_AUDITS, TOKEN_CREATOR_FEES, type TokenKind, factoryFor } from "@/config/token-creator";
 import { isLocale } from "@/i18n/locales";
 import { localePath, toolPath } from "@/lib/routes";
@@ -13,6 +13,7 @@ import { type ChainOption, CreateFlow } from "@/modules/tools/token-creator/crea
 import type { NetworkHelpStrings } from "@/modules/tools/token-creator/network-helper";
 import type { CreateStrings, HelpTexts, ScannerChecks, TrustStrings } from "@/modules/tools/token-creator/strings";
 import { SecuritySection, TestnetBar, ToolHero, TrustStrip } from "@/modules/tools/token-creator/trust";
+import { PageAccessNotice } from "@/components/entity/page-access-notice";
 import { pageAccess } from "@/server/page-guard";
 import { factoryState } from "@/server/token-creator/factories";
 import {
@@ -51,8 +52,7 @@ async function CreateContent() {
   if (!isLocale(locale)) notFound();
   const t = await getTranslations();
   const access = await pageAccess();
-  if (access !== "ok")
-    return <Notice tone="warning">{t(access === "crawler" ? "entity.crawler" : "entity.rateLimited")}</Notice>;
+  if (access !== "ok") return <PageAccessNotice access={access} />;
 
   const chains: ChainOption[] = await Promise.all(
     // Mainnets, then the test networks when the server switched them on (TOKEN_CREATOR_TESTNETS=on).
