@@ -34,6 +34,7 @@ export type OutcomeTool =
   | "holder-snapshot"
   | "token-market"
   | "approval-history"
+  | "wallet-statement"
   | "account"
   | "pages";
 
@@ -62,6 +63,7 @@ export const OUTCOME_TOOLS: readonly OutcomeTool[] = [
   "holder-snapshot",
   "token-market",
   "approval-history",
+  "wallet-statement",
   "account",
   "pages",
 ];
@@ -241,4 +243,14 @@ export function classifyApprovalHistory(chains: { chain: string; state: string }
 
 export function classifyLists(r: { missing: string[] }): Classified {
   return partialOrFull(r.missing.map((m) => `list not loaded: ${m}`));
+}
+
+/** A wallet statement: full when everything was read, whatever the balance check says about the token. */
+export function classifyStatement(status: string, cut: boolean): Classified {
+  if (status === "matches" || status === "difference" || cut) return { outcome: "full", reasons: [] };
+  if (status === "incomplete" || status === "unavailable")
+    return { outcome: "partial", reasons: [`statement ${status}`] };
+  // The person's own input (a busy wallet, not a token) is an answer, not a fault.
+  if (status === "too-large" || status === "not-token" || status === "period") return { outcome: "full", reasons: [] };
+  return { outcome: "error", reasons: [`statement ${status}`] };
 }

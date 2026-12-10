@@ -66,6 +66,15 @@ export const TOOL_KEYWORDS: Partial<Record<ToolId, readonly string[]>> = {
   "add-network": ["add network", "rpc", "chain id", "metamask network", "custom network", "chainlist"],
   "contract-reader": ["abi", "read contract", "write contract", "call function", "contract", "etherscan read"],
   "tx-preview": ["simulate", "simulation", "preview", "before signing", "what will happen"],
+  "wallet-statement": [
+    "statement",
+    "bank statement",
+    "account statement",
+    "transaction history",
+    "pdf",
+    "tax",
+    "accounting",
+  ],
   "holder-snapshot": ["holders", "snapshot", "airdrop list", "top holders", "holder list"],
   "token-creator": [
     "create token",

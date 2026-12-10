@@ -84,12 +84,14 @@ describe("payment math", () => {
     expect(creditFor(year, quoted, quoted, { stable: true, onTime: true, receivedCents: 4900 })).toEqual({
       days: 365,
       scans: 0,
+      statements: 0,
       full: true,
     });
     // Half the price: half the days.
     expect(creditFor(year, quoted, quoted / 2n, { stable: true, onTime: true, receivedCents: 2450 })).toEqual({
       days: 182,
       scans: 0,
+      statements: 0,
       full: false,
     });
     // Late, even if in full: by value.
@@ -104,6 +106,18 @@ describe("payment math", () => {
     expect(creditFor(year, coin, (coin * 97n) / 100n, { stable: false, onTime: true, receivedCents: 4753 }).full).toBe(
       false,
     );
+  });
+
+  it("a single statement: given in full, by value when short, and never two", () => {
+    const one = PRODUCTS.statement;
+    const quoted = stableAmount(one.cents, 6);
+    const pay = (raw: bigint, onTime: boolean, receivedCents: number) =>
+      creditFor(one, quoted, raw, { stable: true, onTime, receivedCents });
+    expect(pay(quoted, true, 299)).toEqual({ days: 0, scans: 0, statements: 1, full: true });
+    expect(pay(quoted * 3n, false, 897).statements).toBe(1);
+    const short = pay(quoted / 2n, true, 149);
+    expect(short).toMatchObject({ statements: 0, days: 0, full: false });
+    expect(short.scans).toBeGreaterThan(0);
   });
 
   it("Pro time adds to what is left", () => {

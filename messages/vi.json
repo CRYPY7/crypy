@@ -3340,6 +3340,52 @@
       "seoTitle": "Dự đoán địa chỉ hợp đồng (CREATE và CREATE2) | CRYPY",
       "seoDescription": "Dự đoán địa chỉ hợp đồng thông minh trước khi triển khai từ bên triển khai và nonce, hoặc từ factory CREATE2, salt và init code. Chạy trong trình duyệt.",
       "shortName": "Dự đoán địa chỉ"
+    },
+    "wallet-statement": {
+      "name": "Sao kê ví",
+      "question": "Tiền vào, tiền ra và còn lại bao nhiêu?",
+      "seoTitle": "Sao kê ví crypto: PDF, Excel, CSV | CRYPY",
+      "seoDescription": "Tạo bản sao kê kiểu ngân hàng cho bất kỳ ví Ethereum hoặc BNB Chain nào: số dư, mọi biến động và phí, được đối chiếu với blockchain.",
+      "description": "Bản sao kê kiểu ngân hàng cho bất kỳ ví nào: số dư đầu kỳ, mọi khoản vào và ra, phí và số dư cuối kỳ của một coin hoặc token, được đối chiếu với blockchain.",
+      "input": "Một địa chỉ ví",
+      "cta": "Tạo sao kê",
+      "features": [
+        "Số dư đầu kỳ và cuối kỳ đọc từ blockchain tại đúng block, không bao giờ ước tính",
+        "Mỗi biến động có ngày, loại, bên kia, tham chiếu, số dư sau đó và giá trị theo đô la ngày đó",
+        "Kiểm tra mọi con số có khớp hay không, kèm giải thích dễ hiểu khi không khớp",
+        "Tải PDF, Excel, CSV và JSON với Pro hoặc một bản sao kê đầy đủ mua lẻ"
+      ],
+      "howTo": [
+        "Dán bất kỳ địa chỉ ví công khai nào. Bạn không cần kết nối ví.",
+        "Chọn mạng và coin hoặc token, hoặc dán hợp đồng token.",
+        "Chọn khoảng thời gian rồi nhấn Tạo sao kê."
+      ],
+      "faq": [
+        {
+          "q": "Đây có phải sao kê ngân hàng không?",
+          "a": "Không. Nó được trình bày giống vậy, nhưng là báo cáo dữ liệu blockchain công khai. CRYPY không biết ai sở hữu ví, nên không thể xác nhận điều đó cho bất kỳ ai."
+        },
+        {
+          "q": "“Khớp với blockchain” nghĩa là gì?",
+          "a": "CRYPY đọc số dư đầu kỳ và cuối kỳ từ blockchain, rồi cộng mọi biến động ở giữa. Thông báo chỉ hiện khi hai bên khớp chính xác. Nếu không, bản sao kê cho biết chênh lệch bao nhiêu và vì sao có thể xảy ra."
+        },
+        {
+          "q": "Phần nào miễn phí, phần nào trả phí?",
+          "a": "Không cần tài khoản, bạn có 1 bản sao kê mỗi ngày cho tối đa 31 ngày, với 25 dòng mới nhất. Đăng nhập miễn phí bằng ví cho 2 bản mỗi ngày với 100 dòng. Tổng số và phần kiểm tra luôn bao gồm toàn bộ khoảng thời gian. Pro cho 20 bản mỗi ngày, tối đa 12 tháng, mọi dòng và mọi tệp tải xuống. Bạn cũng có thể mua lẻ một bản sao kê đầy đủ với giá $2.99 mà không cần gói."
+        },
+        {
+          "q": "Hỗ trợ những mạng và token nào?",
+          "a": "Ethereum và BNB Chain, với coin riêng của mạng và token tiêu chuẩn (ERC-20 và BEP-20). Mỗi bản sao kê bao gồm một coin hoặc token. Không bao gồm NFT."
+        },
+        {
+          "q": "Ví tôi tra cứu có bị lưu lại không?",
+          "a": "Bản sao kê hoàn tất nằm trong bộ nhớ máy chủ tối đa 24 giờ để bạn có thể quay lại xem, sau đó bị xóa. Địa chỉ không bao giờ được ghi log hay lưu vào cơ sở dữ liệu."
+        },
+        {
+          "q": "Tôi có thể dùng nó để khai thuế không?",
+          "a": "Nó có thể giúp bạn hoặc kế toán của bạn thấy những gì đã xảy ra, nhưng đây không phải tư vấn thuế và không tính lãi hay lỗ."
+        }
+      ]
     }
   },
   "toolPage": {
@@ -3395,6 +3441,7 @@
         "Địa chỉ, token và hash giao dịch bạn tìm là dữ liệu blockchain công khai. Để trả lời, máy chủ CRYPY truy vấn các nhà cung cấp dữ liệu blockchain (như Alchemy, Infura, Ankr, dRPC và node công khai) và dịch vụ bảo mật (GoPlus, Sourcify). Các truy vấn này đi từ máy chủ CRYPY, không phải từ trình duyệt của bạn, nên nhà cung cấp không thấy địa chỉ IP của bạn. CRYPY không lưu lại ai đã tra cứu gì. Để trang vẫn hoạt động khi một nhà cung cấp gặp sự cố, kết quả đầy đủ gần nhất cho mỗi địa chỉ, token và chuỗi (số dư, hoạt động, phê duyệt, kiểm tra token) được lưu trong cơ sở dữ liệu của CRYPY và bị xóa 7 ngày sau lần cuối có người tra cứu. Kết quả được lưu mà không kèm địa chỉ IP của bạn hay bất cứ thông tin nào nhận dạng bạn.",
         "Khi không có tài khoản, ngôn ngữ, giao diện, danh sách danh mục, mục đã xem gần đây và tùy chọn hiển thị chỉ được lưu trong trình duyệt của bạn. Các địa chỉ trong danh mục được gửi lần lượt từng cái để tra số dư; như mọi lần tra cứu địa chỉ, kết quả gần nhất của mỗi ví được giữ tối đa 7 ngày, nhưng danh sách và nhãn của bạn thì không bao giờ. Kết quả kiểm tra an toàn gần nhất của danh mục cũng được lưu trong trình duyệt của bạn trong 6 giờ, để không phải chạy lại mỗi lần truy cập.",
         "Khi bạn quét một danh sách trong Quét số dư hàng loạt, các địa chỉ chỉ được giữ trong bộ nhớ máy chủ khi đang quét và bị xóa trong vòng 1 giờ sau khi xong. Chúng không bao giờ được ghi log hay ghi ra đĩa, và nhãn không bao giờ rời khỏi trình duyệt của bạn. Nếu bạn lưu một danh sách (CRYPY Pro), địa chỉ, chuỗi và token của nó cùng kết quả của 5 lần quét gần nhất được giữ cùng tài khoản của bạn cho tới khi bạn xóa danh sách hoặc tài khoản; chúng có trong dữ liệu khi bạn tải xuống.",
+        "Khi bạn tạo sao kê ví, địa chỉ bạn nhập và bản sao kê hoàn tất được giữ trong bộ nhớ máy chủ tối đa 24 giờ để bạn có thể quay lại xem, sau đó bị xóa. Chúng không bao giờ được ghi log hay lưu vào cơ sở dữ liệu của CRYPY. Nếu bạn mua lẻ một bản sao kê đầy đủ, CRYPY giữ một dấu vân tay không thể đảo ngược của bản đó cùng tài khoản của bạn trong 24 giờ để bạn có thể tạo lại miễn phí. PDF và các tệp khác được tạo ngay trong trình duyệt của bạn.",
         "Cookie: CRYPY chỉ dùng các cookie cần thiết để hoạt động: NEXT_LOCALE (ngôn ngữ), crypy_chains (mạng cần quét) và crypy_session (chỉ sau khi bạn đăng nhập). Không có cookie quảng cáo, phân tích hay tập lệnh theo dõi. Cloudflare, dịch vụ bảo vệ trang, có thể đặt cookie bảo mật riêng (như __cf_bm) để phân biệt người với bot.",
         "Kết nối ví là tùy chọn. CRYPY chỉ đọc địa chỉ công khai của bạn, và kết nối không bao giờ yêu cầu bạn ký gì. Nếu bạn kết nối qua WalletConnect, kết nối đi qua dịch vụ WalletConnect của Reown.",
         "Đăng nhập bằng ví là tùy chọn và chỉ cần cho danh sách theo dõi và cảnh báo, giới hạn miễn phí cao hơn và CRYPY Pro. Đó là một tin nhắn được ký, không bao giờ là giao dịch. Sau đó CRYPY lưu địa chỉ ví, danh sách theo dõi kèm nhãn và tùy chọn cảnh báo, giờ yên lặng và múi giờ, cùng một mã phiên (chỉ lưu dấu vân tay của mã). Nếu bạn chọn giữ danh mục trong tài khoản, địa chỉ và nhãn của danh mục cũng được lưu.",
@@ -8987,6 +9034,193 @@
       "colAdded": "Đã thêm vào pool",
       "colRemoved": "Đã rút",
       "colMinted": "Đã đúc"
+    },
+    "walletStatement": {
+      "steps": {
+        "wallet": "Ví",
+        "asset": "Coin hoặc token",
+        "period": "Khoảng thời gian"
+      },
+      "anyAddress": "Bất kỳ địa chỉ công khai nào",
+      "utcDays": "Ngày theo UTC",
+      "walletLabel": "Địa chỉ ví",
+      "walletPlaceholder": "0x… địa chỉ ví",
+      "useConnected": "Dùng ví đã kết nối của tôi",
+      "savedWallets": "Ví đã lưu",
+      "network": "Mạng",
+      "held": "Đang giữ {amount}",
+      "tokenLabel": "Hợp đồng token",
+      "tokenPlaceholder": "Hoặc dán hợp đồng token",
+      "tokenChecking": "Đang tìm token…",
+      "tokenFound": "{name} ({symbol})",
+      "presets": {
+        "lastMonth": "Tháng trước",
+        "last30": "30 ngày qua",
+        "lastQuarter": "Quý trước",
+        "last12": "12 tháng qua",
+        "custom": "Chọn ngày"
+      },
+      "customHint": "đến hôm qua",
+      "from": "Từ",
+      "to": "Đến",
+      "pro": "Pro",
+      "perDay": "Hôm nay đã dùng {used}/{max} bản sao kê",
+      "timeHint": "Thường xong sau vài giây. Ví có nhiều giao dịch có thể mất đến một phút.",
+      "singlesLeft": "Dùng một bản sao kê đầy đủ mua lẻ (còn {count})",
+      "create": "Tạo sao kê",
+      "starting": "Đang bắt đầu…",
+      "longPeriod": {
+        "title": "Khoảng thời gian này cần bản sao kê đầy đủ",
+        "text": "Sao kê miễn phí bao gồm tối đa {days} ngày. Pro bao gồm 12 tháng, với mọi dòng và mọi định dạng tải xuống."
+      },
+      "getPro": "Dùng Pro, {price} mỗi tháng",
+      "buySingle": "Một bản sao kê đầy đủ, {price}",
+      "progress": {
+        "queued": "Đang chờ chỗ trống. Bạn đứng thứ {position} trong hàng.",
+        "keeps": "Vẫn tiếp tục chạy khi bạn đóng tab. Quay lại trong vòng 24 giờ để xem.",
+        "cancel": "Hủy",
+        "blocks": "Xác định khoảng thời gian và đọc các lần chuyển",
+        "found": "Đã tìm thấy {count} lần chuyển",
+        "balances": "Đọc số dư đầu kỳ và cuối kỳ",
+        "fees": "Đọc phí mạng",
+        "prices": "Kiểm tra tổng số và thêm giá trị theo đô la"
+      },
+      "cancelled": "Đã hủy. Lần này không bị tính.",
+      "errors": {
+        "wallet": "Nhập địa chỉ ví: 0x và 40 chữ cái và chữ số theo sau.",
+        "token": "Nhập hợp đồng token: 0x và 40 chữ cái và chữ số theo sau.",
+        "dates": "Chọn ngày đầu và ngày cuối. Ngày cuối không được sau hôm qua.",
+        "network": "Không kết nối được với CRYPY. Kiểm tra mạng của bạn rồi thử lại.",
+        "off": "Sao kê ví đang tạm dừng trong thời gian ngắn. Vui lòng thử lại sau.",
+        "busy": "Hiện có nhiều bản sao kê đang được tạo. Hãy thử lại sau vài phút.",
+        "days": "Gói của bạn bao gồm tối đa {days} ngày cho mỗi bản sao kê.",
+        "daily": "Bạn đã dùng hết {perDay} bản sao kê hôm nay. Có lượt mới từ {time} UTC.",
+        "daily-rows": "Bạn đã đạt giới hạn {rows} giao dịch hôm nay. Có thêm từ {time} UTC.",
+        "no-single": "Tài khoản của bạn không còn bản sao kê mua lẻ nào.",
+        "rateLimited": "Quá nhiều yêu cầu. Vui lòng chờ một chút.",
+        "lost": "Bản sao kê này không còn được lưu. Vui lòng tạo lại."
+      },
+      "problems": {
+        "title": "Chưa tạo được sao kê",
+        "too-large": "Ví này có quá nhiều giao dịch trong khoảng thời gian này: hơn {count}. Hãy chọn khoảng ngắn hơn hoặc dùng bản sao kê đầy đủ.",
+        "too-large-full": "Ví này có quá nhiều giao dịch trong khoảng thời gian này: {count}. Hãy chọn khoảng ngắn hơn.",
+        "unsupported": "Hiện không đọc được mạng này. Vui lòng thử lại sau.",
+        "period": "Không đọc được khoảng thời gian này trên mạng này. Có thể nó có trước cả khi mạng ra đời.",
+        "no-data": "Hiện không đọc được dữ liệu blockchain. Vui lòng thử lại sau vài phút.",
+        "not-token": "Hợp đồng này không phải token tiêu chuẩn trên mạng này. Hãy kiểm tra địa chỉ và mạng.",
+        "budget": "Hạn mức dữ liệu hôm nay cho sao kê đã hết. Vui lòng thử lại sau 00:00 UTC.",
+        "credit": "Bản sao kê mua lẻ của bạn đã được dùng ở tab khác. Bạn không bị tính phí.",
+        "error": "Đã xảy ra lỗi khi tạo bản sao kê này. Vui lòng thử lại.",
+        "notCounted": "Lần này không trừ vào số bản sao kê của bạn.",
+        "back": "Thay đổi thông tin"
+      },
+      "result": {
+        "title": "Sao kê {symbol}",
+        "wallet": "Ví",
+        "network": "Mạng",
+        "contract": "Hợp đồng token",
+        "coin": "Coin của mạng",
+        "opening": "Số dư đầu kỳ",
+        "totalIn": "Tổng tiền vào",
+        "totalOut": "Tổng tiền ra",
+        "feesPaid": "Phí mạng",
+        "closing": "Số dư cuối kỳ",
+        "feesSeparate": "Phí mạng: {amount}, trả riêng",
+        "unknown": "Không có",
+        "balance": "Số dư, {symbol}",
+        "chartLabel": "Số dư cuối mỗi ngày, từ {opening} đến {closing} {symbol}.",
+        "newStatement": "Sao kê mới",
+        "all": "Tất cả {count}",
+        "received": "Đã nhận {count}",
+        "sent": "Đã gửi {count}",
+        "fees": "Phí {count}",
+        "filter": "Hiển thị",
+        "zeroHidden": "Đã ẩn {count} lần chuyển có số tiền bằng 0. Kẻ lừa đảo gửi chúng để đưa một địa chỉ trông giống vào lịch sử của bạn.",
+        "showZero": "Hiện",
+        "hideZero": "Ẩn",
+        "cameFrom": "Đến từ đâu",
+        "wentTo": "Đi đến đâu",
+        "nobody": "Không có gì trong khoảng thời gian này",
+        "showMore": "Hiện thêm {count}",
+        "noRows": "Không có biến động nào trong khoảng thời gian này. Số dư giữ nguyên.",
+        "noRowsFilter": "Không có dòng nào thuộc loại này.",
+        "viewTx": "Xem giao dịch {hash}",
+        "ownLabel": "{name} (nhãn của bạn)",
+        "rounded": "Số tiền được làm tròn cho dễ đọc. Excel, CSV và JSON chứa số tiền chính xác.",
+        "noPrice": "Không có giá trị theo đô la khi không tìm được giá đáng tin cậy cho ngày đó."
+      },
+      "cols": {
+        "date": "Ngày",
+        "type": "Loại",
+        "who": "Từ hoặc đến",
+        "ref": "Tham chiếu",
+        "in": "Vào",
+        "out": "Ra",
+        "fee": "Phí",
+        "balance": "Số dư",
+        "value": "Giá trị ngày đó"
+      },
+      "kinds": {
+        "received": "Đã nhận",
+        "sent": "Đã gửi",
+        "self": "Gửi cho chính mình",
+        "wrap": "Đã wrap",
+        "unwrap": "Đã unwrap",
+        "fee": "Phí mạng",
+        "failed": "Thất bại, chỉ mất phí"
+      },
+      "newContract": "Hợp đồng mới",
+      "check": {
+        "matches": "Khớp với blockchain",
+        "matchesText": "Số dư đầu kỳ cộng mọi biến động bằng số dư đọc được tại block {block}.",
+        "cut": "Chỉ bao gồm từ {from} đến {to}",
+        "cutText": "Ví này có nhiều biến động hơn mức một bản sao kê chứa được, nên sao kê dừng tại đó. Hãy tạo bản thứ hai cho phần còn lại.",
+        "difference": "Chênh lệch {amount} {symbol}",
+        "differenceText": "Mọi lần chuyển đều đã được đọc, nhưng token đã thay đổi số dư này theo cách khác. Một số token tăng, giảm hoặc thu phí mà không có lần chuyển nào.",
+        "incomplete": "Không đọc được một số bản ghi",
+        "incompleteText": "Tổng số có thể còn thiếu. Hãy tạo lại bản sao kê sau vài phút.",
+        "incompleteGap": "Còn {amount} {symbol} chưa giải thích được.",
+        "unavailable": "Không đọc được số dư",
+        "unavailableText": "Token này không trả về số dư đầu kỳ hoặc cuối kỳ, nên không kiểm tra được tổng số."
+      },
+      "locked": {
+        "title": "{count} dòng cũ hơn và các tệp tải xuống",
+        "downloads": "Tải bản sao kê này",
+        "text": "Tổng số ở trên đã bao gồm mọi dòng. Bản sao kê đầy đủ hiển thị tất cả, tối đa 12 tháng, kèm PDF, Excel, CSV và JSON."
+      },
+      "download": {
+        "pdf": "Tải PDF",
+        "making": "Đang tạo PDF…",
+        "failed": "Không tạo được tệp trong trình duyệt này. Hãy thử Excel hoặc CSV.",
+        "locked": "Bản sao kê đầy đủ có tệp tải xuống"
+      },
+      "document": {
+        "heading": "Sao kê ví",
+        "account": "Tài khoản",
+        "summary": "Tóm tắt, {symbol}",
+        "blocks": "Block",
+        "blockRange": "{from} đến {to}",
+        "movements": "Biến động",
+        "references": "Tham chiếu và phương pháp",
+        "txCodes": "Tham chiếu giao dịch",
+        "txTooMany": "Bản sao kê này có quá nhiều giao dịch nên không thể liệt kê mã đầy đủ tại đây. Mỗi tham chiếu ở trên mở giao dịch tương ứng, còn tệp Excel và CSV chứa mọi mã đầy đủ.",
+        "methodTitle": "Bản sao kê này được tạo thế nào",
+        "method": "CRYPY đọc từ blockchain số dư đầu kỳ tại block ngay trước khoảng thời gian và số dư cuối kỳ tại block cuối cùng. Sau đó liệt kê các lần chuyển ở giữa và kiểm tra rằng chúng cộng lại đúng bằng số dư cuối kỳ. Ngày tính theo UTC.",
+        "notesTitle": "Xin lưu ý",
+        "notes": "Đây là báo cáo dữ liệu blockchain công khai, không phải giấy tờ ngân hàng. CRYPY không biết ai sở hữu ví này. Giá trị theo đô la dùng giá đóng cửa của ngày đó. Đây không phải tư vấn thuế. Tệp PDF có thể bị chỉnh sửa, vì vậy hãy đối chiếu bằng cách tạo cùng bản sao kê tại {url}.",
+        "zeroNote": "Không bao gồm {count} lần chuyển có số tiền bằng 0. Chúng không di chuyển gì và thường do kẻ lừa đảo gửi.",
+        "created": "Tạo lúc {date} UTC, crypy.org",
+        "page": "Trang {page}/{total}"
+      },
+      "files": {
+        "sheet": "Sao kê",
+        "time": "Thời gian (UTC)",
+        "name": "Tên",
+        "feeCoin": "Phí ({symbol})",
+        "valueUsd": "Giá trị ngày đó (USD)",
+        "hash": "Giao dịch",
+        "block": "Block"
+      }
     }
   },
   "seo": {
@@ -9405,7 +9639,10 @@
       "morePools": "Số pool Uniswap v4, Curve và Balancer được liệt kê, mỗi loại (trang token)",
       "largeTransferAlerts": "Token có cảnh báo giao dịch chuyển lớn",
       "portfolioHistoryDays": "Lịch sử danh mục (ngày)",
-      "realizedPnlDays": "Lãi và lỗ đã chốt (ngày)"
+      "realizedPnlDays": "Lãi và lỗ đã chốt (ngày)",
+      "statementsPerDay": "Sao kê ví mỗi ngày",
+      "statementDays": "Khoảng thời gian sao kê ví (ngày)",
+      "statementRows": "Số dòng hiển thị trong sao kê ví"
     },
     "yes": "Có",
     "no": "Không có",
@@ -9432,7 +9669,8 @@
       "productNames": {
         "pro-month": "Pro, 1 tháng",
         "pro-year": "Pro, 1 năm",
-        "scan-credits": "Tín dụng quét"
+        "scan-credits": "Tín dụng quét",
+        "statement": "Một bản sao kê ví đầy đủ"
       },
       "network": "Mạng",
       "coin": "Thanh toán bằng",
@@ -9484,7 +9722,8 @@
       "productNotes": {
         "pro-month": "Trả từng tháng một",
         "pro-year": "{perMonth} mỗi tháng · tiết kiệm {percent}%",
-        "scan-credits": "{wallets} lượt quét ví vượt gói của bạn, không bao giờ hết hạn"
+        "scan-credits": "{wallets} lượt quét ví vượt gói của bạn, không bao giờ hết hạn",
+        "statement": "Tối đa 12 tháng, mọi dòng và tệp tải xuống, không bao giờ hết hạn"
       },
       "summaryTitle": "Tóm tắt đơn hàng",
       "summaryItem": "Sản phẩm",
@@ -9507,7 +9746,10 @@
         "label": "Mã hash giao dịch",
         "submit": "Kiểm tra khoản thanh toán này",
         "invalid": "Nhập mã hash giao dịch: 0x và 64 ký tự."
-      }
+      },
+      "paidStatement": "Cảm ơn bạn! Đã thêm một bản sao kê ví đầy đủ vào tài khoản của bạn.",
+      "statements": "Bản sao kê ví đầy đủ: {count}",
+      "openStatement": "Tạo sao kê của bạn"
     },
     "faqTitle": "Câu hỏi về Pro",
     "faq": [
@@ -9622,7 +9864,8 @@
       "everyMinutes": "{count, plural, other {Mỗi # phút}}",
       "fullHistory": "Toàn bộ lịch sử",
       "lastRows": "{count} giao dịch gần nhất"
-    }
+    },
+    "statementLine": "{price} cho mỗi bản sao kê ví đầy đủ (đã gồm trong Pro)"
   },
   "account": {
     "title": "Gói và mức dùng",
@@ -9746,7 +9989,8 @@
         "discoveries": "Lượt tìm token",
         "siteChecks": "Kiểm tra trang web",
         "txPreviews": "Xem trước giao dịch",
-        "blockLookups": "Tra cứu block"
+        "blockLookups": "Tra cứu block",
+        "statements": "Sao kê ví"
       },
       "todayPartial": "Một số bộ đếm hôm nay hiện không đọc được nên không được hiển thị.",
       "creditsShort": "Dùng cho các lượt quét vượt giới hạn hằng ngày. Không bao giờ hết hạn.",

@@ -2,7 +2,7 @@
  * Payment amounts and what a received payment is worth (X-26). Pure and exact (BigInt); unit-tested.
  */
 import { NATIVE_TOLERANCE } from "@/config/payments";
-import type { Product } from "./plans";
+import { PRODUCTS, type Product } from "./plans";
 
 /** A stablecoin amount for a price in cents: exact. */
 export function stableAmount(cents: number, decimals: number): bigint {
@@ -35,9 +35,13 @@ export function centsOf(raw: bigint, decimals: number, stable: boolean, usd = 1)
   return Math.floor(whole * (stable ? 1 : usd) * 100 + 1e-9);
 }
 
+const SCANS_PER_CENT = PRODUCTS["scan-credits"].scanCredits! / PRODUCTS["scan-credits"].cents;
+
 export interface Credit {
   days: number;
   scans: number;
+  /** Single wallet statements. */
+  statements: number;
   /** The full product (not a share). */
   full: boolean;
 }
@@ -55,9 +59,14 @@ export function creditFor(
   const days = product.proDays ?? 0;
   const scans = product.scanCredits ?? 0;
   const needed = options.stable ? quoted : (quoted * BigInt(Math.round((1 - NATIVE_TOLERANCE) * 10_000))) / 10_000n;
-  if (options.onTime && received >= needed) return { days, scans, full: true };
+  if (options.onTime && received >= needed) return { days, scans, statements: product.statements ?? 0, full: true };
   const share = Math.min(1, Math.max(0, options.receivedCents / product.cents));
-  return { days: Math.floor(days * share), scans: Math.floor(scans * share), full: false };
+  // A single statement can't be shared out: a late payment that still covers the price buys it, a short one becomes
+  // scan credits of the same value.
+  if (product.statements && share === 1) return { days: 0, scans: 0, statements: product.statements, full: false };
+  if (product.statements)
+    return { days: 0, scans: Math.floor(options.receivedCents * SCANS_PER_CENT), statements: 0, full: false };
+  return { days: Math.floor(days * share), scans: Math.floor(scans * share), statements: 0, full: false };
 }
 
 /** New Pro end date: from the later of now and the current end. */

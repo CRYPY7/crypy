@@ -25,6 +25,8 @@ export const users = pgTable("users", {
   planUntil: timestamp("plan_until", { withTimezone: true }),
   /** Prepaid Bulk scan credits: 1 credit = 1 wallet above the plan's per-scan limit. Never expire. */
   scanCredits: integer("scan_credits").notNull().default(0),
+  /** Single wallet statements bought and not used yet. Never expire. */
+  statementCredits: integer("statement_credits").notNull().default(0),
   /** Last Pro-ending reminder sent, as "<days>:<plan end ISO date>" (server/plans/reminders.ts), so each is sent once. */
   proReminder: text("pro_reminder"),
   /** Telegram chat that receives alerts (M8 Part 3). Set by the bot when the person presses Start with their code. */
@@ -396,12 +398,29 @@ export const payments = pgTable(
     /** What was credited: Pro days and scan credits (a late or short payment gets its share). */
     creditedDays: integer("credited_days"),
     creditedScans: integer("credited_scans"),
+    creditedStatements: integer("credited_statements"),
     note: text("note"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
     paidAt: timestamp("paid_at", { withTimezone: true }),
   },
   (t) => [index("payments_user_idx").on(t.userId), index("payments_status_idx").on(t.status)],
+);
+
+/**
+ * A single wallet statement that was paid for and made: for 24 hours the same one can be made again at no cost, so a
+ * restart never loses it. `key` is a fingerprint of the wallet, token and period, never the address itself.
+ */
+export const statementPasses = pgTable(
+  "statement_passes",
+  {
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    key: text("key").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  },
+  (t) => [uniqueIndex("statement_passes_key").on(t.userId, t.key)],
 );
 
 /**
@@ -618,6 +637,7 @@ export const walletDayBalances = pgTable(
 );
 
 export const schema = {
+  statementPasses,
   createdTokens,
   lockEvents,
   tokenCreatorCursors,

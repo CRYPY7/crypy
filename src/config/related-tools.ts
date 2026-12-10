@@ -40,6 +40,7 @@ export const relatedTools: Record<ToolId, readonly [ToolId, ToolId, ToolId]> = {
   "contract-reader": ["tx-decoder", "abi-encoder", "token-security"],
   "tx-preview": ["signature-decoder", "approval-checker", "tx-decoder"],
   "holder-snapshot": ["token-security", "batch-balance", "contract-reader"],
+  "wallet-statement": ["address-analyzer", "balance-scanner", "portfolio"],
   "token-creator": ["token-security", "contract-reader", "holder-snapshot"],
   "token-lock": ["token-security", "holder-snapshot", "token-creator"],
   "add-liquidity": ["token-creator", "token-lock", "pool-lookup"],

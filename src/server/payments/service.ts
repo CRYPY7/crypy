@@ -50,6 +50,7 @@ export interface PaymentView {
   paidAt: string | null;
   creditedDays: number | null;
   creditedScans: number | null;
+  creditedStatements: number | null;
   /** A code the page translates: not-found, reverted, wrong-sender, no-payment, short, late. */
   note: string | null;
 }
@@ -73,6 +74,7 @@ export function viewOf(row: PaymentRow): PaymentView {
     paidAt: row.paidAt?.toISOString() ?? null,
     creditedDays: row.creditedDays,
     creditedScans: row.creditedScans,
+    creditedStatements: row.creditedStatements,
     note: row.note,
   };
 }
@@ -336,6 +338,7 @@ export async function settlePayment(
         receivedRaw: facts.received.toString(),
         creditedDays: credit.days,
         creditedScans: credit.scans,
+        creditedStatements: credit.statements,
         note: credit.full ? null : onTime ? "short" : "late",
       })
       .where(and(eq(payments.id, row.id), eq(payments.status, "submitted")))
@@ -348,6 +351,7 @@ export async function settlePayment(
         .set({
           ...(credit.days > 0 ? { plan: "pro", planUntil: extendPlan(user.planUntil, credit.days, now) } : {}),
           scanCredits: sql`${users.scanCredits} + ${credit.scans}`,
+          statementCredits: sql`${users.statementCredits} + ${credit.statements}`,
         })
         .where(eq(users.id, claimed.userId));
     }

@@ -70,6 +70,43 @@ Last updated: 2026-12-10
 | Token Creator and Token Lock (TC-1, BNB Chain, Ethereum) | 🟡 Built 2026-12-05/06 on branch `token-creator` (local): contracts tested, site ready; mainnet deploy by the owner |
 | Token Creator and Token Lock TC-2 (Base, Arbitrum)       | 🟡 Prepared 2026-12-06 (local): hidden until deployed; fees await the owner; Polygon blocked by the fee cap         |
 | Tron support step 1 (X-22), read-only                    | 🟡 Built 2026-12-08 on branch `tron-step1` (local, not pushed): address, tx, token, approvals, search               |
+| Wallet Statement (Ethereum, BNB Chain)                   | 🟡 Built 2026-12-10, owner approved publishing: page, files, $2.99 single, 7 languages                              |
+
+## Wallet Statement step 2: the working page 2026-12-10 (owner approved publishing the same day)
+
+Built to the design the owner approved. Details in ARCHITECTURE.md 12zze.
+
+- Page `/tools/wallet-statement` with form, progress, cancel, result, filters, and a two-line list on phones; PDF, Excel,
+  CSV and JSON; limits per plan; the $2.99 single statement; a pause switch for the owner; all 7 languages.
+- Found while trying real wallets, and fixed: transactions that carried no coin were hidden as "zero transfers" together
+  with their fee; long amounts ran into each other in the PDF; pressing cancel twice gave a day's use back twice.
+- **Migration:** `0020_wallet_statements.sql` (new table and two columns, nothing removed).
+- Different from the design: no "Swaps" filter (a Fees filter instead) and no "copycat name" mark in the token list.
+- Checks: typecheck, lint, 1,607 unit tests and build passed. Browser tests: 742 passed, 1 failed in the
+  full run (saved approvals on a chain that didn't answer; it also failed in step 1's full run) and passed on its own.
+  The shared stylesheet is now 30 bytes under its 82 KB budget, so the next screen needs room made first
+- **Not tested:** a real $2.99 payment, tokens that grow by themselves (e.g. stETH), contract wallets, many statements at
+  once on the server. **Next:** the server update, then a real statement on the live site.
+
+## Wallet Statement step 1: the numbers, no page yet 2026-12-10 (branch `wallet-statement`, local, not pushed)
+
+Owner approved building it (2026-12-10). Nothing is visible on the site: the calculation, the reader and their tests.
+
+- `lib/statement/compute.ts`: opening + in − out − fees = closing, exact bigints, running balance, and a status: matches,
+  difference, incomplete or unavailable. `server/chains/evm/statement.ts` reads the data (Ethereum and BNB Chain),
+  `server/services/wallet-statement.ts` turns UTC days into blocks.
+- Live test with the finished code (`wallet-statement-live.test.ts`; wallets picked from recent blocks; 7, 30 and 365
+  days): 75 statements matched the blockchain's balance exactly (28 coin, 47 token; the largest has 8,016 rows, one
+  wallet had 411 failed transactions). One reached the 10,000-row limit and matched up to its cut. One token couldn't be
+  read: its contract refuses balance questions. 14 coin statements were refused as too large (mostly bots).
+- Found on the way: Alchemy's index leaves out failed transactions, which still cost a fee (Ankr's free list has them;
+  a search over past transaction counts finds the rest). WETH and WBNB make no transfer event when wrapped or unwrapped.
+  Earlier differences in token statements came from fake tokens whose transfer events don't move a balance.
+- Measured: about 400 Alchemy units a statement on average, at most 1,860 (about $0.001); 1 to 31 seconds.
+- Checks: typecheck, lint, 1,587 unit tests and build passed. Browser tests: 728 passed, 3 failed in the full run
+  (saved results, sitemap, top holders) and passed when run again on their own.
+- **Not tested:** tokens that grow by themselves (e.g. stETH), contract wallets, networks other than these two, and
+  several statements at once. **Next:** screen designs for the owner's approval, then the page.
 
 ## Site health page: warnings explained 2026-12-10 (branch `main`, local, not pushed)
 

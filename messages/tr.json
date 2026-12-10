@@ -3340,6 +3340,52 @@
       "seoTitle": "Sözleşme Adresi Tahmincisi (CREATE ve CREATE2) | CRYPY",
       "seoDescription": "Bir akıllı sözleşmenin adresini dağıtımdan önce dağıtan ve nonce ya da CREATE2 fabrikası, salt ve init code ile tahmin edin. Tarayıcınızda çalışır.",
       "shortName": "Adres Tahmincisi"
+    },
+    "wallet-statement": {
+      "name": "Cüzdan Ekstresi",
+      "question": "Ne girdi, ne çıktı, ne kaldı?",
+      "seoTitle": "Kripto Cüzdan Ekstresi: PDF, Excel, CSV | CRYPY",
+      "seoDescription": "Herhangi bir Ethereum veya BNB Chain cüzdanı için banka tarzı ekstre oluşturun: bakiyeler, tüm hareketler ve ücretler, blokzincirle kontrol edilmiş.",
+      "description": "Herhangi bir cüzdan için banka tarzı ekstre: bir coin veya token'ın açılış bakiyesi, tüm giriş ve çıkışları, ücretleri ve kapanış bakiyesi, blokzincirle kontrol edilmiş.",
+      "input": "Bir cüzdan adresi",
+      "cta": "Ekstre oluştur",
+      "features": [
+        "Açılış ve kapanış bakiyesi blokzincirden tam bloklarında okunur, asla tahmin edilmez",
+        "Her hareket; tarihi, türü, karşı tarafı, referansı, güncel bakiyesi ve o günkü dolar değeriyle",
+        "Her şeyin tuttuğuna dair kontrol, tutmadığında ise açık bir açıklama",
+        "Pro veya tek seferlik tam ekstreyle PDF, Excel, CSV ve JSON indirme"
+      ],
+      "howTo": [
+        "Herhangi bir açık cüzdan adresini yapıştırın. Cüzdan bağlamanız gerekmez.",
+        "Ağı ve coin veya token'ı seçin ya da bir token sözleşmesi yapıştırın.",
+        "Dönemi seçin ve Ekstre oluştur'a basın."
+      ],
+      "faq": [
+        {
+          "q": "Bu bir banka ekstresi mi?",
+          "a": "Hayır. Düzeni öyledir, ancak herkese açık blokzincir verilerinin bir raporudur. CRYPY bir cüzdanın kime ait olduğunu bilmez, bu yüzden bunu kimse için doğrulayamaz."
+        },
+        {
+          "q": "“Blokzincirle eşleşiyor” ne demek?",
+          "a": "CRYPY açılış ve kapanış bakiyesini blokzincirden okur, ardından aradaki tüm hareketleri toplar. Mesaj yalnızca ikisi tam olarak aynı olduğunda görünür. Değilse ekstre farkın ne kadar olduğunu ve neden olabileceğini söyler."
+        },
+        {
+          "q": "Ne ücretsiz, ne ücretli?",
+          "a": "Hesapsız olarak günde 1 ekstre alırsınız: en fazla 31 gün, en yeni 25 satır. Cüzdanla ücretsiz giriş, günde 2 ekstre ve 100 satır verir. Toplamlar ve kontrol her zaman tüm dönemi kapsar. Pro günde 20 ekstre, 12 aya kadar dönem, tüm satırlar ve tüm indirmeleri verir. Plan olmadan $2.99 karşılığında tek bir tam ekstre de satın alabilirsiniz."
+        },
+        {
+          "q": "Hangi ağlar ve token'lar çalışır?",
+          "a": "Ethereum ve BNB Chain; kendi coinleri ve standart token'lar (ERC-20 ve BEP-20). Bir ekstre bir coin veya token'ı kapsar. NFT'ler dahil değildir."
+        },
+        {
+          "q": "Baktığım cüzdan saklanıyor mu?",
+          "a": "Hazırlanan ekstre, geri dönebilmeniz için sunucunun belleğinde en fazla 24 saat kalır, sonra silinir. Adres asla kayda geçirilmez veya veritabanına yazılmaz."
+        },
+        {
+          "q": "Vergi için kullanabilir miyim?",
+          "a": "Size veya muhasebecinize neler olduğunu görmede yardımcı olabilir, ancak vergi danışmanlığı değildir ve kâr veya zarar hesaplamaz."
+        }
+      ]
     }
   },
   "toolPage": {
@@ -3395,6 +3441,7 @@
         "Aradığınız adresler, tokenlar ve işlem hash'leri herkese açık blokzincir verileridir. Yanıt vermek için CRYPY sunucusu blokzincir veri sağlayıcılarına (Alchemy, Infura, Ankr, dRPC ve genel düğümler gibi) ve güvenlik hizmetlerine (GoPlus, Sourcify) sorgu gönderir. Bu sorgular tarayıcınızdan değil CRYPY sunucusundan çıkar, bu yüzden sağlayıcılar IP adresinizi görmez. CRYPY kimin neye baktığının kaydını tutmaz. Bir sağlayıcı arızalandığında da sayfanın çalışması için her adres, token ve zincir için son tam sonuç (bakiyeler, etkinlik, onaylar, token kontrolleri) CRYPY'nin veritabanına kaydedilir ve biri ona en son baktıktan 7 gün sonra silinir. IP adresiniz veya sizi tanımlayan herhangi bir bilgi olmadan kaydedilir.",
         "Hesap olmadan diliniz, temanız, portföy listeniz, son görüntülenenler ve görünüm tercihleriniz yalnızca kendi tarayıcınızda saklanır. Portföydeki adresler bakiyeleri sorgulamak için tek tek gönderilir; her adres sorgusunda olduğu gibi her cüzdanın son sonucu en fazla 7 gün saklanır, ancak listeniz ve etiketleriniz asla saklanmaz. Portföyün son güvenlik kontrolü sonuçları da her ziyarette yeniden çalışmaması için tarayıcınızda 6 saat saklanır.",
         "Toplu Bakiye Tarayıcı'da bir liste taradığınızda adresler tarama sürerken sunucunun belleğinde tutulur ve bittikten en geç 1 saat sonra silinir. Asla kayda geçirilmez veya diske yazılmaz; etiketler tarayıcınızdan hiç çıkmaz. Bir liste kaydederseniz (CRYPY Pro), adresleri, zincirleri ve tokenleri ile son 5 taramasının sonuçları, listeyi veya hesabı silene kadar hesabınızla birlikte saklanır; verilerinizi indirdiğinizde bunlar da dahil edilir.",
+        "Cüzdan ekstresi oluşturduğunuzda, girdiğiniz adres ve hazırlanan ekstre, geri dönebilmeniz için sunucunun belleğinde en fazla 24 saat tutulur, sonra silinir. Asla kayda geçirilmez veya CRYPY'nin veritabanına yazılmaz. Tek bir tam ekstre için ödeme yaparsanız CRYPY, ekstreyi ücretsiz yeniden oluşturabilmeniz için geri döndürülemez bir parmak izini 24 saat boyunca hesabınızla birlikte saklar. PDF ve diğer dosyalar kendi tarayıcınızda oluşturulur.",
         "Çerezler: CRYPY yalnızca çalışmak için gereken çerezleri kullanır: NEXT_LOCALE (diliniz), crypy_chains (hangi ağların taranacağı) ve crypy_session (yalnızca giriş yaptıktan sonra). Reklam veya analiz çerezi ya da izleme betiği yoktur. Siteyi koruyan Cloudflare, insanları botlardan ayırmak için kendi güvenlik çerezini (__cf_bm gibi) ayarlayabilir.",
         "Cüzdan bağlamak isteğe bağlıdır. CRYPY yalnızca genel adresinizi okur ve bağlanmak asla bir şey imzalamanızı istemez. WalletConnect ile bağlanırsanız bağlantı Reown'un WalletConnect hizmeti üzerinden geçer.",
         "Cüzdanınızla giriş yapmak isteğe bağlıdır ve yalnızca izleme listesi ve uyarılar, daha yüksek ücretsiz limitler ve CRYPY Pro için gerekir. Bu imzalı bir mesajdır, asla bir işlem değil. Ardından CRYPY cüzdan adresinizi, etiketleri ve uyarı seçenekleriyle izleme listenizi, sessiz saatlerinizi ve saat diliminizi ve bir oturum kodunu (yalnızca parmak izi) saklar. Portföyünüzü hesabınızda tutmayı seçerseniz adresleri ve etiketleri de saklanır.",
@@ -8987,6 +9034,193 @@
       "colAdded": "Havuzlara eklenen",
       "colRemoved": "Geri alınan",
       "colMinted": "Basılan"
+    },
+    "walletStatement": {
+      "steps": {
+        "wallet": "Cüzdan",
+        "asset": "Coin veya token",
+        "period": "Dönem"
+      },
+      "anyAddress": "Herhangi bir açık adres",
+      "utcDays": "Günler UTC'ye göre",
+      "walletLabel": "Cüzdan adresi",
+      "walletPlaceholder": "0x… cüzdan adresi",
+      "useConnected": "Bağlı cüzdanımı kullan",
+      "savedWallets": "Kayıtlı cüzdanlar",
+      "network": "Ağ",
+      "held": "Bakiye: {amount}",
+      "tokenLabel": "Token sözleşmesi",
+      "tokenPlaceholder": "Veya bir token sözleşmesi yapıştırın",
+      "tokenChecking": "Token aranıyor…",
+      "tokenFound": "{name} ({symbol})",
+      "presets": {
+        "lastMonth": "Geçen ay",
+        "last30": "Son 30 gün",
+        "lastQuarter": "Geçen çeyrek",
+        "last12": "Son 12 ay",
+        "custom": "Tarih seç"
+      },
+      "customHint": "düne kadar",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "pro": "Pro",
+      "perDay": "Bugünkü {max} ekstre hakkınızdan {used} kullanıldı",
+      "timeHint": "Genellikle birkaç saniyede hazır olur. Yoğun cüzdanlar bir dakikayı bulabilir.",
+      "singlesLeft": "Tek seferlik tam ekstre kullan ({count} kaldı)",
+      "create": "Ekstre oluştur",
+      "starting": "Başlatılıyor…",
+      "longPeriod": {
+        "title": "Bu dönem için tam ekstre gerekir",
+        "text": "Ücretsiz ekstreler en fazla {days} günü kapsar. Pro, tüm satırlar ve tüm indirmelerle 12 ayı kapsar."
+      },
+      "getPro": "Pro'ya geç, ayda {price}",
+      "buySingle": "Bir tam ekstre, {price}",
+      "progress": {
+        "queued": "Boş yer bekleniyor. Sıranız: {position}.",
+        "keeps": "Sekmeyi kapatsanız da devam eder. Görmek için 24 saat içinde geri gelin.",
+        "cancel": "İptal et",
+        "blocks": "Dönemi bul ve transferlerini oku",
+        "found": "{count} transfer bulundu",
+        "balances": "Açılış ve kapanış bakiyesini oku",
+        "fees": "Ağ ücretlerini oku",
+        "prices": "Toplamları kontrol et ve dolar değerlerini ekle"
+      },
+      "cancelled": "İptal edildi. Hakkınızdan düşülmedi.",
+      "errors": {
+        "wallet": "Bir cüzdan adresi girin: 0x ve ardından 40 harf ve rakam.",
+        "token": "Bir token sözleşmesi girin: 0x ve ardından 40 harf ve rakam.",
+        "dates": "İlk ve son günü seçin. Son gün dünden sonra olamaz.",
+        "network": "CRYPY'ye ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
+        "off": "Cüzdan ekstreleri kısa süreliğine durduruldu. Lütfen daha sonra deneyin.",
+        "busy": "Şu anda çok sayıda ekstre hazırlanıyor. Birkaç dakika sonra tekrar deneyin.",
+        "days": "Planınız ekstre başına en fazla {days} günü kapsar.",
+        "daily": "Bugünkü ekstre hakkınızı ({perDay}) kullandınız. Yenileri {time} UTC'den itibaren.",
+        "daily-rows": "Bugünkü {rows} işlem sınırına ulaştınız. Yenileri {time} UTC'den itibaren.",
+        "no-single": "Hesabınızda tek seferlik ekstre kalmadı.",
+        "rateLimited": "Çok fazla istek. Lütfen biraz bekleyin.",
+        "lost": "Bu ekstre artık saklanmıyor. Lütfen yeniden oluşturun."
+      },
+      "problems": {
+        "title": "Ekstre oluşturulmadı",
+        "too-large": "Bu cüzdan bu dönemde çok hareketli: {count} işlemden fazla. Daha kısa bir dönem seçin veya tam ekstre kullanın.",
+        "too-large-full": "Bu cüzdan bu dönemde çok hareketli: {count} işlem. Daha kısa bir dönem seçin.",
+        "unsupported": "Bu ağ şu anda okunamıyor. Lütfen daha sonra deneyin.",
+        "period": "Bu dönem bu ağda okunamıyor. Ağın kendisinden daha eski olabilir.",
+        "no-data": "Blokzincir verileri şu anda okunamadı. Lütfen birkaç dakika sonra tekrar deneyin.",
+        "not-token": "Bu sözleşme bu ağda standart bir token değil. Adresi ve ağı kontrol edin.",
+        "budget": "Ekstreler için bugünkü veri kotası doldu. Lütfen 00:00 UTC'den sonra deneyin.",
+        "credit": "Tek seferlik ekstreniz başka bir sekmede zaten kullanıldı. Ücret alınmadı.",
+        "error": "Ekstre oluşturulurken bir sorun çıktı. Lütfen tekrar deneyin.",
+        "notCounted": "Bu, ekstre haklarınızdan düşülmedi.",
+        "back": "Bilgileri değiştir"
+      },
+      "result": {
+        "title": "{symbol} ekstresi",
+        "wallet": "Cüzdan",
+        "network": "Ağ",
+        "contract": "Token sözleşmesi",
+        "coin": "Ağın coini",
+        "opening": "Açılış bakiyesi",
+        "totalIn": "Toplam giriş",
+        "totalOut": "Toplam çıkış",
+        "feesPaid": "Ağ ücretleri",
+        "closing": "Kapanış bakiyesi",
+        "feesSeparate": "Ağ ücretleri: {amount}, ayrıca ödendi",
+        "unknown": "Mevcut değil",
+        "balance": "Bakiye, {symbol}",
+        "chartLabel": "Her günün sonundaki bakiye: {opening} değerinden {closing} {symbol} değerine.",
+        "newStatement": "Yeni ekstre",
+        "all": "Tümü {count}",
+        "received": "Alınan {count}",
+        "sent": "Gönderilen {count}",
+        "fees": "Ücretler {count}",
+        "filter": "Göster",
+        "zeroHidden": "{count} sıfır tutarlı transfer gizlendi. Dolandırıcılar bunları geçmişinize benzer bir adres sokmak için gönderir.",
+        "showZero": "Göster",
+        "hideZero": "Gizle",
+        "cameFrom": "Nereden geldi",
+        "wentTo": "Nereye gitti",
+        "nobody": "Bu dönemde yok",
+        "showMore": "{count} tane daha göster",
+        "noRows": "Bu dönemde hareket olmadı. Bakiye aynı kaldı.",
+        "noRowsFilter": "Bu türde satır yok.",
+        "viewTx": "{hash} işlemini görüntüle",
+        "ownLabel": "{name} (etiketiniz)",
+        "rounded": "Tutarlar kolay okunması için yuvarlanmıştır. Excel, CSV ve JSON tam tutarları içerir.",
+        "noPrice": "O gün için güvenilir fiyat bulunamadığında dolar değeri gösterilmez."
+      },
+      "cols": {
+        "date": "Tarih",
+        "type": "Tür",
+        "who": "Gönderen veya alıcı",
+        "ref": "Referans",
+        "in": "Giriş",
+        "out": "Çıkış",
+        "fee": "Ücret",
+        "balance": "Bakiye",
+        "value": "O günkü değer"
+      },
+      "kinds": {
+        "received": "Alındı",
+        "sent": "Gönderildi",
+        "self": "Kendine gönderildi",
+        "wrap": "Wrap edildi",
+        "unwrap": "Unwrap edildi",
+        "fee": "Ağ ücreti",
+        "failed": "Başarısız, yalnızca ücret"
+      },
+      "newContract": "Yeni sözleşme",
+      "check": {
+        "matches": "Blokzincirle eşleşiyor",
+        "matchesText": "Açılış bakiyesi ile tüm hareketlerin toplamı, {block} bloğunda okunan bakiyeye eşit.",
+        "cut": "Yalnızca {from} – {to} arasını kapsar",
+        "cutText": "Bu cüzdanda bir ekstreye sığandan fazla hareket var, bu yüzden ekstre burada bitiyor. Kalanı için ikinci bir ekstre oluşturun.",
+        "difference": "{amount} {symbol} fark var",
+        "differenceText": "Tüm transferler okundu, ancak token bu bakiyeyi başka bir yolla değiştirdi. Bazı token'lar transfer olmadan büyür, küçülür veya ücret alır.",
+        "incomplete": "Bazı kayıtlar okunamadı",
+        "incompleteText": "Toplamlarda eksik olabilir. Ekstreyi birkaç dakika sonra yeniden oluşturun.",
+        "incompleteGap": "{amount} {symbol} açıklanamıyor.",
+        "unavailable": "Bakiye okunamadı",
+        "unavailableText": "Bu token açılış veya kapanış bakiyesi için yanıt vermedi, bu yüzden toplamlar kontrol edilemedi."
+      },
+      "locked": {
+        "title": "{count} eski satır ve indirmeler",
+        "downloads": "Bu ekstreyi indirin",
+        "text": "Yukarıdaki toplamlar zaten tüm satırları içeriyor. Tam ekstre, 12 aya kadar hepsini PDF, Excel, CSV ve JSON ile gösterir."
+      },
+      "download": {
+        "pdf": "PDF indir",
+        "making": "PDF hazırlanıyor…",
+        "failed": "Dosya bu tarayıcıda oluşturulamadı. Excel veya CSV'yi deneyin.",
+        "locked": "İndirmeler tam ekstreyle gelir"
+      },
+      "document": {
+        "heading": "Cüzdan ekstresi",
+        "account": "Hesap",
+        "summary": "Özet, {symbol}",
+        "blocks": "Bloklar",
+        "blockRange": "{from} – {to}",
+        "movements": "Hareketler",
+        "references": "Referanslar ve yöntem",
+        "txCodes": "İşlem referansları",
+        "txTooMany": "Bu ekstrede tam kodları burada listelenemeyecek kadar çok işlem var. Yukarıdaki her referans işlemi açar; Excel ve CSV dosyaları tüm tam kodları içerir.",
+        "methodTitle": "Bu ekstre nasıl hazırlandı",
+        "method": "CRYPY, dönemden önceki bloktaki açılış bakiyesini ve dönemin son bloğundaki kapanış bakiyesini blokzincirden okudu. Ardından aradaki transferleri listeledi ve toplamlarının kapanış bakiyesini verdiğini kontrol etti. Günler UTC'ye göredir.",
+        "notesTitle": "Lütfen dikkat",
+        "notes": "Bu, herkese açık blokzincir verilerinin bir raporudur; banka belgesi değildir. CRYPY bu cüzdanın kime ait olduğunu bilmez. Dolar değerleri o günün kapanış fiyatını kullanır. Bu, vergi danışmanlığı değildir. PDF düzenlenebilir; aynı ekstreyi {url} adresinde oluşturarak karşılaştırın.",
+        "zeroNote": "{count} sıfır tutarlı transfer dahil edilmedi. Hiçbir şey taşımazlar ve çoğu zaman dolandırıcılar gönderir.",
+        "created": "Oluşturulma: {date} UTC, crypy.org",
+        "page": "Sayfa {page}/{total}"
+      },
+      "files": {
+        "sheet": "Ekstre",
+        "time": "Saat (UTC)",
+        "name": "Ad",
+        "feeCoin": "Ücret ({symbol})",
+        "valueUsd": "O günkü değer (USD)",
+        "hash": "İşlem",
+        "block": "Blok"
+      }
     }
   },
   "seo": {
@@ -9405,7 +9639,10 @@
       "morePools": "Listelenen Uniswap v4, Curve ve Balancer havuzları, her biri için (token sayfası)",
       "largeTransferAlerts": "Büyük transfer uyarılı tokenler",
       "portfolioHistoryDays": "Portföy geçmişi (gün)",
-      "realizedPnlDays": "Gerçekleşen kâr ve zarar (gün)"
+      "realizedPnlDays": "Gerçekleşen kâr ve zarar (gün)",
+      "statementsPerDay": "Günlük cüzdan ekstresi",
+      "statementDays": "Cüzdan ekstresi dönemi (gün)",
+      "statementRows": "Cüzdan ekstresinde gösterilen satır"
     },
     "yes": "Dahil",
     "no": "Dahil değil",
@@ -9432,7 +9669,8 @@
       "productNames": {
         "pro-month": "Pro, 1 ay",
         "pro-year": "Pro, 1 yıl",
-        "scan-credits": "Tarama kredisi"
+        "scan-credits": "Tarama kredisi",
+        "statement": "Bir tam cüzdan ekstresi"
       },
       "network": "Ağ",
       "coin": "Ödeme birimi",
@@ -9484,7 +9722,8 @@
       "productNotes": {
         "pro-month": "Her seferinde bir ay ödeyin",
         "pro-year": "Aylık {perMonth} · %{percent} tasarruf",
-        "scan-credits": "Planınızın üzerinde {wallets} cüzdan taraması, süresi dolmaz"
+        "scan-credits": "Planınızın üzerinde {wallets} cüzdan taraması, süresi dolmaz",
+        "statement": "12 aya kadar, tüm satırlar ve indirmeler, süresi dolmaz"
       },
       "summaryTitle": "Sipariş özeti",
       "summaryItem": "Ürün",
@@ -9507,7 +9746,10 @@
         "label": "İşlem hash'i",
         "submit": "Bu ödemeyi kontrol et",
         "invalid": "Bir işlem hash'i girin: 0x ve ardından 64 karakter."
-      }
+      },
+      "paidStatement": "Teşekkürler! Hesabınıza bir tam cüzdan ekstresi eklendi.",
+      "statements": "Tam cüzdan ekstresi: {count}",
+      "openStatement": "Ekstrenizi oluşturun"
     },
     "faqTitle": "Pro hakkında sorular",
     "faq": [
@@ -9622,7 +9864,8 @@
       "everyMinutes": "{count, plural, other {# dakikada bir}}",
       "fullHistory": "Tam geçmiş",
       "lastRows": "Son {count}"
-    }
+    },
+    "statementLine": "Tam cüzdan ekstresi başına {price} (Pro'ya dahil)"
   },
   "account": {
     "title": "Plan ve kullanım",
@@ -9746,7 +9989,8 @@
         "discoveries": "Token bulma çalıştırmaları",
         "siteChecks": "Web sitesi kontrolleri",
         "txPreviews": "İşlem önizlemeleri",
-        "blockLookups": "Blok sorguları"
+        "blockLookups": "Blok sorguları",
+        "statements": "Cüzdan ekstreleri"
       },
       "todayPartial": "Bugünkü sayaçların bazıları şu anda okunamadı, bu yüzden gösterilmiyor.",
       "creditsShort": "Günlük limitinizin üzerindeki taramalarda kullanılır. Süresi dolmaz.",

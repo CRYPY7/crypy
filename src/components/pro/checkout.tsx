@@ -30,9 +30,9 @@ export interface CheckoutStrings {
   credits: string;
   tiers: Record<"visitor" | "free" | "pro", string>;
   product: string;
-  productNames: Record<"pro-month" | "pro-year" | "scan-credits", string>;
+  productNames: Record<ChoosableProduct, string>;
   /** Under each product's name; filled in by the page ({perMonth}, {percent}, {wallets} already replaced). */
-  productNotes: Record<"pro-month" | "pro-year" | "scan-credits", string>;
+  productNotes: Record<ChoosableProduct, string>;
   network: string;
   coin: string;
   summaryTitle: string;
@@ -62,6 +62,10 @@ export interface CheckoutStrings {
   /** {days}, {credits} */
   paidPro: string;
   paidCredits: string;
+  paidStatement: string;
+  /** {count} */
+  statements: string;
+  openStatement: string;
   /** {note} */
   paidPartly: string;
   /** {note} */
@@ -107,6 +111,7 @@ interface Plan {
   address: string | null;
   planUntil: string | null;
   scanCredits: number;
+  statementCredits?: number;
 }
 
 interface Payment {
@@ -124,6 +129,7 @@ interface Payment {
   expiresAt: string;
   creditedDays: number | null;
   creditedScans: number | null;
+  creditedStatements?: number | null;
   note: string | null;
   createdAt: string;
 }
@@ -161,7 +167,7 @@ export function ProCheckout({
   locale: string;
   treasury: string;
   options: Option[];
-  prices: Record<"pro-month" | "pro-year" | "scan-credits", number>;
+  prices: Record<ChoosableProduct, number>;
 }) {
   const { state, openWallet, closeWallet, actions } = useWallet();
   const { run: runSignIn, cancel: cancelSignIn, strings: signWait } = useSignIn();
@@ -181,7 +187,12 @@ export function ProCheckout({
   const [hashText, setHashText] = useState("");
   const connected = state.status === "connected" && !!state.address;
   const usd = (cents: number) =>
-    new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(cents / 100);
+    new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: cents % 100 ? 2 : 0,
+      maximumFractionDigits: cents % 100 ? 2 : 0,
+    }).format(cents / 100);
 
   // The price cards above pre-select a product (plan-cards.tsx).
   useEffect(() => {
@@ -193,6 +204,10 @@ export function ProCheckout({
       }
     };
     window.addEventListener(PRO_PRODUCT_EVENT, choose);
+    // Links from a tool open the checkout with their product chosen (?product=statement).
+    const linked = new URLSearchParams(window.location.search).get("product");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (linked && linked in prices) setProduct(linked as ChoosableProduct);
     return () => window.removeEventListener(PRO_PRODUCT_EVENT, choose);
   }, [prices]);
 
@@ -442,6 +457,11 @@ export function ProCheckout({
           <span className="text-muted-foreground">
             {fill(s.credits, { count: new Intl.NumberFormat(locale).format(plan.scanCredits) })}
           </span>
+          {!!plan.statementCredits && (
+            <span className="text-muted-foreground">
+              {fill(s.statements, { count: new Intl.NumberFormat(locale).format(plan.statementCredits) })}
+            </span>
+          )}
           <a href={`/${locale}/account`} className="ms-auto font-medium text-primary underline">
             {s.seeUsage}
           </a>
@@ -453,7 +473,7 @@ export function ProCheckout({
           <div className="flex flex-col gap-6 rounded-2xl border bg-card p-5 sm:p-6">
             <fieldset className="flex flex-col gap-3">
               <legend className="mb-3">{stepTitle(1, s.product)}</legend>
-              <div className="grid gap-3 sm:grid-cols-3">
+              <div className="grid gap-3 sm:grid-cols-2">
                 {(Object.keys(prices) as (keyof typeof prices)[]).map((p) => (
                   <label key={p} className={cn(choice(product === p), "flex-col items-start gap-1")}>
                     <span className="flex w-full items-center justify-between gap-2">
@@ -630,7 +650,14 @@ export function ProCheckout({
                 ? fill(s.paidPartly, { note: noteText(quote.note) })
                 : quote.creditedScans
                   ? fill(s.paidCredits, { credits: new Intl.NumberFormat(locale).format(quote.creditedScans) })
-                  : fill(s.paidPro, { days: quote.creditedDays ?? 0 })}
+                  : quote.creditedStatements
+                    ? s.paidStatement
+                    : fill(s.paidPro, { days: quote.creditedDays ?? 0 })}
+              {!!quote.creditedStatements && (
+                <a href={`/${locale}/tools/wallet-statement`} className="font-medium underline underline-offset-4">
+                  {s.openStatement}
+                </a>
+              )}
             </p>
           )}
           {quote.status === "failed" && (

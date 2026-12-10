@@ -42,6 +42,7 @@ export const ownRouteTools: readonly ToolId[] = [
   "pool-lookup",
   "address-predictor",
   "holder-snapshot",
+  "wallet-statement",
   "tx-preview",
   "token-creator",
   "token-lock",

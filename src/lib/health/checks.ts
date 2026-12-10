@@ -133,6 +133,7 @@ export const statusComponents: readonly StatusComponent[] = [
   toolComponent("contract-reader", [], chainChecks),
   toolComponent("tx-preview", [], chainChecks),
   toolComponent("holder-snapshot", [], chainChecks),
+  toolComponent("wallet-statement", ["database"], chainChecks),
   toolComponent("token-creator", ["database"], chainChecks),
   toolComponent("token-lock", ["database"], chainChecks),
   toolComponent("add-liquidity", []),

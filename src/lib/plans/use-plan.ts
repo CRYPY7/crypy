@@ -10,8 +10,10 @@ export interface PlanState {
   address: string | null;
   planUntil: string | null;
   scanCredits: number;
+  /** Single full wallet statements bought and not used. */
+  statementCredits: number;
   /** Today's use of the daily limits (null when the server couldn't count) and when they start again. */
-  today: { serverScans: number | null; resetsAt: string | null };
+  today: { serverScans: number | null; statements: number | null; resetsAt: string | null };
   /** False until the server answered (visitor limits meanwhile). */
   loaded: boolean;
 }
@@ -22,7 +24,8 @@ interface PlanAnswer {
   address: string | null;
   planUntil: string | null;
   scanCredits: number;
-  today?: { serverScans: number | null; resetsAt: string };
+  statementCredits?: number;
+  today?: { serverScans: number | null; statements?: number | null; resetsAt: string };
 }
 
 const visitor: PlanState = {
@@ -32,7 +35,8 @@ const visitor: PlanState = {
   address: null,
   planUntil: null,
   scanCredits: 0,
-  today: { serverScans: null, resetsAt: null },
+  statementCredits: 0,
+  today: { serverScans: null, statements: null, resetsAt: null },
   loaded: false,
 };
 
@@ -59,8 +63,10 @@ function load(): Promise<void> {
               address: body.data.address,
               planUntil: body.data.planUntil,
               scanCredits: body.data.scanCredits,
+              statementCredits: body.data.statementCredits ?? 0,
               today: {
                 serverScans: body.data.today?.serverScans ?? null,
+                statements: body.data.today?.statements ?? null,
                 resetsAt: body.data.today?.resetsAt ?? null,
               },
               loaded: true,

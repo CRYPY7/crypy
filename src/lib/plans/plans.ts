@@ -97,6 +97,12 @@ export interface Limits {
   snapshotsPerDay: number;
   /** Approval histories a day. */
   approvalHistoriesPerDay: number;
+  /** Wallet Statement (owner-approved plan, 2026-12-10): statements a day. */
+  statementsPerDay: number;
+  /** Wallet Statement: longest period, in days. */
+  statementDays: number;
+  /** Wallet Statement: rows shown, newest first. Totals and the balance check always cover the whole period. */
+  statementRows: number;
   /**
    * Approvals list: also search the wallet's whole approval history (Alchemy eth_getLogs; owner decision 2026-12-08,
    * Pro only). Others get GoPlus, popular apps and the last few hours' events. Enforced on the server.
@@ -125,6 +131,9 @@ export const LIMITS: Record<Tier, Limits> = {
     pastScans: false,
     snapshotsPerDay: 0,
     approvalHistoriesPerDay: 1,
+    statementsPerDay: 1,
+    statementDays: 31,
+    statementRows: 25,
     fullApprovalHistory: false,
     fullHolderLists: false,
     deepChecksPerDay: 5,
@@ -167,6 +176,9 @@ export const LIMITS: Record<Tier, Limits> = {
     pastScans: false,
     snapshotsPerDay: 1,
     approvalHistoriesPerDay: 3,
+    statementsPerDay: 2,
+    statementDays: 31,
+    statementRows: 100,
     fullApprovalHistory: false,
     fullHolderLists: false,
     deepChecksPerDay: 15,
@@ -209,6 +221,9 @@ export const LIMITS: Record<Tier, Limits> = {
     pastScans: true,
     snapshotsPerDay: 10,
     approvalHistoriesPerDay: 30,
+    statementsPerDay: 20,
+    statementDays: 366,
+    statementRows: 10_000,
     fullApprovalHistory: true,
     fullHolderLists: true,
     deepChecksPerDay: 1000,
@@ -235,11 +250,21 @@ export const LIMITS: Record<Tier, Limits> = {
   },
 };
 
+/**
+ * Wallet Statement sizes (owner-approved plan, 2026-12-10). Free statements cover wallets with up to 1,000 movements in
+ * the period; Pro and single statements up to 10,000, then they are cut at the last full day read.
+ */
+export const STATEMENT_MAX_ROWS = { free: 1_000, full: 10_000 } as const;
+/** Pro: movements read by statements per UTC day. */
+export const STATEMENT_PRO_ROWS_PER_DAY = 20_000;
+/** Length of a single ($2.99) statement, in days. */
+export const STATEMENT_SINGLE_DAYS = LIMITS.pro.statementDays;
+
 /** Largest scan anyone can run (Pro, or with prepaid scan credits). */
 export const MAX_SCAN_WALLETS = 10_000;
 
 /** What can be bought. Prices in US cents. */
-export type ProductId = "pro-month" | "pro-year" | "scan-credits" | "batch-revoke";
+export type ProductId = "statement" | "pro-month" | "pro-year" | "scan-credits" | "batch-revoke";
 
 export interface Product {
   id: ProductId;
@@ -248,6 +273,8 @@ export interface Product {
   proDays?: number;
   /** Prepaid Bulk scan credits added (1 credit = 1 wallet above the plan's limit). */
   scanCredits?: number;
+  /** Single wallet statements added (the full one: 12 months, every row, downloads). */
+  statements?: number;
 }
 
 export const PRODUCTS: Record<ProductId, Product> = {
@@ -255,10 +282,11 @@ export const PRODUCTS: Record<ProductId, Product> = {
   "pro-year": { id: "pro-year", cents: 4_900, proDays: 365 },
   "scan-credits": { id: "scan-credits", cents: 100, scanCredits: 5_000 },
   "batch-revoke": { id: "batch-revoke", cents: 100 },
+  statement: { id: "statement", cents: 299, statements: 1 },
 };
 
 /** Products bought on the Pro page (batch revoke is paid inside its own transaction, see the Approvals tab). */
-export const SHOP_PRODUCTS: readonly ProductId[] = ["pro-month", "pro-year", "scan-credits"];
+export const SHOP_PRODUCTS: readonly ProductId[] = ["pro-month", "pro-year", "scan-credits", "statement"];
 
 export function tierOf(user: { plan: string; planUntil: Date | string | null } | null, now: Date = new Date()): Tier {
   if (!user) return "visitor";

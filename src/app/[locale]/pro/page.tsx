@@ -52,6 +52,9 @@ const GROUPS: { id: "checks" | "scanning" | "tracking" | "exports"; rows: (keyof
       "largeTransfers",
       "morePools",
       "scamClones",
+      "statementsPerDay",
+      "statementDays",
+      "statementRows",
       "approvalHistoriesPerDay",
       "fullApprovalHistory",
       "txPreviewsPerDay",
@@ -164,6 +167,7 @@ export default async function ProPage() {
     "pro-month": t("pro.checkout.productNotes.pro-month"),
     "pro-year": t("pro.checkout.productNotes.pro-year", { perMonth, percent }),
     "scan-credits": t("pro.checkout.productNotes.scan-credits", { wallets: credits }),
+    statement: t("pro.checkout.productNotes.statement"),
   };
   const chainNames = [...new Set(payOptions.map((o) => o.chain))].map((c) => t(`chains.${c}`)).join(", ");
   const section = "mt-20 scroll-mt-20";
@@ -226,6 +230,7 @@ export default async function ProPage() {
             <h3 className="font-semibold">{t("pro.payAsYouGo")}</h3>
             <ul className="mt-2 flex flex-col gap-1 text-sm">
               <li>{t("pro.creditsLine", { price: usd(PRODUCTS["scan-credits"].cents), wallets: credits })}</li>
+              <li>{t("pro.statementLine", { price: usd(PRODUCTS.statement.cents, 2) })}</li>
               <li>{t("pro.revokeLine", { price: usd(PRODUCTS["batch-revoke"].cents) })}</li>
             </ul>
             <p className="mt-1 text-sm text-muted-foreground">{t("pro.payAsYouGoText")}</p>
@@ -339,7 +344,12 @@ export default async function ProPage() {
               chainName: t(`chains.${o.chain}`),
               explorer: getChain(o.chain)?.explorer.url ?? "",
             }))}
-            prices={{ "pro-month": month, "pro-year": year, "scan-credits": PRODUCTS["scan-credits"].cents }}
+            prices={{
+              "pro-month": month,
+              "pro-year": year,
+              "scan-credits": PRODUCTS["scan-credits"].cents,
+              statement: PRODUCTS.statement.cents,
+            }}
           />
         </div>
       </section>

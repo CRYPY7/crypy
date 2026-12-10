@@ -13,6 +13,7 @@ export const TODAY_COUNTERS = [
   { key: "writeTests", feature: "writeTestsPerDay", limit: "writeTestsPerDay" },
   { key: "snapshots", feature: "holder-snapshot", limit: "snapshotsPerDay" },
   { key: "approvalHistories", feature: "approval-history", limit: "approvalHistoriesPerDay" },
+  { key: "statements", feature: "wallet-statement", limit: "statementsPerDay" },
   { key: "discoveries", feature: "token-discovery", limit: "discoveriesPerDay" },
   { key: "siteChecks", feature: "siteChecksPerDay", limit: "siteChecksPerDay" },
   { key: "txPreviews", feature: "txPreviewsPerDay", limit: "txPreviewsPerDay" },

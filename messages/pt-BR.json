@@ -3340,6 +3340,52 @@
       "seoTitle": "Previsor de endereço de contrato (CREATE e CREATE2) | CRYPY",
       "seoDescription": "Preveja o endereço de um contrato antes da implantação a partir do implantador e do nonce, ou de uma fábrica CREATE2, do salt e do init code. No seu navegador.",
       "shortName": "Previsor de endereço"
+    },
+    "wallet-statement": {
+      "name": "Extrato de carteira",
+      "question": "O que entrou, o que saiu e quanto sobrou?",
+      "seoTitle": "Extrato de carteira cripto: PDF, Excel e CSV | CRYPY",
+      "seoDescription": "Crie um extrato no estilo bancário de qualquer carteira Ethereum ou BNB Chain: saldos, movimentos e taxas, conferidos com a blockchain.",
+      "description": "Um extrato no estilo bancário para qualquer carteira: saldo inicial, tudo que entrou e saiu, taxas e saldo final de uma moeda ou token, conferido com a blockchain.",
+      "input": "Um endereço de carteira",
+      "cta": "Criar um extrato",
+      "features": [
+        "Saldo inicial e final lidos da blockchain nos blocos exatos, nunca estimados",
+        "Cada movimento com data, tipo, a outra parte, referência, saldo após o movimento e valor em dólar no dia",
+        "Uma conferência de que tudo fecha, com uma explicação clara quando não fecha",
+        "Downloads em PDF, Excel, CSV e JSON com o Pro ou com um extrato completo avulso"
+      ],
+      "howTo": [
+        "Cole qualquer endereço público de carteira. Você não precisa conectar uma carteira.",
+        "Escolha a rede e a moeda ou token, ou cole o contrato de um token.",
+        "Escolha o período e clique em Criar extrato."
+      ],
+      "faq": [
+        {
+          "q": "Isto é um extrato bancário?",
+          "a": "Não. Ele tem essa aparência, mas é um relatório de dados públicos da blockchain. O CRYPY não sabe de quem é uma carteira, então não pode confirmar isso para ninguém."
+        },
+        {
+          "q": "O que significa “Confere com a blockchain”?",
+          "a": "O CRYPY lê o saldo inicial e o final na blockchain e soma todos os movimentos entre eles. A mensagem só aparece quando os dois batem exatamente. Se não baterem, o extrato diz qual é a diferença e por que isso pode acontecer."
+        },
+        {
+          "q": "O que é grátis e o que é pago?",
+          "a": "Sem conta, você tem 1 extrato por dia de até 31 dias, com as 25 linhas mais recentes. Entrar grátis com sua carteira dá 2 por dia com 100 linhas. Os totais e a conferência sempre cobrem o período inteiro. O Pro dá 20 por dia, até 12 meses, todas as linhas e todos os downloads. Você também pode comprar um extrato completo avulso por $2.99 sem um plano."
+        },
+        {
+          "q": "Quais redes e tokens funcionam?",
+          "a": "Ethereum e BNB Chain, com suas próprias moedas e tokens padrão (ERC-20 e BEP-20). Cada extrato cobre uma moeda ou token. NFTs não estão incluídos."
+        },
+        {
+          "q": "A carteira que eu consulto fica guardada?",
+          "a": "O extrato pronto fica na memória do servidor por até 24 horas para você poder voltar a ele, e depois é apagado. O endereço nunca é registrado em logs nem salvo no banco de dados."
+        },
+        {
+          "q": "Posso usar para o imposto de renda?",
+          "a": "Ele pode ajudar você ou seu contador a ver o que aconteceu, mas não é orientação fiscal e não calcula ganhos nem perdas."
+        }
+      ]
     }
   },
   "toolPage": {
@@ -3395,6 +3441,7 @@
         "Os endereços, tokens e hashes de transação que você pesquisa são dados públicos da blockchain. Para responder, o servidor do CRYPY consulta provedores de dados de blockchain (como Alchemy, Infura, Ankr, dRPC e nós públicos) e serviços de segurança (GoPlus, Sourcify). Essas consultas saem do servidor do CRYPY, não do seu navegador, então os provedores não veem o seu endereço IP. O CRYPY não mantém registro de quem consultou o quê. Para que uma página continue funcionando quando um provedor falha, o último resultado completo de cada endereço, token e rede (saldos, atividade, aprovações, verificações de tokens) é salvo no banco de dados do CRYPY e apagado 7 dias depois da última consulta feita por qualquer pessoa. Ele é salvo sem o seu endereço IP nem nada que identifique você.",
         "Sem uma conta, seu idioma, tema, lista do portfólio, itens vistos recentemente e preferências de exibição ficam salvos apenas no seu navegador. Os endereços do portfólio são enviados um de cada vez para consultar os saldos; como em qualquer consulta de endereço, o último resultado de cada carteira é mantido por até 7 dias, mas sua lista e seus rótulos nunca. Os resultados mais recentes das verificações de segurança do portfólio também ficam salvos no seu navegador por 6 horas, para não serem repetidas a cada visita.",
         "Quando você escaneia uma lista no Scanner de saldos em lote, os endereços ficam na memória do servidor durante o escaneamento e são apagados em até 1 hora depois do fim. Nunca são registrados nem gravados em disco, e os rótulos nunca saem do seu navegador. Se você salvar uma lista (CRYPY Pro), seus endereços, redes e tokens, e os resultados das últimas 5 varreduras, ficam com sua conta até você excluir a lista ou a conta; eles são incluídos quando você baixa seus dados.",
+        "Quando você cria um extrato de carteira, o endereço informado e o extrato pronto ficam na memória do servidor por até 24 horas, para você poder voltar a ele, e depois são apagados. Nunca são registrados em logs nem salvos no banco de dados do CRYPY. Se você pagar por um extrato completo avulso, o CRYPY guarda com a sua conta uma impressão digital irreversível dele por 24 horas, para você poder criá-lo de novo sem custo. O PDF e os outros arquivos são criados no seu próprio navegador.",
         "Cookies: o CRYPY usa só os cookies de que precisa para funcionar: NEXT_LOCALE (seu idioma), crypy_chains (quais redes analisar) e crypy_session (só depois que você entra). Não há cookies de publicidade nem de análise, nem scripts de rastreamento. A Cloudflare, que protege o site, pode definir o próprio cookie de segurança (como __cf_bm) para diferenciar pessoas de robôs.",
         "Conectar uma carteira é opcional. O CRYPY só lê o seu endereço público, e conectar nunca pede que você assine nada. Se você conectar pelo WalletConnect, a conexão passa pelo serviço WalletConnect da Reown.",
         "Entrar com a sua carteira é opcional e só é necessário para o monitoramento e os alertas, limites gratuitos maiores e o CRYPY Pro. É uma mensagem assinada, nunca uma transação. Depois disso, o CRYPY guarda o endereço da sua carteira, sua lista de monitoramento com rótulos e opções de alerta, seu horário de silêncio e fuso horário, e um código de sessão (só a impressão digital dele). Se você escolher manter o portfólio na sua conta, os endereços e rótulos dele também são guardados.",
@@ -8987,6 +9034,193 @@
       "colAdded": "Adicionado a pools",
       "colRemoved": "Retirado",
       "colMinted": "Emitido"
+    },
+    "walletStatement": {
+      "steps": {
+        "wallet": "Carteira",
+        "asset": "Moeda ou token",
+        "period": "Período"
+      },
+      "anyAddress": "Qualquer endereço público",
+      "utcDays": "Dias em UTC",
+      "walletLabel": "Endereço da carteira",
+      "walletPlaceholder": "0x… endereço da carteira",
+      "useConnected": "Usar minha carteira conectada",
+      "savedWallets": "Carteiras salvas",
+      "network": "Rede",
+      "held": "Saldo: {amount}",
+      "tokenLabel": "Contrato do token",
+      "tokenPlaceholder": "Ou cole o contrato de um token",
+      "tokenChecking": "Procurando o token…",
+      "tokenFound": "{name} ({symbol})",
+      "presets": {
+        "lastMonth": "Mês passado",
+        "last30": "Últimos 30 dias",
+        "lastQuarter": "Trimestre passado",
+        "last12": "Últimos 12 meses",
+        "custom": "Escolher datas"
+      },
+      "customHint": "até ontem",
+      "from": "De",
+      "to": "Até",
+      "pro": "Pro",
+      "perDay": "Você usou {used} de {max} extratos hoje",
+      "timeHint": "Normalmente fica pronto em alguns segundos. Carteiras movimentadas levam até um minuto.",
+      "singlesLeft": "Usar um extrato completo avulso (restam {count})",
+      "create": "Criar extrato",
+      "starting": "Iniciando…",
+      "longPeriod": {
+        "title": "Este período precisa de um extrato completo",
+        "text": "Extratos grátis cobrem até {days} dias. O Pro cobre 12 meses, com todas as linhas e todos os downloads."
+      },
+      "getPro": "Assinar o Pro, {price} por mês",
+      "buySingle": "Um extrato completo, {price}",
+      "progress": {
+        "queued": "Aguardando uma vaga. Você é o número {position} da fila.",
+        "keeps": "Continua rodando mesmo se você fechar a aba. Volte em até 24 horas para ver.",
+        "cancel": "Cancelar",
+        "blocks": "Encontrar o período e ler as transferências",
+        "found": "{count} transferências encontradas",
+        "balances": "Ler o saldo inicial e o final",
+        "fees": "Ler as taxas de rede",
+        "prices": "Conferir os totais e adicionar os valores em dólar"
+      },
+      "cancelled": "Cancelado. Não foi contado.",
+      "errors": {
+        "wallet": "Digite um endereço de carteira: 0x seguido de 40 letras e números.",
+        "token": "Digite o contrato de um token: 0x seguido de 40 letras e números.",
+        "dates": "Escolha o primeiro e o último dia. O último dia não pode ser depois de ontem.",
+        "network": "Não foi possível acessar o CRYPY. Verifique sua conexão e tente de novo.",
+        "off": "Os extratos de carteira estão pausados por pouco tempo. Tente mais tarde.",
+        "busy": "Muitos extratos estão sendo criados agora. Tente de novo em alguns minutos.",
+        "days": "Seu plano cobre até {days} dias por extrato.",
+        "daily": "Você já usou os extratos de hoje ({perDay}). Novos a partir das {time} UTC.",
+        "daily-rows": "Você atingiu o limite de hoje de {rows} transações. Mais a partir das {time} UTC.",
+        "no-single": "Não resta nenhum extrato avulso na sua conta.",
+        "rateLimited": "Muitas solicitações. Aguarde um momento.",
+        "lost": "Este extrato não está mais guardado. Crie-o de novo."
+      },
+      "problems": {
+        "title": "Nenhum extrato foi criado",
+        "too-large": "Esta carteira teve movimento demais neste período: mais de {count} transações. Escolha um período menor ou use um extrato completo.",
+        "too-large-full": "Esta carteira teve movimento demais neste período: {count} transações. Escolha um período menor.",
+        "unsupported": "Não é possível ler esta rede agora. Tente mais tarde.",
+        "period": "Este período não pode ser lido nesta rede. Ele pode ser anterior à própria rede.",
+        "no-data": "Não foi possível ler os dados da blockchain agora. Tente de novo em alguns minutos.",
+        "not-token": "Este contrato não é um token padrão nesta rede. Confira o endereço e a rede.",
+        "budget": "A cota de dados de hoje para extratos acabou. Tente de novo depois das 00:00 UTC.",
+        "credit": "Seu extrato avulso já foi usado em outra aba. Nada foi cobrado.",
+        "error": "Algo deu errado ao criar este extrato. Tente de novo.",
+        "notCounted": "Isso não gastou nenhum dos seus extratos.",
+        "back": "Mudar os dados"
+      },
+      "result": {
+        "title": "Extrato de {symbol}",
+        "wallet": "Carteira",
+        "network": "Rede",
+        "contract": "Contrato do token",
+        "coin": "Moeda da rede",
+        "opening": "Saldo inicial",
+        "totalIn": "Total de entradas",
+        "totalOut": "Total de saídas",
+        "feesPaid": "Taxas de rede",
+        "closing": "Saldo final",
+        "feesSeparate": "Taxas de rede: {amount}, pagas à parte",
+        "unknown": "Não disponível",
+        "balance": "Saldo, {symbol}",
+        "chartLabel": "Saldo no fim de cada dia, de {opening} a {closing} {symbol}.",
+        "newStatement": "Novo extrato",
+        "all": "Todos {count}",
+        "received": "Recebidos {count}",
+        "sent": "Enviados {count}",
+        "fees": "Taxas {count}",
+        "filter": "Mostrar",
+        "zeroHidden": "Transferências de valor zero ocultas: {count}. Golpistas as enviam para colocar um endereço parecido no seu histórico.",
+        "showZero": "Mostrar",
+        "hideZero": "Ocultar",
+        "cameFrom": "De onde veio",
+        "wentTo": "Para onde foi",
+        "nobody": "Nada neste período",
+        "showMore": "Mostrar mais {count}",
+        "noRows": "Nada se moveu neste período. O saldo continuou igual.",
+        "noRowsFilter": "Nenhuma linha deste tipo.",
+        "viewTx": "Ver a transação {hash}",
+        "ownLabel": "{name} (seu rótulo)",
+        "rounded": "Os valores são arredondados para facilitar a leitura. Excel, CSV e JSON têm os valores exatos.",
+        "noPrice": "Falta o valor em dólar quando não foi encontrado um preço confiável para aquele dia."
+      },
+      "cols": {
+        "date": "Data",
+        "type": "Tipo",
+        "who": "De ou para",
+        "ref": "Referência",
+        "in": "Entrada",
+        "out": "Saída",
+        "fee": "Taxa",
+        "balance": "Saldo",
+        "value": "Valor no dia"
+      },
+      "kinds": {
+        "received": "Recebido",
+        "sent": "Enviado",
+        "self": "Enviado para si",
+        "wrap": "Convertido (wrap)",
+        "unwrap": "Convertido (unwrap)",
+        "fee": "Taxa de rede",
+        "failed": "Falhou, só taxa"
+      },
+      "newContract": "Contrato novo",
+      "check": {
+        "matches": "Confere com a blockchain",
+        "matchesText": "O saldo inicial mais todos os movimentos é igual ao saldo lido no bloco {block}.",
+        "cut": "Cobre apenas de {from} a {to}",
+        "cutText": "Esta carteira tem mais movimentos do que cabem em um extrato, por isso ele para aí. Crie um segundo extrato para o restante.",
+        "difference": "Uma diferença de {amount} {symbol}",
+        "differenceText": "Todas as transferências foram lidas, mas o token mudou este saldo de outra forma. Alguns tokens crescem, encolhem ou cobram uma taxa sem uma transferência.",
+        "incomplete": "Alguns registros não puderam ser lidos",
+        "incompleteText": "Pode faltar algo nos totais. Crie o extrato de novo em alguns minutos.",
+        "incompleteGap": "{amount} {symbol} sem explicação.",
+        "unavailable": "Não foi possível ler o saldo",
+        "unavailableText": "Este token não respondeu com o saldo inicial ou final, então não foi possível conferir os totais."
+      },
+      "locked": {
+        "title": "{count} linhas mais antigas e os downloads",
+        "downloads": "Baixe este extrato",
+        "text": "Os totais acima já incluem todas as linhas. Um extrato completo mostra todas elas, por até 12 meses, com PDF, Excel, CSV e JSON."
+      },
+      "download": {
+        "pdf": "Baixar PDF",
+        "making": "Criando o PDF…",
+        "failed": "Não foi possível criar o arquivo neste navegador. Tente Excel ou CSV.",
+        "locked": "Os downloads vêm com um extrato completo"
+      },
+      "document": {
+        "heading": "Extrato de carteira",
+        "account": "Conta",
+        "summary": "Resumo, {symbol}",
+        "blocks": "Blocos",
+        "blockRange": "{from} a {to}",
+        "movements": "Movimentos",
+        "references": "Referências e método",
+        "txCodes": "Referências das transações",
+        "txTooMany": "Este extrato tem transações demais para listar aqui os códigos completos. Cada referência acima abre a transação, e os arquivos Excel e CSV têm todos os códigos completos.",
+        "methodTitle": "Como este extrato foi feito",
+        "method": "O CRYPY leu o saldo inicial no bloco anterior ao período e o saldo final no último bloco dele, ambos na blockchain. Depois listou as transferências entre os dois e conferiu que elas somam o saldo final. Os dias seguem o UTC.",
+        "notesTitle": "Observações",
+        "notes": "Este é um relatório de dados públicos da blockchain, não um documento bancário. O CRYPY não sabe de quem é esta carteira. Os valores em dólar usam o preço de fechamento do dia. Isto não é orientação fiscal. Um PDF pode ser editado, então compare criando o mesmo extrato em {url}.",
+        "zeroNote": "Transferências de valor zero deixadas de fora: {count}. Elas não moveram nada e muitas são enviadas por golpistas.",
+        "created": "Criado em {date} UTC, crypy.org",
+        "page": "Página {page} de {total}"
+      },
+      "files": {
+        "sheet": "Extrato",
+        "time": "Hora (UTC)",
+        "name": "Nome",
+        "feeCoin": "Taxa ({symbol})",
+        "valueUsd": "Valor no dia (USD)",
+        "hash": "Transação",
+        "block": "Bloco"
+      }
     }
   },
   "seo": {
@@ -9405,7 +9639,10 @@
       "morePools": "Pools da Uniswap v4, Curve e Balancer listados, de cada um (página do token)",
       "largeTransferAlerts": "Tokens com alerta de transferências grandes",
       "portfolioHistoryDays": "Histórico da carteira (dias)",
-      "realizedPnlDays": "Lucro e prejuízo realizados (dias)"
+      "realizedPnlDays": "Lucro e prejuízo realizados (dias)",
+      "statementsPerDay": "Extratos de carteira por dia",
+      "statementDays": "Período do extrato de carteira (dias)",
+      "statementRows": "Linhas mostradas no extrato"
     },
     "yes": "Incluído",
     "no": "Não incluído",
@@ -9432,7 +9669,8 @@
       "productNames": {
         "pro-month": "Pro, 1 mês",
         "pro-year": "Pro, 1 ano",
-        "scan-credits": "Créditos de escaneamento"
+        "scan-credits": "Créditos de escaneamento",
+        "statement": "Um extrato de carteira completo"
       },
       "network": "Rede",
       "coin": "Pagar com",
@@ -9484,7 +9722,8 @@
       "productNotes": {
         "pro-month": "Pague um mês de cada vez",
         "pro-year": "{perMonth} por mês · economize {percent}%",
-        "scan-credits": "{wallets} escaneamentos de carteiras acima do seu plano, nunca expiram"
+        "scan-credits": "{wallets} escaneamentos de carteiras acima do seu plano, nunca expiram",
+        "statement": "Até 12 meses, todas as linhas e downloads, nunca expira"
       },
       "summaryTitle": "Resumo do pedido",
       "summaryItem": "Produto",
@@ -9507,7 +9746,10 @@
         "label": "Hash da transação",
         "submit": "Verificar este pagamento",
         "invalid": "Digite um hash de transação: 0x seguido de 64 caracteres."
-      }
+      },
+      "paidStatement": "Obrigado! Um extrato de carteira completo foi adicionado à sua conta.",
+      "statements": "Extratos de carteira completos: {count}",
+      "openStatement": "Criar seu extrato"
     },
     "faqTitle": "Perguntas sobre o Pro",
     "faq": [
@@ -9622,7 +9864,8 @@
       "everyMinutes": "{count, plural, one {A cada minuto} other {A cada # minutos}}",
       "fullHistory": "Histórico completo",
       "lastRows": "Últimas {count}"
-    }
+    },
+    "statementLine": "{price} por extrato de carteira completo (incluído no Pro)"
   },
   "account": {
     "title": "Plano e uso",
@@ -9746,7 +9989,8 @@
         "discoveries": "Buscas de tokens",
         "siteChecks": "Verificações de sites",
         "txPreviews": "Prévias de transações",
-        "blockLookups": "Consultas de blocos"
+        "blockLookups": "Consultas de blocos",
+        "statements": "Extratos de carteira"
       },
       "todayPartial": "Alguns contadores de hoje não puderam ser lidos agora, por isso não aparecem.",
       "creditsShort": "Usados em varreduras além do seu limite diário. Nunca expiram.",

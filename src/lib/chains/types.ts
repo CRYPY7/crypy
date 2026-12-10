@@ -11,6 +11,7 @@ import type { CurvePools } from "@/lib/security/curve-pools";
 import type { BalancerPools } from "@/lib/security/balancer-pools";
 import type { DeployerInfo } from "@/lib/security/deployer";
 import type { CodeFingerprint } from "@/lib/security/code-fingerprint";
+import type { StatementMovement, StatementSentTx } from "@/lib/statement/compute";
 import type { SafeInfo } from "@/lib/safe/types";
 import type { TokenSecurityFacts } from "@/lib/security/types";
 import type { ChainConfig, ChainFamily, ChainKey } from "@/config/chains";
@@ -29,6 +30,29 @@ export interface BalancesAtBlock {
 }
 
 /** A wallet's transfers for realized profit and loss (F-097). */
+export interface StatementLimits {
+  /** Most movements read; a longer period is cut at the last fully read block. */
+  maxTransfers: number;
+  /** Most unlisted (failed) transactions searched for: each takes about 20 old-state reads. */
+  maxRecovered: number;
+  /** Stops the reading between steps (the person cancelled). */
+  signal?: AbortSignal;
+  /** Called as each part begins, for the progress list. */
+  onStep?: (step: "balances" | "fees", found?: number) => void;
+}
+
+/** What a statement is calculated from (lib/statement/compute.ts). */
+export interface StatementData {
+  movements: StatementMovement[];
+  sent: StatementSentTx[];
+  opening: bigint | null;
+  /** Balance at `coveredTo`. */
+  closing: bigint | null;
+  coveredTo: bigint;
+  movementsComplete: boolean;
+  missingTxs: number;
+}
+
 export interface WalletTransfers {
   transfers: Omit<Transfer, "valueNowUsd">[];
   /** False when the index had more pages than were read (later transfers are missing). */
@@ -577,6 +601,19 @@ export interface ChainFamilyAdapter {
     toBlock: bigint,
     maxPages: number,
   ): Promise<WalletTransfers | null>;
+  /**
+   * Wallet Statement: everything that changed a wallet's balance of one asset (`token` null: the network's coin)
+   * between two blocks, with the balances read at both ends; null without a transfer index or old
+   * state, `tooLarge` (transactions sent) when the wallet is over the limit.
+   */
+  getStatementData?(
+    chain: ChainConfig,
+    wallet: string,
+    token: string | null,
+    fromBlock: bigint,
+    toBlock: bigint,
+    limits: StatementLimits,
+  ): Promise<StatementData | { tooLarge: number } | null>;
   /** The last block of a UTC day (yyyy-mm-dd); null while the day isn't over or before the chain started. */
   /** `near`: known blocks around that time (saved day blocks), which shorten the search. */
   getDayCloseBlock?(chain: ChainConfig, day: string, near?: bigint[]): Promise<bigint | null>;

@@ -1702,6 +1702,31 @@ current)` (lib/security/control-history.ts, pure) halves the range between block
   batches), `v4-pools.ts` (a token's pools) → `cachedV4Pools` (10 minutes) → `V4PoolsCard`. Pools with hooks are
   labelled and never priced. Plan limit `v4Pools`.
 
+## 12zze. Wallet Statement (branch `wallet-statement`, 2026-12-10)
+
+One wallet, one coin or token, whole closed UTC days. `lib/statement/compute.ts` (pure, shared with the later browser
+mode) adds up the rows and compares them with the closing balance read from the chain; what doesn't add up is shown, never
+hidden. The adapter's `getStatementData` reads everything: movements from Alchemy's transfer index (coins moved by
+contracts included), balances at both ends from an old-state node, fees from receipts or, for busy wallets, Ankr's list
+(1,000 transactions a call). The wallet's own transaction count proves that no sent transaction is missing: what is left
+over is found by halving the range over past counts (at most 50 a statement). Classic wrapped coins (WETH, WBNB) have no
+transfer event for wrapping, so those rows come from the coin sent to or received from the contract. A new network is added
+to `STATEMENT_CHAINS` only after the live test passes there; L2s need receipts for fees (L1 data fee).
+
+- **Jobs** (`server/wallet-statement/jobs.ts`): POST `/api/v1/wallet-statements` starts one, GET `/{id}` follows it, DELETE
+  cancels it. Two run at once, ten wait, one per person. Results live in memory only, for 24 hours (a restart drops them);
+  the random id is the only key to a result. The wallet address is never logged or saved.
+- **Limits** (`lib/plans/plans.ts`): visitor 1 a day, free account 2, Pro 20; 31 or 366 days; 25, 100 or 10,000 rows shown.
+  Totals and the check always cover the whole period. A statement that wasn't made gives its use back, once. All
+  statements together may use at most 10% of the day's Alchemy units (`ALCHEMY_STATEMENT_SHARE`).
+- **Single statement** (product `statement`, $2.99): a credit on `users.statement_credits`, spent only when a statement was
+  really made. `statement_passes` then keeps a SHA-256 fingerprint for 24 hours so the same one can be made again free.
+- **Page** (`modules/tools/wallet-statement/`): form, progress and result. `lib/statement/view.ts` is what the server sends;
+  `present.ts` and `check-text.ts` word it, so the page and the PDF always say the same.
+- **Files** are made in the browser and load only when asked for. `pdf-writer.ts` is our own small writer (no dependency):
+  it embeds `public/fonts/geist-regular.ttf` (OFL) and uses the reader's own Chinese font for Chinese text.
+- **Pause switch** (`server/switches.ts`, admin dashboard): stops new statements without a deployment.
+
 ## 13. Performance budget
 
 Rules added in M9 (accessibility and speed):

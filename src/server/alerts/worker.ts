@@ -20,6 +20,7 @@ import { saveProcessMemory } from "@/server/health/process-memory";
 import { pruneSaved } from "@/server/saved/store";
 import { paymentRound } from "@/server/payments/service";
 import { pruneUsage } from "@/server/plans/access";
+import { pruneStatementPasses } from "@/server/plans/statements";
 import { runProReminders } from "@/server/plans/reminders";
 import { releaseRunningLists, runDueList } from "@/server/scan-lists/service";
 import { pruneUsageEvents } from "@/server/plans/usage";
@@ -135,6 +136,7 @@ export function startAlertsWorker(): void {
       await pruneSaved();
       await pruneTokens();
       await pruneUsage();
+      await pruneStatementPasses();
       await pruneUsageEvents();
       await pruneWalletDays();
     },

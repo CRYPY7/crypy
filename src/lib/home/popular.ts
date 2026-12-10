@@ -24,6 +24,7 @@ const OUTCOME_TO_TOOL: Partial<Record<OutcomeTool, ToolId>> = {
   "contract-read": "contract-reader",
   "tx-preview": "tx-preview",
   "holder-snapshot": "holder-snapshot",
+  "wallet-statement": "wallet-statement",
 };
 
 /** Shown until enough visits are counted (and to fill the row): the tools most people come for. */

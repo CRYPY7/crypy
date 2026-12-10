@@ -3467,6 +3467,52 @@
       "seoTitle": "Contract Address Predictor (CREATE and CREATE2) | CRYPY",
       "seoDescription": "Predict a smart contract's address before deployment from the deployer and nonce, or from a CREATE2 factory, salt and init code. Runs in your browser.",
       "shortName": "Address Predictor"
+    },
+    "wallet-statement": {
+      "name": "Wallet Statement",
+      "question": "What came in, what went out, and what was left?",
+      "seoTitle": "Crypto Wallet Statement: PDF, Excel, CSV | CRYPY",
+      "seoDescription": "Make a bank-style statement for any Ethereum or BNB Chain wallet: opening and closing balance, every movement and fee, checked against the blockchain.",
+      "description": "A bank-style statement for any wallet: opening balance, everything in and out, fees and closing balance for one coin or token, checked against the blockchain.",
+      "input": "A wallet address",
+      "cta": "Create a statement",
+      "features": [
+        "Opening and closing balance read from the blockchain at the exact blocks, never estimated",
+        "Every movement with its date, type, other side, reference, running balance and dollar value that day",
+        "A check that everything adds up, with a plain explanation when it doesn't",
+        "PDF, Excel, CSV and JSON downloads with Pro or a single full statement"
+      ],
+      "howTo": [
+        "Paste any public wallet address. You don't need to connect a wallet.",
+        "Choose the network and the coin or token, or paste a token contract.",
+        "Choose the period and press Create statement."
+      ],
+      "faq": [
+        {
+          "q": "Is this a bank statement?",
+          "a": "No. It's laid out like one, but it's a report of public blockchain data. CRYPY doesn't know who owns a wallet, so it can't confirm that for anyone."
+        },
+        {
+          "q": "What does “Matches the blockchain” mean?",
+          "a": "CRYPY reads the opening and closing balance from the blockchain, then adds up every movement in between. The message shows only when the two agree exactly. If they don't, the statement says by how much and why that can happen."
+        },
+        {
+          "q": "What is free and what is paid?",
+          "a": "Without an account you get 1 statement a day for up to 31 days, with the newest 25 rows. A free wallet sign-in gives 2 a day with 100 rows. The totals and the check always cover the whole period. Pro gives 20 a day, up to 12 months, every row and all downloads. You can also buy one full statement for $2.99 without a plan."
+        },
+        {
+          "q": "Which networks and tokens work?",
+          "a": "Ethereum and BNB Chain, with their own coins and standard tokens (ERC-20 and BEP-20). One statement covers one coin or token. NFTs aren't included."
+        },
+        {
+          "q": "Is the wallet I look up stored?",
+          "a": "The finished statement stays in the server's memory for up to 24 hours so you can come back to it, then it's deleted. The address is never logged or saved in the database."
+        },
+        {
+          "q": "Can I use it for taxes?",
+          "a": "It can help you or your accountant see what happened, but it isn't tax advice and it doesn't work out gains or losses."
+        }
+      ]
     }
   },
   "toolPage": {
@@ -3522,6 +3568,7 @@
         "Addresses, tokens and transaction hashes you look up are public blockchain data. To answer, CRYPY's server asks blockchain data providers (such as Alchemy, Infura, Ankr, dRPC and public nodes) and security services (GoPlus, Sourcify) about them. These requests come from CRYPY's server, not your browser, so the providers don't see your IP address. CRYPY doesn't keep a record of who looked up what. So that a page still works when a provider fails, the last complete result for each address, token and chain (balances, activity, approvals, token checks) is saved in CRYPY's database and deleted 7 days after anyone last looked it up. It is saved without your IP address or anything else that identifies you.",
         "Without an account, your language, theme, portfolio list, recently viewed items and display choices are saved only in your own browser. The portfolio's addresses are sent one at a time to look up their balances; like any address lookup, each wallet's last result is kept for up to 7 days, but your list and labels never are. The Portfolio's latest safety check results are also kept in your browser for 6 hours, so they don't run on every visit.",
         "When you scan a list in the Batch Balance Scanner, its addresses are held in the server's memory while the scan runs and deleted within 1 hour after it ends. They are never logged or written to disk, and labels never leave your browser. If you save a list (CRYPY Pro), its addresses, chains and tokens, and the results of its last 5 scans, are kept with your account until you delete the list or the account; they are included when you download your data.",
+        "When you make a wallet statement, the address you enter and the finished statement are held in the server's memory for up to 24 hours, so you can come back to it, then deleted. They are never logged or saved in CRYPY's database. If you pay for a single full statement, CRYPY keeps a one-way fingerprint of it with your account for 24 hours so you can make it again at no cost. PDF and other files are made in your own browser.",
         "Cookies: CRYPY uses only cookies it needs to work: NEXT_LOCALE (your language), crypy_chains (which chains to scan) and crypy_session (only after you sign in). There are no advertising or analytics cookies and no tracking scripts. Cloudflare, which protects the site, may set its own security cookie (such as __cf_bm) to tell people apart from bots.",
         "Connecting a wallet is optional. CRYPY only reads your public address from it, and connecting never asks you to sign anything. If you connect through WalletConnect, the connection runs through Reown's WalletConnect service.",
         "Signing in with your wallet is optional and needed only for the Watchlist and alerts, higher free limits and CRYPY Pro. It is a signed message, never a transaction. CRYPY then stores your wallet address, your watchlist with its labels and alert choices, your quiet hours and time zone, and a session code (only its fingerprint). If you choose to keep your portfolio on your account, its addresses and labels are stored too.",
@@ -9114,6 +9161,193 @@
       "colAdded": "Added to pools",
       "colRemoved": "Taken back",
       "colMinted": "Minted"
+    },
+    "walletStatement": {
+      "steps": {
+        "wallet": "Wallet",
+        "asset": "Coin or token",
+        "period": "Period"
+      },
+      "anyAddress": "Any public address",
+      "utcDays": "Days in UTC",
+      "walletLabel": "Wallet address",
+      "walletPlaceholder": "0x… wallet address",
+      "useConnected": "Use my connected wallet",
+      "savedWallets": "Saved wallets",
+      "network": "Network",
+      "held": "{amount} held",
+      "tokenLabel": "Token contract",
+      "tokenPlaceholder": "Or paste a token contract",
+      "tokenChecking": "Looking up the token…",
+      "tokenFound": "{name} ({symbol})",
+      "presets": {
+        "lastMonth": "Last month",
+        "last30": "Last 30 days",
+        "lastQuarter": "Last quarter",
+        "last12": "Last 12 months",
+        "custom": "Choose dates"
+      },
+      "customHint": "up to yesterday",
+      "from": "From",
+      "to": "To",
+      "pro": "Pro",
+      "perDay": "{used} of your {max} statements used today",
+      "timeHint": "Usually ready in a few seconds. Busy wallets take up to a minute.",
+      "singlesLeft": "Use a single full statement ({count} left)",
+      "create": "Create statement",
+      "starting": "Starting…",
+      "longPeriod": {
+        "title": "This period needs a full statement",
+        "text": "Free statements cover up to {days} days. Pro covers 12 months, with every row and all downloads."
+      },
+      "getPro": "Get Pro, {price} a month",
+      "buySingle": "One full statement, {price}",
+      "progress": {
+        "queued": "Waiting for a free place. You are number {position} in line.",
+        "keeps": "This keeps running if you close the tab. Come back within 24 hours to see it.",
+        "cancel": "Cancel",
+        "blocks": "Find the period and read its transfers",
+        "found": "{count} transfers found",
+        "balances": "Read the opening and closing balance",
+        "fees": "Read network fees",
+        "prices": "Check the totals and add dollar values"
+      },
+      "cancelled": "Cancelled. It wasn't counted.",
+      "errors": {
+        "wallet": "Enter a wallet address: 0x followed by 40 letters and numbers.",
+        "token": "Enter a token contract: 0x followed by 40 letters and numbers.",
+        "dates": "Choose a first and last day. The last day can't be later than yesterday.",
+        "network": "Couldn't reach CRYPY. Check your connection and try again.",
+        "off": "Wallet statements are paused for a short while. Please try again later.",
+        "busy": "Many statements are being made right now. Try again in a few minutes.",
+        "days": "Your plan covers up to {days} days per statement.",
+        "daily": "You've used today's statements ({perDay}). New ones from {time} UTC.",
+        "daily-rows": "You've reached today's limit of {rows} transactions. More from {time} UTC.",
+        "no-single": "There is no single statement left on your account.",
+        "rateLimited": "Too many requests. Please wait a moment.",
+        "lost": "This statement is no longer kept. Please make it again."
+      },
+      "problems": {
+        "title": "No statement was made",
+        "too-large": "This wallet moved too often in this period: more than {count} transactions. Choose a shorter period, or use a full statement.",
+        "too-large-full": "This wallet moved too often in this period: {count} transactions. Choose a shorter period.",
+        "unsupported": "This network can't be read right now. Please try again later.",
+        "period": "This period can't be read on this network. It may be older than the network itself.",
+        "no-data": "The blockchain data couldn't be read right now. Please try again in a few minutes.",
+        "not-token": "This contract isn't a standard token on this network. Check the address and the network.",
+        "budget": "Today's data allowance for statements is used up. Please try again after 00:00 UTC.",
+        "credit": "Your single statement was already used in another tab. Nothing was charged.",
+        "error": "Something went wrong while making this statement. Please try again.",
+        "notCounted": "This didn't use up one of your statements.",
+        "back": "Change the details"
+      },
+      "result": {
+        "title": "{symbol} statement",
+        "wallet": "Wallet",
+        "network": "Network",
+        "contract": "Token contract",
+        "coin": "Network coin",
+        "opening": "Opening balance",
+        "totalIn": "Total in",
+        "totalOut": "Total out",
+        "feesPaid": "Network fees",
+        "closing": "Closing balance",
+        "feesSeparate": "Network fees: {amount}, paid separately",
+        "unknown": "Not available",
+        "balance": "Balance, {symbol}",
+        "chartLabel": "Balance at the end of each day, from {opening} to {closing} {symbol}.",
+        "newStatement": "New statement",
+        "all": "All {count}",
+        "received": "Received {count}",
+        "sent": "Sent {count}",
+        "fees": "Fees {count}",
+        "filter": "Show",
+        "zeroHidden": "{count} zero-amount transfers hidden. Scammers send these to put a look-alike address in your history.",
+        "showZero": "Show them",
+        "hideZero": "Hide them",
+        "cameFrom": "Where it came from",
+        "wentTo": "Where it went",
+        "nobody": "Nothing in this period",
+        "showMore": "Show {count} more",
+        "noRows": "Nothing moved in this period. The balance stayed the same.",
+        "noRowsFilter": "No rows of this kind.",
+        "viewTx": "View transaction {hash}",
+        "ownLabel": "{name} (your label)",
+        "rounded": "Amounts are rounded for reading. Excel, CSV and JSON hold the exact amounts.",
+        "noPrice": "Dollar values are missing where no reliable price was found for that day."
+      },
+      "cols": {
+        "date": "Date",
+        "type": "Type",
+        "who": "From or to",
+        "ref": "Reference",
+        "in": "In",
+        "out": "Out",
+        "fee": "Fee",
+        "balance": "Balance",
+        "value": "Value that day"
+      },
+      "kinds": {
+        "received": "Received",
+        "sent": "Sent",
+        "self": "Sent to itself",
+        "wrap": "Wrapped",
+        "unwrap": "Unwrapped",
+        "fee": "Network fee",
+        "failed": "Failed, fee only"
+      },
+      "newContract": "New contract",
+      "check": {
+        "matches": "Matches the blockchain",
+        "matchesText": "Opening balance plus every movement equals the balance read at block {block}.",
+        "cut": "Covers {from} to {to} only",
+        "cutText": "This wallet has more movements than one statement can hold, so it stops there. Make a second statement for the rest.",
+        "difference": "A difference of {amount} {symbol}",
+        "differenceText": "Every transfer was read, but the token changed this balance in another way. Some tokens grow, shrink or take a fee without a transfer.",
+        "incomplete": "Some records couldn't be read",
+        "incompleteText": "Totals may be missing something. Make the statement again in a few minutes.",
+        "incompleteGap": "{amount} {symbol} is unexplained.",
+        "unavailable": "The balance couldn't be read",
+        "unavailableText": "This token didn't answer for the opening or closing balance, so the totals couldn't be checked."
+      },
+      "locked": {
+        "title": "{count} older rows and the downloads",
+        "downloads": "Download this statement",
+        "text": "The totals above already include every row. A full statement shows all of them, for up to 12 months, with PDF, Excel, CSV and JSON."
+      },
+      "download": {
+        "pdf": "Download PDF",
+        "making": "Making the PDF…",
+        "failed": "The file couldn't be made in this browser. Try Excel or CSV.",
+        "locked": "Downloads come with a full statement"
+      },
+      "document": {
+        "heading": "Wallet statement",
+        "account": "Account",
+        "summary": "Summary, {symbol}",
+        "blocks": "Blocks",
+        "blockRange": "{from} to {to}",
+        "movements": "Movements",
+        "references": "References and method",
+        "txCodes": "Transaction references",
+        "txTooMany": "This statement has too many transactions to list their full codes here. Each reference above opens the transaction, and the Excel and CSV files hold every full code.",
+        "methodTitle": "How this statement was made",
+        "method": "CRYPY read the opening balance at the block before the period and the closing balance at its last block, both from the blockchain. It then listed the transfers in between and checked that they add up to the closing balance. Days follow UTC.",
+        "notesTitle": "Please note",
+        "notes": "This is a report of public blockchain data, not a bank document. CRYPY doesn't know who owns this wallet. Dollar values use that day's closing price. This is not tax advice. A PDF can be edited, so compare it by making the same statement at {url}.",
+        "zeroNote": "{count} zero-amount transfers are left out. They moved nothing and are often sent by scammers.",
+        "created": "Created {date} UTC, crypy.org",
+        "page": "Page {page} of {total}"
+      },
+      "files": {
+        "sheet": "Statement",
+        "time": "Time (UTC)",
+        "name": "Name",
+        "feeCoin": "Fee ({symbol})",
+        "valueUsd": "Value that day (USD)",
+        "hash": "Transaction",
+        "block": "Block"
+      }
     }
   },
   "seo": {
@@ -9697,7 +9931,8 @@
         "batch-discover": "Batch Scanner token discovery",
         "holder-snapshot": "Holder Snapshot",
         "token-market": "Token chart and trades",
-        "approval-history": "Approval history"
+        "approval-history": "Approval history",
+        "wallet-statement": "Wallet Statement"
       }
     },
     "providerHealth": {
@@ -9759,6 +9994,18 @@
         "test": "Write tests"
       },
       "none": "No Contract Reader use in the last 7 days."
+    },
+    "switches": {
+      "title": "Pause a tool",
+      "text": "A paused tool tells visitors to come back later. Statements already running are finished.",
+      "on": "Open",
+      "off": "Paused",
+      "pause": "Pause",
+      "open": "Open again",
+      "failed": "That didn't work. Try again.",
+      "names": {
+        "wallet-statement": "Wallet Statement"
+      }
     }
   },
   "pro": {
@@ -9822,7 +10069,10 @@
       "morePools": "Uniswap v4, Curve and Balancer pools listed, each (token page)",
       "largeTransferAlerts": "Tokens with the large-transfer alert",
       "portfolioHistoryDays": "Portfolio history (days)",
-      "realizedPnlDays": "Profit and loss taken (days)"
+      "realizedPnlDays": "Profit and loss taken (days)",
+      "statementsPerDay": "Wallet statements a day",
+      "statementDays": "Wallet statement period (days)",
+      "statementRows": "Wallet statement rows shown"
     },
     "yes": "Included",
     "no": "Not included",
@@ -9849,7 +10099,8 @@
       "productNames": {
         "pro-month": "Pro, 1 month",
         "pro-year": "Pro, 1 year",
-        "scan-credits": "Scan credits"
+        "scan-credits": "Scan credits",
+        "statement": "One full wallet statement"
       },
       "network": "Network",
       "coin": "Pay with",
@@ -9901,7 +10152,8 @@
       "productNotes": {
         "pro-month": "Pay one month at a time",
         "pro-year": "{perMonth} a month · save {percent}%",
-        "scan-credits": "{wallets} wallet scans above your plan, never expire"
+        "scan-credits": "{wallets} wallet scans above your plan, never expire",
+        "statement": "Up to 12 months, every row, all downloads, never expires"
       },
       "summaryTitle": "Order summary",
       "total": "Total",
@@ -9924,7 +10176,10 @@
         "label": "Transaction hash",
         "submit": "Check this payment",
         "invalid": "Enter a transaction hash: 0x followed by 64 characters."
-      }
+      },
+      "paidStatement": "Thank you! One full wallet statement added to your account.",
+      "statements": "Full wallet statements: {count}",
+      "openStatement": "Make your statement"
     },
     "faqTitle": "Questions about Pro",
     "faq": [
@@ -10039,7 +10294,8 @@
       "everyMinutes": "Every {count, plural, one {minute} other {# minutes}}",
       "fullHistory": "Full history",
       "lastRows": "Last {count}"
-    }
+    },
+    "statementLine": "{price} per full wallet statement (included with Pro)"
   },
   "account": {
     "title": "Plan and usage",
@@ -10163,7 +10419,8 @@
         "discoveries": "Token discovery runs",
         "siteChecks": "Website checks",
         "txPreviews": "Transaction previews",
-        "blockLookups": "Block lookups"
+        "blockLookups": "Block lookups",
+        "statements": "Wallet statements"
       },
       "todayPartial": "Some of today's counters couldn't be read right now, so they aren't shown.",
       "creditsShort": "Used for scans beyond your daily limit. Never expire.",

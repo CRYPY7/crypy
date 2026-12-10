@@ -20,6 +20,18 @@ export function isBackground(): boolean {
   return store.getStore() === true;
 }
 
+const statementKey = Symbol.for("crypy.statementWork");
+const statementStore: AsyncLocalStorage<true> = (holder[statementKey] ??= new AsyncLocalStorage<true>());
+
+/** Wallet Statement work: its Alchemy units also count against the statements' own share of the day (providers.ts). */
+export function runForStatement<T>(task: () => T): T {
+  return statementStore.run(true, task);
+}
+
+export function isStatementWork(): boolean {
+  return statementStore.getStore() === true;
+}
+
 /**
  * Runs a task with visitors' budgets even inside background work. Used by the health checks of tools, which exist to
  * see what a visitor would get (they are few: at most 2 per 5-minute round).

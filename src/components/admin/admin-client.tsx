@@ -260,3 +260,44 @@ export function UpdateStateButton({
     </span>
   );
 }
+
+/** Pauses a tool or opens it again for everyone, at once (server/switches.ts). */
+export function ToolSwitchButton({
+  name,
+  on,
+  label,
+  errorText,
+}: {
+  name: string;
+  on: boolean;
+  label: string;
+  errorText: string;
+}) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  return (
+    <span className="inline-flex items-center gap-2">
+      <button
+        type="button"
+        disabled={busy}
+        className="inline-flex h-9 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted disabled:opacity-50"
+        onClick={async () => {
+          setBusy(true);
+          setFailed(false);
+          const status = await send("/api/v1/admin/switches", "POST", { name, on: !on });
+          setBusy(false);
+          if (status === 200) router.refresh();
+          else setFailed(true);
+        }}
+      >
+        {label}
+      </button>
+      {failed && (
+        <span role="alert" className="text-sm text-critical">
+          {errorText}
+        </span>
+      )}
+    </span>
+  );
+}

@@ -141,6 +141,13 @@
       "when": 1796810312487,
       "tag": "0019_wallet_day_balances",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796897140260,
+      "tag": "0020_wallet_statements",
+      "breakpoints": true
     }
   ]
 }

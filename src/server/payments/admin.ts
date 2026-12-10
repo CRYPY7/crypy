@@ -35,10 +35,16 @@ export function earnedCents(row: {
   status: string;
   creditedDays: number | null;
   creditedScans: number | null;
+  creditedStatements?: number | null;
 }): number {
   if (row.status !== "paid") return 0;
   const product = PRODUCTS[row.product as ProductId];
   if (!product) return row.cents;
+  // A short payment for a single statement became scan credits worth what was paid.
+  if (product.statements && !row.creditedStatements) {
+    const credits = PRODUCTS["scan-credits"];
+    return Math.min(row.cents, Math.round(((row.creditedScans ?? 0) * credits.cents) / credits.scanCredits!));
+  }
   const share = product.proDays
     ? (row.creditedDays ?? 0) / product.proDays
     : product.scanCredits

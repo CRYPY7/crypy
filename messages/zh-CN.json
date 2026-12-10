@@ -3340,6 +3340,52 @@
       "seoTitle": "合约地址预测器（CREATE 与 CREATE2）| CRYPY",
       "seoDescription": "根据部署者和 nonce，或 CREATE2 工厂、salt 和 init code，在部署前预测智能合约地址。在浏览器中运行。",
       "shortName": "地址预测"
+    },
+    "wallet-statement": {
+      "name": "钱包对账单",
+      "question": "转入多少、转出多少、还剩多少？",
+      "seoTitle": "加密钱包对账单：PDF、Excel、CSV | CRYPY",
+      "seoDescription": "为任意 Ethereum 或 BNB Chain 钱包生成银行风格的对账单：期初和期末余额、每一笔变动和费用，并与区块链核对。",
+      "description": "适用于任意钱包的银行风格对账单：一种币或代币的期初余额、所有转入转出、费用和期末余额，并与区块链核对。",
+      "input": "一个钱包地址",
+      "cta": "生成对账单",
+      "features": [
+        "期初和期末余额在准确的区块上从区块链读取，绝不估算",
+        "每笔变动都有日期、类型、对方、参考号、变动后余额和当日美元价值",
+        "核对所有数字是否吻合，不吻合时给出清楚的解释",
+        "Pro 或单次完整对账单可下载 PDF、Excel、CSV 和 JSON"
+      ],
+      "howTo": [
+        "粘贴任意公开钱包地址，无需连接钱包。",
+        "选择网络和币种或代币，或粘贴代币合约地址。",
+        "选择时间段，然后点击“生成对账单”。"
+      ],
+      "faq": [
+        {
+          "q": "这是银行对账单吗？",
+          "a": "不是。它的版式类似，但内容是公开区块链数据的报告。CRYPY 不知道钱包属于谁，因此无法为任何人证明这一点。"
+        },
+        {
+          "q": "“与区块链一致”是什么意思？",
+          "a": "CRYPY 从区块链读取期初和期末余额，再加总其间的每一笔变动。只有两者完全相等时才会显示这条信息。如果不相等，对账单会说明相差多少以及可能的原因。"
+        },
+        {
+          "q": "哪些免费，哪些收费？",
+          "a": "无需账户，每天可生成 1 份最长 31 天的对账单，显示最新的 25 条记录。用钱包免费登录后每天 2 份，显示 100 条。总额和核对始终覆盖整个时间段。Pro 每天 20 份，最长 12 个月，包含所有记录和全部下载。你也可以不订阅，以 $2.99 购买一份完整对账单。"
+        },
+        {
+          "q": "支持哪些网络和代币？",
+          "a": "支持 Ethereum 和 BNB Chain 的原生币和标准代币（ERC-20 和 BEP-20）。每份对账单覆盖一种币或代币，不包含 NFT。"
+        },
+        {
+          "q": "我查询的钱包会被保存吗？",
+          "a": "生成好的对账单会在服务器内存中保留最多 24 小时，方便你回来查看，之后即被删除。地址从不写入日志，也不会保存到数据库。"
+        },
+        {
+          "q": "可以用于报税吗？",
+          "a": "它可以帮助你或你的会计了解发生了什么，但这不是税务建议，也不计算盈亏。"
+        }
+      ]
     }
   },
   "toolPage": {
@@ -3395,6 +3441,7 @@
         "您搜索的地址、代币和交易哈希都是公开的区块链数据。为了回答您的查询，CRYPY 服务器会向区块链数据提供商（如 Alchemy、Infura、Ankr、dRPC 和公共节点）以及安全服务（GoPlus、Sourcify）发出请求。这些请求由 CRYPY 服务器发出，而不是您的浏览器，所以提供商看不到您的 IP 地址。CRYPY 不记录谁查询了什么。为了在数据提供方出故障时页面仍能显示结果，每个地址、代币和链的最近一次完整结果（余额、活动、授权、代币检查）会保存在 CRYPY 的数据库中，并在最后一次有人查询的 7 天后删除。保存时不包含您的 IP 地址或任何可识别您身份的信息。",
         "不登录账户时，您的语言、主题、投资组合列表、最近查看的内容和显示选项只保存在您自己的浏览器中。投资组合中的地址会逐个发送以查询余额；与任何地址查询一样，每个钱包的最近结果最多保留 7 天，但您的列表和标签从不保存。投资组合最近一次安全检查的结果也会在您的浏览器中保存 6 小时，因此不会在每次访问时都重新检查。",
         "当你在批量余额扫描中扫描列表时，地址仅在扫描期间保存在服务器内存中，并在扫描结束后 1 小时内删除。它们从不被记录或写入磁盘，标签也从不离开你的浏览器。 如果你保存一个列表（CRYPY Pro），其地址、链和代币以及最近 5 次扫描的结果会与你的账户一起保存，直到你删除该列表或账户；下载你的数据时会包含这些内容。",
+        "当你生成钱包对账单时，你输入的地址和生成好的对账单会在服务器内存中保留最多 24 小时，方便你回来查看，之后即被删除。它们从不写入日志，也不会保存到 CRYPY 的数据库。如果你购买了单次完整对账单，CRYPY 会在你的账户中保留该对账单的不可逆指纹 24 小时，以便你免费重新生成。PDF 和其他文件在你自己的浏览器中生成。",
         "Cookie：CRYPY 只使用运行所必需的 Cookie：NEXT_LOCALE（您的语言）、crypy_chains（要扫描的网络）和 crypy_session（仅在您登录后）。没有广告或分析 Cookie，也没有跟踪脚本。保护本网站的 Cloudflare 可能会设置自己的安全 Cookie（如 __cf_bm），用来区分真人和机器人。",
         "连接钱包是可选的。CRYPY 只读取您的公开地址，连接绝不会要求您签名任何东西。如果您通过 WalletConnect 连接，连接会经过 Reown 的 WalletConnect 服务。",
         "用钱包登录是可选的，只有监控列表和提醒、更高的免费上限以及 CRYPY Pro 才需要。这是一条签名消息，绝不是交易。登录后，CRYPY 会保存您的钱包地址、带标签和提醒选项的监控列表、免打扰时段和时区，以及一个会话代码（只保存其指纹）。如果您选择把资产组合保存在账户中，其地址和标签也会被保存。",
@@ -8987,6 +9034,193 @@
       "colAdded": "添加到资金池",
       "colRemoved": "已撤回",
       "colMinted": "已铸造"
+    },
+    "walletStatement": {
+      "steps": {
+        "wallet": "钱包",
+        "asset": "币种或代币",
+        "period": "时间段"
+      },
+      "anyAddress": "任意公开地址",
+      "utcDays": "按 UTC 日期",
+      "walletLabel": "钱包地址",
+      "walletPlaceholder": "0x… 钱包地址",
+      "useConnected": "使用已连接的钱包",
+      "savedWallets": "已保存的钱包",
+      "network": "网络",
+      "held": "持有 {amount}",
+      "tokenLabel": "代币合约",
+      "tokenPlaceholder": "或粘贴代币合约地址",
+      "tokenChecking": "正在查找代币…",
+      "tokenFound": "{name}（{symbol}）",
+      "presets": {
+        "lastMonth": "上个月",
+        "last30": "最近 30 天",
+        "lastQuarter": "上个季度",
+        "last12": "最近 12 个月",
+        "custom": "选择日期"
+      },
+      "customHint": "截至昨天",
+      "from": "开始",
+      "to": "结束",
+      "pro": "Pro",
+      "perDay": "今天已使用 {used}/{max} 份对账单",
+      "timeHint": "通常几秒钟即可完成。交易频繁的钱包最多需要一分钟。",
+      "singlesLeft": "使用一份单次完整对账单（剩余 {count} 份）",
+      "create": "生成对账单",
+      "starting": "正在开始…",
+      "longPeriod": {
+        "title": "该时间段需要完整对账单",
+        "text": "免费对账单最多覆盖 {days} 天。Pro 可覆盖 12 个月，包含所有记录和全部下载格式。"
+      },
+      "getPro": "开通 Pro，每月 {price}",
+      "buySingle": "一份完整对账单，{price}",
+      "progress": {
+        "queued": "正在等待空位。你排在第 {position} 位。",
+        "keeps": "关闭标签页后仍会继续生成。24 小时内回来即可查看。",
+        "cancel": "取消",
+        "blocks": "确定时间段并读取转账",
+        "found": "已找到 {count} 笔转账",
+        "balances": "读取期初和期末余额",
+        "fees": "读取网络费用",
+        "prices": "核对总额并添加美元价值"
+      },
+      "cancelled": "已取消，不计入次数。",
+      "errors": {
+        "wallet": "请输入钱包地址：0x 加 40 位字母和数字。",
+        "token": "请输入代币合约地址：0x 加 40 位字母和数字。",
+        "dates": "请选择开始和结束日期。结束日期不能晚于昨天。",
+        "network": "无法连接 CRYPY。请检查网络后重试。",
+        "off": "钱包对账单暂时停用，请稍后再试。",
+        "busy": "当前正在生成的对账单较多，请几分钟后再试。",
+        "days": "你的套餐每份对账单最多覆盖 {days} 天。",
+        "daily": "今天的 {perDay} 份对账单已用完。{time} UTC 后可继续使用。",
+        "daily-rows": "已达到今天 {rows} 笔交易的上限。{time} UTC 后可继续使用。",
+        "no-single": "你的账户中没有剩余的单次对账单。",
+        "rateLimited": "请求过多，请稍等片刻。",
+        "lost": "该对账单已不再保留，请重新生成。"
+      },
+      "problems": {
+        "title": "未生成对账单",
+        "too-large": "该钱包在此时间段内交易过于频繁：超过 {count} 笔。请选择更短的时间段，或使用完整对账单。",
+        "too-large-full": "该钱包在此时间段内交易过于频繁：共 {count} 笔。请选择更短的时间段。",
+        "unsupported": "目前无法读取该网络，请稍后再试。",
+        "period": "无法在该网络上读取此时间段，它可能早于该网络的启动时间。",
+        "no-data": "目前无法读取区块链数据，请几分钟后再试。",
+        "not-token": "该合约在此网络上不是标准代币。请检查地址和网络。",
+        "budget": "今天用于对账单的数据额度已用完，请在 00:00 UTC 之后再试。",
+        "credit": "你的单次对账单已在另一个标签页中使用。没有产生任何扣费。",
+        "error": "生成对账单时出错，请重试。",
+        "notCounted": "这次没有消耗你的对账单次数。",
+        "back": "修改信息"
+      },
+      "result": {
+        "title": "{symbol} 对账单",
+        "wallet": "钱包",
+        "network": "网络",
+        "contract": "代币合约",
+        "coin": "网络原生币",
+        "opening": "期初余额",
+        "totalIn": "转入总额",
+        "totalOut": "转出总额",
+        "feesPaid": "网络费用",
+        "closing": "期末余额",
+        "feesSeparate": "网络费用：{amount}，另行支付",
+        "unknown": "不可用",
+        "balance": "余额，{symbol}",
+        "chartLabel": "每日结束时的余额，从 {opening} 到 {closing} {symbol}。",
+        "newStatement": "新建对账单",
+        "all": "全部 {count}",
+        "received": "转入 {count}",
+        "sent": "转出 {count}",
+        "fees": "费用 {count}",
+        "filter": "显示",
+        "zeroHidden": "已隐藏 {count} 笔零金额转账。骗子常用这类转账把相似地址混入你的历史记录。",
+        "showZero": "显示",
+        "hideZero": "隐藏",
+        "cameFrom": "资金来源",
+        "wentTo": "资金去向",
+        "nobody": "此时间段内没有",
+        "showMore": "再显示 {count} 条",
+        "noRows": "此时间段内没有任何变动，余额保持不变。",
+        "noRowsFilter": "没有此类记录。",
+        "viewTx": "查看交易 {hash}",
+        "ownLabel": "{name}（你的标签）",
+        "rounded": "为便于阅读，金额已四舍五入。Excel、CSV 和 JSON 中是精确金额。",
+        "noPrice": "当天没有可靠价格时，不显示美元价值。"
+      },
+      "cols": {
+        "date": "日期",
+        "type": "类型",
+        "who": "来自或发往",
+        "ref": "参考号",
+        "in": "转入",
+        "out": "转出",
+        "fee": "费用",
+        "balance": "余额",
+        "value": "当日价值"
+      },
+      "kinds": {
+        "received": "转入",
+        "sent": "转出",
+        "self": "转给自己",
+        "wrap": "包装",
+        "unwrap": "解包装",
+        "fee": "网络费用",
+        "failed": "失败，仅扣费"
+      },
+      "newContract": "新合约",
+      "check": {
+        "matches": "与区块链一致",
+        "matchesText": "期初余额加上所有变动，等于在区块 {block} 读取的余额。",
+        "cut": "仅覆盖 {from}至 {to}",
+        "cutText": "该钱包的变动超过一份对账单的容量，因此在此截止。其余部分请再生成一份对账单。",
+        "difference": "相差 {amount} {symbol}",
+        "differenceText": "所有转账均已读取，但该代币以其他方式改变了余额。有些代币会在没有转账的情况下增加、减少或收取费用。",
+        "incomplete": "部分记录无法读取",
+        "incompleteText": "总额可能有遗漏。请几分钟后重新生成对账单。",
+        "incompleteGap": "有 {amount} {symbol} 无法解释。",
+        "unavailable": "无法读取余额",
+        "unavailableText": "该代币没有返回期初或期末余额，因此无法核对总额。"
+      },
+      "locked": {
+        "title": "{count} 条更早的记录及下载",
+        "downloads": "下载此对账单",
+        "text": "上方总额已包含所有记录。完整对账单会显示全部记录，最长 12 个月，并提供 PDF、Excel、CSV 和 JSON。"
+      },
+      "download": {
+        "pdf": "下载 PDF",
+        "making": "正在生成 PDF…",
+        "failed": "无法在此浏览器中生成文件。请尝试 Excel 或 CSV。",
+        "locked": "完整对账单可下载"
+      },
+      "document": {
+        "heading": "钱包对账单",
+        "account": "账户",
+        "summary": "摘要，{symbol}",
+        "blocks": "区块",
+        "blockRange": "{from} 至 {to}",
+        "movements": "变动明细",
+        "references": "参考号与方法",
+        "txCodes": "交易参考号",
+        "txTooMany": "此对账单的交易过多，无法在此列出完整交易哈希。点击上方任一参考号即可打开该交易，Excel 和 CSV 文件中包含所有完整哈希。",
+        "methodTitle": "此对账单的生成方式",
+        "method": "CRYPY 从区块链读取时间段开始前一个区块的期初余额，以及时间段最后一个区块的期末余额，然后列出其间的转账，并核对它们相加是否等于期末余额。日期按 UTC 计算。",
+        "notesTitle": "请注意",
+        "notes": "这是一份公开区块链数据的报告，不是银行文件。CRYPY 不知道该钱包属于谁。美元价值使用当日收盘价。这不是税务建议。PDF 可以被编辑，请在 {url} 生成同一份对账单进行比对。",
+        "zeroNote": "未列出 {count} 笔零金额转账。它们没有转移任何资产，常由骗子发送。",
+        "created": "生成于 {date} UTC，crypy.org",
+        "page": "第 {page} 页，共 {total} 页"
+      },
+      "files": {
+        "sheet": "对账单",
+        "time": "时间 (UTC)",
+        "name": "名称",
+        "feeCoin": "费用 ({symbol})",
+        "valueUsd": "当日价值 (USD)",
+        "hash": "交易",
+        "block": "区块"
+      }
     }
   },
   "seo": {
@@ -9405,7 +9639,10 @@
       "morePools": "列出的 Uniswap v4、Curve 和 Balancer 池,每种(代币页面)",
       "largeTransferAlerts": "开启大额转账提醒的代币",
       "portfolioHistoryDays": "投资组合历史(天)",
-      "realizedPnlDays": "已实现盈亏（天）"
+      "realizedPnlDays": "已实现盈亏（天）",
+      "statementsPerDay": "每日钱包对账单",
+      "statementDays": "钱包对账单时间段（天）",
+      "statementRows": "钱包对账单显示记录数"
     },
     "yes": "包含",
     "no": "不包含",
@@ -9432,7 +9669,8 @@
       "productNames": {
         "pro-month": "Pro，1 个月",
         "pro-year": "Pro，1 年",
-        "scan-credits": "扫描额度"
+        "scan-credits": "扫描额度",
+        "statement": "一份完整钱包对账单"
       },
       "network": "网络",
       "coin": "支付方式",
@@ -9484,7 +9722,8 @@
       "productNotes": {
         "pro-month": "每次支付一个月",
         "pro-year": "每月 {perMonth} · 节省 {percent}%",
-        "scan-credits": "超出套餐的 {wallets} 次钱包扫描，永不过期"
+        "scan-credits": "超出套餐的 {wallets} 次钱包扫描，永不过期",
+        "statement": "最长 12 个月，所有记录和全部下载，永不过期"
       },
       "summaryTitle": "订单摘要",
       "summaryItem": "产品",
@@ -9507,7 +9746,10 @@
         "label": "交易哈希",
         "submit": "核对这笔付款",
         "invalid": "请输入交易哈希：0x 后接 64 个字符。"
-      }
+      },
+      "paidStatement": "谢谢！已为您的账户添加一份完整钱包对账单。",
+      "statements": "完整钱包对账单：{count}",
+      "openStatement": "生成你的对账单"
     },
     "faqTitle": "关于 Pro 的问题",
     "faq": [
@@ -9622,7 +9864,8 @@
       "everyMinutes": "{count, plural, other {每 # 分钟}}",
       "fullHistory": "完整历史",
       "lastRows": "最近 {count} 笔"
-    }
+    },
+    "statementLine": "每份完整钱包对账单 {price}（Pro 已包含）"
   },
   "account": {
     "title": "套餐与用量",
@@ -9746,7 +9989,8 @@
         "discoveries": "代币发现",
         "siteChecks": "网站检查",
         "txPreviews": "交易预览",
-        "blockLookups": "区块查询"
+        "blockLookups": "区块查询",
+        "statements": "钱包对账单"
       },
       "todayPartial": "今天的部分计数暂时无法读取，因此未显示。",
       "creditsShort": "用于超出每日限额的扫描。永不过期。",

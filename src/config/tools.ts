@@ -57,6 +57,7 @@ export const toolIds = [
   "contract-reader",
   "tx-preview",
   "holder-snapshot",
+  "wallet-statement",
   "token-creator",
   "token-lock",
   "add-liquidity",
@@ -80,6 +81,7 @@ export type ToolIconName =
   | "activity"
   | "chart-pie"
   | "receipt"
+  | "scroll-text"
   | "fuel"
   | "bell"
   | "calculator"
@@ -239,6 +241,15 @@ export const tools: readonly ToolDefinition[] = [
   { id: "tx-preview", category: "security", icon: "scan-eye", status: "live", milestone: "U7", isNew: true },
   // Revenue Phase A (owner decision 2026-12-04): preview free, full list with Pro or scan credits.
   { id: "holder-snapshot", category: "wallet", icon: "users", status: "live", milestone: "revenue-a", isNew: true },
+  // Wallet Statement (owner-approved plan, 2026-12-10): free with limits, full with Pro or a single statement.
+  {
+    id: "wallet-statement",
+    category: "wallet",
+    icon: "scroll-text",
+    status: "live",
+    milestone: "revenue-a",
+    isNew: true,
+  },
   // Revenue Phase B (owner decision 2026-12-07): open on test networks now; live as soon as a main-network address is
   // in config/token-creator.ts (tcToolStatus). The test networks also need TOKEN_CREATOR_TESTNETS=on on the server.
   {

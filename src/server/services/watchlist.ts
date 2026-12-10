@@ -184,6 +184,7 @@ export async function exportAccount(userId: string, db?: Db) {
           plan: user.plan,
           planUntil: user.planUntil?.toISOString() ?? null,
           scanCredits: user.scanCredits,
+          singleStatements: user.statementCredits,
         }
       : null,
     usage: await usageHistory(userId, { db: database, limit: 200 }),

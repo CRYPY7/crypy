@@ -6,7 +6,7 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { cn } from "@/lib/utils";
 
 /** Products the price cards can pre-select in the checkout below (`crypy:pro-product`). */
-export type ChoosableProduct = "pro-month" | "pro-year" | "scan-credits";
+export type ChoosableProduct = "pro-month" | "pro-year" | "scan-credits" | "statement";
 export const PRO_PRODUCT_EVENT = "crypy:pro-product";
 
 export function chooseProduct(product: ChoosableProduct) {

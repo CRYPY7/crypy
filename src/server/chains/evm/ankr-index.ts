@@ -206,3 +206,87 @@ export async function ankrHistory(
     })),
   };
 }
+
+// ---- Transactions a wallet sent ---------------------------------------------------------------------
+
+/** One mined transaction the wallet sent, with its exact fee. */
+export interface AnkrSentTx {
+  hash: string;
+  block: number;
+  time: number | null;
+  txIndex: number | null;
+  to: string | null;
+  value: bigint;
+  failed: boolean;
+  /** Null where the fee has parts this list doesn't show (blob transactions). */
+  fee: bigint | null;
+}
+
+const asBig = (v: unknown): bigint | null => {
+  const d = fromHex(v);
+  return d === "" ? null : BigInt(d);
+};
+
+/** One row of ankr_getTransactionsByAddress; null for someone else's transaction or a malformed row. */
+export function parseAnkrSentTx(raw: Record<string, unknown>, owner: string): AnkrSentTx | null {
+  const block = asBig(raw.blockNumber);
+  const value = asBig(raw.value);
+  if (typeof raw.hash !== "string" || !/^0x[0-9a-fA-F]{64}$/.test(raw.hash) || block === null || value === null)
+    return null;
+  if (typeof raw.from !== "string" || raw.from.toLowerCase() !== owner.toLowerCase()) return null;
+  if (raw.status !== "0x0" && raw.status !== "0x1") return null;
+  const used = asBig(raw.gasUsed);
+  const price = asBig(raw.gasPrice);
+  const index = asBig(raw.transactionIndex);
+  const time = asBig(raw.timestamp);
+  return {
+    hash: raw.hash.toLowerCase(),
+    block: Number(block),
+    time: time === null ? null : Number(time),
+    txIndex: index === null ? null : Number(index),
+    to: typeof raw.to === "string" && ADDRESS.test(raw.to) && !/^0x0{40}$/.test(raw.to) ? raw.to.toLowerCase() : null,
+    value,
+    failed: raw.status === "0x0",
+    fee: used === null || price === null || raw.type === "0x3" ? null : used * price,
+  };
+}
+
+/**
+ * The transactions a wallet sent between two blocks, failed ones included (Alchemy's index leaves those out), with
+ * their fees: one call for 1,000 of the wallet's transactions instead of one receipt each. Stops early at Ankr's pace
+ * or on an error, so callers must check what is missing against the blockchain's own count.
+ */
+export async function ankrSentTxs(
+  chain: ChainConfig,
+  owner: string,
+  fromBlock: number,
+  toBlock: number,
+  maxPages: number,
+): Promise<AnkrSentTx[]> {
+  const out = new Map<string, AnkrSentTx>();
+  let pageToken: string | undefined;
+  try {
+    for (let page = 0; page < maxPages; page++) {
+      const result = await ask(book(1), "ankr_getTransactionsByAddress", {
+        blockchain: [NAMES[chain.key]],
+        address: [getAddress(owner)],
+        fromBlock,
+        toBlock,
+        descOrder: false,
+        pageSize: 1_000,
+        includeLogs: false,
+        ...(pageToken ? { pageToken } : {}),
+      });
+      for (const row of rowsOf(result, "transactions")) {
+        const tx = parseAnkrSentTx(row, owner);
+        if (tx && tx.block >= fromBlock && tx.block <= toBlock) out.set(tx.hash, tx);
+      }
+      const next = (result as { nextPageToken?: unknown }).nextPageToken;
+      pageToken = typeof next === "string" && next ? next : undefined;
+      if (!pageToken) break;
+    }
+  } catch {
+    // What was read so far is still right.
+  }
+  return [...out.values()];
+}

@@ -1,7 +1,7 @@
 import "server-only";
 import { AlchemyBusyError, noteAlchemyLimited, takeAlchemyNow, waitForAlchemy } from "./alchemy-pace";
 import { limitedFetch } from "@/server/http/limit";
-import { isBackground } from "@/server/background";
+import { isBackground, isStatementWork } from "@/server/background";
 import { MONTH_MARGIN, alchemyDailyLimit } from "./alchemy-budget";
 import { alchemyPlan } from "./alchemy-current";
 import { PROVIDER_PLANS, type ProviderPlan, planCost, planLimitToday } from "./provider-plans";
@@ -319,6 +319,17 @@ export function recordHistoryUsage(method: string): void {
   used.own.units += units;
 }
 
+/**
+ * Wallet Statement (owner-approved plan, 2026-12-10): statements may use at most this share of the day's Alchemy units,
+ * so a run of large ones can't stop the rest of the site. Checked before a statement starts.
+ */
+export const ALCHEMY_STATEMENT_SHARE = 0.1;
+const STATEMENT_KEY = "alchemy:statement";
+
+export function statementShareUsedUp(): boolean {
+  return usageFor(STATEMENT_KEY).units >= alchemyLimitToday() * ALCHEMY_STATEMENT_SHARE;
+}
+
 /** Requests this provider's account has taken today (the budget of extra providers is counted in requests). */
 export function requestsToday(provider: Provider): number {
   return usageFor(budgetKey(provider)).requests;
@@ -344,6 +355,13 @@ export function recordUsage(provider: Provider, method: string): void {
   }
   const units = alchemyUnits(method);
   noteNodeRequest("alchemy", units);
+  if (isStatementWork()) {
+    const share = usageFor(STATEMENT_KEY);
+    share.requests += 1;
+    share.own.requests += 1;
+    share.units += units;
+    share.own.units += units;
+  }
   used.units += units;
   used.own.units += units;
   used.byMethod.set(method, (used.byMethod.get(method) ?? 0) + units);

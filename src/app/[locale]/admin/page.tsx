@@ -6,7 +6,13 @@ import { Suspense } from "react";
 import { locale as localeParam } from "next/root-params";
 import { getTranslations } from "next-intl/server";
 import { Lock, X } from "lucide-react";
-import { AdminSignIn, SignOutButton, UpdateForm, UpdateStateButton } from "@/components/admin/admin-client";
+import {
+  AdminSignIn,
+  SignOutButton,
+  ToolSwitchButton,
+  UpdateForm,
+  UpdateStateButton,
+} from "@/components/admin/admin-client";
 import { StateChip } from "@/components/status/status-parts";
 import { isLocale, type Locale } from "@/i18n/locales";
 import { type CheckGroup, checkLabelKey, statusComponents } from "@/lib/health/checks";
@@ -22,6 +28,7 @@ import { readTime } from "@/server/health/runner";
 import { contractReaderMetrics } from "@/server/contracts/metrics";
 import { outcomesSince } from "@/server/outcomes/store";
 import { publicUpdates } from "@/server/services/status-updates";
+import { SWITCHES, switchOn } from "@/server/switches";
 
 /**
  * Private admin dashboard (M9 Part 5, boards 53–54): only wallets listed in ADMIN_WALLETS, after the usual wallet
@@ -98,7 +105,8 @@ const groups: CheckGroup[] = ["website", "chain", "tool", "alerts", "data", "ser
 async function Dashboard({ locale, address, show }: { locale: Locale; address: string; show?: string }) {
   const t = await getTranslations();
   const now = readTime();
-  const [health, updates, day, week, pay, contractUse] = await Promise.all([
+  const [switches, health, updates, day, week, pay, contractUse] = await Promise.all([
+    Promise.all(SWITCHES.map(async (name) => ({ name, on: await switchOn(name) }))),
     adminHealth(now),
     publicUpdates(now),
     outcomesSince(now - 86_400_000).catch(() => []),
@@ -813,6 +821,31 @@ async function Dashboard({ locale, address, show }: { locale: Locale; address: s
                 {f.detail || "—"}
               </span>
               <span className="text-muted-foreground">{t("admin.failures.count", { count: f.count })}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="switches-title" className={cn(card, "flex flex-col gap-3 p-4")}>
+        <div>
+          <h2 id="switches-title" className="text-lg font-semibold">
+            {t("admin.switches.title")}
+          </h2>
+          <p className="text-sm text-muted-foreground">{t("admin.switches.text")}</p>
+        </div>
+        <ul>
+          {switches.map(({ name, on }) => (
+            <li key={name} className="flex flex-wrap items-center gap-3">
+              <span className="font-medium">{t(`admin.switches.names.${name}`)}</span>
+              <span className={cn("text-sm", on ? "text-low" : "text-medium")}>
+                {on ? t("admin.switches.on") : t("admin.switches.off")}
+              </span>
+              <ToolSwitchButton
+                name={name}
+                on={on}
+                label={on ? t("admin.switches.pause") : t("admin.switches.open")}
+                errorText={t("admin.switches.failed")}
+              />
             </li>
           ))}
         </ul>
