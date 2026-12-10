@@ -1,3 +1,4 @@
+import { Sparkles } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { type Locale, localeConfigs, selectableLocales } from "@/i18n/locales";
@@ -82,6 +83,15 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
           className="header-search order-last hidden w-full lg:order-none lg:ms-6 lg:block lg:w-auto lg:max-w-xl lg:min-w-48 lg:flex-1"
         />
         <div className="ms-auto flex shrink-0 items-center gap-2">
+          <Link
+            prefetch={false}
+            data-intent-prefetch=""
+            href={localePath(locale, "/pro")}
+            className="hidden items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground lg:flex"
+          >
+            <Sparkles className="size-4 text-primary" aria-hidden="true" />
+            {t("nav.pro")}
+          </Link>
           <SearchButton label={t("search.palette.open")} />
           <LanguageMenu
             current={locale}
@@ -113,111 +123,68 @@ const POPULAR_TOOLS = [
 
 export async function SiteFooter({ locale }: { locale: Locale }) {
   const t = await getTranslations();
+  const link = (href: string, label: string) => (
+    <li key={href}>
+      <Link prefetch={false} data-intent-prefetch="" href={href} className="hover:text-foreground">
+        {label}
+      </Link>
+    </li>
+  );
+  const heading = "mb-3 font-medium text-foreground";
+  const list = "flex flex-col gap-2";
   return (
     <footer className="mt-16 border-t">
-      <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-8 gap-y-4 px-4 py-8 text-sm text-muted-foreground sm:px-6">
-        <p className="max-w-md">{t("footer.disclaimer")}</p>
-        {/* Task 9: links to the most-used tools from every page. */}
-        <nav aria-label={t("footer.popularTools")} className="flex w-full flex-wrap gap-x-5 gap-y-2">
-          <span className="font-medium text-foreground">{t("footer.popularTools")}</span>
-          {POPULAR_TOOLS.map((id) => (
-            <Link
-              key={id}
-              prefetch={false}
-              data-intent-prefetch=""
-              href={toolPath(locale, id)}
-              className="hover:text-foreground"
-            >
-              {t(`tools.${id}.name`)}
-            </Link>
-          ))}
-        </nav>
-        <nav aria-label={t("nav.footer")} className="flex flex-wrap gap-x-5 gap-y-2">
-          <Link prefetch={false} data-intent-prefetch="" href={learnPath(locale)} className="hover:text-foreground">
-            {t("nav.learn")}
-          </Link>
-          <Link
-            prefetch={false}
-            data-intent-prefetch=""
-            href={localePath(locale, "/tokens")}
-            className="hover:text-foreground"
-          >
-            {t("tokenChecks.nav")}
-          </Link>
-          <Link
-            prefetch={false}
-            data-intent-prefetch=""
-            href={localePath(locale, "/pro")}
-            className="hover:text-foreground"
-          >
-            {t("nav.pro")}
-          </Link>
-          <Link
-            prefetch={false}
-            data-intent-prefetch=""
-            href={localePath(locale, "/hardware-wallets")}
-            className="hover:text-foreground"
-          >
-            {t("nav.hardwareWallets")}
-          </Link>
-          <Link
-            prefetch={false}
-            data-intent-prefetch=""
-            href={localePath(locale, "/status")}
-            className="hover:text-foreground"
-          >
-            {t("nav.status")}
-          </Link>
-          <Link
-            prefetch={false}
-            data-intent-prefetch=""
-            href={localePath(locale, "/legal/privacy")}
-            className="hover:text-foreground"
-          >
-            {t("footer.privacy")}
-          </Link>
-          <Link
-            prefetch={false}
-            data-intent-prefetch=""
-            href={localePath(locale, "/legal/terms")}
-            className="hover:text-foreground"
-          >
-            {t("footer.terms")}
-          </Link>
-          <Link
-            prefetch={false}
-            data-intent-prefetch=""
-            href={localePath(locale, "/legal/risk")}
-            className="hover:text-foreground"
-          >
-            {t("footer.risk")}
-          </Link>
-          <Link
-            prefetch={false}
-            data-intent-prefetch=""
-            href={localePath(locale, "/settings")}
-            className="hover:text-foreground"
-          >
-            {t("nav.settings")}
-          </Link>
-        </nav>
-        <p className="w-full">
-          <span className="sr-only">{t("footer.languages")}: </span>
-          {selectableLocales.map((config, index) => (
-            <span key={config.code} lang={config.code}>
-              {index > 0 && " · "}
-              <Link
-                prefetch={false}
-                data-intent-prefetch=""
-                href={localePath(config.code)}
-                hrefLang={config.code}
-                className="hover:text-foreground"
-              >
-                {config.nativeName}
-              </Link>
-            </span>
-          ))}
-        </p>
+      <div className="mx-auto max-w-6xl px-4 py-8 text-sm text-muted-foreground sm:px-6">
+        <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
+          {/* Task 9: links to the most-used tools from every page. */}
+          <nav aria-label={t("footer.popularTools")} className="col-span-2">
+            <p className={heading}>{t("footer.popularTools")}</p>
+            <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
+              {POPULAR_TOOLS.map((id) => link(toolPath(locale, id), t(`tools.${id}.name`)))}
+            </ul>
+          </nav>
+          <nav aria-label={t("nav.footer")}>
+            <p className={heading} translate="no">
+              CRYPY
+            </p>
+            <ul className={list}>
+              {link(localePath(locale, "/pro"), t("nav.pro"))}
+              {link(learnPath(locale), t("nav.learn"))}
+              {link(localePath(locale, "/tokens"), t("tokenChecks.nav"))}
+              {link(localePath(locale, "/hardware-wallets"), t("nav.hardwareWallets"))}
+              {link(localePath(locale, "/status"), t("nav.status"))}
+              {link(localePath(locale, "/settings"), t("nav.settings"))}
+            </ul>
+          </nav>
+          <nav aria-label={t("footer.legal")}>
+            <p className={heading}>{t("footer.legal")}</p>
+            <ul className={list}>
+              {link(localePath(locale, "/legal/privacy"), t("footer.privacy"))}
+              {link(localePath(locale, "/legal/terms"), t("footer.terms"))}
+              {link(localePath(locale, "/legal/risk"), t("footer.risk"))}
+            </ul>
+          </nav>
+        </div>
+        <div className="mt-8 flex flex-col gap-3 border-t pt-5">
+          <p>
+            <span className="sr-only">{t("footer.languages")}: </span>
+            {selectableLocales.map((config, index) => (
+              <span key={config.code} lang={config.code}>
+                {index > 0 && " · "}
+                <Link
+                  prefetch={false}
+                  data-intent-prefetch=""
+                  href={localePath(config.code)}
+                  hrefLang={config.code}
+                  className="hover:text-foreground"
+                >
+                  {config.nativeName}
+                </Link>
+              </span>
+            ))}
+          </p>
+          <p>{t("footer.disclaimer")}</p>
+        </div>
       </div>
     </footer>
   );

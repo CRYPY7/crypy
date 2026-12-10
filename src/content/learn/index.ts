@@ -144,6 +144,15 @@ const baseGuideMetas: readonly LearnGuideMeta[] = [
     published: "2026-12-09",
     updated: "2026-12-09",
   },
+  {
+    slug: "crypto-wallet-statement",
+    topic: "transactions",
+    tool: "wallet-statement",
+    alsoTools: ["address-analyzer", "portfolio"],
+    related: ["read-a-transaction", "address-poisoning", "seed-phrase-safety"],
+    published: "2026-12-10",
+    updated: "2026-12-10",
+  },
 ];
 
 /** Launch guides (prepared/) whose tool is live on a main network: published with it, after the others. */

@@ -1220,6 +1220,11 @@ DEX decoders, per chain family:                      (one per DEX design)
   after 6 h with note `unreadable`, never credited unseen). The fee is not an entitlement: anyone can always revoke one
   at a time for free, so skipping it for Pro in the browser is acceptable. Known limit: a wallet that bundles calls
   through ERC-4337 sends from another address, so its fee shows as `wrong-sender` (revokes are unaffected).
+- **Two kinds of purchase, never mixed** (owner, 2026-12-10): the Pro plan and the one-time purchases have their own
+  sections on `/pro` and their own side of the checkout switch (`KINDS` in `checkout.tsx`). A `?product=` link or a card's
+  button selects the right side. A new product goes into exactly one kind.
+- **Numbers in texts:** `tests/unit/plan-claims.test.ts` compares the free and Pro numbers on tool pages with `LIMITS` in all
+  languages. Change the texts together with a limit.
 
 ## 12za. Bulk scan Pro: saved lists (X-28, 2026-12-03)
 
@@ -1726,6 +1731,14 @@ to `STATEMENT_CHAINS` only after the live test passes there; L2s need receipts f
 - **Files** are made in the browser and load only when asked for. `pdf-writer.ts` is our own small writer (no dependency):
   it embeds `public/fonts/geist-regular.ttf` (OFL) and uses the reader's own Chinese font for Chinese text.
 - **Pause switch** (`server/switches.ts`, admin dashboard): stops new statements without a deployment.
+- **Times** (`lib/statement/clock.ts`): the period is whole UTC days, so two people get the same statement; every time shown
+  is in the reader's own zone, with the offset named (two when the clocks changed). JSON stays UTC only.
+- **Link in the PDF:** a QR code with `#chain=…&wallet=…`, which fills in the form. It is a fragment on purpose: a browser
+  never sends it to a server, so the wallet stays out of every log.
+- **Fees on token statements** come from receipts. A receipt the free nodes no longer have is asked from the old-state
+  node; if nobody has it, the fee is "unknown", never zero.
+- **Plan card** (`wallet-statement/plan-card.tsx`): what the person's plan gives, a free sign-in and Pro, all from `LIMITS`;
+  Pro sees only its own use. When the day is used up, the next steps replace the Create button; the server still decides.
 
 ## 13. Performance budget
 

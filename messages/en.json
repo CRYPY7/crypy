@@ -265,7 +265,7 @@
         "Token approvals and NFT \"approve all\" permissions",
         "Unlimited approvals and risky spenders highlighted",
         "Value at risk for each approval",
-        "Revoke one approval at a time, always confirmed in your own wallet",
+        "Revoke one at a time for free, or several in one confirmation, always confirmed in your own wallet",
         "Clear statement of what was checked and what may be missing"
       ],
       "seoTitle": "Token Approval Checker: Find & Revoke Approvals | CRYPY",
@@ -359,7 +359,7 @@
         "Every coin, token and NFT sent and received, newest first",
         "First and latest activity",
         "Warnings for look-alike (address poisoning) transfers",
-        "Filters, search and CSV export",
+        "Filters and search; CSV export with CRYPY Pro",
         "Likely spam hidden, never deleted"
       ],
       "seoTitle": "Wallet Address Analyzer: Transfer History | CRYPY",
@@ -368,7 +368,7 @@
         "Paste any wallet address. No wallet connection is needed.",
         "By default CRYPY scans the chains where the address has been used; you can pick other chains.",
         "Browse transfers by day, filter by sent or received, coins, tokens or NFTs, and search by token or address.",
-        "Load older activity, or export the list to CSV."
+        "Open any transfer for the details. Older activity and the CSV export come with CRYPY Pro."
       ],
       "faq": [
         {
@@ -401,8 +401,8 @@
       "input": "Your wallet addresses",
       "cta": "Open portfolio",
       "features": [
-        "Several wallets with your own labels, no account needed (5 free, 10 with a free sign-in, 50 with Pro)",
-        "Saved only in this browser: your list and labels are never stored on CRYPY's server",
+        "Several wallets with your own labels, no account needed (2 free, 3 with a free sign-in, 50 with Pro)",
+        "Saved only in this browser, unless you sign in and choose to keep the list on your account",
         "One total across Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea",
         "By chain, by wallet and top holdings merged across chains",
         "Approvals that need attention and tokens GoPlus flags, per wallet",
@@ -410,7 +410,7 @@
       ],
       "howTo": [
         "Press Add wallet and paste a public address (0x…). Give it a label like Main or Savings if you like.",
-        "Add more wallets, up to 20. The portfolio is saved in this browser, so it's here next time.",
+        "Add more wallets, up to your plan's limit. The portfolio is saved in this browser, so it's here next time.",
         "Open any wallet for its full balances, approvals and activity, or export the holdings to CSV."
       ],
       "faq": [
@@ -420,7 +420,7 @@
         },
         {
           "q": "Where is my portfolio saved?",
-          "a": "Only in this browser (local storage). Your list of wallets and labels is never sent to CRYPY as a list or stored on its server; each wallet's balances are read one address at a time. Like any address lookup, the last result for each wallet is kept for up to 7 days after it was last looked up, so pages work when a provider fails. Clearing your browser data removes the portfolio."
+          "a": "Only in this browser (local storage). Your list of wallets and labels is never sent to CRYPY as a list or stored on its server; each wallet's balances are read one address at a time. Like any address lookup, the last result for each wallet is kept for up to 7 days after it was last looked up, so pages work when a provider fails. Clearing your browser data removes the portfolio. If you sign in, you can choose to keep the list on your account too, so it's on all your devices."
         },
         {
           "q": "What does \"since you last looked\" mean?",
@@ -535,7 +535,7 @@
       "cta": "Set up alerts",
       "features": [
         "Sign in with your wallet: a free signed message, never a transaction",
-        "Watch 1 address or token for free (50 with CRYPY Pro), on every supported chain, checked about every minute",
+        "Watch 1 address or token for free (50 with CRYPY Pro), on every supported chain, checked about every minute. Free accounts get messages at most once an hour, Pro as soon as something is found",
         "Per item: coins and tokens sent or received above an amount, new approvals, big drops in value, token security and liquidity changes",
         "Alerts in Telegram or as browser notifications, with quiet hours, plus a history on this page",
         "Download your data or delete your account at any time"
@@ -556,7 +556,7 @@
         },
         {
           "q": "How quickly do alerts arrive?",
-          "a": "Transfers and approvals are checked about every minute, a few blocks behind the newest so a short chain reorganisation doesn't cause false alerts. Value drops and token security and liquidity are checked every hour. During your quiet hours alerts wait and arrive together when they end."
+          "a": "Transfers and approvals are checked about every minute, a few blocks behind the newest so a short chain reorganisation doesn't cause false alerts. Value drops and token security and liquidity are checked every hour. During your quiet hours alerts wait and arrive together when they end. Free accounts get messages at most once an hour; CRYPY Pro gets them as soon as they are found."
         },
         {
           "q": "Can I trust every alert?",
@@ -822,7 +822,7 @@
         },
         {
           "q": "How many addresses can I check?",
-          "a": "Free without an account: 50 wallets per scan on CRYPY's servers (3 scans a day) or 100 in your browser. Sign in with your wallet for 100 and 200 (10 scans a day). CRYPY Pro scans up to 10,000 wallets either way. Scan credits cover wallets above your free limit, and scans after today's free ones (1 credit per wallet). Every scan covers any of the 8 chains, with the native coin plus up to 5 tokens."
+          "a": "Free without an account: 20 wallets per scan on CRYPY's servers (1 scan a day) or 25 in your browser. Sign in with your wallet for 50 wallets either way and 3 server scans a day. CRYPY Pro scans up to 10,000 wallets either way. Scan credits cover wallets above your free limit, and scans after today's free ones (1 credit per wallet). Every scan covers any of the 8 chains, with the native coin plus up to 5 tokens."
         },
         {
           "q": "Why does an address show as a contract?",
@@ -1818,11 +1818,11 @@
         },
         {
           "q": "What does it cost?",
-          "a": "Seeing the holder count and the 50 largest holders is free (2 snapshots a day without an account, 5 with a free wallet sign-in, 10 with Pro). The full list and its exports are included in CRYPY Pro, or cost 1 scan credit per 100 holders."
+          "a": "Seeing the holder count and the 50 largest holders is free (1 snapshot a day with a free wallet sign-in, 10 with Pro). The full list and its exports are included in CRYPY Pro, or cost 1 scan credit per 100 holders."
         },
         {
           "q": "Which tokens work?",
-          "a": "ERC-20 tokens with up to 150,000 transfers, on the networks where CRYPY can read full transfer histories. Very busy tokens such as major stablecoins have far more transfers and can't be snapshotted this way."
+          "a": "ERC-20 tokens with up to 150,000 transfers, on the networks where CRYPY can read full transfer histories. For busier tokens, such as major stablecoins, you get the largest holders instead of the full list."
         },
         {
           "q": "Can I use it for an airdrop list?",
@@ -3472,13 +3472,13 @@
       "name": "Wallet Statement",
       "question": "What came in, what went out, and what was left?",
       "seoTitle": "Crypto Wallet Statement: PDF, Excel, CSV | CRYPY",
-      "seoDescription": "Make a bank-style statement for any Ethereum or BNB Chain wallet: opening and closing balance, every movement and fee, checked against the blockchain.",
+      "seoDescription": "Make a bank-style statement for any MetaMask, Trust Wallet or other address: USDT, ETH, BNB and more. Balances, dates, times and fees, checked on-chain.",
       "description": "A bank-style statement for any wallet: opening balance, everything in and out, fees and closing balance for one coin or token, checked against the blockchain.",
       "input": "A wallet address",
       "cta": "Create a statement",
       "features": [
         "Opening and closing balance read from the blockchain at the exact blocks, never estimated",
-        "Every movement with its date, type, other side, reference, running balance and dollar value that day",
+        "Every movement with its date and time in your own time zone, type, other side, reference, running balance and dollar value that day",
         "A check that everything adds up, with a plain explanation when it doesn't",
         "PDF, Excel, CSV and JSON downloads with Pro or a single full statement"
       ],
@@ -3488,6 +3488,14 @@
         "Choose the period and press Create statement."
       ],
       "faq": [
+        {
+          "q": "How do I get a statement for MetaMask or Trust Wallet?",
+          "a": "Copy your public address from the app, paste it above, choose the network and the coin, then the period. You don't connect the wallet, and CRYPY never asks for your seed phrase or private key."
+        },
+        {
+          "q": "Can I get a statement for USDT (BEP-20 or ERC-20)?",
+          "a": "Yes. Choose BNB Chain for USDT BEP-20 or Ethereum for USDT ERC-20, then pick USDT. They are separate tokens, so each network has its own statement. USDT on Tron (TRC-20) isn't covered."
+        },
         {
           "q": "Is this a bank statement?",
           "a": "No. It's laid out like one, but it's a report of public blockchain data. CRYPY doesn't know who owns a wallet, so it can't confirm that for anyone."
@@ -3512,7 +3520,16 @@
           "q": "Can I use it for taxes?",
           "a": "It can help you or your accountant see what happened, but it isn't tax advice and it doesn't work out gains or losses."
         }
-      ]
+      ],
+      "h1": "Crypto Wallet Statement",
+      "about": {
+        "heading": "Who a wallet statement is for",
+        "paragraphs": [
+          "Self-custody wallets such as MetaMask, Trust Wallet, Rabby or Ledger keep your coins, but nobody sends you a monthly statement. CRYPY makes one from the public blockchain, so it works for any address on Ethereum and BNB Chain, whichever app created it.",
+          "People use it to hand their accountant a clear list, to match customer payments in USDT or USDC, to check what left a wallet after a scam, or to see how a balance changed over a month.",
+          "A block explorer's CSV file lists transactions. A statement adds what is missing there: the balance at the start and the end, the balance after every movement, network fees in their own column, and a check that it all adds up."
+        ]
+      }
     }
   },
   "toolPage": {
@@ -3557,7 +3574,8 @@
     "terms": "Terms",
     "risk": "Risk disclosure",
     "languages": "Languages",
-    "popularTools": "Popular tools"
+    "popularTools": "Popular tools",
+    "legal": "Legal"
   },
   "legal": {
     "privacy": {
@@ -3611,7 +3629,8 @@
   "notFound": {
     "title": "Page not found",
     "text": "This page doesn't exist or has moved.",
-    "home": "Go to the home page"
+    "home": "Go to the home page",
+    "tools": "See all tools"
   },
   "chains": {
     "ethereum": "Ethereum",
@@ -6852,7 +6871,7 @@
       "watchTitle": "Watch for changes",
       "watchText": "Get a Telegram message when one of these wallets sends or receives, or gives a new approval.",
       "watchButton": "Set up alerts",
-      "watchNote": "Needs a free sign-in with your wallet (a message to sign, no transaction). Up to 10 watched items; you choose which of your {count} wallets.",
+      "watchNote": "Needs a free sign-in with your wallet (a message to sign, no transaction). 1 watched item for free, 50 with CRYPY Pro; you choose which of your {count} wallets.",
       "chainsSaved": "Couldn't read now, shown from an earlier reading (up to 7 days old): {chains}. Totals include them.",
       "chainsReading": "Still reading: {chains}. The total updates by itself in a moment.",
       "morePro": "Track up to {max} with Pro",
@@ -9191,7 +9210,7 @@
       "from": "From",
       "to": "To",
       "pro": "Pro",
-      "perDay": "{used} of your {max} statements used today",
+      "perDay": "{used} of {max} statements used today",
       "timeHint": "Usually ready in a few seconds. Busy wallets take up to a minute.",
       "singlesLeft": "Use a single full statement ({count} left)",
       "create": "Create statement",
@@ -9274,10 +9293,11 @@
         "viewTx": "View transaction {hash}",
         "ownLabel": "{name} (your label)",
         "rounded": "Amounts are rounded for reading. Excel, CSV and JSON hold the exact amounts.",
-        "noPrice": "Dollar values are missing where no reliable price was found for that day."
+        "noPrice": "Dollar values are missing where no reliable price was found for that day.",
+        "zone": "Times are in your time zone, {zone}. The period follows UTC days, so a time near its start or end can fall on the day before or after."
       },
       "cols": {
-        "date": "Date",
+        "date": "Date and time",
         "type": "Type",
         "who": "From or to",
         "ref": "Reference",
@@ -9336,8 +9356,15 @@
         "notesTitle": "Please note",
         "notes": "This is a report of public blockchain data, not a bank document. CRYPY doesn't know who owns this wallet. Dollar values use that day's closing price. This is not tax advice. A PDF can be edited, so compare it by making the same statement at {url}.",
         "zeroNote": "{count} zero-amount transfers are left out. They moved nothing and are often sent by scammers.",
-        "created": "Created {date} UTC, crypy.org",
-        "page": "Page {page} of {total}"
+        "created": "Created {date}, crypy.org",
+        "page": "Page {page} of {total}",
+        "timeZone": "Time zone",
+        "byMonth": "By month (UTC)",
+        "month": "Month",
+        "verifyTitle": "Check this statement",
+        "verify": "Scan the code or open the link to make the same statement on CRYPY, then compare the numbers.",
+        "utcPeriod": "{period} (UTC days)",
+        "times": "Times are shown in {zone}."
       },
       "files": {
         "sheet": "Statement",
@@ -9346,14 +9373,38 @@
         "feeCoin": "Fee ({symbol})",
         "valueUsd": "Value that day (USD)",
         "hash": "Transaction",
-        "block": "Block"
+        "block": "Block",
+        "localTime": "Date and time ({zone})"
+      },
+      "plan": {
+        "title": "Your plan for statements",
+        "visitor": "No sign-in",
+        "free": "Free account",
+        "pro": "Pro",
+        "days": "Up to {days} days per statement",
+        "rows": "The newest {rows} rows, with totals for the whole period",
+        "allRows": "Every row, up to {rows}",
+        "noFiles": "No downloads",
+        "files": "PDF, Excel, CSV and JSON downloads",
+        "resets": "New ones in {hours} h {minutes} min",
+        "signInTitle": "Sign in with your wallet, free",
+        "signInText": "{max} statements a day with {rows} rows. Signing in is a message, never a transaction.",
+        "signIn": "Sign in free",
+        "signingIn": "Check your wallet…",
+        "signInFailed": "Signing in didn't work. Please try again.",
+        "proTitle": "CRYPY Pro, {price} a month",
+        "proText": "{max} statements a day, up to 12 months, every row and all downloads.",
+        "seePro": "See CRYPY Pro",
+        "once": "Or buy one full statement for {price}, without a plan",
+        "usedTitle": "You've used today's statements",
+        "usedText": "New ones in {hours} h {minutes} min. To continue now, choose one of these."
       }
     }
   },
   "seo": {
     "homeTitle": "CRYPY: Free Crypto Wallet, Token & Transaction Checker",
     "toolsTitle": "All Free Crypto Wallet & Token Tools | CRYPY",
-    "toolsDescription": "14 free tools to check wallets, tokens and transactions on Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea: tokens, approvals, gas."
+    "toolsDescription": "{count} free tools to check wallets, tokens and transactions on Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea: tokens, approvals, gas."
   },
   "learn": {
     "seoTitle": "Crypto Safety Guides: Scams, Approvals, Gas | CRYPY",
@@ -10018,10 +10069,6 @@
     "proName": "Pro",
     "perMonth": "/ month",
     "proText": "For researchers, traders and teams who work with many wallets.",
-    "payAsYouGo": "Pay as you go",
-    "creditsLine": "{price} for {wallets} wallet scans above your plan",
-    "revokeLine": "{price} per batch revoke (free with Pro)",
-    "payAsYouGoText": "No plan needed. Scan credits never expire.",
     "compareTitle": "What each plan includes",
     "feature": "Feature",
     "tiers": {
@@ -10062,7 +10109,7 @@
       "fullContractEvents": "Contract events: any block range, filters and CSV",
       "blockLookupsPerDay": "Timestamp and block lookups a day",
       "siteChecksPerDay": "Site checks a day",
-      "watchEveryMinutes": "Watched wallets checked",
+      "watchEveryMinutes": "Alerts are sent",
       "tokenWatchItems": "Tokens in your token watchlist",
       "safeTransactions": "Safe multisig transactions (pending and past)",
       "largeTransfers": "Largest transfers listed (token page)",
@@ -10078,7 +10125,7 @@
     "no": "Not included",
     "unlimited": "Unlimited",
     "needsAccount": "Sign in",
-    "buyTitle": "Buy Pro or scan credits",
+    "buyTitle": "Checkout",
     "buyIntro": "Pay from your own wallet on {chains}, with USDT, USDC or the network's own coin. CRYPY checks the payment on the blockchain and adds it to your account.",
     "checkout": {
       "loading": "Loading…",
@@ -10179,10 +10226,23 @@
       },
       "paidStatement": "Thank you! One full wallet statement added to your account.",
       "statements": "Full wallet statements: {count}",
-      "openStatement": "Make your statement"
+      "openStatement": "Make your statement",
+      "kinds": {
+        "plan": "CRYPY Pro plan",
+        "planHint": "Everything, for a month or a year",
+        "once": "One-time purchase",
+        "onceHint": "One thing, no plan needed"
+      },
+      "summaryKind": "Type",
+      "summaryPlan": "Plan, no automatic renewal",
+      "summaryOnce": "One-time purchase"
     },
     "faqTitle": "Questions about Pro",
     "faq": [
+      {
+        "q": "Do I need Pro or a one-time purchase?",
+        "a": "Choose Pro if you use CRYPY often: it raises every limit for a month or a year. Choose a one-time purchase if you need a single thing, such as one full wallet statement. A one-time purchase adds only that thing and doesn't change your plan."
+      },
       {
         "q": "What do free users get?",
         "a": "5 deep checks a day on Ethereum and BNB Chain (15 and one more network with a free sign-in), a token's key warnings, the approvals list, single revokes and the last 20 transactions of a wallet. The serious warnings show on every plan, and paying never changes what a check says."
@@ -10221,8 +10281,8 @@
       "Paid from your own wallet",
       "Checked on the blockchain"
     ],
-    "pricingTitle": "Simple pricing",
-    "pricingText": "Start free. Upgrade when you need bigger lists, more wallets and richer exports.",
+    "pricingTitle": "The CRYPY Pro plan",
+    "pricingText": "One plan with everything, paid for a month or a year. It never renews by itself.",
     "billing": "Billing period",
     "monthly": "Monthly",
     "yearly": "Yearly",
@@ -10236,7 +10296,7 @@
       "Track 3 wallets and watch 1 with alerts"
     ],
     "freeCta": "Explore the free tools",
-    "proBadge": "For heavy users",
+    "proBadge": "Everything included",
     "perYear": "/ year",
     "yearlyEquivalent": "{price} a month, paid yearly",
     "monthlyNote": "Pay one month at a time",
@@ -10246,10 +10306,9 @@
       "Full activity history and full transaction explanations",
       "CSV, Excel and JSON exports",
       "Scan up to 10,000 wallets per list",
-      "Track 50 wallets and watch 50 with alerts every 5 minutes"
+      "Track 50 wallets and watch 50, with alerts sent as soon as they are found"
     ],
     "proCta": "Get Pro",
-    "creditsCta": "Buy scan credits",
     "alwaysFreeTitle": "Always free, for everyone",
     "alwaysFreeText": "Paying never changes what a check says, and the warnings that protect you show on every plan.",
     "alwaysFreeItems": [
@@ -10291,11 +10350,37 @@
         "some": "Ethereum, BNB Chain{count, plural, =0 {} one { + # more} other { + # more}}",
         "all": "All 8"
       },
-      "everyMinutes": "Every {count, plural, one {minute} other {# minutes}}",
       "fullHistory": "Full history",
-      "lastRows": "Last {count}"
+      "lastRows": "Last {count}",
+      "alertsHourly": "Once an hour at most",
+      "alertsAsap": "As soon as found"
     },
-    "statementLine": "{price} per full wallet statement (included with Pro)"
+    "oneTimeTitle": "One-time purchases",
+    "oneTimeText": "Need just one thing? Pay for it once. You don't need a plan.",
+    "oneTime": {
+      "statement": {
+        "title": "Full wallet statement",
+        "unit": "per statement",
+        "text": "One coin or token for up to 12 months, with every row and PDF, Excel, CSV and JSON. It doesn't expire.",
+        "pro": "Included in Pro: {perDay} a day",
+        "cta": "Buy one statement"
+      },
+      "credits": {
+        "title": "Scan credits",
+        "unit": "for {wallets} credits",
+        "text": "For wallet lists above your free limit, and to unlock full holder lists. Credits don't expire.",
+        "pro": "Pro scans up to {wallets} wallets per list without credits",
+        "cta": "Buy scan credits"
+      },
+      "revoke": {
+        "title": "Batch revoke",
+        "unit": "per batch",
+        "text": "Remove several approvals on one network in one wallet confirmation. You pay in the Approval Checker, when you use it.",
+        "pro": "Free with Pro",
+        "cta": "Open the Approval Checker"
+      }
+    },
+    "oneTimeOften": "Need these often? Pro costs {price} a month and includes full statements, batch revokes and far bigger scans."
   },
   "account": {
     "title": "Plan and usage",

@@ -30,6 +30,11 @@ export interface CheckoutStrings {
   credits: string;
   tiers: Record<"visitor" | "free" | "pro", string>;
   product: string;
+  /** The two kinds of purchase: the plan, or one thing without a plan. */
+  kinds: { plan: string; planHint: string; once: string; onceHint: string };
+  summaryKind: string;
+  summaryPlan: string;
+  summaryOnce: string;
   productNames: Record<ChoosableProduct, string>;
   /** Under each product's name; filled in by the page ({perMonth}, {percent}, {wallets} already replaced). */
   productNotes: Record<ChoosableProduct, string>;
@@ -147,6 +152,13 @@ async function call<T>(url: string, init?: RequestInit): Promise<ApiAnswer<T>> {
     return { ok: false, error: { code: "UPSTREAM_UNAVAILABLE" } };
   }
 }
+
+/** What each kind of purchase offers, in order; the first is chosen when the kind is picked. */
+const KINDS: Record<"plan" | "once", readonly ChoosableProduct[]> = {
+  plan: ["pro-year", "pro-month"],
+  once: ["statement", "scan-credits"],
+};
+const kindOf = (product: ChoosableProduct) => (KINDS.plan.includes(product) ? "plan" : "once");
 
 const fill = (t: string, v: Record<string, string | number>) =>
   t.replace(/\{(\w+)\}/g, (m, k: string) => (k in v ? String(v[k]) : m));
@@ -473,8 +485,32 @@ export function ProCheckout({
           <div className="flex flex-col gap-6 rounded-2xl border bg-card p-5 sm:p-6">
             <fieldset className="flex flex-col gap-3">
               <legend className="mb-3">{stepTitle(1, s.product)}</legend>
+              <div
+                role="group"
+                aria-label={s.product}
+                className="grid grid-cols-2 gap-1 rounded-xl border bg-background p-1"
+              >
+                {(["plan", "once"] as const).map((kind) => {
+                  const on = kindOf(product) === kind;
+                  return (
+                    <button
+                      key={kind}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => !on && setProduct(KINDS[kind][0]!)}
+                      className={cn(
+                        "flex flex-col items-center gap-0.5 rounded-lg px-3 py-2 text-center text-sm",
+                        on ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
+                      )}
+                    >
+                      <span className="font-semibold">{s.kinds[kind]}</span>
+                      <span className="text-xs">{s.kinds[`${kind}Hint`]}</span>
+                    </button>
+                  );
+                })}
+              </div>
               <div className="grid gap-3 sm:grid-cols-2">
-                {(Object.keys(prices) as (keyof typeof prices)[]).map((p) => (
+                {KINDS[kindOf(product)].map((p) => (
                   <label key={p} className={cn(choice(product === p), "flex-col items-start gap-1")}>
                     <span className="flex w-full items-center justify-between gap-2">
                       <span className="font-semibold">{s.productNames[p]}</span>
@@ -495,7 +531,7 @@ export function ProCheckout({
 
             <fieldset className="flex flex-col gap-3">
               <legend className="mb-3">{stepTitle(2, s.network)}</legend>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {chains.map(([key, name]) => (
                   <label key={key} className={choice(chain === key)}>
                     <input
@@ -541,6 +577,10 @@ export function ProCheckout({
               <div className="flex justify-between gap-3">
                 <dt className="text-muted-foreground">{s.summaryItem}</dt>
                 <dd className="font-medium">{s.productNames[product]}</dd>
+              </div>
+              <div className="flex justify-between gap-3">
+                <dt className="text-muted-foreground">{s.summaryKind}</dt>
+                <dd className="text-end font-medium">{kindOf(product) === "plan" ? s.summaryPlan : s.summaryOnce}</dd>
               </div>
               <div className="flex justify-between gap-3">
                 <dt className="text-muted-foreground">{s.network}</dt>

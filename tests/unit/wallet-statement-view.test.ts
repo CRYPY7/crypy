@@ -5,6 +5,7 @@ import en from "@/../messages/en.json";
 import ru from "@/../messages/ru.json";
 import zh from "@/../messages/zh-CN.json";
 import { checkText } from "@/lib/statement/check-text";
+import { monthTotals, statementClock, statementLink } from "@/lib/statement/clock";
 import type { StatementRow } from "@/lib/statement/compute";
 import { statementCsv, statementJson, statementXlsx, xlsxAmount } from "@/lib/statement/files";
 import { statementPdf } from "@/lib/statement/pdf";
@@ -74,6 +75,52 @@ const view = (over: Partial<StatementView> = {}): StatementView => ({
   ...over,
 });
 
+const clockOf = (v: StatementView, zone = "Asia/Karachi", locale = "en") => statementClock(v, locale, zone);
+
+describe("times in the reader's own zone", () => {
+  const at = Date.parse("2026-11-02T20:30:05Z") / 1000;
+  it("show the local date, time and offset, to the second", () => {
+    const clock = clockOf(view());
+    expect(clock.date(at)).toBe("Nov 3, 2026");
+    expect(clock.time(at)).toBe("1:30:05 AM");
+    expect(clock.stamp(at)).toBe("2026-11-03 01:30:05");
+    expect(clock.zone).toBe("UTC+5");
+    expect(clockOf(view(), "UTC").zone).toBe("UTC");
+    expect(clockOf(view(), "Asia/Kolkata").zone).toBe("UTC+5:30");
+    expect(clockOf(view(), "Europe/Moscow", "ru").time(at)).toBe("23:30:05");
+  });
+  it("name both offsets when the clocks changed in the period", () => {
+    expect(clockOf(view({ from: "2026-10-15" }), "America/New_York").zone).toBe("UTC-4 / UTC-5");
+  });
+});
+
+describe("totals by month", () => {
+  it("add up per UTC month, and are left out when they can't be complete", () => {
+    const chart = [
+      { day: "2026-10-31", balance: "5" },
+      { day: "2026-11-01", balance: "7" },
+      { day: "2026-11-02", balance: "9" },
+    ];
+    const rows = [row(1, { time: Date.parse("2026-10-31T23:59:59Z") / 1000, in: "3" }), row(2, { in: "2", fee: "1" })];
+    expect(monthTotals(view({ chart, rows }))).toEqual([
+      { month: "2026-10", in: 3n, out: 0n, fees: 0n, closing: "5" },
+      { month: "2026-11", in: 2n, out: 0n, fees: 1n, closing: "9" },
+    ]);
+    expect(monthTotals(view())).toEqual([]);
+    expect(monthTotals(view({ chart, rows, hiddenRows: 1 }))).toEqual([]);
+    expect(monthTotals(view({ chart, rows: [row(1, { time: null })] }))).toEqual([]);
+  });
+});
+
+describe("the link in the PDF", () => {
+  it("keeps the wallet out of what a browser sends to a server", () => {
+    const url = new URL(statementLink("https://crypy.org/en/tools/wallet-statement", view()));
+    expect(url.search).toBe("");
+    expect(new URLSearchParams(url.hash.slice(1)).get("wallet")).toBe(`0x${"a".repeat(40)}`);
+    expect(statementLink("https://crypy.org/x", view({ token: null }))).toContain("token=native");
+  });
+});
+
 describe("statement periods", () => {
   it("are whole closed UTC days", () => {
     expect(presetPeriod("lastMonth", "2026-01-31")).toEqual({ from: "2025-12-01", to: "2025-12-31" });
@@ -141,16 +188,18 @@ describe("the balance check in words", () => {
 describe("statement files", () => {
   it("hold exact amounts, and no cell can run as a formula", () => {
     const v = view({ rows: [row(1, { name: "=HYPERLINK(1)", in: "1234567" })] });
-    const csv = statementCsv(v, s, "ETH");
+    const csv = statementCsv(v, s, "ETH", clockOf(v));
     const lines = csv.trim().split("\r\n");
     expect(lines).toHaveLength(4);
+    expect(lines[0]).toContain("Date and time (UTC+5)");
+    expect(lines[2]).toContain("2026-11-02 15:00:00,2026-11-02 10:00:00");
     expect(lines[2]).toContain("1.234567");
     expect(csv).not.toMatch(/(^|,|")=HYPERLINK/m);
     expect(lines[3]).toContain(s.result.closing);
     const json = JSON.parse(statementJson(v));
     expect(json.movements[0]).toMatchObject({ in: "1.234567", transaction: hash(1) });
     expect(json.check).toEqual({ status: "matches", unexplained: "0", coversWholePeriod: true });
-    expect(statementXlsx(v, s, "ETH").length).toBeGreaterThan(1000);
+    expect(statementXlsx(v, s, "ETH", clockOf(v)).length).toBeGreaterThan(1000);
     expect(fileName(v)).toBe("crypy-statement-usdc-ethereum-2026-11-01-to-2026-11-30");
     expect(fileName(view({ symbol: "../€" }))).toContain("crypy-statement-token-");
   });
@@ -173,6 +222,7 @@ describe("the statement PDF", () => {
       url: "crypy.org/en/tools/wallet-statement",
       nameOf: () => "0xbbbb…bbbb",
       check: checkText(v, strings, locale, (r) => r),
+      clock: clockOf(v, "Asia/Karachi", locale),
     }).then((b) => Buffer.from(b));
   const pages = (pdf: Buffer) => Number(/\/Type\s*\/Pages[^>]*\/Count (\d+)/.exec(pdf.toString("latin1"))?.[1]);
 

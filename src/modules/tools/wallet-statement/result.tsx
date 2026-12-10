@@ -7,7 +7,8 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { shortenId } from "@/lib/format/amount";
 import { numberFormat } from "@/lib/format/intl";
 import { checkText } from "@/lib/statement/check-text";
-import { amountDigits, fixedAmount, periodText, rowDay, shortDate, signed } from "@/lib/statement/present";
+import { browserZone, edgeTimes, statementClock } from "@/lib/statement/clock";
+import { amountDigits, fixedAmount, periodText, signed } from "@/lib/statement/present";
 import type { WalletStatementStrings } from "@/lib/statement/strings";
 import type { StatementParty, StatementView, StatementViewRow } from "@/lib/statement/view";
 import { cn } from "@/lib/utils";
@@ -54,7 +55,8 @@ export function StatementResultView({
   const [zero, setZero] = useState(false);
   const [shown, setShown] = useState(STEP);
   const native = view.token === null;
-  const short = shortDate(view);
+  const clock = useMemo(() => statementClock(view, locale, browserZone()), [view, locale]);
+  const edges = edgeTimes(view);
   const digits = amountDigits(view);
   const amount = (raw: string) => fixedAmount(raw, view.decimals, locale, digits);
   const count = (n: number) => numberFormat(locale).format(n);
@@ -99,9 +101,16 @@ export function StatementResultView({
     [s.result.totalOut, signed("−", view.totalOut, amount(view.totalOut))],
     ...(native ? ([[s.result.feesPaid, signed("−", view.fees, amount(view.fees))]] as [string, string][]) : []),
   ];
-  const edgeRow = (day: string, label: string, value: string | null) => (
+  const when = (time: number | null) =>
+    time !== null && (
+      <time dateTime={new Date(time * 1000).toISOString()}>
+        <span className="block">{clock.date(time)}</span>
+        <span className="block text-xs font-normal text-muted-foreground">{clock.time(time)}</span>
+      </time>
+    );
+  const edgeRow = (time: number, label: string, value: string | null) => (
     <tr className="border-b border-border bg-muted/60 font-semibold last:border-b-0">
-      <td className="px-3 py-3 whitespace-nowrap">{short(day, locale)}</td>
+      <td className="px-3 py-3 whitespace-nowrap">{when(time)}</td>
       <td className="px-3 py-3" colSpan={native ? 6 : 5}>
         {label}
       </td>
@@ -110,8 +119,21 @@ export function StatementResultView({
     </tr>
   );
 
+  // Above the statement, where it is seen at once, and again after a long list of movements.
+  const newButton = (
+    <button
+      type="button"
+      onClick={onNew}
+      className={cn(buttonVariants({ variant: "outline", size: "md" }), "self-start")}
+    >
+      <Plus aria-hidden="true" />
+      {s.result.newStatement}
+    </button>
+  );
+
   return (
     <div className="flex flex-col gap-4">
+      {newButton}
       <section
         aria-labelledby="statement-title"
         className="overflow-hidden rounded-2xl border border-border bg-card"
@@ -138,7 +160,7 @@ export function StatementResultView({
             </div>
           </div>
           {view.full ? (
-            <Downloads s={s} view={view} chain={chain} locale={locale} nameOf={nameOf} check={check} />
+            <Downloads s={s} view={view} chain={chain} locale={locale} nameOf={nameOf} check={check} clock={clock} />
           ) : (
             <a
               href="#statement-full"
@@ -202,9 +224,12 @@ export function StatementResultView({
                 <dd className="text-end">{balance(view.closing)}</dd>
               </div>
             </dl>
-            {!native && view.fees !== "0" && (
+            {!native && (view.fees !== "0" || view.feesUnread > 0) && (
               <p className="text-sm text-muted-foreground">
-                {fill(s.result.feesSeparate, { amount: `${fixedAmount(view.fees, 18, locale, 6)} ${chain.symbol}` })}
+                {fill(s.result.feesSeparate, {
+                  amount:
+                    view.feesUnread > 0 ? s.result.unknown : `${fixedAmount(view.fees, 18, locale, 6)} ${chain.symbol}`,
+                })}
               </p>
             )}
           </div>
@@ -297,12 +322,13 @@ export function StatementResultView({
                     </tr>
                   </thead>
                   <tbody>
-                    {filter === "all" && view.hiddenRows === 0 && edgeRow(view.from, s.result.opening, view.opening)}
+                    {filter === "all" &&
+                      view.hiddenRows === 0 &&
+                      edgeRow(edges.opening, s.result.opening, view.opening)}
                     {visible.map((r) => {
-                      const day = rowDay(r);
                       return (
                         <tr key={r.id} className={cn("border-b border-border", r.zero && "text-muted-foreground")}>
-                          <td className="px-3 py-3 whitespace-nowrap">{day && short(day, locale)}</td>
+                          <td className="px-3 py-3 whitespace-nowrap">{when(r.time)}</td>
                           <td className="px-3 py-3">{s.kinds[r.kind]}</td>
                           <td className="max-w-56 truncate px-3 py-3" title={r.who ?? undefined}>
                             {nameOf(r.who, r.name)}
@@ -320,13 +346,12 @@ export function StatementResultView({
                     })}
                     {filter === "all" &&
                       visible.length === rows.length &&
-                      edgeRow(view.coveredTo, s.result.closing, view.closing)}
+                      edgeRow(edges.closing, s.result.closing, view.closing)}
                   </tbody>
                 </table>
               </div>
               <ul className="md:hidden" data-testid="statement-list">
                 {visible.map((r) => {
-                  const day = rowDay(r);
                   const moved =
                     r.in !== "0"
                       ? `+${amount(r.in)}`
@@ -339,10 +364,12 @@ export function StatementResultView({
                     <li key={r.id} className="flex justify-between gap-3 border-b border-border py-3 last:border-b-0">
                       <div className="min-w-0">
                         <p className="font-medium">{s.kinds[r.kind]}</p>
-                        <p className="truncate text-sm text-muted-foreground">
-                          {day && `${short(day, locale)}, `}
-                          {nameOf(r.who, r.name)}
-                        </p>
+                        {r.time !== null && (
+                          <p className="text-sm text-muted-foreground">
+                            <time dateTime={new Date(r.time * 1000).toISOString()}>{clock.full(r.time)}</time>
+                          </p>
+                        )}
+                        <p className="truncate text-sm text-muted-foreground">{nameOf(r.who, r.name)}</p>
                         <TxLink s={s} explorer={chain.explorer} hash={r.hash} />
                       </div>
                       <div className="shrink-0 text-end tabular-nums">
@@ -363,11 +390,10 @@ export function StatementResultView({
                   {fill(s.result.showMore, { count: count(Math.min(STEP * 2, rows.length - visible.length)) })}
                 </button>
               )}
-              {(view.full || view.daysWithoutPrice > 0) && (
-                <p className="mt-4 text-xs text-muted-foreground">
-                  {view.full && s.result.rounded} {view.daysWithoutPrice > 0 && s.result.noPrice}
-                </p>
-              )}
+              <p className="mt-4 text-xs text-muted-foreground" data-testid="statement-zone">
+                {fill(s.result.zone, { zone: clock.zone })} {view.full && s.result.rounded}{" "}
+                {view.daysWithoutPrice > 0 && s.result.noPrice}
+              </p>
             </>
           )}
         </div>
@@ -406,14 +432,7 @@ export function StatementResultView({
           ))}
         </div>
       </section>
-      <button
-        type="button"
-        onClick={onNew}
-        className={cn(buttonVariants({ variant: "outline", size: "md" }), "self-start")}
-      >
-        <Plus aria-hidden="true" />
-        {s.result.newStatement}
-      </button>
+      {newButton}
     </div>
   );
 }

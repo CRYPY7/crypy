@@ -1,4 +1,5 @@
 import type { LearnGuideText } from "../types";
+import cryptoWalletStatement from "./crypto-wallet-statement.json";
 import findTokenHolders from "./find-token-holders.json";
 import checkTransactionStatus from "./check-transaction-status.json";
 import addBnbChainToMetamask from "./add-bnb-chain-to-metamask.json";
@@ -17,6 +18,7 @@ import whyTransactionFailed from "./why-transaction-failed.json";
 
 /** Turkish guide texts, by slug. */
 export const guides: Record<string, LearnGuideText> = {
+  "crypto-wallet-statement": cryptoWalletStatement as LearnGuideText,
   "find-token-holders": findTokenHolders as LearnGuideText,
   "check-transaction-status": checkTransactionStatus as LearnGuideText,
   "add-bnb-chain-to-metamask": addBnbChainToMetamask as LearnGuideText,

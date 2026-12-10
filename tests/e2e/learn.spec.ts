@@ -10,7 +10,7 @@ test("the Learn hub lists every guide, features one, and filters by topic", asyn
   const grid = page.locator("section[aria-labelledby=all-guides] ul li");
   // 16 guides (15 + the Token Creator launch guide, published once it went live on BNB Chain): the featured one above,
   // the other 15 in the grid.
-  await expect(grid).toHaveCount(15);
+  await expect(grid).toHaveCount(16);
   await expect(async () => {
     await page.getByRole("button", { name: "Approvals", exact: true }).click();
     await expect(grid).toHaveCount(2, { timeout: 1_000 });

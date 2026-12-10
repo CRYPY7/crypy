@@ -17,6 +17,7 @@ export const baseGuideSlugs: readonly string[] = [
   "add-bnb-chain-to-metamask",
   "check-transaction-status",
   "find-token-holders",
+  "crypto-wallet-statement",
 ];
 
 /**

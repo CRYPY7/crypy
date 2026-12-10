@@ -4,6 +4,7 @@ import { Download, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
 import type { CheckText } from "@/lib/statement/check-text";
+import type { Clock } from "@/lib/statement/clock";
 import { fileName } from "@/lib/statement/present";
 import type { WalletStatementStrings } from "@/lib/statement/strings";
 import type { StatementView } from "@/lib/statement/view";
@@ -33,6 +34,7 @@ export function Downloads({
   locale,
   nameOf,
   check,
+  clock,
 }: {
   s: WalletStatementStrings;
   view: StatementView;
@@ -40,6 +42,7 @@ export function Downloads({
   locale: string;
   nameOf: (address: string | null, name: string | null) => string;
   check: CheckText;
+  clock: Clock;
 }) {
   const [busy, setBusy] = useState<Kind | null>(null);
   const [failed, setFailed] = useState(false);
@@ -63,13 +66,14 @@ export function Downloads({
         url: `${window.location.host}${window.location.pathname}`,
         nameOf: (r) => nameOf(r.who, r.name),
         check,
+        clock,
       });
       return save(pdf, "application/pdf", name);
     }
     const files = await import("@/lib/statement/files");
-    if (kind === "csv") return save(files.statementCsv(view, s, chain.symbol), "text/csv;charset=utf-8", name);
+    if (kind === "csv") return save(files.statementCsv(view, s, chain.symbol, clock), "text/csv;charset=utf-8", name);
     if (kind === "json") return save(files.statementJson(view), "application/json", name);
-    const sheet = files.statementXlsx(view, s, chain.symbol) as Uint8Array<ArrayBuffer>;
+    const sheet = files.statementXlsx(view, s, chain.symbol, clock) as Uint8Array<ArrayBuffer>;
     return save(sheet, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", name);
   };
 

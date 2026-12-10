@@ -1,0 +1,104 @@
+{
+  "title": "Kripto cüzdan ekstresi nasıl alınır",
+  "seoTitle": "MetaMask ve Trust Wallet Ekstresi Nasıl Alınır | CRYPY",
+  "description": "MetaMask, Trust Wallet veya herhangi bir adres için banka tarzı ekstre nasıl alınır: açılış ve kapanış bakiyesi, tarih ve saatiyle transferler, ücretler.",
+  "summary": "Bir cüzdanın herkese açık geçmişini kayıtlarınız veya muhasebeciniz için açık bir ekstreye dönüştürün.",
+  "inShort": [
+    "Yalnızca cüzdanın herkese açık adresi gerekir. Bağlantı yok, imza yok, kurtarma ifadesi asla yok.",
+    "Bir ekstre; tek bir ağda, tek bir dönem için bir coin veya token'ı kapsar.",
+    "Cüzdanda ne olduğunu gösterir. Kime ait olduğunu kanıtlamaz."
+  ],
+  "sections": [
+    {
+      "id": "what",
+      "heading": "Cüzdanınız neden ekstre göndermez",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hesabınızı banka tutar, bu yüzden size ekstre gönderebilir. MetaMask veya Trust Wallet gibi kendi saklama cüzdanları farklıdır: uygulama anahtarlarınızı tutar, kayıtlar ise herkese açık blokzincirdedir. MetaMask'in kendi yardım sayfaları, yerleşik CSV veya PDF dışa aktarma olmadığını söyler ve blok gezginine yönlendirir."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Borsa hesabı:** borsadaki coinler borsanın kendi defterlerinde hareket eder. O ekstreyi borsadan isteyin.",
+            "**Blok gezgini CSV'si:** ham işlem listesi. Yazılımlar için yararlıdır, okuması zordur ve güncel bakiyeyi göstermez.",
+            "**Cüzdan ekstresi:** bir coin veya token için açılış bakiyesi, her hareket, ücretler ve kapanış bakiyesi; okunmak üzere düzenlenmiştir."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "heading": "Adım adım ekstre oluşturun",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Cüzdan uygulamanızı açın ve **herkese açık adresinizi** kopyalayın. 0x ile başlar.",
+            "[Cüzdan Ekstresi](tool:wallet-statement) aracını açıp adresi yapıştırın.",
+            "Ağı seçin. Aynı 0x adresi hem Ethereum'da hem BNB Chain'de vardır, ancak bakiyeler ayrıdır.",
+            "Coin veya token'ı seçin: örneğin USDT, USDC, ETH ya da BNB. Başka bir token için sözleşme adresini yapıştırın.",
+            "Dönemi seçin ve ekstreyi oluşturun.",
+            "**Blokzincirle eşleşiyor** yazdığını kontrol edin, sonra indirin."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Hangi ağı seçeceğinizden emin değil misiniz? Cüzdan uygulamanızda token'a bakın: USDT \"BEP-20\" BNB Chain'de, USDT \"ERC-20\" Ethereum'dadır."
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "heading": "Ekstre nasıl okunur",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Açılış ve kapanış bakiyesi:** dönemin ilk ve son anında blokzincirden okunur.",
+            "**Tarih ve saat:** kendi saat diliminizde gösterilir. Dönem UTC günlerine göredir, böylece iki kişi aynı ekstreyi alır.",
+            "**Referans:** işlem hash'i. Herkes bir blok gezgininde açabilir; bkz. [Bir işlem nasıl okunur](guide:read-a-transaction).",
+            "**Ağ ücreti:** token gönderirken bile ETH veya BNB olarak ödenir. Bu yüzden token bakiyesi ücret kadar azalmaz."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Tanımadığınız adreslerden gelen çok küçük veya sıfır tutarlı transferler çoğu zaman bir tuzaktır: dolandırıcılar daha sonra benzer adreslerini kopyalamanızı ister. Bkz. [Adres zehirleme](guide:address-poisoning)."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Bir ekstre neyi yapamaz",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Sahipliği kanıtlamaz.** Herkes her adres için ekstre oluşturabilir. Cüzdanın size ait olduğunun kanıtı gerekiyorsa genellikle bir mesaj imzalamanız veya küçük bir deneme tutarı göndermeniz istenir.",
+            "**Banka belgesi değildir.** Banka, ev sahibi veya resmi kurum neyi kabul edeceğine kendisi karar verir. Önce sorun.",
+            "**Vergi raporu değildir.** Kâr veya zarar hesaplamaz.",
+            "**Bir PDF düzenlenebilir.** Alan kişi aynı ekstreyi yeniden oluşturup rakamları karşılaştırabilir."
+          ]
+        },
+        {
+          "type": "warning",
+          "text": "Hiçbir ekstre aracının kurtarma ifadenize veya özel anahtarınıza ihtiyacı yoktur. Bunu isteyen bir site cüzdanınızı boşaltmak ister. Bkz. [Kurtarma ifadesi güvenliği](guide:seed-phrase-safety)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ücretsiz mi?",
+      "a": "Hesap olmadan günde bir ekstre oluşturabilirsiniz: en fazla 31 gün, en yeni 25 satır. Tüm satırlar, daha uzun dönemler ve PDF, Excel, CSV ve JSON dosyaları CRYPY Pro veya tek seferlik tam ekstreyle gelir."
+    },
+    {
+      "q": "Tron'daki USDT (TRC-20) için ekstre alabilir miyim?",
+      "a": "Bugün CRYPY'de hayır. Cüzdan Ekstresi Ethereum ve BNB Chain'i kapsar; yani USDT ERC-20 ve BEP-20 çalışır."
+    },
+    {
+      "q": "Cüzdanın sahibi bunu öğrenir mi?",
+      "a": "Hayır. Blokzincir verileri herkese açıktır ve okumak cüzdanda iz bırakmaz."
+    }
+  ]
+}

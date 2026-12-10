@@ -265,7 +265,7 @@
         "Aprovações de tokens e permissões de NFT para \"aprovar tudo\"",
         "Aprovações ilimitadas e gastadores arriscados em destaque",
         "Valor em risco de cada aprovação",
-        "Revogue uma aprovação por vez, sempre confirmada na sua própria carteira",
+        "Revogue uma por vez de graça, ou várias em uma única confirmação, sempre confirmadas na sua própria carteira",
         "Indicação clara do que foi verificado e do que pode faltar"
       ],
       "seoTitle": "Verificador de aprovações: encontre e revogue | CRYPY",
@@ -359,7 +359,7 @@
         "Todas as moedas, tokens e NFTs enviados e recebidos, dos mais novos aos mais antigos",
         "Primeira e última atividade",
         "Alertas de transferências com endereços parecidos (envenenamento de endereço)",
-        "Filtros, pesquisa e exportação para CSV",
+        "Filtros e pesquisa; exportação em CSV com o CRYPY Pro",
         "Spam provável oculto, nunca apagado"
       ],
       "seoTitle": "Analisador de endereços: histórico completo | CRYPY",
@@ -368,7 +368,7 @@
         "Cole qualquer endereço de carteira. Não precisa conectar a carteira.",
         "Por padrão, o CRYPY analisa as redes onde o endereço foi usado; você pode escolher outras.",
         "Navegue pelas transferências por dia, filtre por enviadas ou recebidas, moedas, tokens ou NFTs, e pesquise por token ou endereço.",
-        "Carregue a atividade mais antiga ou exporte a lista para CSV."
+        "Abra qualquer transferência para ver os detalhes. A atividade mais antiga e a exportação em CSV vêm com o CRYPY Pro."
       ],
       "faq": [
         {
@@ -401,8 +401,8 @@
       "input": "Os endereços das suas carteiras",
       "cta": "Abrir portfólio",
       "features": [
-        "Várias carteiras com seus próprios rótulos, sem precisar de conta (5 grátis, 10 com um login gratuito, 50 com o Pro)",
-        "Salvo só neste navegador: sua lista e seus rótulos nunca ficam no servidor do CRYPY",
+        "Várias carteiras com seus próprios rótulos, sem precisar de conta (2 grátis, 3 com um login gratuito, 50 com o Pro)",
+        "Salvo só neste navegador, a menos que você entre e escolha guardar a lista na sua conta",
         "Um total entre Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche e Linea",
         "Por rede, por carteira e principais ativos combinados entre redes",
         "Aprovações que precisam de atenção e tokens que o GoPlus marca, por carteira",
@@ -410,7 +410,7 @@
       ],
       "howTo": [
         "Toque em Adicionar carteira e cole um endereço público (0x…). Se quiser, dê um rótulo como Principal ou Poupança.",
-        "Adicione mais carteiras, até 20. O portfólio fica salvo neste navegador, então estará aqui da próxima vez.",
+        "Adicione mais carteiras, até o limite do seu plano. O portfólio fica salvo neste navegador, então estará aqui da próxima vez.",
         "Abra qualquer carteira para ver todos os saldos, aprovações e atividade, ou exporte os ativos para CSV."
       ],
       "faq": [
@@ -420,7 +420,7 @@
         },
         {
           "q": "Onde meu portfólio fica salvo?",
-          "a": "Só neste navegador (armazenamento local). Sua lista de carteiras e rótulos nunca é enviada ao CRYPY como lista nem salva no servidor; os saldos de cada carteira são lidos um endereço por vez. Como em qualquer consulta de endereço, o último resultado de cada carteira é mantido por até 7 dias após a última consulta, para que as páginas funcionem quando um provedor falha. Limpar os dados do navegador apaga o portfólio."
+          "a": "Só neste navegador (armazenamento local). Sua lista de carteiras e rótulos nunca é enviada ao CRYPY como lista nem salva no servidor; os saldos de cada carteira são lidos um endereço por vez. Como em qualquer consulta de endereço, o último resultado de cada carteira é mantido por até 7 dias após a última consulta, para que as páginas funcionem quando um provedor falha. Limpar os dados do navegador apaga o portfólio. Se você entrar, pode escolher guardar a lista também na sua conta, para tê-la em todos os seus dispositivos."
         },
         {
           "q": "O que significa \"desde a sua última visita\"?",
@@ -535,7 +535,7 @@
       "cta": "Configurar alertas",
       "features": [
         "Entre com sua carteira: uma mensagem assinada grátis, nunca uma transação",
-        "Acompanhe 1 endereço ou token de graça (50 com o CRYPY Pro), em todas as redes compatíveis, verificado mais ou menos a cada minuto",
+        "Acompanhe 1 endereço ou token de graça (50 com o CRYPY Pro), em todas as redes compatíveis, verificado mais ou menos a cada minuto. Contas grátis recebem mensagens no máximo uma vez por hora; o Pro, assim que algo é encontrado",
         "Por item: moedas e tokens enviados ou recebidos acima de um valor, novas aprovações, grandes quedas de valor e mudanças na segurança e na liquidez de um token",
         "Alertas no Telegram ou como notificações do navegador, com horário de silêncio, além de um histórico nesta página",
         "Baixe seus dados ou apague sua conta quando quiser"
@@ -556,7 +556,7 @@
         },
         {
           "q": "Em quanto tempo os alertas chegam?",
-          "a": "Transferências e aprovações são verificadas mais ou menos a cada minuto, alguns blocos atrás do mais novo para que uma reorganização curta da rede não gere alertas falsos. Quedas de valor e a segurança e a liquidez de tokens são verificadas a cada hora. No horário de silêncio, os alertas esperam e chegam juntos quando ele termina."
+          "a": "Transferências e aprovações são verificadas mais ou menos a cada minuto, alguns blocos atrás do mais novo para que uma reorganização curta da rede não gere alertas falsos. Quedas de valor e a segurança e a liquidez de tokens são verificadas a cada hora. No horário de silêncio, os alertas esperam e chegam juntos quando ele termina. Contas grátis recebem mensagens no máximo uma vez por hora; o CRYPY Pro recebe assim que são encontrados."
         },
         {
           "q": "Posso confiar em todos os alertas?",
@@ -822,7 +822,7 @@
         },
         {
           "q": "Quantos endereços posso verificar?",
-          "a": "Grátis sem conta: 50 carteiras por escaneamento nos servidores da CRYPY (3 escaneamentos por dia) ou 100 no seu navegador. Entre com a sua carteira para ter 100 e 200 (10 escaneamentos por dia). O CRYPY Pro escaneia até 10.000 carteiras nos dois modos. Os créditos de escaneamento cobrem as carteiras acima do seu limite grátis e os escaneamentos depois dos grátis do dia (1 crédito por carteira). Cada escaneamento cobre qualquer uma das 8 redes, com a moeda nativa e até 5 tokens."
+          "a": "Grátis sem conta: 20 carteiras por escaneamento nos servidores da CRYPY (1 escaneamento por dia) ou 25 no seu navegador. Entre com a sua carteira para ter 50 carteiras nos dois modos e 3 escaneamentos por dia nos servidores. O CRYPY Pro escaneia até 10.000 carteiras nos dois modos. Os créditos de escaneamento cobrem as carteiras acima do seu limite grátis e os escaneamentos depois dos grátis do dia (1 crédito por carteira). Cada escaneamento cobre qualquer uma das 8 redes, com a moeda nativa e até 5 tokens."
         },
         {
           "q": "Por que um endereço aparece como contrato?",
@@ -1818,11 +1818,11 @@
         },
         {
           "q": "Quanto custa?",
-          "a": "Ver a contagem de holders e os 50 maiores é grátis (2 snapshots por dia sem conta, 5 com login gratuito pela carteira, 10 com Pro). A lista completa e as exportações estão incluídas no CRYPY Pro, ou custam 1 crédito de varredura a cada 100 holders."
+          "a": "Ver a contagem de holders e os 50 maiores é grátis (1 snapshot por dia com login gratuito pela carteira, 10 com Pro). A lista completa e as exportações estão incluídas no CRYPY Pro, ou custam 1 crédito de varredura a cada 100 holders."
         },
         {
           "q": "Quais tokens funcionam?",
-          "a": "Tokens ERC-20 com até 150.000 transferências, nas redes em que o CRYPY consegue ler históricos completos de transferências. Tokens muito movimentados, como as grandes stablecoins, têm muito mais transferências e não podem ser capturados assim."
+          "a": "Tokens ERC-20 com até 150.000 transferências, nas redes em que o CRYPY consegue ler históricos completos de transferências. Para tokens mais movimentados, como as grandes stablecoins, você recebe os maiores holders em vez da lista completa."
         },
         {
           "q": "Posso usar para uma lista de airdrop?",
@@ -3345,13 +3345,13 @@
       "name": "Extrato de carteira",
       "question": "O que entrou, o que saiu e quanto sobrou?",
       "seoTitle": "Extrato de carteira cripto: PDF, Excel e CSV | CRYPY",
-      "seoDescription": "Crie um extrato no estilo bancário de qualquer carteira Ethereum ou BNB Chain: saldos, movimentos e taxas, conferidos com a blockchain.",
+      "seoDescription": "Crie um extrato no estilo bancário da MetaMask, Trust Wallet ou qualquer endereço: USDT, ETH, BNB e mais. Saldos, datas, horários e taxas conferidos.",
       "description": "Um extrato no estilo bancário para qualquer carteira: saldo inicial, tudo que entrou e saiu, taxas e saldo final de uma moeda ou token, conferido com a blockchain.",
       "input": "Um endereço de carteira",
       "cta": "Criar um extrato",
       "features": [
         "Saldo inicial e final lidos da blockchain nos blocos exatos, nunca estimados",
-        "Cada movimento com data, tipo, a outra parte, referência, saldo após o movimento e valor em dólar no dia",
+        "Cada movimento com data e hora no seu fuso horário, tipo, a outra parte, referência, saldo após o movimento e valor em dólar no dia",
         "Uma conferência de que tudo fecha, com uma explicação clara quando não fecha",
         "Downloads em PDF, Excel, CSV e JSON com o Pro ou com um extrato completo avulso"
       ],
@@ -3361,6 +3361,14 @@
         "Escolha o período e clique em Criar extrato."
       ],
       "faq": [
+        {
+          "q": "Como consigo um extrato da MetaMask ou da Trust Wallet?",
+          "a": "Copie seu endereço público no app, cole acima, escolha a rede e a moeda e depois o período. Você não conecta a carteira, e o CRYPY nunca pede sua frase-semente nem sua chave privada."
+        },
+        {
+          "q": "Posso gerar um extrato de USDT (BEP-20 ou ERC-20)?",
+          "a": "Sim. Escolha BNB Chain para USDT BEP-20 ou Ethereum para USDT ERC-20 e depois USDT. São tokens separados, então cada rede tem seu próprio extrato. USDT na Tron (TRC-20) não está incluído."
+        },
         {
           "q": "Isto é um extrato bancário?",
           "a": "Não. Ele tem essa aparência, mas é um relatório de dados públicos da blockchain. O CRYPY não sabe de quem é uma carteira, então não pode confirmar isso para ninguém."
@@ -3385,7 +3393,16 @@
           "q": "Posso usar para o imposto de renda?",
           "a": "Ele pode ajudar você ou seu contador a ver o que aconteceu, mas não é orientação fiscal e não calcula ganhos nem perdas."
         }
-      ]
+      ],
+      "h1": "Extrato de carteira cripto",
+      "about": {
+        "heading": "Para quem é um extrato de carteira",
+        "paragraphs": [
+          "Carteiras de autocustódia como MetaMask, Trust Wallet, Rabby ou Ledger guardam suas moedas, mas ninguém envia um extrato mensal. O CRYPY cria um a partir da blockchain pública, então funciona com qualquer endereço na Ethereum e na BNB Chain, não importa qual app o criou.",
+          "Ele serve para entregar uma lista clara ao contador, conferir pagamentos de clientes em USDT ou USDC, ver o que saiu de uma carteira depois de um golpe ou acompanhar como um saldo mudou em um mês.",
+          "O arquivo CSV de um explorador de blocos lista transações. Um extrato acrescenta o que falta ali: o saldo no início e no fim, o saldo após cada movimento, as taxas de rede em uma coluna própria e a conferência de que tudo fecha."
+        ]
+      }
     }
   },
   "toolPage": {
@@ -3430,7 +3447,8 @@
     "terms": "Termos",
     "risk": "Aviso de riscos",
     "languages": "Idiomas",
-    "popularTools": "Ferramentas populares"
+    "popularTools": "Ferramentas populares",
+    "legal": "Jurídico"
   },
   "legal": {
     "privacy": {
@@ -3484,7 +3502,8 @@
   "notFound": {
     "title": "Página não encontrada",
     "text": "Esta página não existe ou foi movida.",
-    "home": "Ir para a página inicial"
+    "home": "Ir para a página inicial",
+    "tools": "Ver todas as ferramentas"
   },
   "chains": {
     "ethereum": "Ethereum",
@@ -6725,7 +6744,7 @@
       "watchTitle": "Monitorar mudanças",
       "watchText": "Receba uma mensagem no Telegram quando uma destas carteiras enviar, receber ou der uma nova aprovação.",
       "watchButton": "Configurar alertas",
-      "watchNote": "Exige entrar grátis com sua carteira (uma mensagem para assinar, sem transação). Até 10 itens monitorados; você escolhe quais das suas {count} carteiras.",
+      "watchNote": "Exige entrar grátis com sua carteira (uma mensagem para assinar, sem transação). 1 item monitorado grátis, 50 com o CRYPY Pro; você escolhe quais das suas {count} carteiras.",
       "chainsSaved": "Não foi possível ler agora; exibido de uma leitura anterior (de até 7 dias): {chains}. Os totais incluem esses valores.",
       "chainsReading": "Ainda lendo: {chains}. O total se atualiza sozinho em instantes.",
       "morePro": "Acompanhe até {max} com o Pro",
@@ -9064,7 +9083,7 @@
       "from": "De",
       "to": "Até",
       "pro": "Pro",
-      "perDay": "Você usou {used} de {max} extratos hoje",
+      "perDay": "{used} de {max} extratos usados hoje",
       "timeHint": "Normalmente fica pronto em alguns segundos. Carteiras movimentadas levam até um minuto.",
       "singlesLeft": "Usar um extrato completo avulso (restam {count})",
       "create": "Criar extrato",
@@ -9147,10 +9166,11 @@
         "viewTx": "Ver a transação {hash}",
         "ownLabel": "{name} (seu rótulo)",
         "rounded": "Os valores são arredondados para facilitar a leitura. Excel, CSV e JSON têm os valores exatos.",
-        "noPrice": "Falta o valor em dólar quando não foi encontrado um preço confiável para aquele dia."
+        "noPrice": "Falta o valor em dólar quando não foi encontrado um preço confiável para aquele dia.",
+        "zone": "Os horários estão no seu fuso horário, {zone}. O período segue os dias UTC, então um horário perto do início ou do fim pode cair no dia anterior ou seguinte."
       },
       "cols": {
-        "date": "Data",
+        "date": "Data e hora",
         "type": "Tipo",
         "who": "De ou para",
         "ref": "Referência",
@@ -9209,8 +9229,15 @@
         "notesTitle": "Observações",
         "notes": "Este é um relatório de dados públicos da blockchain, não um documento bancário. O CRYPY não sabe de quem é esta carteira. Os valores em dólar usam o preço de fechamento do dia. Isto não é orientação fiscal. Um PDF pode ser editado, então compare criando o mesmo extrato em {url}.",
         "zeroNote": "Transferências de valor zero deixadas de fora: {count}. Elas não moveram nada e muitas são enviadas por golpistas.",
-        "created": "Criado em {date} UTC, crypy.org",
-        "page": "Página {page} de {total}"
+        "created": "Criado em {date}, crypy.org",
+        "page": "Página {page} de {total}",
+        "timeZone": "Fuso horário",
+        "byMonth": "Por mês (UTC)",
+        "month": "Mês",
+        "verifyTitle": "Confira este extrato",
+        "verify": "Escaneie o código ou abra o link para gerar o mesmo extrato no CRYPY e compare os números.",
+        "utcPeriod": "{period} (dias UTC)",
+        "times": "Os horários são mostrados em {zone}."
       },
       "files": {
         "sheet": "Extrato",
@@ -9219,14 +9246,38 @@
         "feeCoin": "Taxa ({symbol})",
         "valueUsd": "Valor no dia (USD)",
         "hash": "Transação",
-        "block": "Bloco"
+        "block": "Bloco",
+        "localTime": "Data e hora ({zone})"
+      },
+      "plan": {
+        "title": "Seu plano para extratos",
+        "visitor": "Sem login",
+        "free": "Conta grátis",
+        "pro": "Pro",
+        "days": "Até {days} dias por extrato",
+        "rows": "As {rows} linhas mais recentes, com os totais do período inteiro",
+        "allRows": "Todas as linhas, até {rows}",
+        "noFiles": "Sem downloads",
+        "files": "Downloads em PDF, Excel, CSV e JSON",
+        "resets": "Novos em {hours} h {minutes} min",
+        "signInTitle": "Entre com sua carteira, grátis",
+        "signInText": "{max} extratos por dia com {rows} linhas. Entrar é uma mensagem, nunca uma transação.",
+        "signIn": "Entrar grátis",
+        "signingIn": "Confira sua carteira…",
+        "signInFailed": "Não foi possível entrar. Tente novamente.",
+        "proTitle": "CRYPY Pro, {price} por mês",
+        "proText": "{max} extratos por dia, até 12 meses, todas as linhas e todos os downloads.",
+        "seePro": "Ver o CRYPY Pro",
+        "once": "Ou compre um extrato completo por {price}, sem plano",
+        "usedTitle": "Você já usou os extratos de hoje",
+        "usedText": "Novos em {hours} h {minutes} min. Para continuar agora, escolha uma destas opções."
       }
     }
   },
   "seo": {
     "homeTitle": "CRYPY: verificador de carteiras, tokens e transações",
     "toolsTitle": "Ferramentas cripto grátis para carteiras e tokens | CRYPY",
-    "toolsDescription": "14 ferramentas grátis para carteiras, tokens e transações na Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche e Linea: tokens, gás e mais."
+    "toolsDescription": "{count} ferramentas grátis para carteiras, tokens e transações na Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche e Linea: tokens, gás e mais."
   },
   "learn": {
     "seoTitle": "Guias de segurança cripto: golpes, aprovações | CRYPY",
@@ -9588,10 +9639,6 @@
     "proName": "Pro",
     "perMonth": "/ mês",
     "proText": "Para pesquisadores, traders e equipes que trabalham com muitas carteiras.",
-    "payAsYouGo": "Pague pelo uso",
-    "creditsLine": "{price} por {wallets} escaneamentos de carteiras acima do seu plano",
-    "revokeLine": "{price} por revogação em lote (grátis com o Pro)",
-    "payAsYouGoText": "Não precisa de plano. Os créditos de escaneamento nunca expiram.",
     "compareTitle": "O que cada plano inclui",
     "feature": "Recurso",
     "tiers": {
@@ -9632,7 +9679,7 @@
       "fullContractEvents": "Eventos de contratos: qualquer intervalo de blocos, filtros e CSV",
       "blockLookupsPerDay": "Buscas de data e bloco por dia",
       "siteChecksPerDay": "Verificações de sites por dia",
-      "watchEveryMinutes": "Verificação das carteiras monitoradas",
+      "watchEveryMinutes": "Envio dos alertas",
       "tokenWatchItems": "Tokens na sua lista de tokens",
       "safeTransactions": "Transações de multisig Safe (pendentes e passadas)",
       "largeTransfers": "Maiores transferências listadas (página do token)",
@@ -9648,7 +9695,7 @@
     "no": "Não incluído",
     "unlimited": "Ilimitado",
     "needsAccount": "Entrar",
-    "buyTitle": "Comprar o Pro ou créditos de escaneamento",
+    "buyTitle": "Finalizar compra",
     "buyIntro": "Pague com a sua própria carteira em {chains}, com USDT, USDC ou a moeda própria da rede. A CRYPY verifica o pagamento na blockchain e o adiciona à sua conta.",
     "checkout": {
       "loading": "Carregando…",
@@ -9749,10 +9796,23 @@
       },
       "paidStatement": "Obrigado! Um extrato de carteira completo foi adicionado à sua conta.",
       "statements": "Extratos de carteira completos: {count}",
-      "openStatement": "Criar seu extrato"
+      "openStatement": "Criar seu extrato",
+      "kinds": {
+        "plan": "Plano CRYPY Pro",
+        "planHint": "Tudo, por um mês ou um ano",
+        "once": "Compra avulsa",
+        "onceHint": "Uma coisa só, sem plano"
+      },
+      "summaryKind": "Tipo",
+      "summaryPlan": "Plano, sem renovação automática",
+      "summaryOnce": "Compra avulsa"
     },
     "faqTitle": "Perguntas sobre o Pro",
     "faq": [
+      {
+        "q": "Preciso do Pro ou de uma compra avulsa?",
+        "a": "Escolha o Pro se você usa o CRYPY com frequência: ele aumenta todos os limites por um mês ou um ano. Escolha uma compra avulsa se precisa de uma coisa só, como um extrato de carteira completo. A compra avulsa adiciona apenas aquilo e não muda seu plano."
+      },
       {
         "q": "O que os usuários grátis recebem?",
         "a": "5 verificações completas por dia em Ethereum e BNB Chain (15 e mais uma rede com um login grátis), os alertas principais de um token, a lista de aprovações, revogações individuais e as últimas 20 transações de uma carteira. Os alertas graves aparecem em todos os planos, e pagar nunca muda o que uma verificação diz."
@@ -9791,8 +9851,8 @@
       "Pago com a sua própria carteira",
       "Verificado na blockchain"
     ],
-    "pricingTitle": "Preços simples",
-    "pricingText": "Comece grátis. Faça upgrade quando precisar de listas maiores, mais carteiras e mais formatos de exportação.",
+    "pricingTitle": "O plano CRYPY Pro",
+    "pricingText": "Um plano com tudo incluído, pago por um mês ou um ano. Nunca renova sozinho.",
     "billing": "Período de cobrança",
     "monthly": "Mensal",
     "yearly": "Anual",
@@ -9806,7 +9866,7 @@
       "Acompanhe 3 carteiras e monitore 1 com alertas"
     ],
     "freeCta": "Explorar as ferramentas grátis",
-    "proBadge": "Para uso intenso",
+    "proBadge": "Tudo incluído",
     "perYear": "/ ano",
     "yearlyEquivalent": "{price} por mês, pago anualmente",
     "monthlyNote": "Pague um mês de cada vez",
@@ -9816,10 +9876,9 @@
       "Histórico de atividade completo e explicações completas de transações",
       "Exportações CSV, Excel e JSON",
       "Varra até 10.000 carteiras por lista",
-      "Acompanhe 50 carteiras e monitore 50 com alertas a cada 5 minutos"
+      "Acompanhe 50 carteiras e monitore 50, com alertas assim que são encontrados"
     ],
     "proCta": "Assinar o Pro",
-    "creditsCta": "Comprar créditos de escaneamento",
     "alwaysFreeTitle": "Sempre grátis, para todos",
     "alwaysFreeText": "Pagar nunca muda o que uma verificação diz, e os alertas que protegem você aparecem em todos os planos.",
     "alwaysFreeItems": [
@@ -9861,11 +9920,37 @@
         "some": "Ethereum, BNB Chain{count, plural, =0 {} one { + # outra} other { + # outras}}",
         "all": "Todas as 8"
       },
-      "everyMinutes": "{count, plural, one {A cada minuto} other {A cada # minutos}}",
       "fullHistory": "Histórico completo",
-      "lastRows": "Últimas {count}"
+      "lastRows": "Últimas {count}",
+      "alertsHourly": "No máximo uma vez por hora",
+      "alertsAsap": "Assim que encontrados"
     },
-    "statementLine": "{price} por extrato de carteira completo (incluído no Pro)"
+    "oneTimeTitle": "Compras avulsas",
+    "oneTimeText": "Precisa de uma coisa só? Pague uma vez. Você não precisa de um plano.",
+    "oneTime": {
+      "statement": {
+        "title": "Extrato de carteira completo",
+        "unit": "por extrato",
+        "text": "Uma moeda ou token por até 12 meses, com todas as linhas e PDF, Excel, CSV e JSON. Não expira.",
+        "pro": "Incluído no Pro: {perDay} por dia",
+        "cta": "Comprar um extrato"
+      },
+      "credits": {
+        "title": "Créditos de escaneamento",
+        "unit": "por {wallets} créditos",
+        "text": "Para listas de carteiras acima do seu limite grátis e para liberar listas completas de holders. Os créditos não expiram.",
+        "pro": "O Pro escaneia até {wallets} carteiras por lista sem créditos",
+        "cta": "Comprar créditos de escaneamento"
+      },
+      "revoke": {
+        "title": "Revogação em lote",
+        "unit": "por lote",
+        "text": "Remova várias aprovações de uma rede com uma única confirmação na carteira. Você paga na ferramenta de aprovações, na hora de usar.",
+        "pro": "Grátis com o Pro",
+        "cta": "Abrir a ferramenta de aprovações"
+      }
+    },
+    "oneTimeOften": "Precisa disso com frequência? O Pro custa {price} por mês e inclui extratos completos, revogações em lote e escaneamentos muito maiores."
   },
   "account": {
     "title": "Plano e uso",

@@ -1,8 +1,7 @@
 /** How a statement is worded and rounded, shared by the page and the PDF so both always say the same. Pure. */
 import { formatAmount } from "@/lib/format/amount";
 import { decimalSeparator, numberFormat } from "@/lib/format/intl";
-import { utcDay } from "@/lib/prices/days";
-import type { StatementView, StatementViewRow } from "./view";
+import type { StatementView } from "./view";
 
 /** One number of decimals for every amount of a statement, so the columns line up: fewer for large amounts. */
 export function amountDigits(
@@ -37,9 +36,6 @@ export function exactAmount(raw: string, decimals: number): string {
   const fraction = decimals ? digits.slice(digits.length - decimals).replace(/0+$/, "") : "";
   return `${negative ? "-" : ""}${whole}${fraction ? `.${fraction}` : ""}`;
 }
-
-export const rowDay = (row: Pick<StatementViewRow, "time">): string | null =>
-  row.time === null ? null : utcDay(row.time * 1000);
 
 /** "Nov 1", or "Nov 1, 2025" for a period that touches two calendar years. */
 export const shortDate = (view: Pick<StatementView, "from" | "to">) => (day: string, locale: string) =>

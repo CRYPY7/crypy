@@ -39,6 +39,9 @@ export function proxy(request: NextRequest) {
     if (unknownPage) {
       const url = request.nextUrl.clone();
       url.pathname = `/${firstSegment}/not-found`;
+      // Behind nginx the app listens on plain http at 127.0.0.1, but Next builds this address from X-Forwarded-Proto
+      // and writes "localhost": it then calls itself over https and answers 500. The local hop is always plain http.
+      if (url.hostname === "localhost") url.protocol = "http:";
       return NextResponse.rewrite(url, { status: 404 });
     }
     return NextResponse.next();

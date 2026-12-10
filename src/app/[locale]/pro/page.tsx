@@ -10,6 +10,7 @@ import {
   KeyRound,
   Minus,
   PenLine,
+  ScrollText,
   ShieldCheck,
   Sparkles,
   Tag,
@@ -129,7 +130,12 @@ export default async function ProPage() {
     if (typeof v === "string") return t(`pro.values.${row}.${v}`);
     if (row === "extraChains")
       return v === Infinity ? t("pro.values.extraChains.all") : t("pro.values.extraChains.some", { count: v });
-    if (row === "watchEveryMinutes") return t("pro.values.everyMinutes", { count: v });
+    if (row === "watchEveryMinutes")
+      return LIMITS[tier].watchItems === 0 ? (
+        <Minus className="mx-auto size-4 text-muted-foreground/60" aria-label={t("pro.no")} />
+      ) : (
+        t(tier === "pro" ? "pro.values.alertsAsap" : "pro.values.alertsHourly")
+      );
     if (row === "activityRows")
       return v === Infinity ? t("pro.values.fullHistory") : t("pro.values.lastRows", { count: v });
     if (row === "deepChecksPerDay" && tier === "pro") return t("pro.unlimited");
@@ -169,6 +175,46 @@ export default async function ProPage() {
     "scan-credits": t("pro.checkout.productNotes.scan-credits", { wallets: credits }),
     statement: t("pro.checkout.productNotes.statement"),
   };
+  // The three things sold without a plan, kept apart from the Pro plan (owner request 2026-12-10).
+  const outline = buttonVariants({ variant: "outline", size: "md" });
+  const oneTime = [
+    {
+      id: "statement",
+      Icon: ScrollText,
+      price: usd(PRODUCTS.statement.cents, 2),
+      values: undefined,
+      proValues: { perDay: LIMITS.pro.statementsPerDay },
+      action: (
+        <ChooseProductButton product="statement" className={outline}>
+          {t("pro.oneTime.statement.cta")}
+        </ChooseProductButton>
+      ),
+    },
+    {
+      id: "credits",
+      Icon: Coins,
+      price: usd(PRODUCTS["scan-credits"].cents),
+      values: { wallets: credits },
+      proValues: { wallets: number.format(LIMITS.pro.serverScanWallets) },
+      action: (
+        <ChooseProductButton product="scan-credits" className={outline}>
+          {t("pro.oneTime.credits.cta")}
+        </ChooseProductButton>
+      ),
+    },
+    {
+      id: "revoke",
+      Icon: KeyRound,
+      price: usd(PRODUCTS["batch-revoke"].cents),
+      values: undefined,
+      proValues: undefined,
+      action: (
+        <a href={localePath(locale, "/tools/approval-checker")} className={outline}>
+          {t("pro.oneTime.revoke.cta")}
+        </a>
+      ),
+    },
+  ] as const;
   const chainNames = [...new Set(payOptions.map((o) => o.chain))].map((c) => t(`chains.${c}`)).join(", ");
   const section = "mt-20 scroll-mt-20";
   const heading = "text-center text-2xl font-bold sm:text-3xl";
@@ -199,8 +245,8 @@ export default async function ProPage() {
               {t("pro.heroCta")}
               <ArrowRight aria-hidden="true" className="rtl:rotate-180" />
             </ChooseProductButton>
-            <a href="#compare" className={buttonVariants({ variant: "outline", size: "xl" })}>
-              {t("pro.compareCta")}
+            <a href="#one-time" className={buttonVariants({ variant: "outline", size: "xl" })}>
+              {t("pro.oneTimeTitle")}
             </a>
           </div>
           <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
@@ -225,19 +271,67 @@ export default async function ProPage() {
         <div className="mt-8">
           <PlanCards s={cardStrings} freeHref={localePath(locale, "/tools")} />
         </div>
-        <div className="mx-auto mt-5 flex max-w-4xl flex-col gap-4 rounded-2xl border bg-card p-5 sm:flex-row sm:items-center">
-          <div className="flex-1">
-            <h3 className="font-semibold">{t("pro.payAsYouGo")}</h3>
-            <ul className="mt-2 flex flex-col gap-1 text-sm">
-              <li>{t("pro.creditsLine", { price: usd(PRODUCTS["scan-credits"].cents), wallets: credits })}</li>
-              <li>{t("pro.statementLine", { price: usd(PRODUCTS.statement.cents, 2) })}</li>
-              <li>{t("pro.revokeLine", { price: usd(PRODUCTS["batch-revoke"].cents) })}</li>
-            </ul>
-            <p className="mt-1 text-sm text-muted-foreground">{t("pro.payAsYouGoText")}</p>
-          </div>
-          <ChooseProductButton product="scan-credits" className={buttonVariants({ variant: "outline", size: "md" })}>
-            {t("pro.creditsCta")}
-          </ChooseProductButton>
+        <p className="mt-5 text-center text-sm">
+          <a href="#compare" className="font-medium text-primary underline underline-offset-4">
+            {t("pro.compareCta")}
+          </a>
+        </p>
+      </section>
+
+      <section id="one-time" aria-labelledby="one-time-title" className={section}>
+        <h2 id="one-time-title" className={heading}>
+          {t("pro.oneTimeTitle")}
+        </h2>
+        <p className={lead}>{t("pro.oneTimeText")}</p>
+        <ul className="mx-auto mt-8 grid max-w-4xl gap-4 md:grid-cols-3">
+          {oneTime.map(({ id, Icon, price, values, proValues, action }) => (
+            <li key={id} className="flex flex-col rounded-2xl border bg-card p-5" data-testid={`one-time-${id}`}>
+              <h3 className="flex items-center gap-2 font-semibold">
+                <Icon className="size-5 shrink-0 text-primary" aria-hidden="true" />
+                {t(`pro.oneTime.${id}.title`)}
+              </h3>
+              <p className="mt-3 flex flex-wrap items-baseline gap-1.5">
+                <span className="text-2xl font-bold">{price}</span>
+                <span className="text-sm text-muted-foreground">{t(`pro.oneTime.${id}.unit`, values)}</span>
+              </p>
+              <p className="mt-2 flex-1 text-sm text-muted-foreground">{t(`pro.oneTime.${id}.text`)}</p>
+              <p className="mt-3 flex items-start gap-2 text-sm">
+                <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                {t(`pro.oneTime.${id}.pro`, proValues)}
+              </p>
+              <div className="mt-4 flex flex-col">{action}</div>
+            </li>
+          ))}
+        </ul>
+        <p className="mx-auto mt-5 max-w-2xl text-center text-sm text-muted-foreground">
+          {t("pro.oneTimeOften", { price: usd(month) })}
+        </p>
+      </section>
+
+      <section id="buy" aria-labelledby="buy-title" className={section}>
+        <h2 id="buy-title" className={heading}>
+          {t("pro.buyTitle")}
+        </h2>
+        <p className={lead}>{t("pro.buyIntro", { chains: chainNames })}</p>
+        <div className="mt-8">
+          <ProCheckout
+            strings={checkoutStrings}
+            locale={locale}
+            treasury={TREASURY_ADDRESS}
+            options={payOptions.map((o) => ({
+              chain: o.chain,
+              coin: o.coin,
+              symbol: o.symbol,
+              chainName: t(`chains.${o.chain}`),
+              explorer: getChain(o.chain)?.explorer.url ?? "",
+            }))}
+            prices={{
+              "pro-month": month,
+              "pro-year": year,
+              "scan-credits": PRODUCTS["scan-credits"].cents,
+              statement: PRODUCTS.statement.cents,
+            }}
+          />
         </div>
       </section>
 
@@ -324,33 +418,6 @@ export default async function ProPage() {
               </tbody>
             ))}
           </table>
-        </div>
-      </section>
-
-      <section id="buy" aria-labelledby="buy-title" className={section}>
-        <h2 id="buy-title" className={heading}>
-          {t("pro.buyTitle")}
-        </h2>
-        <p className={lead}>{t("pro.buyIntro", { chains: chainNames })}</p>
-        <div className="mt-8">
-          <ProCheckout
-            strings={checkoutStrings}
-            locale={locale}
-            treasury={TREASURY_ADDRESS}
-            options={payOptions.map((o) => ({
-              chain: o.chain,
-              coin: o.coin,
-              symbol: o.symbol,
-              chainName: t(`chains.${o.chain}`),
-              explorer: getChain(o.chain)?.explorer.url ?? "",
-            }))}
-            prices={{
-              "pro-month": month,
-              "pro-year": year,
-              "scan-credits": PRODUCTS["scan-credits"].cents,
-              statement: PRODUCTS.statement.cents,
-            }}
-          />
         </div>
       </section>
 

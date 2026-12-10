@@ -27,11 +27,24 @@ test("the Pro page shows prices, what's always free, and each plan's limits", as
   // "Get Pro" on the card picks the plan in the checkout below.
   await pro.getByRole("button", { name: "Get Pro" }).click();
   await expect(main.getByRole("radio", { name: /Pro, 1 month/ })).toBeChecked();
+  // The plan and the one-time purchases are two separate choices in the checkout (owner request 2026-12-10).
+  const summary = main.getByTestId("pro-summary");
+  await expect(summary).toContainText("Plan, no automatic renewal");
+  await expect(main.getByRole("radio", { name: /Full|statement|credits/ })).toHaveCount(0);
+  await expect(main.getByTestId("one-time-credits")).toContainText("Pro scans up to 10,000 wallets");
+  await main.getByTestId("one-time-credits").getByRole("button", { name: "Buy scan credits" }).click();
+  await expect(main.getByRole("button", { name: /^One-time purchase/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(main.getByRole("radio", { name: /Scan credits/ })).toBeChecked();
+  await expect(main.getByRole("radio", { name: /Pro, 1/ })).toHaveCount(0);
+  await expect(summary).toContainText("One-time purchase");
+  await main.getByRole("button", { name: /^CRYPY Pro plan/ }).click();
+  await expect(main.getByRole("radio", { name: /Pro, 1 year/ })).toBeChecked();
   await expect(row("Watchlist and alerts")).toContainText(/Sign in\s*1\s*50/);
   // Batch revoke is built (X-27): a real Pro feature, no "Coming soon" anywhere.
   await expect(row("Batch revokes without a fee")).toBeVisible();
   await expect(pro).toContainText("Batch revokes at no fee");
-  await expect(main.getByText("$1 per batch revoke (free with Pro)")).toBeVisible();
+  await expect(main.getByTestId("one-time-revoke")).toContainText("$1");
+  await expect(main.getByTestId("one-time-revoke")).toContainText("Free with Pro");
   await expect(main.getByText("Coming soon")).toHaveCount(0);
   // Signed out: the purchase starts with a wallet sign-in, nothing else.
   await expect(main.getByTestId("pro-signin").getByRole("button", { name: "Connect and sign in" })).toBeVisible();

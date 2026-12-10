@@ -53,9 +53,6 @@ export async function ToolsSidebar({ locale }: { locale: Locale }) {
         >
           <BookOpen className="size-[18px] shrink-0 text-primary" aria-hidden="true" />
           <span className="sidebar-label min-w-0 flex-1 truncate">{t("nav.learn")}</span>
-          <span className="sidebar-label shrink-0 rounded bg-low/15 px-1 text-[10px] leading-4 text-low">
-            {t("nav.new")}
-          </span>
         </Link>
         {order.map((category) => {
           const list = (

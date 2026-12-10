@@ -265,7 +265,7 @@
         "Token onayları ve NFT \"tümünü onayla\" izinleri",
         "Sınırsız onaylar ve riskli harcayıcılar öne çıkarılır",
         "Her onay için risk altındaki değer",
-        "Onayları tek tek iptal edin, her zaman kendi cüzdanınızda onaylayarak",
+        "Tek tek ücretsiz iptal edin veya birkaçını tek onayla kaldırın; her zaman kendi cüzdanınızda onaylarsınız",
         "Neyin kontrol edildiği ve neyin eksik olabileceği açıkça belirtilir"
       ],
       "seoTitle": "Token Onay Kontrolü: Bulun ve İptal Edin | CRYPY",
@@ -359,7 +359,7 @@
         "Gönderilen ve alınan tüm coin, token ve NFT'ler, en yeniden en eskiye",
         "İlk ve son etkinlik",
         "Benzer adresli transfer (adres zehirleme) uyarıları",
-        "Filtreler, arama ve CSV dışa aktarma",
+        "Filtreler ve arama; CRYPY Pro ile CSV dışa aktarma",
         "Olası spam gizlenir, asla silinmez"
       ],
       "seoTitle": "Adres Analizi: Tam Cüzdan Geçmişi | CRYPY",
@@ -368,7 +368,7 @@
         "Herhangi bir cüzdan adresi yapıştırın. Cüzdan bağlamanız gerekmez.",
         "CRYPY varsayılan olarak adresin kullanıldığı ağları tarar; başkalarını seçebilirsiniz.",
         "Transferlere gün gün göz atın; gönderilen veya alınan, coin, token veya NFT'ye göre filtreleyin ve token veya adrese göre arayın.",
-        "Daha eski etkinliği yükleyin veya listeyi CSV olarak dışa aktarın."
+        "Ayrıntılar için herhangi bir transferi açın. Daha eski etkinlik ve CSV dışa aktarma CRYPY Pro ile gelir."
       ],
       "faq": [
         {
@@ -401,8 +401,8 @@
       "input": "Cüzdan adresleriniz",
       "cta": "Portföyü aç",
       "features": [
-        "Kendi etiketlerinizle birden çok cüzdan, hesap gerekmez (ücretsiz 5, ücretsiz girişle 10, Pro ile 50)",
-        "Yalnızca bu tarayıcıda saklanır: listeniz ve etiketleriniz CRYPY'nin sunucusunda asla tutulmaz",
+        "Kendi etiketlerinizle birkaç cüzdan, hesap gerekmez (2 ücretsiz, ücretsiz girişle 3, Pro ile 50)",
+        "Giriş yapıp listeyi hesabınızda tutmayı seçmediğiniz sürece yalnızca bu tarayıcıda saklanır",
         "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea genelinde tek toplam",
         "Ağa göre, cüzdana göre ve ağlar arasında birleştirilmiş en büyük varlıklar",
         "Cüzdan başına dikkat gerektiren onaylar ve GoPlus'ın işaretlediği tokenlar",
@@ -410,7 +410,7 @@
       ],
       "howTo": [
         "Cüzdan ekle'ye dokunun ve genel bir adres yapıştırın (0x…). İsterseniz Ana veya Birikim gibi bir etiket verin.",
-        "En fazla 20 olmak üzere daha fazla cüzdan ekleyin. Portföy bu tarayıcıda kaydedilir, bir dahaki sefere burada olur.",
+        "Planınızın sınırına kadar daha fazla cüzdan ekleyin. Portföy bu tarayıcıda saklanır, bir dahaki sefere burada olur.",
         "Tüm bakiyeleri, onayları ve etkinliği görmek için herhangi bir cüzdanı açın veya varlıkları CSV olarak dışa aktarın."
       ],
       "faq": [
@@ -420,7 +420,7 @@
         },
         {
           "q": "Portföyüm nerede saklanıyor?",
-          "a": "Yalnızca bu tarayıcıda (yerel depolama). Cüzdan listeniz ve etiketleriniz CRYPY'ye asla liste olarak gönderilmez veya sunucusunda saklanmaz; her cüzdanın bakiyesi adres adres okunur. Her adres sorgusunda olduğu gibi, bir sağlayıcı arızalandığında sayfaların çalışması için her cüzdanın son sonucu son sorgudan sonra en fazla 7 gün saklanır. Tarayıcı verilerini temizlemek portföyü siler."
+          "a": "Yalnızca bu tarayıcıda (yerel depolama). Cüzdan listeniz ve etiketleriniz CRYPY'ye asla liste olarak gönderilmez veya sunucusunda saklanmaz; her cüzdanın bakiyesi adres adres okunur. Her adres sorgusunda olduğu gibi, bir sağlayıcı arızalandığında sayfaların çalışması için her cüzdanın son sonucu son sorgudan sonra en fazla 7 gün saklanır. Tarayıcı verilerini temizlemek portföyü siler. Giriş yaparsanız listeyi hesabınızda da tutmayı seçebilirsiniz; böylece tüm cihazlarınızda olur."
         },
         {
           "q": "\"Son bakışınızdan bu yana\" ne demek?",
@@ -535,7 +535,7 @@
       "cta": "Uyarıları kur",
       "features": [
         "Cüzdanınızla giriş yapın: ücretsiz imzalı bir mesaj, asla bir işlem değil",
-        "1 adresi veya tokenı ücretsiz izleyin (CRYPY Pro ile 50), desteklenen her zincirde, yaklaşık her dakika kontrol edilir",
+        "1 adresi veya token'ı ücretsiz izleyin (CRYPY Pro ile 50), desteklenen tüm zincirlerde, yaklaşık her dakika kontrol edilir. Ücretsiz hesaplar en fazla saatte bir, Pro ise bulunur bulunmaz mesaj alır",
         "Her öğe için: belirli tutarın üzerinde coin ve token gönderme veya alma, yeni onaylar, büyük değer düşüşleri ve token güvenliği ile likiditesindeki değişiklikler",
         "Telegram'da veya tarayıcı bildirimi olarak uyarılar, sessiz saatlerle, ayrıca bu sayfada bir geçmiş",
         "Verilerinizi indirin veya hesabınızı istediğiniz zaman silin"
@@ -556,7 +556,7 @@
         },
         {
           "q": "Uyarılar ne kadar hızlı geliyor?",
-          "a": "Transferler ve onaylar yaklaşık dakikada bir, en yeni bloğun birkaç blok gerisinden kontrol edilir; böylece kısa bir zincir yeniden düzenlemesi yanlış uyarılara yol açmaz. Değer düşüşleri ile token güvenliği ve likiditesi saatte bir kontrol edilir. Sessiz saatlerde uyarılar bekler ve saatler bitince birlikte gelir."
+          "a": "Transferler ve onaylar yaklaşık dakikada bir, en yeni bloğun birkaç blok gerisinden kontrol edilir; böylece kısa bir zincir yeniden düzenlemesi yanlış uyarılara yol açmaz. Değer düşüşleri ile token güvenliği ve likiditesi saatte bir kontrol edilir. Sessiz saatlerde uyarılar bekler ve saatler bitince birlikte gelir. Ücretsiz hesaplar en fazla saatte bir mesaj alır; CRYPY Pro bulunur bulunmaz alır."
         },
         {
           "q": "Her uyarıya güvenebilir miyim?",
@@ -822,7 +822,7 @@
         },
         {
           "q": "Kaç adres kontrol edebilirim?",
-          "a": "Hesap olmadan ücretsiz: CRYPY sunucularında tarama başına 50 cüzdan (günde 3 tarama) veya tarayıcınızda 100. Cüzdanınızla giriş yaparak 100 ve 200 cüzdan (günde 10 tarama) elde edin. CRYPY Pro her iki yolla da 10.000 cüzdana kadar tarar. Tarama kredileri, ücretsiz limitinizin üzerindeki cüzdanları ve günün ücretsiz taramalarından sonraki taramaları karşılar (cüzdan başına 1 kredi). Her tarama 8 ağdan herhangi birini, yerel coin ve en fazla 5 tokenla kapsar."
+          "a": "Hesapsız ücretsiz: CRYPY sunucularında tarama başına 20 cüzdan (günde 1 tarama) veya tarayıcınızda 25. Her iki yolda da 50 cüzdan ve sunucularda günde 3 tarama için cüzdanınızla giriş yapın. CRYPY Pro her iki yolla da 10.000 cüzdana kadar tarar. Tarama kredileri, ücretsiz limitinizin üzerindeki cüzdanları ve günün ücretsiz taramalarından sonraki taramaları karşılar (cüzdan başına 1 kredi). Her tarama 8 ağdan herhangi birini, yerel coin ve en fazla 5 tokenla kapsar."
         },
         {
           "q": "Bir adres neden kontrat olarak gösteriliyor?",
@@ -1818,11 +1818,11 @@
         },
         {
           "q": "Ücreti nedir?",
-          "a": "Sahip sayısını ve en büyük 50 sahibi görmek ücretsizdir (hesapsız günde 2, ücretsiz cüzdan girişiyle 5, Pro ile 10 anlık görüntü). Tam liste ve dışa aktarımları CRYPY Pro'ya dahildir ya da her 100 sahip için 1 tarama kredisi tutar."
+          "a": "Sahip sayısını ve en büyük 50 sahibi görmek ücretsizdir (ücretsiz cüzdan girişiyle günde 1, Pro ile 10 anlık görüntü). Tam liste ve dışa aktarımları CRYPY Pro'ya dahildir ya da her 100 sahip için 1 tarama kredisi tutar."
         },
         {
           "q": "Hangi token'lar çalışır?",
-          "a": "CRYPY'nin tam transfer geçmişlerini okuyabildiği ağlarda, en fazla 150.000 transferi olan ERC-20 token'ları. Büyük stablecoin'ler gibi çok yoğun token'ların çok daha fazla transferi vardır ve bu yolla görüntülenemez."
+          "a": "CRYPY'nin tam transfer geçmişlerini okuyabildiği ağlarda, en fazla 150.000 transferi olan ERC-20 token'ları. Büyük stablecoin'ler gibi daha yoğun token'larda tam liste yerine en büyük sahipleri görürsünüz."
         },
         {
           "q": "Airdrop listesi için kullanabilir miyim?",
@@ -3345,13 +3345,13 @@
       "name": "Cüzdan Ekstresi",
       "question": "Ne girdi, ne çıktı, ne kaldı?",
       "seoTitle": "Kripto Cüzdan Ekstresi: PDF, Excel, CSV | CRYPY",
-      "seoDescription": "Herhangi bir Ethereum veya BNB Chain cüzdanı için banka tarzı ekstre oluşturun: bakiyeler, tüm hareketler ve ücretler, blokzincirle kontrol edilmiş.",
+      "seoDescription": "MetaMask, Trust Wallet veya herhangi bir adres için banka tarzı ekstre oluşturun: USDT, ETH, BNB ve dahası. Bakiye, tarih, saat ve ücretler kontrol edilir.",
       "description": "Herhangi bir cüzdan için banka tarzı ekstre: bir coin veya token'ın açılış bakiyesi, tüm giriş ve çıkışları, ücretleri ve kapanış bakiyesi, blokzincirle kontrol edilmiş.",
       "input": "Bir cüzdan adresi",
       "cta": "Ekstre oluştur",
       "features": [
         "Açılış ve kapanış bakiyesi blokzincirden tam bloklarında okunur, asla tahmin edilmez",
-        "Her hareket; tarihi, türü, karşı tarafı, referansı, güncel bakiyesi ve o günkü dolar değeriyle",
+        "Her hareket; kendi saat diliminizdeki tarih ve saati, türü, karşı tarafı, referansı, güncel bakiyesi ve o günkü dolar değeriyle",
         "Her şeyin tuttuğuna dair kontrol, tutmadığında ise açık bir açıklama",
         "Pro veya tek seferlik tam ekstreyle PDF, Excel, CSV ve JSON indirme"
       ],
@@ -3361,6 +3361,14 @@
         "Dönemi seçin ve Ekstre oluştur'a basın."
       ],
       "faq": [
+        {
+          "q": "MetaMask veya Trust Wallet ekstresini nasıl alırım?",
+          "a": "Uygulamadan herkese açık adresinizi kopyalayın, yukarıya yapıştırın, ağı ve coini, ardından dönemi seçin. Cüzdanınızı bağlamazsınız ve CRYPY asla kurtarma ifadenizi veya özel anahtarınızı istemez."
+        },
+        {
+          "q": "USDT (BEP-20 veya ERC-20) için ekstre alabilir miyim?",
+          "a": "Evet. USDT BEP-20 için BNB Chain'i, USDT ERC-20 için Ethereum'u seçin, sonra USDT'yi seçin. Bunlar ayrı token'lardır, bu yüzden her ağın kendi ekstresi vardır. Tron'daki USDT (TRC-20) kapsam dışıdır."
+        },
         {
           "q": "Bu bir banka ekstresi mi?",
           "a": "Hayır. Düzeni öyledir, ancak herkese açık blokzincir verilerinin bir raporudur. CRYPY bir cüzdanın kime ait olduğunu bilmez, bu yüzden bunu kimse için doğrulayamaz."
@@ -3385,7 +3393,16 @@
           "q": "Vergi için kullanabilir miyim?",
           "a": "Size veya muhasebecinize neler olduğunu görmede yardımcı olabilir, ancak vergi danışmanlığı değildir ve kâr veya zarar hesaplamaz."
         }
-      ]
+      ],
+      "h1": "Kripto Cüzdan Ekstresi",
+      "about": {
+        "heading": "Cüzdan ekstresi kimler için",
+        "paragraphs": [
+          "MetaMask, Trust Wallet, Rabby veya Ledger gibi kendi saklama cüzdanları coinlerinizi tutar, ama kimse size aylık ekstre göndermez. CRYPY ekstreyi herkese açık blokzincirden oluşturur; bu yüzden hangi uygulamada oluşturulmuş olursa olsun Ethereum ve BNB Chain'deki her adresle çalışır.",
+          "Muhasebecinize açık bir liste vermek, müşterilerin USDT veya USDC ödemelerini eşleştirmek, bir dolandırıcılıktan sonra cüzdandan ne çıktığını görmek ya da bakiyenin bir ayda nasıl değiştiğini izlemek için kullanılır.",
+          "Blok gezgininin CSV dosyası işlemleri listeler. Ekstre orada eksik olanı ekler: baştaki ve sondaki bakiye, her hareketten sonraki bakiye, ayrı sütunda ağ ücretleri ve her şeyin tuttuğuna dair kontrol."
+        ]
+      }
     }
   },
   "toolPage": {
@@ -3430,7 +3447,8 @@
     "terms": "Koşullar",
     "risk": "Risk bildirimi",
     "languages": "Diller",
-    "popularTools": "Popüler araçlar"
+    "popularTools": "Popüler araçlar",
+    "legal": "Yasal"
   },
   "legal": {
     "privacy": {
@@ -3484,7 +3502,8 @@
   "notFound": {
     "title": "Sayfa bulunamadı",
     "text": "Bu sayfa yok veya taşınmış.",
-    "home": "Ana sayfaya git"
+    "home": "Ana sayfaya git",
+    "tools": "Tüm araçları gör"
   },
   "chains": {
     "ethereum": "Ethereum",
@@ -6725,7 +6744,7 @@
       "watchTitle": "Değişiklikleri izle",
       "watchText": "Bu cüzdanlardan biri gönderdiğinde, aldığında veya yeni bir onay verdiğinde Telegram mesajı alın.",
       "watchButton": "Uyarıları kur",
-      "watchNote": "Cüzdanınızla ücretsiz giriş gerekir (imzalanacak bir mesaj, işlem değil). En fazla 10 izlenen öğe; {count} cüzdanınızdan hangilerini seçeceğinize siz karar verirsiniz.",
+      "watchNote": "Cüzdanınızla ücretsiz giriş gerekir (imzalanacak bir mesaj, işlem değil). 1 öğe ücretsiz, CRYPY Pro ile 50 öğe izlenir; {count} cüzdanınızdan hangilerini seçeceğinize siz karar verirsiniz.",
       "chainsSaved": "Şu anda okunamadı, daha önceki bir okuma (en fazla 7 günlük) gösteriliyor: {chains}. Toplamlara dahildir.",
       "chainsReading": "Hâlâ okunuyor: {chains}. Toplam birazdan kendiliğinden güncellenir.",
       "morePro": "Pro ile en fazla {max} cüzdan takip edin",
@@ -9064,7 +9083,7 @@
       "from": "Başlangıç",
       "to": "Bitiş",
       "pro": "Pro",
-      "perDay": "Bugünkü {max} ekstre hakkınızdan {used} kullanıldı",
+      "perDay": "Bugün {max} ekstreden {used} kullanıldı",
       "timeHint": "Genellikle birkaç saniyede hazır olur. Yoğun cüzdanlar bir dakikayı bulabilir.",
       "singlesLeft": "Tek seferlik tam ekstre kullan ({count} kaldı)",
       "create": "Ekstre oluştur",
@@ -9147,10 +9166,11 @@
         "viewTx": "{hash} işlemini görüntüle",
         "ownLabel": "{name} (etiketiniz)",
         "rounded": "Tutarlar kolay okunması için yuvarlanmıştır. Excel, CSV ve JSON tam tutarları içerir.",
-        "noPrice": "O gün için güvenilir fiyat bulunamadığında dolar değeri gösterilmez."
+        "noPrice": "O gün için güvenilir fiyat bulunamadığında dolar değeri gösterilmez.",
+        "zone": "Saatler sizin saat diliminizdedir: {zone}. Dönem UTC günlerine göredir; bu yüzden başına veya sonuna yakın bir saat bir önceki veya sonraki güne denk gelebilir."
       },
       "cols": {
-        "date": "Tarih",
+        "date": "Tarih ve saat",
         "type": "Tür",
         "who": "Gönderen veya alıcı",
         "ref": "Referans",
@@ -9209,8 +9229,15 @@
         "notesTitle": "Lütfen dikkat",
         "notes": "Bu, herkese açık blokzincir verilerinin bir raporudur; banka belgesi değildir. CRYPY bu cüzdanın kime ait olduğunu bilmez. Dolar değerleri o günün kapanış fiyatını kullanır. Bu, vergi danışmanlığı değildir. PDF düzenlenebilir; aynı ekstreyi {url} adresinde oluşturarak karşılaştırın.",
         "zeroNote": "{count} sıfır tutarlı transfer dahil edilmedi. Hiçbir şey taşımazlar ve çoğu zaman dolandırıcılar gönderir.",
-        "created": "Oluşturulma: {date} UTC, crypy.org",
-        "page": "Sayfa {page}/{total}"
+        "created": "Oluşturulma: {date}, crypy.org",
+        "page": "Sayfa {page}/{total}",
+        "timeZone": "Saat dilimi",
+        "byMonth": "Aylara göre (UTC)",
+        "month": "Ay",
+        "verifyTitle": "Bu ekstreyi kontrol edin",
+        "verify": "Aynı ekstreyi CRYPY'de oluşturmak için kodu tarayın veya bağlantıyı açın, sonra rakamları karşılaştırın.",
+        "utcPeriod": "{period} (UTC günleri)",
+        "times": "Saatler {zone} olarak gösterilir."
       },
       "files": {
         "sheet": "Ekstre",
@@ -9219,14 +9246,38 @@
         "feeCoin": "Ücret ({symbol})",
         "valueUsd": "O günkü değer (USD)",
         "hash": "İşlem",
-        "block": "Blok"
+        "block": "Blok",
+        "localTime": "Tarih ve saat ({zone})"
+      },
+      "plan": {
+        "title": "Ekstreler için planınız",
+        "visitor": "Giriş yapılmadı",
+        "free": "Ücretsiz hesap",
+        "pro": "Pro",
+        "days": "Ekstre başına en fazla {days} gün",
+        "rows": "En yeni {rows} satır ve tüm dönemin toplamları",
+        "allRows": "Tüm satırlar, en fazla {rows}",
+        "noFiles": "İndirme yok",
+        "files": "PDF, Excel, CSV ve JSON indirmeleri",
+        "resets": "Yenileri {hours} sa {minutes} dk sonra",
+        "signInTitle": "Cüzdanınızla ücretsiz giriş yapın",
+        "signInText": "Günde {max} ekstre, her birinde {rows} satır. Giriş yalnızca bir mesajdır, asla işlem değildir.",
+        "signIn": "Ücretsiz giriş yap",
+        "signingIn": "Cüzdanınızı kontrol edin…",
+        "signInFailed": "Giriş yapılamadı. Lütfen tekrar deneyin.",
+        "proTitle": "CRYPY Pro, ayda {price}",
+        "proText": "Günde {max} ekstre, 12 aya kadar, tüm satırlar ve tüm indirmeler.",
+        "seePro": "CRYPY Pro'yu gör",
+        "once": "Ya da plansız, {price} karşılığında bir tam ekstre satın alın",
+        "usedTitle": "Bugünkü ekstre hakkınızı kullandınız",
+        "usedText": "Yenileri {hours} sa {minutes} dk sonra. Şimdi devam etmek için aşağıdakilerden birini seçin."
       }
     }
   },
   "seo": {
     "homeTitle": "CRYPY: Ücretsiz Kripto Cüzdan, Token ve İşlem Kontrolü",
     "toolsTitle": "Tüm Ücretsiz Kripto Cüzdan ve Token Araçları | CRYPY",
-    "toolsDescription": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea'da cüzdan, token ve işlem kontrolü için 14 ücretsiz araç: token, onay, gas."
+    "toolsDescription": "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea'da cüzdan, token ve işlem kontrolü için {count} ücretsiz araç: token, onay, gas."
   },
   "learn": {
     "seoTitle": "Kripto Güvenlik Rehberleri: Dolandırıcılık, Gas | CRYPY",
@@ -9588,10 +9639,6 @@
     "proName": "Pro",
     "perMonth": "/ ay",
     "proText": "Çok sayıda cüzdanla çalışan araştırmacılar, yatırımcılar ve ekipler için.",
-    "payAsYouGo": "Kullandıkça öde",
-    "creditsLine": "Planınızın üzerindeki {wallets} cüzdan taraması için {price}",
-    "revokeLine": "Toplu iptal başına {price} (Pro ile ücretsiz)",
-    "payAsYouGoText": "Plan gerekmez. Tarama kredilerinin süresi dolmaz.",
     "compareTitle": "Her planın içeriği",
     "feature": "Özellik",
     "tiers": {
@@ -9632,7 +9679,7 @@
       "fullContractEvents": "Sözleşme olayları: istediğiniz blok aralığı, filtreler ve CSV",
       "blockLookupsPerDay": "Günlük zaman ve blok araması",
       "siteChecksPerDay": "Günlük site kontrolü",
-      "watchEveryMinutes": "İzlenen cüzdanların kontrolü",
+      "watchEveryMinutes": "Uyarıların gönderimi",
       "tokenWatchItems": "Token izleme listenizdeki tokenler",
       "safeTransactions": "Safe çoklu imza işlemleri (bekleyen ve geçmiş)",
       "largeTransfers": "Listelenen en büyük transferler (token sayfası)",
@@ -9648,7 +9695,7 @@
     "no": "Dahil değil",
     "unlimited": "Sınırsız",
     "needsAccount": "Giriş yapın",
-    "buyTitle": "Pro veya tarama kredisi satın alın",
+    "buyTitle": "Ödeme",
     "buyIntro": "{chains} üzerinde kendi cüzdanınızdan USDT, USDC veya ağın kendi coiniyle ödeyin. CRYPY ödemeyi blokzincirde kontrol eder ve hesabınıza ekler.",
     "checkout": {
       "loading": "Yükleniyor…",
@@ -9749,10 +9796,23 @@
       },
       "paidStatement": "Teşekkürler! Hesabınıza bir tam cüzdan ekstresi eklendi.",
       "statements": "Tam cüzdan ekstresi: {count}",
-      "openStatement": "Ekstrenizi oluşturun"
+      "openStatement": "Ekstrenizi oluşturun",
+      "kinds": {
+        "plan": "CRYPY Pro planı",
+        "planHint": "Her şey, bir ay veya bir yıl için",
+        "once": "Tek seferlik alım",
+        "onceHint": "Tek bir şey, plan gerekmez"
+      },
+      "summaryKind": "Tür",
+      "summaryPlan": "Plan, otomatik yenileme yok",
+      "summaryOnce": "Tek seferlik alım"
     },
     "faqTitle": "Pro hakkında sorular",
     "faq": [
+      {
+        "q": "Pro mu, tek seferlik alım mı gerekir?",
+        "a": "CRYPY'yi sık kullanıyorsanız Pro'yu seçin: tüm sınırları bir ay veya bir yıl boyunca yükseltir. Tam bir cüzdan ekstresi gibi tek bir şeye ihtiyacınız varsa tek seferlik alımı seçin. Tek seferlik alım yalnızca onu ekler ve planınızı değiştirmez."
+      },
       {
         "q": "Ücretsiz kullanıcılar ne alır?",
         "a": "Ethereum ve BNB Chain'de günde 5 derin kontrol (ücretsiz girişle 15 ve bir ağ daha), bir tokenin temel uyarıları, izin listesi, tekli iptaller ve bir cüzdanın son 20 işlemi. Ciddi uyarılar her planda gösterilir ve ödeme yapmak bir kontrolün sonucunu asla değiştirmez."
@@ -9791,8 +9851,8 @@
       "Kendi cüzdanınızdan ödenir",
       "Blokzincirde kontrol edilir"
     ],
-    "pricingTitle": "Basit fiyatlar",
-    "pricingText": "Ücretsiz başlayın. Daha büyük listeler, daha çok cüzdan ve daha fazla dışa aktarma gerektiğinde yükseltin.",
+    "pricingTitle": "CRYPY Pro planı",
+    "pricingText": "Her şeyi içeren tek plan; aylık veya yıllık ödenir. Asla kendiliğinden yenilenmez.",
     "billing": "Ödeme dönemi",
     "monthly": "Aylık",
     "yearly": "Yıllık",
@@ -9806,7 +9866,7 @@
       "3 cüzdanı takip edin ve 1 tanesini uyarılarla izleyin"
     ],
     "freeCta": "Ücretsiz araçları keşfedin",
-    "proBadge": "Yoğun kullanım için",
+    "proBadge": "Her şey dahil",
     "perYear": "/ yıl",
     "yearlyEquivalent": "Aylık {price}, yıllık ödenir",
     "monthlyNote": "Her seferinde bir ay ödeyin",
@@ -9816,10 +9876,9 @@
       "Tam etkinlik geçmişi ve tam işlem açıklamaları",
       "CSV, Excel ve JSON dışa aktarmaları",
       "Liste başına 10.000 cüzdana kadar tarama",
-      "50 cüzdanı takip edin ve 50 tanesini 5 dakikada bir uyarılarla izleyin"
+      "50 cüzdanı takip edin ve 50 tanesini izleyin; uyarılar bulunur bulunmaz gönderilir"
     ],
     "proCta": "Pro'ya geç",
-    "creditsCta": "Tarama kredisi satın al",
     "alwaysFreeTitle": "Herkes için her zaman ücretsiz",
     "alwaysFreeText": "Ödeme yapmak bir kontrolün sonucunu asla değiştirmez ve sizi koruyan uyarılar her planda gösterilir.",
     "alwaysFreeItems": [
@@ -9861,11 +9920,37 @@
         "some": "Ethereum, BNB Chain{count, plural, =0 {} other { + # tane daha}}",
         "all": "8'in tamamı"
       },
-      "everyMinutes": "{count, plural, other {# dakikada bir}}",
       "fullHistory": "Tam geçmiş",
-      "lastRows": "Son {count}"
+      "lastRows": "Son {count}",
+      "alertsHourly": "En fazla saatte bir",
+      "alertsAsap": "Bulunur bulunmaz"
     },
-    "statementLine": "Tam cüzdan ekstresi başına {price} (Pro'ya dahil)"
+    "oneTimeTitle": "Tek seferlik alımlar",
+    "oneTimeText": "Yalnızca bir şeye mi ihtiyacınız var? Bir kez ödeyin. Plan gerekmez.",
+    "oneTime": {
+      "statement": {
+        "title": "Tam cüzdan ekstresi",
+        "unit": "ekstre başına",
+        "text": "Bir coin veya token için 12 aya kadar, tüm satırlar ve PDF, Excel, CSV ve JSON ile. Süresi dolmaz.",
+        "pro": "Pro'ya dahil: günde {perDay}",
+        "cta": "Bir ekstre satın al"
+      },
+      "credits": {
+        "title": "Tarama kredisi",
+        "unit": "{wallets} kredi için",
+        "text": "Ücretsiz sınırınızı aşan cüzdan listeleri ve tam sahip listelerini açmak için. Kredilerin süresi dolmaz.",
+        "pro": "Pro, kredi gerekmeden liste başına {wallets} cüzdana kadar tarar",
+        "cta": "Tarama kredisi satın al"
+      },
+      "revoke": {
+        "title": "Toplu iptal",
+        "unit": "toplu işlem başına",
+        "text": "Bir ağdaki birkaç onayı cüzdanınızda tek bir onayla kaldırın. Kullanırken Onay Kontrolü'nde ödersiniz.",
+        "pro": "Pro ile ücretsiz",
+        "cta": "Onay Kontrolü'nü aç"
+      }
+    },
+    "oneTimeOften": "Bunlara sık mı ihtiyaç duyuyorsunuz? Pro ayda {price} tutar; tam ekstreleri, toplu iptalleri ve çok daha büyük taramaları içerir."
   },
   "account": {
     "title": "Plan ve kullanım",

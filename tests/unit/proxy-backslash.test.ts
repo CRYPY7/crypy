@@ -34,4 +34,10 @@ describe("proxy with a backslash in the path", () => {
       "1",
     );
   });
+
+  it("never sends the local 404 rewrite over https, which the app behind nginx can't answer", () => {
+    const answer = proxy(new NextRequest("https://127.0.0.1:3000/en/learn/not-a-guide"));
+    expect(answer.status).toBe(404);
+    expect(answer.headers.get("x-middleware-rewrite")).toBe("http://localhost:3000/en/not-found");
+  });
 });

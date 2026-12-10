@@ -19,6 +19,8 @@ test.describe("search engine readiness", () => {
   test("every sitemap page has a good title, description, one H1, canonical link and valid structured data", async ({
     request,
   }) => {
+    // Reads every page in the sitemap, one after another: 17 s alone, more while other tests run.
+    test.setTimeout(120_000);
     const paths = await sitemapPaths(request);
     expect(paths.length).toBeGreaterThan(15);
     expect(paths, "personal pages stay out of the sitemap").not.toContain("/en/settings");

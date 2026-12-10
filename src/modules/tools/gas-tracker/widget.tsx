@@ -162,34 +162,39 @@ export function GasTracker({
         {/* Scrolls sideways on phones; focusable so keyboard users can scroll it too. */}
         <div tabIndex={0} role="group" aria-labelledby="gas-costs" className="overflow-x-auto">
           <table className="w-full min-w-[36rem] text-sm">
+            {/* Networks are the rows: there are more of them than actions, so all columns fit on a laptop. */}
             <thead>
-              <tr className="text-xs text-muted-foreground">
+              <tr className="align-bottom text-xs text-muted-foreground">
                 <th scope="col" className="py-2 text-start font-medium">
                   {s.action}
                 </th>
-                <th scope="col" className="py-2 text-end font-medium">
-                  {s.typicalGas}
-                </th>
-                {data.chains.map((c) => (
-                  <th key={c.chain} scope="col" className="py-2 ps-3 text-end font-medium">
-                    {fill(s.onChain!, { chain: info(c.chain)?.name ?? c.chain })}
+                {actions.map((a) => (
+                  <th key={a} scope="col" className="py-2 ps-3 text-end font-medium">
+                    {s[`action_${a}`]}
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {actions.map((a) => (
-                <tr key={a} className="border-t">
-                  <th scope="row" className="py-2.5 text-start font-normal">
-                    {s[`action_${a}`]}
-                  </th>
-                  <td className="py-2.5 text-end text-muted-foreground tabular-nums">
+              <tr className="border-t text-muted-foreground">
+                <th scope="row" className="py-2.5 text-start font-normal">
+                  {s.typicalGas}
+                </th>
+                {actions.map((a) => (
+                  <td key={a} className="py-2.5 ps-3 text-end tabular-nums">
                     {TYPICAL_GAS[a].toLocaleString(locale)}
                   </td>
-                  {data.chains.map((c) => {
+                ))}
+              </tr>
+              {data.chains.map((c) => (
+                <tr key={c.chain} className="border-t">
+                  <th scope="row" className="py-2.5 text-start font-medium">
+                    {info(c.chain)?.name ?? c.chain}
+                  </th>
+                  {actions.map((a) => {
                     const cost = actionCost(a, c.speeds.average, c.coinUsd, c.l1Fees?.[a]);
                     return (
-                      <td key={c.chain} className="py-2.5 ps-3 text-end whitespace-nowrap tabular-nums">
+                      <td key={a} className="py-2.5 ps-3 text-end whitespace-nowrap tabular-nums">
                         {cost.usd !== null && (
                           <span className="block font-semibold">{formatFeeUsd(cost.usd, locale)}</span>
                         )}

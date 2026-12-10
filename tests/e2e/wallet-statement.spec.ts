@@ -137,8 +137,30 @@ test("a visitor gets the totals, the newest rows and a clear way to the rest", a
   // Coming back to the page shows the same statement; a new one can be started.
   await page.goto(PAGE);
   await expect(page.getByTestId("statement-result")).toBeVisible();
-  await page.getByRole("button", { name: "New statement" }).click();
-  await expect(page.getByTestId("statement-form")).toBeVisible();
+  // "New statement" is above the result (seen at once) and below it, and keeps the wallet filled in.
+  const again = page.getByRole("button", { name: "New statement" });
+  await expect(again).toHaveCount(2);
+  await expect(again.first()).toBeInViewport();
+  await again.last().click();
+  const form = page.getByTestId("statement-form");
+  await expect(form.getByLabel("Wallet address")).toHaveValue(WALLET);
+  await expect(form).toBeInViewport();
+});
+
+test.describe("in Karachi", () => {
+  test.use({ timezoneId: "Asia/Karachi" });
+  test("times follow the visitor's clock, and the link from a PDF fills in the form", async ({ page, isMobile }) => {
+    const asked = await mock(page, { id: ID }, [job({ status: "done", view: statement(false) })]);
+    const token = "0x55d398326f99059fF775485246999027B3197955";
+    await page.goto(`${PAGE}#chain=bsc&wallet=${WALLET}&token=${token}&from=2026-11-01&to=2026-11-30`);
+    await page.getByRole("button", { name: "Create statement" }).click();
+    const rows = page.getByTestId(isMobile ? "statement-list" : "statement-table");
+    await expect(rows).toContainText("Nov 12, 2026");
+    await expect(rows).toContainText("3:00:00 PM");
+    await expect(page.getByTestId("statement-zone")).toContainText("UTC+5");
+    expect(asked.body).toMatchObject({ chain: "bsc", wallet: WALLET, from: "2026-11-01", to: "2026-11-30" });
+    expect(String(asked.body?.token).toLowerCase()).toBe(token.toLowerCase());
+  });
 });
 
 test("the form explains what is missing, and long periods need a full statement", async ({ page }) => {
@@ -154,6 +176,51 @@ test("the form explains what is missing, and long periods need a full statement"
   await page.getByTestId("statement-form").getByLabel("Wallet address").fill(WALLET);
   await create.click();
   await expect(page.getByText("You've used today's statements (1). New ones from 00:00 UTC.")).toBeVisible();
+});
+
+test("the plan card says what is free; a used-up day offers the next steps", async ({ page }) => {
+  const answer = (over: object) => ({
+    ok: true,
+    data: {
+      tier: "visitor",
+      signedIn: false,
+      address: null,
+      planUntil: null,
+      scanCredits: 0,
+      today: { serverScans: 0, statements: 0, resetsAt: new Date(Date.now() + 5.5 * 3_600_000).toISOString() },
+      ...over,
+    },
+  });
+  let state = answer({});
+  await page.route("**/api/v1/plan", (r) => r.fulfill({ json: state }));
+  await page.goto(PAGE);
+  const card = page.getByTestId("statement-plan");
+  await expect(card).toContainText("0 of 1 statements used today");
+  await expect(card).toContainText("2 statements a day with 100 rows");
+  await expect(card.getByRole("link", { name: "See CRYPY Pro" })).toHaveAttribute("href", "/en/pro");
+  const create = page.getByRole("button", { name: "Create statement" });
+  const [cardBox, createBox] = [(await card.boundingBox())!, (await create.boundingBox())!];
+  expect(cardBox.y).toBeGreaterThan(createBox.y); // Never between the form and its button.
+  // Signing in starts only when the person presses it: the wallet window opens, nothing is signed.
+  await card.getByRole("button", { name: "Sign in free" }).click();
+  await expect(page.getByRole("dialog", { name: "Connect a wallet" })).toBeVisible();
+
+  // Today's statement is used: the next steps take the button's place.
+  const used = { serverScans: 0, statements: 1, resetsAt: new Date(Date.now() + 5.5 * 3_600_000).toISOString() };
+  state = answer({ today: used });
+  await page.reload();
+  const limit = page.getByTestId("statement-limit-reached");
+  await expect(limit).toContainText("You've used today's statements");
+  await expect(limit).toContainText(/New ones in 5 h \d+ min/);
+  await expect(create).toHaveCount(0);
+  await expect(limit.getByRole("link", { name: /One full statement/ })).toHaveAttribute("href", /product=statement/);
+
+  // Pro sees its own allowance and nothing to buy.
+  state = answer({ tier: "pro", signedIn: true, today: used });
+  await page.reload();
+  await expect(card).toContainText("1 of 20 statements used today");
+  await expect(card.getByRole("link")).toHaveCount(0);
+  await expect(create).toBeVisible();
 });
 
 test("a running statement can be cancelled, and a problem says what to do", async ({ page }) => {

@@ -10,6 +10,7 @@ import { ToolsGrid } from "@/components/tools/tools-grid";
 import { MyTools } from "@/components/recent/my-tools";
 import { isLocale } from "@/i18n/locales";
 import { pageAlternates } from "@/lib/metadata";
+import { tools as registry } from "@/config/tools";
 import { getCategoryLabels, getToolViews } from "@/lib/tools-view";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("seo");
   return {
     title: { absolute: t("toolsTitle") },
-    description: t("toolsDescription"),
+    description: t("toolsDescription", { count: registry.length }),
     ...pageAlternates(locale, "/tools"),
   };
 }
@@ -37,7 +38,7 @@ export default async function ToolsPage() {
           "@context": "https://schema.org",
           "@type": "CollectionPage",
           name: t("seo.toolsTitle"),
-          description: t("seo.toolsDescription"),
+          description: t("seo.toolsDescription", { count: tools.length }),
           url: url("/tools"),
           inLanguage: locale,
           mainEntity: {

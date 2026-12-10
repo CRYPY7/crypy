@@ -1,0 +1,104 @@
+{
+  "title": "Cómo obtener un extracto de una billetera cripto",
+  "seoTitle": "Extracto de MetaMask y Trust Wallet: cómo hacerlo | CRYPY",
+  "description": "Cómo obtener un extracto de estilo bancario de MetaMask, Trust Wallet o cualquier dirección: saldos, transferencias con fecha y hora, y comisiones de red.",
+  "summary": "Convierte el historial público de una billetera en un extracto claro para tus registros o tu contable.",
+  "inShort": [
+    "Solo necesitas la dirección pública de la billetera. Sin conexión, sin firma y nunca la frase semilla.",
+    "Un extracto cubre una moneda o token, en una red y un periodo.",
+    "Muestra lo que pasó en una billetera. No demuestra de quién es."
+  ],
+  "sections": [
+    {
+      "id": "what",
+      "heading": "Por qué tu billetera no te envía uno",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un banco lleva tu cuenta, así que puede enviarte un extracto. Una billetera de autocustodia como MetaMask o Trust Wallet es distinta: la app guarda tus claves y los registros están en la blockchain pública. La propia ayuda de MetaMask dice que no tiene exportación integrada a CSV o PDF y remite a un explorador de bloques."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Cuenta en un exchange:** las monedas en un exchange se mueven en sus propios libros. Pide ese extracto al exchange.",
+            "**CSV del explorador de bloques:** una lista de transacciones en bruto. Útil para programas, difícil de leer y sin saldo acumulado.",
+            "**Extracto de billetera:** saldo inicial, cada movimiento, comisiones y saldo final de una moneda o token, pensado para leerse."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "heading": "Crea el extracto paso a paso",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Abre tu app de billetera y copia tu **dirección pública**. Empieza por 0x.",
+            "Abre el [Extracto de billetera](tool:wallet-statement) y pégala.",
+            "Elige la red. La misma dirección 0x existe en Ethereum y en BNB Chain, pero los saldos son independientes.",
+            "Elige la moneda o token: por ejemplo USDT, USDC, ETH o BNB. Para cualquier otro token, pega la dirección de su contrato.",
+            "Elige el periodo y crea el extracto.",
+            "Comprueba que dice **Coincide con la blockchain** y descárgalo."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "¿No sabes qué red elegir? Mira el token en tu app: USDT «BEP-20» está en BNB Chain y USDT «ERC-20» está en Ethereum."
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "heading": "Cómo leerlo",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Saldo inicial y final:** leídos de la blockchain en el primer y el último momento del periodo.",
+            "**Fecha y hora:** se muestran en tu zona horaria. El periodo sigue los días UTC, así que dos personas obtienen el mismo extracto.",
+            "**Referencia:** el hash de la transacción. Cualquiera puede abrirlo en un explorador de bloques; consulta [Cómo leer una transacción](guide:read-a-transaction).",
+            "**Comisión de red:** se paga en ETH o BNB, también cuando envías un token. Por eso el saldo del token no baja por la comisión."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Las transferencias muy pequeñas o de importe cero desde direcciones que no conoces suelen ser un truco: los estafadores quieren que más tarde copies su dirección parecida. Consulta [Envenenamiento de direcciones](guide:address-poisoning)."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Lo que un extracto no puede hacer",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**No demuestra la propiedad.** Cualquiera puede crear un extracto de cualquier dirección. Si alguien necesita pruebas de que una billetera es tuya, suele pedirte que firmes un mensaje o envíes un pequeño importe de prueba.",
+            "**No es un documento bancario.** Un banco, un casero o una autoridad decide qué acepta. Pregunta antes.",
+            "**No es un informe fiscal.** No calcula ganancias ni pérdidas.",
+            "**Un PDF se puede editar.** Quien lo reciba puede crear el mismo extracto y comparar las cifras."
+          ]
+        },
+        {
+          "type": "warning",
+          "text": "Ninguna herramienta de extractos necesita tu frase semilla ni tu clave privada. Un sitio que te la pide quiere vaciar tu billetera. Consulta [Seguridad de la frase semilla](guide:seed-phrase-safety)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "¿Es gratis?",
+      "a": "Puedes crear un extracto al día sin cuenta, de hasta 31 días, con las 25 filas más recientes. Todas las filas, los periodos más largos y los archivos PDF, Excel, CSV y JSON vienen con CRYPY Pro o con un extracto completo suelto."
+    },
+    {
+      "q": "¿Puedo obtener un extracto de USDT en Tron (TRC-20)?",
+      "a": "Hoy no en CRYPY. El extracto cubre Ethereum y BNB Chain, así que funcionan USDT ERC-20 y BEP-20."
+    },
+    {
+      "q": "¿Se enterará el dueño de la billetera?",
+      "a": "No. Los datos de la blockchain son públicos y leerlos no deja rastro en la billetera."
+    }
+  ]
+}

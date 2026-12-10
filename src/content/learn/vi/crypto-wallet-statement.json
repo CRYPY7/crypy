@@ -1,0 +1,104 @@
+{
+  "title": "Cách lấy sao kê cho ví crypto",
+  "seoTitle": "Cách lấy sao kê ví MetaMask và Trust Wallet | CRYPY",
+  "description": "Cách lấy sao kê kiểu ngân hàng cho MetaMask, Trust Wallet hoặc địa chỉ bất kỳ: số dư đầu kỳ và cuối kỳ, mọi lần chuyển kèm ngày giờ, và phí mạng.",
+  "summary": "Biến lịch sử công khai của ví thành bản sao kê rõ ràng để lưu trữ hoặc gửi kế toán.",
+  "inShort": [
+    "Bạn chỉ cần địa chỉ công khai của ví. Không kết nối, không ký và không bao giờ cần cụm từ khôi phục.",
+    "Một bản sao kê bao gồm một coin hoặc token, trên một mạng, trong một khoảng thời gian.",
+    "Nó cho thấy điều gì đã xảy ra trong ví, chứ không chứng minh ví thuộc về ai."
+  ],
+  "sections": [
+    {
+      "id": "what",
+      "heading": "Vì sao ví không gửi sao kê cho bạn",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngân hàng giữ tài khoản của bạn nên có thể gửi sao kê. Ví tự lưu ký như MetaMask hay Trust Wallet thì khác: ứng dụng giữ khóa của bạn, còn các bản ghi nằm trên blockchain công khai. Trang trợ giúp của MetaMask cho biết ví không có sẵn tính năng xuất CSV hay PDF và hướng người dùng đến trình khám phá block."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Tài khoản trên sàn:** coin trên sàn di chuyển trong sổ sách riêng của sàn. Hãy yêu cầu sàn cung cấp bản sao kê đó.",
+            "**CSV từ trình khám phá block:** danh sách giao dịch thô. Hữu ích cho phần mềm, khó đọc và không có số dư sau mỗi giao dịch.",
+            "**Sao kê ví:** số dư đầu kỳ, mọi biến động, phí và số dư cuối kỳ của một coin hoặc token, trình bày để dễ đọc."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "heading": "Tạo sao kê theo từng bước",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Mở ứng dụng ví và sao chép **địa chỉ công khai** của bạn. Nó bắt đầu bằng 0x.",
+            "Mở [Sao kê ví](tool:wallet-statement) và dán địa chỉ.",
+            "Chọn mạng. Cùng một địa chỉ 0x tồn tại trên cả Ethereum và BNB Chain, nhưng số dư tách biệt.",
+            "Chọn coin hoặc token: ví dụ USDT, USDC, ETH hoặc BNB. Với token khác, hãy dán địa chỉ hợp đồng của nó.",
+            "Chọn khoảng thời gian và tạo sao kê.",
+            "Kiểm tra có dòng **Khớp với blockchain**, rồi tải xuống."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Không chắc nên chọn mạng nào? Hãy xem token trong ứng dụng ví: USDT \"BEP-20\" nằm trên BNB Chain, USDT \"ERC-20\" nằm trên Ethereum."
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "heading": "Cách đọc bản sao kê",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Số dư đầu kỳ và cuối kỳ:** đọc từ blockchain tại thời điểm đầu tiên và cuối cùng của kỳ.",
+            "**Ngày giờ:** hiển thị theo múi giờ của bạn. Bản thân kỳ sao kê tính theo ngày UTC, nên hai người sẽ có cùng một bản sao kê.",
+            "**Tham chiếu:** hash của giao dịch. Ai cũng có thể mở nó trên trình khám phá block; xem [Cách đọc một giao dịch](guide:read-a-transaction).",
+            "**Phí mạng:** trả bằng ETH hoặc BNB, kể cả khi bạn gửi token. Vì vậy số dư token không giảm theo phí."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Những lần chuyển rất nhỏ hoặc bằng 0 từ địa chỉ lạ thường là chiêu trò: kẻ lừa đảo muốn sau này bạn sao chép nhầm địa chỉ trông giống của chúng. Xem [Đầu độc địa chỉ](guide:address-poisoning)."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Những gì sao kê không làm được",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Không chứng minh quyền sở hữu.** Ai cũng có thể tạo sao kê cho bất kỳ địa chỉ nào. Nếu cần bằng chứng ví là của bạn, người ta thường yêu cầu bạn ký một tin nhắn hoặc gửi một khoản thử nhỏ.",
+            "**Không phải giấy tờ ngân hàng.** Ngân hàng, chủ nhà hoặc cơ quan chức năng tự quyết định chấp nhận gì. Hãy hỏi trước.",
+            "**Không phải báo cáo thuế.** Nó không tính lãi hay lỗ.",
+            "**PDF có thể bị chỉnh sửa.** Người nhận có thể tạo lại cùng bản sao kê và so sánh các con số."
+          ]
+        },
+        {
+          "type": "warning",
+          "text": "Không công cụ sao kê nào cần cụm từ khôi phục hay khóa riêng tư của bạn. Trang web nào hỏi những thứ đó là muốn rút sạch ví của bạn. Xem [An toàn cụm từ khôi phục](guide:seed-phrase-safety)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Có miễn phí không?",
+      "a": "Không cần tài khoản, bạn có thể tạo một bản sao kê mỗi ngày cho tối đa 31 ngày, với 25 dòng mới nhất. Mọi dòng, khoảng thời gian dài hơn và các tệp PDF, Excel, CSV, JSON có trong CRYPY Pro hoặc một bản sao kê đầy đủ mua lẻ."
+    },
+    {
+      "q": "Tôi có thể lấy sao kê USDT trên Tron (TRC-20) không?",
+      "a": "Hiện chưa có trên CRYPY. Sao kê ví bao gồm Ethereum và BNB Chain, nên USDT ERC-20 và BEP-20 dùng được."
+    },
+    {
+      "q": "Chủ ví có biết không?",
+      "a": "Không. Dữ liệu blockchain là công khai, và việc đọc nó không để lại dấu vết trong ví."
+    }
+  ]
+}

@@ -72,6 +72,37 @@ Last updated: 2026-12-10
 | Tron support step 1 (X-22), read-only                    | 🟡 Built 2026-12-08 on branch `tron-step1` (local, not pushed): address, tx, token, approvals, search               |
 | Wallet Statement (Ethereum, BNB Chain)                   | ✅ Live 2026-12-10 (ceb213a): page, files, $2.99 single, 7 languages                                                |
 
+## Plan card, Pro page and a more professional look 2026-12-10 (owner approved publishing the same day)
+
+- **Wallet Statement:** the Create button sits under Period, and a plan card below the form says what the visitor has today,
+  what a free wallet sign-in adds and what Pro adds. When the day is used up, the next steps take the button's place.
+- **Pro page:** the Pro plan and the three one-time purchases have their own sections; the checkout has a switch between
+  the two, so only one kind is listed, and the order summary names the type. New first question: Pro or one-time?
+- **Fixed, wrong numbers in texts (7 languages):** Portfolio, Watchlist, Batch Balance Scanner and Holder Snapshot promised
+  more than the real free limits; the Pro page said free alerts are checked every 60 minutes (they are checked every
+  minute and sent at most once an hour). `tests/unit/plan-claims.test.ts` now compares these numbers with `LIMITS`.
+- **Look:** "New" only on Wallet Statement, no "Live" badge on every card, footer in columns, CRYPY Pro in the header, buttons
+  on the 404 page, gas cost table fits a laptop (networks are the rows), outlined buttons have an edge in the light theme.
+- **Checks:** types, lint and build passed; 1,664 unit tests passed (180 skipped). Full browser run: 746 passed, 43 skipped,
+  1 failed (`saved-results`, the known flaky one), which passed when run alone.
+
+## Wallet Statement: times, better PDF, SEO, "New statement" 2026-12-10 (owner approved publishing the same day)
+
+- **Date and time:** every movement shows both, to the second, in the reader's own time zone (page, PDF, Excel, CSV). The
+  files name the offset; Excel and CSV keep a UTC column too. The period itself stays whole UTC days.
+- **PDF:** full addresses, dollar values under amounts, totals by month, the check on page 1, main senders and receivers,
+  a quiet header on later pages, and a QR code and link that fill in the same statement.
+- **Fixed: network fees showed 0** on statements of a token (the code skipped the receipts for small wallets). Checked on the
+  owner's wallet: 0.002110 BNB for 2026-11-10 to 2026-12-09. A fee nobody can read now says "unknown", never zero.
+- **SEO, 7 languages:** heading, description, two questions and a background text with the words people search (MetaMask,
+  Trust Wallet, USDT BEP-20); a new guide `crypto-wallet-statement`; links from four related tools.
+- **Fixed: unknown addresses answered 500 on the server** (`/en/tools/nope`): behind nginx the app called itself over https.
+  Reproduced and fixed locally with the server's own start command and headers; check it live after the update.
+- **"New statement"** is above the result too, and keeps the wallet and coin. The Create button waits for the page's code.
+- **Checks:** types, lint, build and 1,622 unit tests passed (180 skipped). Full browser run: 742 passed, 43 skipped, 3 failed
+  (`seo` ran out of time, `tx` got "too many requests", `saved-results` is the known flaky one); all three passed when run
+  alone, and the `seo` test now has more time.
+
 ## Wallet Statement step 2: the working page 2026-12-10 (owner approved publishing the same day)
 
 Built to the design the owner approved. Details in ARCHITECTURE.md 12zze.

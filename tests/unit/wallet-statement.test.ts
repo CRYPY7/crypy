@@ -7,7 +7,7 @@ import {
 } from "@/lib/statement/compute";
 import { isZeroRow } from "@/lib/statement/view";
 import { parseAnkrSentTx } from "@/server/chains/evm/ankr-index";
-import { feeOf, findGapBlocks, parseIndexRow } from "@/server/chains/evm/statement";
+import { feeOf, findGapBlocks, listKnowsAll, parseIndexRow, receiptOf } from "@/server/chains/evm/statement";
 
 const ME = `0x${"a".repeat(40)}`;
 const OTHER = `0x${"b".repeat(40)}`;
@@ -196,6 +196,19 @@ describe("wallet statement reading", () => {
     expect(feeOf({ gasUsed: "0x10", effectiveGasPrice: "0x2", l1Fee: "0x5" })).toBe(37n);
     expect(feeOf({ gasUsed: "0x10", effectiveGasPrice: "0x2", blobGasUsed: "0x2", blobGasPrice: "0x3" })).toBe(38n);
     expect(feeOf({ gasUsed: "0x10" })).toBeNull();
+  });
+  it("takes a list as complete only when there is one", () => {
+    expect(listKnowsAll(0, 0)).toBe(false);
+    expect(listKnowsAll(120, 120)).toBe(true);
+    expect(listKnowsAll(120, 121)).toBe(false);
+    expect(listKnowsAll(120, null)).toBe(false);
+  });
+  it("asks the old-state node when the free nodes no longer have a receipt", async () => {
+    const node = (answer: unknown) => ({ request: async () => answer }) as never;
+    const down = { request: () => Promise.reject(new Error("down")) } as never;
+    expect(await receiptOf([node(null), node({ from: ME })], hash(1))).toEqual({ from: ME });
+    expect(await receiptOf([down, node({ from: ME })], hash(1))).toEqual({ from: ME });
+    expect(await receiptOf([node(null), down], hash(1))).toBeNull();
   });
   it("finds every block with unlisted transactions", async () => {
     const steps = [105, 105, 400, 999];

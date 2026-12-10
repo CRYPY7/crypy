@@ -2,13 +2,17 @@
 import type { WalletStatementStrings } from "./strings";
 import { csvCell } from "@/lib/activity/evaluate";
 import { type XlsxCell, buildXlsx } from "@/lib/export/xlsx";
+import { type Clock, edgeTimes } from "./clock";
 import { exactAmount } from "./present";
 import type { StatementView } from "./view";
 
 type Cell = { text: string } | { amount: string } | { value: number | null };
 
-function table(view: StatementView, s: WalletStatementStrings, nativeSymbol: string) {
+const utcStamp = (time: number) => new Date(time * 1000).toISOString().slice(0, 19).replace("T", " ");
+
+function table(view: StatementView, s: WalletStatementStrings, nativeSymbol: string, clock: Clock) {
   const header = [
+    s.files.localTime.replace("{zone}", clock.zone),
     s.files.time,
     s.cols.type,
     s.cols.who,
@@ -25,8 +29,9 @@ function table(view: StatementView, s: WalletStatementStrings, nativeSymbol: str
     raw === null || raw === "0" ? { text: "" } : { amount: exactAmount(raw, decimals) };
   const balance = (raw: string | null): Cell =>
     raw === null ? { text: "" } : { amount: exactAmount(raw, view.decimals) };
-  const edge = (day: string, label: string, raw: string | null, block: string): Cell[] => [
-    { text: day },
+  const edge = (time: number, label: string, raw: string | null, block: string): Cell[] => [
+    { text: clock.stamp(time) },
+    { text: utcStamp(time) },
     { text: label },
     { text: "" },
     { text: "" },
@@ -39,7 +44,8 @@ function table(view: StatementView, s: WalletStatementStrings, nativeSymbol: str
     { value: Number(block) },
   ];
   const rows: Cell[][] = view.rows.map((r) => [
-    { text: r.time === null ? "" : new Date(r.time * 1000).toISOString().slice(0, 19).replace("T", " ") },
+    { text: r.time === null ? "" : clock.stamp(r.time) },
+    { text: r.time === null ? "" : utcStamp(r.time) },
     { text: s.kinds[r.kind] },
     { text: r.who ?? "" },
     { text: r.name ?? "" },
@@ -51,18 +57,24 @@ function table(view: StatementView, s: WalletStatementStrings, nativeSymbol: str
     { text: r.hash },
     { value: r.block },
   ]);
+  const { opening, closing } = edgeTimes(view);
   return {
     header,
     rows: [
-      edge(view.from, s.result.opening, view.opening, view.fromBlock),
+      edge(opening, s.result.opening, view.opening, view.fromBlock),
       ...rows,
-      edge(view.coveredTo, s.result.closing, view.closing, view.toBlock),
+      edge(closing, s.result.closing, view.closing, view.toBlock),
     ],
   };
 }
 
-export function statementCsv(view: StatementView, s: WalletStatementStrings, nativeSymbol: string): string {
-  const { header, rows } = table(view, s, nativeSymbol);
+export function statementCsv(
+  view: StatementView,
+  s: WalletStatementStrings,
+  nativeSymbol: string,
+  clock: Clock,
+): string {
+  const { header, rows } = table(view, s, nativeSymbol, clock);
   const cell = (c: Cell) =>
     "text" in c ? csvCell(c.text) : "amount" in c ? c.amount : c.value === null ? "" : String(c.value);
   // The mark at the start tells Excel the file is UTF-8.
@@ -74,8 +86,13 @@ export function xlsxAmount(text: string): XlsxCell {
   return text.replace(/[-.]/g, "").replace(/^0+/, "").length <= 15 ? Number(text) : text;
 }
 
-export function statementXlsx(view: StatementView, s: WalletStatementStrings, nativeSymbol: string): Uint8Array {
-  const { header, rows } = table(view, s, nativeSymbol);
+export function statementXlsx(
+  view: StatementView,
+  s: WalletStatementStrings,
+  nativeSymbol: string,
+  clock: Clock,
+): Uint8Array {
+  const { header, rows } = table(view, s, nativeSymbol, clock);
   return buildXlsx(
     [
       header,
@@ -83,7 +100,7 @@ export function statementXlsx(view: StatementView, s: WalletStatementStrings, na
         r.map((c): XlsxCell => ("text" in c ? c.text : "amount" in c ? xlsxAmount(c.amount) : c.value)),
       ),
     ],
-    { sheetName: s.files.sheet, widths: [20, 18, 44, 24, 20, 20, 18, 20, 16, 68, 12] },
+    { sheetName: s.files.sheet, widths: [24, 20, 18, 44, 24, 20, 20, 18, 20, 16, 68, 12] },
   );
 }
 

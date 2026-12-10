@@ -187,8 +187,15 @@ export function feeOf(r: Receipt): bigint | null {
   return used * price + (big(r.l1Fee) ?? 0n) + (big(r.blobGasUsed) ?? 0n) * (big(r.blobGasPrice) ?? 0n);
 }
 
-async function receiptOf(client: PublicClient, hash: string): Promise<Receipt | null> {
-  for (let attempt = 0; attempt < 2; attempt++) {
+/**
+ * The free nodes first. Some of them drop old receipts and answer "null" instead of an error, which is no proof that
+ * there is none: the old-state node is asked before giving up.
+ */
+export async function receiptOf(
+  clients: readonly Pick<PublicClient, "request">[],
+  hash: string,
+): Promise<Receipt | null> {
+  for (const client of clients) {
     const receipt = (await client
       .request({ method: "eth_getTransactionReceipt", params: [hash as `0x${string}`] })
       .catch(() => null)) as Receipt | null;
@@ -227,6 +234,10 @@ export async function findGapBlocks(
   }
   return found.sort((a, b) => a.block - b.block);
 }
+
+/** The second index's list holds every transaction the wallet sent, so one missing from it was sent by someone else. */
+export const listKnowsAll = (known: number, counted: number | null) =>
+  known > 0 && counted !== null && known >= counted;
 
 interface UnlistedTx {
   hash: string;
@@ -309,10 +320,28 @@ export async function evmStatementData(
 
   const [main, wraps] = await Promise.all([
     asset
-      ? indexRows(provider, owner, from, to, ["erc20"], { contractAddresses: [asset] }, limits.maxTransfers, limits.signal)
+      ? indexRows(
+          provider,
+          owner,
+          from,
+          to,
+          ["erc20"],
+          { contractAddresses: [asset] },
+          limits.maxTransfers,
+          limits.signal,
+        )
       : indexRows(provider, owner, from, to, ["external", "internal"], {}, limits.maxTransfers, limits.signal),
     wrapped
-      ? indexRows(provider, owner, from, to, ["external", "internal"], { other: asset }, limits.maxTransfers, limits.signal)
+      ? indexRows(
+          provider,
+          owner,
+          from,
+          to,
+          ["external", "internal"],
+          { other: asset },
+          limits.maxTransfers,
+          limits.signal,
+        )
       : null,
   ]);
   let coveredTo = Math.min(main.coveredTo, wraps?.coveredTo ?? to);
@@ -396,7 +425,8 @@ export async function evmStatementData(
   };
   const toRead: { tx: UnlistedTx; listed: boolean }[] = extra.txs.map((tx) => ({ tx, listed: false }));
   // Every transaction the wallet sent is in the second index: one that isn't there was paid for by someone else.
-  const allKnown = counted !== null && known.size >= counted;
+  // Only when that index was asked: an empty list proves nothing (it once hid the fees of every small token statement).
+  const allKnown = listKnowsAll(known.size, counted);
   for (const [hash, r] of candidates) {
     if (known.get(hash)?.fee != null) continue;
     if (asset && allKnown && !known.has(hash)) continue;
@@ -422,9 +452,11 @@ export async function evmStatementData(
   }
   await pooled(toRead, async ({ tx, listed }) => {
     limits.signal?.throwIfAborted();
-    const receipt = await receiptOf(client, tx.hash);
-    // A token can be moved by someone else's transaction: that fee isn't the wallet's.
-    if (asset && (!receipt || String(receipt.from).toLowerCase() !== owner)) return;
+    const receipt = await receiptOf([client, old], tx.hash);
+    // A token can be moved by someone else's transaction: that fee isn't the wallet's. Without a receipt nobody knows
+    // who paid, so a token the wallet sent counts as a fee that couldn't be read, never as no fee.
+    if (asset && (receipt ? String(receipt.from).toLowerCase() !== owner : candidates.get(tx.hash)?.from !== owner))
+      return;
     const index = big(receipt?.transactionIndex);
     const failed = receipt?.status === "0x0";
     sent.push({

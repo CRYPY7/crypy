@@ -1,0 +1,104 @@
+{
+  "title": "How to get a statement for a crypto wallet",
+  "seoTitle": "MetaMask & Trust Wallet Statement: How to Get One | CRYPY",
+  "description": "How to get a bank-style statement for MetaMask, Trust Wallet or any address: opening and closing balance, every transfer with date and time, and fees.",
+  "summary": "Turn a wallet's public history into a clear statement for your records or your accountant.",
+  "inShort": [
+    "You only need the wallet's public address. No connection, no signature and never a seed phrase.",
+    "A statement covers one coin or token, on one network, for one period.",
+    "It shows what happened in a wallet. It doesn't prove who owns it."
+  ],
+  "sections": [
+    {
+      "id": "what",
+      "heading": "Why your wallet doesn't send you one",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A bank keeps your account, so it can send you a statement. A self-custody wallet such as MetaMask or Trust Wallet is different: the app holds your keys, and the records are on the public blockchain. MetaMask's own help pages say it has no built-in CSV or PDF export and point to a block explorer instead."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Exchange account:** coins on an exchange move inside the exchange's own books. Ask the exchange for that statement.",
+            "**Block explorer CSV:** a raw list of transactions. Useful for software, hard to read, and without a running balance.",
+            "**Wallet statement:** opening balance, every movement, fees and closing balance for one coin or token, laid out to be read."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "heading": "Make the statement step by step",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Open your wallet app and copy your **public address**. It starts with 0x.",
+            "Open the [Wallet Statement](tool:wallet-statement) and paste it.",
+            "Choose the network. The same 0x address exists on Ethereum and on BNB Chain, but the balances are separate.",
+            "Choose the coin or token: for example USDT, USDC, ETH or BNB. For any other token, paste its contract address.",
+            "Choose the period and press Create statement.",
+            "Check that it says **Matches the blockchain**, then download it."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Not sure which network to choose? Look at the token in your wallet app: USDT \"BEP-20\" is on BNB Chain, USDT \"ERC-20\" is on Ethereum."
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "heading": "How to read it",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Opening and closing balance:** read from the blockchain at the first and the last moment of the period.",
+            "**Date and time:** shown in your own time zone. The period itself follows UTC days, so two people get the same statement.",
+            "**Reference:** the transaction hash. Anyone can open it on a block explorer; see [How to read a transaction](guide:read-a-transaction).",
+            "**Network fee:** paid in ETH or BNB, also when you send a token. That is why a token's balance doesn't go down by the fee."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Very small or zero-amount transfers from addresses you don't know are often a trick: scammers want you to copy their look-alike address later. See [Address poisoning](guide:address-poisoning)."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "What a statement can't do",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**It doesn't prove ownership.** Anyone can make a statement for any address. If someone needs proof that a wallet is yours, they usually ask you to sign a message or send a small test amount.",
+            "**It isn't a bank document.** A bank, landlord or authority decides for itself what it accepts. Ask first.",
+            "**It isn't a tax report.** It doesn't work out gains or losses.",
+            "**A PDF can be edited.** Whoever receives it can make the same statement again and compare the numbers."
+          ]
+        },
+        {
+          "type": "warning",
+          "text": "No statement tool needs your seed phrase or private key. A website that asks for one wants to empty your wallet. See [Seed phrase safety](guide:seed-phrase-safety)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is it free?",
+      "a": "You can make one statement a day without an account, for up to 31 days, with the newest 25 rows. Every row, longer periods and the PDF, Excel, CSV and JSON files come with CRYPY Pro or a single full statement."
+    },
+    {
+      "q": "Can I get a statement for USDT on Tron (TRC-20)?",
+      "a": "Not on CRYPY today. The Wallet Statement covers Ethereum and BNB Chain, so USDT ERC-20 and BEP-20 work."
+    },
+    {
+      "q": "Will the wallet's owner know?",
+      "a": "No. Blockchain data is public, and reading it leaves no trace in the wallet."
+    }
+  ]
+}

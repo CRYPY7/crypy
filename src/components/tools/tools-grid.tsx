@@ -69,22 +69,19 @@ export function ToolsGrid({
                 <span className={cn("text-xs font-semibold tracking-wider uppercase", categoryColor[tool.category])}>
                   {tool.categoryLabel}
                 </span>
-                <span
-                  className={cn(
-                    "rounded-full px-2 py-0.5 text-xs font-medium",
-                    tool.status === "live" ? "bg-primary/14 text-primary" : "bg-muted text-muted-foreground",
-                  )}
-                >
-                  {tool.statusLabel}
-                </span>
+                {tool.status !== "live" && (
+                  <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                    {tool.statusLabel}
+                  </span>
+                )}
               </span>
               <span className="font-heading text-lg font-semibold">{tool.name}</span>
               <span className="flex-1 text-sm text-muted-foreground">{tool.description}</span>
-              <span className="flex flex-wrap items-center justify-between gap-2 border-t pt-2.5 text-sm">
+              <span className="flex items-end justify-between gap-3 border-t pt-2.5 text-sm">
                 <span className="text-muted-foreground">
                   {strings.youNeed} <span className="text-foreground">{tool.input}</span>
                 </span>
-                <span className="font-semibold text-primary">
+                <span className="shrink-0 font-semibold text-primary">
                   {strings.open}{" "}
                   <span aria-hidden="true" className="inline-block rtl:-scale-x-100">
                     →

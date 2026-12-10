@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { useWallet } from "@/wallets/wallet-root";
 import { useBook } from "../address-book/store";
 import { FieldError, Panel, fill, inputClass } from "../shared/ui";
+import { StatementLimitReached, StatementPlanCard } from "./plan-card";
 import { StatementResultView } from "./result";
 
 export interface StatementChain {
@@ -168,10 +169,11 @@ export function WalletStatementWidget({
   );
 
   useEffect(() => {
-    // Read once on arrival: the day, a link's ?wallet=&chain=&token=, and a statement started earlier.
+    // Read once on arrival: the day, a link's details (after "?", or after "#" as in the PDF), and a statement started earlier.
 
     setToday(utcDay(Date.now()));
-    const params = new URLSearchParams(window.location.search);
+    const query = new URLSearchParams(window.location.search);
+    const params = query.has("wallet") ? query : new URLSearchParams(window.location.hash.slice(1));
     const linked = { wallet: params.get("wallet"), chain: params.get("chain"), token: params.get("token") };
     const linkedChain = chains.find((c) => c.key === linked.chain);
     if (linkedChain) {
@@ -184,6 +186,12 @@ export function WalletStatementWidget({
       const known = (linkedChain ?? chains[0]!).tokens.find((t) => t.address.toLowerCase() === wanted);
       setAsset(known?.address ?? OTHER);
       if (!known) setContract(linked.token);
+    }
+    if (linked.token === NATIVE) setAsset(NATIVE);
+    const [from, to] = [params.get("from") ?? "", params.get("to") ?? ""];
+    if (isDay(from) && isDay(to)) {
+      setPreset("custom");
+      setCustom({ from, to });
     }
     const saved = linked.wallet ? null : remembered();
     if (saved) follow(saved.id, saved.title);
@@ -326,6 +334,19 @@ export function WalletStatementWidget({
     setView({ kind: "form" });
   };
 
+  /** "New statement": the same wallet and coin stay filled in, so changing one thing is enough. */
+  const startAnother = (last: StatementView) => {
+    const address = last.token?.address.toLowerCase();
+    const known = chains.find((c) => c.key === last.chain)?.tokens.find((t) => t.address.toLowerCase() === address);
+    setWallet(last.wallet);
+    setChainKey(last.chain);
+    setAsset(address ? (known?.address ?? OTHER) : NATIVE);
+    setContract(address && !known ? last.token!.address : "");
+    backToForm();
+    // The form is much shorter than a statement: without this the page would stay at its end.
+    requestAnimationFrame(() => top.current?.scrollIntoView({ block: "start" }));
+  };
+
   const singleHref = `${proHref}?product=statement#buy`;
   const buyLinks = (
     <div className="flex flex-wrap gap-2">
@@ -336,6 +357,12 @@ export function WalletStatementWidget({
         {fill(s.buySingle, { price: prices.single })}
       </a>
     </div>
+  );
+
+  // Today's statements are used: the next steps take the button's place (the server refuses another one anyway).
+  const usedUp = plan.loaded && !useSingle && (plan.today.statements ?? 0) >= plan.limits.statementsPerDay;
+  const planCard = (
+    <StatementPlanCard s={s} plan={plan} proHref={proHref} singleHref={singleHref} prices={prices} locale={locale} />
   );
 
   const choice = (on: boolean) =>
@@ -501,110 +528,108 @@ export function WalletStatementWidget({
             </div>
           </Panel>
 
-          <Panel>
-            {stepTitle(3, s.steps.period, s.utcDays)}
-            <div role="group" aria-label={s.steps.period} className="flex flex-col gap-2">
-              {PRESETS.map((p) => {
-                const range = p !== "custom" && today ? presetPeriod(p, today) : null;
-                const needsPro = range !== null && periodDays(range) > maxDays;
-                return (
-                  <button
-                    key={p}
-                    type="button"
-                    aria-pressed={preset === p}
-                    onClick={() => {
-                      if (p === "custom" && period && !custom.from) setCustom(period);
-                      setPreset(p);
-                      setErrors((old) => ({ ...old, period: undefined }));
-                    }}
-                    className={choice(preset === p)}
-                  >
-                    <span className="font-semibold">{s.presets[p]}</span>
-                    {needsPro ? (
-                      <span className="ms-auto inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-xs font-semibold text-primary">
-                        <Lock className="size-3" aria-hidden="true" />
-                        {s.pro}
-                      </span>
-                    ) : (
-                      <span className="ms-auto text-end text-muted-foreground">
-                        {range ? rangeText(range, locale) : p === "custom" && s.customHint}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-            {preset === "custom" && (
-              <div className="mt-3 grid grid-cols-2 gap-3">
-                {(["from", "to"] as const).map((end) => (
-                  <label key={end} className="flex min-w-0 flex-col gap-1.5 text-sm font-medium">
-                    {s[end]}
-                    <input
-                      type="date"
-                      value={custom[end]}
-                      max={yesterday}
-                      onChange={(e) => {
-                        setCustom((old) => ({ ...old, [end]: e.target.value }));
+          <div className="flex flex-col gap-4">
+            <Panel>
+              {stepTitle(3, s.steps.period, s.utcDays)}
+              <div role="group" aria-label={s.steps.period} className="flex flex-col gap-2">
+                {PRESETS.map((p) => {
+                  const range = p !== "custom" && today ? presetPeriod(p, today) : null;
+                  const needsPro = range !== null && periodDays(range) > maxDays;
+                  return (
+                    <button
+                      key={p}
+                      type="button"
+                      aria-pressed={preset === p}
+                      onClick={() => {
+                        if (p === "custom" && period && !custom.from) setCustom(period);
+                        setPreset(p);
                         setErrors((old) => ({ ...old, period: undefined }));
                       }}
-                      className={cn(inputClass, "min-w-0 px-3 text-sm")}
-                    />
-                  </label>
-                ))}
+                      className={choice(preset === p)}
+                    >
+                      <span className="font-semibold">{s.presets[p]}</span>
+                      {needsPro ? (
+                        <span className="ms-auto inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-xs font-semibold text-primary">
+                          <Lock className="size-3" aria-hidden="true" />
+                          {s.pro}
+                        </span>
+                      ) : (
+                        <span className="ms-auto text-end text-muted-foreground">
+                          {range ? rangeText(range, locale) : p === "custom" && s.customHint}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
-            )}
-            <FieldError id={`${id}-period-error`}>{errors.period}</FieldError>
-          </Panel>
+              {preset === "custom" && (
+                <div className="mt-3 grid grid-cols-2 gap-3">
+                  {(["from", "to"] as const).map((end) => (
+                    <label key={end} className="flex min-w-0 flex-col gap-1.5 text-sm font-medium">
+                      {s[end]}
+                      <input
+                        type="date"
+                        value={custom[end]}
+                        max={yesterday}
+                        onChange={(e) => {
+                          setCustom((old) => ({ ...old, [end]: e.target.value }));
+                          setErrors((old) => ({ ...old, period: undefined }));
+                        }}
+                        className={cn(inputClass, "min-w-0 px-3 text-sm")}
+                      />
+                    </label>
+                  ))}
+                </div>
+              )}
+              <FieldError id={`${id}-period-error`}>{errors.period}</FieldError>
+            </Panel>
+            <Panel className="flex flex-col gap-3">
+              {!isPro && plan.statementCredits > 0 && (
+                <label className="flex min-h-11 items-center gap-3 text-sm font-medium">
+                  <input
+                    type="checkbox"
+                    checked={single}
+                    onChange={(e) => setSingle(e.target.checked)}
+                    className="size-5 accent-primary"
+                  />
+                  {fill(s.singlesLeft, { count: plan.statementCredits })}
+                </label>
+              )}
+              {tooLong ? (
+                <div
+                  className="flex flex-wrap items-center justify-between gap-4"
+                  data-testid="statement-needs-full"
+                  role="status"
+                >
+                  <div className="max-w-xl">
+                    <p className="font-semibold">{s.longPeriod.title}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {fill(s.longPeriod.text, { days: plan.limits.statementDays })}
+                    </p>
+                  </div>
+                  {!isPro && buyLinks}
+                </div>
+              ) : usedUp ? (
+                <StatementLimitReached s={s} plan={plan} proHref={proHref} singleHref={singleHref} prices={prices} />
+              ) : (
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <p className="text-sm text-muted-foreground">{s.timeHint}</p>
+                  <button
+                    type="submit"
+                    // Off until the page's code runs (a moment on slow phones): a press before that would do nothing.
+                    disabled={starting || !today}
+                    className={cn(buttonVariants({ size: "xl" }), "w-full")}
+                  >
+                    {starting && <Loader2 className="animate-spin" aria-hidden="true" />}
+                    {starting ? s.starting : s.create}
+                  </button>
+                </div>
+              )}
+              <FieldError id={`${id}-form-error`}>{errors.form}</FieldError>
+            </Panel>
+          </div>
         </div>
-
-        <Panel className="flex flex-col gap-3">
-          {!isPro && plan.statementCredits > 0 && (
-            <label className="flex min-h-11 items-center gap-3 text-sm font-medium">
-              <input
-                type="checkbox"
-                checked={single}
-                onChange={(e) => setSingle(e.target.checked)}
-                className="size-5 accent-primary"
-              />
-              {fill(s.singlesLeft, { count: plan.statementCredits })}
-            </label>
-          )}
-          {tooLong ? (
-            <div
-              className="flex flex-wrap items-center justify-between gap-4"
-              data-testid="statement-needs-full"
-              role="status"
-            >
-              <div className="max-w-xl">
-                <p className="font-semibold">{s.longPeriod.title}</p>
-                <p className="text-sm text-muted-foreground">
-                  {fill(s.longPeriod.text, { days: plan.limits.statementDays })}
-                </p>
-              </div>
-              {!isPro && buyLinks}
-            </div>
-          ) : (
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                {plan.loaded && !useSingle && (
-                  <p className="font-semibold">
-                    {fill(s.perDay, { used: plan.today.statements ?? 0, max: plan.limits.statementsPerDay })}
-                  </p>
-                )}
-                <p className="text-sm text-muted-foreground">{s.timeHint}</p>
-              </div>
-              <button
-                type="submit"
-                disabled={starting}
-                className={cn(buttonVariants({ size: "xl" }), "w-full sm:w-auto")}
-              >
-                {starting && <Loader2 className="animate-spin" aria-hidden="true" />}
-                {starting ? s.starting : s.create}
-              </button>
-            </div>
-          )}
-          <FieldError id={`${id}-form-error`}>{errors.form}</FieldError>
-        </Panel>
+        {planCard}
       </form>
     );
   };
@@ -641,7 +666,7 @@ export function WalletStatementWidget({
           chain={chains.find((c) => c.key === view.view.chain) ?? chain}
           locale={locale}
           buyLinks={buyLinks}
-          onNew={backToForm}
+          onNew={() => startAnother(view.view)}
         />
       ) : view.kind === "running" ? (
         <Progress s={s} title={view.title} job={view.job} count={count} />

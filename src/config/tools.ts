@@ -130,7 +130,7 @@ export interface ToolDefinition {
   /** Shown as a question tile on the home page. */
   featured?: boolean;
   requiresAccount?: boolean;
-  /** Shows a "New" badge in navigation for a while after launch. */
+  /** A "New" badge in navigation, only for the newest tool or two: on every tool it says nothing. */
   isNew?: boolean;
 }
 
@@ -142,7 +142,6 @@ export const tools: readonly ToolDefinition[] = [
     status: "live",
     milestone: "M5",
     featured: true,
-    isNew: true,
   },
   {
     id: "approval-checker",
@@ -151,10 +150,9 @@ export const tools: readonly ToolDefinition[] = [
     status: "live",
     milestone: "M6",
     featured: true,
-    isNew: true,
   },
   { id: "balance-scanner", category: "wallet", icon: "wallet", status: "live", milestone: "M3", featured: true },
-  { id: "batch-balance", category: "wallet", icon: "layers", status: "live", milestone: "M4.5", isNew: true },
+  { id: "batch-balance", category: "wallet", icon: "layers", status: "live", milestone: "M4.5" },
   {
     id: "address-analyzer",
     category: "wallet",
@@ -162,9 +160,8 @@ export const tools: readonly ToolDefinition[] = [
     status: "live",
     milestone: "M7",
     featured: true,
-    isNew: true,
   },
-  { id: "portfolio", category: "wallet", icon: "chart-pie", status: "live", milestone: "M8", isNew: true },
+  { id: "portfolio", category: "wallet", icon: "chart-pie", status: "live", milestone: "M8" },
   { id: "tx-checker", category: "network", icon: "receipt", status: "live", milestone: "M4", featured: true },
   {
     id: "gas-tracker",
@@ -172,7 +169,6 @@ export const tools: readonly ToolDefinition[] = [
     icon: "fuel",
     status: "live",
     milestone: "M7",
-    isNew: true,
   },
   { id: "watchlist", category: "monitoring", icon: "bell", status: "live", milestone: "M8", requiresAccount: true },
   { id: "unit-converter", category: "utilities", icon: "calculator", status: "live", milestone: "M2.5" },
@@ -184,20 +180,18 @@ export const tools: readonly ToolDefinition[] = [
     icon: "clock",
     status: "live",
     milestone: "M7",
-    isNew: true,
   },
   { id: "tx-decoder", category: "developer", icon: "code-xml", status: "live", milestone: "M2.5" },
-  { id: "token-valuation", category: "calculators", icon: "coins", status: "live", milestone: "U1", isNew: true },
-  { id: "apy-calculator", category: "calculators", icon: "percent", status: "live", milestone: "U1", isNew: true },
-  { id: "loan-to-value", category: "calculators", icon: "scale", status: "live", milestone: "U2", isNew: true },
-  { id: "impermanent-loss", category: "calculators", icon: "droplets", status: "live", milestone: "U2", isNew: true },
+  { id: "token-valuation", category: "calculators", icon: "coins", status: "live", milestone: "U1" },
+  { id: "apy-calculator", category: "calculators", icon: "percent", status: "live", milestone: "U1" },
+  { id: "loan-to-value", category: "calculators", icon: "scale", status: "live", milestone: "U2" },
+  { id: "impermanent-loss", category: "calculators", icon: "droplets", status: "live", milestone: "U2" },
   {
     id: "slippage-calculator",
     category: "calculators",
     icon: "trending-down",
     status: "live",
     milestone: "U2",
-    isNew: true,
   },
   {
     id: "signature-decoder",
@@ -205,42 +199,39 @@ export const tools: readonly ToolDefinition[] = [
     icon: "file-signature",
     status: "live",
     milestone: "U2",
-    isNew: true,
   },
-  { id: "keccak-hash", category: "developer", icon: "hash", status: "live", milestone: "U3", isNew: true },
-  { id: "address-predictor", category: "developer", icon: "crosshair", status: "live", milestone: "U10", isNew: true },
-  { id: "abi-encoder", category: "developer", icon: "braces", status: "live", milestone: "U3", isNew: true },
-  { id: "encoding-converter", category: "developer", icon: "repeat", status: "live", milestone: "U3", isNew: true },
-  { id: "json-csv", category: "developer", icon: "sheet", status: "live", milestone: "U3", isNew: true },
-  { id: "signature-verifier", category: "security", icon: "badge-check", status: "live", milestone: "U4", isNew: true },
-  { id: "raw-tx-decoder", category: "developer", icon: "file-code", status: "live", milestone: "U4", isNew: true },
-  { id: "file-hash", category: "security", icon: "file-check", status: "live", milestone: "U4", isNew: true },
-  { id: "bitcoin-fee", category: "calculators", icon: "bitcoin", status: "live", milestone: "U4", isNew: true },
-  { id: "address-book", category: "wallet", icon: "book-user", status: "live", milestone: "U4", isNew: true },
+  { id: "keccak-hash", category: "developer", icon: "hash", status: "live", milestone: "U3" },
+  { id: "address-predictor", category: "developer", icon: "crosshair", status: "live", milestone: "U10" },
+  { id: "abi-encoder", category: "developer", icon: "braces", status: "live", milestone: "U3" },
+  { id: "encoding-converter", category: "developer", icon: "repeat", status: "live", milestone: "U3" },
+  { id: "json-csv", category: "developer", icon: "sheet", status: "live", milestone: "U3" },
+  { id: "signature-verifier", category: "security", icon: "badge-check", status: "live", milestone: "U4" },
+  { id: "raw-tx-decoder", category: "developer", icon: "file-code", status: "live", milestone: "U4" },
+  { id: "file-hash", category: "security", icon: "file-check", status: "live", milestone: "U4" },
+  { id: "bitcoin-fee", category: "calculators", icon: "bitcoin", status: "live", milestone: "U4" },
+  { id: "address-book", category: "wallet", icon: "book-user", status: "live", milestone: "U4" },
   {
     id: "profit-calculator",
     category: "calculators",
     icon: "trending-up",
     status: "live",
     milestone: "U5",
-    isNew: true,
   },
-  { id: "bytecode-compare", category: "developer", icon: "git-compare", status: "live", milestone: "U5", isNew: true },
-  { id: "nft-uri-decoder", category: "developer", icon: "image", status: "live", milestone: "U5", isNew: true },
-  { id: "calldata-gas", category: "developer", icon: "gauge", status: "live", milestone: "U5", isNew: true },
-  { id: "site-checker", category: "security", icon: "globe", status: "live", milestone: "U6", isNew: true },
-  { id: "add-network", category: "wallet", icon: "network", status: "live", milestone: "U7", isNew: true },
+  { id: "bytecode-compare", category: "developer", icon: "git-compare", status: "live", milestone: "U5" },
+  { id: "nft-uri-decoder", category: "developer", icon: "image", status: "live", milestone: "U5" },
+  { id: "calldata-gas", category: "developer", icon: "gauge", status: "live", milestone: "U5" },
+  { id: "site-checker", category: "security", icon: "globe", status: "live", milestone: "U6" },
+  { id: "add-network", category: "wallet", icon: "network", status: "live", milestone: "U7" },
   {
     id: "contract-reader",
     category: "developer",
     icon: "book-open-check",
     status: "live",
     milestone: "U7",
-    isNew: true,
   },
-  { id: "tx-preview", category: "security", icon: "scan-eye", status: "live", milestone: "U7", isNew: true },
+  { id: "tx-preview", category: "security", icon: "scan-eye", status: "live", milestone: "U7" },
   // Revenue Phase A (owner decision 2026-12-04): preview free, full list with Pro or scan credits.
-  { id: "holder-snapshot", category: "wallet", icon: "users", status: "live", milestone: "revenue-a", isNew: true },
+  { id: "holder-snapshot", category: "wallet", icon: "users", status: "live", milestone: "revenue-a" },
   // Wallet Statement (owner-approved plan, 2026-12-10): free with limits, full with Pro or a single statement.
   {
     id: "wallet-statement",
@@ -275,10 +266,9 @@ export const tools: readonly ToolDefinition[] = [
     icon: "hourglass",
     status: "live",
     milestone: "U9",
-    isNew: true,
   },
   // F-104 (2026-12-07): v2 pools from the chain, on the Token Creator's exchange list. One multicall: Free.
-  { id: "pool-lookup", category: "developer", icon: "waves", status: "live", milestone: "U9", isNew: true },
+  { id: "pool-lookup", category: "developer", icon: "waves", status: "live", milestone: "U9" },
 ];
 
 export function getTool(id: string): ToolDefinition | undefined {

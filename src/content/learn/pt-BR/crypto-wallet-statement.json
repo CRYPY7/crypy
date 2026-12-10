@@ -1,0 +1,104 @@
+{
+  "title": "Como obter um extrato de uma carteira cripto",
+  "seoTitle": "Extrato da MetaMask e Trust Wallet: como obter | CRYPY",
+  "description": "Como obter um extrato no estilo bancário da MetaMask, Trust Wallet ou qualquer endereço: saldo inicial e final, transferências com data e hora, e taxas.",
+  "summary": "Transforme o histórico público de uma carteira em um extrato claro para seus registros ou seu contador.",
+  "inShort": [
+    "Você só precisa do endereço público da carteira. Sem conexão, sem assinatura e nunca a frase-semente.",
+    "Um extrato cobre uma moeda ou token, em uma rede e um período.",
+    "Ele mostra o que aconteceu em uma carteira. Não prova quem é o dono."
+  ],
+  "sections": [
+    {
+      "id": "what",
+      "heading": "Por que sua carteira não envia um",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um banco mantém sua conta, então pode enviar um extrato. Uma carteira de autocustódia como MetaMask ou Trust Wallet é diferente: o app guarda suas chaves e os registros ficam na blockchain pública. A própria ajuda da MetaMask diz que não há exportação integrada para CSV ou PDF e indica um explorador de blocos."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Conta em corretora:** moedas em uma corretora se movem nos registros internos dela. Peça esse extrato à corretora.",
+            "**CSV do explorador de blocos:** uma lista bruta de transações. Útil para programas, difícil de ler e sem saldo após cada movimento.",
+            "**Extrato de carteira:** saldo inicial, cada movimento, taxas e saldo final de uma moeda ou token, feito para ser lido."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "heading": "Crie o extrato passo a passo",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Abra o app da carteira e copie seu **endereço público**. Ele começa com 0x.",
+            "Abra o [Extrato de carteira](tool:wallet-statement) e cole o endereço.",
+            "Escolha a rede. O mesmo endereço 0x existe na Ethereum e na BNB Chain, mas os saldos são separados.",
+            "Escolha a moeda ou o token: por exemplo USDT, USDC, ETH ou BNB. Para qualquer outro token, cole o endereço do contrato.",
+            "Escolha o período e crie o extrato.",
+            "Veja se aparece **Confere com a blockchain** e baixe o arquivo."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Não sabe qual rede escolher? Olhe o token no app da carteira: USDT \"BEP-20\" está na BNB Chain e USDT \"ERC-20\" está na Ethereum."
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "heading": "Como ler o extrato",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Saldo inicial e final:** lidos da blockchain no primeiro e no último momento do período.",
+            "**Data e hora:** mostradas no seu fuso horário. O período segue os dias UTC, então duas pessoas obtêm o mesmo extrato.",
+            "**Referência:** o hash da transação. Qualquer pessoa pode abri-lo em um explorador de blocos; veja [Como ler uma transação](guide:read-a-transaction).",
+            "**Taxa de rede:** paga em ETH ou BNB, mesmo quando você envia um token. Por isso o saldo do token não diminui com a taxa."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Transferências muito pequenas ou de valor zero vindas de endereços desconhecidos costumam ser um truque: golpistas querem que você copie depois o endereço parecido deles. Veja [Envenenamento de endereços](guide:address-poisoning)."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "O que um extrato não faz",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Não prova a propriedade.** Qualquer pessoa pode criar um extrato de qualquer endereço. Se alguém precisa de prova de que a carteira é sua, em geral pede que você assine uma mensagem ou envie um pequeno valor de teste.",
+            "**Não é um documento bancário.** Um banco, locador ou órgão público decide o que aceita. Pergunte antes.",
+            "**Não é um relatório fiscal.** Ele não calcula ganhos nem perdas.",
+            "**Um PDF pode ser editado.** Quem o recebe pode criar o mesmo extrato e comparar os números."
+          ]
+        },
+        {
+          "type": "warning",
+          "text": "Nenhuma ferramenta de extrato precisa da sua frase-semente ou chave privada. Um site que pede isso quer esvaziar sua carteira. Veja [Segurança da frase-semente](guide:seed-phrase-safety)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "É grátis?",
+      "a": "Você pode criar um extrato por dia sem conta, de até 31 dias, com as 25 linhas mais recentes. Todas as linhas, períodos maiores e os arquivos PDF, Excel, CSV e JSON vêm com o CRYPY Pro ou com um extrato completo avulso."
+    },
+    {
+      "q": "Posso obter um extrato de USDT na Tron (TRC-20)?",
+      "a": "Hoje não no CRYPY. O extrato cobre Ethereum e BNB Chain, então USDT ERC-20 e BEP-20 funcionam."
+    },
+    {
+      "q": "O dono da carteira vai saber?",
+      "a": "Não. Os dados da blockchain são públicos, e lê-los não deixa rastro na carteira."
+    }
+  ]
+}
