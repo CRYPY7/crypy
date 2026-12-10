@@ -152,15 +152,17 @@ const schema = z.object({
     .regex(/^[A-Za-z0-9._-]{20,2048}$/, "SAFE_API_KEY looks malformed")
     .optional(),
   /**
-   * Blockscout API key (free at dev.blockscout.com, no card: 100,000 credits a day, 5 a second). Optional: the backup
-   * source of wallet activity history once Alchemy's share for activity is used (explorer-history.ts). Without it
-   * Blockscout's keyless API allows only about 10 calls per half hour.
+   * Blockscout API key (free at dev.blockscout.com, no card: 100,000 credits a day, 5 a second). Optional: a backup
+   * source of wallet activity history (Ethereum, Arbitrum, Polygon, Optimism) once Alchemy's share for activity is used
+   * and Etherscan can't answer (explorer-history.ts). Without it Blockscout's keyless API allows only about 10 calls per
+   * half hour.
    */
   BLOCKSCOUT_API_KEY: z
     .string()
     .regex(/^[A-Za-z0-9_-]{16,128}$/, "BLOCKSCOUT_API_KEY looks malformed")
     .optional(),
-  /** Etherscan API V2 key (covers Etherscan and BscScan): contract sources, and backup activity history (Ethereum). */
+  /** Etherscan API V2 key (covers Etherscan and BscScan): contract sources, and backup activity history
+   * (Ethereum, Arbitrum, Polygon; its free plan has no history for BNB Chain, Base or Optimism). */
   ETHERSCAN_API_KEY: z
     .string()
     .regex(/^[A-Za-z0-9]{20,64}$/, "ETHERSCAN_API_KEY looks malformed")

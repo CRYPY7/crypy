@@ -12,9 +12,9 @@ import { readSavedOne, saveResults } from "@/server/saved/store";
  * A contract's verified source from Etherscan API V2 (getsourcecode), the fallback when Sourcify doesn't have it
  * (many BNB Chain tokens are verified on BscScan only). One key covers every chain by `chainid`.
  *
- * API-cost: free plan (5 calls a second, 100,000 a day). Each contract costs at most one call a day: answers are kept
+ * API-cost: free plan (3 calls a second since Etherscan's 2026 change, 100,000 a day). Each contract costs at most one call a day: answers are kept
  * in memory and in the database (saved results, kind "contract-etherscan") for a day; "not verified" for 6 hours.
- * Calls are paced here (4 a second) and capped per day; past the cap, or without a key, or on a chain the key's plan
+ * Calls are paced here (3 a second) and capped per day; past the cap, or without a key, or on a chain the key's plan
  * doesn't cover, the answer is "unknown" (never "not verified").
  */
 export type EtherscanSource =
@@ -37,7 +37,7 @@ export type EtherscanSource =
 const URL_V2 = "https://api.etherscan.io/v2/api";
 const TIMEOUT_MS = 8_000;
 const MAX_BYTES = 6_000_000;
-const PER_SECOND = 4;
+const PER_SECOND = 3;
 export const DAILY_CAP = 50_000;
 const HOUR = 3_600_000;
 
@@ -46,7 +46,7 @@ const answers = memoCache<EtherscanSource>(400);
 const refusedChains = new Map<number, number>();
 const pace = { second: 0, inSecond: 0, day: "", inDay: 0 };
 
-/** Takes one call slot (4 a second, DAILY_CAP a day); false when none is free. Exported for tests. */
+/** Takes one call slot (3 a second, DAILY_CAP a day); false when none is free. Exported for tests. */
 export function takeEtherscanSlot(now = Date.now()): boolean {
   const day = new Date(now).toISOString().slice(0, 10);
   if (pace.day !== day) Object.assign(pace, { day, inDay: 0 });

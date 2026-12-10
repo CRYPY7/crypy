@@ -453,7 +453,7 @@ export async function getEvmActivity(
           source: "history",
           next: page.next,
           first: known?.data ?? null,
-          internalIncluded: true,
+          internalIncluded: page.internalComplete,
           historyFrom: page.via,
         },
         transfers: await addValues(client, chain, page.list),

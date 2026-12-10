@@ -8,15 +8,18 @@ import { waitForEtherscanSlot } from "@/server/contracts/etherscan";
 import { serverEnv } from "@/server/env";
 import { discardBody } from "@/server/http/discard";
 import { limitedFetch } from "@/server/http/limit";
+import { type Provider, budgetExhausted, noteQuotaUsedUp, recordUsage } from "./providers";
 
 /**
  * Backup sources for a wallet's full transfer history (site health 2026-12-09: Ethereum activity fell back to "recent
  * only" whenever Alchemy's daily budget was used). All speak the same Etherscan-style "account" API. Tried in order:
  *
- *  1. Blockscout's API with a free key (BLOCKSCOUT_API_KEY, dev.blockscout.com, no card: 100,000 credits a day at 20
- *     credits a call, 5 calls a second): about 1,000 pages a day.
- *  2. Etherscan API V2 with the site's free key (ETHERSCAN_API_KEY; 5 calls a second, 100,000 a day, shared with the
- *     contract-source lookups and paced by them). Ethereum is on the free plan.
+ *  1. Etherscan API V2 with the site's free key (ETHERSCAN_API_KEY; 3 calls a second, 100,000 a day, shared with the
+ *     contract-source lookups and paced by them), on the chains its free plan covers. First because it has the larger
+ *     daily allowance.
+ *  2. Blockscout's API with a free key (BLOCKSCOUT_API_KEY, dev.blockscout.com, no card: 100,000 credits a day at 20
+ *     credits a call, 5 calls a second): about 900 pages a day. Counted like an RPC provider's plan (provider-plans.ts),
+ *     so all processes share one daily count, restarts keep it and the admin page shows it.
  *  3. Blockscout's explorer API without a key: measured 2026-12-09 at about 10 calls per half hour per server, so it is
  *     a last resort and rests until the time its 429 answer names.
  *
@@ -24,25 +27,50 @@ import { limitedFetch } from "@/server/http/limit";
  * and checked field by field.
  */
 export type ExplorerName = "etherscan" | "blockscout";
-type Source = "blockscout-key" | "etherscan" | "blockscout";
+type Source = "etherscan" | "blockscout-key" | "blockscout";
 
 interface ExplorerChain {
-  etherscanChainId: number;
-  blockscout: string;
+  chainId: number;
+  /** Etherscan's free plan has this chain's account lists. */
+  etherscanFree: boolean;
+  /** The chain's public Blockscout explorer where it answers servers without a key; null where it doesn't. */
+  blockscout: string | null;
 }
 
-/** Chains with a backup history source. Only chains checked by hand are listed. */
-const BLOCKSCOUT_API_URL = "https://api.blockscout.com/v2/api";
+/**
+ * Chains with a backup history source (checked 2026-12-10 against docs.etherscan.io/supported-chains and Blockscout's
+ * own chain list, api.blockscout.com/api/json/config). Not here: BNB Chain and Avalanche (not served by Blockscout,
+ * paid on Etherscan), Base (paid on both), Linea (not served by Blockscout). The public Arbitrum and Polygon
+ * Blockscout explorers answer servers with a browser check, so those chains need a key.
+ */
 const CHAINS: Record<string, ExplorerChain> = {
-  ethereum: { etherscanChainId: 1, blockscout: "https://eth.blockscout.com/api" },
+  ethereum: { chainId: 1, etherscanFree: true, blockscout: "https://eth.blockscout.com/api" },
+  arbitrum: { chainId: 42161, etherscanFree: true, blockscout: null },
+  polygon: { chainId: 137, etherscanFree: true, blockscout: null },
+  optimism: { chainId: 10, etherscanFree: false, blockscout: "https://explorer.optimism.io/api" },
 };
 
+const BLOCKSCOUT_API_URL = "https://api.blockscout.com/v2/api";
 const ETHERSCAN_URL = "https://api.etherscan.io/v2/api";
 const TIMEOUT_MS = 10_000;
 export const EXPLORER_PAGE_SIZE = 50;
 
+/** The keyed Blockscout account in the provider meter (its plan is in provider-plans.ts). */
+const BLOCKSCOUT: Provider = { name: "blockscout.com", kind: "extra", url: BLOCKSCOUT_API_URL };
+
+/** The sources to try for this chain, in order. Exported for tests. */
+export function explorerSources(chainKey: string): Source[] {
+  const config = CHAINS[chainKey];
+  if (!config) return [];
+  return [
+    ...(config.etherscanFree && serverEnv.ETHERSCAN_API_KEY ? (["etherscan"] as const) : []),
+    ...(serverEnv.BLOCKSCOUT_API_KEY ? (["blockscout-key"] as const) : []),
+    ...(config.blockscout ? (["blockscout"] as const) : []),
+  ];
+}
+
 export function explorerHistorySupported(chain: ChainConfig): boolean {
-  return chain.key in CHAINS;
+  return explorerSources(chain.key).length > 0;
 }
 
 type Action = "txlist" | "txlistinternal" | "tokentx" | "tokennfttx" | "token1155tx";
@@ -58,23 +86,44 @@ const int = (v: unknown): number | null => {
   return Number(s);
 };
 
-/** Blockscout pace: at most 4 calls a second from this process (the free key allows 5). */
-const blockscoutPace = { second: 0, count: 0 };
-async function waitForBlockscout(): Promise<void> {
-  for (let i = 0; i < 20; i++) {
-    const second = Math.floor(Date.now() / 1000);
-    if (blockscoutPace.second !== second) Object.assign(blockscoutPace, { second, count: 0 });
-    if (blockscoutPace.count < 4) {
-      blockscoutPace.count += 1;
-      return;
-    }
-    await new Promise((resolve) => setTimeout(resolve, 150));
-  }
+/**
+ * Blockscout pace: one call every 250 ms from this process (the free key allows 5 a second). A page books its calls
+ * together, so a page that would wait too long spends nothing and the next source is asked.
+ */
+const CALL_GAP_MS = 250;
+const MAX_QUEUE_MS = 6_000;
+const blockscoutPace = { nextAt: 0 };
+/** Start times for `calls` calls, or null when the queue is too long. Exported for tests. */
+export function bookBlockscout(calls: number, now = Date.now()): number[] | null {
+  const first = Math.max(now, blockscoutPace.nextAt);
+  if (first - now > MAX_QUEUE_MS) return null;
+  blockscoutPace.nextAt = first + calls * CALL_GAP_MS;
+  return Array.from({ length: calls }, (_, i) => first + i * CALL_GAP_MS);
 }
 
-/** A source that answered 429 rests until then (keyless Blockscout names a reset in ms; otherwise 10 minutes). */
-const restingUntil = new Map<Source, number>();
+/**
+ * A source that refused rests until then: after a 429 until the time it names, else 10 minutes (without a key) or one
+ * minute (with a key: a per-second limit). The keyless explorers rest one by one (each has its own limit).
+ */
+const restingUntil = new Map<string, number>();
 const MAX_REST_MS = 30 * 60_000;
+const restKey = (source: Source, config: ExplorerChain) =>
+  source === "blockscout" ? `${source}:${config.chainId}` : source;
+
+/** Test helper. */
+export function resetExplorers(): void {
+  restingUntil.clear();
+  blockscoutPace.nextAt = 0;
+}
+
+interface ExplorerList {
+  action: Action;
+  rows: Record<string, unknown>[];
+  /** False when the explorer says it hasn't processed everything in the range yet (Blockscout's status 2). */
+  complete?: boolean;
+}
+
+const sleepUntil = (at: number) => new Promise<void>((resolve) => setTimeout(resolve, Math.max(0, at - Date.now())));
 
 /** One list from one explorer: rows, newest first. Throws when the answer isn't a list (busy, refused, error). */
 async function readList(
@@ -83,7 +132,8 @@ async function readList(
   action: Action,
   owner: string,
   before: number | null,
-): Promise<Record<string, unknown>[]> {
+  startAt: number,
+): Promise<ExplorerList> {
   const params = new URLSearchParams({
     module: "account",
     action,
@@ -99,18 +149,22 @@ async function readList(
     const key = serverEnv.ETHERSCAN_API_KEY;
     if (!key) throw new Error("no Etherscan key");
     if (!(await waitForEtherscanSlot())) throw new Error("Etherscan busy");
-    params.set("chainid", String(config.etherscanChainId));
+    params.set("chainid", String(config.chainId));
     params.set("apikey", key);
     url = `${ETHERSCAN_URL}?${params}`;
   } else if (explorer === "blockscout-key") {
     const key = serverEnv.BLOCKSCOUT_API_KEY;
     if (!key) throw new Error("no Blockscout key");
-    await waitForBlockscout();
-    params.set("chain_id", String(config.etherscanChainId));
+    await sleepUntil(startAt);
+    // Another page may have used the day up, or been refused, while this call waited its turn.
+    if (budgetExhausted(BLOCKSCOUT)) throw new Error("Blockscout's daily credits are used up");
+    recordUsage(BLOCKSCOUT, action);
+    params.set("chain_id", String(config.chainId));
     params.set("apikey", key);
     url = `${BLOCKSCOUT_API_URL}?${params}`;
   } else {
-    await waitForBlockscout();
+    if (!config.blockscout) throw new Error("no public Blockscout for this chain");
+    await sleepUntil(startAt);
     url = `${config.blockscout}?${params}`;
   }
   const response = await limitedFetch(url, {
@@ -121,16 +175,27 @@ async function readList(
   if (!response.ok) {
     if (response.status === 429) {
       const reset = Number(response.headers.get("x-ratelimit-reset"));
-      const rest = Number.isFinite(reset) && reset > 0 ? Math.min(reset, MAX_REST_MS) : 10 * 60_000;
-      restingUntil.set(explorer, Date.now() + rest);
+      const unnamed = explorer === "blockscout" ? 10 * 60_000 : 60_000;
+      const rest = Number.isFinite(reset) && reset > 0 ? Math.min(reset, MAX_REST_MS) : unnamed;
+      restingUntil.set(restKey(explorer, config), Date.now() + rest);
+    } else if (explorer === "blockscout-key" && response.status === 402) {
+      // Out of credits: skipped until the next UTC day (shown on the admin page).
+      noteQuotaUsedUp(BLOCKSCOUT);
+    } else if (response.status === 401 || response.status === 403) {
+      // A wrong or disabled key, or a browser check: no point in asking on every page.
+      restingUntil.set(restKey(explorer, config), Date.now() + MAX_REST_MS);
     }
     discardBody(response);
     throw new Error(`${explorer} answered ${response.status}`);
   }
-  const json = (await response.json()) as { message?: unknown; result?: unknown };
+  const json = (await response.json()) as { status?: unknown; message?: unknown; result?: unknown };
   // "No transactions found" comes as an empty list (Etherscan: status 0); errors come as a text result.
   if (!Array.isArray(json.result)) throw new Error(`${explorer}: no list`);
-  return json.result.filter((r): r is Record<string, unknown> => typeof r === "object" && r !== null);
+  return {
+    action,
+    rows: json.result.filter((r): r is Record<string, unknown> => typeof r === "object" && r !== null),
+    complete: str(json.status) !== "2",
+  };
 }
 
 /** One explorer row → CRYPY transfer; null for anything unusable, failed or not this wallet's. Exported for tests. */
@@ -219,7 +284,7 @@ export function parseExplorerRow(
 
 /** Raw lists → one page, newest first, cut where every full list is complete (same paging as Alchemy's). */
 export function mergeExplorerLists(
-  lists: { action: Action; rows: Record<string, unknown>[] }[],
+  lists: ExplorerList[],
   chain: ChainConfig,
   owner: string,
 ): { list: Omit<Transfer, "valueNowUsd">[]; next: number | null } {
@@ -254,30 +319,36 @@ export async function explorerHistoryPage(
   chain: ChainConfig,
   owner: string,
   before: number | null,
-): Promise<{ list: Omit<Transfer, "valueNowUsd">[]; next: number | null; via: ExplorerName }> {
+): Promise<{
+  list: Omit<Transfer, "valueNowUsd">[];
+  next: number | null;
+  via: ExplorerName;
+  /** Internal transfers are all in (false: the explorer says some aren't processed yet). */
+  internalComplete: boolean;
+}> {
   const config = CHAINS[chain.key];
   if (!config) throw new Error("no backup history source for this chain");
-  const order: Source[] = [
-    ...(serverEnv.BLOCKSCOUT_API_KEY ? (["blockscout-key"] as const) : []),
-    ...(serverEnv.ETHERSCAN_API_KEY ? (["etherscan"] as const) : []),
-    "blockscout",
-  ];
   let lastError: unknown = null;
-  for (const explorer of order) {
-    if ((restingUntil.get(explorer) ?? 0) > Date.now()) continue;
+  for (const explorer of explorerSources(chain.key)) {
+    if ((restingUntil.get(restKey(explorer, config)) ?? 0) > Date.now()) continue;
+    if (explorer === "blockscout-key" && budgetExhausted(BLOCKSCOUT)) continue;
     try {
-      // Etherscan is paced one call at a time (shared with contract lookups); Blockscout takes them together.
-      const lists: { action: Action; rows: Record<string, unknown>[] }[] = [];
+      // Etherscan is paced one call at a time (shared with contract lookups); Blockscout's calls are booked together.
+      let lists: ExplorerList[] = [];
       if (explorer === "etherscan")
-        for (const action of ACTIONS)
-          lists.push({ action, rows: await readList(explorer, config, action, owner, before) });
-      else
-        lists.push(
-          ...(await Promise.all(
-            ACTIONS.map(async (action) => ({ action, rows: await readList(explorer, config, action, owner, before) })),
-          )),
+        for (const action of ACTIONS) lists.push(await readList(explorer, config, action, owner, before, 0));
+      else {
+        const times = bookBlockscout(ACTIONS.length);
+        if (!times) throw new Error("Blockscout busy");
+        lists = await Promise.all(
+          ACTIONS.map((action, i) => readList(explorer, config, action, owner, before, times[i]!)),
         );
-      return { ...mergeExplorerLists(lists, chain, owner), via: explorer === "etherscan" ? "etherscan" : "blockscout" };
+      }
+      return {
+        ...mergeExplorerLists(lists, chain, owner),
+        via: explorer === "etherscan" ? "etherscan" : "blockscout",
+        internalComplete: lists.every((l) => l.complete !== false),
+      };
     } catch (error) {
       lastError = error;
     }

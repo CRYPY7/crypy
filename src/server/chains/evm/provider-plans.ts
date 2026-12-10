@@ -7,6 +7,8 @@
  * - Infura (docs.infura.io/get-started/pricing, /credit-cost): 3M credits a day, 500 credits/s.
  * - dRPC (docs.drpc.org/pricing/requests): 50M CU per 30 days; about 20 CU per request on the owner's dashboard.
  * - Chainstack (chainstack.com/pricing, docs.chainstack.com/docs/rps-plan-limits): 3M request units a month, 25 RPS.
+ * - Blockscout (docs.blockscout.com/devs/pro-api, checked 2026-12-10): 100K credits a day, 5 requests/s, 20 credits a
+ *   call; every chain it serves except Base. Not an RPC node: only explorer-history.ts uses it.
  *
  * Until 2026-12-05 every extra provider had the same cap of 50,000 requests a day, which was too high for NodeReal,
  * Ankr and Infura (their plans ran out early) and too low for dRPC and Chainstack (about half went unused).
@@ -78,6 +80,15 @@ export const PROVIDER_PLANS: Readonly<Record<string, ProviderPlan>> = {
     defaultCost: 1,
     perSecond: 25,
     source: "https://docs.chainstack.com/docs/rps-plan-limits",
+  },
+  "blockscout.com": {
+    unit: "credits",
+    period: "day",
+    amount: 100_000,
+    costs: {},
+    defaultCost: 20,
+    perSecond: 5,
+    source: "https://docs.blockscout.com/devs/pro-api",
   },
 };
 

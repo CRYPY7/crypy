@@ -229,7 +229,7 @@ describe("Etherscan fallback", () => {
 
   it("paces calls: 4 a second", () => {
     const now = Date.UTC(2026, 11, 8, 12);
-    expect([1, 2, 3, 4, 5].map(() => takeEtherscanSlot(now))).toEqual([true, true, true, true, false]);
+    expect([1, 2, 3, 4].map(() => takeEtherscanSlot(now))).toEqual([true, true, true, false]);
     expect(takeEtherscanSlot(now + 1000)).toBe(true);
     expect(DAILY_CAP).toBeLessThanOrEqual(100_000);
   });
