@@ -70,7 +70,7 @@ Last updated: 2026-12-10
 | Token Creator and Token Lock (TC-1, BNB Chain, Ethereum) | 🟡 Built 2026-12-05/06 on branch `token-creator` (local): contracts tested, site ready; mainnet deploy by the owner |
 | Token Creator and Token Lock TC-2 (Base, Arbitrum)       | 🟡 Prepared 2026-12-06 (local): hidden until deployed; fees await the owner; Polygon blocked by the fee cap         |
 | Tron support step 1 (X-22), read-only                    | 🟡 Built 2026-12-08 on branch `tron-step1` (local, not pushed): address, tx, token, approvals, search               |
-| Wallet Statement (Ethereum, BNB Chain)                   | 🟡 Built 2026-12-10, owner approved publishing: page, files, $2.99 single, 7 languages                              |
+| Wallet Statement (Ethereum, BNB Chain)                   | ✅ Live 2026-12-10 (ceb213a): page, files, $2.99 single, 7 languages                                                |
 
 ## Wallet Statement step 2: the working page 2026-12-10 (owner approved publishing the same day)
 
@@ -86,7 +86,10 @@ Built to the design the owner approved. Details in ARCHITECTURE.md 12zze.
   full run (saved approvals on a chain that didn't answer; it also failed in step 1's full run) and passed on its own.
   The shared stylesheet is now 30 bytes under its 82 KB budget, so the next screen needs room made first
 - **Not tested:** a real $2.99 payment, tokens that grow by themselves (e.g. stETH), contract wallets, many statements at
-  once on the server. **Next:** the server update, then a real statement on the live site.
+  once on the server. **Live since 2026-12-10 11:55 UTC:** a real USDC
+  statement on crypy.org took 3 seconds and matched the blockchain.
+- **Open, older than this feature:** on the server an unknown tool or guide address (`/en/tools/nope`,
+  `/en/learn/nope`) answers 500 instead of 404; the same build on the PC answers 404. Cause not known yet.
 
 ## Wallet Statement step 1: the numbers, no page yet 2026-12-10 (branch `wallet-statement`, local, not pushed)
 
