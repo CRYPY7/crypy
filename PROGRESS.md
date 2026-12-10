@@ -75,8 +75,10 @@ Last updated: 2026-12-10
 
 From the owner's admin screenshot (about 06:35 UTC, server up for less than an hour):
 
-- Database "having problems" = 2,330 ms in a round where every check started together took about 2 s: server load, not
-  a failed database. Confirms the likely cause below; the fix is the same.
+- Database "having problems" = 2,330 ms, over the 1 s limit. The server's saved readings (owner, 06:47 UTC): the last 10
+  not-ok ones were all "slow" (1.1–3.0 s), none failed, spread over 22 hours, so not only around updates. Likely the
+  other checks of the round on one CPU; `runDue` measures it alone. **Open:** read them again a day after the update; if
+  slow ones remain, look at the database itself.
 - Approvals crashed for wallets holding a Permit2 permission with the largest end date (RangeError: Invalid time value,
   2 visits). Fixed: shown as "The permission never expires." (`lib/approvals/expiry.ts`).
 - Token security (5.3%) and transaction (1.4%) errors: Next.js hides the message of errors thrown in cached functions, so
