@@ -61,7 +61,8 @@ describe("which backup explorer answers for which chain", () => {
   it("lists only chains the explorers' free plans serve", () => {
     expect(explorerSources("ethereum")).toEqual(["etherscan", "blockscout-key", "blockscout"]);
     expect(explorerSources("arbitrum")).toEqual(["etherscan", "blockscout-key"]);
-    expect(explorerSources("polygon")).toEqual(["etherscan", "blockscout-key"]);
+    // Polygon answered 402 to the free key (2026-12-10).
+    expect(explorerSources("polygon")).toEqual(["etherscan"]);
     expect(explorerSources("optimism")).toEqual(["blockscout-key", "blockscout"]);
     for (const chain of ["bsc", "base", "avalanche", "linea"])
       expect(explorerHistorySupported(getChain(chain)!), chain).toBe(false);
@@ -106,22 +107,26 @@ describe("Blockscout as the backup", () => {
     expect(hosts()).toEqual(["explorer.optimism.io"]);
   });
 
-  it("rests until tomorrow when Blockscout says the credits are gone (402)", async () => {
+  it("rests only the refused chain after a 402, until tomorrow", async () => {
     answer.fn = (url) => (url.host === "api.blockscout.com" ? json({ error: "x" }, 402) : list(url));
     await page("optimism");
-    expect(blockscoutUsage()?.quotaRefused).toBe(true);
     env.urls.length = 0;
     await page("optimism");
     expect(hosts()).toEqual(["explorer.optimism.io"]);
+    env.values.ETHERSCAN_API_KEY = undefined;
+    answer.fn = (url) => list(url);
+    env.urls.length = 0;
+    expect((await page("arbitrum")).via).toBe("blockscout");
+    expect(hosts()).toEqual(["api.blockscout.com"]);
   });
 
   it.each([401, 429])("isn't asked again right after a %i, and errors never contain the key", async (status) => {
     answer.fn = () => json({ error: "x" }, status);
-    const error = await page("polygon").catch((e: Error) => e);
+    const error = await page("arbitrum").catch((e: Error) => e);
     expect(error).toBeInstanceOf(Error);
     expect(String(error)).not.toContain(KEY);
     env.urls.length = 0;
-    await page("polygon").catch(() => null);
+    await page("arbitrum").catch(() => null);
     expect(hosts()).not.toContain("api.blockscout.com");
   });
 

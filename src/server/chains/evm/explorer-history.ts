@@ -8,7 +8,7 @@ import { waitForEtherscanSlot } from "@/server/contracts/etherscan";
 import { serverEnv } from "@/server/env";
 import { discardBody } from "@/server/http/discard";
 import { limitedFetch } from "@/server/http/limit";
-import { type Provider, budgetExhausted, noteQuotaUsedUp, recordUsage } from "./providers";
+import { type Provider, budgetExhausted, recordUsage } from "./providers";
 
 /**
  * Backup sources for a wallet's full transfer history (site health 2026-12-09: Ethereum activity fell back to "recent
@@ -33,21 +33,24 @@ interface ExplorerChain {
   chainId: number;
   /** Etherscan's free plan has this chain's account lists. */
   etherscanFree: boolean;
+  /** Blockscout's free key has this chain. */
+  blockscoutFree: boolean;
   /** The chain's public Blockscout explorer where it answers servers without a key; null where it doesn't. */
   blockscout: string | null;
 }
 
 /**
  * Chains with a backup history source (checked 2026-12-10 against docs.etherscan.io/supported-chains and Blockscout's
- * own chain list, api.blockscout.com/api/json/config). Not here: BNB Chain and Avalanche (not served by Blockscout,
+ * own chain list, api.blockscout.com/api/json/config; keyed Blockscout confirmed with the owner's free key on chains 1,
+ * 42161 and 10, while 137 answered 402: Polygon needs a paid Blockscout plan). Not here: BNB Chain and Avalanche (not served by Blockscout,
  * paid on Etherscan), Base (paid on both), Linea (not served by Blockscout). The public Arbitrum and Polygon
- * Blockscout explorers answer servers with a browser check, so those chains need a key.
+ * Blockscout explorers answer servers with a browser check.
  */
 const CHAINS: Record<string, ExplorerChain> = {
-  ethereum: { chainId: 1, etherscanFree: true, blockscout: "https://eth.blockscout.com/api" },
-  arbitrum: { chainId: 42161, etherscanFree: true, blockscout: null },
-  polygon: { chainId: 137, etherscanFree: true, blockscout: null },
-  optimism: { chainId: 10, etherscanFree: false, blockscout: "https://explorer.optimism.io/api" },
+  ethereum: { chainId: 1, etherscanFree: true, blockscoutFree: true, blockscout: "https://eth.blockscout.com/api" },
+  arbitrum: { chainId: 42161, etherscanFree: true, blockscoutFree: true, blockscout: null },
+  polygon: { chainId: 137, etherscanFree: true, blockscoutFree: false, blockscout: null },
+  optimism: { chainId: 10, etherscanFree: false, blockscoutFree: true, blockscout: "https://explorer.optimism.io/api" },
 };
 
 const BLOCKSCOUT_API_URL = "https://api.blockscout.com/v2/api";
@@ -64,7 +67,7 @@ export function explorerSources(chainKey: string): Source[] {
   if (!config) return [];
   return [
     ...(config.etherscanFree && serverEnv.ETHERSCAN_API_KEY ? (["etherscan"] as const) : []),
-    ...(serverEnv.BLOCKSCOUT_API_KEY ? (["blockscout-key"] as const) : []),
+    ...(config.blockscoutFree && serverEnv.BLOCKSCOUT_API_KEY ? (["blockscout-key"] as const) : []),
     ...(config.blockscout ? (["blockscout"] as const) : []),
   ];
 }
@@ -107,6 +110,8 @@ export function bookBlockscout(calls: number, now = Date.now()): number[] | null
  */
 const restingUntil = new Map<string, number>();
 const MAX_REST_MS = 30 * 60_000;
+/** A chain the key's plan refuses (402) rests alone: the other chains go on. */
+const refusedKey = (config: ExplorerChain) => `blockscout-key:${config.chainId}`;
 const restKey = (source: Source, config: ExplorerChain) =>
   source === "blockscout" ? `${source}:${config.chainId}` : source;
 
@@ -179,8 +184,8 @@ async function readList(
       const rest = Number.isFinite(reset) && reset > 0 ? Math.min(reset, MAX_REST_MS) : unnamed;
       restingUntil.set(restKey(explorer, config), Date.now() + rest);
     } else if (explorer === "blockscout-key" && response.status === 402) {
-      // Out of credits: skipped until the next UTC day (shown on the admin page).
-      noteQuotaUsedUp(BLOCKSCOUT);
+      // The plan doesn't include this chain, or the day's credits are gone: this chain skips it until the next UTC day.
+      restingUntil.set(refusedKey(config), new Date().setUTCHours(24, 0, 0, 0));
     } else if (response.status === 401 || response.status === 403) {
       // A wrong or disabled key, or a browser check: no point in asking on every page.
       restingUntil.set(restKey(explorer, config), Date.now() + MAX_REST_MS);
@@ -331,7 +336,11 @@ export async function explorerHistoryPage(
   let lastError: unknown = null;
   for (const explorer of explorerSources(chain.key)) {
     if ((restingUntil.get(restKey(explorer, config)) ?? 0) > Date.now()) continue;
-    if (explorer === "blockscout-key" && budgetExhausted(BLOCKSCOUT)) continue;
+    if (
+      explorer === "blockscout-key" &&
+      (budgetExhausted(BLOCKSCOUT) || (restingUntil.get(refusedKey(config)) ?? 0) > Date.now())
+    )
+      continue;
     try {
       // Etherscan is paced one call at a time (shared with contract lookups); Blockscout's calls are booked together.
       let lists: ExplorerList[] = [];

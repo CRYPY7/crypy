@@ -71,25 +71,29 @@ Last updated: 2026-12-10
 | Token Creator and Token Lock TC-2 (Base, Arbitrum)       | 🟡 Prepared 2026-12-06 (local): hidden until deployed; fees await the owner; Polygon blocked by the fee cap         |
 | Tron support step 1 (X-22), read-only                    | 🟡 Built 2026-12-08 on branch `tron-step1` (local, not pushed): address, tx, token, approvals, search               |
 
-## Blockscout key as a backup explorer 2026-12-10 (branch `main`, local, not pushed)
+## Blockscout key as a backup explorer 2026-12-10 (branch `main`; live since 7af5a8c, Polygon correction local)
+
+**Correction after the owner's real-key test (2026-12-10):** the free key answered 200 on Ethereum, Arbitrum and Optimism
+but 402 on Polygon, so Polygon's only backup is Etherscan. In 7af5a8c a 402 also paused the key for every chain until the
+next UTC day; now only the refused chain rests.
 
 The owner created a free Blockscout key. `BLOCKSCOUT_API_KEY` was built on 2026-12-09 (e66f1e5, Ethereum only) but isn't
 pushed yet, so the server's `.env.example` doesn't show it. Extended here (`explorer-history.ts`):
 
 - **Chains.** Wallet activity's backup history now covers Ethereum, Arbitrum, Polygon and Optimism. Order: Etherscan
-  (where its free plan has account lists: not Optimism), Blockscout with the key, then Blockscout's public explorer
+  (where its free plan has account lists: not Optimism), Blockscout with the key (not Polygon), then Blockscout's public explorer
   (Ethereum and Optimism only; the other two answer servers with a browser check). Not covered, checked in both providers'
   own lists: BNB Chain and Avalanche (Blockscout doesn't serve them, Etherscan paid only), Base (paid on both), Linea
   (not on Blockscout). Those show recent activity only past Alchemy's share, as before.
 - **Limits.** Blockscout's plan (100,000 credits a day, 20 a call) is in `provider-plans.ts`: 90% is used at most (900
   pages), counted across processes and restarts, shown on the admin page with the usual budget alerts. At most 4 calls a
-  second per process; a page that would wait over 6 s moves on. 402 rests it until the next UTC day, 401/403 for 30
+  second per process; a page that would wait over 6 s moves on. 402 rests that chain until the next UTC day, 401/403 for 30
   minutes, 429 for a minute or as named.
 - **Internal transfers.** When Blockscout says some aren't processed yet, the Activity tab shows its "may be missing" note.
 - **Etherscan pace** lowered from 4 to 3 calls a second (its free plan's current limit).
 - API cost: free. Free, limited level unchanged. Checks: typecheck, lint, 1,560 unit tests, build, and the activity, portfolio
-  activity, status/admin and foundation browser specs (52) passed; the other browser specs were not run. Not tested live:
-  calls with a real key (none on the PC), and Optimism through this code (its keyless lists answered, then rate-limited).
+  activity, status/admin and foundation browser specs (52) passed; the other browser specs were not run. The real
+  key was tested by the owner on the server with curl only, not through this code.
 
 ## Site health fixes 2026-12-09 (branch `main`, local, not pushed)
 

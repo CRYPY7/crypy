@@ -153,7 +153,7 @@ const schema = z.object({
     .optional(),
   /**
    * Blockscout API key (free at dev.blockscout.com, no card: 100,000 credits a day, 5 a second). Optional: a backup
-   * source of wallet activity history (Ethereum, Arbitrum, Polygon, Optimism) once Alchemy's share for activity is used
+   * source of wallet activity history (Ethereum, Arbitrum, Optimism) once Alchemy's share for activity is used
    * and Etherscan can't answer (explorer-history.ts). Without it Blockscout's keyless API allows only about 10 calls per
    * half hour.
    */
