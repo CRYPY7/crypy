@@ -1,5 +1,6 @@
 import "server-only";
 import { runHeavy } from "@/server/heavy/queue";
+import { noteHiddenError } from "@/server/outcomes/record";
 import { chainDrill } from "@/server/fault";
 import { freshOrSaved } from "@/server/saved/fresh-or-saved";
 import { MAX_AGE_MS, type Saved, readSavedOne, saveResults } from "@/server/saved/store";
@@ -114,7 +115,10 @@ export async function cachedTxDetails(chainKey: string, hash: string): Promise<T
   } catch (error) {
     // Stabilization S2: a confirmed transaction read before is shown from its saved reading, marked with its time.
     const saved = parsedHash ? await readSavedOne<TxDetails>("transaction", parsedHash, chainKey) : undefined;
-    if (!saved) throw error;
+    if (!saved) {
+      noteHiddenError("transaction", error);
+      throw error;
+    }
     cacheLife({ stale: 0, revalidate: 1, expire: 1 });
     return { ...saved.data, savedAt: saved.savedAt };
   }
@@ -177,7 +181,10 @@ export async function cachedTokenSecurity(chainKey: string, address: string): Pr
         void saveResults("token-security", address, [{ chain: chainKey, data: report }]);
     },
   );
-  if (result.kind === "failed") throw result.error;
+  if (result.kind === "failed") {
+    noteHiddenError("token-security", result.error);
+    throw result.error;
+  }
   if (result.kind === "saved") {
     cacheLife({ stale: 0, revalidate: 1, expire: 1 });
     return result.value && { ...result.value, savedAt: result.savedAt, refreshing: result.refreshing };

@@ -62,6 +62,29 @@ export function recordOutcome(tool: OutcomeTool, result: Classified, ms: number,
 }
 
 /**
+ * Next.js replaces the message of an error thrown inside a "use cache" function with a fixed text in production, so the
+ * admin page could only say "an error occurred" (site health 2026-12-10). The cached functions note the real error here
+ * just before throwing; `observe` uses the tool's newest one. Cleaned like every reason when it is counted.
+ */
+const HIDDEN_MESSAGE = /^An error occurred in the Server Components render/;
+const HIDDEN_MS = 30_000;
+type Noted = Map<OutcomeTool, { at: number; error: unknown }>;
+const notedKey = Symbol.for("crypy.hiddenErrors");
+const notedHolder = globalThis as unknown as Record<symbol, Noted | undefined>;
+const noted: Noted = (notedHolder[notedKey] ??= new Map());
+
+export function noteHiddenError(tool: OutcomeTool, error: unknown, now = Date.now()): void {
+  noted.set(tool, { at: now, error });
+}
+
+/** The real error behind a hidden message, when one was noted for this tool moments ago. */
+export function realError(tool: OutcomeTool, error: unknown, now = Date.now()): unknown {
+  if (!(error instanceof Error) || !HIDDEN_MESSAGE.test(error.message)) return error;
+  const last = noted.get(tool);
+  return last && now - last.at <= HIDDEN_MS ? last.error : error;
+}
+
+/**
  * Runs a visitor's request for `tool`, records what they got and passes the result (or the error) on unchanged.
  * Recording never changes the answer and never throws.
  */
@@ -87,7 +110,7 @@ export async function observe<T>(
     return value;
   } catch (error) {
     try {
-      recordOutcome(tool, errorOutcome(error), Date.now() - started);
+      recordOutcome(tool, errorOutcome(realError(tool, error)), Date.now() - started);
     } catch {
       // Ignored.
     }
@@ -134,6 +157,7 @@ function startFlushing(): void {
 /** Test helper. */
 export function resetOutcomes(): void {
   pending.clear();
+  noted.clear();
   if (timerHolder[timerKey]) clearInterval(timerHolder[timerKey]);
   delete timerHolder[timerKey];
 }

@@ -158,7 +158,10 @@ async function ApprovalsContent({
       </Suspense>
       <ApprovalsView
         report={report}
-        strings={t.raw("entity.approvals.ui") as ApprovalsStrings}
+        strings={{
+          ...(t.raw("entity.approvals.ui") as ApprovalsStrings),
+          neverExpires: t("utilities.signatureDecoder.finding.noExpiry"),
+        }}
         locale={locale}
         chains={liveChains
           .filter((c) => c.capabilities.approvals)

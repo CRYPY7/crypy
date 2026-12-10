@@ -29,15 +29,23 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   try {
     const answer = await observe(
       "token-market",
-      () => tokenMarket(chain, address, { pool, timeframe: tf }),
-      (r) => (r ? classifyMarket(r) : { outcome: "full", reasons: [] }),
+      () =>
+        tokenMarket(chain, address, { pool, timeframe: tf }).catch((error: unknown) => {
+          // No history here (no provider, or today's share is used up): the page says so; not a failure.
+          if (error instanceof MarketUnavailable && error.reason !== "error") return error;
+          throw error;
+        }),
+      (r) =>
+        r instanceof MarketUnavailable
+          ? { outcome: "partial", reasons: [`history not read: ${r.reason}`] }
+          : r
+            ? classifyMarket(r)
+            : { outcome: "full", reasons: [] },
     );
+    if (answer instanceof MarketUnavailable) return ok({ unavailable: answer.reason }, { sources: [] });
     if (!answer) return fail("NOT_FOUND");
     return ok(answer, { sources: ["rpc", "alchemy-transfers"] }, { headers: edgeCache(15) });
-  } catch (error) {
-    if (error instanceof MarketUnavailable && error.reason !== "error") {
-      return ok({ unavailable: error.reason }, { sources: [] });
-    }
+  } catch {
     return fail("UPSTREAM_UNAVAILABLE");
   }
 }

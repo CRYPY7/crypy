@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
 import type { RatedApproval } from "@/lib/approvals/evaluate";
+import { expiryText } from "@/lib/approvals/expiry";
 import { formatAmount, shortenId } from "@/lib/format/amount";
 import { formatUsd } from "@/lib/format/money";
 import { cn } from "@/lib/utils";
@@ -669,7 +670,7 @@ function ApprovalRow({
             )}
             {r.kind === "permit2" && r.expiresAt && (
               <span className="text-xs text-muted-foreground">
-                {fill(s.expires!, { date: dateFmt.format(r.expiresAt * 1000) })}
+                {expiryText(r.expiresAt, locale, { expires: s.expires!, never: s.neverExpires! })}
               </span>
             )}
           </div>

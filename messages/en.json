@@ -9497,7 +9497,7 @@
       "day": "Last 24 hours",
       "daySub": "of checks passed",
       "dayNone": "No checks yet",
-      "alchemy": "Alchemy free plan",
+      "alchemy": "Alchemy: today's limit",
       "alchemySub": "used today · resets 00:00 UTC",
       "alchemyNone": "No Alchemy key",
       "telegram": "Telegram alerts to you",
@@ -9694,7 +9694,10 @@
         "contract-read": "Contract Reader reads",
         "tx-preview": "Transaction Preview simulations",
         "batch-ens": "Batch Scanner ENS names",
-        "batch-discover": "Batch Scanner token discovery"
+        "batch-discover": "Batch Scanner token discovery",
+        "holder-snapshot": "Holder Snapshot",
+        "token-market": "Token chart and trades",
+        "approval-history": "Approval history"
       }
     },
     "providerHealth": {

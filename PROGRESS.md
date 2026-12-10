@@ -71,6 +71,22 @@ Last updated: 2026-12-10
 | Token Creator and Token Lock TC-2 (Base, Arbitrum)       | 🟡 Prepared 2026-12-06 (local): hidden until deployed; fees await the owner; Polygon blocked by the fee cap         |
 | Tron support step 1 (X-22), read-only                    | 🟡 Built 2026-12-08 on branch `tron-step1` (local, not pushed): address, tx, token, approvals, search               |
 
+## Site health page: warnings explained 2026-12-10 (branch `main`, local, not pushed)
+
+From the owner's admin screenshot (about 06:35 UTC, server up for less than an hour):
+
+- Database "having problems" = 2,330 ms in a round where every check started together took about 2 s: server load, not
+  a failed database. Confirms the likely cause below; the fix is the same.
+- Approvals crashed for wallets holding a Permit2 permission with the largest end date (RangeError: Invalid time value,
+  2 visits). Fixed: shown as "The permission never expires." (`lib/approvals/expiry.ts`).
+- Token security (5.3%) and transaction (1.4%) errors: Next.js hides the message of errors thrown in cached functions, so
+  the reason isn't known yet. The real, cleaned reason is now counted (`noteHiddenError`). **Open:** read it on the admin
+  page a few hours after the update and fix the cause.
+- Token chart "budget" ×3 was counted as an error, though the page explains it: now partial. Three tools had no name in
+  the table; "Alchemy free plan" renamed (the plan is Pay As You Go).
+- Not faults of the code: GoPlus's free pace (30 a minute) leaves its second opinion out of many token and approval
+  reports. Token lists "common-only" and "recent" history come from Alchemy's limit: the Ankr backup covers them.
+
 ## Status page: six parts "having problems" 2026-12-10 (branch `main`, local, not pushed)
 
 Owner's screenshot: Portfolio, Watchlist, Token Creator, Token and LP Lock, Telegram alerts and daily token checks at
