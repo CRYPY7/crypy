@@ -15,7 +15,7 @@ const K = "entity.v4Pools";
 /**
  * Token page, Market tab (Phase 3 step 7, F-105): the token's Uniswap v4 pools. Hook-free pools paired with a
  * stablecoin or the chain's coin show their price and tested depth; pools with hooks are labelled (custom code runs on
- * every trade) and never priced. Free plans list 3 pools, Pro 10; pools with hooks come right after the priced ones,
+ * every trade) and never priced. Visitors see 3 pools, free accounts 5, Pro 10; pools with hooks come right after the priced ones,
  * so a free list still shows them.
  */
 export async function V4PoolsCard({

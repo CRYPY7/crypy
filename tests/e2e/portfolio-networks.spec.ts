@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { asPlan } from "./test-plan";
 
-/** Portfolio's networks per plan (2026-12-05 plan): free accounts add one network; visitors see how to get one. */
+/** Portfolio reads every network on every plan (owner decision 2026-12-11). */
 const VITALIK = "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045";
 
 async function oneWallet(page: import("@playwright/test").Page) {
@@ -17,37 +17,18 @@ async function oneWallet(page: import("@playwright/test").Page) {
   await page.reload();
 }
 
-test.describe("free account", () => {
-  test.use(asPlan("free"));
+for (const tier of ["visitor", "free"] as const)
+  test.describe(tier, () => {
+    test.use(asPlan(tier));
 
-  test("chooses one more network; the balances are read again with it, and the choice is kept", async ({ page }) => {
-    test.setTimeout(120_000);
-    await oneWallet(page);
-    const networks = page.getByTestId("portfolio-networks");
-    await expect(networks).toContainText("Included: Ethereum, BNB Chain.");
-    const select = networks.getByLabel("One more network:");
-    await expect(select).toBeEnabled({ timeout: 60_000 });
-    // Ethereum and BNB Chain are always included, so they aren't offered as the extra one.
-    await expect(select.locator("option", { hasText: "Ethereum" })).toHaveCount(0);
-    const asked = page.waitForRequest((r) => r.url().includes("/portfolio?extra=base"));
-    await select.selectOption("base");
-    await asked;
-    expect(await page.evaluate(() => localStorage.getItem("crypy.portfolioExtraChain"))).toBe("base");
-    await page.reload();
-    await expect(page.getByTestId("portfolio-networks").getByLabel("One more network:")).toHaveValue("base");
+    test("reads every network the wallet uses, with nothing to choose", async ({ page, request }) => {
+      await oneWallet(page);
+      await expect(page.getByText("Main", { exact: true }).first()).toBeVisible({ timeout: 60_000 });
+      await expect(page.getByTestId("portfolio-networks")).toHaveCount(0);
+      const all = await request.get(`/api/v1/address/${VITALIK}/portfolio`);
+      expect(all.status()).toBe(200);
+      expect(JSON.stringify(await all.json())).toContain('"base"');
+      // A stored "extra" value must still name real networks.
+      expect((await request.get(`/api/v1/address/${VITALIK}/portfolio?extra=nowhere`)).status()).toBe(400);
+    });
   });
-});
-
-test("a visitor sees the included networks and how to add one; a stored choice can't widen the scan", async ({
-  page,
-  request,
-}) => {
-  await oneWallet(page);
-  const networks = page.getByTestId("portfolio-networks");
-  await expect(networks).toContainText("Sign in with your wallet (free) to add one more network.");
-  await expect(networks.getByRole("combobox")).toHaveCount(0);
-  await expect(networks.getByRole("link", { name: "Pro reads every network" })).toHaveAttribute("href", "/en/pro");
-  // The API refuses an "extra" network that isn't one, and ignores a real one for a visitor.
-  expect((await request.get(`/api/v1/address/${VITALIK}/portfolio?extra=nowhere`)).status()).toBe(400);
-  expect((await request.get(`/api/v1/address/${VITALIK}/portfolio?extra=bsc`)).status()).toBe(400);
-});

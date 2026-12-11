@@ -401,7 +401,7 @@
       "input": "Las direcciones de tus billeteras",
       "cta": "Abrir portafolio",
       "features": [
-        "Varias billeteras con tus propias etiquetas, sin crear una cuenta (2 gratis, 3 con un inicio de sesión gratis, 50 con Pro)",
+        "Varias billeteras con tus propias etiquetas, sin crear una cuenta (5 gratis, 10 con un inicio de sesión gratis, 50 con Pro)",
         "Se guarda solo en este navegador, salvo que inicies sesión y elijas guardar la lista en tu cuenta",
         "Un total entre Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche y Linea",
         "Por cadena, por billetera y principales tenencias combinadas entre cadenas",
@@ -535,7 +535,7 @@
       "cta": "Configurar alertas",
       "features": [
         "Inicia sesión con tu billetera: un mensaje firmado gratis, nunca una transacción",
-        "Vigila 1 dirección o token gratis (50 con CRYPY Pro), en todas las cadenas compatibles, revisado aproximadamente cada minuto. Las cuentas gratis reciben mensajes como máximo una vez por hora; Pro, en cuanto se detecta algo",
+        "Vigila 5 direcciones o tokens gratis (50 con CRYPY Pro), en todas las cadenas compatibles, revisado aproximadamente cada minuto. Las cuentas gratis reciben mensajes como máximo una vez por hora; Pro, en cuanto se detecta algo",
         "Por elemento: monedas y tokens enviados o recibidos por encima de un monto, nuevas aprobaciones, grandes caídas de valor y cambios en la seguridad y la liquidez de un token",
         "Alertas en Telegram o como notificaciones del navegador, con horas de silencio, más un historial en esta página",
         "Descarga tus datos o elimina tu cuenta cuando quieras"
@@ -822,7 +822,7 @@
         },
         {
           "q": "¿Cuántas direcciones puedo revisar?",
-          "a": "Gratis sin cuenta: 20 billeteras por escaneo en los servidores de CRYPY (1 escaneo al día) o 25 en tu navegador. Inicia sesión con tu billetera para tener 50 billeteras en ambos casos y 3 escaneos al día en los servidores. CRYPY Pro escanea hasta 10.000 billeteras de cualquier forma. Los créditos de escaneo cubren las billeteras por encima de tu límite gratis y los escaneos después de los gratis del día (1 crédito por billetera). Cada escaneo cubre cualquiera de las 8 cadenas, con la moneda nativa y hasta 5 tokens."
+          "a": "Gratis sin cuenta: 50 billeteras por escaneo en los servidores de CRYPY (2 escaneos al día) o 100 en tu navegador. Inicia sesión con tu billetera para tener 200 billeteras en ambos casos y 5 escaneos al día en los servidores. CRYPY Pro escanea hasta 10.000 billeteras de cualquier forma. Los créditos de escaneo cubren las billeteras por encima de tu límite gratis y los escaneos después de los gratis del día (1 crédito por billetera). Cada escaneo cubre cualquiera de las 8 cadenas, con la moneda nativa y hasta 5 tokens."
         },
         {
           "q": "¿Por qué una dirección aparece como contrato?",
@@ -1818,7 +1818,7 @@
         },
         {
           "q": "¿Cuánto cuesta?",
-          "a": "Ver el número de holders y los 50 mayores es gratis (1 instantánea al día con un inicio de sesión gratuito con tu wallet, 10 con Pro). La lista completa y sus exportaciones están incluidas en CRYPY Pro, o cuestan 1 crédito de escaneo por cada 100 holders."
+          "a": "Ver el número de holders y los 50 mayores es gratis (2 instantáneas al día con un inicio de sesión gratuito con tu wallet, 10 con Pro). La lista completa y sus exportaciones están incluidas en CRYPY Pro, o cuestan 1 crédito de escaneo por cada 100 holders."
         },
         {
           "q": "¿Qué tokens funcionan?",
@@ -3379,7 +3379,7 @@
         },
         {
           "q": "¿Qué es gratis y qué es de pago?",
-          "a": "Sin cuenta tienes 1 extracto al día de hasta 31 días, con las 25 filas más recientes. Al iniciar sesión gratis con tu billetera tienes 2 al día con 100 filas. Los totales y la comprobación siempre cubren todo el periodo. Pro da 20 al día, hasta 12 meses, todas las filas y todas las descargas. También puedes comprar un extracto completo suelto por $2.99 sin un plan."
+          "a": "Sin cuenta tienes 2 extractos al día de hasta 31 días, con las 50 filas más recientes. Al iniciar sesión gratis con tu billetera tienes 5 al día con 200 filas. Los totales y la comprobación siempre cubren todo el periodo. Pro da 20 al día, hasta 12 meses, todas las filas y todas las descargas. También puedes comprar un extracto completo suelto por $2.99 sin un plan."
         },
         {
           "q": "¿Qué redes y tokens funcionan?",
@@ -6538,7 +6538,7 @@
           "seePro": "Ver Pro",
           "privacy": "Las direcciones se envían al servidor de CRYPY y a Alchemy para buscar sus tokens. No se guardan.",
           "chainFailed": "No se pudieron revisar las billeteras en esta red ({reason}). Inténtalo de nuevo en unos minutos.",
-          "needSignIn": "El descubrimiento de tokens necesita un inicio de sesión gratis con tu billetera (25 billeteras una vez al día, nunca es una transacción) o Pro (500 billeteras).",
+          "needSignIn": "El descubrimiento de tokens necesita un inicio de sesión gratis con tu billetera (25 billeteras, 2 veces al día, nunca es una transacción) o Pro (500 billeteras).",
           "signIn": "Inicia sesión gratis"
         }
       },
@@ -6745,16 +6745,14 @@
       "watchTitle": "Vigilar cambios",
       "watchText": "Recibe un mensaje en Telegram cuando una de estas billeteras envíe o reciba fondos, o dé una nueva aprobación.",
       "watchButton": "Configurar alertas",
-      "watchNote": "Requiere iniciar sesión gratis con tu billetera (un mensaje para firmar, sin transacción). 1 elemento vigilado gratis, 50 con CRYPY Pro; tú eliges cuáles de tus {count} billeteras.",
+      "watchNote": "Requiere iniciar sesión gratis con tu billetera (un mensaje para firmar, sin transacción). 5 elementos vigilados gratis, 50 con CRYPY Pro; tú eliges cuáles de tus {count} billeteras.",
       "chainsSaved": "No se pudo leer ahora; se muestra una lectura anterior (de hasta 7 días): {chains}. Los totales la incluyen.",
       "chainsReading": "Todavía leyendo: {chains}. El total se actualiza solo en un momento.",
       "morePro": "Sigue hasta {max} con Pro",
       "proTag": "Pro",
       "networksIncluded": "Incluidas: {chains}.",
-      "extraNetwork": "Una red más:",
-      "extraNone": "Ninguna",
-      "extraVisitor": "Inicia sesión con tu wallet (gratis) para añadir una red más.",
-      "extraPro": "Pro lee todas las redes",
+      "extraNetwork": "Más redes (hasta {count}):",
+      "extraVisitor": "Inicia sesión con tu wallet (gratis) para leer todas las redes.",
       "backupSave": "Guardar en un archivo",
       "backupRestore": "Cargar desde un archivo",
       "backupNote": "El archivo de copia solo contiene las direcciones públicas de tus wallets y sus etiquetas. Se crea y se lee en tu navegador.",
@@ -8710,7 +8708,7 @@
       "again": "Nueva instantánea",
       "untyped": "No comprobado",
       "missing": "{amount} ({share} del suministro) no lo tiene nadie de esta lista. Algunos tokens crean o mueven monedas sin el evento Transfer estándar, así que las direcciones que las tienen no aparecen en el historial de transferencias y pueden faltar aquí.",
-      "needSignIn": "Las instantáneas de holders necesitan un inicio de sesión gratis con tu billetera (1 al día, nunca es una transacción) o Pro (10 al día).",
+      "needSignIn": "Las instantáneas de holders necesitan un inicio de sesión gratis con tu billetera (2 al día, nunca es una transacción) o Pro (10 al día).",
       "charts": {
         "distributionTitle": "Cómo se reparte el suministro",
         "distributionNote": "Titulares agrupados según la parte del suministro que tiene cada uno. Los pools, los contratos de bloqueo y las direcciones de quema cuentan aquí como cualquier titular.",
@@ -9633,11 +9631,11 @@
   },
   "pro": {
     "seoTitle": "CRYPY Pro: escaneos grandes y pago en cripto | CRYPY",
-    "seoDescription": "Gratis: 5 revisiones profundas al día en Ethereum y BNB Chain. Pro: las 8 redes, detalles e historial completos, exportaciones y sin límite diario.",
+    "seoDescription": "Gratis: 15 revisiones profundas al día en las 8 redes. Pro: detalles e historial completos, exportaciones y sin límite diario.",
     "title": "CRYPY Pro",
-    "intro": "Gratis cubre lo esencial en Ethereum y BNB Chain. Pro abre todas las redes, los detalles y el historial completos, las exportaciones y escaneos más grandes, sin límite diario, pagado en cripto desde tu propia billetera.",
+    "intro": "Gratis cubre lo esencial en las 8 redes. Pro abre los detalles y el historial completos, las exportaciones y escaneos más grandes, sin límite diario, pagado en cripto desde tu propia billetera.",
     "freeName": "Gratis",
-    "freeText": "Un número diario de revisiones en Ethereum y BNB Chain, más cuando inicias sesión con tu billetera.",
+    "freeText": "Un número diario de revisiones en las 8 redes, más cuando inicias sesión con tu billetera.",
     "proName": "Pro",
     "perMonth": "/ mes",
     "proText": "Para investigadores, traders y equipos que trabajan con muchas billeteras.",
@@ -9817,7 +9815,7 @@
       },
       {
         "q": "¿Qué obtienen los usuarios gratis?",
-        "a": "5 revisiones profundas al día en Ethereum y BNB Chain (15 y una red más con un inicio de sesión gratis), las advertencias clave de un token, la lista de aprobaciones, revocaciones individuales y las últimas 20 transacciones de una billetera. Las advertencias graves aparecen en todos los planes y pagar nunca cambia lo que dice una revisión."
+        "a": "15 revisiones profundas al día en las 8 redes (40 con un inicio de sesión gratis), las advertencias y los hallazgos de un token, su precio y liquidez, la lista de aprobaciones, revocaciones individuales y las últimas 25 transacciones de una billetera (50 con sesión iniciada). Las advertencias graves aparecen en todos los planes y pagar nunca cambia lo que dice una revisión."
       },
       {
         "q": "¿Qué es una revisión profunda?",
@@ -9844,7 +9842,7 @@
         "a": "No. Cada crédito cubre una billetera por encima del límite de tu plan en un escaneo en servidor."
       }
     ],
-    "heroTitle": "Todas las redes, detalles completos, sin límite diario.",
+    "heroTitle": "Detalles completos, historial completo, sin límite diario.",
     "heroCta": "Obtener Pro",
     "compareCta": "Comparar planes",
     "trust": [
@@ -9861,11 +9859,11 @@
     "save": "Ahorra {percent} %",
     "freePeriod": "para siempre",
     "freeFeatures": [
-      "5 revisiones profundas al día (15 con un inicio de sesión gratis)",
-      "Ethereum y BNB Chain (una red más con sesión iniciada)",
-      "Las advertencias clave de un token y las últimas 20 transacciones",
+      "15 revisiones profundas al día (40 con un inicio de sesión gratis)",
+      "Las 8 redes",
+      "Los hallazgos, el precio y la liquidez de un token",
       "Lista de aprobaciones y revocaciones individuales",
-      "Sigue 3 billeteras y vigila 1 con alertas"
+      "Sigue 10 billeteras y vigila 5 con alertas"
     ],
     "freeCta": "Explorar las herramientas gratis",
     "proBadge": "Todo incluido",
@@ -9873,7 +9871,7 @@
     "yearlyEquivalent": "{price} al mes, pagado anualmente",
     "monthlyNote": "Paga un mes cada vez",
     "proFeatures": [
-      "Sin límite diario y las 8 redes a la vez",
+      "Sin límite diario de revisiones profundas",
       "Informes completos de tokens: holders, liquidez e historial de mercado",
       "Historial de actividad completo y explicaciones completas de transacciones",
       "Exportaciones CSV, Excel y JSON",
@@ -10297,14 +10295,12 @@
       "dailyTitle": "Ya usaste {count, plural, one {la # revisión profunda} other {las # revisiones profundas}} de hoy",
       "dailyText": "Las páginas de direcciones, transacciones y tokens se leen en vivo desde la blockchain, por eso los planes gratis tienen un límite diario. Se renueva a las 00:00 UTC, en unas {hours, plural, one {# hora} other {# horas}}.",
       "dailyVisitor": "Inicia sesión con tu billetera (gratis, nunca es una transacción) para tener {free} al día, o hazte Pro para no tener límite diario.",
-      "dailyFree": "Hazte Pro para no tener límite diario y usar las 8 redes.",
+      "dailyFree": "Hazte Pro para no tener límite diario, con detalles completos y exportaciones.",
       "seePro": "Ver Pro",
       "signIn": "Inicia sesión gratis",
       "proTag": "Pro",
-      "pickHintVisitor": "Los planes gratis leen Ethereum y BNB Chain. Inicia sesión para añadir una red más, o hazte Pro para todas.",
-      "pickHintFree": "Tu cuenta gratis puede añadir {count, plural, one {# red} other {# redes}} a Ethereum y BNB Chain. Pro las lee todas.",
-      "chainsVisitor": "No se leen en el plan gratis: {chains}. Inicia sesión para añadir una red, o hazte Pro para todas.",
-      "chainsFree": "No se leen en tu plan: {chains}. Elige {count, plural, one {# de ellas} other {# de ellas}} en el menú de redes, o hazte Pro para todas.",
+      "pickHintVisitor": "Sin cuenta se leen Ethereum y BNB Chain{count, plural, =0 {} =1 { y 1 más} other { y hasta # más}}. Inicia sesión gratis para leerlas todas.",
+      "chainsVisitor": "No se leen sin una cuenta: {chains}. {count, plural, =0 {Inicia} =1 {Elige 1 en el menú de redes o inicia} other {Elige hasta # en el menú de redes o inicia}} sesión con tu billetera (gratis, nunca es una transacción) para leerlas todas.",
       "tokenWarnings": "Tu plan muestra las advertencias clave de este token. Inicia sesión gratis para ver todos los hallazgos, o hazte Pro para holders, liquidez e historial de mercado.",
       "tokenFindings": "Pro añade las comprobaciones de holders y liquidez, la lista de principales holders y todos los datos del token.",
       "moreClones": "{count, plural, one {# token imitador más} other {# tokens imitadores más}} con Pro.",

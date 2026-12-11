@@ -401,7 +401,7 @@
       "input": "Địa chỉ ví của bạn",
       "cta": "Mở danh mục",
       "features": [
-        "Nhiều ví với nhãn của riêng bạn, không cần tài khoản (2 ví miễn phí, 3 ví khi đăng nhập miễn phí, 50 ví với Pro)",
+        "Nhiều ví với nhãn của riêng bạn, không cần tài khoản (5 ví miễn phí, 10 ví khi đăng nhập miễn phí, 50 ví với Pro)",
         "Chỉ lưu trong trình duyệt này, trừ khi bạn đăng nhập và chọn giữ danh sách trong tài khoản",
         "Một tổng chung trên Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche và Linea",
         "Theo mạng, theo ví và tài sản lớn nhất được gộp qua các mạng",
@@ -535,7 +535,7 @@
       "cta": "Thiết lập cảnh báo",
       "features": [
         "Đăng nhập bằng ví: một tin nhắn ký miễn phí, không bao giờ là giao dịch",
-        "Theo dõi miễn phí 1 địa chỉ hoặc token (50 với CRYPY Pro), trên mọi chuỗi được hỗ trợ, kiểm tra khoảng mỗi phút. Tài khoản miễn phí nhận tin tối đa mỗi giờ một lần, Pro nhận ngay khi phát hiện",
+        "Theo dõi miễn phí 5 địa chỉ hoặc token (50 với CRYPY Pro), trên mọi chuỗi được hỗ trợ, kiểm tra khoảng mỗi phút. Tài khoản miễn phí nhận tin tối đa mỗi giờ một lần, Pro nhận ngay khi phát hiện",
         "Cho từng mục: gửi hoặc nhận coin và token trên một mức, phê duyệt mới, giá trị giảm mạnh và thay đổi về bảo mật, thanh khoản của token",
         "Cảnh báo qua Telegram hoặc thông báo trình duyệt, có giờ yên lặng, kèm lịch sử trên trang này",
         "Tải dữ liệu của bạn hoặc xóa tài khoản bất cứ lúc nào"
@@ -822,7 +822,7 @@
         },
         {
           "q": "Tôi kiểm tra được bao nhiêu địa chỉ?",
-          "a": "Miễn phí không cần tài khoản: 20 ví mỗi lần quét trên máy chủ của CRYPY (1 lượt mỗi ngày) hoặc 25 ví trong trình duyệt. Đăng nhập bằng ví để có 50 ví theo cả hai cách và 3 lượt quét trên máy chủ mỗi ngày. CRYPY Pro quét tối đa 10.000 ví theo cả hai cách. Tín dụng quét dùng cho các ví vượt giới hạn miễn phí và cho các lần quét sau khi hết lượt miễn phí trong ngày (1 tín dụng mỗi ví). Mỗi lần quét bao gồm bất kỳ mạng nào trong 8 mạng, với coin gốc và tối đa 5 token."
+          "a": "Miễn phí không cần tài khoản: 50 ví mỗi lần quét trên máy chủ của CRYPY (2 lượt mỗi ngày) hoặc 100 ví trong trình duyệt. Đăng nhập bằng ví để có 200 ví theo cả hai cách và 5 lượt quét trên máy chủ mỗi ngày. CRYPY Pro quét tối đa 10.000 ví theo cả hai cách. Tín dụng quét dùng cho các ví vượt giới hạn miễn phí và cho các lần quét sau khi hết lượt miễn phí trong ngày (1 tín dụng mỗi ví). Mỗi lần quét bao gồm bất kỳ mạng nào trong 8 mạng, với coin gốc và tối đa 5 token."
         },
         {
           "q": "Vì sao một địa chỉ hiện là hợp đồng?",
@@ -1818,7 +1818,7 @@
         },
         {
           "q": "Chi phí bao nhiêu?",
-          "a": "Xem số người nắm giữ và 50 người lớn nhất là miễn phí (1 ảnh chụp mỗi ngày khi đăng nhập ví miễn phí, 10 với Pro). Danh sách đầy đủ và các bản xuất có trong CRYPY Pro, hoặc tốn 1 tín dụng quét cho mỗi 100 người nắm giữ."
+          "a": "Xem số người nắm giữ và 50 người lớn nhất là miễn phí (2 ảnh chụp mỗi ngày khi đăng nhập ví miễn phí, 10 với Pro). Danh sách đầy đủ và các bản xuất có trong CRYPY Pro, hoặc tốn 1 tín dụng quét cho mỗi 100 người nắm giữ."
         },
         {
           "q": "Token nào dùng được?",
@@ -3379,7 +3379,7 @@
         },
         {
           "q": "Phần nào miễn phí, phần nào trả phí?",
-          "a": "Không cần tài khoản, bạn có 1 bản sao kê mỗi ngày cho tối đa 31 ngày, với 25 dòng mới nhất. Đăng nhập miễn phí bằng ví cho 2 bản mỗi ngày với 100 dòng. Tổng số và phần kiểm tra luôn bao gồm toàn bộ khoảng thời gian. Pro cho 20 bản mỗi ngày, tối đa 12 tháng, mọi dòng và mọi tệp tải xuống. Bạn cũng có thể mua lẻ một bản sao kê đầy đủ với giá $2.99 mà không cần gói."
+          "a": "Không cần tài khoản, bạn có 2 bản sao kê mỗi ngày cho tối đa 31 ngày, với 50 dòng mới nhất. Đăng nhập miễn phí bằng ví cho 5 bản mỗi ngày với 200 dòng. Tổng số và phần kiểm tra luôn bao gồm toàn bộ khoảng thời gian. Pro cho 20 bản mỗi ngày, tối đa 12 tháng, mọi dòng và mọi tệp tải xuống. Bạn cũng có thể mua lẻ một bản sao kê đầy đủ với giá $2.99 mà không cần gói."
         },
         {
           "q": "Hỗ trợ những mạng và token nào?",
@@ -6538,7 +6538,7 @@
           "seePro": "Xem Pro",
           "privacy": "Địa chỉ ví được gửi đến máy chủ của CRYPY và Alchemy để tìm token. Chúng không được lưu lại.",
           "chainFailed": "Không xem được các ví trên mạng này ({reason}). Hãy thử lại sau vài phút.",
-          "needSignIn": "Khám phá token cần đăng nhập miễn phí bằng ví (25 ví mỗi ngày một lần, không bao giờ là giao dịch) hoặc Pro (500 ví).",
+          "needSignIn": "Khám phá token cần đăng nhập miễn phí bằng ví (25 ví, 2 lần mỗi ngày, không bao giờ là giao dịch) hoặc Pro (500 ví).",
           "signIn": "Đăng nhập miễn phí"
         }
       },
@@ -6745,16 +6745,14 @@
       "watchTitle": "Theo dõi thay đổi",
       "watchText": "Nhận tin nhắn Telegram khi một trong các ví này gửi, nhận hoặc cấp phê duyệt mới.",
       "watchButton": "Thiết lập cảnh báo",
-      "watchNote": "Cần đăng nhập miễn phí bằng ví (ký một tin nhắn, không phải giao dịch). 1 mục theo dõi miễn phí, 50 với CRYPY Pro; bạn chọn ví nào trong {count} ví của mình.",
+      "watchNote": "Cần đăng nhập miễn phí bằng ví (ký một tin nhắn, không phải giao dịch). 5 mục theo dõi miễn phí, 50 với CRYPY Pro; bạn chọn ví nào trong {count} ví của mình.",
       "chainsSaved": "Không đọc được lúc này, hiển thị lần đọc trước (tối đa 7 ngày): {chains}. Tổng có bao gồm phần này.",
       "chainsReading": "Vẫn đang đọc: {chains}. Tổng sẽ tự cập nhật trong giây lát.",
       "morePro": "Theo dõi tối đa {max} ví với Pro",
       "proTag": "Pro",
       "networksIncluded": "Đã gồm: {chains}.",
-      "extraNetwork": "Thêm một mạng:",
-      "extraNone": "Không",
-      "extraVisitor": "Đăng nhập bằng ví của bạn (miễn phí) để thêm một mạng.",
-      "extraPro": "Pro đọc mọi mạng",
+      "extraNetwork": "Thêm mạng (tối đa {count}):",
+      "extraVisitor": "Đăng nhập bằng ví của bạn (miễn phí) để đọc mọi mạng.",
       "backupSave": "Lưu vào tệp",
       "backupRestore": "Tải từ tệp",
       "backupNote": "Tệp sao lưu chỉ chứa địa chỉ công khai và nhãn của các ví. Tệp được tạo và đọc trong trình duyệt của bạn.",
@@ -8710,7 +8708,7 @@
       "again": "Ảnh chụp mới",
       "untyped": "Chưa kiểm tra",
       "missing": "{amount} ({share} tổng cung) không thuộc về ai trong danh sách này. Một số token tạo hoặc chuyển coin mà không phát sự kiện Transfer chuẩn, nên các địa chỉ đang giữ chúng không xuất hiện trong lịch sử chuyển và có thể bị thiếu ở đây.",
-      "needSignIn": "Ảnh chụp người nắm giữ cần đăng nhập miễn phí bằng ví (1 lần mỗi ngày, không bao giờ là giao dịch) hoặc Pro (10 lần mỗi ngày).",
+      "needSignIn": "Ảnh chụp người nắm giữ cần đăng nhập miễn phí bằng ví (2 lần mỗi ngày, không bao giờ là giao dịch) hoặc Pro (10 lần mỗi ngày).",
       "charts": {
         "distributionTitle": "Nguồn cung được phân bổ thế nào",
         "distributionNote": "Người nắm giữ được nhóm theo tỷ lệ nguồn cung mỗi người nắm. Pool, hợp đồng khóa và địa chỉ đốt ở đây được tính như mọi người nắm giữ khác.",
@@ -9633,11 +9631,11 @@
   },
   "pro": {
     "seoTitle": "CRYPY Pro: quét lớn hơn, thanh toán bằng crypto | CRYPY",
-    "seoDescription": "Miễn phí: 5 lượt kiểm tra chuyên sâu mỗi ngày trên Ethereum và BNB Chain. Pro: cả 8 mạng, chi tiết và lịch sử đầy đủ, xuất dữ liệu, không giới hạn.",
+    "seoDescription": "Miễn phí: 15 lượt kiểm tra chuyên sâu mỗi ngày trên cả 8 mạng. Pro: chi tiết và lịch sử đầy đủ, xuất dữ liệu, không giới hạn.",
     "title": "CRYPY Pro",
-    "intro": "Gói miễn phí đáp ứng nhu cầu cơ bản trên Ethereum và BNB Chain. Pro mở mọi mạng, chi tiết và lịch sử đầy đủ, xuất dữ liệu và quét quy mô lớn hơn, không giới hạn mỗi ngày, thanh toán bằng crypto từ chính ví của bạn.",
+    "intro": "Gói miễn phí đáp ứng nhu cầu cơ bản trên cả 8 mạng. Pro mở chi tiết và lịch sử đầy đủ, xuất dữ liệu và quét quy mô lớn hơn, không giới hạn mỗi ngày, thanh toán bằng crypto từ chính ví của bạn.",
     "freeName": "Miễn phí",
-    "freeText": "Hạn mức kiểm tra mỗi ngày trên Ethereum và BNB Chain, nhiều hơn khi bạn đăng nhập bằng ví.",
+    "freeText": "Hạn mức kiểm tra mỗi ngày trên cả 8 mạng, nhiều hơn khi bạn đăng nhập bằng ví.",
     "proName": "Pro",
     "perMonth": "/ tháng",
     "proText": "Dành cho nhà nghiên cứu, nhà giao dịch và các nhóm làm việc với nhiều ví.",
@@ -9817,7 +9815,7 @@
       },
       {
         "q": "Người dùng miễn phí nhận được gì?",
-        "a": "5 lượt kiểm tra chuyên sâu mỗi ngày trên Ethereum và BNB Chain (15 lượt và thêm một mạng khi đăng nhập miễn phí), cảnh báo chính của token, danh sách quyền đã cấp, thu hồi riêng lẻ và 20 giao dịch gần nhất của một ví. Cảnh báo nghiêm trọng hiển thị ở mọi gói, và trả phí không bao giờ thay đổi kết quả kiểm tra."
+        "a": "15 lượt kiểm tra chuyên sâu mỗi ngày trên cả 8 mạng (40 lượt khi đăng nhập miễn phí), cảnh báo và phát hiện về token, giá và thanh khoản, danh sách quyền đã cấp, thu hồi riêng lẻ và 25 giao dịch gần nhất của một ví (50 khi đăng nhập). Cảnh báo nghiêm trọng hiển thị ở mọi gói, và trả phí không bao giờ thay đổi kết quả kiểm tra."
       },
       {
         "q": "Kiểm tra chuyên sâu là gì?",
@@ -9844,7 +9842,7 @@
         "a": "Không. Mỗi tín dụng bù cho một ví vượt quá giới hạn của gói trong một lần quét trên máy chủ."
       }
     ],
-    "heroTitle": "Mọi mạng, chi tiết đầy đủ, không giới hạn mỗi ngày.",
+    "heroTitle": "Chi tiết đầy đủ, lịch sử đầy đủ, không giới hạn mỗi ngày.",
     "heroCta": "Nâng cấp Pro",
     "compareCta": "So sánh các gói",
     "trust": [
@@ -9861,11 +9859,11 @@
     "save": "Tiết kiệm {percent}%",
     "freePeriod": "mãi mãi",
     "freeFeatures": [
-      "5 lượt kiểm tra chuyên sâu mỗi ngày (15 khi đăng nhập miễn phí)",
-      "Ethereum và BNB Chain (thêm một mạng khi đăng nhập)",
-      "Cảnh báo chính của token và 20 giao dịch gần nhất",
+      "15 lượt kiểm tra chuyên sâu mỗi ngày (40 khi đăng nhập miễn phí)",
+      "Cả 8 mạng",
+      "Phát hiện, giá và thanh khoản của token",
       "Danh sách quyền đã cấp và thu hồi riêng lẻ",
-      "Theo dõi 3 ví và giám sát 1 ví kèm cảnh báo"
+      "Theo dõi 10 ví và giám sát 5 ví kèm cảnh báo"
     ],
     "freeCta": "Khám phá công cụ miễn phí",
     "proBadge": "Bao gồm tất cả",
@@ -9873,7 +9871,7 @@
     "yearlyEquivalent": "{price} mỗi tháng, trả theo năm",
     "monthlyNote": "Trả từng tháng một",
     "proFeatures": [
-      "Không giới hạn mỗi ngày và cả 8 mạng cùng lúc",
+      "Không giới hạn kiểm tra chuyên sâu mỗi ngày",
       "Báo cáo token đầy đủ: người nắm giữ, thanh khoản và lịch sử thị trường",
       "Toàn bộ lịch sử hoạt động và giải thích giao dịch đầy đủ",
       "Xuất CSV, Excel và JSON",
@@ -10297,14 +10295,12 @@
       "dailyTitle": "Bạn đã dùng hết {count, plural, other {# lượt kiểm tra chuyên sâu}} hôm nay",
       "dailyText": "Trang địa chỉ, giao dịch và token được đọc trực tiếp từ blockchain, nên các gói miễn phí có hạn mức mỗi ngày. Hạn mức làm mới lúc 00:00 UTC, sau khoảng {hours, plural, other {# giờ}}.",
       "dailyVisitor": "Đăng nhập bằng ví (miễn phí, không bao giờ là giao dịch) để có {free} lượt mỗi ngày, hoặc nâng lên Pro để không giới hạn mỗi ngày.",
-      "dailyFree": "Nâng lên Pro để không giới hạn mỗi ngày và dùng cả 8 mạng.",
+      "dailyFree": "Nâng lên Pro để không giới hạn mỗi ngày, có chi tiết đầy đủ và xuất dữ liệu.",
       "seePro": "Xem Pro",
       "signIn": "Đăng nhập miễn phí",
       "proTag": "Pro",
-      "pickHintVisitor": "Gói miễn phí đọc Ethereum và BNB Chain. Đăng nhập để thêm một mạng nữa, hoặc nâng lên Pro để dùng tất cả.",
-      "pickHintFree": "Tài khoản miễn phí của bạn có thể thêm {count, plural, other {# mạng}} ngoài Ethereum và BNB Chain. Pro đọc tất cả các mạng.",
-      "chainsVisitor": "Không được đọc ở gói miễn phí: {chains}. Đăng nhập để thêm một mạng, hoặc nâng lên Pro để dùng tất cả.",
-      "chainsFree": "Không được đọc ở gói của bạn: {chains}. Chọn {count, plural, other {# mạng trong số đó}} ở menu mạng, hoặc nâng lên Pro để dùng tất cả.",
+      "pickHintVisitor": "Không có tài khoản, Ethereum và BNB Chain{count, plural, =0 {} =1 { cùng 1 mạng nữa} other { cùng tối đa # mạng nữa}} được đọc. Đăng nhập miễn phí để đọc tất cả.",
+      "chainsVisitor": "Không được đọc khi chưa có tài khoản: {chains}. {count, plural, =0 {Đăng} =1 {Chọn 1 mạng trong số đó ở menu mạng, hoặc đăng} other {Chọn tối đa # mạng ở menu mạng, hoặc đăng}} nhập bằng ví của bạn (miễn phí, không bao giờ là giao dịch) để đọc tất cả.",
       "tokenWarnings": "Gói của bạn hiển thị các cảnh báo chính của token này. Đăng nhập miễn phí để xem mọi phát hiện, hoặc nâng lên Pro để xem người nắm giữ, thanh khoản và lịch sử thị trường.",
       "tokenFindings": "Pro bổ sung kiểm tra người nắm giữ và thanh khoản, danh sách người nắm giữ lớn nhất và toàn bộ thông tin của token.",
       "moreClones": "Thêm {count, plural, other {# token giả mạo}} với Pro.",

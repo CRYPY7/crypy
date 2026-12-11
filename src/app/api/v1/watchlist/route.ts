@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
   }
 }
 
-/** POST /api/v1/watchlist — watch an address (every chain) or a token (one chain). Up to 10 items. */
+/** POST /api/v1/watchlist — watch an address (every chain) or a token (one chain). Up to the plan's limit. */
 export async function POST(request: NextRequest) {
   if (!sameOrigin(request).ok) return fail("FORBIDDEN");
   const limit = accountLimiter(clientKey(request.headers));

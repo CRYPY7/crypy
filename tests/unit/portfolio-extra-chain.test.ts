@@ -1,26 +1,26 @@
 import { describe, expect, it } from "vitest";
-import { LIMITS, planChains, portfolioChains } from "@/lib/plans/plans";
+import { extraList, LIMITS, planChains, portfolioChains } from "@/lib/plans/plans";
 
-/** Portfolio's extra network for signed-in free accounts (plan "Free vs Pro limits", 2026-12-05). */
+/** A plan with one extra network, as visitors had before 2026-12-11 (kept for when the limits are tightened). */
+const ONE = { ...LIMITS.visitor, extraChains: 1 };
+
+/** Portfolio's extra networks: every network for everyone; a plan with fewer still works (owner decision 2026-12-11). */
 describe("portfolio networks per plan", () => {
   const capable = ["ethereum", "bsc", "base", "arbitrum", "polygon"];
 
-  it("Pro reads the networks each wallet uses, whatever was stored", () => {
+  it("every plan reads the networks each wallet uses, whatever was stored", () => {
+    expect(portfolioChains(LIMITS.free, "base")).toBe("used");
+    expect(planChains(LIMITS.free, capable)).toEqual(capable);
+    expect(portfolioChains(LIMITS.visitor, "base")).toBe("used");
     expect(portfolioChains(LIMITS.pro, "base")).toBe("used");
   });
 
-  it("a free account adds its one chosen network", () => {
-    expect(portfolioChains(LIMITS.free, null)).toBe("ethereum,bsc");
-    expect(portfolioChains(LIMITS.free, "base")).toBe("ethereum,bsc,base");
-    // The plan check on the server still allows only one extra network.
-    expect(planChains(LIMITS.free, capable, ["base", "arbitrum"])).toEqual(["ethereum", "bsc", "base"]);
-  });
-
-  it("a visitor's stored choice never widens the scan", () => {
-    expect(portfolioChains(LIMITS.visitor, "base")).toBe("ethereum,bsc");
+  it("a stored choice never widens a one-network plan", () => {
+    expect(portfolioChains(ONE, "base,polygon")).toBe("ethereum,bsc,base");
+    expect(planChains(ONE, capable, extraList("base,polygon"))).toEqual(["ethereum", "bsc", "base"]);
   });
 
   it("a free network is not counted as the extra one", () => {
-    expect(portfolioChains(LIMITS.free, "bsc")).toBe("ethereum,bsc");
+    expect(portfolioChains(ONE, "bsc,base")).toBe("ethereum,bsc,base");
   });
 });

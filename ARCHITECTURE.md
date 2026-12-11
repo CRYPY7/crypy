@@ -1625,8 +1625,8 @@ current)` (lib/security/control-history.ts, pure) halves the range between block
 
 ## 12zza. Next features (branch `next-features`, 2026-12-07; local, not deployed)
 
-- **Portfolio extra network:** `portfolioChains(limits, extra)` (lib/plans/plans.ts) → the portfolio service's
-  `scope()`; `GET /api/v1/portfolio?extra=` is honoured only on a free account's plan. The choice lives in
+- **Portfolio extra networks (2026-12-11: every plan reads every network since 2026-12-11; `extraChains` keeps the code for fewer):** `portfolioChains(limits, extra)` (lib/plans/plans.ts) → the portfolio service's
+  `scope()`; `GET /api/v1/address/{address}/portfolio?extra=base,polygon` reads only as many as the plan's `extraChains`. The choice lives in
   localStorage `crypy.portfolioExtraChain` (read through `useSyncExternalStore`).
 - **Safe transactions (Pro):** `server/safe/tx-service.ts` reads Safe's Transaction Service (checksummed address,
   2-minute cache, daily budget 150 / 2,000 with `SAFE_API_KEY`, pause when its own remaining count is low);
@@ -1722,7 +1722,7 @@ to `STATEMENT_CHAINS` only after the live test passes there; L2s need receipts f
 - **Jobs** (`server/wallet-statement/jobs.ts`): POST `/api/v1/wallet-statements` starts one, GET `/{id}` follows it, DELETE
   cancels it. Two run at once, ten wait, one per person. Results live in memory only, for 24 hours (a restart drops them);
   the random id is the only key to a result. The wallet address is never logged or saved.
-- **Limits** (`lib/plans/plans.ts`): visitor 1 a day, free account 2, Pro 20; 31 or 366 days; 25, 100 or 10,000 rows shown.
+- **Limits** (`lib/plans/plans.ts`): visitor 2 a day, free account 5, Pro 20; 31 or 366 days; 50, 200 or 10,000 rows shown.
   Totals and the check always cover the whole period. A statement that wasn't made gives its use back, once. All
   statements together may use at most 10% of the day's Alchemy units (`ALCHEMY_STATEMENT_SHARE`).
 - **Single statement** (product `statement`, $2.99): a credit on `users.statement_credits`, spent only when a statement was

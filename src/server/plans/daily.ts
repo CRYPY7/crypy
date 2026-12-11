@@ -6,7 +6,7 @@ import { requestAccess, takeUse, usedToday } from "./access";
 /**
  * Test runs only (playwright.config.ts): end-to-end tests open hundreds of pages from a few test addresses, so the
  * daily allowances (deep checks, single-lookup tools) would end a run halfway. The plan views (shorter token report,
- * last 20 transactions, free networks) still apply. Never set in production.
+ * newest transactions, networks) still apply. Never set in production.
  */
 export function dailyCapsOff(): boolean {
   return process.env.CRYPY_TEST_NO_DAILY_CAPS === "1";

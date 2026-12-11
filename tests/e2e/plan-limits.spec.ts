@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { asPlan } from "./test-plan";
 
 /**
- * Free vs Pro limits (owner decision 2026-12-05) as a visitor sees them: free networks only, a token's key warnings,
+ * Free vs Pro limits (owner decision 2026-12-11) as a visitor sees them: all networks, a token's findings,
  * the transaction summary without the full explanation, Pro-only exports and daily lookups. Live data. The daily
  * allowances themselves are unit-tested (tests/unit/plan-limits.test.ts): browser runs turn them off.
  */
@@ -9,18 +10,23 @@ const ETH_TOKEN_TX = "0xfe8a4c5234501ec188cc70010dd39c161efb36e4441c6155a210df38
 const CAKE = "0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82";
 const VITALIK = "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045";
 
-test("address page: a visitor's scan covers Ethereum and BNB Chain; other networks point to Pro", async ({ page }) => {
-  await page.goto(`/en/address/${VITALIK}`);
-  const main = page.locator("#main");
-  await expect(main.getByText(/^Not read on the free plan: /)).toBeVisible({ timeout: 60_000 });
-  await expect(main.getByText(/^Not read on the free plan: /)).toContainText("Base");
-  await expect(main.getByText("Scanned on Ethereum, BNB Chain")).toBeVisible();
-});
+// Owner decision 2026-12-11: every plan reads all 8 networks; the daily limits stay.
+for (const tier of ["visitor", "free"] as const)
+  test.describe(tier, () => {
+    test.use(asPlan(tier));
 
-test("token page: a visitor sees the key warnings and the way to the full report", async ({ page }) => {
+    test("address page: every network, nothing locked", async ({ page }) => {
+      await page.goto(`/en/address/${VITALIK}?chains=all`);
+      const main = page.locator("#main");
+      await expect(main.getByTestId("scanned")).toContainText("Linea", { timeout: 60_000 });
+      await expect(main.getByTestId("more-networks")).toHaveCount(0);
+    });
+  });
+
+test("token page: a visitor sees the findings and the way to the full report", async ({ page }) => {
   await page.goto(`/en/token/bsc/${CAKE}`);
   const main = page.locator("#main");
-  await expect(main.getByText(/Your plan shows this token's key warnings/)).toBeVisible({ timeout: 60_000 });
+  await expect(main.getByText(/Pro adds the holder and liquidity checks/)).toBeVisible({ timeout: 60_000 });
   // Liquidity holders and top holders are locked: their title, a blurred placeholder of shapes only, and the way to Pro.
   const locked = main.getByTestId("pro-locked");
   await expect(locked).toHaveCount(2);

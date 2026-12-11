@@ -13,8 +13,8 @@ import { classifyPortfolioBalances, classifyPortfolioSafety } from "@/lib/outcom
  * GET /api/v1/address/{address}/portfolio — one Portfolio wallet, in two parts (B-034), so its balances show at once:
  *  - default: balances on the chains it uses;
  *  - ?part=safety: how many approvals need attention, and held tokens GoPlus flags.
- * ?extra=<network>: the one network a signed-in free account adds to Ethereum and BNB Chain (ignored for visitors and
- * Pro, so it can never widen a plan).
+ * ?extra=<network,network>: the networks the person adds to Ethereum and BNB Chain. Only as many as the plan allows are
+ * read, so it can never widen a plan; signed-in accounts read every network and ignore it.
  * Read-only and rate-limited; nothing is stored. The visitor's list of wallets and labels stays in their browser.
  */
 export async function GET(request: NextRequest, { params }: { params: Promise<{ address: string }> }) {
@@ -23,7 +23,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const part = request.nextUrl.searchParams.get("part");
   if (part !== null && part !== "safety") return fail("INVALID_INPUT");
   const extra = request.nextUrl.searchParams.get("extra");
-  if (extra !== null && (FREE_CHAINS.includes(extra) || !liveChains.some((c) => c.key === extra)))
+  if (extra !== null && !extra.split(",").every((e) => !FREE_CHAINS.includes(e) && liveChains.some((c) => c.key === e)))
     return fail("INVALID_INPUT");
   const limit = portfolioLimiter(clientKey(request.headers));
   if (!limit.allowed) return fail("RATE_LIMITED", { "Retry-After": String(limit.retryAfterSeconds) });

@@ -2,7 +2,7 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { liveChains } from "@/config/chains";
 import { PNL_RANGES, PNL_RANGE_DAYS, type PnlRange } from "@/lib/portfolio/realized";
-import { planChains } from "@/lib/plans/plans";
+import { extraList, planChains } from "@/lib/plans/plans";
 import { sameOrigin } from "@/server/auth/request";
 import { readBodyJson } from "@/server/http/body";
 import { fail, ok } from "@/server/http/response";
@@ -16,10 +16,10 @@ const body = z.strictObject({
   range: z.enum(PNL_RANGES as [PnlRange, ...PnlRange[]]),
   /** The visitor's other saved wallets: transfers with them are moves, not sales. */
   own: z.array(z.string().regex(ADDRESS)).max(50),
-  /** The one network a signed-in free account adds (as on the Portfolio reading). */
+  /** The networks the person adds, comma-separated; the plan decides how many count (as on the Portfolio reading). */
   extra: z
     .string()
-    .regex(/^[a-z0-9-]{2,20}$/)
+    .regex(/^[a-z0-9-]{2,20}(,[a-z0-9-]{2,20}){0,9}$/)
     .nullable()
     .optional(),
 });
@@ -41,7 +41,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   try {
     const { limits } = await requestAccess(request);
     const capable = liveChains.filter((c) => c.family === "evm").map((c) => c.key);
-    if (!planChains(limits, capable, extra ? [extra] : []).includes(chain)) return fail("FORBIDDEN");
+    if (!planChains(limits, capable, extraList(extra)).includes(chain)) return fail("FORBIDDEN");
     if (PNL_RANGE_DAYS[range] > limits.realizedPnlDays) return ok({ status: "locked" }, { sources: [] });
     const answer = await walletRealized(chain, address, range, own);
     return ok(answer, { sources: ["rpc"] });

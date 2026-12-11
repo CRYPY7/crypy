@@ -15,7 +15,7 @@ const K = "entity.curvePools";
 /**
  * Token page, Market tab (Phase 3 step 8, F-105): the token's Curve pools against the chain's stablecoins, wrapped
  * coin or coin, from Curve's own registry, each with its price and tested depth. Shown only when Curve lists pools
- * for the token. Free plans list 3 pools, Pro 10 (`morePools` limit).
+ * for the token. Visitors see 3 pools, free accounts 5, Pro 10 (`morePools` limit).
  */
 export async function CurvePoolsCard({
   chainKey,

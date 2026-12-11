@@ -2,7 +2,7 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { liveChains } from "@/config/chains";
 import { HISTORY_RANGES, MAX_HISTORY_TOKENS, RANGE_DAYS } from "@/lib/portfolio/history";
-import { planChains } from "@/lib/plans/plans";
+import { extraList, planChains } from "@/lib/plans/plans";
 import { sameOrigin } from "@/server/auth/request";
 import { readBodyJson } from "@/server/http/body";
 import { fail, ok } from "@/server/http/response";
@@ -19,13 +19,13 @@ const body = z.strictObject({
       z.strictObject({ address: z.string().regex(/^0x[0-9a-fA-F]{40}$/), decimals: z.number().int().min(0).max(36) }),
     )
     .max(MAX_HISTORY_TOKENS),
-  /** The one network a signed-in free account adds (as on the Portfolio reading). */
   /** Progressive reading: a part of the range counted from the newest day (the page asks newest first). */
   offset: z.number().int().min(0).max(400).optional(),
   count: z.number().int().min(1).max(400).optional(),
+  /** The networks the person adds, comma-separated; the plan decides how many count (as on the Portfolio reading). */
   extra: z
     .string()
-    .regex(/^[a-z0-9-]{2,20}$/)
+    .regex(/^[a-z0-9-]{2,20}(,[a-z0-9-]{2,20}){0,9}$/)
     .nullable()
     .optional(),
 });
@@ -47,7 +47,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   try {
     const { limits } = await requestAccess(request);
     const capable = liveChains.filter((c) => c.family === "evm").map((c) => c.key);
-    if (!planChains(limits, capable, extra ? [extra] : []).includes(chain)) return fail("FORBIDDEN");
+    if (!planChains(limits, capable, extraList(extra)).includes(chain)) return fail("FORBIDDEN");
     // Longer periods are Pro (the plan decides; the page shows them locked otherwise).
     if (RANGE_DAYS[range as keyof typeof RANGE_DAYS] > limits.portfolioHistoryDays)
       return ok({ status: "locked" }, { sources: [] });

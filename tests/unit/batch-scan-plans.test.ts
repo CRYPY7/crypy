@@ -59,7 +59,12 @@ describe("server scan plan limits (visitor)", () => {
 
   it("refuses a list above the visitor's limit, without using a scan", async () => {
     const answer = await (await start(wallets(LIMITS.visitor.serverScanWallets + 1), "10.0.0.1")).json();
-    expect(answer.data).toMatchObject({ refused: "plan-limit", tier: "visitor", maxWallets: 20, credits: 0 });
+    expect(answer.data).toMatchObject({
+      refused: "plan-limit",
+      tier: "visitor",
+      maxWallets: LIMITS.visitor.serverScanWallets,
+      credits: 0,
+    });
   });
 
   it("allows the day's scans, then refuses the next with when it resets", async () => {
@@ -78,7 +83,11 @@ describe("server scan plan limits (visitor)", () => {
         await new Promise((r) => setTimeout(r, 20));
     }
     const refused = await (await start(wallets(2, 99), ip)).json();
-    expect(refused.data).toMatchObject({ refused: "daily-scans", tier: "visitor", perDay: 1 });
+    expect(refused.data).toMatchObject({
+      refused: "daily-scans",
+      tier: "visitor",
+      perDay: LIMITS.visitor.serverScansPerDay,
+    });
     expect(new Date(refused.data.resetsAt).getUTCHours()).toBe(0);
     // Another visitor still has theirs.
     const other = await (await start(wallets(2), "10.0.0.3")).json();

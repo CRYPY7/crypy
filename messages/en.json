@@ -401,7 +401,7 @@
       "input": "Your wallet addresses",
       "cta": "Open portfolio",
       "features": [
-        "Several wallets with your own labels, no account needed (2 free, 3 with a free sign-in, 50 with Pro)",
+        "Several wallets with your own labels, no account needed (5 free, 10 with a free sign-in, 50 with Pro)",
         "Saved only in this browser, unless you sign in and choose to keep the list on your account",
         "One total across Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche and Linea",
         "By chain, by wallet and top holdings merged across chains",
@@ -535,7 +535,7 @@
       "cta": "Set up alerts",
       "features": [
         "Sign in with your wallet: a free signed message, never a transaction",
-        "Watch 1 address or token for free (50 with CRYPY Pro), on every supported chain, checked about every minute. Free accounts get messages at most once an hour, Pro as soon as something is found",
+        "Watch 5 addresses or tokens for free (50 with CRYPY Pro), on every supported chain, checked about every minute. Free accounts get messages at most once an hour, Pro as soon as something is found",
         "Per item: coins and tokens sent or received above an amount, new approvals, big drops in value, token security and liquidity changes",
         "Alerts in Telegram or as browser notifications, with quiet hours, plus a history on this page",
         "Download your data or delete your account at any time"
@@ -822,7 +822,7 @@
         },
         {
           "q": "How many addresses can I check?",
-          "a": "Free without an account: 20 wallets per scan on CRYPY's servers (1 scan a day) or 25 in your browser. Sign in with your wallet for 50 wallets either way and 3 server scans a day. CRYPY Pro scans up to 10,000 wallets either way. Scan credits cover wallets above your free limit, and scans after today's free ones (1 credit per wallet). Every scan covers any of the 8 chains, with the native coin plus up to 5 tokens."
+          "a": "Free without an account: 50 wallets per scan on CRYPY's servers (2 scans a day) or 100 in your browser. Sign in with your wallet for 200 wallets either way and 5 server scans a day. CRYPY Pro scans up to 10,000 wallets either way. Scan credits cover wallets above your free limit, and scans after today's free ones (1 credit per wallet). Every scan covers any of the 8 chains, with the native coin plus up to 5 tokens."
         },
         {
           "q": "Why does an address show as a contract?",
@@ -1818,7 +1818,7 @@
         },
         {
           "q": "What does it cost?",
-          "a": "Seeing the holder count and the 50 largest holders is free (1 snapshot a day with a free wallet sign-in, 10 with Pro). The full list and its exports are included in CRYPY Pro, or cost 1 scan credit per 100 holders."
+          "a": "Seeing the holder count and the 50 largest holders is free (2 snapshots a day with a free wallet sign-in, 10 with Pro). The full list and its exports are included in CRYPY Pro, or cost 1 scan credit per 100 holders."
         },
         {
           "q": "Which tokens work?",
@@ -3506,7 +3506,7 @@
         },
         {
           "q": "What is free and what is paid?",
-          "a": "Without an account you get 1 statement a day for up to 31 days, with the newest 25 rows. A free wallet sign-in gives 2 a day with 100 rows. The totals and the check always cover the whole period. Pro gives 20 a day, up to 12 months, every row and all downloads. You can also buy one full statement for $2.99 without a plan."
+          "a": "Without an account you get 2 statements a day for up to 31 days, with the newest 50 rows. A free wallet sign-in gives 5 a day with 200 rows. The totals and the check always cover the whole period. Pro gives 20 a day, up to 12 months, every row and all downloads. You can also buy one full statement for $2.99 without a plan."
         },
         {
           "q": "Which networks and tokens work?",
@@ -6665,7 +6665,7 @@
           "seePro": "See Pro",
           "privacy": "The wallet addresses are sent to CRYPY's server and Alchemy to look up their tokens. They aren't stored.",
           "chainFailed": "The wallets on this network couldn't be looked through ({reason}). Try again in a few minutes.",
-          "needSignIn": "Token discovery needs a free sign-in with your wallet (25 wallets once a day, never a transaction) or Pro (500 wallets).",
+          "needSignIn": "Token discovery needs a free sign-in with your wallet (25 wallets, 2 times a day, never a transaction) or Pro (500 wallets).",
           "signIn": "Sign in free"
         }
       },
@@ -6872,16 +6872,14 @@
       "watchTitle": "Watch for changes",
       "watchText": "Get a Telegram message when one of these wallets sends or receives, or gives a new approval.",
       "watchButton": "Set up alerts",
-      "watchNote": "Needs a free sign-in with your wallet (a message to sign, no transaction). 1 watched item for free, 50 with CRYPY Pro; you choose which of your {count} wallets.",
+      "watchNote": "Needs a free sign-in with your wallet (a message to sign, no transaction). 5 watched items for free, 50 with CRYPY Pro; you choose which of your {count} wallets.",
       "chainsSaved": "Couldn't read now, shown from an earlier reading (up to 7 days old): {chains}. Totals include them.",
       "chainsReading": "Still reading: {chains}. The total updates by itself in a moment.",
       "morePro": "Track up to {max} with Pro",
       "proTag": "Pro",
       "networksIncluded": "Included: {chains}.",
-      "extraNetwork": "One more network:",
-      "extraNone": "None",
-      "extraVisitor": "Sign in with your wallet (free) to add one more network.",
-      "extraPro": "Pro reads every network",
+      "extraNetwork": "More networks (up to {count}):",
+      "extraVisitor": "Sign in with your wallet (free) to read every network.",
       "backupSave": "Save to a file",
       "backupRestore": "Load from a file",
       "backupNote": "The backup file holds only your wallets' public addresses and labels. It's made and read in your browser.",
@@ -8837,7 +8835,7 @@
       "again": "New snapshot",
       "untyped": "Not checked",
       "missing": "{amount} ({share} of the supply) isn't held by anyone in this list. Some tokens create or move coins without the standard Transfer event, so the addresses holding them don't appear in the transfer history and may be missing here.",
-      "needSignIn": "Holder snapshots need a free sign-in with your wallet (1 a day, never a transaction) or Pro (10 a day).",
+      "needSignIn": "Holder snapshots need a free sign-in with your wallet (2 a day, never a transaction) or Pro (10 a day).",
       "charts": {
         "distributionTitle": "How the supply is spread",
         "distributionNote": "Holders grouped by the share of the supply each one holds. Pools, lock contracts and burn addresses count like any holder here.",
@@ -10063,11 +10061,11 @@
   },
   "pro": {
     "seoTitle": "CRYPY Pro: Bigger Scans, More Wallets, Pay in Crypto | CRYPY",
-    "seoDescription": "Free: 5 deep checks a day on Ethereum and BNB Chain. Pro: all 8 networks, full details and history, exports and no daily cap. Paid in crypto.",
+    "seoDescription": "Free: 15 deep checks a day on all 8 networks. Pro: full details and history, exports and no daily cap. Paid in crypto.",
     "title": "CRYPY Pro",
-    "intro": "Free covers the essentials on Ethereum and BNB Chain. Pro opens every network, full details and history, exports and bigger scans, with no daily cap, paid in crypto from your own wallet.",
+    "intro": "Free covers the essentials on all 8 networks. Pro opens full details and history, exports and bigger scans, with no daily cap, paid in crypto from your own wallet.",
     "freeName": "Free",
-    "freeText": "A daily allowance of checks on Ethereum and BNB Chain, more when you sign in with your wallet.",
+    "freeText": "A daily allowance of checks on all 8 networks, more when you sign in with your wallet.",
     "proName": "Pro",
     "perMonth": "/ month",
     "proText": "For researchers, traders and teams who work with many wallets.",
@@ -10247,7 +10245,7 @@
       },
       {
         "q": "What do free users get?",
-        "a": "5 deep checks a day on Ethereum and BNB Chain (15 and one more network with a free sign-in), a token's key warnings, the approvals list, single revokes and the last 20 transactions of a wallet. The serious warnings show on every plan, and paying never changes what a check says."
+        "a": "15 deep checks a day on all 8 networks (40 with a free sign-in), a token's warnings and findings, its price and liquidity, the approvals list, single revokes and a wallet's latest 25 transactions (50 signed in). The serious warnings show on every plan, and paying never changes what a check says."
       },
       {
         "q": "What is a deep check?",
@@ -10274,7 +10272,7 @@
         "a": "No. Each credit covers one wallet above your plan's limit in a server scan."
       }
     ],
-    "heroTitle": "Every network, full details, no daily cap.",
+    "heroTitle": "Full details, full history, no daily cap.",
     "heroCta": "Get Pro",
     "compareCta": "Compare plans",
     "trust": [
@@ -10291,11 +10289,11 @@
     "save": "Save {percent}%",
     "freePeriod": "forever",
     "freeFeatures": [
-      "5 deep checks a day (15 with a free sign-in)",
-      "Ethereum and BNB Chain (one more network when signed in)",
-      "A token's key warnings and the last 20 transactions",
+      "15 deep checks a day (40 with a free sign-in)",
+      "All 8 networks",
+      "A token's findings, price and liquidity",
       "Approvals list and single revokes",
-      "Track 3 wallets and watch 1 with alerts"
+      "Track 10 wallets and watch 5 with alerts"
     ],
     "freeCta": "Explore the free tools",
     "proBadge": "Everything included",
@@ -10303,7 +10301,7 @@
     "yearlyEquivalent": "{price} a month, paid yearly",
     "monthlyNote": "Pay one month at a time",
     "proFeatures": [
-      "No daily cap and all 8 networks at once",
+      "No daily cap on deep checks",
       "Full token reports: holders, liquidity and market history",
       "Full activity history and full transaction explanations",
       "CSV, Excel and JSON exports",
@@ -10727,14 +10725,12 @@
       "dailyTitle": "You've used today's {count, plural, one {# deep check} other {# deep checks}}",
       "dailyText": "Address, transaction and token pages are read live from the blockchain, so free plans have a daily allowance. It starts again at 00:00 UTC, in about {hours, plural, one {# hour} other {# hours}}.",
       "dailyVisitor": "Sign in with your wallet (free, never a transaction) for {free} a day, or get Pro for no daily cap.",
-      "dailyFree": "Get Pro for no daily cap and all 8 networks.",
+      "dailyFree": "Get Pro for no daily cap, full details and exports.",
       "seePro": "See Pro",
       "signIn": "Sign in free",
       "proTag": "Pro",
-      "pickHintVisitor": "Free plans read Ethereum and BNB Chain. Sign in to add one more network, or get Pro for all of them.",
-      "pickHintFree": "Your free account can add {count, plural, one {# network} other {# networks}} to Ethereum and BNB Chain. Pro reads all of them.",
-      "chainsVisitor": "Not read on the free plan: {chains}. Sign in to add one network, or get Pro for all of them.",
-      "chainsFree": "Not read on your plan: {chains}. Pick {count, plural, one {# of them} other {# of them}} in the chain menu, or get Pro for all of them.",
+      "pickHintVisitor": "Without an account you read Ethereum and BNB Chain{count, plural, =0 {} =1 { plus 1 more} other { plus up to # more}}. Sign in free to read all of them.",
+      "chainsVisitor": "Not read without an account: {chains}. {count, plural, =0 {Sign} =1 {Pick 1 of them in the chain menu, or sign} other {Pick up to # of them in the chain menu, or sign}} in with your wallet (free, never a transaction) to read all of them.",
       "tokenWarnings": "Your plan shows this token's key warnings. Sign in free for all findings, or get Pro for holders, liquidity and market history.",
       "tokenFindings": "Pro adds the holder and liquidity checks, the top holders list and the token's full facts.",
       "moreClones": "{count, plural, one {# more look-alike token} other {# more look-alike tokens}} with Pro.",

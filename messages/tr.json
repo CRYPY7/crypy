@@ -401,7 +401,7 @@
       "input": "Cüzdan adresleriniz",
       "cta": "Portföyü aç",
       "features": [
-        "Kendi etiketlerinizle birkaç cüzdan, hesap gerekmez (2 ücretsiz, ücretsiz girişle 3, Pro ile 50)",
+        "Kendi etiketlerinizle birkaç cüzdan, hesap gerekmez (5 ücretsiz, ücretsiz girişle 10, Pro ile 50)",
         "Giriş yapıp listeyi hesabınızda tutmayı seçmediğiniz sürece yalnızca bu tarayıcıda saklanır",
         "Ethereum, BNB Chain, Base, Arbitrum, Polygon, Optimism, Avalanche ve Linea genelinde tek toplam",
         "Ağa göre, cüzdana göre ve ağlar arasında birleştirilmiş en büyük varlıklar",
@@ -535,7 +535,7 @@
       "cta": "Uyarıları kur",
       "features": [
         "Cüzdanınızla giriş yapın: ücretsiz imzalı bir mesaj, asla bir işlem değil",
-        "1 adresi veya token'ı ücretsiz izleyin (CRYPY Pro ile 50), desteklenen tüm zincirlerde, yaklaşık her dakika kontrol edilir. Ücretsiz hesaplar en fazla saatte bir, Pro ise bulunur bulunmaz mesaj alır",
+        "5 adresi veya token'ı ücretsiz izleyin (CRYPY Pro ile 50), desteklenen tüm zincirlerde, yaklaşık her dakika kontrol edilir. Ücretsiz hesaplar en fazla saatte bir, Pro ise bulunur bulunmaz mesaj alır",
         "Her öğe için: belirli tutarın üzerinde coin ve token gönderme veya alma, yeni onaylar, büyük değer düşüşleri ve token güvenliği ile likiditesindeki değişiklikler",
         "Telegram'da veya tarayıcı bildirimi olarak uyarılar, sessiz saatlerle, ayrıca bu sayfada bir geçmiş",
         "Verilerinizi indirin veya hesabınızı istediğiniz zaman silin"
@@ -822,7 +822,7 @@
         },
         {
           "q": "Kaç adres kontrol edebilirim?",
-          "a": "Hesapsız ücretsiz: CRYPY sunucularında tarama başına 20 cüzdan (günde 1 tarama) veya tarayıcınızda 25. Her iki yolda da 50 cüzdan ve sunucularda günde 3 tarama için cüzdanınızla giriş yapın. CRYPY Pro her iki yolla da 10.000 cüzdana kadar tarar. Tarama kredileri, ücretsiz limitinizin üzerindeki cüzdanları ve günün ücretsiz taramalarından sonraki taramaları karşılar (cüzdan başına 1 kredi). Her tarama 8 ağdan herhangi birini, yerel coin ve en fazla 5 tokenla kapsar."
+          "a": "Hesapsız ücretsiz: CRYPY sunucularında tarama başına 50 cüzdan (günde 2 tarama) veya tarayıcınızda 100. Her iki yolda da 200 cüzdan ve sunucularda günde 5 tarama için cüzdanınızla giriş yapın. CRYPY Pro her iki yolla da 10.000 cüzdana kadar tarar. Tarama kredileri, ücretsiz limitinizin üzerindeki cüzdanları ve günün ücretsiz taramalarından sonraki taramaları karşılar (cüzdan başına 1 kredi). Her tarama 8 ağdan herhangi birini, yerel coin ve en fazla 5 tokenla kapsar."
         },
         {
           "q": "Bir adres neden kontrat olarak gösteriliyor?",
@@ -1818,7 +1818,7 @@
         },
         {
           "q": "Ücreti nedir?",
-          "a": "Sahip sayısını ve en büyük 50 sahibi görmek ücretsizdir (ücretsiz cüzdan girişiyle günde 1, Pro ile 10 anlık görüntü). Tam liste ve dışa aktarımları CRYPY Pro'ya dahildir ya da her 100 sahip için 1 tarama kredisi tutar."
+          "a": "Sahip sayısını ve en büyük 50 sahibi görmek ücretsizdir (ücretsiz cüzdan girişiyle günde 2, Pro ile 10 anlık görüntü). Tam liste ve dışa aktarımları CRYPY Pro'ya dahildir ya da her 100 sahip için 1 tarama kredisi tutar."
         },
         {
           "q": "Hangi token'lar çalışır?",
@@ -3379,7 +3379,7 @@
         },
         {
           "q": "Ne ücretsiz, ne ücretli?",
-          "a": "Hesapsız olarak günde 1 ekstre alırsınız: en fazla 31 gün, en yeni 25 satır. Cüzdanla ücretsiz giriş, günde 2 ekstre ve 100 satır verir. Toplamlar ve kontrol her zaman tüm dönemi kapsar. Pro günde 20 ekstre, 12 aya kadar dönem, tüm satırlar ve tüm indirmeleri verir. Plan olmadan $2.99 karşılığında tek bir tam ekstre de satın alabilirsiniz."
+          "a": "Hesapsız olarak günde 2 ekstre alırsınız: en fazla 31 gün, en yeni 50 satır. Cüzdanla ücretsiz giriş, günde 5 ekstre ve 200 satır verir. Toplamlar ve kontrol her zaman tüm dönemi kapsar. Pro günde 20 ekstre, 12 aya kadar dönem, tüm satırlar ve tüm indirmeleri verir. Plan olmadan $2.99 karşılığında tek bir tam ekstre de satın alabilirsiniz."
         },
         {
           "q": "Hangi ağlar ve token'lar çalışır?",
@@ -6538,7 +6538,7 @@
           "seePro": "Pro'yu gör",
           "privacy": "Cüzdan adresleri tokenlarını bulmak için CRYPY'nin sunucusuna ve Alchemy'ye gönderilir. Saklanmaz.",
           "chainFailed": "Bu ağdaki cüzdanlar incelenemedi ({reason}). Birkaç dakika sonra tekrar deneyin.",
-          "needSignIn": "Token keşfi için cüzdanınızla ücretsiz giriş (günde bir kez 25 cüzdan, asla işlem değildir) ya da Pro (500 cüzdan) gerekir.",
+          "needSignIn": "Token keşfi için cüzdanınızla ücretsiz giriş (günde 2 kez 25 cüzdan, asla işlem değildir) ya da Pro (500 cüzdan) gerekir.",
           "signIn": "Ücretsiz giriş yap"
         }
       },
@@ -6745,16 +6745,14 @@
       "watchTitle": "Değişiklikleri izle",
       "watchText": "Bu cüzdanlardan biri gönderdiğinde, aldığında veya yeni bir onay verdiğinde Telegram mesajı alın.",
       "watchButton": "Uyarıları kur",
-      "watchNote": "Cüzdanınızla ücretsiz giriş gerekir (imzalanacak bir mesaj, işlem değil). 1 öğe ücretsiz, CRYPY Pro ile 50 öğe izlenir; {count} cüzdanınızdan hangilerini seçeceğinize siz karar verirsiniz.",
+      "watchNote": "Cüzdanınızla ücretsiz giriş gerekir (imzalanacak bir mesaj, işlem değil). 5 öğe ücretsiz, CRYPY Pro ile 50 öğe izlenir; {count} cüzdanınızdan hangilerini seçeceğinize siz karar verirsiniz.",
       "chainsSaved": "Şu anda okunamadı, daha önceki bir okuma (en fazla 7 günlük) gösteriliyor: {chains}. Toplamlara dahildir.",
       "chainsReading": "Hâlâ okunuyor: {chains}. Toplam birazdan kendiliğinden güncellenir.",
       "morePro": "Pro ile en fazla {max} cüzdan takip edin",
       "proTag": "Pro",
       "networksIncluded": "Dahil: {chains}.",
-      "extraNetwork": "Bir ağ daha:",
-      "extraNone": "Yok",
-      "extraVisitor": "Bir ağ daha eklemek için cüzdanınızla giriş yapın (ücretsiz).",
-      "extraPro": "Pro tüm ağları okur",
+      "extraNetwork": "Daha fazla ağ (en fazla {count}):",
+      "extraVisitor": "Tüm ağları okumak için cüzdanınızla giriş yapın (ücretsiz).",
       "backupSave": "Dosyaya kaydet",
       "backupRestore": "Dosyadan yükle",
       "backupNote": "Yedek dosyası yalnızca cüzdanlarınızın herkese açık adreslerini ve etiketlerini içerir. Tarayıcınızda oluşturulur ve okunur.",
@@ -8710,7 +8708,7 @@
       "again": "Yeni anlık görüntü",
       "untyped": "Kontrol edilmedi",
       "missing": "{amount} (arzın {share} kadarı) bu listedeki kimsede değil. Bazı token'lar standart Transfer olayı olmadan coin oluşturur veya taşır; bu yüzden onları tutan adresler transfer geçmişinde görünmez ve burada eksik olabilir.",
-      "needSignIn": "Sahip anlık görüntüleri için cüzdanınızla ücretsiz giriş (günde 1, asla işlem değildir) ya da Pro (günde 10) gerekir.",
+      "needSignIn": "Sahip anlık görüntüleri için cüzdanınızla ücretsiz giriş (günde 2, asla işlem değildir) ya da Pro (günde 10) gerekir.",
       "charts": {
         "distributionTitle": "Arz nasıl dağılıyor",
         "distributionNote": "Sahipler, her birinin tuttuğu arz payına göre gruplanır. Havuzlar, kilit sözleşmeleri ve yakma adresleri burada her sahip gibi sayılır.",
@@ -9633,11 +9631,11 @@
   },
   "pro": {
     "seoTitle": "CRYPY Pro: Büyük Taramalar, Kriptoyla Ödeme | CRYPY",
-    "seoDescription": "Ücretsiz: Ethereum ve BNB Chain'de günde 5 derin kontrol. Pro: 8 ağın tamamı, tam ayrıntı ve geçmiş, dışa aktarma ve günlük sınır yok.",
+    "seoDescription": "Ücretsiz: 8 ağın tamamında günde 15 derin kontrol. Pro: tam ayrıntı ve geçmiş, dışa aktarma ve günlük sınır yok.",
     "title": "CRYPY Pro",
-    "intro": "Ücretsiz plan, Ethereum ve BNB Chain'deki temel ihtiyaçları karşılar. Pro; tüm ağları, tam ayrıntıları ve geçmişi, dışa aktarmaları ve daha büyük taramaları günlük sınır olmadan açar; ödeme kendi cüzdanınızdan kriptoyla yapılır.",
+    "intro": "Ücretsiz plan, 8 ağın tamamında temel ihtiyaçları karşılar. Pro; tam ayrıntıları ve geçmişi, dışa aktarmaları ve daha büyük taramaları günlük sınır olmadan açar; ödeme kendi cüzdanınızdan kriptoyla yapılır.",
     "freeName": "Ücretsiz",
-    "freeText": "Ethereum ve BNB Chain'de günlük bir kontrol hakkı; cüzdanınızla giriş yaptığınızda daha fazlası.",
+    "freeText": "8 ağın tamamında günlük bir kontrol hakkı; cüzdanınızla giriş yaptığınızda daha fazlası.",
     "proName": "Pro",
     "perMonth": "/ ay",
     "proText": "Çok sayıda cüzdanla çalışan araştırmacılar, yatırımcılar ve ekipler için.",
@@ -9817,7 +9815,7 @@
       },
       {
         "q": "Ücretsiz kullanıcılar ne alır?",
-        "a": "Ethereum ve BNB Chain'de günde 5 derin kontrol (ücretsiz girişle 15 ve bir ağ daha), bir tokenin temel uyarıları, izin listesi, tekli iptaller ve bir cüzdanın son 20 işlemi. Ciddi uyarılar her planda gösterilir ve ödeme yapmak bir kontrolün sonucunu asla değiştirmez."
+        "a": "8 ağın tamamında günde 15 derin kontrol (ücretsiz girişle 40), bir tokenin uyarıları ve bulguları, fiyatı ve likiditesi, izin listesi, tekli iptaller ve bir cüzdanın son 25 işlemi (girişle 50). Ciddi uyarılar her planda gösterilir ve ödeme yapmak bir kontrolün sonucunu asla değiştirmez."
       },
       {
         "q": "Derin kontrol nedir?",
@@ -9844,7 +9842,7 @@
         "a": "Hayır. Her kredi, sunucu taramasında planınızın sınırını aşan bir cüzdanı karşılar."
       }
     ],
-    "heroTitle": "Tüm ağlar, tam ayrıntılar, günlük sınır yok.",
+    "heroTitle": "Tam ayrıntılar, tam geçmiş, günlük sınır yok.",
     "heroCta": "Pro'ya geç",
     "compareCta": "Planları karşılaştır",
     "trust": [
@@ -9861,11 +9859,11 @@
     "save": "%{percent} tasarruf",
     "freePeriod": "her zaman",
     "freeFeatures": [
-      "Günde 5 derin kontrol (ücretsiz girişle 15)",
-      "Ethereum ve BNB Chain (girişle bir ağ daha)",
-      "Bir tokenin temel uyarıları ve son 20 işlem",
+      "Günde 15 derin kontrol (ücretsiz girişle 40)",
+      "8 ağın tamamı",
+      "Bir tokenin bulguları, fiyatı ve likiditesi",
       "İzin listesi ve tekli iptaller",
-      "3 cüzdanı takip edin ve 1 tanesini uyarılarla izleyin"
+      "10 cüzdanı takip edin ve 5 tanesini uyarılarla izleyin"
     ],
     "freeCta": "Ücretsiz araçları keşfedin",
     "proBadge": "Her şey dahil",
@@ -9873,7 +9871,7 @@
     "yearlyEquivalent": "Aylık {price}, yıllık ödenir",
     "monthlyNote": "Her seferinde bir ay ödeyin",
     "proFeatures": [
-      "Günlük sınır yok ve 8 ağın tamamı aynı anda",
+      "Derin kontrollerde günlük sınır yok",
       "Tam token raporları: sahipler, likidite ve piyasa geçmişi",
       "Tam etkinlik geçmişi ve tam işlem açıklamaları",
       "CSV, Excel ve JSON dışa aktarmaları",
@@ -10297,14 +10295,12 @@
       "dailyTitle": "Bugünkü {count, plural, other {# derin kontrolü}} kullandınız",
       "dailyText": "Adres, işlem ve token sayfaları blokzincirinden canlı okunur, bu yüzden ücretsiz planların günlük bir hakkı vardır. 00:00 UTC'de, yaklaşık {hours, plural, other {# saat}} sonra yenilenir.",
       "dailyVisitor": "Günde {free} hak için cüzdanınızla giriş yapın (ücretsiz, asla işlem değildir) ya da günlük sınır olmadan kullanmak için Pro'ya geçin.",
-      "dailyFree": "Günlük sınır olmadan ve 8 ağın tamamı için Pro'ya geçin.",
+      "dailyFree": "Günlük sınır olmadan, tam ayrıntılar ve dışa aktarma için Pro'ya geçin.",
       "seePro": "Pro'yu gör",
       "signIn": "Ücretsiz giriş yap",
       "proTag": "Pro",
-      "pickHintVisitor": "Ücretsiz planlar Ethereum ve BNB Chain'i okur. Bir ağ daha eklemek için giriş yapın ya da hepsi için Pro'ya geçin.",
-      "pickHintFree": "Ücretsiz hesabınız Ethereum ve BNB Chain'e {count, plural, other {# ağ}} ekleyebilir. Pro hepsini okur.",
-      "chainsVisitor": "Ücretsiz planda okunmayanlar: {chains}. Bir ağ eklemek için giriş yapın ya da hepsi için Pro'ya geçin.",
-      "chainsFree": "Planınızda okunmayanlar: {chains}. Ağ menüsünden {count, plural, other {# tanesini}} seçin ya da hepsi için Pro'ya geçin.",
+      "pickHintVisitor": "Hesapsız olarak Ethereum ve BNB Chain{count, plural, =0 {} =1 { ile 1 ağ daha} other { ile en fazla # ağ daha}} okunur. Tüm ağları okumak için ücretsiz giriş yapın.",
+      "chainsVisitor": "Hesapsız okunmayanlar: {chains}. {count, plural, =0 {Tüm ağları} =1 {Ağ menüsünden 1 tanesini seçin ya da tümünü} other {Ağ menüsünden en fazla # tane seçin ya da tümünü}} okumak için cüzdanınızla giriş yapın (ücretsiz, asla işlem değildir).",
       "tokenWarnings": "Planınız bu tokenin temel uyarılarını gösterir. Tüm bulgular için ücretsiz giriş yapın ya da sahipler, likidite ve piyasa geçmişi için Pro'ya geçin.",
       "tokenFindings": "Pro; sahip ve likidite kontrollerini, en büyük sahipler listesini ve tokenin tüm bilgilerini ekler.",
       "moreClones": "Pro ile {count, plural, other {# benzer token daha}}.",

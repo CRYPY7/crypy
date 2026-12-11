@@ -9,20 +9,23 @@ const { accessFor, withTestPlan } = await import("@/server/plans/access");
 const { takeDeepCheck } = await import("@/server/plans/page");
 const { takeDailyLookup } = await import("@/server/plans/daily");
 
+/** Visitors had one extra network before 2026-12-11; the code for it stays. */
+const ONE = { ...LIMITS.visitor, extraChains: 1 };
 const ALL = ["ethereum", "bsc", "base", "polygon", "arbitrum", "optimism", "avalanche", "linea"];
 
-describe("networks per plan (owner decision 2026-12-05)", () => {
-  it("free plans read Ethereum and BNB Chain; a free account may add one picked network; Pro reads all", () => {
+describe("networks per plan (owner decision 2026-12-11)", () => {
+  it("free plans read Ethereum and BNB Chain; every plan reads all (a one-network plan still works)", () => {
     expect(FREE_CHAINS).toEqual(["ethereum", "bsc"]);
-    expect(planChains(LIMITS.visitor, ALL, ["base"])).toEqual(["ethereum", "bsc"]);
-    expect(planChains(LIMITS.free, ALL)).toEqual(["ethereum", "bsc"]);
-    expect(planChains(LIMITS.free, ALL, ["polygon", "base"])).toEqual(["ethereum", "bsc", "polygon"]);
+    expect(planChains(LIMITS.visitor, ALL)).toEqual(ALL);
+    expect(planChains(ONE, ALL)).toEqual(["ethereum", "bsc"]);
+    expect(planChains(ONE, ALL, ["base", "polygon"])).toEqual(["ethereum", "bsc", "base"]);
+    expect(planChains(LIMITS.free, ALL)).toEqual(ALL);
     expect(planChains(LIMITS.pro, ALL)).toEqual(ALL);
   });
 
   it("never adds a network the tool can't read", () => {
-    expect(planChains(LIMITS.free, ["ethereum", "bsc", "base"], ["polygon"])).toEqual(["ethereum", "bsc"]);
-    expect(planChains(LIMITS.visitor, ["bsc"])).toEqual(["bsc"]);
+    expect(planChains(ONE, ["ethereum", "bsc", "base"], ["polygon"])).toEqual(["ethereum", "bsc"]);
+    expect(planChains(ONE, ["bsc"])).toEqual(["bsc"]);
   });
 });
 

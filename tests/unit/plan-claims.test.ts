@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { liveChains } from "@/config/chains";
 import { LIMITS, PRODUCTS } from "@/lib/plans/plans";
 import en from "../../messages/en.json";
 import es from "../../messages/es.json";
@@ -47,7 +48,7 @@ describe.each(Object.entries(languages))("free and Pro numbers on the tool pages
       pro.serverScanWallets,
     ])
       expect(said).toContain(n);
-    expect(free.browserScanWallets).toBe(free.serverScanWallets); // The text says "50 either way".
+    expect(free.browserScanWallets).toBe(free.serverScanWallets); // The text says one number "either way".
   });
 
   it("Holder Snapshot: snapshots a day", () => {
@@ -73,5 +74,35 @@ describe.each(Object.entries(languages))("free and Pro numbers on the tool pages
 
   it("Pro card: wallets tracked and watched", () => {
     expect(sorted(numbers(m.pro.proFeatures[5]!))).toEqual([pro.portfolioWallets, pro.watchItems]);
+  });
+
+  it("Holder Snapshot and token discovery: the sign-in hints", () => {
+    expect(numbers(m.utilities.holderSnapshot.needSignIn)).toEqual([free.snapshotsPerDay, pro.snapshotsPerDay]);
+    expect(sorted(numbers(m.utilities["batch-balance"].extras.discover.needSignIn))).toEqual([
+      free.discoveriesPerDay,
+      free.discoverWallets,
+      pro.discoverWallets,
+    ]);
+    expect(free.topHolders).toBe(50); // "The 50 largest are free."
+    expect(numbers(t["holder-snapshot"].features[2]!)).toContain(visitor.topHolders);
+  });
+
+  it("Pro page: what is free", () => {
+    const [checks, networks, , , tracked] = m.pro.freeFeatures.map(numbers);
+    expect(visitor.extraChains).toBe(Infinity);
+    expect(checks).toEqual([visitor.deepChecksPerDay, free.deepChecksPerDay]);
+    expect(networks).toEqual([liveChains.length]);
+    expect(free.extraChains).toBe(Infinity);
+    expect(tracked).toEqual([free.portfolioWallets, free.watchItems]);
+    expect(sorted(numbers(m.pro.faq[1]!.a))).toEqual(
+      sorted([
+        visitor.deepChecksPerDay,
+        free.deepChecksPerDay,
+        liveChains.length,
+        visitor.activityRows,
+        free.activityRows,
+      ]),
+    );
+    expect(numbers(m.pro.seoDescription)).toContain(visitor.deepChecksPerDay);
   });
 });

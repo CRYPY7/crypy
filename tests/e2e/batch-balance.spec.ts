@@ -5,7 +5,7 @@ const BINANCE_8 = "0xF977814e90dA44bFA03b6295A0616a897441aceC";
 const DEAD = "0x000000000000000000000000000000000000dEaD";
 
 /**
- * Each test is its own visitor: a visitor has 1 server scan a day (lib/plans/plans.ts), and the suite's workers would
+ * Each test is its own visitor: a visitor has 2 server scans a day (lib/plans/plans.ts), and the suite's workers would
  * otherwise share them. The address is made from the test's name, project and retry, so a rerun is a new visitor.
  */
 function visitorIp(info: TestInfo) {
@@ -97,7 +97,7 @@ test("a scan runs on the server, shows each chain, and is found again after a re
 });
 
 test("starting a second scan while one runs offers to stop it", async ({ page, context, request, baseURL }, info) => {
-  // Pro: a visitor has one server scan a day. A scan started from this address in the background, still running.
+  // Pro: a visitor has two server scans a day. A scan started from this address in the background, still running.
   await context.setExtraHTTPHeaders(proHeaders(info));
   const start = await request.post("/api/v1/batch-scans", {
     headers: { origin: new URL(baseURL!).origin, ...proHeaders(info) },
@@ -125,8 +125,8 @@ test("scan in my browser: a warning first, then balances read from public nodes 
   await page.goto("/en/tools/batch-balance");
   await page.getByRole("radio", { name: /In my browser/ }).check();
   await expect(page.getByText("Your IP address and wallet list go to public nodes")).toBeVisible();
-  // A visitor scans up to 25 wallets in the browser (lib/plans/plans.ts).
-  await expect(page.getByText(/\/ 25 addresses/)).toBeVisible();
+  // A visitor scans up to 100 wallets in the browser (lib/plans/plans.ts).
+  await expect(page.getByText(/\/ 100 addresses/)).toBeVisible();
   await page.getByRole("textbox", { name: /Address list/ }).fill(`${BINANCE_8},Binance 8\n${DEAD},Burn`);
   await page.getByRole("button", { name: "Scan balances" }).click();
   const done = page.getByRole("status").filter({ hasText: "Scan complete" });
@@ -175,22 +175,22 @@ test("when prices can't be loaded the total says so (never $0.00), and Try again
 test("a list above the visitor's server limit is refused with the way to more; the browser scan still takes it", async ({
   page,
 }) => {
-  const list = Array.from({ length: 21 }, (_, i) => `0x${(i + 1).toString(16).padStart(40, "0")}`).join("\n");
+  const list = Array.from({ length: 51 }, (_, i) => `0x${(i + 1).toString(16).padStart(40, "0")}`).join("\n");
   await page.goto("/en/tools/batch-balance");
   // The usage meter: today's free scans and the free wallets per scan (lib/plans/plans.ts).
   const usage = page.getByTestId("scan-usage");
-  await expect(usage).toContainText("Free scans today: 0 of 1 used");
-  await expect(usage).toContainText("Up to 20 wallets free per scan");
+  await expect(usage).toContainText("Free scans today: 0 of 2 used");
+  await expect(usage).toContainText("Up to 50 wallets free per scan");
   await page.getByRole("textbox", { name: /Address list/ }).fill(list);
-  // On CRYPY's servers a visitor scans 20: the rest is marked, with the way to more.
-  await expect(page.getByText("20 valid")).toBeVisible();
-  await expect(page.getByText("1 over your limit of 20, not scanned")).toBeVisible();
+  // On CRYPY's servers a visitor scans 50: the rest is marked, with the way to more.
+  await expect(page.getByText("50 valid")).toBeVisible();
+  await expect(page.getByText("1 over your limit of 50, not scanned")).toBeVisible();
   // Before scanning, the page says what the scan will use.
-  await expect(page.getByTestId("scan-cost")).toHaveText("Uses 1 of today's free scans (0 left after this one).");
+  await expect(page.getByTestId("scan-cost")).toHaveText("Uses 1 of today's free scans (1 left after this one).");
   await expect(page.getByRole("link", { name: "See CRYPY Pro" }).first()).toHaveAttribute("href", "/en/pro");
-  // The browser mode takes up to 25.
+  // The browser mode takes up to 100.
   await page.getByRole("radio", { name: /In my browser/ }).check();
-  await expect(page.getByText("21 valid")).toBeVisible();
+  await expect(page.getByText("51 valid")).toBeVisible();
   await expect(page.getByText(/over your limit/)).toHaveCount(0);
 });
 
@@ -210,11 +210,11 @@ test("a list the web server refuses as too large says so, instead of 'try again'
 
 test("the API refuses a list above the visitor's limit", async ({ request, baseURL }, info) => {
   const headers = { origin: new URL(baseURL!).origin, "x-forwarded-for": visitorIp(info) };
-  const many = Array.from({ length: 21 }, (_, i) => `0x${(i + 1).toString(16).padStart(40, "0")}`);
+  const many = Array.from({ length: 51 }, (_, i) => `0x${(i + 1).toString(16).padStart(40, "0")}`);
   const big = await (
     await request.post("/api/v1/batch-scans", { headers, data: { chains: ["bsc"], addresses: many } })
   ).json();
-  expect(big.data).toMatchObject({ refused: "plan-limit", tier: "visitor", maxWallets: 20 });
+  expect(big.data).toMatchObject({ refused: "plan-limit", tier: "visitor", maxWallets: 50 });
 });
 
 test("when progress answers stop arriving, the page says so and why, and keeps trying", async ({ page }) => {

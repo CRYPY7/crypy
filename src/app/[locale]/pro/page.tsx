@@ -44,7 +44,6 @@ const GROUPS: { id: "checks" | "scanning" | "tracking" | "exports"; rows: (keyof
     id: "checks",
     rows: [
       "deepChecksPerDay",
-      "extraChains",
       "tokenView",
       "marketView",
       "fullDetails",

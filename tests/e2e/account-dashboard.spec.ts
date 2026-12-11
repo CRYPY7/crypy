@@ -46,7 +46,7 @@ test("free: Free plan, Upgrade to Pro, 3 benefits, Pro-only tiles and locked too
   await expect(plan.getByRole("link", { name: "Upgrade to Pro" })).toBeVisible();
   await expect(plan.getByRole("listitem")).toHaveCount(3);
   await expect(main.getByTestId("today-pastReads")).toContainText("Pro only");
-  await expect(main.getByTestId("today-snapshots")).toContainText(/1\s*\/\s*1/);
+  await expect(main.getByTestId("today-snapshots")).toContainText(/1\s*\/\s*2/);
   await expect(main.getByRole("link", { name: /Holder Snapshot.*Pro only/ })).toBeVisible();
   await expect(main.getByText("No payments yet.")).toBeVisible();
 });

@@ -1,7 +1,8 @@
+import { buttonVariants } from "@/components/ui/button-variants";
+import { localePath } from "@/lib/routes";
 import Link from "next/link";
 import { locale as localeParam } from "next/root-params";
 import { getTranslations } from "next-intl/server";
-import { ProNote } from "@/components/plans/plan-gate";
 import { isLocale } from "@/i18n/locales";
 import { type ChainPickerStrings, ChainPicker } from "@/components/entity/chain-picker";
 import { Notice } from "@/components/entity/entity-parts";
@@ -40,10 +41,8 @@ export async function ChainScopeBar({
           scanCount={scope.scan.length}
           strings={{
             ...(t.raw("entity.chainScope.picker") as ChainPickerStrings),
-            pro: t("plans.gate.proTag"),
-            proHint: t(scope.extraChains > 0 ? "plans.gate.pickHintFree" : "plans.gate.pickHintVisitor", {
-              count: scope.extraChains,
-            }),
+            pro: t("plans.gate.signIn"),
+            proHint: t("plans.gate.pickHintVisitor", { count: scope.extraChains }),
           }}
           locked={scope.locked.map((key) => ({ key, name: name(key) }))}
           extraChains={scope.extraChains}
@@ -83,13 +82,22 @@ export async function ChainScopeBar({
         </p>
       </div>
       {scope.locked.length > 0 && locale && (
-        <ProNote
-          locale={locale}
-          text={t(scope.extraChains > 0 ? "plans.gate.chainsFree" : "plans.gate.chainsVisitor", {
-            chains: list(scope.locked),
-            count: scope.extraChains,
-          })}
-        />
+        // Every signed-in account reads all networks (owner decision 2026-12-11), so this leads to the free sign-in.
+        <div
+          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-card p-4 text-sm"
+          data-testid="more-networks"
+        >
+          <p className="min-w-0 flex-1 basis-64 text-muted-foreground">
+            {t("plans.gate.chainsVisitor", { chains: list(scope.locked), count: scope.extraChains })}
+          </p>
+          <Link
+            href={localePath(locale, "/account")}
+            prefetch={false}
+            className={buttonVariants({ size: "md", variant: "outline" })}
+          >
+            {t("plans.gate.signIn")}
+          </Link>
+        </div>
       )}
       {safety && scope.usedNotScanned.length > 0 && (
         <Notice tone="warning" title={t("entity.chainScope.leftOutTitle", { chains: list(scope.usedNotScanned) })}>

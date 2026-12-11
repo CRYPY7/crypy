@@ -50,7 +50,7 @@ export function ChainPicker({
   chains: { key: string; name: string; used: boolean }[];
   scanCount: number;
   strings: ChainPickerStrings;
-  /** Networks this plan doesn't include yet; a free account may pick up to `extraChains` of them. */
+  /** Networks this plan doesn't include yet; a visitor may pick up to `extraChains` of them. */
   locked?: { key: string; name: string }[];
   extraChains?: number;
 }) {
@@ -211,7 +211,7 @@ export function ChainPicker({
                       />
                       <ChainIcon chain={c.key} size={20} />
                       <span className="flex-1">{c.name}</span>
-                      {c.isLocked && !picked.includes(c.key) ? (
+                      {c.isLocked && !enabled ? (
                         <span className="rounded bg-primary/14 px-1.5 text-xs font-semibold text-primary">{s.pro}</span>
                       ) : extraChains === Infinity ? (
                         <span className={cn("text-xs", c.used ? "text-low" : "text-muted-foreground")}>

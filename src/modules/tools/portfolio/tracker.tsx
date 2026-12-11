@@ -41,7 +41,7 @@ import {
 import { HISTORY_RANGES, type HistoryRange } from "@/lib/portfolio/history";
 import { concentration } from "@/lib/portfolio/concentration";
 import { checkWalletInput, cleanLabel } from "@/lib/portfolio/input";
-import { FREE_CHAINS, LIMITS } from "@/lib/plans/plans";
+import { FREE_CHAINS, LIMITS, extraList } from "@/lib/plans/plans";
 import { usePlan } from "@/lib/plans/use-plan";
 import {
   PORTFOLIO_KEY,
@@ -189,7 +189,7 @@ function parseSpark(raw: string | null): Spark | null {
 function readExtra(): string | null {
   try {
     const value = window.localStorage.getItem(EXTRA_KEY);
-    return value && /^[a-z0-9-]{1,32}$/.test(value) ? value : null;
+    return value && /^[a-z0-9-]{1,32}(,[a-z0-9-]{1,32}){0,9}$/.test(value) ? value : null;
   } catch {
     return null;
   }
@@ -538,8 +538,11 @@ export default function PortfolioTracker({
   };
 
   const plan = usePlan();
-  // The extra network (free accounts): read from this browser after the first render (nothing on the server).
+  // The extra networks (visitors, comma-separated): read from this browser after the first render.
   const extra = useSyncExternalStore(subscribeExtra, readExtra, () => null);
+  const extraPicked = extraList(extra)
+    .filter((key) => extraNetworks.includes(key))
+    .slice(0, plan.limits.extraChains);
   const chooseExtra = (value: string | null) => {
     try {
       if (value) window.localStorage.setItem(EXTRA_KEY, value);
@@ -549,7 +552,7 @@ export default function PortfolioTracker({
       return;
     }
     for (const listener of extraListeners) listener();
-    // Saved safety results were read without (or with another) extra network: read everything again.
+    // Saved safety results were read without (or with other) extra networks: read everything again.
     writeSafetyCache({});
     refresh();
   };
@@ -865,33 +868,42 @@ export default function PortfolioTracker({
           <PortfolioBackup s={s} data={data} limit={maxWallets} save={writeSaved} />
         </div>
 
-        {plan.loaded && plan.tier !== "pro" && (
+        {plan.loaded && plan.limits.extraChains !== Infinity && (
           <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm" data-testid="portfolio-networks">
             <span className="text-muted-foreground">
               {fill(s.networksIncluded!, { chains: FREE_CHAINS.map(chainName).join(", ") })}
             </span>
             {plan.limits.extraChains > 0 ? (
-              <label className="flex items-center gap-2">
-                <span>{s.extraNetwork}</span>
-                <select
-                  value={extra ?? ""}
-                  onChange={(e) => chooseExtra(e.target.value || null)}
-                  disabled={loading}
-                  className="h-9 rounded-md border border-input bg-background px-2"
-                >
-                  <option value="">{s.extraNone}</option>
-                  {extraNetworks.map((key) => (
-                    <option key={key} value={key}>
+              <span role="group" aria-labelledby="portfolio-extra-label" className="flex flex-wrap items-center gap-2">
+                <span id="portfolio-extra-label">
+                  {fill(s.extraNetwork!, { count: Math.min(plan.limits.extraChains, extraNetworks.length) })}
+                </span>
+                {extraNetworks.map((key) => {
+                  const on = extraPicked.includes(key);
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      aria-pressed={on}
+                      disabled={loading || (!on && extraPicked.length >= plan.limits.extraChains)}
+                      onClick={() =>
+                        chooseExtra(
+                          (on ? extraPicked.filter((k) => k !== key) : [...extraPicked, key]).join(",") || null,
+                        )
+                      }
+                      className={cn(
+                        "h-9 rounded-md border px-3 disabled:opacity-50",
+                        on ? "border-primary bg-primary/14 font-medium" : "border-input",
+                      )}
+                    >
                       {chainName(key)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ) : (
-              <span className="text-muted-foreground">{s.extraVisitor}</span>
-            )}
-            <a href={`/${locale}/pro`} className="font-medium text-primary underline-offset-4 hover:underline">
-              {s.extraPro}
+                    </button>
+                  );
+                })}
+              </span>
+            ) : null}
+            <a href={`/${locale}/account`} className="font-medium text-primary underline-offset-4 hover:underline">
+              {s.extraVisitor}
             </a>
           </div>
         )}

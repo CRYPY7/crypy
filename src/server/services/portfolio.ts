@@ -90,7 +90,7 @@ async function flaggedTokens(overview: AddressOverview): Promise<PortfolioSafety
 /**
  * Chains this wallet uses: a portfolio of 20 wallets must not scan every chain for each. Free plans read only their
  * networks (owner decision 2026-12-05): Ethereum and BNB Chain, plus the one network a signed-in free account chose
- * (`extra`; ignored for visitors, who have no extra network, and for Pro, which reads every network the wallet uses).
+ * (`extra`; up to the plan's allowance; ignored for signed-in accounts, which read every network the wallet uses).
  */
 async function scope(address: string, limits: Limits, extra: string | null) {
   const param = portfolioChains(limits, extra);

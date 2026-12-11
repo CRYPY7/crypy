@@ -1,6 +1,6 @@
 # CRYPY — Progress
 
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
 ## Milestones
 
@@ -71,6 +71,26 @@ Last updated: 2026-12-10
 | Token Creator and Token Lock TC-2 (Base, Arbitrum)       | 🟡 Prepared 2026-12-06 (local): hidden until deployed; fees await the owner; Polygon blocked by the fee cap         |
 | Tron support step 1 (X-22), read-only                    | 🟡 Built 2026-12-08 on branch `tron-step1` (local, not pushed): address, tx, token, approvals, search               |
 | Wallet Statement (Ethereum, BNB Chain)                   | ✅ Live 2026-12-10 (ceb213a): page, files, $2.99 single, 7 languages                                                |
+
+## More generous limits for visitors and free accounts 2026-12-11 (owner approved publishing the same day)
+
+Owner decision: give visitors and free accounts enough to enjoy every feature while the site grows, and tighten again when
+traffic does. Pro's own limits are unchanged.
+
+- **Numbers** (`src/lib/plans/plans.ts`, visitor / free account): deep checks 15 / 40 a day; all 8 networks for both; token findings, price and liquidity for both; activity 25 / 50 rows; statements 2 / 5 a day with 50 / 200
+  rows; server scans 2 / 5 a day with 50 / 200 wallets; browser scans 100 / 200 wallets; portfolio 5 / 10 wallets; watchlist
+  5 for free accounts; the other daily lookups two to three times as many.
+- **Still only Pro:** exports, full history, full holder lists, 12-month statements, fast alerts.
+- **Portfolio** takes several extra networks (buttons instead of one list); the server reads only as many as the plan allows.
+- **Corrected:** the holder snapshot's free preview says the 50 largest holders, but the plan limit cut it to 20. It is 50 now.
+- **Texts** in all 7 languages; `tests/unit/plan-claims.test.ts` now also checks the Pro page's free features and FAQ.
+- **To tighten later:** change `LIMITS`, then the texts that test names.
+- **All 8 networks for everyone** (owner, same day), daily limits unchanged: no text calls every network a Pro benefit
+  any more, and the Pro table drops its Networks row. The code for plans with fewer networks stays for later.
+- **Checks:** types, lint and build pass; 1,682 unit tests pass (182 skipped). Last full browser run: 750 passed, 45
+  skipped, 1 failed (the token watchlist waited 60 seconds for a live price; it passed 6 of 6 times right after). In the
+  run before, a Saving-to-account test waited behind the reads of all 8 networks (the test server allows a browser six
+  connections; it waits longer now), and a Token Creator form step failed once; it passed 8 of 8 on its own.
 
 ## Bots no longer use up the day's free data 2026-12-10 (owner approved publishing the same day)
 

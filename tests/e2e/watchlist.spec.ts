@@ -77,15 +77,26 @@ test("watch, choose alerts, rename, remove, download and delete the account", as
   await page.goto("/en/tools/watchlist");
   await signIn(page);
   const main = page.locator("#main");
-  await expect(main.getByTestId("watch-count")).toHaveText("Watching 0 of 1");
+  await expect(main.getByTestId("watch-count")).toHaveText("Watching 0 of 5");
 
   // One click watches the signed-in wallet with the own-wallet defaults.
   await main.getByRole("button", { name: /Watch my wallet/ }).click();
   const items = main.getByTestId("watch-item");
   await expect(items).toHaveCount(1);
   await expect(items.first()).toContainText("Your wallet (signed)");
-  // A free account watches 1 (owner decision 2026-12-05): full now, with the way to more, and alerts hourly.
-  await expect(main.getByTestId("watch-count")).toHaveText("Watching 1 of 1");
+  await expect(main.getByTestId("watch-count")).toHaveText("Watching 1 of 5");
+  // A free account watches 5 (owner decision 2026-12-11): four more make it full, with the way to more, alerts hourly.
+  const extra: string[] = [];
+  for (let i = 1; i <= 4; i++) {
+    const added = await page.request.post("/api/v1/watchlist", {
+      headers: { origin: new URL(page.url()).origin },
+      data: { kind: "address", target: `0x${String(i).repeat(40)}` },
+    });
+    expect(added.status()).toBe(201);
+    extra.push((await added.json()).data.item.id);
+  }
+  await page.reload();
+  await expect(main.getByTestId("watch-count")).toHaveText("Watching 5 of 5", { timeout: 30_000 });
   await expect(main.getByRole("button", { name: "Watch an address or token" })).toBeDisabled();
   await expect(main.getByTestId("watch-pro").getByRole("link", { name: "See CRYPY Pro" })).toHaveAttribute(
     "href",
@@ -95,6 +106,10 @@ test("watch, choose alerts, rename, remove, download and delete the account", as
   await expect(
     main.getByText(/Alerts are sent at most once an hour on your plan\.|Alerts aren't being checked on this server/),
   ).toBeVisible();
+  for (const id of extra)
+    await page.request.delete(`/api/v1/watchlist/${id}`, { headers: { origin: new URL(page.url()).origin } });
+  await page.reload();
+  await expect(items).toHaveCount(1, { timeout: 30_000 });
   await items
     .first()
     .getByRole("button", { name: /^Stop watching/ })
@@ -305,10 +320,9 @@ test("Portfolio: 'Set up alerts' offers its wallets; keeping the list on the acc
   await expect(page).toHaveURL(/\/en\/tools\/watchlist\?add=portfolio$/);
   await signIn(page);
   const offer = main.getByTestId("import-portfolio");
-  // A free account watches 1 (owner decision 2026-12-05): the offer takes as many as fit.
-  await offer.getByRole("button", { name: "Watch 1 wallet(s)" }).click();
-  await expect(main.getByTestId("watch-item")).toHaveCount(1);
-  await expect(main.getByTestId("watch-item").first()).toContainText("Cold");
+  await offer.getByRole("button", { name: "Watch 2 wallet(s)" }).click();
+  await expect(main.getByTestId("watch-item")).toHaveCount(2);
+  await expect(main.getByTestId("watch-item").filter({ hasText: "Cold" })).toHaveCount(1);
   await expect(page).toHaveURL(/\/en\/tools\/watchlist$/);
 
   // Signed in now: Portfolio offers to keep the list on the account.
@@ -318,8 +332,10 @@ test("Portfolio: 'Set up alerts' offers its wallets; keeping the list on the acc
   const sync = main.getByTestId("portfolio-account").getByRole("switch");
   await expect(sync).not.toBeChecked({ timeout: 30_000 });
   // The switch changes once the account has saved the list.
+  // The test server speaks HTTP/1.1, where a browser opens six connections: saving may wait behind the wallets' reads
+  // of all 8 networks (crypy.org uses HTTP/2, without that limit).
   await sync.click();
-  await expect(sync).toBeChecked();
+  await expect(sync).toBeChecked({ timeout: 40_000 });
   const saved = (await (await page.request.get("/api/v1/portfolio")).json()).data.portfolio as { wallets: unknown[] };
   expect(saved.wallets).toHaveLength(2);
 

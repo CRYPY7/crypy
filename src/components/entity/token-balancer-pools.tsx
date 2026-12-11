@@ -15,7 +15,7 @@ const K = "entity.balancerPools";
 /**
  * Token page, Market tab (Phase 3 step 8b, F-105): Balancer v2 pools the token was recently traded in or added to,
  * with each pool's price and tested depth when it also holds a stablecoin or the wrapped coin. Shown only when such
- * pools are found (or the search couldn't run). Free plans list 3 pools, Pro 10 (`morePools` limit).
+ * pools are found (or the search couldn't run). Visitors see 3 pools, free accounts 5, Pro 10 (`morePools` limit).
  */
 export async function BalancerPoolsCard({
   chainKey,

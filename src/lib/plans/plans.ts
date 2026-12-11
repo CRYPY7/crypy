@@ -10,6 +10,11 @@
  * network), shorter token, transaction and activity views, and no exports; Pro removes the allowance. Never limited:
  * single revokes, a token's serious warnings, look-alike address warnings, calculators and browser-only tools.
  * Paying never changes what a check says.
+ *
+ * Owner decision 2026-12-11: generous limits for visitors and free accounts while the site grows, to be tightened when
+ * traffic does. How often and how much went up; what only Pro has (exports, full history, full holder
+ * lists, 12-month statements, fast alerts) stays Pro. All 8 networks are open to everyone (owner, same day); the daily limits still apply. The
+ * code for fewer networks (`extraChains`) stays, for when the limits are tightened. Texts that name a number: tests/unit/plan-claims.test.ts.
  * Pure and browser-safe: pages show the limits, the server enforces them.
  */
 export type Tier = "visitor" | "free" | "pro";
@@ -114,11 +119,11 @@ export interface Limits {
 
 export const LIMITS: Record<Tier, Limits> = {
   visitor: {
-    serverScanWallets: 20,
-    serverScansPerDay: 1,
-    browserScanWallets: 25,
+    serverScanWallets: 50,
+    serverScansPerDay: 2,
+    browserScanWallets: 100,
     richExports: false,
-    portfolioWallets: 2,
+    portfolioWallets: 5,
     portfolioHistoryDays: 7,
     realizedPnlDays: 7,
     watchItems: 0,
@@ -130,66 +135,21 @@ export const LIMITS: Record<Tier, Limits> = {
     discoveriesPerDay: 0,
     pastScans: false,
     snapshotsPerDay: 0,
-    approvalHistoriesPerDay: 1,
-    statementsPerDay: 1,
-    statementDays: 31,
-    statementRows: 25,
-    fullApprovalHistory: false,
-    fullHolderLists: false,
-    deepChecksPerDay: 5,
-    extraChains: 0,
-    activityRows: 20,
-    fullDetails: false,
-    tokenView: "warnings",
-    marketView: "price",
-    scamClones: 3,
-    safeTransactions: false,
-    topHolders: 20,
-    largeTransfers: 5,
-    morePools: 3,
-    contractReadsPerDay: 10,
-    pastReadsPerDay: 0,
-    writeTestsPerDay: 25,
-    fullContractEvents: false,
-    blockLookupsPerDay: 3,
-    siteChecksPerDay: 5,
-    txPreviewsPerDay: 2,
-    tokenWatchItems: 3,
-    watchEveryMinutes: 60,
-    largeTransferAlerts: 0,
-  },
-  free: {
-    serverScanWallets: 50,
-    serverScansPerDay: 3,
-    browserScanWallets: 50,
-    richExports: false,
-    portfolioWallets: 3,
-    portfolioHistoryDays: 7,
-    realizedPnlDays: 7,
-    watchItems: 1,
-    activityExport: false,
-    activityOlderPages: 0,
-    freeBatchRevoke: false,
-    savedLists: 0,
-    discoverWallets: 25,
-    discoveriesPerDay: 1,
-    pastScans: false,
-    snapshotsPerDay: 1,
-    approvalHistoriesPerDay: 3,
+    approvalHistoriesPerDay: 2,
     statementsPerDay: 2,
     statementDays: 31,
-    statementRows: 100,
+    statementRows: 50,
     fullApprovalHistory: false,
     fullHolderLists: false,
     deepChecksPerDay: 15,
-    extraChains: 1,
-    activityRows: 20,
+    extraChains: Infinity,
+    activityRows: 25,
     fullDetails: false,
     tokenView: "findings",
     marketView: "liquidity",
-    scamClones: 10,
+    scamClones: 5,
     safeTransactions: false,
-    topHolders: 20,
+    topHolders: 50,
     largeTransfers: 5,
     morePools: 3,
     contractReadsPerDay: 25,
@@ -197,9 +157,54 @@ export const LIMITS: Record<Tier, Limits> = {
     writeTestsPerDay: 25,
     fullContractEvents: false,
     blockLookupsPerDay: 10,
-    siteChecksPerDay: 20,
+    siteChecksPerDay: 10,
     txPreviewsPerDay: 5,
     tokenWatchItems: 10,
+    watchEveryMinutes: 60,
+    largeTransferAlerts: 0,
+  },
+  free: {
+    serverScanWallets: 200,
+    serverScansPerDay: 5,
+    browserScanWallets: 200,
+    richExports: false,
+    portfolioWallets: 10,
+    portfolioHistoryDays: 7,
+    realizedPnlDays: 7,
+    watchItems: 5,
+    activityExport: false,
+    activityOlderPages: 0,
+    freeBatchRevoke: false,
+    savedLists: 0,
+    discoverWallets: 25,
+    discoveriesPerDay: 2,
+    pastScans: false,
+    snapshotsPerDay: 2,
+    approvalHistoriesPerDay: 5,
+    statementsPerDay: 5,
+    statementDays: 31,
+    statementRows: 200,
+    fullApprovalHistory: false,
+    fullHolderLists: false,
+    deepChecksPerDay: 40,
+    extraChains: Infinity,
+    activityRows: 50,
+    fullDetails: false,
+    tokenView: "findings",
+    marketView: "liquidity",
+    scamClones: 20,
+    safeTransactions: false,
+    topHolders: 50,
+    largeTransfers: 10,
+    morePools: 5,
+    contractReadsPerDay: 60,
+    pastReadsPerDay: 0,
+    writeTestsPerDay: 50,
+    fullContractEvents: false,
+    blockLookupsPerDay: 30,
+    siteChecksPerDay: 40,
+    txPreviewsPerDay: 15,
+    tokenWatchItems: 25,
     watchEveryMinutes: 60,
     largeTransferAlerts: 0,
   },
@@ -295,7 +300,7 @@ export function tierOf(user: { plan: string; planUntil: Date | string | null } |
 }
 
 /**
- * The networks a plan may read for an address: every network for Pro; otherwise FREE_CHAINS plus up to
+ * The networks a plan may read for an address: every network for signed-in accounts; otherwise FREE_CHAINS plus up to
  * `extraChains` of the ones the visitor picked, in the order picked. `capable`: networks the tool supports.
  */
 export function planChains(limits: Limits, capable: readonly string[], picked: readonly string[] = []): string[] {
@@ -304,13 +309,18 @@ export function planChains(limits: Limits, capable: readonly string[], picked: r
   return capable.filter((c) => FREE_CHAINS.includes(c) || extra.includes(c));
 }
 
+/** Networks added in Portfolio ("base,polygon"), without the ones every plan has and without repeats. */
+export function extraList(extra: string | null | undefined): string[] {
+  return [...new Set((extra ?? "").split(","))].filter((c) => c !== "" && !FREE_CHAINS.includes(c));
+}
+
 /**
- * Portfolio's chain choice as a `?chains=` value: Pro reads the networks each wallet uses; other plans read Ethereum and
- * BNB Chain, plus the one network a signed-in free account chose (`extra`, never for visitors).
+ * Portfolio's chain choice as a `?chains=` value: signed-in accounts read the networks each wallet uses; visitors read Ethereum and
+ * BNB Chain, plus the networks the person added (`extra`, comma-separated), up to the plan's `extraChains`.
  */
 export function portfolioChains(limits: Limits, extra: string | null): string {
   if (limits.extraChains === Infinity) return "used";
-  const added = extra && limits.extraChains > 0 && !FREE_CHAINS.includes(extra) ? [extra] : [];
+  const added = extraList(extra).slice(0, limits.extraChains);
   return [...FREE_CHAINS, ...added].join(",");
 }
 

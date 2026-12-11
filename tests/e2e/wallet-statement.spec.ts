@@ -195,8 +195,8 @@ test("the plan card says what is free; a used-up day offers the next steps", asy
   await page.route("**/api/v1/plan", (r) => r.fulfill({ json: state }));
   await page.goto(PAGE);
   const card = page.getByTestId("statement-plan");
-  await expect(card).toContainText("0 of 1 statements used today");
-  await expect(card).toContainText("2 statements a day with 100 rows");
+  await expect(card).toContainText("0 of 2 statements used today");
+  await expect(card).toContainText("5 statements a day with 200 rows");
   await expect(card.getByRole("link", { name: "See CRYPY Pro" })).toHaveAttribute("href", "/en/pro");
   const create = page.getByRole("button", { name: "Create statement" });
   const [cardBox, createBox] = [(await card.boundingBox())!, (await create.boundingBox())!];
@@ -206,7 +206,7 @@ test("the plan card says what is free; a used-up day offers the next steps", asy
   await expect(page.getByRole("dialog", { name: "Connect a wallet" })).toBeVisible();
 
   // Today's statement is used: the next steps take the button's place.
-  const used = { serverScans: 0, statements: 1, resetsAt: new Date(Date.now() + 5.5 * 3_600_000).toISOString() };
+  const used = { serverScans: 0, statements: 2, resetsAt: new Date(Date.now() + 5.5 * 3_600_000).toISOString() };
   state = answer({ today: used });
   await page.reload();
   const limit = page.getByTestId("statement-limit-reached");
@@ -218,7 +218,7 @@ test("the plan card says what is free; a used-up day offers the next steps", asy
   // Pro sees its own allowance and nothing to buy.
   state = answer({ tier: "pro", signedIn: true, today: used });
   await page.reload();
-  await expect(card).toContainText("1 of 20 statements used today");
+  await expect(card).toContainText("2 of 20 statements used today");
   await expect(card.getByRole("link")).toHaveCount(0);
   await expect(create).toBeVisible();
 });
